@@ -1,154 +1,122 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27F9606A31C
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 30 Nov 2026 16:22:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07EFC606A325
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 30 Nov 2026 16:22:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=YOkyJCWG;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUUQP9ll
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=qturwH36;
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=NehphdrY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6DC92406D1;
-	Mon, 30 Nov 2026 16:22:03 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id CFDFC80E0F;
+	Mon, 30 Nov 2026 16:22:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6M4qjaeNGgcv; Mon, 30 Nov 2026 16:22:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7ABB440520
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796055722;
-	b=mwS49Q1+U9ZCFgm2so3ZJDmlg9AGbgO945Z2I2cD4Q6saeDlArS3BAm8SkItcVqgKwEp
-	 FsbOXblg8bZ819RxljkWtRHxv4DxSeSDFzDe4WtFIYYRVmth6plmyvzZpNGedjRdqBxsE
-	 Ev43BrbmyhNQu1UN3pRI3OHlkVOuZbXtEdFZA69C0KUKBo14fuVaPtfHRhhXRkxvTfmER
-	 nRMR4/IrVDy7nex0lDc5qe4opNRuMUtEY7pJsBeG7cRwcHUyqhAQvXVKdRn5v2Bkx6mop
-	 vHw2FV6ERchgMf/cUZkEApQD/h/qNXAmb/4nvqdP0Lp/0JhpnyB8tGVb1kKF/62uIGQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4wL_6IthHRcr; Mon, 30 Nov 2026 16:22:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B1B7780E0E
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796055721;
+	b=Fb1Xarpeb/XKC2zIqRqtAnM8GXZ59ESKcRuA9eEpVCwWPdOf+3PpirZHVELpCJRbYRwG
+	 sPB2n/UObW/sndBXQgqi8ayWzbMlt1Vsv0bQTCEy03LHR8ZmsaZMxAaqkrGKf/1Wl5qZc
+	 jxrbLFhuS2/8KwIcFwPZqTS3vmmganZkIChgpuYW3Ui7EccjO2c4JrTg4aXH2uP6SCPOR
+	 MfYAxuhLWUN8qurQ/t7Dt3g9kIvH3/3dy6ZSNVGqggWu3u09jMx52OmjmXiGO6/oXoami
+	 pLXEESWzBkgmmEfNo9Kt7hkuHYgN11XIvX65weXlUut2S731hjixRfXM6vZfwcQmpew==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796055722;
+	c=relaxed/relaxed; t=1796055721;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:
+	 X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=l7NCpvda8MMuYA8JXOi0QBtfmGs+f/+STbXx6K3E7u0=;
-	b=ULGkufPd5BG2owaFDIE4Y1kX0k39vXjOWLGIJKUw8n98bAnml6x0Mhg2RvK/fZ3IbSvQ
-	 TMwCaZOliBwNffTC/QWYda8zSf8Thi1B7qEX86df0W/dC8dBN+buNNNDgOQTqFsrKZRn6
-	 ip7BNFIevSOormIT2VmmKzJrJf0aG70JfHEcXEWDrWm6fQ6yLrLSXo1IPV5vVbP4alb4e
-	 MyVVCmMviiqII18tN0M9tJogs80ac5JvPazPSWYCEzVS7fYd8ULqB/L+1NpJcieLsZ+Wr
-	 xRTpDWPz/4FOarT+sYUo6wdXYeCXiFPpWe2+nX4jwLFruDz57f9FuP5G/8vzjxpIX0g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=uPDIrhBZZQhYm/jOhRKU4pdro1NOP3kPaXWAAZHnIVc=;
+	b=Ge/1NXOaz0WNrlvqn+6R/kQEggMf+Hgk+3vRp/e9dJX91XjI/2/XrxvxHUZ8f/pQD5mn
+	 1nJd463yNuJiAsEv+0lsW8ak7vENU7nAC828fAK3WiKWjM8hgytaTia1vafoaeBLFmfHu
+	 n1DZ61OYxdV4lCLzkfPRbu/malaPhJvWDDNe8yW4Vv/9D+vFcVyQhvi4s60uSLLvDAurz
+	 1S/SLXJfXwH+vsbskQmvL7sXJf68sPx6jT5R06eJcmfCAgLrjSJLUjuotxlw1iOofsV9o
+	 gKDsxlg6lfS+zD10AQOSN0YaCN50078j5+IF3cWF7taATQwg8nGUqz6SvvoxjJlu0YA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796055722;
-	bh=l7NCpvda8MMuYA8JXOi0QBtfmGs+f/+STbXx6K3E7u0=;
-	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	s=default; t=1796055721;
+	bh=uPDIrhBZZQhYm/jOhRKU4pdro1NOP3kPaXWAAZHnIVc=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=YOkyJCWGqo2/33mdX5EFGm2vExURwsZhPeKT2B7+BiyL34le4Tx70Q9jALVzVHSR8
-	 yJNfk1mLKq6/Y0vL+efbuYGqCOB+tATqKSjpGqPc4b6p/Fkh8CHpMZZGtHqc28cDk3
-	 VLS2yw1E3TIjVs11LqVpktatne+bVMqH0f/DLwKgoRGsh51kNoUM453y5HnnXyvGPw
-	 fTEZZEGxKPS2AD/H+Kfr2hCTlugod+/0Xzl02lqt2lbXPcEM49wa7dkLkGnf3obbB9
-	 aXldovHM760VYS5UmBz5eIdDPfkEGn9PBynV9pQw94mmt87IBY55++jMMYUSXevxr+
-	 HkdpdHOTf7IKg==
+	b=qturwH36qHgTjM6v0mifSOnCnLem+1VxJTO8DiOgTHdnZk1fwUdLbxNC0T0ymj0l/
+	 3YmaTIMwncW8/HelGXhXo/FC2lXadtAyV7yJdxGJe1+Ae1NYR6LMdeyH84pjxI3zmX
+	 mrMuAkK6uytV6hl6SCy8Fw4DqAhuOcJV+bCebCgvw1h4SrnRyUjkOzDUviGnbI/Nl0
+	 c/pi2OYzm6KqMXpcEMYchfkPU+s+aRK0mLkRkTgwQKYZDGBVOyVP6DBuxlDekfShlh
+	 X1S8Imh7VArDYX7jSUjKZiydz0nzZgBUkdnmKfJmbn1SocBZt8T/85qHRrJH2pRYdn
+	 f14O3QP674ZwA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7ABB440520;
-	Mon, 30 Nov 2026 16:22:02 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id D56CD1C9
- for <intel-wired-lan@lists.osuosl.org>; Thu, 26 Nov 2026 02:34:21 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B1B7780E0E;
+	Mon, 30 Nov 2026 16:22:01 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3C19832D
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 26 Nov 2026 02:21:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C6D7F60725
- for <intel-wired-lan@lists.osuosl.org>; Thu, 26 Nov 2026 02:34:21 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2174660725
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 26 Nov 2026 02:21:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wDQs39fFLITm for <intel-wired-lan@lists.osuosl.org>;
- Thu, 26 Nov 2026 02:34:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E71DD6062B
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::f29"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::f29; helo=mail-qv1-xf29.google.com;
- envelope-from=soheil.kdev@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=jUUQP9ll
-Received: from mail-qv1-xf29.google.com (mail-qv1-xf29.google.com
- [IPv6:2607:f8b0:4864:20::f29])
- by smtp3.osuosl.org (Postfix) with ESMTPS id E71DD6062B
- for <intel-wired-lan@lists.osuosl.org>; Thu, 26 Nov 2026 02:34:20 +0000 (UTC)
-Received: by mail-qv1-xf29.google.com with SMTP id
- 6a1803df08f44-91e7af9a67fso39467276d6.2
- for <intel-wired-lan@lists.osuosl.org>; Wed, 25 Nov 2026 18:34:20 -0800 (PST)
+ id Z2Bxw_-z-dc4 for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 26 Nov 2026 02:21:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BF7B960671
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=111.22.67.139
+X-Greylist: delayed 318 seconds by postgrey-1.37 at util1.osuosl.org;
+ Thu, 26 Nov 2026 02:21:37 UTC
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=cmss.chinamobile.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com
+ header.a=rsa-sha256 header.s=default header.b=NehphdrY
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=111.22.67.139;
+ helo=cmccmta6.chinamobile.com; envelope-from=guohongyu@cmss.chinamobile.com;
+ receiver=<UNKNOWN> 
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com
+ [111.22.67.139])
+ by smtp3.osuosl.org (Postfix) with ESMTP id BF7B960671
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 26 Nov 2026 02:21:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795660459; x=1796265259; darn=lists.osuosl.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=l7NCpvda8MMuYA8JXOi0QBtfmGs+f/+STbXx6K3E7u0=;
- b=jUUQP9lleKMB7TkbNQQE9PDL4PQfZcZdYgLfRHUpGwc8C4zLtvWfsaADhDdQNJnUxR
- gJtCmz3W77HRGaqAe9DSKacS1VGkE3WVHjPW/9wffp6unHvkaVP0SP1QUgNtA6gOmBeK
- Gr2fo46NBlf+I2Vj1reUyusWCceAE1cnNPeQkKdHnIjcoRm5t4ylBRfe+0wLiG+Wt6fL
- dVUIs1X6394ZeDHNA0jUw68W52l8u+Z3H//SzBqk2fp2G/bnd4fsd0QT6TlPw5ZgjmO6
- F0ATmyJN8R58TMvLLAOdKT7UMXkGiNdDXO6LQW6kcylBhSP2eOXZ4ipL4L8w1r9Z9H8I
- H1zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795660459; x=1796265259;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=l7NCpvda8MMuYA8JXOi0QBtfmGs+f/+STbXx6K3E7u0=;
- b=FolJhGknLIXK0+eRW+dj1oQ18Q79W1sybOZUAynklc6/4G5vlMUzPrzS6OWEVpqEPV
- uruTXuOTOiLbh51lL+TR2kZSKG2CcR9sxH0J/jZYa8VJshQ+3RMpfclIy2KrwLfPK6CM
- IEFMQMisk7kA1dQGcTA2EcRoNmvabs99ypOvXun2+l2UszkXkJVd/g2KBiSPjEfykpxD
- Ry/h9wdGgVp7ems3nzPf4r39HwIRJDS5aDgFet3uF7Z6YuKTN8HOC2kYaTzbLSfYrhFF
- +R7jVBv8cetxFb9NX7leTbPoInfZ9Ui/5jvBgxBRkqlohV4ZXRgYIEEAMoaGzLfqAk5G
- 6nsg==
-X-Gm-Message-State: APuU4Z/adNH/8XBRJj8rjQOnchOH5Y2c6xr8PpQY3L1wvzFk16tsWoOY
- uxRZ6Cfjmz1IVBWReF38yn71SdDjXMytLH/VmKmESIEb9G4RXjb9c+Ha
-X-Gm-Gg: AZFdTZefJPYRgw5X1bTj2p0Aylwypl7Kz37ap3A0KZBGDR9dEWgchLrNUmII7ccYpg9
- bFya254+ois3BMltIbzQxD9JlQNkYwzTf7bdULUqdRAvFyACe9SB1PgYyOchx+e6oPrPhO6tQEy
- 5lq9qErva+MGCjdskLdWqE91yWbyEJ3yKV1Bu3vZQ6Lo9U6rI6ZPsTnLLwNHDjUgIWQCkEOF/zC
- z+NES7NB/3WIoZwBuRKPLDoSF+Itqh3bi6NYVOK3QVElKmcUw1dZkd10OXe6GCEJEOQwxYyYYdk
- /T4onnhCzor/oS3T8kHwGotu00GFMUTorG1FbsvKt35C7L7qa7DV+B2NWwMiPgLYgY5dKr/vgqA
- Igmg9tg5S1MQJ80NW2lqgrg8lfW1WA+ss8zqe0deXaYe19iLxuumkYODUn7vnzl/HuPM4ChOkix
- u21EC+GCyhyEUlw36T0jYNbT8F/Zx43NrMkYXwX5cDWH/V+cIdDsruoTA8c/ROoZm9XUlGPkPaA
- RP2ife8GSS6bm6/80u9C010S2fO4kCFQoxQgB26vNAn8qhmn+GpYFmYijzP0HfAC2ccryj4AtC1
- pUEgVFi6/+zq/xFFJdf9PymBZUkKfN63Wrqf8h7mfUuW3x/yZIKdig50rw==
-X-Received: by 2002:a05:6214:202d:b0:921:7d6a:446d with SMTP id
- 6a1803df08f44-9217d6a547amr65492956d6.13.1795660459540; 
- Wed, 25 Nov 2026 18:34:19 -0800 (PST)
-Received: from localhost.localdomain ([153.61.196.242])
- by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9213515f467sm176032416d6.41.2026.11.25.18.34.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 25 Nov 2026 18:34:18 -0800 (PST)
-From: "Soheil Hassas Yeganeh (Anthropic)" <soheil.kdev@gmail.com>
-Date: Thu, 26 Nov 2026 02:34:12 +0000
-Subject: [PATCH iwl-net] idpf: report Rx overflow and length drops again
+ d=cmss.chinamobile.com; s=default; l=0;
+ h=from:subject:message-id:to:cc:mime-version;
+ bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+ b=NehphdrYlNJuhK/r3Pgz7mDNHQt6RPkJll3TIxy+8ZS1PPYun3eXPNZIY42GfunhZS+ZdWAJmcK5c
+ 0sCASkkkykHR3NQBrS26wGVuMPhnDz/w0Ge5ub26/IQzJqKuQusv6bIeAsfmjYpPOfz0GxbBL00Z+y
+ aR3p5ij53/BkqIdU=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
+ by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b07966d0af-5bde5;
+ Thu, 26 Nov 2026 10:16:13 +0800 (CST)
+X-RM-TRANSID: 2ee96b07966d0af-5bde5
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from localhost.localdomain (unknown[223.112.32.189])
+ by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b07966c228-589e7;
+ Thu, 26 Nov 2026 10:16:13 +0800 (CST)
+X-RM-TRANSID: 2ee86b07966c228-589e7
+From: guohongyu <guohongyu@cmss.chinamobile.com>
+To: intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, alan.brady@intel.com,
+ stable@vger.kernel.org, 13057616121@163.com
+Subject: [PATCH] idpf: fix vport_id used as array index in MAC filter async
+ handler
+Date: Thu, 26 Nov 2026 10:08:54 +0800
+Message-ID: <20261126020854.233971-1-guohongyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261126-b4-idpf-rx-drop-stats-v1-1-ac492e92faa7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKOaB2sC/yWM2wrCMBBEf6XsswsmhIj+iviQy9ZGJA27qRZK/
- 92kPs7MmbOBECcSuA0bMH2SpDm3oE4DhMnlJ2GKLYM+a6uUtuhNa8qIvGLkuaBUVwUv3huKFG0
- 0V2jfwjSm9fDeIX3fmKnC4z/I4l8Uard21Dsh9OxymHp1yDu97z9XzEWInQAAAA==
-X-Change-ID: 20261126-b4-idpf-rx-drop-stats-7bb4eded6d49
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Alan Brady <alan.brady@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- "Soheil Hassas Yeganeh (Anthropic)" <soheil.kdev@gmail.com>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 30 Nov 2026 16:22:00 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -160,66 +128,51 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 43b67308df98 ("idpf: refactor remaining virtchnl messages")
-started copying rx_errors from the VIRTCHNL2_OP_GET_STATS reply, but
-stopped copying rx_overflow_drop and rx_invalid_frame_length. Since
-v6.9, rx_over_errors and rx_length_errors are always 0.
+idpf_mac_filter_async_handler() resolves the vport for an incoming
+ADD/DEL_MAC_ADDR async response with idpf_vid_to_vport(), but then
+ignores the resolved vport and indexes adapter->vport_config[]
+directly with the raw 32-bit vport_id from the virtchnl message.
+vport_config[] has num_max_vports entries and vport_id is an opaque
+device-side identifier that the protocol does not bound by it, so
+a vport id not smaller than num_max_vports makes the handler read
+past the end of the array and use the garbage result as a
+struct idpf_vport_config (spinlock taken, filter list walked,
+entries list_del()'ed through out-of-bounds pointers).
 
-Add them back. Leave rx_errors and rx_dropped as they are: virtchnl2.h
-does not say whether the device already includes these drops in them.
+Fix this by using the software index of the already-resolved vport,
+adapter->vport_config[vport->idx], as every other call site in the
+driver already does.  The index comes from the vport allocation
+slot and is always in range.
 
-Tested in a QEMU guest whose kernel was modified to carry a test-only
-emulation of the device that sets both fields: the counters read 0
-without this patch and the set values with it. Not tested on hardware,
-and no selftests were run. A kprobe on one machine (x86_64, 6.18-based
-kernel) showed both fields of the reply at 0, so we have not observed
-a drop that went unreported.
-
-Found by an LLM reading the stats code while we were debugging Rx loss
-on machines in real use.
-
-Fixes: 43b67308df98 ("idpf: refactor remaining virtchnl messages")
-Signed-off-by: Soheil Hassas Yeganeh (Anthropic) <soheil.kdev@gmail.com>
+Fixes: 41252855df77 ("idpf: add async_handler for MAC filter messages")
+Cc: stable@vger.kernel.org
+Signed-off-by: guohongyu <guohongyu@cmss.chinamobile.com>
 ---
-An LLM-based coding assistant found the missing assignments, wrote the
-fix and the changelog, and wrote and ran the QEMU test. Built with W=1,
-the driver's directory only: x86_64 allmodconfig and allyesconfig, and
-i386 allmodconfig. Not run on an idpf device, and no selftests were run.
-
-This restores the v6.8 mapping. The same commit added rx_errors, so if
-dropping these two was intended, please say so and I will resend for
-iwl-next without the Fixes tag. If the device's overflow count means
-"out of Rx buffers", rx_missed_errors may fit it better.
-
-Based on net/main.
----
- drivers/net/ethernet/intel/idpf/idpf_virtchnl.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/ethernet/intel/idpf/idpf_virtchnl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index c89783966bae..bdbfd3d4e545 100644
+index 1caf52706973..e72877242612 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -2503,6 +2503,9 @@ int idpf_send_get_stats_msg(struct idpf_netdev_priv *np,
- 	netstats->tx_errors = le64_to_cpu(stats_recv->tx_errors);
- 	netstats->rx_dropped = le64_to_cpu(stats_recv->rx_discards);
- 	netstats->tx_dropped = le64_to_cpu(stats_recv->tx_discards);
-+	netstats->rx_length_errors =
-+		le64_to_cpu(stats_recv->rx_invalid_frame_length);
-+	netstats->rx_over_errors = le64_to_cpu(stats_recv->rx_overflow_drop);
+@@ -3794,7 +3794,7 @@ static void idpf_mac_filter_async_handler(void *ctx,
+ 	if (!vport)
+ 		goto invalid_payload;
  
- 	port_stats->vport_stats = *stats_recv;
+-	vport_config = adapter->vport_config[le32_to_cpu(ma_list->vport_id)];
++	vport_config = adapter->vport_config[vport->idx];
+ 	ma_list_head = &vport_config->user_config.mac_filter_list;
  
+ 	/* We can't do much to reconcile bad filters at this point, however we
+-- 
+2.43.0
 
----
-base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
-change-id: 20261126-b4-idpf-rx-drop-stats-7bb4eded6d49
+
 
