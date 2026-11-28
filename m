@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524CD606A31C
-	for <intel-wired-lan@archiver.kernel.org>; Sat, 28 Nov 2026 20:53:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B7A606A321
+	for <intel-wired-lan@archiver.kernel.org>; Sat, 28 Nov 2026 20:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ZIMrh2X/;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m707Afgm
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=erKuN+eO;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PX9mc+sV
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2F0AA40683;
-	Sat, 28 Nov 2026 20:53:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 821F34053E;
+	Sat, 28 Nov 2026 20:54:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2SjhwEGgDxmE; Sat, 28 Nov 2026 20:53:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 35D4D40684
+ id C-Yzo8OcMEYI; Sat, 28 Nov 2026 20:54:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 97B1540523
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795899180;
-	b=eV2VKWUCjrdBVBDt0V+LSQXEoEGnQst+mx/KLbS5/t6k2IQiwVb7VU1Sebqh34gNv+nx
-	 MZ23tVU4Mw+F3eB0q36AEp1kbwJT+3d3WrAu9/SuHAu+2h7tV//b5spuGlJxLncOWqn6g
-	 aizY59GnIUoVcUApB7ZZ78L0kItqgIyeUv56tPtBv1ZVOdY2yeqvUbNxiKScXeAD+L3ls
-	 oYNbmitwXhiv8uNG1Wp294fZyAL8eLgt/qo9985KzzFtjNw3EPUhPrGyFtltgtb1nF0ku
-	 UmZI8yxMIwlfDfHlLPcxjQ2UF0+4e2gkc3+Rbqo0UJcBRqMqoPVDUNo6NTOhkSnblsg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795899258;
+	b=k1iJN+MCM0yApeZ0t0yDFN6BcoPqseEsBq0KGlVPnTbbiSJ/xb0QGAhIimO9yZ2lSHiD
+	 PSWfUxidscHPZGXa57iQl5EF+zurN+1eTRjUPr3p+EPNcSlxBQ4nWXSpDJO42AFY2gYnw
+	 u82DzEHBBcTnmzVABzwV9cShdDCNcoqJt1WOOlpMpIhWskUxgbok28SpKClXmIjhP5BP3
+	 avvr9mm74wMMb2iLZj6in4q+vMvfnNomfo9ILr2ESsN1+dMG/CFPLBNtA5ZSlwQvSnc5m
+	 bhEE4YCaH6YoyHCLN9O1/+1DTdD+0E/4Egg0cRB5x3ASHRSjMSVoZvj/aHD+3N5NUQQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795899180;
+	c=relaxed/relaxed; t=1795899258;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -48,195 +48,203 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=ZUEzfv0EySQeiBhjDhIxvUdFzf1mfhZSiPX9MSBTyNY=;
-	b=eVVJ0ZWUg6IGbI+9gxXxG9mpvEg2/dq4EK59umtaPArywDXv9m1hy6Ql4Gse07VuqrFg
-	 PSP961bLjroXBxBDUmWYc1E0xqhdLJM3imKJFL+HZjE/Hq2g8EKo5/7zgxgvaUybA3FRE
-	 kkEPnnPLnC+Y25zLFG9UYd5qNxxeU1dazpplFNA4+ZpLYRu3CaD+FAlLdwLUq70D8NUsg
-	 2KCCsBmNAA2rgnMvpBopIbDNucJmyoC8hGRJZba+LL1BQOZLRB0F6I0gsWy6ZRMwSSFXZ
-	 Fgnyc8p4jbUggcVzIRMcT2UMTq2B5IKt6mdQEGUYT2DzJUqnYxdSfvqzpMfiR+AHzAA==
+	bh=NkOXGaet8oQbpJU/SRPirja6Ye66ILuYSSmlxVk5Y14=;
+	b=K+S+lHGPFWXqylTgLql/0GQeRYZeD9+HyKjt5d7U2YDHBq8V3KaKlvk8kzcJfM2h4U4G
+	 n7H+IcjesE9HOq+AGmeTnxYZ+KiigOyLXYhFEfY1HA4z8QnnQIOiv73AFENytfR5aX70j
+	 WUZr1FxuYX6tSmTPIuMxBX7iaaLG99zzIDUZ4K6iYUm5fBFQBvP91e1V1OgGQfFTpGXwG
+	 qkaIbeJhv9DDM+WYF35UgYemSdzZ3r5EWHytF5gFzkWf6EuzmFtqIqsyCKRHkzpu7XayV
+	 NJB+HKvoUq4GEMk3c60NmTQezPma3AMkostlD2dmNvFEyWmlDMGdC6Hn/icOV/W+EWg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m707Afgm;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1795899180;
-	bh=ZUEzfv0EySQeiBhjDhIxvUdFzf1mfhZSiPX9MSBTyNY=;
+	s=default; t=1795899258;
+	bh=NkOXGaet8oQbpJU/SRPirja6Ye66ILuYSSmlxVk5Y14=;
 	h=Date:Subject:To:CC:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ZIMrh2X/KOX2z9w6MBjpT8VpFrOAx67iIdz+sCiQ5kEUIvniKnbhI3X3fBz3GgUCq
-	 xLdihDEanSsFVXYby8q9t8U6enK3LeDXlsJ8eFqeNV38NPH94uGe3md00okDWUWQvg
-	 w5at5hCAUbEp2eRmgCunHoY/y4g5AjaxkricBN47s1wLhubGg9ONkqq4HajhpeNn/V
-	 9UHIbetdzYQCpE7F+dzrULajqAVQxkuj9HIzLlY+stEnOLF0lJhJQIQqD3kqUIigcA
-	 1zeCAYs+qodGvRk5iVrAfbO8kj4Q2BpecvQByEyC3MYmhmC/+CfnWYLDmPONhpyJCU
-	 Z5F0NdCAMswjQ==
+	b=erKuN+eOG3pkvbb7VLeBSTmvWBFvxfxZLMt2IjS5VCvZXr3LPkJNQGyg5QtGziSRO
+	 36yAXkHesga6kaDsmwh6cMq7eBeiCPUCucfyxZp2nLFYBt0J12O/SqmCT8hfI/76Vp
+	 DDUoVJuT5KhKdTyb/pshw8vfveAaXiaABfVrSWi81Unqovk3/wJQ9JZsWlEpvnD14M
+	 OqinhJ8SE16Nj+ERxLEHqiYxjUSGTL0W3UWTNcMZrA47KKroiiym3LremCc8ezMzTj
+	 hiY3yRAEZa6Qa7VQoZOLh+LKt58CS+KIHZQvSjmbxlcYfroycjWBD/1MZEowqQ8TkH
+	 9KPXMcckiCcwQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 35D4D40684;
-	Sat, 28 Nov 2026 20:53:00 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 35A0626D
- for <intel-wired-lan@lists.osuosl.org>; Sat, 28 Nov 2026 20:52:58 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 97B1540523;
+	Sat, 28 Nov 2026 20:54:18 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id B8B07BF4
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 28 Nov 2026 20:54:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 1BC1840684
- for <intel-wired-lan@lists.osuosl.org>; Sat, 28 Nov 2026 20:52:58 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id AB13640093
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 28 Nov 2026 20:54:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V3LulHXvUUGR for <intel-wired-lan@lists.osuosl.org>;
- Sat, 28 Nov 2026 20:52:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8F10A40683
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=192.198.163.18
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.18;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id w3k9Aq3QoMSb for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 28 Nov 2026 20:54:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 9390E40063
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=192.198.163.16
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.16;
  helo=mgamail.intel.com; envelope-from=moriyax.kadosh@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=m707Afgm
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 8F10A40683
- for <intel-wired-lan@lists.osuosl.org>; Sat, 28 Nov 2026 20:52:56 +0000 (UTC)
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
+ header.a=rsa-sha256 header.s=Intel header.b=PX9mc+sV
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 9390E40063
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 28 Nov 2026 20:54:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1795899176; x=1827435176;
+ t=1795899256; x=1827435256;
  h=message-id:date:subject:to:cc:references:from:
  in-reply-to:content-transfer-encoding:mime-version;
- bh=5iTvl7Heyu16xFPQHLkPO9BML4wCYNLilHwBEAxc2Ms=;
- b=m707Afgmr0p6T4YgyBFe452z5uOuIh2lfI+wvFqHy7CYBdmBGDs0svK2
- KuJPR/jhXAD7C8YkqZdrZyDWcDCF8CCAWJU9rK5+GKTd9e0Yn73K3NUD7
- SqERpZ2jLr36Ezt3XGvwEcpefRMAD/2QoE9iGNoJ5gNfY3xZ7Sl6DXHRC
- NHI6ymgJuMrq083lvHvS3R0hmU6Dsk765DHNJ6YixcJqvwhwp62LoLETo
- SfwgvHXrZXbXwyJhZO18iEloX4JO7UHkbnU1uHTwBD4IMaqDLCnoknb0z
- hY1tlQfEiSIua5JrCHj5FAvqDgdWakQ/sgTHy8eAyv8pDtlbK57HUF0WQ g==;
-X-CSE-ConnectionGUID: kOZHSh3NQ2CUd/xm7pAWUQ==
-X-CSE-MsgGUID: D8s9Q4EQSGiwUBx4K9OEbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4777213"
+ bh=3DBGJ2cDjdGpJSpuf9nqh7i1Bw/x8/OQoLEUfH//bvY=;
+ b=PX9mc+sVCFoElQ6RjGc3M3+dOUDT/eqJUuuHoUAskxu5KkwDS7FTlI4y
+ WbCy8Rh/T8I3sLZd9MeXJLv3HU2IaRBsWfJTXzmhtt1F+DNUUusci/saz
+ zJj+tAm7XNKgxUCNFLMfHnGNJuoHPltTYRpCdfXXM3xRzfbAEecXyoKKL
+ MWP5ULJqTTVMxswOGz9WNINgbYbf/kvWPQTVwBKa2PkVwK+BM65pMrEUd
+ 0yCe3C5Yy9Mo6nErpdBeDKRsToO9jgPWvE3m+d+dGxw5q4fdYBn2FMq6P
+ Y6G/OUDqX7j3rEZi7Vr5EEJlqlq20tHWN2FXk5SYd8kfoznP9nTk7wPL7 Q==;
+X-CSE-ConnectionGUID: 8jVP+tddQvWMwIiVv1+HCw==
+X-CSE-MsgGUID: /4LFva8IQti9DXJE5u/tNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4775468"
 X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="4777213"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Nov 2026 12:52:55 -0800
-X-CSE-ConnectionGUID: jTSjTwYgT5CRdOMKzbLE0g==
-X-CSE-MsgGUID: /B1kjo5ORIK5zmuIyZSaEg==
+   d="scan'208";a="4775468"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Nov 2026 12:54:15 -0800
+X-CSE-ConnectionGUID: mHbJ/wRNSOuuyGAQkmQagw==
+X-CSE-MsgGUID: cTJOMQ/VT3aDAEGhhQNcHw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; d="scan'208";a="12625352"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Nov 2026 12:52:56 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
+   d="scan'208";a="4128926"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Nov 2026 12:54:15 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sat, 28 Nov 2026 12:52:55 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ 15.2.2562.57; Sat, 28 Nov 2026 12:54:15 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Sat, 28 Nov 2026 12:52:55 -0800
-Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.26) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Sat, 28 Nov 2026 12:54:15 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.36)
+ by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sat, 28 Nov 2026 12:52:54 -0800
+ 15.2.2562.57; Sat, 28 Nov 2026 12:54:14 -0800
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from MN2PR11MB4645.namprd11.prod.outlook.com (2603:10b6:208:269::20)
- by LV2PR11MB422163.namprd11.prod.outlook.com (2603:10b6:408:3a8::19)
+ by SJ0PR11MB5815.namprd11.prod.outlook.com (2603:10b6:a03:426::9)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.9; Sat, 28 Nov
- 2026 20:52:48 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 Nov
+ 2026 20:54:09 +0000
 Received: from MN2PR11MB4645.namprd11.prod.outlook.com
  ([fe80::5cb4:804e:bfb4:dad0]) by MN2PR11MB4645.namprd11.prod.outlook.com
  ([fe80::5cb4:804e:bfb4:dad0%2]) with mapi id 15.21.0662.007; Sat, 28 Nov 2026
- 20:52:48 +0000
-Message-ID: <bb8465b2-bb0c-4436-9590-7f124187a959@intel.com>
-Date: Sat, 28 Nov 2026 22:52:42 +0200
+ 20:54:09 +0000
+Message-ID: <04253009-c56b-40c2-a418-a1a694210f73@intel.com>
+Date: Sat, 28 Nov 2026 22:54:02 +0200
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net v2] igc: Disable PTM after the last device reset
- on remove
-To: Simon Horman <horms@kernel.org>, Li Yifan <yifan2.li@intel.com>
-CC: <intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>, Tony Nguyen
- <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Bjorn Helgaas <helgaas@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- "Mika Westerberg" <mika.westerberg@linux.intel.com>, Vinicius Costa Gomes
- <vinicius.gomes@intel.com>, Dima Ruinskiy <dima.ruinskiy@intel.com>, Li Lili
- <lili.li@intel.com>, Wang Jie <jie.wang@intel.com>
-References: <20261110062051.2730678-1-yifan2.li@intel.com>
- <20261118140146.GD860048@horms.kernel.org>
+Subject: Re: [PATCH net v2] igc: return XSK frame copies on XDP_TX failure
+To: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>, Paul Moses
+ <p@1g4.org>, "intel-wired-lan@lists.osuosl.org"
+ <intel-wired-lan@lists.osuosl.org>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "Nguyen, Anthony L"
+ <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
+ <przemyslaw.kitszel@intel.com>, "andrew+netdev@lunn.ch"
+ <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>,
+ "edumazet@kernel.org" <edumazet@kernel.org>, "kuba@kernel.org"
+ <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "ast@kernel.org"
+ <ast@kernel.org>, "daniel@iogearbox.net" <daniel@iogearbox.net>,
+ "hawk@kernel.org" <hawk@kernel.org>, "john.fastabend@gmail.com"
+ <john.fastabend@gmail.com>, "sdf@fomichev.me" <sdf@fomichev.me>,
+ "Fijalkowski, Maciej" <maciej.fijalkowski@intel.com>,
+ "andre.guedes@intel.com" <andre.guedes@intel.com>, "jithu.joseph@intel.com"
+ <jithu.joseph@intel.com>, "vedang.patel@intel.com" <vedang.patel@intel.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "bpf@vger.kernel.org" <bpf@vger.kernel.org>, "stable@vger.kernel.org"
+ <stable@vger.kernel.org>
+References: <20261028084919.3059158-1-p@1g4.org>
+ <CH3PR11MB566895B48741E76FDC7D8BF14DE56F2@CH3PR11MB566895.namprd11.prod.outlook.com>
 Content-Language: en-US
 From: "Kadosh, MoriyaX" <moriyax.kadosh@intel.com>
 Organization: Intel Israel (74) Limited
-In-Reply-To: <20261118140146.GD860048@horms.kernel.org>
+In-Reply-To: <CH3PR11MB566895B48741E76FDC7D8BF14DE56F2@CH3PR11MB566895.namprd11.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TLZP290CA0012.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::10) To MN2PR11MB4645.namprd11.prod.outlook.com
+X-ClientProxiedBy: TLZP290CA0007.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:9::7)
+ To MN2PR11MB4645.namprd11.prod.outlook.com
  (2603:10b6:208:269::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN2PR11MB4645:EE_|LV2PR11MB422163:EE_
-X-MS-Office365-Filtering-Correlation-Id: f7b4a2ac-79e1-4d51-4a3d-08df4d918f3d
+X-MS-TrafficTypeDiagnostic: MN2PR11MB4645:EE_|SJ0PR11MB5815:EE_
+X-MS-Office365-Filtering-Correlation-Id: b43c7802-2d36-4b5e-8128-08df4d91bf87
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|23010399003|1800799024|4143699003|11063799006|6133799003|5023799004|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261028144727099003|261022075727099003|261026121527099003|261021121427099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: nr/V8p+zXcOVrBxtQgqXcyIkekxuIBeM6xWIEHLgV1NNsfHAg7zjJs/nWVe5ra8lovx8nVBMfdI/qwGcVvjLOlogbNWdV08CgJl3kAR50o5b7FHxtCobVZ7fGP263guMYDAPoxf/kXs8Qj/UIbZ2CPPaHd3C0aVJJwwv2FgEaSeTB3MjOa2P90UF9cbdNXSTznhU3PTsRiGuUNCEMJ7Bg68RYhPHsdhMOvC8I+JOgbM/cYOOWUr90V5J5Tqs11c4fInlCxFd8ZVkJXTPhJZu+cOXV+xUUsiNvPHAYlZpC0OAT4OVaNwCoTilLlMHnBXpXgqNMvqC7txKNgpcQzL5zLRyZCH7uyyOStNubIUpGvFi8Oik0DpfTFcmeHUZKhRHJcfUa3F+71VuaLXieAj5WBlk/wGw7VQDBT7geWbqgKt1l/2gCRNiYFqV6SnfpI10DaA5gSytWygnSWXwJhkTj87xDQ7l6haIbS+/DqhE7/SO1tLeIeLRNW3C4yzyY3jOcL6CcT43f93pgHH0Gu4ON5wrtsQkErX63sv/yXGODMyCvezTOlScpNlYqQtwOx6WH1EjG85Kz9NEaXTR3mglbAPdUlkhUUaJNy52exQRnDoyGcR5iUgyZIKQbP2O51na
+ ARA:13230040|366016|1800799024|7416014|376014|23010399003|10067099003|56012099006|11063799006|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|261028144727099003|261102123227099003|22082099003|18002099003|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: WrFTcapuPjsKA6Cz/U50YF6LdCdhhUCRS8DxQMZFxVm4DWa07aqYiFa9RwufZgRah1AlWK0afUbGMol85VvxVc7ZMwoDVA/8thdg0T+XQceoPWa+upBzWK1PTer4ZfeBchFTmJlVoCqmrqX78lI6YTtO03v22CaurI/qr7Y6gB3ZU6BjWO3hKoqeFP3IT+RL0J0sgkh0Vo2MzpZd05x37W8QdLIwj8JyCIRw66EEySKa2da3uxytsLH7+Icw+ok/zjKDvThstLnMp01IVtCTHzjoHXBQi62PFm7pVsZHU827gyT6t5X2nMXUSuzoD1hZAv7D/zQuOnHA4QsSBXRyJYb8/8IBjaymB5PxASf6XEiykn5Cg1BRtZSUvQ64SssLR9H3PfU+OyQ7LuhocQmx2hn4sFMnhN7AZxAuX+E/wBJGp6wKQ9x2Et9so4uK52sLONCpHmm4LWg4CRY4WpCb41CHx/kqF2FDJMaCezvqLQcNkIFVVO7qkWyu7LSvtIfJLcB4H+zw8Htq64I6eDKDIpanOeNJZk0q8kKa+Q5iyKYcEEumJfJZlaR5tWoEZ6HOra/euGVFI4yMNXldeq+ZYA+qYm/t+fQXt2kFStMvhzk=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:MN2PR11MB4645.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(4143699003)(11063799006)(6133799003)(5023799004)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026121527099003)(261021121427099003)(261026140227099003);
+ SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(10067099003)(56012099006)(11063799006)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(4143699003)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UlkvVW5UVVJJWDh3aWNrbzlrNlVSeE9XQ1B0YVBEWHhtR2NGcUJ2OXVhcHR0?=
- =?utf-8?B?ZXRjUVE4LzR3OFR3STlMN0VIdGtQTTdWQXJlU2ZOOTRpQTRzb201ZXBKUVYz?=
- =?utf-8?B?TThCcG9mbDF1czQ2R1JaN3RLNlhyU0VNUFB0M0FsMGRvNWg2UzU1R0ZUVE9Q?=
- =?utf-8?B?Nmk1RjNpVS93VVZ4dHNuUmNEajJleTdnK0ZRVm5WdkdDZm1Zdm9FNFlhdGxq?=
- =?utf-8?B?OGFpVEVFZHJPRG90SHhJWlZLZ3puZnFrcHU1QW8rZlRTcHFnTCthYndRa04y?=
- =?utf-8?B?UTZRRFlrYWhabDRXWHhkOUt4aTI1R1lWZEswTWticzFnSlFBY2xGL3lwZGlD?=
- =?utf-8?B?OEZaL2NRb1BXdGZna3RoWmdlTWJXVm5BcTU3Si94NXRFZ1lpTmxES0pqZEFR?=
- =?utf-8?B?WGpIK2VDTytLN0x4Y0c1L3RWaC8yNFg0bCtuMjZRNnNpc0g4T2VqbGlzMm1V?=
- =?utf-8?B?ZlhqZ1VwLzlIQXVQMEsvRnhPWXZTaDY5NmVWZUkwR2RhakVRUC8xNWgwUSt3?=
- =?utf-8?B?REFDZHhMQjd0OFA0LzE3YWpoODh5KzByMHp4QWVDc3ozNFE5aE94OURvRmZU?=
- =?utf-8?B?WTlVTTBGYXNBNE14dEtsZGtvMXFrcEs4cHZOa1FlQXBkcXY4M2pGSmJUdW5K?=
- =?utf-8?B?UUtLelIycDlCNDJRTTEyOUU5WGlIdXNRT0hibmtiajVvRWRtaEcvb1hKVkRH?=
- =?utf-8?B?OWZOWkU0M29idEpnWFE3VFVlRlp0cTFGNy9NQUlqWW01aUwzS1h2WWoxWlNI?=
- =?utf-8?B?d1ZUQzMzQTl0THNINDhYcnNnWGpNYnF0NU5UVHZUR3FIY25OZlhsQzBnZE5a?=
- =?utf-8?B?ZFJoc3pyd1ZEc0QyOWJsdnp2bTVoUnJwbnRrektIMFJ4N2xxa2swSzZsTkNj?=
- =?utf-8?B?VkJLZjZoQjlLeFltRHc5UEtVQytCMFpsc3R3UzZmMCtQaUNRaDdhc0pNbDZs?=
- =?utf-8?B?UHljcHZ5T3JDTlVXV1FiY0JUcy90dWhzSTI0NHd4N01XNDlzWlhJalRyMWxS?=
- =?utf-8?B?N2xOakk1VlE4R1FneUFFRmFkVHRLb01hWWV1R0JnazNyanBOSnJYcU1vWXh5?=
- =?utf-8?B?NmxsN21taFJPMFgrd1NSMXZFYWpDOWhIdkRZQk5vQURTRFBVYXc1ZU5seFFY?=
- =?utf-8?B?dDNJQnhTS2FDSWZzbHJqTjRzSkhwT0VudGc2RlhpdFF1RklnVjZsajM5RG42?=
- =?utf-8?B?b0NQYmp6YWpxK2ZEckJLazlEM0d4ODF4YmhsM2xpOHlncHhxOEppazRMakVi?=
- =?utf-8?B?Q3phSWQ3QlRSb0d0bDVBMmZmRUtzUVd0cHBLdjF6UlVSU0pwTVV1MmhUZW1r?=
- =?utf-8?B?L2UvWkxLMk9aNFU2cjRnb3Q0Y1ZkcXJXcjFkekQ2dmx1TDJKOGh0N3QzcTNO?=
- =?utf-8?B?UzZLb0NkTG1rUDJ0ZGdBTzdWTzNMM0didlR4TWdBQXFxNW9sbDUvSC9OZlZP?=
- =?utf-8?B?bytRS0ZCejNtcjlZZE1oWkw5QWdNTXhIbDlXeVh6dmZvZ0FnYUdNeDlnUklE?=
- =?utf-8?B?QytmSFJBMTg2Wmw5TThSVWVkNEhsT0ZtQ2ZjczN6OHJpMCtqUStkaThpUzlP?=
- =?utf-8?B?V2orM0hnWGQ3OEdtZkNBcFhEckpuVGszTXkzWjlpbFR0dmNpbzBtWGJ2Mzl5?=
- =?utf-8?B?eG15SEluc3ZobHdSOEV0azBhUTl3clpxUklaSXFFS0RnUlJObHdOUGNtMGVV?=
- =?utf-8?B?dlFXSCszTTNIMDFoOE9WbWhjVmZURDFQZnJaUk1CZkluOHBlaDRhTWV5ejBT?=
- =?utf-8?B?QlFia3MzcCtTdFp6bmtNSERlcFV4TzJydW1wS0E4cFFWc3FOUzVJUFZNb1l4?=
- =?utf-8?B?QnNrU0JJcmZONXN2YUgxdldRR21uVnNyM2pTY2xNd1FYbGFSbzUzWFpNUDJk?=
- =?utf-8?B?Q0RneG1BUU9hTkl6ZXowWHpFRjE5MkRmSldRT05Gb0JtcHozOEdzTEU5ZnJ6?=
- =?utf-8?B?MWg5UENkVk53SnZrNTl6UERJbTl1K1d4SXdnY3hOK0c4R3JZdno1V2N5UTVx?=
- =?utf-8?B?RmhrNmo2aHJGSm0veVZoK2h2QkFkRGl0dkZ5bTV2aXY3YitCWm1qd21hbUVB?=
- =?utf-8?B?T2dHaXFxNE8zSk02TWpSWkJTV2Q0ZXZ5QmlwQlVkSEFWTHRPalN5bUViaWJM?=
- =?utf-8?B?TVFTWFB0WVpxQ0JIcjM0MGlCR3RDenlsakdyVmNFcllhMnlSVk9QQXdZU2Rt?=
- =?utf-8?B?aitJQTNGWmlqejV3NEZIck1TVnpzUHhFSUdDRWlvQ0cvTDArbnYzcktHSC9p?=
- =?utf-8?B?RkFsMzdHMlV0YXZDbGJUUU9RK1g1ZU5LMC9Jd2hEVU9vejk3VXdqNnA3YUVP?=
- =?utf-8?B?WDcvdkwyd3NNQUkvdXNXSVZoSDBUV0N5dmthVXBIZjltTU9JeDNCZz09?=
-X-Exchange-RoutingPolicyChecked: aYCjbUA6gu1c6vuhCvgMWqk1O61nR1t6dVn/gf+//UB4BImpw5lK5lsA02KjwtvPiOpCjmYEcVe/+rLBnE8tmyGF2lQYTZ56mnxZUscpv2ADIGZsH95j8waFxEePCwFmJiIl+unTTgng4msSlCTibcniQtWsaXy08TlAKJc6+kJc+PIk7ZJWXlt5aMKx9QbDRr09+O2OzhgoJkZV8sHT7tTArtWWZNOTeCkHUYDuMc/XuQNtJpnzX+EOE6+O7RiXBtRz4bhKFZcncmQZ1YzRgsqdW9ict7E5E94Iu/m7j58R0ifn8JXNKEJdbaqNLdnna7ApR/NdjWpiuP4oUSUyYg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7b4a2ac-79e1-4d51-4a3d-08df4d918f3d
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?R1BaYlVZbWFjTmVkVHJrMlF5RFRpYUtYUWJ4WHl5Z0lGRUIyOTVRUW05cjRu?=
+ =?utf-8?B?VExvWVFvL3JJa1lUUE1ya3p6alZUUk4rRFA0TDVzcE94UDg2NHkzQUxQRUpE?=
+ =?utf-8?B?VnpDWHB6TFV4NDB6QXBVVzB0Uk85Rys4bFlvbFptTnRENWg5R0lXa3VMZUdT?=
+ =?utf-8?B?N2lWU2tOcEhleHBoN2NNcWpDaG5QQXRXL1EyejgzZDlVaVdjUVRqbkkvUXpX?=
+ =?utf-8?B?Tm5pRGFUeXNFdFJUQ1F0VFVWMHNmdnQrTjMrRlMzcmlyNGYyL3hPOWlpYS84?=
+ =?utf-8?B?eTlycTJjRzZraU93cENScU9HMXkwNGlNNFZNcVJma29kNktONVNzQThKNzl6?=
+ =?utf-8?B?dmtoUVpuUzMrc1cvTTg0czF3cVh2eWlMa29YZkJDUkNrSlo2QzVhRHhIMGtQ?=
+ =?utf-8?B?NWlGVEtJZVZDcXZjWEczbmtwc2EvUWZ3MzBJZ0lMZFdoenlZdm82Q1plRjh1?=
+ =?utf-8?B?RDc5U2x1a1UxSTJDeW5QK2VLZVNuU3BtbFZRUW5QMExkczZkQy81RCtpRC9n?=
+ =?utf-8?B?ODhsbHp6OUVWSzNsSUlaZ0dkejhmK2l0eFVHNlNXT3ZjL1FETVF6dHhHVkRM?=
+ =?utf-8?B?a0xDVmtGQzFaWGcwWmU1R24zT0pNRXFvb1Z3bENPUExEc2JIb0ZST3hRdnQv?=
+ =?utf-8?B?V3RLUGc2cFBaWi9nSDBtVVdGWnRRVFlyNDdhY0YzQStvNTdWdVFKd2I2dXZv?=
+ =?utf-8?B?cWRmMVdYMk9hVEkzSlRJNVdqWjZzUWNWTm5iWXhCUGowQUhvMTVocW9Ya0tD?=
+ =?utf-8?B?NFNJTGZ0WUhYNVRZdHNMQTcyNEVlSUhqbmxmQ3FsU1dZZHF0S0kyWkpWU2VI?=
+ =?utf-8?B?S29TWFArN0lMSDMrb0xGdkRSblJudUdZSjNtVFBWYU5lK1hBRkdJUWg4V3p0?=
+ =?utf-8?B?akVsaFZtbWZOUkJEZTVnVnU3QmRVSkFkOHQzZGZKUEllQjczczdOYVh5eEd5?=
+ =?utf-8?B?akxnRitwT1BFTXFQZlJtbkRKRXVPZjZJMENwZVNYS21VL2ZuM21RWExkeXVZ?=
+ =?utf-8?B?STlOS2paWUR1VXJOQ1JIZlQzRnQycE9MS0QvN1RiVnlZNzZQRVlOalZDdkp1?=
+ =?utf-8?B?Yk0rYWFnZk9JNEJob2pGTzZmLzRKTWFQQmNULzYyck9Zb3FOQzRteTR1Uk51?=
+ =?utf-8?B?aElMdVlpN0ZqYmFlb2FmMWl0ZWYvYUxZLy83WE4zYWhxU3dSRTByYitsZ29M?=
+ =?utf-8?B?SDlNWVRjTjV0Q05HWGlYdDA0aUFCdnJhNDExZGxTOTM4Y3dtYm5lZDcvc3lI?=
+ =?utf-8?B?V1IvN2M2VWlyNE1KbXZBNFdYQmFITks5OHpkQlpBOTVTMGZ3b1VPeHI2N1N6?=
+ =?utf-8?B?aW0ycmxaOU1Oem9HK0poUGxEMjczODB3K1FxeEo3TVd1T2RwTHY1M1UzVXlT?=
+ =?utf-8?B?YUpQeVhLUjh4alFYSGFoM0hFd0k4Sk0zbjJTNm00WURKWnFpcTRueU5pOEw0?=
+ =?utf-8?B?WWhLV0VyVmxLY0l1bHdGMDkzenFoOXFWZVZQSm9PMjM2dVVqSTA2d2NRWFFo?=
+ =?utf-8?B?dVArTWE3dE1JQ0xwdnN0Qk5DZDRhWFR2eFlyQkkyQzhZdHJwaVVOS08zOFRy?=
+ =?utf-8?B?cGRqaVRhUHozWWVsSStuK3hIamEzVThGamRFYzVxeUx6M3RJSVJRa09VRkk1?=
+ =?utf-8?B?T3o2MFJ5c0t5NnI2TnUrbkhpVjA2UE9YSE1kRTdXVjZ5bVpMQ1dCYk90Y0xW?=
+ =?utf-8?B?ZjRNajVsZHBJWGRVRFNJV2xZdE0yOW5kUUpBbkhTSEV3dkxkMkVyaW5uWGtU?=
+ =?utf-8?B?NDh2YzhrejdnZ2YreE42cStiQmEzWjZQN1hWVitkZXV3OTFhbERENkZnK1pz?=
+ =?utf-8?B?aVp4aVZ0bW1TOHR2OTVTSm9ZMzdYT1dxL1BNWUFKbHlkMVppMjkwcE43SVdl?=
+ =?utf-8?B?QnhRSG1vbTMvMC9QMzR2L0xOczZTK3laNTMwaEMyVlpUWGVUUlFDS3pVOUNC?=
+ =?utf-8?B?a2NxR3RJVkR3YUk0WDYzbzJ0SS9wMU56UUpCY1ZnRCsyVmk0bkl1RFlUMXo4?=
+ =?utf-8?B?bnB6bURCTnE4ZUgvcEswbkI4blFQRlN5T2NkczdhY3M5ZmRnMGEzTHhBU1d3?=
+ =?utf-8?B?RzA3WUg2Qmg0TGN5QTBYRGlPTFBucmJQeWRoNkY3TEw3Z0xCYXdhSUJaNzYx?=
+ =?utf-8?B?czVSUkhFbXpnSDNXMU5Mak94NUZ6M1NXUlVRb3F6dllwanZPa2paNjZsZ2c1?=
+ =?utf-8?B?cUhzUDRxalZSRWc4YURsTEV2aEFzZ3ZnS3UyRnptdWZmODQxeUF1eFo5YVh1?=
+ =?utf-8?B?NHNscTF2Q3VoaFU4Uy90LzRGaVN1YXpZM2tpSnFjbENQVFdpTStVbnhIY1B4?=
+ =?utf-8?B?eWFYZnhHVmllZU1XUXRmK3NsdmNjVytZUDgySzk4SDFDYm02eVJNdz09?=
+X-Exchange-RoutingPolicyChecked: MYTGFfCwWR9s/prERydHMSWsjt26rqDGdpKaaLPXEIn7DmtO8bzuD4WTZImTGMar69SX7ua4Ny6MfTXbiEsJz2Qd45F/17SkRA4bXLvnhvcrRShWhIue/PyqUppaUB2K8vnvcMrX407u3UqS8V5MroU9p66QVNjx5ms0YyncWX/3kpG3Dcm5szmoLu5kVhDpGAQlkpN1knqD+NnpcfgB6Av8zPj9RuyTwSq4pPKJhmJTy6YVoAIMLpMuE//KpbytKhVZ8N6HunatiCkcLAtfVCQqL+NxGXd2qUjzVgjODmPwoqREa8fhVtFXGnqqX4VVXSz/F0mTEjMoN2EgCRYCWA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: b43c7802-2d36-4b5e-8128-08df4d91bf87
 X-MS-Exchange-CrossTenant-AuthSource: MN2PR11MB4645.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 20:52:47.9539 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 20:54:09.0066 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CU3+aGhMauMMq5/WO+Ml88zGvtgWvQYSwQnxgcITqAalx5ruPUFXrbf6tiF1P2Y93fWKVwU7rkGMIB5J1ZY2K3B07QXmlb2AEmCtjvsNR8U=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR11MB422163
+X-MS-Exchange-CrossTenant-UserPrincipalName: vaqvN7TazSUNGJbmpekhQXQ953PDQ6DqkUrIsp7VmJ48q/+RxGYJupXfo7iZZ9Lx8GOgntFNsp1fCMRCe54yVZ5KX33l20xt8skd9qkC4Bc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB5815
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -248,110 +256,90 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_NONE,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 18/11/2026 16:01, Simon Horman wrote:
-> On Tue, Nov 10, 2026 at 02:20:51PM +0800, Li Yifan wrote:
->> After a PTM dialog, I225/I226 can send a PTM Request at the next device
->> reset through the RST bit of the device-specific CTRL register
->> (CTRL.RST). The device sends it even when the PTM Enable bit in its PTM
->> Capability is clear. This is a hardware defect: a PTM Requester is
->> permitted to request PTM Master Time only when PTM is enabled (PCIe
->> r7.1 sec 6.21.3.1). The EN bit of the device-specific PTM_CTRL register
->> is also clear at that time, so the driver has no control that stops
->> the request.
->>
->> The request is harmless while the upstream port has PTM enabled. Since
->> commit e1092d5e15e6 ("PCI/PTM: Do not enable PTM automatically for Root
->> and Switch Upstream Ports"), pci_disable_ptm() also disables PTM on the
->> upstream port when the last user goes away. igc_remove() calls
->> pci_disable_ptm() before unregister_netdev(). If the interface is up,
->> unregister_netdev() then resets the device through igc_close() ->
->> igc_down() -> igc_reset(). The upstream port now handles the PTM
->> Request as an Unsupported Request, as the spec requires (sec 6.21.3).
->> On an Intel Nova Lake-S system with an I226-LM, this triggers DPC on
->> "modprobe -r igc". Recovery fails because the driver is unbinding, and
->> the next probe fails:
->>
->>    pcieport 0000:80:1d.0: DPC: containment event, status:0x1f01: unmasked uncorrectable error detected
->>    pcieport 0000:80:1d.0:    [20] UnsupReq               (First)
->>    pcieport 0000:80:1d.0: AER:   TLP Header: 0x34000000 0x81000052 0x00000000 0x00000000
->>
->> Message code 0x52 in the TLP header is a PTM Request from 81:00.0.
->>
->> Call pci_disable_ptm() after the last reset of the device, so that the
->> upstream port still has PTM enabled and responds to the request. If the
->> interface is down, unregister_netdev() does not reset the device, so
->> reset it explicitly. Skip this reset if error recovery is in progress
->> or has failed, as igc_down() does before igc_reset().
->>
->> Tests on an I226-LM show that this reset also clears the state: the
->> device sends the request only at the first CTRL.RST after a PTM dialog,
->> so a later reset sends nothing unless a new dialog runs.
->>
->> No new dialog runs after this reset. The PCIe spec makes the mechanism
->> that starts a PTM dialog implementation specific (sec 6.21.3.1), so a
->> device can start dialogs at any time while PTM is enabled. I225/I226
->> start a dialog only when PTM_CTRL.EN is set and the driver sets the
->> TRIG bit in PTM_CTRL (the "PTM trigger mode" in commit 8e404ad95d2c
->> ("igc: fix PTM cycle trigger logic")), or in an automatic cycle mode
->> that igc does not use. The request at CTRL.RST is the only exception
->> that we know of. igc sets EN and TRIG only in the PTP code, and
->> igc_ptp_stop() runs before the reset:
->>
->>    - igc_ptp_suspend() -> igc_ptm_stop() clears PTM_CTRL.EN.
->>    - ptp_clock_unregister() removes the PHC and waits for the
->>      igc_ptp_getcrosststamp() calls in progress, so no new TRIG comes.
->>    - IGC_PTP_ENABLED is cleared, so igc_ptp_reset() returns early in the
->>      reset path and does not set EN or TRIG again.
->>
->> pci_clear_master() stays where it is, so PTM Enable is now cleared
->> after bus mastering is disabled. This keeps what commit c080fe262f9e
->> ("igc: Fix possible system crash when loading module") needs: the
->> device starts no PTM dialog while bus mastering is disabled, because
->> PTM_CTRL.EN is already clear.
->>
->> Fixes: e1092d5e15e6 ("PCI/PTM: Do not enable PTM automatically for Root and Switch Upstream Ports")
->> Suggested-by: Mika Westerberg <mika.westerberg@linux.intel.com>
->> Co-developed-by: Li Lili <lili.li@intel.com>
->> Signed-off-by: Li Lili <lili.li@intel.com>
->> Signed-off-by: Li Yifan <yifan2.li@intel.com>
->> Tested-by: Wang Jie <jie.wang@intel.com>
->> ---
->> v2:
->> - Call CTRL the device-specific CTRL register. Describe the defect as a
->>    PTM Request with PTM Enable clear, and remove Bus Master Enable from
->>    the description of the defect (Bjorn).
->> - Leave pci_clear_master() where it is and move only pci_disable_ptm()
->>    (Bjorn). Retested this order on the I226-LM (v7.2.7 with the same
->>    change): reload x20 with the
->>    interface up; unload with the interface down or never up, then a
->>    manual CTRL.RST (no PTM Request); S3 and s2idle; unbind/bind;
->>    remove/rescan; runtime suspend; reload in parallel with S3 for 10
->>    minutes. No DPC.
->> - Explain why no new PTM dialog starts after the reset, and that
->>    starting dialogs only on TRIG is device-specific (Bjorn).
->> - Add PCIe r7.1 references for the defect, the Unsupported Request at
->>    the upstream port, and the dialog trigger.
->> - Keep only the pci_channel_offline() check before the reset (Bjorn).
->> - Drop the pcie_ptm_enabled() check before pci_disable_ptm(). The PCI
->>    core fix [1] (applied to pci/ptm for v7.5) handles a failed
->>    pci_enable_ptm() for all drivers. Without [1], this is the same as
->>    the current code, which also calls pci_disable_ptm() without a check.
->> - No erratum covers the PTM Request at CTRL.RST yet. I reported it to
->>    the I225/I226 hardware team and waiting update now. I
->>
->> [1] https://lore.kernel.org/r/20261104121457.2108515-1-yifan2.li@intel.com
->>
->> v1: https://lore.kernel.org/r/20261031021928.1714612-1-yifan2.li@intel.com
+On 28/10/2026 20:31, Loktionov, Aleksandr wrote:
 > 
-> Reviewed-by: Simon Horman <horms@kernel.org>
+> 
+>> -----Original Message-----
+>> From: Paul Moses <p@1g4.org>
+>> Sent: Wednesday, October 28, 2026 9:50 AM
+>> To: intel-wired-lan@lists.osuosl.org
+>> Cc: netdev@vger.kernel.org; Nguyen, Anthony L
+>> <anthony.l.nguyen@intel.com>; Kitszel, Przemyslaw
+>> <przemyslaw.kitszel@intel.com>; andrew+netdev@lunn.ch;
+>> davem@davemloft.net; edumazet@kernel.org; kuba@kernel.org;
+>> pabeni@redhat.com; ast@kernel.org; daniel@iogearbox.net;
+>> hawk@kernel.org; john.fastabend@gmail.com; sdf@fomichev.me; Fijalkowski,
+>> Maciej <maciej.fijalkowski@intel.com>; andre.guedes@intel.com;
+>> jithu.joseph@intel.com; vedang.patel@intel.com; linux-
+>> kernel@vger.kernel.org; bpf@vger.kernel.org; stable@vger.kernel.org
+>> Subject: [PATCH net v2] igc: return XSK frame copies on XDP_TX failure
+>>
+>> Converting an XSK buffer to an XDP frame allocates a page and returns
+>> the original buffer to its pool. If the TX ring is full or DMA mapping
+>> fails, igc_xdp_xmit_back() returns an error without freeing the copy.
+>> The RX cleaner cannot release it, so the page leaks.
+>>
+>> Return the copied frame on TX failure. Use the RX memory type so native
+>> frames remain RX-owned on failure.
+>>
+>> Fixes: fc9df2a0b520 ("igc: Enable RX via AF_XDP zero-copy")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Paul Moses <p@1g4.org>
+>> Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+>> ---
+>> v1..v2
+>> - Sort declarations
+>> - Update the description to match the initialization order
+>>
+>> v1: https://lore.kernel.org/all/20261023141317.3904442-1-p@1g4.org/
+>>
+>> v1 testing:
+>> Tested on Intel I225-V with baseline and patched kernels. Physical
+>> pause-frame backpressure caused 46 leaked copies on the baseline.
+>> With the fix, all 72 rejected copies were returned once and freed, and
+>> all 192 copies were accounted for.
+>>
+>>   drivers/net/ethernet/intel/igc/igc_main.c | 5 +++++
+>>   1 file changed, 5 insertions(+)
+>>
+>> diff --git a/drivers/net/ethernet/intel/igc/igc_main.c
+>> b/drivers/net/ethernet/intel/igc/igc_main.c
+>> index 1fb5f3cbe..d10dfbdb1 100644
+>> --- a/drivers/net/ethernet/intel/igc/igc_main.c
+>> +++ b/drivers/net/ethernet/intel/igc/igc_main.c
+>> @@ -2488,6 +2488,7 @@ struct igc_ring *igc_get_tx_ring(struct
+>> igc_adapter *adapter, int cpu)  static int igc_xdp_xmit_back(struct
+>> igc_adapter *adapter, struct xdp_buff *xdp)  {
+>>   	struct xdp_frame *xdpf = xdp_convert_buff_to_frame(xdp);
+>> +	enum xdp_mem_type mem_type = xdp->rxq->mem.type;
+>>   	int cpu = smp_processor_id();
+>>   	struct netdev_queue *nq;
+>>   	struct igc_ring *ring;
+>> @@ -2504,6 +2505,10 @@ static int igc_xdp_xmit_back(struct igc_adapter
+>> *adapter, struct xdp_buff *xdp)
+>>   	txq_trans_cond_update(nq);
+>>   	res = igc_xdp_init_tx_descriptor(ring, xdpf);
+>>   	__netif_tx_unlock(nq);
+>> +
+>> +	if (res && mem_type == MEM_TYPE_XSK_BUFF_POOL)
+>> +		xdp_return_frame(xdpf);
+>> +
+>>   	return res;
+>>   }
+>>
+>> --
+>> 2.56.GIT
+>>
+> 
+> Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Tested-by: Moriya Kadosh <moriyax.kadosh@intel.com>
