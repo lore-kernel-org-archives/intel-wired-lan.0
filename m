@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1837F606A320
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 30 Nov 2026 11:58:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2A6606A327
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 30 Nov 2026 12:04:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=mMqBtmzX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEePQfYQ
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=jYmJfiCK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R91Gtvyp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E4FE8606DB;
-	Mon, 30 Nov 2026 11:58:11 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 17DCE405B6;
+	Mon, 30 Nov 2026 12:04:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id N0vUkDP-RwoF; Mon, 30 Nov 2026 11:58:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 54F12606E5
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796039891;
-	b=exFLPiJyjsC9rO+tpnX4+li5xzTQ6ZW91q1RBnDxLXPplOZsRL6cNXMjR7s4DH7rNkts
-	 AGWCg1Zw/z1WIF21+vNxI0HPWSNyKKPvJEk04m1HkhYiy0C2vgs/7QrJw02lFlz3tE3am
-	 H7TFfUs5/up1cT4Kdkbo2QdVIDLz3Yf+parJI46PkR1aYUleHcAqfMlaAhmOJcUTjVq1w
-	 biwg9zO46t29RrWuid4q2kh1fblbgkj3R/is+clYoKElkya81SyGrIe+xr2bjt5w2f46w
-	 suKcHL9tmY3az8osm3+PZ6s5SkSQhFxDuxK29Th5CDBFylsHo6O8Jw1GTpiBTcG8tUw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id G3v46dijI4px; Mon, 30 Nov 2026 12:04:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4F1D7405E7
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796040277;
+	b=eyH3TNWHm7j3vUZt9QlXUMWsIC/shIZSmXTQuZ+rUsAPKQ19kS/yEGpye23SRuiN1Gdd
+	 HbZ3m1FpbY8M5YyM52xyaK3/VbBbkmri5otGpg1J4c4YuAktaZBcCr+WM+Yy5ToDnhZqB
+	 c+Wm79QyoAJzrKQTu1kEGB/ObRN4pCtncKtHtRvEN5uuqk3tPVyzH3fzGOrdUD8+N8U8u
+	 Nn2wB6hDHcRe+m8aVvGmu7GqSgA2Xyo0MOXxXeANbFNl+ftPDJZiHHSt/71caayMEFcEy
+	 ZnhPD93puOeVrxfkkCFJ4RBu+5y+ZnC7oFX1f/hOfdseyOEpsvLelLI46NmIybI473w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796039891;
+	c=relaxed/relaxed; t=1796040277;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,42 +31,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=YOTBarLJXs6OqJiPEFGsJVGvFiGvOf115rh0mcUxoJk=;
-	b=d87C8p3fQsbkUX6ZZe4/K7XWVdVeJpZiKFbrEUDJV85P9Vny1/xAFW5lMvxwlxWwY4tr
-	 OCVWHGyVpdnBWXmzgGalgrqkxvapD+YhR0xQyDqgPHGJTFef9IBmyTnsLpZURgo51XmG1
-	 rgGfjPo9BuuLPw/MBVLEMGZEa7KWI0DI08kZone+XxSKlDjbNLePDUSCE55Gi4bJCwR7C
-	 dzitl8Gx6LQNEA31ifnW9XuI4ZcrOIJ1ojXXatMEQHavVAOsXpE0o1HdmFcf4fpJSX0qu
-	 ZF8VxMS/V3n5B5Le6rlZOQT+K4tNOhO+dtP3Owlvg95SNLjJAq8WFFAXDGal5ohCtMQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=DzbqwW4JXJW3AAdWGxmBbmR4xHld/NFae+5WqSDMoF4=;
+	b=e6t6v1NVhH5PbouJb8eiWrRxvBB93If8VqV5TF5JDE/7DbqeM7/OS2ifJO+aQvA2zG93
+	 KinJ+gLxqt6nKgc8m0l4dutckd7L6e6pjymetjsVjZ+47G2CZju9XVD1UciA/m6BOleV8
+	 Dm6m5JzdVDbM0iOjQzUC/DQp/RgaW2pfIEiYic3bgglscVbxr8IDuczDhyfN96f/lXnex
+	 5dyGQ4u4bcniWFbaogSgZjtSop1l5YpQHsNYETAB63AftyEX0PGl3moopnrclOGewTaDs
+	 wCCcyNuVU8G/7U6OoYneqEId4Wegb8QYIEjmKpgoaKGZGl6kC7ueEzu8zkmoCob99Hg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796039891;
-	bh=YOTBarLJXs6OqJiPEFGsJVGvFiGvOf115rh0mcUxoJk=;
+	s=default; t=1796040277;
+	bh=DzbqwW4JXJW3AAdWGxmBbmR4xHld/NFae+5WqSDMoF4=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=mMqBtmzXu9y6DIUpjp2o9/hy/e2f/PYjZGkU1El9qxO6QUhwx37tbKEf4ZC1nZuwy
-	 nI2EkNwR1C2XuOWGlnRCJVJ7MALrXSLBe46Y6z2iG8xKhQfWwkaFztlZaG1AGBuMj4
-	 dqA2VWj256xYX4KfUyaDOb6qjmxT0KZ2waOIs/GcO08RM75XgQChHqlVGNFAxTovip
-	 CwbQUuH3SKpNuDpOKX9WmLj/6DbJk+tt7nONOA1ZQtDdRHpsZu3V2KTuCAxopSuRsM
-	 R0QYeSdR1xsgV2bnv734OJ2KeMjg8ioQjaNOAfA3WovDhNWxXMiwY3h9/uY69vvsIF
-	 KIAlEUIHjze9A==
+	b=jYmJfiCK8X0iTaf4FEDNWs9pcAORyDMxmUb+evy4HHO5F3aRDJRw+mG2+J7fQu1LA
+	 EevmcCRpPSq964HlQeyVTKfWUYeqx2VANc3lb+AUqAi4Q+I7kWUWo2A04qKXbnKpr+
+	 KILLSFV/7ve9UQyU1N7VdkNd67/jw8R2/1uyVZxoBOMh8+1vHwjHFgy3v7/fMWnoDt
+	 FsSj8S1vsjswxec219erUmoggMIo6db0qQ0H4BPORWmN5j9g1G5HHRtUiu3tifLxOf
+	 xc7wHuRdRvzAITaV3PABd/WG9qfJTdDgG8GjmaK8DlgvwpEzLc4ZaiAft8Wz0wUKVn
+	 3onQyYBJH/8wg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 54F12606E5;
-	Mon, 30 Nov 2026 11:58:11 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4F1D7405E7;
+	Mon, 30 Nov 2026 12:04:37 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id BF80826D
- for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 11:58:09 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 1DFA4712
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 12:04:36 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id A5E3680A53
- for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 11:58:09 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 03A32809B0
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 12:04:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zzyEB6MLUGno for <intel-wired-lan@lists.osuosl.org>;
- Mon, 30 Nov 2026 11:58:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org F238480A4A
+ id 80MuAowMmVJe for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 30 Nov 2026 12:04:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 129B880981
 Authentication-Results: smtp1.osuosl.org; arc=none
  smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -74,28 +74,28 @@ Received-SPF: Pass (mailfrom) identity=mailfrom;
  envelope-from=bjorn@kernel.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=gEePQfYQ
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=R91Gtvyp
 Received: from sea.source.kernel.org (sea.source.kernel.org
  [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id F238480A4A
- for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 11:58:08 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 129B880981
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 12:04:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4995D40822;
- Mon, 30 Nov 2026 11:58:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B361F00898;
- Mon, 30 Nov 2026 11:58:07 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1BB2A437E8;
+ Mon, 30 Nov 2026 12:04:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2913D1F0089C;
+ Mon, 30 Nov 2026 12:04:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796039888;
- bh=YOTBarLJXs6OqJiPEFGsJVGvFiGvOf115rh0mcUxoJk=;
+ s=k20260515; t=1796040273;
+ bh=DzbqwW4JXJW3AAdWGxmBbmR4xHld/NFae+5WqSDMoF4=;
  h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=gEePQfYQKVM9h0jkgj7FK7RL2gRQdp51V9h6HRAV6Atmy3Gw6E7DHSz0rRxvqifR7
- ynWBV8HhrpNCzLPKQN1O8x7v8WDK5BHweQ1P6W/cE4P5SJ1F0LaIETIrONIDoPFuZe
- HZLhRT0aoUXvwu4v60XSLKa1x4YEL8hd2R4x4GyhEaxDTYnfmHEWiZialg3US66ZtU
- gIzCRpl1GIhc+QT8Or8ud1GtUh/QJlsZIvR0/MaBwKrbYqts1EREq1JCHDrVcQsEM1
- ykPXXgu/DtWw9qRYKdK4uzHEkP5E24+B92MUhaSvbyCFBmtnAr+ZAL4GmO6enYr4NB
- y7GKJ5Km6OpqQ==
+ b=R91Gtvypq+UpGo+AzsFgfRQSfMmfPpmHh+jCEuRkjdXN93YoBRYQKjHkpmvf2PBzL
+ Ww+LJ1+BVn6nY1mlCunYFV0eps1KdFGGBIX9DhUIIAnQyZWNe+jw4aUeDehLcOQPQO
+ OTtBV2HHecA+zPS391RpazlJg4rnx/m3WiKdf2Ut5zw30eIEdKiVXAE2Ne4OUaweUM
+ GALUuRBjpdaDvspahz0U9eAnEb212U77sIoj413EDpNa39SlNLIJSaLD6PyQmZ68DA
+ PrTq+wV5xpvjsH/yp2OLHiY+FxAJ7tVusa3MutcFMud7FC1T8eNwmOkusYEoUhWHLS
+ Z+oRvIvk2aKuQ==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
@@ -112,12 +112,13 @@ Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
  kerneljasonxing@gmail.com, bastien.curutchet@bootlin.com,
  colin.i.king@gmail.com, intel-wired-lan@lists.osuosl.org,
  linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 1/3] libeth: xsk: Count each XDP_TX buffer on its own
-In-Reply-To: <179587888871.3135.18266598324203799547@kernel.org>
-References: <20261127142131.3527737-2-bjorn@kernel.org>
- <179587888871.3135.18266598324203799547@kernel.org>
-Date: Mon, 30 Nov 2026 12:58:05 +0100
-Message-ID: <87cxrm1qgi.fsf@all.your.base.are.belong.to.us>
+Subject: Re: [PATCH net 2/3] xsk: Keep the shared info of zero-copy buffers
+ in kernel memory
+In-Reply-To: <179587889144.3135.7516970201926139253@kernel.org>
+References: <20261127142131.3527737-3-bjorn@kernel.org>
+ <179587889144.3135.7516970201926139253@kernel.org>
+Date: Mon, 30 Nov 2026 13:04:30 +0100
+Message-ID: <874icy1q5t.fsf@all.your.base.are.belong.to.us>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -142,55 +143,82 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 netdev-bot+sashiko@kernel.org writes:
 
 > [Severity: Low]
-> The enum doc is updated here. Should the struct libeth_sqe kernel-doc in
-> the same file be updated as well? It still describes per-frame values:
-
-Will fix.
-
-> [Severity: High]
-> Does this decrement move the in-flight count the right way once idpf
-> applies it?
+> This isn't a bug, but bpf_xdp_adjust_tail() in net/core/filter.c still has
+> this comment above its linear grow check:
 
 [...]
 
-> Should libeth accumulate a positive count here (cp->xdp_tx++, and
-> cp->xdp_tx +=3D sqe->nr_frags above)? Or should idpf add cp.xdp_tx
-> instead of subtracting it?
+> Should that comment be updated as well?
 
-Correct, but it is older than this patch. Since 26ce8eb0bb7d ("libeth:
-xdp: add XDPSQE completion helpers") libeth counts completed buffers
-down from zero and idpf subtracts the result, so xdp_tx only grows. This
-patch keeps that convention. It is not related to the shared info, so
-that's a separate series.
+Yes, will fix.
+
+> [Severity: Critical]
+> Can this overflow the skb_shared_info of the skb built by
+> xdp_build_skb_from_zc() in net/core/xdp.c?
+
+[...]
+
+> Should truesize be sized from (data_end - data_hard_start) +
+> SKB_DATA_ALIGN(sizeof(struct skb_shared_info)), or should the copy be
+> bounded some other way?
+
+You're right. It already happens for single-buffer pools, which give the
+device the whole chunk (Cl=C3=A9ment reported that case earlier [1]), and
+this patch extends it to multi-buffer pools and to tail growth. I'll add
+the apatch in front that sizes the skb head from the data, as you
+suggest, and gives a head that does not fit a page its own allocation.
+
+[1] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.co=
+m/
+
+> [Severity: High]
+> A related question: can the LARGEST_ALIGN(len) copy in
+> xdp_build_skb_from_zc() now read past the end of the UMEM chunk?
+
+Ya. The same new patch copies the exact length, for the head and the
+fragments. The new patch fixes those.
 
 > [Severity: Low]
-> This isn't a bug introduced by this patch, but the kernel-doc for
-> struct libeth_cq_pp in include/net/libeth/tx.h says:
->
->  * @xdp_tx: number of XDP-not-XSk frames processed
->
-> __libeth_xdp_complete_tx() actually counts buffers, and that includes
-> XSk XDP_TX buffers. The old code already counted LIBETH_SQE_XSK_TX
-> here. Could the wording be fixed while this code is being changed?
-
-Ya, but with the separate fix above.
-
-> [Severity: High]
-> This is a pre-existing issue and was not introduced by this patch. It
-> is in the same XSk XDP_TX path: does libeth_xsk_tx_queue_bulk() in this
-> file handle a flush failure in the middle of a frame correctly?
+> This isn't a bug, but struct xsk_buff_pool documents this section as
+> "Members only used in the control path first.". The data path members
+> start at the cacheline aligned fq.
 
 [...]
 
-> This goes back to b3ad8450b4dc, and 90e5d84086d9 only covered the
-> success exit. Would it help to free the popped frag (or put it back) on
-> this error path, and handle the head's frags flag consistently?
+> Would it fit better with the data path members?
 
-This one is real too. It only happens when the XDP queue has no free
-descriptor at all, and then the popped frag leaks, the frags after it
-stay on the pool's list, and the head keeps its frags flag. It is not
-related to the shared info, so separate fix on its own instead of
-growing this series.
+I'd keep it next to xskb_list, which tracks the same packet and is also
+used on the data path.
+
+> [Severity: Medium]
+> Does the shared info flag really stay for virtio_net in zero-copy
+> mode?
+
+[...]
+
+> Should xp_alloc() and xsk_buff_set_size() set XDP_FLAGS_SINFO_EXT
+> instead of only keeping it? xp_alloc_batch() would need the same
+> treatment, since virtio_net allocates through it. Alternatively,
+> should buf_to_xdp() clear only XDP_FLAGS_HAS_FRAGS?
+
+Good point. In the next version every buffer gets the flag when the pool
+is created, and set again.
+
+> [Severity: Medium]
+> Is there a window here where a head already has XDP_FLAGS_SINFO_EXT and
+> the new rxq, but rxq->ext_sinfo is still NULL?
+
+[...]
+
+> Would storing rxq->ext_sinfo before publishing rxq on the heads, with
+> release/acquire or WRITE_ONCE() ordering, close this window? Requiring a
+> quiesced datapath here would also work.
+
+Yup. As the flag is set at creation, xp_set_rxq_info() no longer touches
+the flags. I'll fence the stores rxq->ext_sinfo in the next version.
+Switching the queue under a running NAPI is older than this series.
+
+pw-bot: cr
 
 
 Bj=C3=B6rn
