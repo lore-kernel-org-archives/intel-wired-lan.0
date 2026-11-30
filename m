@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E41606A31C
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 30 Nov 2026 12:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267CC606A31C
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 30 Nov 2026 12:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=CAVroF2s;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2piCtSU
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=3eRcuMwi;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKpGjVPl
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7765240649;
-	Mon, 30 Nov 2026 12:38:03 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0442B80DA7;
+	Mon, 30 Nov 2026 12:38:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id a9YQFdejbLzR; Mon, 30 Nov 2026 12:38:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 83CDF40655
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796042282;
-	b=PefSZQRsKbzrsXVwTbxzvvcqWIJINMovIHjUBR4PW5fP359cK96kL4sIFoV0ab55kdLS
-	 wkcusmlruADXQd60iVBVMOxZdXDYY0VIcWtdVkESEcchJeiPJm+UJ181Sp72hZbnH/CL3
-	 nV4rcWYs3yPOLlKrQWjyuJtpXmUEvfoK+b7fnwWTmld5TGYtNEMTb1TFyxj+xTAFCn8Mv
-	 1c2OYdZ4Hx6KCXBa7O1hStZ2ky3/rTYC+eWKKu86P11VU2lqa+wEUO/QgXE5Qwnq6zc41
-	 93m786Vz5xZq0wB0SNZl7q3viR0iocHIoyd8eLw2ZXo4wjxEFL6h0TDO9JNdJTrtA/g==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 75SQE7a5cjKx; Mon, 30 Nov 2026 12:38:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 54CA280DA1
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796042288;
+	b=mVlV7p//kmqGLqkNki2RQdqbxidaRxmB45F1IzbfbR86Cu53PjKnN3NKzn9UVrifythv
+	 6awZx70rSnhkfYhwcPTjj0HsS3dLo7NbDp+AgT9ZieTV8K1xm3NX5jwVvKngDmQcRtmMn
+	 dBegHPLpUEbXn63387CzgiO/WQPeBq7HZvPIgjWesGmEtsVRX5ZPljCRUgdpREH/QiG65
+	 HDVLZ/BzMrwmS96E02uySr5dFSbIdE1EV44Yim5FVJYkjQkSrKhgigA5NFZgvSaGbAITT
+	 gunhFwRTMRR/E2up9yeVPgY6zeq43yNETH5V1vP6OCIVfznnP5FyWynT9CJrE60heRA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796042282;
+	c=relaxed/relaxed; t=1796042288;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,70 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=NDz/XFLS7is7xTvXkt8FpdsgSqL0b4z/Pc+pKdjj6sA=;
-	b=maLIWHuUXuifowCqcWoDu1uRr7IEgHIEn37tDRZNEBkpjppy3FZ3UoR84eR2YxhNiiAj
-	 wlYRKZzpY4SJkqJxqG2YOikIVjCK1S22Uvrqda0rds/Op/Nl/saS/+Ay2ohH7+k9UCMbO
-	 jjiRmMxemzRNWdL90RAPyeZFw19OCvfxy9H0Qw98eLHlZh4UsUUip157r3sB9Sc+iRbPx
-	 iZcpdiX8NgAssyKqeBRmWMtiABJM87OgclMdcOKL/GIfv8FKgBmoOecBfpnhXiCtNMTXU
-	 EnmG2huYL/7YW7ZCUobuCQbF56D1MalWyDE91lkIxWgwxP6VWIrVpfYfaqz4oEpPMgw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=tvgy8f9Egaag+DNrNfmB5tL4azrblj/kK4sZMVVyIms=;
+	b=sufphH+EGMuKIqEX4pExcf5vfUk7gsJgkFdkvcwww0Ghk08QjjPpEe2GTl7XkJiQxGxt
+	 KNv4YDXYyQuhIvHI1dA6ck6WO9etvVpUJxDw4bOEAbxsoacEejJ2TBBFCFYOG7bg7tnH+
+	 tEsV7MDsBqOoVIkHR9JEOM+8Gm1jkM3rO2wMsqyGmn97ZLeI66bbdvOqMq639tOGkdVPV
+	 MV5lCm83spKHjvjKpBnz3QhW4J4SjsgBqQd0lWfZaIan2Wd2tHKLIN3/gwS4VD1k3m0Ft
+	 lKgXJ2P+qybMBD5IKjUNMgwd4GwB5zfP9IcW/bejIei5WWk41DQILd66FCYk0RLGrPw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796042282;
-	bh=NDz/XFLS7is7xTvXkt8FpdsgSqL0b4z/Pc+pKdjj6sA=;
+	s=default; t=1796042288;
+	bh=tvgy8f9Egaag+DNrNfmB5tL4azrblj/kK4sZMVVyIms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=CAVroF2syvFloCQv2Ns87n+QtyUdDt6gE8b1jW4/Mh8wVtvkt8Yqgpuz8UdXveuzn
-	 LXGxXhuUj5n+AvOmzhbVka3nX4tPDPwMqPDLuz3i/rorLhhb9EXvXd9gcKgUMkisLW
-	 BLysdciRcVLPnBmUvkLL7fq3g+PEsCgj90IJAM43fPF4HFclmkHZltiwlUAveNsSPu
-	 sv/fNqqm9k1cE+LXZeeTrmOfqZ8N7xmzYHoXITclIVzRSAfU6tFxt9IwxRNEWfbuHb
-	 PLlLBzpzNTjhW8emDo2EUQSYBviEKZuhBlUNZHDa8hupYAyBIkywxW20KSacPBjJhj
-	 ExCAQdY4xxKTg==
+	b=3eRcuMwiAFa2VUC5c4jKzX667DXCANYLVOrhx9VYWbD9XwUFPwMrpZM4Ep2nUuCym
+	 FQiUPPT8bFgQNw0bsYO+Nbr85nSwFnmCaQRFoG0f8PGbY0A1GZZFCVqiRDMCrn6OLe
+	 0qkVm7+1upC2CtJNR3eQl97xJCv4YSjcDAfsiIlLxEBfXAPz9w5qXJZtSUSbYwICHO
+	 YZ+pmmQceNv6PUrr3rGxugbfTTsETgz1ulZbjGWzs04Glbm90pSqB5wV9Qdbzc5ZGy
+	 sFaTvO+kebx0XTGp9EysoEj4lMumaLILC/BT84bmWS3t9r8y84Zy4Fs3fBRlHbGesg
+	 NEGYKqsGiaV2g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 83CDF40655;
-	Mon, 30 Nov 2026 12:38:02 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 76D5049D
- for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 12:38:00 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 54CA280DA1;
+	Mon, 30 Nov 2026 12:38:08 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 639EBD1
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 12:38:06 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 5D728401E0
- for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 12:38:00 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 5545F60708
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 12:38:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jRffrJiCw0B8 for <intel-wired-lan@lists.osuosl.org>;
- Mon, 30 Nov 2026 12:37:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 5173840180
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=bjorn@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id iU1RnFW31LFM for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 30 Nov 2026 12:38:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8D642605E4
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=bjorn@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=d2piCtSU
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 5173840180
- for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 12:37:58 +0000 (UTC)
+ header.s=k20260515 header.b=IKpGjVPl
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 8D642605E4
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 12:38:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 93F0940E0A;
+ by sea.source.kernel.org (Postfix) with ESMTP id C218742A87;
+ Mon, 30 Nov 2026 12:38:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E347E1F00925;
  Mon, 30 Nov 2026 12:37:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76FA31F00897;
- Mon, 30 Nov 2026 12:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796042278;
- bh=NDz/XFLS7is7xTvXkt8FpdsgSqL0b4z/Pc+pKdjj6sA=;
+ s=k20260515; t=1796042284;
+ bh=tvgy8f9Egaag+DNrNfmB5tL4azrblj/kK4sZMVVyIms=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=d2piCtSUUZPpJhYFnQb6XRuxjZApf1IgfAfBT1Uk51y9yLXOADNRi9WVS7GqHVRts
- Fr8jRn4QjclE5ymY11ymNEug8+gpZSZjujd4AzLs+g4dKQ0NfIjiUx7JnEalRWnpo+
- 1EVJLEce/SLGLaqZecnS/1dvU1JHARDvMv+wbWDVyhD3ndJC0AvvPyRdBp+u6CV9Lj
- JeqsvlIZVLr7YejMvEKdpLf68OdFoBDWHwkZi9kmJ6mperDwtEFw71wwiAQcqIgxp0
- zDcsc8c89wrBzxQ7ckOX5kOAqgV+UX0DfVK1vucCbE5s1neWr1RNisFqF8bfvmW0uy
- JcEwwJFd9E5rQ==
+ b=IKpGjVPlZ9HaENvYhzhu8vBz/YyYZemBDQ0C+5ON+RJfzl7UnIC7m1WHhc7TnP/pL
+ VNhzO7AFCp7lqUwMK078YcsVgqBJXGy3CxZOgrjJge+3k3yA+8tBAb8gB4lU+m5sFe
+ a6MYZL1IeHUtjIqO1I4NRjhihC96WZvoEclmt1ELK71v/cCMSTIL7ppgycKWf/r2ZR
+ ZbF0eLMMtQAv6cC1Q64oWT8m+NzOqTxqAxXv56ZA+WuP4kdjCiOOMADGD+llpf6U1j
+ CR/8XWGOPbdu9j/wPSFZmkQ5FAGs/gnjWF8ahcjk6n0lHF7nriG1ugfpz1pP2yuE6R
+ g9f2rBZXc7UaA==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: Magnus Karlsson <magnus.karlsson@intel.com>,
  Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
@@ -120,10 +121,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
  Przemek Kitszel <przemyslaw.kitszel@intel.com>,
  intel-wired-lan@lists.osuosl.org,
  =?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>
-Subject: [PATCH net v2 2/4] xdp: Size zero-copy skbs from the data,
- not the frame size
-Date: Mon, 30 Nov 2026 13:37:33 +0100
-Message-ID: <20261130123737.125432-3-bjorn@kernel.org>
+Subject: [PATCH net v2 3/4] intel: Copy the exact length of XSk packets to skbs
+Date: Mon, 30 Nov 2026 13:37:34 +0100
+Message-ID: <20261130123737.125432-4-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130123737.125432-1-bjorn@kernel.org>
 References: <20261130123737.125432-1-bjorn@kernel.org>
@@ -149,125 +149,99 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xdp_build_skb_from_zc() gives the skb head the frame size of the XSk
-buffer, and the skb shared info takes the end of it. A device may fill
-a single-buffer XSk frame to its end, so a long packet overwrites the
-shared info of the new skb with packet data. For example, with 4K
-chunks, MTU 3800, an xdp.frags program that returns XDP_PASS and a
-socket bound without XDP_USE_SG, a 3814 byte frame needs 256 + 3814 +
-320 = 4390 bytes and gets 4096. The last patch of this series lets
-multi-buffer pools and bpf_xdp_adjust_tail() reach the end of the
-frame as well.
+i40e, igb, igc and ixgbe copy an XSk zero-copy packet that the XDP
+program passes into a new skb, and round the length of the copy up to
+a multiple of 8 bytes. The copy then reads up to 7 bytes past the end
+of the data. When the data ends at the end of the last chunk of the
+UMEM, the read hits the guard page after the UMEM mapping and faults.
 
-The copies of the head and of the fragments also round the length up
-to 16 bytes, and read and write past the end of the data.
+On i40e the device can already fill a single-buffer chunk to its end.
+The last patch of this series lets multi-buffer pools and
+bpf_xdp_adjust_tail() reach the end of a chunk on all four.
 
-Size the head from the data, and copy the exact length. A head that
-does not fit into a page of the system page pool, such as one that
-fills a whole 4K chunk, gets a kmalloc'd head from
-__netdev_alloc_skb() instead.
+Copy the exact length.
 
-Reported by Clément Lecigne, and found again by an AI code review
-agent. Reproduced only with out-of-tree code: a test module, and the
-AF_XDP page-pool RFC on fbnic in QEMU.
+Found by an AI code review agent in review of this series. Reproduced
+on igb in QEMU. An AF_XDP socket in zero copy with 4K chunks and only
+the last chunk of the UMEM in the FILL ring, and an XDP program that
+adds 4 bytes of metadata, grows the tail to the end of the chunk and
+passes the packet:
 
-Reported-by: Clément Lecigne <clecigne@google.com>
-Link: https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
-Fixes: 560d958c6c68 ("xsk: add generic XSk &xdp_buff -> skb conversion")
+  BUG: unable to handle page fault for address: ffa0000001048000
+  RIP: 0010:memcpy+0xc/0x30
+   igb_clean_rx_irq_zc+0x8a7/0x1520
+   igb_poll+0x1039/0x4f50
+
+With this patch the same test passes.
+
+Fixes: 6dba29537c0f ("i40e: respect metadata on XSK Rx to skb")
+Fixes: f322a620be69 ("ixgbe: respect metadata on XSK Rx to skb")
+Fixes: f9e61d365baf ("igc: don't reserve excessive XDP_PACKET_HEADROOM on XSK Rx to skb")
+Fixes: 2c6196013f84 ("igb: Add AF_XDP zero-copy Rx support")
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
- net/core/xdp.c | 40 ++++++++++++++++++++++++++++------------
- 1 file changed, 28 insertions(+), 12 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c   | 3 +--
+ drivers/net/ethernet/intel/igb/igb_xsk.c     | 3 +--
+ drivers/net/ethernet/intel/igc/igc_main.c    | 3 +--
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c | 3 +--
+ 4 files changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/net/core/xdp.c b/net/core/xdp.c
-index 1d679e8fd649..33a6740b411f 100644
---- a/net/core/xdp.c
-+++ b/net/core/xdp.c
-@@ -709,7 +709,7 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
- 		}
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_xsk.c b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
+index 5f5f33b2a097..03dd949a16b5 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_xsk.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
+@@ -308,8 +308,7 @@ static struct sk_buff *i40e_construct_skb_zc(struct i40e_ring *rx_ring,
+ 	if (unlikely(!skb))
+ 		goto out;
  
- 		memcpy(page_address(page) + offset, skb_frag_address(frag),
--		       LARGEST_ALIGN(len));
-+		       len);
- 		__skb_fill_page_desc_noacc(sinfo, i, page, offset, len);
+-	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
+-	       ALIGN(totalsize, sizeof(long)));
++	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
  
- 		tsize += truesize;
-@@ -723,6 +723,27 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
- 	return true;
- }
+ 	if (metasize) {
+ 		skb_metadata_set(skb, metasize);
+diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+index ce4a7b58cad2..aa00c36fe63f 100644
+--- a/drivers/net/ethernet/intel/igb/igb_xsk.c
++++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+@@ -280,8 +280,7 @@ static struct sk_buff *igb_construct_skb_zc(struct igb_ring *rx_ring,
+ 	if (timestamp)
+ 		skb_hwtstamps(skb)->hwtstamp = timestamp;
  
-+static struct sk_buff *xdp_zc_alloc_head(struct page_pool *pp,
-+					 struct net_device *dev, u32 size)
-+{
-+	u32 truesize = SKB_HEAD_ALIGN(size);
-+	struct sk_buff *skb;
-+	void *data;
-+
-+	if (truesize > PAGE_SIZE)
-+		return __netdev_alloc_skb(dev, size, GFP_ATOMIC | __GFP_NOWARN);
-+
-+	data = page_pool_dev_alloc_va(pp, &truesize);
-+	if (unlikely(!data))
-+		return NULL;
-+
-+	skb = napi_build_skb(data, truesize);
-+	if (unlikely(!skb))
-+		page_pool_free_va(pp, data, true);
-+
-+	return skb;
-+}
-+
- /**
-  * xdp_build_skb_from_zc - create an skb from XSk &xdp_buff
-  * @xdp: source XSk buff
-@@ -730,7 +751,8 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
-  * Similar to xdp_build_skb_from_buff(), but for XSk frames. Allocate an skb
-  * head, new buffer for the head, copy the data and initialize the skb fields.
-  * If there are frags, allocate new buffers for them and copy.
-- * Buffers are allocated from the system percpu pools to try recycling them.
-+ * Buffers are allocated from the system percpu pools to try recycling them,
-+ * except a head that does not fit into a page.
-  * If new skb was built successfully, @xdp is returned to XSk pool's freelist.
-  * On error, it remains untouched and the caller must take care of this.
-  *
-@@ -738,33 +760,27 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
-  */
- struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
- {
-+	u32 size = xdp->data_end - xdp->data_hard_start;
- 	const struct xdp_rxq_info *rxq = xdp->rxq;
- 	u32 len = xdp->data_end - xdp->data_meta;
--	u32 truesize = xdp->frame_sz;
- 	struct sk_buff *skb = NULL;
- 	struct page_pool *pp;
- 	int metalen;
--	void *data;
+-	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
+-	       ALIGN(totalsize, sizeof(long)));
++	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
  
- 	if (!IS_ENABLED(CONFIG_PAGE_POOL))
+ 	if (metasize) {
+ 		skb_metadata_set(skb, metasize);
+diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
+index 1fb5f3cbe93c..a3b153bbb081 100644
+--- a/drivers/net/ethernet/intel/igc/igc_main.c
++++ b/drivers/net/ethernet/intel/igc/igc_main.c
+@@ -2749,8 +2749,7 @@ static struct sk_buff *igc_construct_skb_zc(struct igc_ring *ring,
+ 	if (unlikely(!skb))
  		return NULL;
  
- 	local_lock_nested_bh(&system_page_pool.bh_lock);
- 	pp = this_cpu_read(system_page_pool.pool);
--	data = page_pool_dev_alloc_va(pp, &truesize);
--	if (unlikely(!data))
--		goto out;
+-	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
+-	       ALIGN(totalsize, sizeof(long)));
++	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
  
--	skb = napi_build_skb(data, truesize);
--	if (unlikely(!skb)) {
--		page_pool_free_va(pp, data, true);
-+	skb = xdp_zc_alloc_head(pp, rxq->dev, size);
-+	if (unlikely(!skb))
- 		goto out;
--	}
+ 	if (metasize) {
+ 		skb_metadata_set(skb, metasize);
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
+index 89f96c463f02..0d56466956c1 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
+@@ -224,8 +224,7 @@ static struct sk_buff *ixgbe_construct_skb_zc(struct ixgbe_ring *rx_ring,
+ 	if (unlikely(!skb))
+ 		return NULL;
  
- 	skb_mark_for_recycle(skb);
- 	skb_reserve(skb, xdp->data_meta - xdp->data_hard_start);
+-	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
+-	       ALIGN(totalsize, sizeof(long)));
++	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
  
--	memcpy(__skb_put(skb, len), xdp->data_meta, LARGEST_ALIGN(len));
-+	memcpy(__skb_put(skb, len), xdp->data_meta, len);
- 
- 	metalen = xdp->data - xdp->data_meta;
- 	if (metalen > 0) {
+ 	if (metasize) {
+ 		skb_metadata_set(skb, metasize);
 -- 
 2.56.1
 
