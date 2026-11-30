@@ -1,101 +1,104 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A08C606A33C
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 30 Nov 2026 21:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBFF606A32E
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 30 Nov 2026 21:38:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=WSoGwdJJ;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=fDhpOfq0
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=4CVRJtB6;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=YH9Cq6HV
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3C1C240731;
-	Mon, 30 Nov 2026 21:37:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3A2F3607BA;
+	Mon, 30 Nov 2026 21:38:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y4ekNmoHUhDK; Mon, 30 Nov 2026 21:37:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2FDFA4070F
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796074675;
-	b=lOSnkYSOkZo+N4kUF5PY8d+l5RmYstG3+VngfhVdnGrUpcqvn10QUgo8/x9+kprBCV0P
-	 gc8JJ2nTOCWItIPXCEtOKqpOSJZBzUoiROf8t0wySJmiYp/pjEw5fjhwJgeHX5nzPzUpo
-	 ZykNeX0DT6oltHd9y+IYjsdwqvrhm7IOVjxGSd2/02aelqXIm/NHKoT77QQcEe8g9x+G3
-	 vfF/bIP3NdUez02g/SlQ0eLLVkEfEDe5kR/yHRzMr3aNBKg4Zo+8E/eT2gY+93O8kXnnX
-	 X14Qmsf6DRIPP5HJNcKXjz5YLvFkKK1dqaWynrX9DK0jJzZam67YO9hO/0XpLhQNY0Q==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Hg4SzhWTOiqY; Mon, 30 Nov 2026 21:37:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4D137607C2
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796074679;
+	b=bFZzOr3cveOUc1A8tu7VKTSuw1muEXJ244Qj4cffhAZCatjhdVwdPNZ9P9qLACKI3Zye
+	 wAg3yOvka9lyURE2MEGAlmnlIuwuHjdqc+bevA/b6x1Obf/NqSRJzdarfm9GlBBG8l8y7
+	 XSuu8hNP6G3wdurlaG1gT1CyHiTv508eFxnZ/yis5Abq4Smx40S2jTTt06Z+YlyZJ05TS
+	 kcNImpvNqbsPoN67qwVCZjO+xLboLz/3VwhTeRSRIX+naLJciv24Nowp5+lTUJVPZrJzL
+	 v5zaapuXZIgdE9kQpf185nHqysU+0MJUiy9/2uWugt7lQrMgt87DNl7CslyXhMWAp1g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796074675;
+	c=relaxed/relaxed; t=1796074679;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=TiE7zBizXFg0ybVwtIaLQAHgOuusoLH1FzNxx3eyWJE=;
-	b=j7iZVHMz8wU7DtLoSPZvpBqZFPgaEh4MPr3vvtFJJLAJcpwNjYXLFR+LrJTogufQ6It/
-	 g7sJVDgR9MrMXnzy49hEx7scDPSnKbalgfr3p3Xk5ubba4Y9Y2jVGMluadQE/Xcs5760Q
-	 KBY2+bMRuXo66OaWD8P+kMoTlq6BJCAwaF+tNKpo0/hViySauoZPy6YjlPePZnZxGjqmh
-	 3EIVqrBiskTEyx/A7BnINVUI5Gcg2NiUqsvVetIUDpOicsGShgbipXrIGoI55FlcoLIRN
-	 H+6Lq14kb9FJOc7H7pxKxPRa6mdLFj5tFLzBjL4Tj7+5AVUK18/RGno0Djl7nTqYRHA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=MEqkuIH0Uttlf4pInxz7Ok5UHDLyQVoc0vrAlDMlGVY=;
+	b=ryz4n02+vL62TbXG3tXhgPVjVMTtcCQfxP/JeDB1ThR3PFFsjK/GtlLeNauB3yMD46mK
+	 r7b3P0/23WXxT4fCLnTPYDXDLzoHrs6Wgl9gowvsH09inEU42o8DI1Svuvc7NqDUvbksF
+	 BBwu3XdZq0PZ1PFdKRLjvL2OzxDLYN8E/iZYVLfbW/mMmVfCmIEqJcmsuyxT0voW0XWet
+	 IZm0UGbong0Gxj5ydKwbbJ02jCr6JdrDWrbEunqdogoq7kHmvm37ALzlBtdfcpGwj7ysW
+	 7+Xgw76x09P3VcmEeifNX1KImpgtFobNKwCutRiLsRSvttNCp6wrD0lag2y68DHDPFA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796074675;
-	bh=TiE7zBizXFg0ybVwtIaLQAHgOuusoLH1FzNxx3eyWJE=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=WSoGwdJJMHomZroZS9XHWBAAKgkvaPNj94GG94CJpscdnbsvUFCFduJLDRf0XC8OQ
-	 uKzLutNXpTeCywGqsxdWwThgtWqpjivYjN0b5SIDUfgEZ+rtWMX4AC+zQkI6JeBEPq
-	 fjwMOthFU3xjLN8HfJhB8JLUcWxJBnJx277nMqfg5lvg8kMw0GjyFJPOW9fSVoRcGS
-	 tIcc049EsEKYj3mB7693HKwB+XH9rv2I/WWwXXpDPFFJY7Kpg8wruxkmOaXgQDraLX
-	 0YqiGO2Y27u6RjzThrR3KkC02XZArTjHaCrQmHoiNRzY6lzvQ1L0T6Dl1hPI96yJK0
-	 esSJfz76GpkZQ==
+	s=default; t=1796074679;
+	bh=MEqkuIH0Uttlf4pInxz7Ok5UHDLyQVoc0vrAlDMlGVY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=4CVRJtB6f24pC420NaJIxRfQ/SUz48SsjycmW4iiiHGjrhfkTuU1qBQElLKmxHkos
+	 Ub8J0AOquQP3oH3tmjL789dIv7xqN1OYUvcSZu93YlIGKc+SGyw4gd6at00+6dUKIV
+	 Gyf2KcIP0DHdOAVwlRLuTHdsUmZA57zI5D0fJ0l5NdDXmysdkrl568AvewFqWF8qyY
+	 wEoSXiQEZLt7hT7QdCqKMkskqWa17+ibp8z/DJ4g7kfs5gRWc1dRpj5PX8M+OqS6kR
+	 8H5K0pCMAVOqzUh7d85dMvBLnfvqJ7bXVtq2sFhv3/bdosIrF8dqGOYBqUyxaCit63
+	 g8vTlSS3tBTEA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2FDFA4070F;
-	Mon, 30 Nov 2026 21:37:55 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 8C58D325
- for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 21:37:53 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4D137607C2;
+	Mon, 30 Nov 2026 21:37:59 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id DDCC0325
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 21:37:57 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 71C5560790
- for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 21:37:53 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id DB75280F43
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 21:37:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id K7t4RWIVh_vg for <intel-wired-lan@lists.osuosl.org>;
- Mon, 30 Nov 2026 21:37:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DA57060778
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=195.10.208.62
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.62;
- helo=mout-b-202.mailbox.org; envelope-from=antonio@mandelbit.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id giqXky4-twmW for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 30 Nov 2026 21:37:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 942DC80F40
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=195.10.208.40
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.40;
+ helo=mout-b-210.mailbox.org; envelope-from=antonio@mandelbit.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=mandelbit.com header.i=@mandelbit.com
- header.a=rsa-sha256 header.s=MBO0001 header.b=fDhpOfq0
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
- by smtp3.osuosl.org (Postfix) with ESMTPS id DA57060778
- for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 21:37:49 +0000 (UTC)
+ header.a=rsa-sha256 header.s=MBO0001 header.b=YH9Cq6HV
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 942DC80F40
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 30 Nov 2026 21:37:55 +0000 (UTC)
 Received: from smtp202.mailbox.org (smtp202.mailbox.org
  [IPv6:2001:67c:2050:b231:465::202])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jdcnP6xGKzKnFS;
- Mon, 30 Nov 2026 22:37:45 +0100 (CET)
+ by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jdcnV4yldzFqYy;
+ Mon, 30 Nov 2026 22:37:50 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1796074666;
+ s=MBO0001; t=1796074670;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding;
- bh=TiE7zBizXFg0ybVwtIaLQAHgOuusoLH1FzNxx3eyWJE=;
- b=fDhpOfq0pqhBTxwakdZpDxeK9LLXABrOcEEcdGUzbc/LjTz18WXwCxiGOwPbU/ML76IMdW
- dcuh2JAhwESMScE4OheCgA8eMYGURkWgvDY4gxAshepnG123C7jLSX0dhqt9QBrdBZvcFJ
- iQdCx25+hlHyOm1eMwa6KoXXY2Np07hKwJLRliPsi/FsHmW6/Kg0NqHKmSt2a3mnO3hDf2
- BAU2q6UmLyzG16Y5tG41jXuD1NDbFyspR6M25EKKS9pmX77a4IkOIbZNnFOK0TrEDPPrOB
- 7N3BcV3/ErSWpLw54wASd4MFkstPp0dkfvKsHgRY+g27ECBZfFmN3xX/m2+NmA==
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=MEqkuIH0Uttlf4pInxz7Ok5UHDLyQVoc0vrAlDMlGVY=;
+ b=YH9Cq6HVLQICLzJ4o1uqMcOUSqrgowVyCtzjq2wAK3+v2RJWYn3LPAzJlrBncEdksPNWSO
+ bc7X9OGCuNIBwy8XbNPn6W58gqdAj3EL23L8T7jyFJMWoamIqH+N6YAvZzJSaQaSCbMPAY
+ zipVn+UdsSYJzTl0bTWDBRB4Quj8BUY/yZkREeTl1NbVx5UEoNCVwMtkEuqpM3B1yb5m4e
+ cI4Mo1OwXPLgiE3ByS11uy7pEGpkxAJtINzA70u1mpvkW1joiP63L1K45wfj3eCJg9pkL4
+ HFOqbW0PxTuvxA2HY/ZCdSO+23gvfNlqjqmthlukeg9xS7N8C9O7qdVgZHQegw==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates
  2001:67c:2050:b231:465::202 as permitted sender)
@@ -121,15 +124,19 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
  Heiner Kallweit <hkallweit1@gmail.com>, Joe Damato <joe@dama.to>,
  "Rafael J. Wysocki" <rafael@kernel.org>,
  Sven Auhagen <sven.auhagen@voleatech.de>, netdev@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org
-Subject: [PATCH net v6 0/7] igb: fix runtime PM resume issues
-Date: Mon, 30 Nov 2026 22:37:30 +0100
-Message-ID: <20261130213740.3323814-1-antonio@mandelbit.com>
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH net v6 2/7] igb: don't touch rings that don't exist when
+ disabling an XSK pool
+Date: Mon, 30 Nov 2026 22:37:32 +0100
+Message-ID: <20261130213740.3323814-3-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130213740.3323814-1-antonio@mandelbit.com>
+References: <20261130213740.3323814-1-antonio@mandelbit.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jdcnP6xGKzKnFS
+X-Rspamd-Queue-Id: 4jdcnV4yldzFqYy
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -140,101 +147,131 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-igb can be runtime suspended when the link goes down (with
-power/control set to auto). The suspend can deadlock with an RTNL holder
-resuming the device, e.g. ethtool (patch 1). Resuming calls functions
-that need RTNL without holding it (patches 3 and 5), XDP and XSK changes
-race with a resume or follow a failed one (patch 6), and devices that
-can't signal a wake-up are suspended anyway, so their port stays down
-when the link comes back (patch 7).
+xsk_get_pool_from_qid() checks the queue id against the stack's real
+queue counts, which can be higher than the number of rings the device
+has: on 82576, enabling VFs leaves a single Tx queue while keeping two
+Rx queues, and a runtime suspend frees all rings. Disabling the pool of
+such a queue, e.g. one bound to queue 1 before enabling VFs, then passes
+a NULL Tx ring to igb_txrx_ring_disable(), and a NULL Rx ring too if the
+socket is closed while the device is runtime suspended.
 
-Patch 2 fixes the XSK pool disable path when the device has fewer rings
-than the stack has queues (a single Tx queue with VFs on 82576, or none
-while runtime suspended); patch 4 keeps such queues while they still
-have a zero-copy pool, so that it can still be disabled.
+Only disable and re-enable the rings the device has: skip the queue if
+it has no Rx ring, and only the Tx part if it has no Tx ring, so that
+an Rx ring using the pool still stops using it.
 
-Tested with the 82576 emulated by QEMU, with test-only hooks to delay a
-runtime suspend, to make the open fail on resume, and to force MSI with
-a single queue on resume. Before/after this version: ethtool during a
-runtime suspend hangs with RTNL held / completes, and the suspend is
-retried; closing a zero-copy AF_XDP socket after a failed resume hangs
-in napi_disable() with RTNL held / completes, then removing the XDP
-program works and adding one fails with -ENODEV. The runtime suspend
-tests ran without patch 7, as QEMU's 82576 can't signal PME. Not
-tested: real hardware and PME wake-up, a real system sleep, PCI error
-recovery. Not run under KASAN.
+Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket on
+queue 1: closing it after enabling a VF no longer oopses and the Rx ring
+no longer references the pool afterwards (checked with a debug print, as
+QEMU doesn't spread traffic over the PF queues with VFs), and without
+VFs queue 1 keeps receiving after the close. Not run under KASAN.
 
-Pre-existing issues left for a follow-up: in the XSK queue disable and
-enable paths the Tx NAPI isn't stopped when Rx and Tx don't share a
-vector, a failed buffer reallocation leaves the queue half torn down,
-Rx wakeups fail on a queue without a Tx ring, and disabling a pool
-during PCI error recovery still hangs. igc has the same issues (see the
-notes) and also takes RTNL when runtime suspending; its fixes will be
-sent separately.
+Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Cc: stable@vger.kernel.org # 6.14+
+Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
+Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+---
+v6: the message and comment name the runtime suspended case instead of
+the MSI fallback, which only reaches this check with patch 4 (Sashiko);
+no code changes
+v5: the message also mentions the runtime suspended case (no code
+changes)
+v4: also handle queues with an Rx but no Tx ring, as with VFs (Sashiko):
+tear down the Rx ring and skip only the Tx part; tested with a
+zero-copy AF_XDP socket; subject was "don't disable rings that don't exist
+..."
+v3: new patch.
 
-Changes in v6:
-- new patch 1: don't wait for RTNL when runtime suspending (Sashiko)
-- patch 2: the message and comment name the runtime suspended case
-  (Sashiko)
-- patch 3: the work item resumes the device first (Sashiko)
-- patch 4: only zero-copy pools keep a queue (Sashiko)
-- patch 5: don't cancel the work item in __igb_shutdown() anymore
-- patch 6: handle a failed resume (Sashiko)
-- added Janis's Reviewed-by to the unchanged patches 2 and 7
+ drivers/net/ethernet/intel/igb/igb_xsk.c | 38 +++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
 
-Changes in v5:
-- new patch 3: keep the stack's Rx queues that still have an XSK pool
-  (Janis)
-- patch 4: cancel the work item before a suspend (Sashiko)
-- new patch 5: resume the device before changing XDP or XSK settings
-  (Sashiko)
-- patch 6: check pci_dev_run_wake() when scheduling the suspend
-  (Sashiko)
-
-Changes in v4:
-- patch 1: also handle queues with an Rx but no Tx ring, as with VFs:
-  tear down the Rx ring and skip only the Tx part (Sashiko); subject
-  changed from "don't disable rings ..." to "don't touch rings ..."
-
-Changes in v3:
-- new patch 1
-- patch 2: set the real queue counts on system sleep resume and from a
-  work item on runtime resume, and drop packets for queues the device
-  doesn't have until then (Janis, Sashiko)
-- patch 3 (now 4): link the NAPIs from the same work item
-
-Changes in v2:
-- patch 2 (v2 patch 1): keep setting the queue counts in __igb_open(),
-  only skipping them on resume (Sashiko)
-- mention the tested hardware in the commit messages
-
-v5: https://lore.kernel.org/netdev/20261124235723.1135808-1-antonio@mandelbit.com/
-v4: https://lore.kernel.org/netdev/20261120210134.133238-1-antonio@mandelbit.com/
-v3: https://lore.kernel.org/netdev/20261119140412.163202-1-antonio@mandelbit.com/
-v2: https://lore.kernel.org/netdev/20261116153041.3002666-1-antonio@mandelbit.com/
-v1: https://lore.kernel.org/netdev/20261113105835.3821433-1-antonio@mandelbit.com/
-
-Antonio Quartulli (7):
-  igb: don't wait for RTNL when runtime suspending
-  igb: don't touch rings that don't exist when disabling an XSK pool
-  igb: fix RTNL assertion when resuming from runtime suspend
-  igb: keep the stack's Rx queues that still have an XSK pool
-  igb: link queues to NAPIs under RTNL after runtime resume
-  igb: resume the device before changing XDP or XSK settings
-  igb: only allow runtime PM if the device can wake up
-
- drivers/net/ethernet/intel/igb/igb.h      |   2 +
- drivers/net/ethernet/intel/igb/igb_main.c | 182 ++++++++++++++++++----
- drivers/net/ethernet/intel/igb/igb_xsk.c  |  42 +++--
- 3 files changed, 186 insertions(+), 40 deletions(-)
-
+diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+index ce4a7b5..b6234e3 100644
+--- a/drivers/net/ethernet/intel/igb/igb_xsk.c
++++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+@@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
+ 	return 0;
+ }
+ 
++/* With VFs, the device has a single Tx queue but can have more Rx queues */
++static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
++{
++	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
++}
++
+ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ {
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 	struct e1000_hw *hw = &adapter->hw;
+ 
+-	set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+-
+-	wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	if (tx_ring) {
++		set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++		wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	}
+ 	wr32(E1000_RXDCTL(rx_ring->reg_idx), 0);
+ 
+ 	synchronize_net();
+@@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ 	/* Rx/Tx share the same napi context. */
+ 	napi_disable(&rx_ring->q_vector->napi);
+ 
+-	igb_clean_tx_ring(tx_ring);
++	if (tx_ring) {
++		igb_clean_tx_ring(tx_ring);
++		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
++	}
+ 	igb_clean_rx_ring(rx_ring);
+-
+ 	memset(&rx_ring->rx_stats, 0, sizeof(rx_ring->rx_stats));
+-	memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
+ }
+ 
+ static void igb_txrx_ring_enable(struct igb_adapter *adapter, u16 qid)
+ {
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 
+-	igb_configure_tx_ring(adapter, tx_ring);
++	if (tx_ring)
++		igb_configure_tx_ring(adapter, tx_ring);
+ 	igb_configure_rx_ring(adapter, rx_ring);
+ 
+ 	synchronize_net();
+ 
+-	clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++	if (tx_ring)
++		clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+ 
+ 	/* call igb_desc_unused which always leaves
+ 	 * at least 1 descriptor unused to make sure
+@@ -148,7 +158,13 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+ 		return -EINVAL;
+ 
+ 	rx_ring = adapter->rx_ring[qid];
+-	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
++	/* The stack can know more queues than the device has, e.g. while
++	 * runtime suspended, which frees the rings: skip the rings it
++	 * doesn't have.
++	 */
++	if_running = netif_running(adapter->netdev) &&
++		     igb_xdp_is_enabled(adapter) &&
++		     qid < adapter->num_rx_queues;
+ 	if (if_running)
+ 		igb_txrx_ring_disable(adapter, qid);
+ 
 -- 
 2.56.1
 
