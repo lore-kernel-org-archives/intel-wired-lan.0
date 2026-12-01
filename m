@@ -2,123 +2,129 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAD2606A68E
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 22:20:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3D4606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 23:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=DHKF7GKF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrFTX4Si
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=xIvtLXP3;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OX9birS6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E0FD0810D9;
-	Tue,  1 Dec 2026 22:20:49 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0AE7180F20;
+	Tue,  1 Dec 2026 23:58:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ssbPdrscVXM7; Tue,  1 Dec 2026 22:20:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 17E0F81EBD
+ id qLT9nFXPcxxZ; Tue,  1 Dec 2026 23:58:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0A6E681E55
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796163649;
-	b=F5Lmy3WINFMNgIadC6iqt/7RYUC9+IQrMZz9qWk1EH5O3VCQyaURp+M2mkWMKmph2SQ/
-	 KpPqU04u3tt0YFI2KZbSWldJIKtxNdrSjpQ6YSTDRh0I/Czv7E7wFm6J7NmJo4keY5A4c
-	 2QxARPl4/1dx0krH3N/ZNoaRU4anHxATfWntWFbRl/gHqnVLizl2XajRJ5/FONNhOyy7r
-	 N1foux/S8Ayd+Qgf1f06PlSX9dG2b+DoSt0Y2/Wq2t1C3eG35qOXvA4eE6mtV8EdGByST
-	 CgtATkhZBkdS43vmhqw3CFFvGIPplsG/omyKdq5Jy/gEwhW8kr5GeNuj6aaXNkvDhPA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796169506;
+	b=YJazC+FVlVcFY3kKwpJV5Z1MFMhUziTZorqvfSgoZbXQtKTw9DY3NrZVfE6sBz28OtSL
+	 rB7vrLhyYC2r/wsXz8U1xPakiw0yMv0/4CvuxaD7s0f3DZYyBHFZRlbJSU8Sz/FYDB1nS
+	 UngWjjsy/3lZ3vuMD6adfLYq3l7ayGsDzkGxwsDncJ4sX4yoaK8qxMhBe6pKHaVc4WSvF
+	 yMF/oo792PBhkRJl3J4uyHr5uNFfTlO3dFx6O4iVQhyufXQEJbm7tqp4RbwR4rA18ojKf
+	 bsmPOkLwFbSNoFsoBHskPYq06i90dR1vVMjqZGOXpruguH496nwoiIS+ZyarExQZRFA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796163649;
+	c=relaxed/relaxed; t=1796169506;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=3WekwQJ8dtQCQ+jyzGlDKj/BuZ5CX0HMswr9scOz5N0=;
-	b=qgDwfbrtcjWFh+IKX2Q1Ni/Q7+rJq1d8iqsP94DDweRhJj1dw1hz7/jBjwJUGP1JXdmF
-	 ZkD/cyS1p31r0hjgliGfnb8Y1EvfDtg4nagyY4JJ8ifdJJXBInuHFvXpGIW9rq276pbAF
-	 VPGRy+Omqlti/yaEuUpOK9J8ry7KW602V7uL1TyOpYc1l4f5jNivoSHEps3NiPg+5A/Of
-	 h2fNVfmfhtvm2IJmbvfu80r+fYmy5uztfWCzU1+62ZAE7B1WjIylk/WK/tCRlnDWNubU7
-	 eg2+y4WN1tF0eCyvZUrMWFQdYm/wwcrBLW4pA1mCZhsp0C8sk87r6lNjWTwwbNPaF+Q==
+	bh=UtF3k2sTeHtk+M9tHrkd0DW13bHJsqp10/yeokke/c4=;
+	b=CfirW/CsyDg2Yb+lM+sbXAAJjOZ32Q3sAqCHwr71WxooOdQRCfnl/qnVVmx1LSMRy8zE
+	 b6MV3QAtZXPfdHPy3B3EJ+RBWV8nlbGys3GYFsiKmiJ7q2YiCUL1gOxcmoDpMG0dyysCN
+	 lgsTIHCkanf308dzI3EHDZMQodcMOhU4JrUQHlc7fTdj6RUZEN4SriFX3QAGpUwU7/gKq
+	 vAQ2ockKhAsnpX2X0YgJy+Tu6nSJ4MU7ipBCjKaSHY6Jf6K1P037mZGsZiIucnciBG27Z
+	 sLphPyroxM82CaPKUWf2/ktSTggSl/f3rPzmlJTVVo/u6w54oawxM12zCbxKjGEZ42w==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrFTX4Si;
+	dmarc=pass header.from=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OX9birS6;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796163649;
-	bh=3WekwQJ8dtQCQ+jyzGlDKj/BuZ5CX0HMswr9scOz5N0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=DHKF7GKFBnWBeTYAA8TqmRfMToH1PyijaJ0qWv60pTSRiBK3+d8ep3h0LupMqDm+r
-	 zNPJ88VHhnTzSJd2ovgoApavdLB8SEmQmZ46MyfscanKupiCx7AcITz9KSRAGF/b0s
-	 WVG70nZGvmXmlUCL4arPnyoFp8HLPZ/lIeBckuujYXSz8udereX4GZNLyHiXMPvxFB
-	 z1321jf/o+9enSl3sVAkM0B12V9QE8uO1X4AA7808h3Y5VakCwL5EWdsmIKcBzm32X
-	 iQXMvEjEPnmpL9hykfh3H0KuZByzO1OrbvIvUbryWQJFxO/NKnqs/Uqre4sqWIwsXA
-	 iiI4Q+hYUMvAw==
+	s=default; t=1796169506;
+	bh=UtF3k2sTeHtk+M9tHrkd0DW13bHJsqp10/yeokke/c4=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=xIvtLXP37araLyjbBNhd4WC/bGYXJUVE7eNK8wX4LeTArQbIis02s8yz69qDaLgir
+	 taHhm0Ih8xEBTMchV17w41j5wz+tnnO2z76Ts/pyAys+O79TAMbht4MkxOo7ch2/VG
+	 RrhxpLf8sMq0eq0AKZbCuIR+19hjq58Hx0RhSWMvWxdZCa4ogbP0OKkW14XisUX9xG
+	 iBXVlglldfOgkUvz2JEVZW2poRDX1DtIpuha9WWtkKvIigsI5mCvIWwHiCxnr05zU0
+	 nI2Cm/mHEfzh3zndiopBwxzkqt2QGeqXJVrZWZJLKwtf/P4wacH2zuAh/fzGPW3hFC
+	 0NWo9y6yiv+xg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 17E0F81EBD;
-	Tue,  1 Dec 2026 22:20:49 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 695CFAFC
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 22:20:47 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0A6E681E55;
+	Tue,  1 Dec 2026 23:58:26 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 742152BD
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 23:58:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 4FF1D81EC4
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 22:20:47 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 59D8780F66
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 23:58:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id W0XqaPhQYspY for <intel-wired-lan@lists.osuosl.org>;
- Tue,  1 Dec 2026 22:20:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5425781EC6
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
+ id YfUSmJvMjo9R for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  1 Dec 2026 23:58:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 370B780F20
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=198.175.65.17
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.17;
+ helo=mgamail.intel.com; envelope-from=jacob.e.keller@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
 Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=TrFTX4Si
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 5425781EC6
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 22:20:45 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 229176207A;
- Tue,  1 Dec 2026 22:20:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8591F000C1;
- Tue,  1 Dec 2026 22:20:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796163644;
- bh=3WekwQJ8dtQCQ+jyzGlDKj/BuZ5CX0HMswr9scOz5N0=;
- h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=TrFTX4Si7hto8znmwGa1+smNZxHX7F+0TeZfTc71lGC6RdVMCgNJ4tjGUlls4h9hf
- Ox9ffe3wSkIaG1aIRPQLrYiEKt4eblSNU1MkbIhCj/gkMtlgokmJVEjkXaUkPWJTjd
- bcalNWU3E+NTQGIy4LDJ3De54JyUAww/WaUdUywVm/FcJk1aDDzfny5WmXiaNSoU2J
- dlRoq89TRHytRNApeLjPaOhingglVVd/7OLZBevD2nTEFPallb9jfctiCNHWCoUG96
- +GMrwCNLs45PdvG6wVl2NSUEewa4121WS7qpKXUaFgjcu9h0M+TYGc2ULejBLNhXzo
- Unp7T1f3IAtuw==
-Subject: Re: [PATCH net v6 7/7] igb: only allow runtime PM if the device can
- wake up
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
- john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
- kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
- joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
- netdev@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 01 Dec 2026 22:20:43 +0000
-Message-ID: <179616364306.3146.1188114987820092843@kernel.org>
-In-Reply-To: <20261130213740.3323814-8-antonio@mandelbit.com>
-References: <20261130213740.3323814-8-antonio@mandelbit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+ dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=OX9birS6
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 370B780F20
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 23:58:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796169504; x=1827705504;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=UtF3k2sTeHtk+M9tHrkd0DW13bHJsqp10/yeokke/c4=;
+ b=OX9birS6vq5isVFTQXoxXpaRVKAlv+weSkxsIGF3mf4XzZMsWbPy1TQA
+ CnL0bTTtLcxVNC3Oenv6B/r8xaUdyu/mJj5a1OQdFfC6O2FUjrOty4un4
+ kXgCYJQqD5jmnrDl20/2Ww8v3M5z4646lCLgMAecM84i8k6EbHjbH4Zdg
+ KwsZfUdnz9LqiHVoWIhSumOKvg24dtr8d1NsRlthA6oXC5hHlXBYrNU5M
+ +fvyzO+ddyssZ+qgcuHBJ/X5JmTPluXiH1AX+e+Sdla862vAF2jl0Ik/f
+ u8P8+Rb05CPqeKw6zUor9L91O4rqTe2ZQUDkQgzfcJeFxSq8sItQdvID9 Q==;
+X-CSE-ConnectionGUID: PUMDtX1FTiuuAF6sHuYlBw==
+X-CSE-MsgGUID: A/Q2ToueTxWJ6bj6zhZyjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5068563"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5068563"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 15:58:23 -0800
+X-CSE-ConnectionGUID: fsNYP7D6QU60J1BeMitU0Q==
+X-CSE-MsgGUID: NT6hzThoQn6ByN/rKZd9zw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13540894"
+Received: from orcnseosdtjek.amr.corp.intel.com ([10.166.28.128])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 15:58:23 -0800
+From: Jacob Keller <jacob.e.keller@intel.com>
+To: Intel Wired LAN <intel-wired-lan@lists.osuosl.org>,
+ Sergey Temerkhanov <sergey.temerkhanov@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Przemyslaw Korba <przemyslaw.korba@intel.com>,
+ Grzegorz Nitka <grzegorz.nitka@intel.com>,
+ Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+ Maciej Machnikowski <maciej.machnikowski@intel.com>
+Cc: Jacob Keller <jacob.e.keller@intel.com>
+Subject: [PATCH iwl-next 0/7] ice: PTP: cleanup locking
+Date: Tue,  1 Dec 2026 15:57:46 -0800
+Message-ID: <20261201235753.553929-1-jacob.e.keller@intel.com>
+X-Mailer: git-send-email 2.56.1.663.g77904e546de3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -129,87 +135,123 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+This "series" is an attempt at cleaning up the PTP locking within the ice
+driver after seeing a number of upcoming fixes introducing multiple new
+mutexes, rwsem, and other locking primitives.
 
-Low priority / nit picks for your consideration:
+Only the first patch is "real" and intended to be applied. It conflicts with
+work on the dev-queue including the following patches/series:
 
-- [Low] Two existing comments now leave out the wake-capability condition
-  this patch added.
+- ice: fix PHY port restart serialization
+  https://patchwork.kernel.org/project/intel-wired-lan/patch/20260925-jk-e825c-timestamp-processing-logic-fixes-srcu-v3-3-6532598e8da8@intel.com/
+- ice: Protect the control PF pointer with RCU and a rwsem
+  https://patchwork.kernel.org/project/intel-wired-lan/list/?series=1184548
+- ice: store cached PHC time in ice_adapter
+  https://patchwork.kernel.org/project/intel-wired-lan/list/?series=1215534
 
---
+In particular, this heavily conflicts with the "Rework usage of the control
+PF pointer in struct ice_adapter" series which introduced the ctrl_pf rwsem
+to protect the ctrl_pf using RCU and a read/write semaphore.
 
-igb: only allow runtime PM if the device can wake up
+At present on dev-queue the PTP core of the ice driver has the following
+locks and synchronization mechanisms:
 
-This patch adds igb_schedule_runtime_suspend(), which only calls
-pm_schedule_suspend() when pci_dev_run_wake() is true. The watchdog task
-and igb_runtime_idle() now use it. A device that can't signal a wake-up
-from D3 is no longer runtime suspended.
+- PFTSYN_SEM, the hardware semaphore for protecting the PTP timer commands
+- ctrl_pf_lock, a rwsem for protecting access to the ctrl_pf pointer in
+  combination with RCU, and which is acquired for reading whenever
+  ice_ptp_lock acquires the PFTSYN_SEM semaphore register.
+- ps_lock, a mutex for serializing all of the port PHY restarts
+- phc.lock, a mutex for protecting access to the PHC timestamp extension
+  logic since the introduction of the timecounter support.
 
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+This series goal is to merge all of these into a single ptp_lock mutex,
+which replaces the PFTSYN_SEM and serializes all of the access for PTP,
+including timer commands, the PHC fields, and serializing the PHY start/stop
+sequuences. I also plan to follow up this series with fixes to protect the
+PTP state properly (as reported by Sashiko) but I want to wait until the
+other patches in dev-queue have stabilized on top of this work.
 
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 79652ccbfdf00..bb1ef4320fb69 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-> @@ -5642,6 +5642,15 @@ static void igb_watchdog(struct timer_list *t)
->  	schedule_work(&adapter->watchdog_task);
->  }
->  
-> +/* A device that can't wake up wouldn't notice the link coming back while
-> + * runtime suspended
-> + */
-> +static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
-> +{
-> +	if (pci_dev_run_wake(adapter->pdev))
-> +		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
-> +}
-> +
+Note that there are also the cgu_synce_lock and the cpi_phy_lock mutexes but
+I did not investigate to confirm how those were used or whether they could
+be replaced by the simpler global ptp_lock mutex.
 
-[ ... ]
+The first patch replaces the PFTSYN_SEM with the mutex, and completely drops
+the ice_ptp_lock() and ice_ptp_unlock(), in favor of the
+ice_hw_to_ptp_lock().
 
-> @@ -9764,7 +9772,7 @@ static int igb_runtime_idle(struct device *dev)
->  	struct igb_adapter *adapter = netdev_priv(netdev);
->  
->  	if (!igb_has_link(adapter))
-> -		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
-> +		igb_schedule_runtime_suspend(adapter);
->  
->  	return -EBUSY;
->  }
+The following squash! patches are intended as hints to the authors of the
+other work (mostly myself and Sergey) on what needs to be done to the
+relevant patch to align with this goal. In particular this has the most
+conflict with the RCU work from Sergey, as I propose that we should switch
+to sleepable RCU (reusing the already existing SRCU context that was made
+for the port list), as this can guarantee lifetime of the ctrl_pf for
+sleepable users instead of needing the rwsem.
 
-[Severity: Low]
-This isn't a bug, but two existing comments that describe this path are
-now out of date. They don't mention the new pci_dev_run_wake() check.
+After discussion with Tony, I believe he will eject the series that conflict
+from the dev-queue, and we'll need to resend new versions with the relevant
+squashed fixes included. I am working on a respin of the timecounter work
+that is based on just this and the recent net fixes, with the hope that we
+can send it to next soon. Ideally that series will include this patch so
+that we avoid the introduction then removal of the PHC lock.
 
-The comment above igb_rpm_retry_task() says:
+A couple of notes::
 
-    /* Resuming and releasing the device runs igb_runtime_idle(), which schedules
-     * a new suspend if the link is still down
-     */
+1. The full series will not import or apply directly. The first patch is
+   intended to go near the root of dev-queue. I have it applied on top of
+   the recent PTP semaphore fixes from Maceij and Grzegorz, since we want
+   those to go through net as simple fixups.
 
-And the comment in __igb_shutdown() says:
+2. This is targeted at iwl-next instead of iwl-net, even though some of the
+   impacted fixes originally targeted net. I think thats ok, since this
+   really requires some time to stabilize and most of these fixes have
+   already been delayed a while anyways and are cleanups for theoretical or
+   rare problems.
 
-    * Only try to take it: -EBUSY keeps the device active, and
-    * igb_rpm_retry_task() schedules a new suspend.
-    */
+3. "ice: Cache struct ice_hw pointer for split register reads" has a merge
+   conflict that cannot be easily shown with a squash! patch. When rebasing
+   it, we must make sure that the merge resolution does not return the
+   unnecessary guard() or rcu_read_lock(). The path already holds the
+   ptp_lock mutex and thus has its ctrl_pf/ctrl_hw lifetime guaranteed.
 
-With this patch, the retry path goes through
-igb_rpm_retry_task()->pm_runtime_put()->igb_runtime_idle()->
-igb_schedule_runtime_suspend(). That path no longer schedules a suspend
-when pci_dev_run_wake() has become false since the original suspend was
-scheduled. The commit message explicitly considers that case.
+4. "ice: Reject PTP access without a control PF" has a merge conflict that
+   cannot be easily shown with a squash! patch. Similar to above, make sure
+   the rebase resolution does not reintroduce the guard() or rcu_read_lock().
 
-Could these two comments be updated to say the new suspend is only
-scheduled if the device can still wake up?
+5. "ice: Annotate PTP control PF lock handoff" should be dropped entirely,
+   since the annotations no longer matter with the locking simplification.
+
+6. "ice: Release control PF lock before RCU wait" can be dropped as the
+   relevent change should just be squashed directly into the "ice: Clear the
+   control PF pointer when the control PF is removed"
+
+Jacob Keller (7):
+  ice: PTP: replace PFTSYN_SEM HW semaphore with mutex
+  squash! ice: fix PHY port restart serialization
+  squash! ice: Protect the control PF pointer with RCU and a rwsem
+  squash! ice: Clear the control PF pointer when the control PF is removed
+  squash! ice: Document control PF lock ordering
+  squash! ice: store cached PHC time in ice_adapter
+  squash! ice: use struct timecounter for E825 and E830
+
+ drivers/net/ethernet/intel/ice/ice.h         |  31 +++++++---------
+ drivers/net/ethernet/intel/ice/ice_adapter.h |  28 ++++++---------
+ drivers/net/ethernet/intel/ice/ice_dpll.h    |  13 +------
+ drivers/net/ethernet/intel/ice/ice_ptp.h     |   1 -
+ drivers/net/ethernet/intel/ice/ice_ptp_hw.h  |   6 ----
+ drivers/net/ethernet/intel/ice/ice_adapter.c |  17 ++++-----
+ drivers/net/ethernet/intel/ice/ice_ptp.c     | 202 +++++++++++++++++++++++++++++++++++++++++++++++++++------------------------------------------------------
+ drivers/net/ethernet/intel/ice/ice_ptp_hw.c  | 162 +++++++++++++++++-------------------------------------------------------------------
+ drivers/net/ethernet/intel/ice/ice_txclk.c   |  12 +++----
+ 9 files changed, 171 insertions(+), 301 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130213740.3323814-1-antonio%40mandelbit.com
+2.56.1.663.g77904e546de3
+
