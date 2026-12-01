@@ -1,240 +1,154 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377AD60A2603
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 16:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39CC606A333
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 21:27:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=1mg2PE+u;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN7HDaWY
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=pC29Pug3
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 138C1405E0;
-	Tue,  1 Dec 2026 16:20:57 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BB17B81E73;
+	Tue,  1 Dec 2026 21:27:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kKhXmN9C8X3j; Tue,  1 Dec 2026 16:20:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5C9E140602
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796142056;
-	b=KVcuob4tqanuwNPfVBKcDBMIgPE/4ytDVIA2UfjV2Ompuuwe0AAdVfR5ckKm8l97jp53
-	 GBxqr3PLP7QhDRRjjloBfkB8hX0r5pxtgHcFO7twY8KY7QagXs7aeDrMNJS0xohEkRwYX
-	 98IyT/LXo1xSWguyK/P0hhGHW8m4t5aQQTTNPGY2hGdyYYqmzRukTP3+3ZqZU5FPKXtOM
-	 q1meS7AOmzdvzkqzcX3Prwg6Di4cxLspSA/1BqpL7uUwXi2rs0FIlA8cA/lMKfNbyUmqS
-	 NyYAVD+cLRZ/4zm25kruhm0rzfx9MxadToJFDiy6JyKwVkRrRxaeDbJZ9Mgp/tVH8ug==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tfON3coMsmEg; Tue,  1 Dec 2026 21:27:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 43A9581E7F
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796160467;
+	b=fX+TqB4ZNBKiL1k0yk/YlXAgYz+Ve61GrWnf8haeDLkCyQKSFHZm6qFYjZkvRK0TEPUV
+	 nmjTT5ktwa81QNXJTredgDxnjyv2JaibApw3uCbuM21gXWDKNMP/egc72EW8W0BhRaPgl
+	 CtC5WRP7iBZlh6d3jFSU2PhgoQsBVvJKYsEc2OYn/o+WatWSDqvYz7BAhS4blsokRDJwO
+	 bBnUUqyIUf/zQieHob10VOC5LozAGdvfqNXc2L+mfinFfxLLHA24enQO5T4gl+t+b5IKo
+	 44lQtKxH0D3/G+JlWwFZJD6795MSqIvXmgHbC6svGm3i0hyia0q0ZPyRAIXgvOmVggg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796142056;
+	c=relaxed/relaxed; t=1796160467;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=P4qhucmIke16ygjnXsyzTMsv3WtL3Y/uK8DFDJtJhw8=;
-	b=JB/6U8z1Ek5VmBtncA1dg6ujosfFz4KiuWyY9s+olvRd8u/fedq2kWpZBlf83EjiMHK/
-	 T9mswShmKgiar3FrGKODowvuWIYiKe9zvGPmRjcy27T5brEIJSOHgq0vhMEn7GXKnB5mj
-	 XD7SY/01U+sYLCEWQAPpgm2qGsKR2/DRKb8gENftk+gQu1kAmikguXP7hXKKIV5ebRD7e
-	 EafzOMyJi8BIBRxsxN7Z78jZmLotE3iOd6FNmMmJdmBvJb9ZFWYMNG8xxFgPNLhfdxfkg
-	 q84EQ2jW0GnmqalT8I04K5n6CKK/nuoQatSOu0AAiT7g10Z+c9Qy5EZVgEHmfK34heA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN7HDaWY;
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Forwarded-Encrypted:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=AzCiq1f6VKseie1B1LSGhDeGyx3VMBRjVzC3fUHGyes=;
+	b=pkwlBS90flQkOrUOf9O08o9iPqUDbFlnUP85lXs3qxCVpulb9XtQpTGcxM6F1Okz2YUv
+	 YGuT2ade16f1I9HuwysiYa9k4DPhsMr4hiPcXfd/2aKJ6ODhjxHOyhTgA6A9YcoQMXvEl
+	 0ca81v22quyNRMh+VJKq3FEH3zCzhbuIoIMwf3wAcUfqtsHPeqWaDJnT3n3Jdfofynmyq
+	 q3FRt4xthZV0QJWRN3vb/XVGtjzFTpSNJbls+RTp+xA9pDgjhR6QViwJZDx5Sshod/rBX
+	 zyQMUw6nBLTBRZh0aXjxsz5w4k0Ze+bXG/5fewK5IsRFrHN8NYAhPfttPNyzVfX0Mog==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796142056;
-	bh=P4qhucmIke16ygjnXsyzTMsv3WtL3Y/uK8DFDJtJhw8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	s=default; t=1796160467;
+	bh=AzCiq1f6VKseie1B1LSGhDeGyx3VMBRjVzC3fUHGyes=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=1mg2PE+uqXULX20G/+drL8MUsSHGGEyMlsHF2OeLhvRpJMHw0TzYR2HXmwaZTM0mH
-	 ScS0vBy9NYWazUy523sAPWPatkHSm8BqASoemynwiXytq14SZJ92n7uKHw/GRiVWyx
-	 PoCFN8P0gCs1qS+ra8mPUVVXWWoMQbZCLkfITTtZIDgT+zvbTeBxz4FpW5ZgQEnX8R
-	 xzK6gcYmKtci0OchiyQr2dkJsyiOKiI/OC86f5M/ruzetGZ7oEcieXwykK2D8nb89x
-	 w16XhTG9BUkwP4wlo1rbOFKGsHYKs263J5JPiiBOAjICnE6O3/d5VKG8zFZ6CmFLq9
-	 5+th6WLN03WQg==
+	b=pC29Pug3Z9Y6E4VwpVHhwUw7//cMpnk3xAV8lq3kpSZLQ3/AB92KRhnnJBBRekZfq
+	 MKfcuJzNYRoWUORf1coKXCY2E2XmKL8ik2fuGb/iBL2JqWzsKmJJFHK+zQTzIEJgVc
+	 9oZLhzH6DHl73kdqXRqTpIA+YWU77dAkuGlF0gsahJBovh0ZrsHbOkH25+djQ9lA1q
+	 4TUuv0Vk3e+Q+Hj+xSQk6+PxyDIbumrDRPwwUxaSy9H9BYhVyrkhWkF1hBDbC4ccjF
+	 tb89yOOoR+ktpl3bi3cZTZtszAr9MK6+DZu9JlNNJAWb1gVOlOlYDIxBK2b3/uquIZ
+	 JsEainHwoV+hA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5C9E140602;
-	Tue,  1 Dec 2026 16:20:56 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 603271184
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 11:26:24 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 43A9581E7F;
+	Tue,  1 Dec 2026 21:27:47 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 47691472
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 21:27:46 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 5DCEA40722
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 11:26:24 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 347C4608BD
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 21:27:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id noXh3LMYclbE for <intel-wired-lan@lists.osuosl.org>;
- Tue,  1 Dec 2026 11:26:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 749C54074A
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=matttbe@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=KN7HDaWY
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 749C54074A
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 11:26:22 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0210844198;
- Tue,  1 Dec 2026 11:26:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B4021F000C1;
- Tue,  1 Dec 2026 11:25:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796124381;
- bh=P4qhucmIke16ygjnXsyzTMsv3WtL3Y/uK8DFDJtJhw8=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=KN7HDaWYetoTbmqkDmCuMzKitCZGUwxMtAQ8DSauOU3wY5qqzMD7pAzD2jBToEsVi
- gvCdkyuy9bA0I8KDyLUudPXhn2fChY8MqR7+mmzgtvsBCXZIIZtop9Emab3VQHcDxw
- 8H5ODLNo7GBTo00eiqYP/04Ibhv/fxbivvnH53/CFQZbErJBUdrF+xZ8MtStRGvq3K
- 0IOSXHhVkcTE1qeXiDx883rj5Va9LWXoddUVHXaanxis1GUoqHuq9Qi3H6kDzzR1sC
- YXlNnceBJ/sYYbjIdYAF7F2fdlSHwLzmT5OoJraP7kfSDNUbBG0ILPDXffwNlC3rkz
- Xvpu9tSzNWyMQ==
-Message-ID: <370ed54f-3050-4999-b402-01ce06d12d69@kernel.org>
-Date: Tue, 1 Dec 2026 12:25:41 +0100
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WsJ0PtV5O_3T for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  1 Dec 2026 21:27:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 690C66089F
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=209.85.216.41
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.85.216.41;
+ helo=mail-pj1-f41.google.com; envelope-from=jttelaak04@gmail.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=telaak.dev
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com
+ [209.85.216.41])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 690C66089F
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 21:27:45 +0000 (UTC)
+Received: by mail-pj1-f41.google.com with SMTP id
+ 98e67ed59e1d1-3b53db3d0a5so2068158a91.0
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 01 Dec 2026 13:27:45 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796160464; x=1796765264;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=AzCiq1f6VKseie1B1LSGhDeGyx3VMBRjVzC3fUHGyes=;
+ b=knwSYApL9mAwmDf2aK/23hWprWVAfLAXtfyAe3jg3cVz/20p3ro5RAjpo6WcuEJK0k
+ ze35n4xdtd/PAtI2uUvIwNj9/1MV7eihYLaJHkszVGRqYZ/YWvrlwCosE5AiFreTe77b
+ wUfoCNSh6WvdGjN2fx4EGQ5HPPOQXhtMjlTnIcWZTt4eC1YIOtCBH9QCURbnrBwS0V39
+ XkiLwfB0JtbHWO1qpVVW+UTjO7N8TkmgMmIueHSI26/eQHhaZyZGpt2V7VOVd3+oqgSA
+ BQVNQYXwYloxPWds04ETgZaWo7sd49JXHUxa+yroMIYbbWnOtOvCkZmRh9aTDvnhfa2Z
+ X0+w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE0a1DrixDXMoS1eXjBk0kmVV0vGlvuvKx7if686HZ1Q7ISm9/9Q9hndwoXmRl69LR+LfSIH+PZ6SLBuHJtFBk=@lists.osuosl.org
+X-Gm-Message-State: APuU4Z+GaxLdn2FSRX7UtDy4e7804is+A40pTemSRpPGEi9jzL/vM1x+
+ 5+T0ztpfJgkBU+N3byBtlEtw4fid5ljtbVro487FIWBNRakMHQXRjDk2ssUke03D
+X-Gm-Gg: AZFdTZdegqkOueOp8PUnafTdiOsTrQa5uTiHT4a/XT5CPpWS907bkEZolpAamnDFVv6
+ TAdTqpTkj8AHBjQgNfo4ckPiss6ggjNpzcsi53KWNGCBSNGNczxD7A1AmA+D88iRRzuiJDDT/h1
+ 4N1vU5/jYjY6l5eoxLIPbFA5LJpyOdxHygY8LZfOR/X5ViKEgbbuzStj8PIm++LGQDEECGYt2kN
+ l5ecu9axw2ngGwVIqqYoMYzPhg5HxDwdXBDUIrBXV9nSi2Xf1Pcy9JOTsZ0UGOoy2J03o3P/kph
+ 3RHxiXXKi6EM2OPAKwcGoKQVLPLIEfEc91uJo+oRCYu8g3xr/uxhphPzxUpXuEohtep23HoxVTo
+ QKEfmN2rh2JD9sAOCRJgJsItNVh+dVlTlPOPziB3FyDAmXoiXlgWVJEN+/Rj9qJby5an903BHxv
+ IHfkoxw2PhQ+8zkPgWNbVolZuMjW7p5vHllvMGh6UFAtAn9MuxdAqzyOndvcgjlfyusDgPpEu6b
+ KH7pkHsv0xpnIoMxLd0PL+2GX2HIszt+7W2NwT9RLHUomNjUaanXdqCUZsRjnX/66BT5AR15NY6
+ qVkj6GJWxNLoIfihU/Qfu/2Vzt86vEqL2d81qKrhkpBHq6UhxCKLo4t1D4yc6sYcBfsyov82f62
+ Rl7lkVQPwHqSTpmqSsF2XUK3jNt41Ij7KvuEtJgM=
+X-Received: by 2002:a17:90b:6c6:b0:3b5:32db:12a with SMTP id
+ 98e67ed59e1d1-3b532db0513mr17535374a91.19.1796160464321; 
+ Tue, 01 Dec 2026 13:27:44 -0800 (PST)
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com.
+ [74.125.82.52]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b495035339sm46356035a91.0.2026.12.01.13.27.42
+ for <intel-wired-lan@lists.osuosl.org>
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 01 Dec 2026 13:27:43 -0800 (PST)
+Received: by mail-dl1-f52.google.com with SMTP id
+ a92af1059eb24-1b546061d58so3836339c88.1
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 01 Dec 2026 13:27:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1;
+ AL+hErFFjxdkIxBCIoLvLac/gG8v1kQ10B1HiOjvTCQGu7+NHJOeYAqHEIeT8rDroaHeXcQwApOzvldmTi1HrOI1e6w=@lists.osuosl.org
+X-Received: by 2002:a05:7300:cf1e:b0:36c:b138:651e with SMTP id
+ 5a478bee46e88-3857093fd1cmr43336169eec.22.1796160462278; Tue, 01 Dec 2026
+ 13:27:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v4 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-Content-Language: fr
-To: Fernando Fernandez Mancera <fmancera@suse.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
- Chuck Lever <cel@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
- Petr Machata <petrm@nvidia.com>, Jiri Pirko <jiri@resnulli.us>,
- Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- Miri Korenblit <miriam.rachel.korenblit@intel.com>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
- <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
- Marek Lindner <marek.lindner@mailbox.org>,
- Simon Wunderlich <sw@simonwunderlich.de>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Sven Eckelmann <sven@narfation.org>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
- Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
- Allison Henderson <achender@kernel.org>, Jamal Hadi Salim
- <jhs@mojatatu.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
- Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
- Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond
- <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>,
- Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
- Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen
- <tung.quang.nguyen@est.tech>, Steffen Klassert
- <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Qingfang Deng <qingfang.deng@linux.dev>, Julian Braha
- <julianbraha@gmail.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Eric Biggers <ebiggers@kernel.org>, David Disseldorp <ddiss@suse.de>,
- Ard Biesheuvel <ardb@kernel.org>,
- Lukas Prause <lukas.prause@ikt.uni-hannover.de>,
- Tim Fuechsel <t.fuechsel@gmx.de>, Kuniyuki Iwashima <kuniyu@google.com>,
- Martin KaFai Lau <martin.lau@kernel.org>, Amery Hung <ameryhung@gmail.com>,
- Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org, linux-net-drivers@amd.com,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-wireless@vger.kernel.org,
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
- linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
- linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
- bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
- rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
- linux-security-module@vger.kernel.org
-References: <20261127171824.27362-1-fmancera@suse.de>
- <20261127171824.27362-2-fmancera@suse.de>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261127171824.27362-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailman-Approved-At: Tue, 01 Dec 2026 16:20:54 +0000
+References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
+ <20261201-e1000-phylink-v1-1-21e6f1c816a0@telaak.dev>
+ <50513673-92e6-409e-84db-7f3b5c45db83@lunn.ch>
+In-Reply-To: <50513673-92e6-409e-84db-7f3b5c45db83@lunn.ch>
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Tue, 1 Dec 2026 16:27:31 -0500
+X-Gmail-Original-Message-ID: <CAPY4CJ76jnD_xGUTMUUkH=dOaOetmO6BAoqUX_scpmT2FcuZmQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o-V1twhjycVptAzq2C781yK3WOouS5tkLW4cfM9KtC2lZ-5fFnkS7Gwak
+Message-ID: <CAPY4CJ76jnD_xGUTMUUkH=dOaOetmO6BAoqUX_scpmT2FcuZmQ@mail.gmail.com>
+Subject: Re: [PATCH iwl-next 1/4] dt-bindings: net: add the Intel CE4100 GbE
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Russell King <linux@armlinux.org.uk>, intel-wired-lan@lists.osuosl.org, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -245,60 +159,23 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Fernando,
+Hi Andrew,
 
-On 27/11/2026 18:17, Fernando Fernandez Mancera wrote:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
+> This works well for MAC/PHY pairs, but not when it is MAC/MAC. I
+> assume you have the switch inserting the delays? That is O.K, but
+> having a comment explaining that stops DT developers trying to sneak
+> passed a phy-mode = 'rgmii' for a MAC/PHY pair because there is an in
+> tree DT blob doing that.
 
-Thank you for implementing April fool jokes^H^H^H^H looking at that! :)
+Yes, the switch port inserts them on that board, and the MAC adds none.
+I will add a comment to the example in v2.
 
-(...)
->  net/mptcp/Kconfig                             |  2 +-
-
-(...)
-
-> diff --git a/net/mptcp/Kconfig b/net/mptcp/Kconfig
-> index be71fc9b4638..c5b660fdda4c 100644
-> --- a/net/mptcp/Kconfig
-> +++ b/net/mptcp/Kconfig
-> @@ -1,7 +1,7 @@
->  
->  config MPTCP
->  	bool "MPTCP: Multipath TCP"
-> -	depends on INET
-> +	depends on INET && IPV4
->  	select SKB_EXTENSIONS
->  	select CRYPTO_LIB_SHA256
->  	select CRYPTO_LIB_UTILS
-
-For MPTCP:
-
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
-
+Thanks,
+Joseph
