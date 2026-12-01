@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB94C606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 00:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D9B606A329
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 00:35:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=5HV3ryZI;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qqpfaPmW
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=gYnF8BEk;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QoJGPIyr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B90BA607F0;
-	Tue,  1 Dec 2026 00:35:18 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D52E480F59;
+	Tue,  1 Dec 2026 00:35:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id j966CwMysomi; Tue,  1 Dec 2026 00:35:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 270F5607E0
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796085317;
-	b=b15T4Rm/0ULMhou9FcXcJUgHe7aLlL+AjeKZ8EialPQvTRnGUu2+j3yhEbrKUB8IBWqi
-	 0XH5kfZFL6Ls/Y9KO6VemuhJ8dc3EyVCOWcCQslbxKWySXS0+EJeoFztnMwAsspoQznqo
-	 zp6aHH57+L8VFDWBaRKbjjsT8iUesarsR0/IU7hNUf6evnZ1w9dfU7W2GDCCV8p/Xj2LC
-	 zV+5Ou6Eggrdy/LOdTC5qIsPjJL3MBRWlB3MuTnCpbW0Qkw0PuMWpDJ2OzITWlkWfm+pv
-	 MQbPF8mB8/d4cs8HAGMt3eJUthUtY6GNfmy74ix1phgRRREJ9ABWx6o7BxjSyASbKLA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1Sy77w78HjOX; Tue,  1 Dec 2026 00:35:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0BA5B80F6A
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796085319;
+	b=TLrN9/L2bGXn/YqI/bmb1Xgj1nPjCHKcMeUN7PUEs/MhJds8F9ZCalph7YVg8xuaGavR
+	 tipN3ZG3dd+RArxbqdonU4Ikh6/HoOs5fqE2RLJh+gQZIDLKG9gOoxsi/eilaFNZUOrns
+	 vDA1pFi54fLDVFBUYHMS1sLdNSpovgTNUObTB73sI8OHItLPJPisA+WhTDiJLhkExMW+Q
+	 BhsEfdSdipOLECIJjC3XDiZwTQSOAsNlFh0pOtsRepws0bL2tDrpQ4Qml2kQ898bx06qb
+	 mhkQWqeGyhfJwSNAQ1ndYkCOBPOhl1SzUqBBBnDiMyNd9dpJGfnDb01ywlkOhpHznjg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796085317;
+	c=relaxed/relaxed; t=1796085319;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,77 +32,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Rspamd-Queue-Id:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=pe3bK2POPmaAntDlcklDyapugT4/ZMq4N97C37Ve+sY=;
-	b=D4ZcloFDBlMPWJ3TrJ6GXVr6IjGOBY4jdmdcoLL1fD2RsC19uhNnMpys5QwL96+rIwN9
-	 L9cdCf6lS2KXgJLnD+dU3oc8hTC0oGB5jIsp1rtLTGSRJuw6hUAC9gG73r191rJpdko+0
-	 D4fICTgBTXJrrsqmTkD7QkS0iV9jBrjHNVbZAnRNud/ag6S33bBvgKWMPUA8cekY6tXUk
-	 1S28SGDW2TdQtawD9961ECp64anQl6mAtSgvy3wAbo2sra6Ys2orK9Sq0YZFelJuAN9eG
-	 QnseFHwduuj2NO2Vah8UtEae7C5dpLGC8N3R4HHjMh9ROHSk9JlukYvCd4Il78XSOiw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=none header.from=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qqpfaPmW;
+	bh=NfzU5O0pXCPucBTa7AWhVzU32cZNjStJSPJ36yOTjvU=;
+	b=HVmftezZBUr1tOOL2joE41C6hbUshB59fEQD1G7p0QnSrEcHrvXY/N2ldzn2GTiu1Rr8
+	 x050o4nXW5w2Gipfpv/RUvY9xeKqhzkEKKuX//zybcUFpm+JzPvsTVogxw8YPR2B4biex
+	 JQvevg3Ti+Uo8DKasd3pdmMCkWwvLk80lEQ88bKfue4KrRJXNew+kJlAPYZi5lGWhkbox
+	 bldrX12RFw2hvTmV06yxdg6QS9LEkhut5tkf2bZYxhGXuMSXfetK5z3sT+WLIAAvswTMa
+	 cRMGHt9LDQv3SysakkL+satWiKX7xQ3Lbh6Jg0aEEP55pTyIiJMkUXxNpU0Zv08HhHA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796085317;
-	bh=pe3bK2POPmaAntDlcklDyapugT4/ZMq4N97C37Ve+sY=;
+	s=default; t=1796085319;
+	bh=NfzU5O0pXCPucBTa7AWhVzU32cZNjStJSPJ36yOTjvU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=5HV3ryZIBff+JTEDgwPV6hH1DQ54zoZYDCkkvVaG70YJWkMZNVylwaqBzW7SenxG3
-	 xvJKIFF1i7JWPkhO5mEJmxGxj0ImqJwmucW1PYh/sYN5IAXs2xC5NSBRvhOKNjtH9K
-	 ajkQPKQeokzt/Ow2HrE+qQrckA2UZPW2CpBBwfH3AJDWLW6+MJmj6ANbjsJbWks8ux
-	 ZGse0s+RonO6p2EFSbmBxla7vOSlR+bUYT6qRPPkz7KOIbisMyO37dBysOmRX5oy6J
-	 IvNcFulfwlbrWsPBlHUeF1wVaEdIjPLpv8Cxht0V4B8LxTzj/ROgrRpKJR3axAV+ry
-	 JBYt/O6JijVfQ==
+	b=gYnF8BEktBBo3h1tw3Yg9AhVzTx4KgCK0Zdj2eshjsZbD7fbknW1T3xp1imR2GkGI
+	 7P0avKj0sNyaGPUsM0P2Hm/iA3JaLbhgTI6Vj+XSH+6ezzZoPWf6/AZjr67iPxKGCA
+	 7tU9B9eaARs4kW9yJyUoIuTEZvyv0DrH3L8FHKG+wR6zCubw/MSNSR3RQxUYPnF0d4
+	 VqryUKOi+AcgUpaUFRJnIAGl7bZrJRquXkc778ljHG55NyzkIhw+XQpZndKHa8tDP8
+	 uEwQovyXRPt+pKqtqB8w4oS1X2yu+edQpH3bvPUq+W4ivXblkefvUUjbEBhvt7l5La
+	 K6t05W4lKq8tw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 270F5607E0;
-	Tue,  1 Dec 2026 00:35:17 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5939E49E
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0BA5B80F6A;
+	Tue,  1 Dec 2026 00:35:19 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 11443373
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 4B411607D4
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:15 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id EBAE8607D4
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iHUETtxE7dOi for <intel-wired-lan@lists.osuosl.org>;
- Tue,  1 Dec 2026 00:35:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2863260730
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2001:67c:2050:102:465::110"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:67c:2050:102:465::110; helo=mout-b-110.mailbox.org;
- envelope-from=antonio@mandelbit.com; receiver=<UNKNOWN> 
+ id GWJRSK2q_Lnp for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  1 Dec 2026 00:35:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BDF1F60730
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=195.10.208.62
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.62;
+ helo=mout-b-202.mailbox.org; envelope-from=antonio@mandelbit.com;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=mandelbit.com header.i=@mandelbit.com
- header.a=rsa-sha256 header.s=MBO0001 header.b=qqpfaPmW
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org
- [IPv6:2001:67c:2050:102:465::110])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 2863260730
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:13 +0000 (UTC)
+ header.a=rsa-sha256 header.s=MBO0001 header.b=QoJGPIyr
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id BDF1F60730
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:16 +0000 (UTC)
 Received: from smtp1.mailbox.org (smtp1.mailbox.org
  [IPv6:2001:67c:2050:b231:465::1])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jdhk63YP2zNl43;
- Tue, 01 Dec 2026 01:35:10 +0100 (CET)
+ by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jdhk90Nb1zKm48;
+ Tue, 01 Dec 2026 01:35:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1796085310;
+ s=MBO0001; t=1796085313;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=pe3bK2POPmaAntDlcklDyapugT4/ZMq4N97C37Ve+sY=;
- b=qqpfaPmWJBoQVYL69P7utBfFzVBvtTwADxJ9MIywRK4v9Ei4tj9B6bnoum+NhdahRgIrft
- ddKd4HHLn1LT089QSMTRuvP5LoY0ZaW+4XKL2dMvh9R5Plu9zXuYM9B5BSxy6fvdWTcRD9
- enyv6U7CbBfFKOXuf/e+tSITgRzk4WQD2S2hWyL4jd1HaS6cuuoqARivoXW1akPNbh7VJk
- fPrv1o/y6lXl++l+r0sKEXhqyihBqn7dgg4rEZN0mHDSVagpfLQh3T4RYbhVsIM8RSN52m
- OoGGlBDNNlxm13j+u0jj4qBqxSM2ehc5ecxm5wTjyRk1N8lv2KuXojQDbfIZOg==
+ bh=NfzU5O0pXCPucBTa7AWhVzU32cZNjStJSPJ36yOTjvU=;
+ b=QoJGPIyrUnFiLaDz0TSKscq9HM4zRMfqenpgHNG5CgFmWxomLYaN5cDav5HFpwFUJoHCZ8
+ HR8GToojCxnRnsUuw74aKAU0ZrE/sAq0x3NkViIXgSuPzAlx/Jc1bKDtJlILRVNh/a2eXP
+ y3ts357+yyzL4vvv0mgTyRDOFGRRq1TWAVNJ8BMlYW+3q9dEEVwcGkE+N78MJ5Vr3C4iHm
+ h0878Kf7YvMO2qyApqBoR7KlHw6MlHCG61836BHKNl6vjppUm93XGVV9HwyI16I+6b5jW5
+ yyTGEweQTy3F7gOtEkx12Oydqu9F+JOeoJ4AqkQtNE916QXhTaZ+3cK3UztaNA==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates
  2001:67c:2050:b231:465::1 as permitted sender)
@@ -123,18 +119,18 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>, Taehee Yoo <ap420073@gmail.com>,
  Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>,
  "Gustavo A. R. Silva" <gustavoars@kernel.org>,
  linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 2/9] amt: offload provider registry and
- lower-device lifecycle
-Date: Tue,  1 Dec 2026 01:34:49 +0100
-Message-ID: <20261201003458.3731956-3-antonio@mandelbit.com>
+Subject: Re: [RFC PATCH net-next 3/9] amt: offload group object,
+ desired state and reconciler
+Date: Tue,  1 Dec 2026 01:34:50 +0100
+Message-ID: <20261201003458.3731956-4-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261107184437.2783174-3-omar@blockcast.net>
+In-Reply-To: <20261107184437.2783174-4-omar@blockcast.net>
 References: <20261107184437.2783174-1-omar@blockcast.net>
- <20261107184437.2783174-3-omar@blockcast.net>
+ <20261107184437.2783174-4-omar@blockcast.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 4jdhk63YP2zNl43
+X-Rspamd-Queue-Id: 4jdhk90Nb1zKm48
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -147,83 +143,118 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
 X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Sat, Nov 07, 2026 at 06:44:28PM +0000, Omar Ramadan wrote:=0D
-> +static int amt_offload_required_refused_set(const char *val,=0D
-> +					    const struct kernel_param *kp)=0D
+> +static bool amt_ofl_op_overran(struct amt_offload_bound *b, ktime_t t0)=
+=0D
 > +{=0D
-> +	pr_warn("offload_required_refused is read-only; ignoring \"%s\"\n",=0D
-> +		val ? val : "");=0D
-> +	return 0;=0D
+> +	u32 tmo =3D b->caps.op_timeout_ms;=0D
+[...]=0D
+> +	return tmo && ktime_ms_delta(ktime_get(), t0) > tmo;=0D
 > +}=0D
 =0D
-netdev doesn't take new module parameters :)=0D
-And this one is a counter that is global across network namespaces.=0D
-Please drop it; if the counter is needed, report it through netlink (as=0D
-discussed in the cover letter).=0D
+This runs only after the op has returned, so it can't detect a wedged=0D
+provider:=0D
 =0D
-> +static LIST_HEAD(amt_offload_providers);=0D
+- Hung op: the reconciler keeps st->mutex. amt_offload_teardown() then=0D
+  blocks in mutex_lock(&st->mutex) with RTNL held, so any ip link del or=0D
+  unregistration of the lower stalls RTNL system-wide.=0D
 =0D
-The comment above calls this an RCU list for readers outside RTNL, but=0D
-there are no such readers: the only lookup asserts RTNL. A plain list=0D
-is enough, no?=0D
+- Slow but successful op: amt_ofl_reset() flushes every object and=0D
+  requeues every group. If the provider is consistently slower than=0D
+  op_timeout_ms, the first replayed op overruns again, and the cycle=0D
+  repeats with no backoff. Offload never engages. Selftest case 6=0D
+  converges only because it sets stall_ms back to 0.=0D
 =0D
-> +	p->lower =3D lower;=0D
-> +	p->ops =3D ops;=0D
-> +	list_add_rcu(&p->node, &amt_offload_providers);=0D
+Please drop the timeout and the reset/replay machinery (see 1/9).=0D
 =0D
-There is no reference on @lower and no reg_state check. A provider that=0D
-registers too early or too late leaves an entry that can later match a=0D
-reused pointer. The lookup also matches the relay's stream_dev exactly,=0D
-so a relay on a VLAN or bond over the capable port can never offload.=0D
+> +static bool amt_ofl_op_done(struct amt_offload_state *st,=0D
+> +			    struct amt_offload_bound *b, u64 epoch, bool overran)=0D
+> +{=0D
+> +	if (overran)=0D
+> +		amt_ofl_reset(st, b);=0D
+> +	if (b->pub.epoch =3D=3D epoch)=0D
+> +		return true;=0D
 =0D
-> +	/* 1. Stop admission and wait for every ops->xmit already admitted. */=
+The ops are serialised under st->mutex, so the epoch only changes=0D
+through the reset just above it. "Stale" is therefore exactly=0D
+"overran", and the stale counter always equals the reset counter.=0D
+I think the epoch is adding nothing here, no?=0D
 =0D
-> +	WRITE_ONCE(b->admitting, false);=0D
-> +	synchronize_net();=0D
-[...]=0D
-> +	RCU_INIT_POINTER(amt->offload, NULL);=0D
-> +	synchronize_rcu();=0D
-> +	kfree(b);=0D
+> +static void amt_ofl_desync(struct amt_offload_state *st)=0D
+> +{=0D
+> +	if (st->desync)=0D
+> +		return;=0D
+> +	WRITE_ONCE(st->desync, true);=0D
 =0D
-This costs two grace periods per relay under RTNL, the second one a=0D
-plain synchronize_rcu(). Unregistering a provider or a lower that=0D
-carries N relays therefore costs 2N grace periods under RTNL. After the=0D
-first grace period no reader is inside xmit; later readers only need b=0D
-to stay allocated, so kfree_rcu() can replace the second one. Clearing=0D
-admitting on all relays first and waiting once would remove the=0D
-remaining N-1.=0D
+Nothing ever clears desync: not teardown, not rebind, not provider=0D
+re-registration. So one failed GFP_ATOMIC allocation in=0D
+amt_ofl_member_add() keeps the relay in software until it is deleted.=0D
+Meanwhile offload/bound reads 1, and a required-mode relay keeps=0D
+carrier up. As your nomem comment already suggests, rebuild the desired=0D
+state from the tunnel walk in process context, then clear the flag.=0D
 =0D
-> +	err =3D amt_offload_attach(amt, extack);=0D
-> +	if (err) {=0D
-> +		netdev_upper_dev_unlink(amt->stream_dev, dev);=0D
-> +		unregister_netdevice(dev);=0D
-> +		goto err;=0D
-> +	}=0D
+> +	if (!st->enospc || !st->enospc_at ||=0D
+> +	    st->hw_objs + max(st->enospc_at / 8, 1U) > st->enospc_at)=0D
+> +		return;=0D
 =0D
-A refused required-mode relay is registered and then unregistered, so=0D
-userspace sees RTM_NEWLINK and RTM_DELLINK for a link whose creation=0D
-failed. The provider lookup needs only stream_dev; please do it before=0D
-register_netdevice().=0D
+The hysteresis can park groups forever:=0D
+- Every error parks a group (-ENOMEM, -EINVAL, -EIO), not only -ENOSPC.=0D
 =0D
-> +static const struct attribute_group amt_offload_group =3D {=0D
-> +	.name =3D "offload",=0D
-> +	.attrs =3D amt_offload_attrs,=0D
-> +};=0D
+- A refusal with nothing programmed leaves enospc_at =3D=3D 0, so that=0D
+  group is never retried short of a reset or a rebind.=0D
 =0D
-New per-netdev sysfs won't be accepted (as per the cover letter comment).=0D
-Also, this group is in amt_groups, so it shows up on gateway-mode devices=0D
-too.=0D
+- On a steady or growing relay, hw_objs never falls by an eighth.=0D
 =0D
-> +static int __maybe_unused amt_offload_track(struct list_head *list,=0D
-> +					    void *handle)=0D
+- Endpoints added for the refused group stay programmed and keep using=0D
+  the table that was full.=0D
 =0D
-Patch 3 deletes this helper, struct amt_offload_ref and the two lists.=0D
-Please don't add code that the next patch removes :)=0D
+- hw_objs mixes endpoints and groups, so endpoint churn can unpark=0D
+  groups that were refused for a full group table.=0D
+=0D
+Retrying -ENOSPC on a timer with backoff and rolling back the unused=0D
+endpoints would fix it. Better still, leave this policy to the driver.=0D
+=0D
+> +	hlist_for_each_entry(m, &tunnel->offload_members, tun_node) {=0D
+> +		if (!memcmp(&m->grp->key, &gkey, sizeof(gkey))) {=0D
+=0D
+Every join and leave walks the tunnel's member list under st->lock,=0D
+which is shared by the whole relay and taken with BH disabled. With=0D
+max_groups at its policy limit of 4096, a gateway joining all its=0D
+groups costs about 8M memcmp() calls with BH off (!)...=0D
+Storing the member pointer in the gnode should make this O(1).=0D
+=0D
+> +static unsigned int amt_offload_op_budget =3D 1000;=0D
+> +module_param_named(offload_op_budget, amt_offload_op_budget, uint, 0444)=
+;=0D
+=0D
+Please drop the module parameter.=0D
+=0D
+The budget also doesn't bound teardown. A teardown waits on st->mutex=0D
+for a running pass, which can still issue up to 1000 group_disable=0D
+calls from its gone list, or an unbudgeted release after desync.=0D
+Teardown then issues one op per remaining object, all with RTNL held.=0D
+Calling ->flush() once at teardown would bound it.=0D
+=0D
+> +static void amt_tunnel_unlink(struct amt_dev *amt,=0D
+> +			      struct amt_tunnel_list *tunnel)=0D
+> +{=0D
+> +	list_del_rcu(&tunnel->list);=0D
+> +	amt->nr_tunnels--;=0D
+> +	amt_ofl_tunnel_gone(amt, tunnel);=0D
+> +}=0D
+=0D
+You list the tunnel-lifetime windows as inherited. In software a gnode=0D
+added after amt_clear_groups() is harmless, because the fan-out walks=0D
+tunnel_list. Here it becomes a member hanging off a freed tunnel that=0D
+no later tunnel_gone removes, so the provider keeps replicating to a=0D
+gateway that has left until the relay is deleted. That makes the net=0D
+series a hard prerequisite, and member_add should refuse a tunnel that=0D
+has already been unlinked.=0D
 =0D
 Regards,=0D
 Antonio=0D
