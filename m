@@ -2,153 +2,113 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39CC606A333
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 21:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178E7606A320
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 21:38:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=pC29Pug3
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=zrQhZKIM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH/i9AeX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BB17B81E73;
-	Tue,  1 Dec 2026 21:27:47 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E7C4A80F38;
+	Tue,  1 Dec 2026 21:38:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tfON3coMsmEg; Tue,  1 Dec 2026 21:27:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 43A9581E7F
+ id UwdZMO6nJTiZ; Tue,  1 Dec 2026 21:38:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0DAF980F42
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796160467;
-	b=fX+TqB4ZNBKiL1k0yk/YlXAgYz+Ve61GrWnf8haeDLkCyQKSFHZm6qFYjZkvRK0TEPUV
-	 nmjTT5ktwa81QNXJTredgDxnjyv2JaibApw3uCbuM21gXWDKNMP/egc72EW8W0BhRaPgl
-	 CtC5WRP7iBZlh6d3jFSU2PhgoQsBVvJKYsEc2OYn/o+WatWSDqvYz7BAhS4blsokRDJwO
-	 bBnUUqyIUf/zQieHob10VOC5LozAGdvfqNXc2L+mfinFfxLLHA24enQO5T4gl+t+b5IKo
-	 44lQtKxH0D3/G+JlWwFZJD6795MSqIvXmgHbC6svGm3i0hyia0q0ZPyRAIXgvOmVggg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796161102;
+	b=eUPw02A4Ef+uOUGQL1gE0OAfXFEz5LQsPm0TPerviziDPqOoD1uLcc0ZeFDFCjxxzKqw
+	 aJEJYfOYLswRcGhHX1f34EgJi5T270SA5jGXUZqPe9KfqIxooMAkkNi6f+P9N+CJh8WiQ
+	 2xWtWXWC1o+bkiLl7/FxqcQAf7ijvc+ehBmdvT0icBfH2Tv51fKowxW5pk7qYz6vci6RX
+	 jn/0bscQBnLtQtVigYULgz9C/Q183JrjR65Qeii9qqRL4Y/rJF+hDvJB57cIdriI1EkzS
+	 zRID900HZMAPBZPgrzP4S8E53LF4DEocc+G6G4+TuvYQQ7ZQOUBcSLDlQRcOzzGkRLA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796160467;
+	c=relaxed/relaxed; t=1796161102;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:Received:X-Forwarded-Encrypted:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=AzCiq1f6VKseie1B1LSGhDeGyx3VMBRjVzC3fUHGyes=;
-	b=pkwlBS90flQkOrUOf9O08o9iPqUDbFlnUP85lXs3qxCVpulb9XtQpTGcxM6F1Okz2YUv
-	 YGuT2ade16f1I9HuwysiYa9k4DPhsMr4hiPcXfd/2aKJ6ODhjxHOyhTgA6A9YcoQMXvEl
-	 0ca81v22quyNRMh+VJKq3FEH3zCzhbuIoIMwf3wAcUfqtsHPeqWaDJnT3n3Jdfofynmyq
-	 q3FRt4xthZV0QJWRN3vb/XVGtjzFTpSNJbls+RTp+xA9pDgjhR6QViwJZDx5Sshod/rBX
-	 zyQMUw6nBLTBRZh0aXjxsz5w4k0Ze+bXG/5fewK5IsRFrHN8NYAhPfttPNyzVfX0Mog==
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:Date:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=qtDJApcT9uMjAGTduwQ5DGrbPnt9chxocSrOmIhQdUk=;
+	b=dHCSQGMBrhLbxO+AfsH2jxrgdhnYc6JY4sgQJD0KVPPH4RIpckdTDyyAWFdsZb/Z5ncI
+	 pDSbnbDzmDG2GMWq2xmjwlAIhvss9OZx0CF3OIlX08xFGkflAQ/Bhz7Npsb0Q5M75rVYd
+	 dde+87Onkcb6emNSo/dsQq7rVgfJkwFvDrprrLEZI0WXYANY7/ovftQmthmxVBLLCdhCe
+	 xlx6xDUMXRv6Ew+9RM723Ru2b0hve6jzlikEu5qxdWHQ5tv+e8hQKYmL/gIQgwhhDLAzf
+	 DQIwcoMFwPkzURjh2PJbXDatw5O9Z+TPYom6L1bm/8PZ38wK5M+ojRnRBCX3ZB6eaow==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gH/i9AeX";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796160467;
-	bh=AzCiq1f6VKseie1B1LSGhDeGyx3VMBRjVzC3fUHGyes=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	s=default; t=1796161102;
+	bh=qtDJApcT9uMjAGTduwQ5DGrbPnt9chxocSrOmIhQdUk=;
+	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=pC29Pug3Z9Y6E4VwpVHhwUw7//cMpnk3xAV8lq3kpSZLQ3/AB92KRhnnJBBRekZfq
-	 MKfcuJzNYRoWUORf1coKXCY2E2XmKL8ik2fuGb/iBL2JqWzsKmJJFHK+zQTzIEJgVc
-	 9oZLhzH6DHl73kdqXRqTpIA+YWU77dAkuGlF0gsahJBovh0ZrsHbOkH25+djQ9lA1q
-	 4TUuv0Vk3e+Q+Hj+xSQk6+PxyDIbumrDRPwwUxaSy9H9BYhVyrkhWkF1hBDbC4ccjF
-	 tb89yOOoR+ktpl3bi3cZTZtszAr9MK6+DZu9JlNNJAWb1gVOlOlYDIxBK2b3/uquIZ
-	 JsEainHwoV+hA==
+	 Reply-To:From;
+	b=zrQhZKIMXpx4LxfHsVNZ+9LoMlRw4vHkE3NwzlM/G29b7cx0vKFluPfxp93sOXA1d
+	 U2g8lBXoF5MAd81HRQ6R3s+3/YlwdwczRX2IcpYoFX+sevVU7mW3eTKLP4rwutTmoi
+	 1nrTto1FzMj5oXcFM5H8Vol1BljtAZWBdfNxqhHEwsekoCLqbiNIUd3zqHukNxYbBN
+	 A1irT9Qw+lplACQIMDtDe40z4HYN3oxLp8MIDlgT5vOkWL5zOymyoVhKn9AwMdad23
+	 yr4j7+A9qoaJ5ZL+OEIsR3eKe2SQ1jByKeQPp2CRXoYHrwZCkN0AZbXOL6WQsEMvOg
+	 CqT2acpwITl6Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 43A9581E7F;
-	Tue,  1 Dec 2026 21:27:47 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 47691472
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 21:27:46 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0DAF980F42;
+	Tue,  1 Dec 2026 21:38:22 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1C1C9AFC
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 21:38:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 347C4608BD
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 21:27:46 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 0D7B6808A9
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 21:38:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WsJ0PtV5O_3T for <intel-wired-lan@lists.osuosl.org>;
- Tue,  1 Dec 2026 21:27:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 690C66089F
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=209.85.216.41
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.85.216.41;
- helo=mail-pj1-f41.google.com; envelope-from=jttelaak04@gmail.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 96X7B8zUim1d for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  1 Dec 2026 21:38:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org F2FB980847
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=none (p=none dis=none) header.from=telaak.dev
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com
- [209.85.216.41])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 690C66089F
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 21:27:45 +0000 (UTC)
-Received: by mail-pj1-f41.google.com with SMTP id
- 98e67ed59e1d1-3b53db3d0a5so2068158a91.0
- for <intel-wired-lan@lists.osuosl.org>; Tue, 01 Dec 2026 13:27:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796160464; x=1796765264;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=AzCiq1f6VKseie1B1LSGhDeGyx3VMBRjVzC3fUHGyes=;
- b=knwSYApL9mAwmDf2aK/23hWprWVAfLAXtfyAe3jg3cVz/20p3ro5RAjpo6WcuEJK0k
- ze35n4xdtd/PAtI2uUvIwNj9/1MV7eihYLaJHkszVGRqYZ/YWvrlwCosE5AiFreTe77b
- wUfoCNSh6WvdGjN2fx4EGQ5HPPOQXhtMjlTnIcWZTt4eC1YIOtCBH9QCURbnrBwS0V39
- XkiLwfB0JtbHWO1qpVVW+UTjO7N8TkmgMmIueHSI26/eQHhaZyZGpt2V7VOVd3+oqgSA
- BQVNQYXwYloxPWds04ETgZaWo7sd49JXHUxa+yroMIYbbWnOtOvCkZmRh9aTDvnhfa2Z
- X0+w==
-X-Forwarded-Encrypted: i=1;
- AL+hErE0a1DrixDXMoS1eXjBk0kmVV0vGlvuvKx7if686HZ1Q7ISm9/9Q9hndwoXmRl69LR+LfSIH+PZ6SLBuHJtFBk=@lists.osuosl.org
-X-Gm-Message-State: APuU4Z+GaxLdn2FSRX7UtDy4e7804is+A40pTemSRpPGEi9jzL/vM1x+
- 5+T0ztpfJgkBU+N3byBtlEtw4fid5ljtbVro487FIWBNRakMHQXRjDk2ssUke03D
-X-Gm-Gg: AZFdTZdegqkOueOp8PUnafTdiOsTrQa5uTiHT4a/XT5CPpWS907bkEZolpAamnDFVv6
- TAdTqpTkj8AHBjQgNfo4ckPiss6ggjNpzcsi53KWNGCBSNGNczxD7A1AmA+D88iRRzuiJDDT/h1
- 4N1vU5/jYjY6l5eoxLIPbFA5LJpyOdxHygY8LZfOR/X5ViKEgbbuzStj8PIm++LGQDEECGYt2kN
- l5ecu9axw2ngGwVIqqYoMYzPhg5HxDwdXBDUIrBXV9nSi2Xf1Pcy9JOTsZ0UGOoy2J03o3P/kph
- 3RHxiXXKi6EM2OPAKwcGoKQVLPLIEfEc91uJo+oRCYu8g3xr/uxhphPzxUpXuEohtep23HoxVTo
- QKEfmN2rh2JD9sAOCRJgJsItNVh+dVlTlPOPziB3FyDAmXoiXlgWVJEN+/Rj9qJby5an903BHxv
- IHfkoxw2PhQ+8zkPgWNbVolZuMjW7p5vHllvMGh6UFAtAn9MuxdAqzyOndvcgjlfyusDgPpEu6b
- KH7pkHsv0xpnIoMxLd0PL+2GX2HIszt+7W2NwT9RLHUomNjUaanXdqCUZsRjnX/66BT5AR15NY6
- qVkj6GJWxNLoIfihU/Qfu/2Vzt86vEqL2d81qKrhkpBHq6UhxCKLo4t1D4yc6sYcBfsyov82f62
- Rl7lkVQPwHqSTpmqSsF2XUK3jNt41Ij7KvuEtJgM=
-X-Received: by 2002:a17:90b:6c6:b0:3b5:32db:12a with SMTP id
- 98e67ed59e1d1-3b532db0513mr17535374a91.19.1796160464321; 
- Tue, 01 Dec 2026 13:27:44 -0800 (PST)
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com.
- [74.125.82.52]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b495035339sm46356035a91.0.2026.12.01.13.27.42
- for <intel-wired-lan@lists.osuosl.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 13:27:43 -0800 (PST)
-Received: by mail-dl1-f52.google.com with SMTP id
- a92af1059eb24-1b546061d58so3836339c88.1
- for <intel-wired-lan@lists.osuosl.org>; Tue, 01 Dec 2026 13:27:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1;
- AL+hErFFjxdkIxBCIoLvLac/gG8v1kQ10B1HiOjvTCQGu7+NHJOeYAqHEIeT8rDroaHeXcQwApOzvldmTi1HrOI1e6w=@lists.osuosl.org
-X-Received: by 2002:a05:7300:cf1e:b0:36c:b138:651e with SMTP id
- 5a478bee46e88-3857093fd1cmr43336169eec.22.1796160462278; Tue, 01 Dec 2026
- 13:27:42 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-1-21e6f1c816a0@telaak.dev>
- <50513673-92e6-409e-84db-7f3b5c45db83@lunn.ch>
-In-Reply-To: <50513673-92e6-409e-84db-7f3b5c45db83@lunn.ch>
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Tue, 1 Dec 2026 16:27:31 -0500
-X-Gmail-Original-Message-ID: <CAPY4CJ76jnD_xGUTMUUkH=dOaOetmO6BAoqUX_scpmT2FcuZmQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o-V1twhjycVptAzq2C781yK3WOouS5tkLW4cfM9KtC2lZ-5fFnkS7Gwak
-Message-ID: <CAPY4CJ76jnD_xGUTMUUkH=dOaOetmO6BAoqUX_scpmT2FcuZmQ@mail.gmail.com>
-Subject: Re: [PATCH iwl-next 1/4] dt-bindings: net: add the Intel CE4100 GbE
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
- Russell King <linux@armlinux.org.uk>, intel-wired-lan@lists.osuosl.org, 
- netdev@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=gH/i9AeX
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id F2FB980847
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 21:38:18 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 9BEB1613A3;
+ Tue,  1 Dec 2026 21:38:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32E261F00899;
+ Tue,  1 Dec 2026 21:38:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796161096;
+ bh=qtDJApcT9uMjAGTduwQ5DGrbPnt9chxocSrOmIhQdUk=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=gH/i9AeXD2DbedGbPh6yB7UdM41DcR4Y8mJ+kDj5sBrFJXpqZMx13ha8/WUR2ffYA
+ JAUdQYBkdoixTUssx9ZT5ANBHaNLZ9m9jp+8Bkkx7PRhdMOlx+nkp7qQvejFqseqS9
+ FXAlkBaKIH11dxiolyc0RE8+AKLMSfPBZEyKsaB3d5aba6fhz0qSBapRVGQykgx78K
+ Fazbt8Ylt36pJ9NsKv6Okcd1/7S+0r7XVrm+igMIQ+vnSPD6SOJF3lccAbgJstoj61
+ N5lgPCkgy7Ctvc18b+d7GXWLv+O3MQxtSy6COtJKm8cMyyqKyLucF5u/Jk7o6Vom8K
+ T5pBSRvxsJKxQ==
+Message-ID: <sashiko-outbox-244286@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v6 6/7] igb: resume the device before changing XDP
+ or XSK settings
+To: "Antonio Quartulli" <antonio@mandelbit.com>,
+ intel-wired-lan@lists.osuosl.org
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261130213740.3323814-7-antonio@mandelbit.com>
+References: <20261130213740.3323814-1-antonio@mandelbit.com>
+ <20261130213740.3323814-7-antonio@mandelbit.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 21:38:15 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -159,23 +119,87 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hi Andrew,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] igb: broken failed-resume and 3K-buffer checks in
+  igb_xdp_setup()
+--
 
-> This works well for MAC/PHY pairs, but not when it is MAC/MAC. I
-> assume you have the switch inserting the delays? That is O.K, but
-> having a comment explaining that stops DT developers trying to sneak
-> passed a phy-mode = 'rgmii' for a MAC/PHY pair because there is an in
-> tree DT blob doing that.
+commit 7c39c9b9bbe9f71a6d6b0fe773ef6680942f2a1f
+Author: Antonio Quartulli <antonio@mandelbit.com>
 
-Yes, the switch port inserts them on that board, and the MAC adds none.
-I will add a comment to the example in v2.
+igb: resume the device before changing XDP or XSK settings
 
-Thanks,
-Joseph
+This commit resumes the device across igb_xdp() via pm_runtime_get_sync()
+and handles failed resumes in igb_xdp_setup() and the XSK pool setup paths.
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethe=
+rnet/intel/igb/igb_main.c
+> index 11c136d7bea75..79652ccbfdf00 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+> @@ -2909,6 +2909,16 @@ static int igb_xdp_setup(struct net_device *dev, s=
+truct netdev_bpf *bpf)
+>  		}
+>  	}
+> =20
+> +	/* After a failed resume the device is detached and its rings have no
+> +	 * resources: only update the software state, and don't add a program
+> +	 */
+> +	if (running && !netif_device_present(dev) &&
+> +	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc)) {
+> +		if (prog && !adapter->xdp_prog)
+> +			return -ENODEV;
+> +		running =3D false;
+> +	}
+> +
+>  	old_prog =3D xchg(&adapter->xdp_prog, prog);
+>  	need_reset =3D (!!prog !=3D !!old_prog);
+
+[Severity: Medium]
+Can this failed-resume check miss detached devices when !running, or be
+blocked from removing an XDP program by the earlier igb_rx_bufsz() check?
+
+__igb_shutdown() detaches the netdev and calls igb_clear_interrupt_scheme(),
+which frees all rings and zeroes adapter->num_rx_queues even when the
+interface is down.  If resuming fails while !running (or the interface is
+brought down after a failed resume), gating this check on running lets a new
+XDP program be attached on a detached device and skips the frame_size >
+igb_rx_bufsz(ring) loop completely when adapter->num_rx_queues is 0.
+igb_xsk_pool_enable() similarly gates its !adapter->rx_ring[qid]->desc check
+on netif_running(netdev) instead of !netif_device_present(netdev).
+
+Conversely, IGB_RING_FLAG_RX_3K_BUFFER is only set on rx_ring during
+igb_configure_rx() in __igb_open(), not when igb_init_interrupt_scheme()
+allocates the rings:
+
+drivers/net/ethernet/intel/igb/igb_main.c:igb_set_rx_buffer_len() {
+    ...
+	if (adapter->max_frame_size > IGB_MAX_FRAME_BUILD_SKB ||
+	    IGB_2K_TOO_SMALL_WITH_PADDING ||
+	    rd32(E1000_RCTL) & E1000_RCTL_SBP)
+		set_ring_uses_large_buffer(rx_ring);
+    ...
+}
+
+If an XDP program was attached with a frame_size requiring 3K buffers (2048=
+ <
+frame_size <=3D 3072) and __igb_resume() later allocates fresh rings in
+igb_init_interrupt_scheme() without reaching igb_configure_rx() (because
+__igb_open() fails when allocating ring resources, or the interface is
+down), igb_rx_bufsz(ring) returns 2048 and the loop above returns -EINVAL
+before reaching the failed-resume check, preventing removal or replacement
+of the program and leaking old_prog.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130213740.3323=
+814-1-antonio@mandelbit.com?part=3D6
