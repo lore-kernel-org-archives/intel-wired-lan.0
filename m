@@ -1,126 +1,111 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19BC5606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 15:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD26606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 15:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=CKwLmGLD;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BfPn9p1G
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=rsKK160X;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJcDEjx+
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id EFA878104C;
-	Tue,  1 Dec 2026 15:23:03 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 64FF64054B;
+	Tue,  1 Dec 2026 15:37:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RSofjzkn55CO; Tue,  1 Dec 2026 15:23:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5058E810E8
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796138583;
-	b=mbsZLiwugExJJukpOuWzqH2vTwBuN56Y7nhlSyLP3xSRsYGX4BsluOAiE0ysII0t5EpN
-	 zPktrfpzKEKxTtMA6w06TEaA251bxDIxB73BpgA69KVUBCrS0MY8scIgp1nqdhs259I7b
-	 RRuVKK1osu92j8fmfheyyE3rOa4VC1ewUoltbTIkMJrXPVlnnc8DaARNfenGx1QbLcv6F
-	 GgkWJGjib3gVghLTicsC/iISzg1Zf5d/MzlGJn8eIHs6+IUgw5Dtgqv5bK5iSW0sgzPic
-	 /ccfQk3ITJkxi5hm061O2CsglDGsclfUUy0CakKMnUZvcUQpTk7Q4Z6oKfIX/sJBNVA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id gKcIt86WYQvg; Tue,  1 Dec 2026 15:37:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 98D0F40557
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796139450;
+	b=rXGOpt+HFYedR4e4OqOWkVLSUBNIJ+Hz7zxpXqU4C/wAWT4F2zoK8KWSNLUPizKomgj9
+	 iKsOvk4lqLimdVHlQa+Uw69QIwQ8xGQ9Yr0Xton3lNdldoNXSCEpDVM71Za+Hkk5gqFz3
+	 JWXrPw3ims1ZsxZqyN1Fw1HoOFRIQdaww5DQIa2a8Ye3opLLo7S+eLYwcj/ylaaXAAbb/
+	 58Nu2SmPGFNu0d+WB+xiIY5m07qXapCiF3wSNQs9jKzu6ghGG64lWZ5sPzghT1XWW/9wj
+	 Kenblhm28mYknfwBf03Fn12RgJ5n1lcfCZo9OjfpnufTShX3DlDsyV1gqjdToItoyMw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796138583;
+	c=relaxed/relaxed; t=1796139450;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=3orEm8hcqC+mVIoM7h6bcGoww5v2MdeMfH4Aev4qIU4=;
-	b=gc+ZAefG19Zf4cI51jPYyV0WlpSzZV6DgU4LMlHt5pXhQPvNyLvSqtAJQWUK/l0oBJAL
-	 1IE21OC+cxbBAnzqFDQEEdZlTcC8X/oQmFj+im7lfvlRaqgAO+o/hPFwjiF6fV6Mvx+Jf
-	 S0L30DLqOaqPC7wf8mdanYFbgn4ZdXaU96j2C5kRHZqLM4qUtGDvpAAEcUf9x11VKsgPb
-	 WVv4H3RFk3QPeYjmsG39Yaq8vI8Y/8eu5492ofGLaBXz5No3sPboBFI6wsmdrZbd4VPrX
-	 WvsCmY7EVTighNspdoT5LMCRWmtdYxJ0cUGH/US9DrvqBbSWeerVQn0gFEjhQ3Py65g==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:Date:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=3PifotBJN7JvbAo/5h7PEZtwVfgG/zqTTbXVrKUPQHY=;
+	b=UtStIHQ9b1pVMVk92Y5dXt972ttru5AbhIB1j1GmxdCSs1XcpPc7z/EiBGax8fiA02qt
+	 iASb59R/K8JikcPhjvzbD+mrNPjXL+61y7xHXDBrWBZgwTqxZKjwrrtWZY0wVDI1DEQR7
+	 okSVHUtiIEOXlijajKFvYvDe1j6KlhTu6Fy3W5o375aQSlFEgzaienK6bdnR8p0WBfDdO
+	 EC8hwgtD9DbcP1uhYOhjcCEi3reFUkBKycxrLrufSNr3g6mCiOSeBPNX6Kz4bApSUuIxp
+	 qIPY99+4ZCQy/+ZL1oIiEFMcSh+mOiHAUtOi9zlhPJxGubiRjIAepH8UC3y0ZDTnGgQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796138583;
-	bh=3orEm8hcqC+mVIoM7h6bcGoww5v2MdeMfH4Aev4qIU4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	s=default; t=1796139450;
+	bh=3PifotBJN7JvbAo/5h7PEZtwVfgG/zqTTbXVrKUPQHY=;
+	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=CKwLmGLDNW+593BuP1PkfRo8nUdmp5qXBvBacgbbU40bZVsWbduwd+BJnqzog/3Pt
-	 Vitq/HTZmSWgiyWo7aj8lSg7SACkNn0D1vE+/atzPWZGsxZaZRgOPIF0hmNteR7fg7
-	 PLBrGjnwIVEmByE50Ak66cSDCJ69bBjgSxnS/59BLtpYvexh7qXseHyfsaX3lVQHsl
-	 ACXpo/R46uffpvdGoscz+BfFvjcnAYB0WFy1shPCOpPdx2uekOlffrd8DNSNYo1U49
-	 jlmrbv1+j8HTdBqbkg9rsT+uileGNT6j2Rqz58xrlDGMJ4+Mo7atGn40q8HnnJQ6FX
-	 5FB64C5d3+7ww==
+	 Reply-To:From;
+	b=rsKK160XnxxZ1MC9aNFS/2cAf/d0rYFKEwRC+TwwCsymSvxv4QRYgO+60YAN7KBe9
+	 mGEqSsxdk6/3jR7oBRgcH/SlAFyT7bSHky1qQCR3+P/0e8ZXpjNt0z1bM33rtJhroy
+	 y4R9Y0kk9O/VSScRdnHphw817z9jAAT2tz1V5qFWGqrjspyIlZklJoM+HeJLWxsZgS
+	 rEdD043oc0VY7TkgRsH2gi9BwDHG35I0mlKKbtrG9quIA+r0oUNK9fh5x+QO7pta+w
+	 tc7ktkXMSkIbReivVMJukCtOGinZxEnZVevVQYi9e6LrMuS/jFoQfKJeMpUNWW64/R
+	 66BzLG1BndrCA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5058E810E8;
-	Tue,  1 Dec 2026 15:23:03 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id F2549A0F
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 15:23:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 98D0F40557;
+	Tue,  1 Dec 2026 15:37:30 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8173AA0F
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 15:37:29 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id D865F60A5F
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 15:23:00 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 726C640111
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 15:37:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OU01xi2Ji764 for <intel-wired-lan@lists.osuosl.org>;
- Tue,  1 Dec 2026 15:23:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 281B56081A
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=192.198.163.8
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.8;
- helo=mgamail.intel.com; envelope-from=aleksandr.loktionov@intel.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id SdtkQgkcU46x for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  1 Dec 2026 15:37:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 32CFF40079
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=BfPn9p1G
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 281B56081A
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 15:23:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796138581; x=1827674581;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=3orEm8hcqC+mVIoM7h6bcGoww5v2MdeMfH4Aev4qIU4=;
- b=BfPn9p1GmhTAgAf4vpaBGO/fXm5Kd2ayxqDn3EPHJl3YgFy70xCkuPrt
- 3k4YjXRLZmdnXi+XT9jZ5tQFLtuQQPnhS/eTCXQt1tKjppKg7MLbTRY+c
- IuZZiXyW+ILyAtjCP+b1LJLVQzSneexxHhf0tkoP7xs2lx9J7twj8SaBs
- Sx42UWOjogXAt51CnKxkOHnvt9u9NzKPp2LWg7zC5kWsT8+QpLgaw3ILV
- 7FHToYhYmbjB8EiuUUih5eN62/gGOAO/XPpJM6yATEmpXtsdk4Pqb4vjg
- ePzGVYLgTxqwE/iNyRB72p8ErQRK53Bn/C0T0+FEq6LuEhF+jBgVmQsHh g==;
-X-CSE-ConnectionGUID: hcRoGBvXSoGOhlEu5Sf6mQ==
-X-CSE-MsgGUID: lUtzIrjJQCeZ2GthtXVMOQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4903193"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4903193"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:23:00 -0800
-X-CSE-ConnectionGUID: E6ac9K0LTR6sjPpzjuXaUA==
-X-CSE-MsgGUID: y7VCDqS8Sg+IqBJwqBFA1A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13505427"
-Received: from amlin-019-225.igk.intel.com ([10.102.19.225])
- by fmviesa002.fm.intel.com with ESMTP; 01 Dec 2026 07:22:59 -0800
-From: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- aleksandr.loktionov@intel.com
-Cc: Simon Horman <horms@kernel.org>
-Subject: [PATCH iwl-next v2 4/4] ixgbe: add IXGBE_ITR_ADAPTIVE_MASK_USECS
- constant
-Date: Tue,  1 Dec 2026 16:22:53 +0100
-Message-ID: <20261201152253.54577-5-aleksandr.loktionov@intel.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261201152253.54577-1-aleksandr.loktionov@intel.com>
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=FJcDEjx+
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 32CFF40079
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 15:37:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 24A906201B;
+ Tue,  1 Dec 2026 15:37:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B872A1F000C1;
+ Tue,  1 Dec 2026 15:37:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796139445;
+ bh=3PifotBJN7JvbAo/5h7PEZtwVfgG/zqTTbXVrKUPQHY=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=FJcDEjx+fDovhyLJ6lsEpWd0Vclu8dvBXcLMcAgAZwa3s8Bj7G3KQBsBk66pkHgTo
+ TNbRpQVv/wOH3gBbpGf8ZXjofro+eFVUMbI76oMH7xEzOuqdxrk/M/rQ8VVD9fGr/D
+ iDxCnwswgqgjmp7W8ddAt3iq72GVk9kzpZKaH/mtyCmUzhv1bNlAV4+R+rQglzBhQn
+ cpgkkC3u0ysCyG7T2hiQq1dDp/v1ZIZRmjo56wchnROBxpKZDrnmnKJZZHmjSXoxxs
+ rIB+VN738P44nR3UCxBqrZTX1ZWykSMsLXCksrBntPL2OVH58b2a0TEMEgb7Z6xodQ
+ euylUmCltB0wQ==
+Message-ID: <sashiko-outbox-243581@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH iwl-next v2 2/4] ixgbe: add ixgbe_container_is_rx()
+ helper and refine RX adaptive ITR
+To: "Aleksandr Loktionov" <aleksandr.loktionov@intel.com>,
+ intel-wired-lan@lists.osuosl.org
+In-Reply-To: <20261201152253.54577-3-aleksandr.loktionov@intel.com>
 References: <20261201152253.54577-1-aleksandr.loktionov@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+ <20261201152253.54577-3-aleksandr.loktionov@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 15:37:25 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -131,58 +116,148 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-From: Alexander Duyck <alexander.h.duyck@intel.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ixgbe: TX ITR calculation in ixgbe_update_itr() clamps RX
+  latency ITR jumps
+--
 
-ixgbe_set_itr() clears the mode flag (IXGBE_ITR_ADAPTIVE_LATENCY, bit 7)
-with the open-coded complement expression ~IXGBE_ITR_ADAPTIVE_LATENCY.
-This is equivalent to keeping only bits [6:0], i.e. the usecs sub-field.
+commit 0b92d0742509acbe7f30d36376672231f5627956
+Author: Alexander Duyck <alexander.h.duyck@intel.com>
 
-Add IXGBE_ITR_ADAPTIVE_MASK_USECS = IXGBE_ITR_ADAPTIVE_LATENCY - 1 =
-0x7F to name this mask explicitly and replace the open-coded AND-NOT
-operation with the cleaner AND form.  The two expressions are
-arithmetically identical; the change improves readability.
+ixgbe: add ixgbe_container_is_rx() helper and refine RX adaptive ITR
 
-Signed-off-by: Alexander Duyck <alexander.h.duyck@intel.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
----
- drivers/net/ethernet/intel/ixgbe/ixgbe.h      | 1 +
- drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+This commit introduces ixgbe_container_is_rx() and refines the RX adaptive
+ITR latency calculation in ixgbe_update_itr() to target 8x the observed
+byte count when 1..23 packets and fewer than 12112 bytes are received.
 
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe.h b/drivers/net/ethernet/intel/ixgbe/ixgbe.h
-index 05d0049..41f4329 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe.h
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe.h
-@@ -478,6 +478,7 @@ static inline unsigned int ixgbe_rx_pg_order(struct ixgbe_ring *ring)
- #define IXGBE_ITR_ADAPTIVE_MAX_USECS	84
- #define IXGBE_ITR_ADAPTIVE_LATENCY	0x80
- #define IXGBE_ITR_ADAPTIVE_BULK		0x00
-+#define IXGBE_ITR_ADAPTIVE_MASK_USECS	(IXGBE_ITR_ADAPTIVE_LATENCY - 1)
- 
- struct ixgbe_ring_container {
- 	struct ixgbe_ring *ring;	/* pointer to linked list of rings */
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-index 3325eec..d2d8836 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-@@ -2968,7 +2968,7 @@ static void ixgbe_set_itr(struct ixgbe_q_vector *q_vector)
- 	new_itr = min(q_vector->rx.itr, q_vector->tx.itr);
- 
- 	/* Clear latency flag if set, shift into correct position */
--	new_itr &= ~IXGBE_ITR_ADAPTIVE_LATENCY;
-+	new_itr &= IXGBE_ITR_ADAPTIVE_MASK_USECS;
- 	new_itr <<= 2;
- 
- 	if (new_itr != q_vector->itr) {
--- 
-2.52.0
+> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/=
+ethernet/intel/ixgbe/ixgbe_main.c
+> index 04f12af2cb4ca..9764b34381733 100644
+> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+> @@ -2712,6 +2712,12 @@ static void ixgbe_configure_msix(struct ixgbe_adap=
+ter *adapter)
+>  	IXGBE_WRITE_REG(&adapter->hw, IXGBE_EIAC, mask);
+>  }
+> =20
+> +static bool ixgbe_container_is_rx(struct ixgbe_q_vector *q_vector,
+> +				  struct ixgbe_ring_container *rc)
+> +{
+> +	return &q_vector->rx =3D=3D rc;
+> +}
+> +
+>  /**
+>   * ixgbe_update_itr - update the dynamic ITR value based on statistics
+>   * @q_vector: structure containing interrupt and ring information
+> @@ -2748,35 +2754,24 @@ static void ixgbe_update_itr(struct ixgbe_q_vecto=
+r *q_vector,
+>  		goto clear_counts;
+> =20
+>  	packets =3D ring_container->total_packets;
+> -
+> -	/* We have no packets to actually measure against. This means
+> -	 * either one of the other queues on this vector is active or
+> -	 * we are a Tx queue doing TSO with too high of an interrupt rate.
+> -	 *
+> -	 * When this occurs just tick up our delay by the minimum value
+> -	 * and hope that this extra delay will prevent us from being called
+> -	 * without any work on our queue.
+> -	 */
+> -	if (!packets) {
+> -		itr =3D (q_vector->itr >> 2) + IXGBE_ITR_ADAPTIVE_MIN_INC;
+> -		if (itr > IXGBE_ITR_ADAPTIVE_MAX_USECS)
+> -			itr =3D IXGBE_ITR_ADAPTIVE_MAX_USECS;
+> -		itr +=3D ring_container->itr & IXGBE_ITR_ADAPTIVE_LATENCY;
+> -		goto clear_counts;
+> -	}
+> -
+>  	bytes =3D ring_container->total_bytes;
+> =20
+> -	/* If packets are less than 4 or bytes are less than 9000 assume
+> -	 * insufficient data to use bulk rate limiting approach. We are
+> -	 * likely latency driven.
+> -	 */
+> -	if (packets < 4 && bytes < 9000) {
+> -		itr =3D IXGBE_ITR_ADAPTIVE_LATENCY;
+> -		goto adjust_by_size;
+> +	if (ixgbe_container_is_rx(q_vector, ring_container)) {
+> +		/* If Rx and there are 1 to 23 packets and bytes are less than
+> +		 * 12112 assume insufficient data to use bulk rate limiting
+> +		 * approach. Instead we will focus on simply trying to target
+> +		 * receiving 8 times as much data in the next interrupt.
+> +		 */
+> +		if (packets && packets < 24 && bytes < 12112) {
+> +			itr =3D IXGBE_ITR_ADAPTIVE_LATENCY;
+> +			avg_wire_size =3D (bytes + packets * 24) * 2;
+> +			avg_wire_size =3D clamp_t(unsigned int,
+> +						avg_wire_size, 2560, 12800);
+> +			goto adjust_for_speed;
+> +		}
+>  	}
+> =20
+> -	/* Between 4 and 48 we can assume that our current interrupt delay
+> +	/* Less than 48 packets we can assume that our current interrupt delay
+>  	 * is only slightly too low. As such we should increase it by a small
+>  	 * fixed amount.
+>  	 */
+> @@ -2784,6 +2779,20 @@ static void ixgbe_update_itr(struct ixgbe_q_vector=
+ *q_vector,
+>  		itr =3D (q_vector->itr >> 2) + IXGBE_ITR_ADAPTIVE_MIN_INC;
+>  		if (itr > IXGBE_ITR_ADAPTIVE_MAX_USECS)
+>  			itr =3D IXGBE_ITR_ADAPTIVE_MAX_USECS;
+> +
+> +		/* If sample size is 0 - 7 we should probably switch
+> +		 * to latency mode instead of trying to control
+> +		 * things as though we are in bulk.
+> +		 *
+> +		 * Otherwise if the number of packets is less than 48
+> +		 * we should maintain whatever mode we are currently
+> +		 * in. The range between 8 and 48 is the cross-over
+> +		 * point between latency and bulk traffic.
+> +		 */
+> +		if (packets < 8)
+> +			itr +=3D IXGBE_ITR_ADAPTIVE_LATENCY;
+> +		else
+> +			itr +=3D ring_container->itr & IXGBE_ITR_ADAPTIVE_LATENCY;
+>  		goto clear_counts;
+>  	}
 
+[Severity: Medium]
+Does q_vector->tx.itr clamp the new RX latency ITR target on combined
+TX/RX queue vectors whenever TX has fewer than 48 packets?
+
+ixgbe_set_itr() updates both q_vector->tx and q_vector->rx on every NAPI
+poll and then picks the smaller value:
+
+drivers/net/ethernet/intel/ixgbe/ixgbe_main.c:ixgbe_set_itr() {
+	ixgbe_update_itr(q_vector, &q_vector->tx);
+	ixgbe_update_itr(q_vector, &q_vector->rx);
+
+	/* use the smallest value of new ITR delay calculations */
+	new_itr =3D min(q_vector->rx.itr, q_vector->tx.itr);
+}
+
+When RX hits the new latency branch, q_vector->rx.itr is set to
+IXGBE_ITR_ADAPTIVE_LATENCY | target_delay (up to 50 us at 10G or 84 us at
+1G/2.5G).  However, if TX is idle (0 packets) or has fewer than 8 packets
+during the same interval, q_vector->tx.itr enters the packets < 48 branch
+and is set to IXGBE_ITR_ADAPTIVE_LATENCY | ((q_vector->itr >> 2) + 2).
+Because both containers have IXGBE_ITR_ADAPTIVE_LATENCY set,
+min(q_vector->rx.itr, q_vector->tx.itr) caps new_itr at
+(q_vector->itr >> 2) + 2, preventing RX from jumping directly to the
+calculated latency target and limiting it to +2 us steps per interrupt
+(and resetting q_vector->tx.itr back to 10 us whenever time_after() fires).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201152253.5457=
+7-1-aleksandr.loktionov@intel.com?part=3D2
