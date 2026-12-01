@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB6B606A33B
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 00:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C0C606A683
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  1 Dec 2026 00:35:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=5K76JSVD;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=RvebpbA/
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=IFJ+43Qy;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=inoBtzuG
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 78BE280F55;
-	Tue,  1 Dec 2026 00:35:16 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3140540621;
+	Tue,  1 Dec 2026 00:35:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tX4lMZRajqh0; Tue,  1 Dec 2026 00:35:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 880FE80F58
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796085315;
-	b=j4M3uwaX7A8VMP3XQwdk4XZb5ApdKK/epIbxrArdxW/Wxcny9RSTEVd2gGQZOUxQFFpz
-	 tyOobTLgbjpjOJW/hNFq3ojJvVu3/6UIArqMNX6hoO0yl1RIAdXuWmd11uEM8n2ksCCIV
-	 nkUI+EVwf+y/hSLj1F4c1ERXmlyYx5ZQUcAWlLoMKkHQmq2O154EOhn7k0Leat0PjFFpv
-	 jAM7/FMvQ5PZqCu41VLmrfmIPwhWEXI9tFJIJhY4vbiiBH1xZEO20CoAu5QnK+/1roaH8
-	 lSrt2gt8Vy2f8BP9Fyp8ziywbsJATlaipDnhDPgRd9UhRoxE3rIyAdYS8k+VIjENQpg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tOXS_dXCaTyK; Tue,  1 Dec 2026 00:35:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5686B4064E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796085316;
+	b=mKeAxGNx/+8taLuDaHKktjTf/vj3LUAT491uEjigTVpzBBddeKjo3SCpBE0Gxbsh0SSE
+	 4Eeq/wCYTBcBKl3AL8IalMxpqSAcGauHiv3BQHYuX6wNfI2gXhqMYEPclTLshbKY9tipD
+	 uZ/9wifi9oU187KcR9Cnxh/xFUy/v5VD+4l54i1kfK/VrEE2dzxs+kY/VuKmAHXOpNGrS
+	 Xq4l/mX5Lgv9Up8Rq4ESDFKnNdiPxlrc1QXcrufc7T4wHoLP1b0o4dpPsV5oruxw71poG
+	 KD7VLhNqPNcdGxT3pGunHsDN8KhIDcj0wdr614oI3xyPPQgvuQ5EUeK9EYknaIZ3VVg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796085315;
+	c=relaxed/relaxed; t=1796085316;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,73 +32,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Rspamd-Queue-Id:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=bxMItI+pnc+Qx9pUzWVIooOD4FdCdL85Yydk279dOqc=;
-	b=VdnWd4ytLMmz65rsSXgO4ySdmU3FdTRAKEh2vtLbD8JbokvWlKqc9FGHQpvEJmG+vdgj
-	 J3d5Cen4TetC9/lzWILAmgCgBHT9D5yGkVvaWtW6UsoPaFxnc+5buR8ibJQFhjKITfAIe
-	 euzO2sBsHsWN4DuV2d9oXgxCsVA0cpZOA70HXWjERBlhTvGDGI/1iHRxX1pFyrOw1sjGL
-	 QdGoxYZMHb8ROSgaEYJRL5z1/A5csXs8z0Yl/+htmTWeYb+JqGz/rFJ4WPUPRp42l9lqV
-	 SxUeMs1PYjyx+Si9vRyqHGzAq0i3LcCHDby9269Lod7eHr9zLlu5a4mQyXHQAosEGiw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=R9T1/dVs/UwxKMrxg24OYGyLCFJcm+BqdBD+fhcV/r4=;
+	b=KE/+A96v0E/kIREg4bmcnLMp1TwQjGv9p09m4Jz9t+HVG7brnH5476Lfyyu4yZB8kpCr
+	 kMJZ7/XcxJQvbniQI1XQkByUDcRS5/RU6UX+hfGaZfu+ssCQEV+5e6bs+aP07u03cQxGq
+	 kzObwgwlM0OH0aYMS1hnqF7frTNQj+8RJh3MSIVt5QrV2vS7SE7r63EKBsfb7+Y0UdFIr
+	 SPsUomy+hXTckcClb1eNmHCEo48JPhOTnSPiK4uXQ81nlC2uLdcZ4vUoNM1tcP7ShRXxE
+	 PZxARWSuO8FimYj7B3MlsqB14AVaOcKwGMxN/n60aeLdPePpXER6UIrTEES92+PxiVg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796085315;
-	bh=bxMItI+pnc+Qx9pUzWVIooOD4FdCdL85Yydk279dOqc=;
+	s=default; t=1796085316;
+	bh=R9T1/dVs/UwxKMrxg24OYGyLCFJcm+BqdBD+fhcV/r4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=5K76JSVD+LtUjT/Bf4BDgPoFxhB2NkunUaa9Dy7XU+sxEF6pSNbVAFsC5+m+ePpeF
-	 TgtfPG6vqWSCXmR6dP6tDvZBAM/9evmVVvSKjo12fc7Yw8j9+FboH/oMdLeS6YwzrR
-	 laM7g0kVGTwwQZ2R15mSpOBbNS0j5McebKHEOyWCIvPWjNIxTMOTBKCQcK9Hb+76gB
-	 0Skq5bTMTrhYCOYLXwpx45QSusR/ttD+cmW0zmWDHf7dNRBawON0PfvBdafiWZLiUs
-	 5mYlh1d3duqZFQN+JEHlTlMLdPQbNUo4SOZ8FEfpc+N8zmc9shY94C2CdXnc9vtTF9
-	 PHZOGpJfh6cmw==
+	b=IFJ+43Qy1/z6SBX+H04gtDVnssEmjALkRKAhCIwQDNwy3NpRDmWJ+B7Q55lKtRP/M
+	 Yfc5rmAgteW/cU5PNpdFc+nX7vXsVb9clt9gAmkAe2J3eAWL5b9XBqZ6mp0+G4JGy+
+	 1HE6SEIuy9VXkMoytV5HAiRFrFhaLfaWGpBE2fYGyc8sGDxSi4b1D93X9D1QR1ZiGx
+	 fU5oLm+Ig7fNWaZKpM929hdz68EkpDaMhS+7YtmlkEuq3sftDbNFYckc7iDCoqmbkf
+	 +4pnunkXroUoXx+g+gpEa/90Ugfyzp31rP09BH2IvgVYFAeKKM4AotqhtwVhvcPPqy
+	 PvjFNX0Y/tHIA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 880FE80F58;
-	Tue,  1 Dec 2026 00:35:15 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id F2FA9373
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:13 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5686B4064E;
+	Tue,  1 Dec 2026 00:35:16 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 468C249E
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id DBC12607D4
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:13 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 2C8F880F58
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PRpjKdzq-M2q for <intel-wired-lan@lists.osuosl.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2ov8tahPvwrs for <intel-wired-lan@lists.osuosl.org>;
  Tue,  1 Dec 2026 00:35:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 99E9A60730
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=195.10.208.40
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.40;
- helo=mout-b-210.mailbox.org; envelope-from=antonio@mandelbit.com;
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E0A9F80F55
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=195.10.208.46
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.46;
+ helo=mout-b-106.mailbox.org; envelope-from=antonio@mandelbit.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=mandelbit.com header.i=@mandelbit.com
- header.a=rsa-sha256 header.s=MBO0001 header.b=RvebpbA/
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 99E9A60730
- for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:10 +0000 (UTC)
+ header.a=rsa-sha256 header.s=MBO0001 header.b=inoBtzuG
+Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id E0A9F80F55
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  1 Dec 2026 00:35:11 +0000 (UTC)
 Received: from smtp1.mailbox.org (smtp1.mailbox.org
  [IPv6:2001:67c:2050:b231:465::1])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jdhk12jMDzFqXl;
- Tue, 01 Dec 2026 01:35:05 +0100 (CET)
+ by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jdhk40NKhzNlSV;
+ Tue, 01 Dec 2026 01:35:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1796085305;
+ s=MBO0001; t=1796085308;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=bxMItI+pnc+Qx9pUzWVIooOD4FdCdL85Yydk279dOqc=;
- b=RvebpbA/Vs1AewWdK0NYTCqSr+219PqgEeciHaujqxShXeGsi5MS27DWUDUx97z0TAb3gY
- 4GV3Yo8M2my2fIj/seLWDTzhzEzxIBKk96hdCRFXIMk/ufraE+qPSI3gxndOvoWBVuPGOB
- QIDZMPWDDLcB6IIyW3v2LCWFN7YZ6Z+BVgRvoY1FQNVqOzdosPPvXOowGZfbkq2eLXU6R4
- XKD/4zhUegHuG+jXNmvNYPXid0omWT+1pT0/nq1yhOHKS1/j4bBxSfsp2+JlM/phiXQx1d
- iz5/gigS+F9eWpD9fseWgj7pFlQ+xcnWLSttppIVwtNBl3M3qJrvYntinQaQgQ==
+ bh=R9T1/dVs/UwxKMrxg24OYGyLCFJcm+BqdBD+fhcV/r4=;
+ b=inoBtzuGbRvFuAkQn/vuU+31r/jFOTGtHP/4TR/lDThWO1g8jfl+V2vfL1BJgPGfdZ9cTD
+ gGNns333j44qDzaysM3Ad1MnvvgllYBDKZIu8okMLrjuGayWUo8rtMerQ6D4/Dtl/K+49/
+ 2f58y36SE+AQWy1pc92JqoNnezMrxyVIhLKqMBNCGRCNWYDdvrQhcwYSUdVx2K9ptC76KO
+ rRue6UmFC4tB2YPpX8yrMlcmkDLBHZwrVxMj2T9Re/rCPHI4LW2TBayUcypVB0EG14oJYY
+ 24NEat0bZD0zv4qhDQ6hBY43EvJoycNZnr8ALkuwFwRaGZ4wWL/KeQ/4pc3bww==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates
  2001:67c:2050:b231:465::1 as permitted sender)
@@ -119,17 +119,18 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>, Taehee Yoo <ap420073@gmail.com>,
  Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>,
  "Gustavo A. R. Silva" <gustavoars@kernel.org>,
  linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 0/9] amt: relay replication offload provider
- contract (RFC, not for merge, seeking a provider)
-Date: Tue,  1 Dec 2026 01:34:47 +0100
-Message-ID: <20261201003458.3731956-1-antonio@mandelbit.com>
+Subject: Re: [RFC PATCH net-next 1/9] amt: add the relay replication offload
+ provider header
+Date: Tue,  1 Dec 2026 01:34:48 +0100
+Message-ID: <20261201003458.3731956-2-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261107184437.2783174-1-omar@blockcast.net>
+In-Reply-To: <20261107184437.2783174-2-omar@blockcast.net>
 References: <20261107184437.2783174-1-omar@blockcast.net>
+ <20261107184437.2783174-2-omar@blockcast.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 4jdhk12jMDzFqXl
+X-Rspamd-Queue-Id: 4jdhk40NKhzNlSV
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -147,101 +148,93 @@ X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Omar,=0D
-=0D
 On Sat, Nov 07, 2026 at 06:44:28PM +0000, Omar Ramadan wrote:=0D
-> This is an RFC and is NOT for merge. We are posting it to find a=0D
-> provider: a Linux-attached device (DPU, SmartNIC, switch ASIC or P4=0D
-> target) whose driver would implement the contract below. We will not=0D
-> post a for-merge version until one in-tree driver with a named=0D
-> maintainer implements it, [...]=0D
+> +/*=0D
+> + * Reserved: (S,G)-keyed forwarding. v1 forwards per (family, group) exa=
+ctly=0D
+> + * as the software path does, so this bit has NO v1 semantics. A provide=
+r=0D
+> + * must not set it; amt ignores it.=0D
+> + */=0D
+> +#define AMT_OFFLOAD_F_SOURCE_FILTER	BIT(0)=0D
 =0D
-Per-patch comments are in the replies to each patch. Summary here.=0D
+Please drop everything amt never reads: this bit, caps.features,=0D
+caps.max_endpoints, caps.max_groups and ops->stats.=0D
 =0D
-I built your amt-offload-rfc-v1 branch: W=3D1 is clean, and the amt KUnit=0D
-suite passes 29/29 under KASAN and lockdep, with IPV6=3Dy and =3Dn.=0D
-amt_offload.sh was not run, because it needs your unreleased iproute2 (?)=0D
-patch.=0D
+IMHO it's better to add each one with its first user.=0D
 =0D
-Series-level points:=0D
+> + * @op_timeout_ms: longest a programming op may take before amt treats t=
+he=0D
+> + *	provider as wedged, resets it and replays from desired state.=0D
 =0D
-- The series does not apply to net-next, so it got no automated review:=0D
-  Sashiko skipped it [1], and NIPA can't build or test it. Reviewers=0D
-  have to rebuild your base by hand. Could you please post the prerequisite=
-s=0D
-  first, or rebase onto net-next?=0D
+The ops are synchronous, so amt can only measure an op after it returns.=0D
+That gets both cases wrong:=0D
+- An op that hangs is never caught. It keeps amt's offload mutex, and=0D
+  teardown takes that mutex with RTNL held.=0D
+- An op that succeeds a little late triggers a full flush and replay.=0D
 =0D
-- The contract fixes a lot of policy in the core for an interface with=0D
-  no users: per-packet generations, epochs, an op budget, ENOSPC=0D
-  hysteresis, timeout/flush/replay, and an unimplemented ingress path.=0D
-  Most of the bugs below live in that policy. I'd shrink it to=0D
-  "member added/removed" notifications plus an offloaded state, and=0D
-  leave retry and capacity decisions to the driver...if that makes=0D
-  sense.=0D
+Details are in 3/9. Please drop the field: a provider that can time out=0D
+its command channel returns -ETIMEDOUT and should report through its own=0D
+devlink health reporter.=0D
 =0D
-- The performance section measures an unposted change on a 6.18=0D
-  out-of-tree driver...Technically it tells us nothing about this series,=0D
-  so it can probably go.=0D
-=0D
-> 1. This RFC registers providers in a registry keyed by the lower=0D
->    netdev and adds nothing to struct net_device or net_device_ops.=0D
->    Once a real driver exists, would you rather see a struct net_device=0D
->    field or an ndo instead?=0D
-=0D
-I think an ops pointer in struct net_device under IS_ENABLED(CONFIG_AMT),=0D
-like macsec_ops, xfrmdev_ops and tlsdev_ops, would do.=0D
-That removes the registry, the -EEXIST case, the registration lost on a=0D
-netns move (see 1/9 and 2/9), and the provider's link dependency on amt.ko.=
+> + * @epoch: monotonic per relay device, bumped on every bind, reset and=0D
+> + *	teardown. A completion carrying an older epoch is stale and ignored.=
 =0D
 =0D
-> 2. Is netdevsim the right home for the reference provider, given it=0D
->    has no ingress classifier to simulate and so can only exercise the=0D
->    TX path?=0D
+No op completes asynchronously and no op takes an epoch, so a provider=0D
+has nothing to compare it against. I think we can actually get rid of=0D
+this?=0D
 =0D
-As a test vehicle next to a real driver, yes - it makes ense, and opt-in=0D
-per device (see 7/9). On its own it only validates a contract shaped around=
- it.=0D
+> + *	key returns the existing handle. 0 means accepted and durable, not ye=
+t=0D
+> + *	forwarding. Process context, never under amt's spinlocks.=0D
 =0D
-> 3. Is an in-kernel provider contract for a single tunnel driver=0D
->    acceptable at all, or would you want it expressed through an=0D
->    existing offload framework? We did not find one that models=0D
->    one-to-N unicast replication with per-destination encapsulation.=0D
+It seems the locking rule that matters is missing: the programming ops=0D
+run with amt's offload mutex held and without RTNL, while teardown holds RT=
+NL=0D
+(and, for a netdevsim port, the devlink instance lock) and then takes=0D
+that mutex. A driver whose command path takes RTNL or the devlink lock=0D
+deadlocks.=0D
+The header has to forbid that, or amt has to call the ops under RTNL.=0D
 =0D
-TC flower with N tunnel_key + mirred actions is one-to-N replication=0D
-with per-destination encap, and it is offloaded through flow_offload=0D
-today.=0D
-VXLAN head-end replication with MDB offload via switchdev is=0D
-another "close" model.=0D
+> + *	the commit until the next one. Until amt publishes @gen, any @xmit fo=
+r=0D
+> + *	@grp carries an earlier generation this provider committed, and a cal=
+l=0D
+> + *	already in flight may carry any of those or @gen itself; the provider=
 =0D
-Please explain in the cover letter why neither fits.=0D
+> + *	serves such a generation or declines it. A provider must never emit=0D
 =0D
-The possible gap I see is that AMT tunnels aren't netdevs and AMT isn't=0D
-a known encap type, but that should be argued, not assumed?=0D
+This forces every provider to keep earlier committed member sets alive=0D
+for packets in flight. Hardware replicates from its programmed state and=0D
+has no notion of a per-packet generation.=0D
+A potentially simpler rule: amt stops handing the group over and waits=0D
+out in-flight xmit (synchronize_net) before group_commit, and resumes=0D
+after it returns. The provider then holds one set, and a joining gateway=0D
+is served by software while the group is reprogrammed instead of getting=0D
+nothing (see 4/9).=0D
 =0D
-> 4. The per-relay offload state and counters are exposed in a sysfs=0D
->    offload/ group on the amt device for this RFC. We expect to move=0D
->    them to netlink (link xstats) for a for-merge version, and would=0D
->    like guidance on that.=0D
+> + * @AMT_OFFLOAD_PATH_INGRESS: the provider replicates on ingress and the=
 =0D
-As per your statement, I agree you should go netlink only:=0D
-- the mode as an attribute with a policy range;=0D
-- bound state and path as read-only attributes in fill_info;=0D
-- counters through IFLA_STATS_LINK_XSTATS;=0D
-- hardware counters through IFLA_STATS_LINK_OFFLOAD_XSTATS;=0D
-- provider health and capacity through the driver's own devlink.=0D
+> + *	host only sees punted packets. Semantics only until a real provider=0D
+> + *	exists; no simulated provider implements it.=0D
 =0D
-No sysfs group and no module parameters should be required at that=0D
-point.=0D
+I think the ingress path can be dropped from this series, because nothing=0D
+implements it?=0D
+The punt rule added in 4/9 seems to be dropping legitimate traffic.=0D
 =0D
-Please also describe the attributes in=0D
-Documentation/netlink/specs/rt-link.yaml: a linkinfo-amt-attrs set and=0D
-an "amt" entry in linkinfo-data-msg, as ovpn and the other link kinds=0D
-have. amt has no entry there today, while with one, YNL can create and=0D
-inspect relays, and the selftest doesn't have to wait for iproute2=0D
-(see 5/9 and 8/9).=0D
+> + * relay on @lower in software. Caller holds RTNL. A no-op if @lower has=
+ no=0D
+> + * provider, which is the case after @lower itself was unregistered.=0D
 =0D
-[1] https://sashiko.dev/#/patchset/20261107184437.2783174-1-omar%40blockcas=
-t.net=0D
+A netns move of @lower also sends NETDEV_UNREGISTER, so amt silently=0D
+forgets the provider. Every provider must then re-register on=0D
+NETDEV_REGISTER (netdevsim does), and the contract doesn't say so.=0D
 =0D
-Best Regards,=0D
+An ops pointer in net_device should avoid the problem entirely (see 0/9).=0D
+=0D
+Patch 3 rewrites this header (+66/-8) and patch 4 does it again=0D
+(+35/-3). Please introduce it together with its first user.=0D
+=0D
+Regards,=0D
 Antonio=0D
