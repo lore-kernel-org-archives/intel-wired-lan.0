@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA87606A331
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 07:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082E8606A332
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 07:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=OEDTrMUS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSEXwE+v
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FOwOkcet;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ai0voB8Q
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9E0D880EFD;
+	by smtp1.osuosl.org (Postfix) with ESMTP id DA10680F69;
 	Wed,  2 Dec 2026 07:21:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hnGAqZyQQZ2v; Wed,  2 Dec 2026 07:21:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A96DE80F69
+ id OJ5bIj_v6NcS; Wed,  2 Dec 2026 07:21:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8701980F7B
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796196115;
-	b=UOVKFYAycfL0bQmJboEaJmKtlsQXah/5w/CElHsH/EzFxbTgI0uMocWMnA5oav5Ma8HD
-	 PyXlJI9KxVOzYh5Ha9DwTKuYu10uvsBgq5knsoFEKv9z4w6pgWDMN0sttzqlBv+WuDDrd
-	 72E45C4PnUK/UewB9dkQSZSl/9++1xjZhNB9XMi/VK2hjSAkiriVHEXnh7nKCnfpjE9Lb
-	 wgShIMSa1+3xLjoVBN3+zuyFUNq4MLpXixCcxbRd78yMcNJ3S8woS7TCht/5crED+Geep
-	 HFFjbAQOMIQrd5SEisP5FKx1rhVDH0ubEfPB0+h5TrtyxgFV2B7u3k5DdK2uZgk4Vjg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796196116;
+	b=ioicFc7O7b7tJ7qdha7pHOdpUqcCs//ktAGyHg8fda2qKbpumbYf2yxt27u6OHlJX31H
+	 9v+CP/e/gOVEwzXdAaq/kGYal1tLh4f+WTmeatk6pqPB96AYh/Ltkd1K/4Cx4m77ggUbh
+	 /z9Y6SaNfmDT+wHQSGshFeBJdfdf631GokT69yyGAU7vqOSP8T+jMfSrgT7USe0BkTaew
+	 A7xEvfWorSmal4/fbWK7gykE1pbYIMcqzd9ZX6W4a6P7sJy/fcA5FRSacuYg2M0XvvuM/
+	 40WLuOtAaZVEHdCwPMhmgd/9oKEwjuQ8HCQtEbJT4qz1ZNMSpN3FuWBqMxE70/2Qpiw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796196115;
+	c=relaxed/relaxed; t=1796196116;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,82 +31,81 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:Content-Type:Content-Transfer-Encoding:Date:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=mzOzU/7rbhYgqnmmaq6q0FHLTS9H9wShKjPppwdmdRM=;
-	b=NTlcMPgmgv/9lLoFFMNyn2bmuQNFex8eor3vJUwWcXnzu5zA3AqM8mbg+X8va6/jGUGT
-	 FKDwFqBkMhYul12uRLpFcSvLU+yGv6AHap7aR0pMeAfczM7teWcNEJq6SPwTShUorBu1A
-	 Mw5EUY6P0xja3OXSGuB5tzdILeUFXfdDuXmSxLkjaBkRReN+YkasHhqpjLM+qy2uinPyF
-	 MhPlqDDeZwqiElBaU6W5zINUs/sorkptupCUKExYteY4qHHcne9KVOhTcbTENi2cm7/lD
-	 XA/pG68c5iB8letZtNzHam5T9QZGk0ZsiXfgbwigJrF96KaOtMU8tiWEd13/KB6G56Q==
+	bh=PCcdLsOIQOUI4GEuQuAaEFe5Sxsaj6yF6SmOWm4DE6E=;
+	b=WDdc2jjgsawqGInGEx2HuRcOYyj9CceavFk5aR9lmJMf3HSgeUD28F9tkMN0mcov+HGj
+	 Y1s9AMwKBY5SkK6gBl/EO8ov5eTMDeaAxajHfww0fluyNDACTNhtOEPbN+8olPGbqyFPG
+	 z8WjrCj650WPndAdwSeBV4h4DgvczkoWr5HAcPsvM19Xv0GxtGKLCcu9+NThPy6TEQFtP
+	 4HaukmDk+NV5aZ26oECfHIXoVKB8DsW5iu62754+4EzIxWwo9fl0EaAyFh58VUGRuKBN4
+	 /6jdbSeQnIecp36Vn99oleHLCrPvmb0L/ipET9sCZi/aT4n+qEWAFjZxHPQ4yD5YL0A==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796196115;
-	bh=mzOzU/7rbhYgqnmmaq6q0FHLTS9H9wShKjPppwdmdRM=;
+	s=default; t=1796196116;
+	bh=PCcdLsOIQOUI4GEuQuAaEFe5Sxsaj6yF6SmOWm4DE6E=;
 	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=OEDTrMUSPnYInT8ElzfhX9+DswIGJP9cU2bpDfdYH3N3WjsJXqWCOT04hXMWA6KkZ
-	 yFD0JGeD87PTPNGRcXJdpz/ox7L9u9RPCjgEkOH2AuIStvf+Ub8RJeZMy0H8cKbN2F
-	 jkS4Ri11Pr+s0ZQBTBix8y0YcnX+Oi9Qbz7Sd+pFdDroJ54fOBEmJ1RzIdRdVsJbVF
-	 F8O7pkbLqTflaybFb6uGUVeYx8ikk0xRKy9UF3Ruotqd9csxZMKfUOrSNORHdjwDQ/
-	 tnG47dRlsDMzs7vQ3jjEm3dmREGf+wAecaBmPHy9S4AZV0Bzvc0DscBoI5ivHgqFJh
-	 tHOlUIwWkqSKw==
+	b=FOwOkcet+tFZWjRmug+ZVoIr9K/wJLfm9y0d3QpFG+L7rLVXDG0m7BVLdwCVP9zrp
+	 Fev2aKLKV4hoM2N3Cs3r0n4Hhec2nlfqH+FkgO4qcC8ZItB7J5LWMD25zH8ssNE/Uh
+	 OnAmt1FT/4zYkktHJP2V/1Nw+bAoClPz3xxX3qzeK7ZxCTmI+SOsK4KpNww4HYvbel
+	 L6oHW93cHaZHqCas6xS3Pt3d1PaChGs5Wx3yFTilfubYumj7y/wAjiYAyEbURRJ3C0
+	 A324WdS2guPOfNxLTgLkXFXWq5OlwPQAmeWT1wSeZ8jkSdgfK4praSRxHc0VqsDcZA
+	 EHTilffVKTLDA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A96DE80F69;
-	Wed,  2 Dec 2026 07:21:55 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id BEE75325
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:21:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8701980F7B;
+	Wed,  2 Dec 2026 07:21:56 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0A8CD427
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:21:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id B06406076A
+ by smtp3.osuosl.org (Postfix) with ESMTP id F0C586076A
  for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:21:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BaFDgq9T9a35 for <intel-wired-lan@lists.osuosl.org>;
+ id 19tO5gL0N9F8 for <intel-wired-lan@lists.osuosl.org>;
  Wed,  2 Dec 2026 07:21:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C96246077B
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C341B606A6
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=PSEXwE+v
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp3.osuosl.org (Postfix) with ESMTPS id C96246077B
+ header.a=rsa-sha256 header.s=k20260515 header.b=Ai0voB8Q
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id C341B606A6
  for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:21:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B73AA41B22;
+ by tor.source.kernel.org (Postfix) with ESMTP id 383B560F0F;
  Wed,  2 Dec 2026 07:21:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 672401F00893;
- Wed,  2 Dec 2026 07:21:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8281F00896;
+ Wed,  2 Dec 2026 07:21:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796196112;
- bh=mzOzU/7rbhYgqnmmaq6q0FHLTS9H9wShKjPppwdmdRM=;
+ s=k20260515; t=1796196111;
+ bh=PCcdLsOIQOUI4GEuQuAaEFe5Sxsaj6yF6SmOWm4DE6E=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=PSEXwE+vxAJoUHNqQLU0TuoRwPvJUB1kS6VFxSPjEeCk/4SAFQpZxWT0kWHyuoeTp
- U5Sp/29hH7ku/vaHXk5YjP+4HtakGITPBGQu9USsiXhNJifVlZUcZILqUF4DBsQDHG
- 9OmXqzkMKYxpK/IX+YBji8hh0zn/ZMf2BQ/NJYx7w6e0tXkOrlJiZenwd2F0cLhofh
- J9PH4xoox77Lry58/aKUaJyVUaQmsGXBzVetvExUlLcF0apuFiei4r+SrIhLCBz5e9
- 19sXKHKY6LKj2WgqsOFeunjemuxWQwNCzWYi6DqodE39Ro05zgU85H0omE3aINt7zW
- OW50C0g9SpJ6Q==
-Message-ID: <sashiko-outbox-245055@kernel.org>
+ b=Ai0voB8QSqBuYdqrtM40mDxqd0s9wtm95/TvZWCXR1YinI9c7im6KaKAkugspQxit
+ 6zD+UcfPciPzhmgkjC6cNQOah7NXKs7EpvFM3alU4aEkxHruTix9+Iv/+ZP51xBYWe
+ LQUSXnOiF7RG+xl3HlW/AwGPlspxfRQl+27ApJXOg08NLY1hZoI1AquvtFa4tiNuVZ
+ 5HMmaH4dmJJas+Y3ydJ7Hpml9eTmGQcY90szLPAeND1sshd0wxisMISVxTeqApgGOy
+ cGWSNJ9bwmz19g3OVIJSuVw6a3jKl3WX2zsLJ8dl1sICzmGc/j1saEpf2/69MEhfth
+ C2lBS0WInNbSg==
+Message-ID: <sashiko-outbox-245054@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next 3/4] e1000: attach a CE4100 PHY through phylink
+Subject: Re: [PATCH iwl-next 2/4] e1000: use phylink for a CE4100 fixed link
 To: "Joseph Telaak" <joseph@telaak.dev>
 Cc: intel-wired-lan@lists.osuosl.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201-e1000-phylink-v1-3-21e6f1c816a0@telaak.dev>
+In-Reply-To: <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev>
 References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-3-21e6f1c816a0@telaak.dev>
+ <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 07:21:52 +0000
+Date: Wed, 02 Dec 2026 07:21:51 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -121,66 +120,159 @@ Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] e1000: race on TCTL transmit disable between e1000_down() and
+  e1000_mac_link_up()
+It also noticed 1 related pre-existing issue this patch does not
 introduce:
-- [High] e1000: ad-hoc spinlock via __E1000_RESETTING flag in
-  e1000_reinit_locked() [1]
+- [Critical] e1000: use-after-free in e1000_remove() [1]
 --
 
-commit da0da53a09c5ef0583118763d6a533519b6d4ad7
+commit 98cabf3b3791ddf89994822f980e3b1c0d669af1
 Author: Joseph Telaak <joseph@telaak.dev>
 
-e1000: attach a CE4100 PHY through phylink
+e1000: use phylink for a CE4100 fixed link
 
-This commit registers the CE4100 MAC's MDIO bus when the device's OF node
-has a phy-handle property and connects the PHY through phylink on open.
+This commit adds phylink support for CE4100 GbE MAC devices configured
+with an RGMII fixed-link in Device Tree, delegating link state, ethtool
+settings, and MII ioctls to phylink.
 
 > diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/=
 ethernet/intel/e1000/e1000_main.c
-> index 2343252b89fa6..60ccfce3c8895 100644
+> index a52fff0259a17..2343252b89fa6 100644
 > --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
 > +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
 
 [ ... ]
 
-> @@ -1625,8 +1712,10 @@ int e1000_close(struct net_device *netdev)
->  	set_bit(__E1000_DOWN, &adapter->flags);
->  	clear_bit(__E1000_RESETTING, &adapter->flags);
+> @@ -901,6 +933,131 @@ static int e1000_init_hw_struct(struct e1000_adapte=
+r *adapter,
+>  	return 0;
+>  }
 > =20
-> -	if (adapter->phylink)
-> +	if (adapter->phylink) {
->  		phylink_stop(adapter->phylink);
-> +		phylink_disconnect_phy(adapter->phylink);
-> +	}
-> =20
->  	e1000_down(adapter);
->  	e1000_power_down_phy(adapter);
+> +static struct e1000_adapter *e1000_from_phylink(struct phylink_config *c=
+onfig)
+> +{
+> +	return netdev_priv(to_net_dev(config->dev));
+> +}
+> +
+> +static void e1000_mac_config(struct phylink_config *config, unsigned int=
+ mode,
+> +			     const struct phylink_link_state *state)
+> +{
+> +}
+> +
+> +static void e1000_mac_link_down(struct phylink_config *config,
+> +				unsigned int mode, phy_interface_t interface)
+> +{
+> +	struct e1000_adapter *adapter =3D e1000_from_phylink(config);
+> +	struct e1000_hw *hw =3D &adapter->hw;
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	adapter->phylink_up =3D false;
+> +	adapter->link_speed =3D 0;
+> +	adapter->link_duplex =3D 0;
+> +	ew32(TCTL, er32(TCTL) & ~E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
+> +
+> +static void e1000_mac_link_up(struct phylink_config *config,
+> +			      struct phy_device *phy, unsigned int mode,
+> +			      phy_interface_t interface, int speed, int duplex,
+> +			      bool tx_pause, bool rx_pause)
+> +{
+> +	struct e1000_adapter *adapter =3D e1000_from_phylink(config);
+> +	struct e1000_hw *hw =3D &adapter->hw;
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	hw->forced_speed =3D speed;
+> +	hw->forced_full_duplex =3D duplex =3D=3D DUPLEX_FULL;
+> +	if (tx_pause && rx_pause)
+> +		hw->fc =3D E1000_FC_FULL;
+> +	else if (tx_pause)
+> +		hw->fc =3D E1000_FC_TX_PAUSE;
+> +	else if (rx_pause)
+> +		hw->fc =3D E1000_FC_RX_PAUSE;
+> +	else
+> +		hw->fc =3D E1000_FC_NONE;
+> +	hw->original_fc =3D hw->fc;
+> +
+> +	e1000_setup_forced_link(hw);
+> +	e1000_set_fc_watermarks(hw);
+> +
+> +	adapter->link_speed =3D speed;
+> +	adapter->link_duplex =3D duplex =3D=3D DUPLEX_FULL ? FULL_DUPLEX :
+> +						       HALF_DUPLEX;
+> +	adapter->tx_timeout_factor =3D speed =3D=3D SPEED_10 ? 16 : 1;
+> +	adapter->phylink_up =3D true;
+> +
+> +	if (!test_bit(__E1000_DOWN, &adapter->flags))
+> +		ew32(TCTL, er32(TCTL) | E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
 
-[Severity: High]
-This problem wasn't introduced by this patch, but e1000_close() and
-e1000_reinit_locked() serialize concurrent reset and administrative paths
-using an open-coded lock on __E1000_RESETTING in adapter->flags [1]:
+[Severity: Medium]
+Can e1000_mac_link_up() race with e1000_down() and re-enable E1000_TCTL_EN
+while the adapter is being brought down?
 
-drivers/net/ethernet/intel/e1000/e1000_main.c:e1000_reinit_locked() {
-	while (test_and_set_bit(__E1000_RESETTING, &adapter->flags))
-		msleep(1);
+During an online reset or reconfiguration (such as e1000_reinit_locked() or
+e1000_change_mtu()), phylink remains running while e1000_down() executes.
+e1000_down() clears E1000_TCTL_EN without holding adapter->phylink_lock and
+only sets __E1000_DOWN after sleeping for 10ms and disabling NAPI and IRQs:
+
+CPU0                                  CPU1 (kworker)
+e1000_reinit_locked()
+  e1000_down()
+    tctl =3D er32(TCTL);
+    tctl &=3D ~E1000_TCTL_EN;
+    ew32(TCTL, tctl);
+    msleep(10);
+                                      phylink_resolve()
+                                        e1000_mac_link_up()
+                                          mutex_lock(&adapter->phylink_lock=
+);
+                                          if (!test_bit(__E1000_DOWN, ...))
+                                            ew32(TCTL,
+                                                 er32(TCTL) | E1000_TCTL_EN=
+);
+                                                 <-- TX re-enabled mid-tear=
+down
+                                          mutex_unlock(&adapter->phylink_lo=
+ck);
     ...
-	clear_bit(__E1000_RESETTING, &adapter->flags);
-}
+    e1000_down_and_stop()
+      set_bit(__E1000_DOWN, ...);
 
-Spinning with test_and_set_bit() and sleep calls bypasses lockdep and
-scheduler tracking, which can hide lock ordering inversions and cause
-priority inversion when multiple tasks contend for adapter resets. Could
-this use a mutex instead?
+This re-enables hardware transmit DMA while e1000_down() proceeds to disable
+NAPI and interrupts, reset the MAC, and clean the TX rings.
 
-[1] https://sashiko.dev/#/bug/linux-6ec4586c-3f46-44f1-86b8-f8ee2578cebf
+[ ... ]
+
+> @@ -1270,6 +1436,8 @@ static void e1000_remove(struct pci_dev *pdev)
+> =20
+>  	unregister_netdev(netdev);
+> =20
+> +	e1000_phylink_destroy(adapter);
+> +
+>  	/* Only kill reset task if adapter is not resetting */
+>  	if (!test_bit(__E1000_RESETTING, &adapter->flags))
+>  		cancel_work_sync(&adapter->reset_task);
+
+[Severity: Critical]
+This problem wasn't introduced by this patch, but skipping
+cancel_work_sync(&adapter->reset_task) when __E1000_RESETTING is set
+[1] allows e1000_remove() to call free_netdev() while
+adapter->reset_task is still running or pending, causing a use-after-free in
+e1000_reset_task().
+
+[1] https://sashiko.dev/#/bug/linux-07ec582b-3a47-4b03-b81c-05ee2026cfe7
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-e1000-phyl=
-ink-v1-0-21e6f1c816a0@telaak.dev?part=3D3
+ink-v1-0-21e6f1c816a0@telaak.dev?part=3D2
