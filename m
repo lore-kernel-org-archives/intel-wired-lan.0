@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357FD60A2625
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 00:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3981D60A3838
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 00:23:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=70/6OC0a;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=1TJuKhGT
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=URCbmUu4;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=D8bjBYDY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1972960AC0;
-	Wed,  2 Dec 2026 00:23:36 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1D26D60AC5;
+	Wed,  2 Dec 2026 00:23:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Q8oP0pHE23j5; Wed,  2 Dec 2026 00:23:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 647B660AC7
+ id ZWzmUjvKy-uT; Wed,  2 Dec 2026 00:23:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3575B60ABA
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796171014;
-	b=ZohCGLjm+wX/FKvNmZzzoA7bxWqTh7+1vwQjp5zScAgipdT+XIwBQdSathizTmxbBQjQ
-	 dq/BVGX++iPEIHxWJu7gUpWM5k8JDZ5N9syvKcPnikU3PnXgxzrEbMB6C4QA313YZ18nq
-	 z9kQkrwGhTY/Oqsb98niiT2Bs69uY9IUXvkkv79pFCAUkneKwcwBqnEvTxF4v38tK/xR+
-	 gLnzoBtZD62k3nTk8UlXVR0PDgrYdmTL01Y+zzl124jQ2cbcFHp0TbnzWX+Edo57x3WsG
-	 DDoi4PVMqihPUJhuwjAMpk8JShCSgAo7zfK6pV3FSfwFc3w9J0uK9lTaqE4HBP5fu4w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796171017;
+	b=YpGXnQjI/BI1a2QpK48ug6aluw/asQ8GiJnTQ1l9boMo7qpiuSAFJIC+bhp3L2e/wuq6
+	 gmQPBiUQfHKYiEv1jD4aW8fm5kQA0mX2WlPN4S03MqlU44ozIWeBX9ukb978XgL3Lftb5
+	 Z6Q8mPebKYowF4biuXqm5uetxrBJsJw8yzzW7B/I+77aHw2LVb+kqqGcJqb4HsuMhL7H4
+	 qB8LECS1hl1gfkh+YZGoMWVnvLiyUeOWWr6G2LdufYHFlc9d1lp2cmXAlsvhyFByDFE+A
+	 fIZ6K94Rzq3gbA1fFb22pZZP4ez68Amw++0rcty0mD0YWBb+2loGIJKFs/JWj+Lqyhg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796171014;
+	c=relaxed/relaxed; t=1796171017;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,75 +32,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Rspamd-Queue-Id:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=XuxEl4+yZMep1QCEkis9j2/nOcU6LNAovoQn92Gmr3s=;
-	b=UejhdmVERPHIsuXdO5x5l+j+ltn7GoPnbqbYnawzifbQLN5Gn8peU8e466ommSpO2OyB
-	 CUGqRhtLkVz6EV5Z3+3G/omOOVorRvkGyQtWIL+PhaOdqNTLdFeEA5/ICBs2U804NgZIq
-	 KQde1oU0J5ErVoi6XSLM8QCLD3yyer8LXRV45S0jYM/AfVxHH+GoRWCEnggmd+vs4oWZa
-	 Lk+NMJeTTd+rVZtdmD+Qb+P5lAsz4tcaoscDZFxrPJXOlKQW4Ol4Qf0z+2lFPhYPHpxrb
-	 37waSpTrhFBN/tnakZWFuBiBFNbIXaQSXaciDp+dNTVMMe8IU8HnZAsvA5usRBNXJTg==
+	bh=YaSHoE8jt/2SITm9q9EVPFQBlwFeXQPys2l2BJ6Apr0=;
+	b=RBjZYnezfHBIWcQ88aND9BpVvWvaTjhIgaQ4s9jl9LYvUHhtIqxtRcMn03ukquTFS6N/
+	 2HjJ89qy6OjKIis98j+LmoD4vYC+qhzIEnv30555NMhZ3sGKOjVL2Lh4cb+YMFxKjkWVk
+	 dVxFW6caSWpL8n0TFyKuSCA3JhPc7DMIrhPWq3P5WkJz82qbuGBg9EBI/t3HhbxObpKGc
+	 v9X38/xdgiO4KHxag5tlKTbhADqujhq4RX7aGTYagAxwegKumXXXykaAnatwvCvMQKb89
+	 0YIHspDaK13ZP5XZYJukQd2++VKV5lOfr/6ur8tv/ppMQY5ostu20Ax7nfrblfsVclQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796171014;
-	bh=XuxEl4+yZMep1QCEkis9j2/nOcU6LNAovoQn92Gmr3s=;
+	s=default; t=1796171017;
+	bh=YaSHoE8jt/2SITm9q9EVPFQBlwFeXQPys2l2BJ6Apr0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=70/6OC0aYBXk1nrycRrHJ5Ubo1NayQnS2oE6sN/kAMvIlO4ZbaS/LYX6zHqaU4TFY
-	 m5pTBVqzfmA0Fq8MIihmKYhJcmeeLpLEmOlGRuZR+GtrTT2N6ndbvGzFz7HvboT3Gj
-	 6R6YgrHHChee4zMObPgW3c0CgycNiVM48ngLryLo+23ZkUYE1Us/XZMNmcZO6/1Wzz
-	 DQZtbZrQvhhP1wadqrDZPPw/jN6bzVR6QG7s7lMcsxgKgL7+LusFsO6QFEwvIxmgYR
-	 DDt1ZxO+lyxAifN00Bd+iOEOOBgRfp6x56GlDn9iQJFQ+8NISHFiU9kDOSXN7NAvlx
-	 5723NK1ajzPdw==
+	b=URCbmUu4dthujAFVSlS1ycT/PmD0l1ITtA8R0296S0VBPMUTfOFtqjcqNNLtQVI+6
+	 11Yo8IAz48z3UUgAg4H6HDhJ/tBLtbIuxx2ok56kK/SBr4hu5pfNg9Cm0jhzRWS3Vb
+	 BiOh2JsnEcnVCbqMvsX8jOc9fhoESE2cfPOPTdF+JxXdsNUhzp7KbgSrXBafWGEJui
+	 P0YyuawNuZSrMGV+qjYKWgMEILnWNKuQMohFpIJvFUs5xwjSIMjq9sti3FIK7qftki
+	 iyhXIMs6hz7VW+isxKA2TlCrOdDn2syoEKajYAJ67MKTat5qEk4yYy55E2WN9pOVS1
+	 Pqz0ID/ENg9gA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 647B660AC7;
-	Wed,  2 Dec 2026 00:23:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3575B60ABA;
+	Wed,  2 Dec 2026 00:23:37 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id CA8F5472
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:23:32 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 6CC48472
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:23:35 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id B12EA811DB
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:23:32 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 536E980F6F
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:23:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8usLtdtUvY0f for <intel-wired-lan@lists.osuosl.org>;
- Wed,  2 Dec 2026 00:23:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BF75381E78
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2001:67c:2050:102:465::105"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:67c:2050:102:465::105; helo=mout-b-105.mailbox.org;
- envelope-from=antonio@mandelbit.com; receiver=<UNKNOWN> 
+ id L0xICM-xYVOR for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  2 Dec 2026 00:23:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 416F481E9A
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=195.10.208.46
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.46;
+ helo=mout-b-106.mailbox.org; envelope-from=antonio@mandelbit.com;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=mandelbit.com header.i=@mandelbit.com
- header.a=rsa-sha256 header.s=MBO0001 header.b=1TJuKhGT
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org
- [IPv6:2001:67c:2050:102:465::105])
- by smtp1.osuosl.org (Postfix) with ESMTPS id BF75381E78
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:23:31 +0000 (UTC)
+ header.a=rsa-sha256 header.s=MBO0001 header.b=D8bjBYDY
+Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 416F481E9A
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:23:33 +0000 (UTC)
 Received: from smtp1.mailbox.org (smtp1.mailbox.org
  [IPv6:2001:67c:2050:b231:465::1])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jfJQ82jrRz9tgK;
- Wed, 02 Dec 2026 01:23:28 +0100 (CET)
+ by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jfJQ95BRhzNkH6;
+ Wed, 02 Dec 2026 01:23:29 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1796171008;
+ s=MBO0001; t=1796171009;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=XuxEl4+yZMep1QCEkis9j2/nOcU6LNAovoQn92Gmr3s=;
- b=1TJuKhGTxtaPMK2/2T86viHt3MeGpA+6ewT957abjUIJf8Kyhf5Vx+eJPmz1I7JN6lfFPd
- ZnqUn/qHF/8/Bvgc1B9392LoexHJhNat8IeNu5BwiIQVZlUoZ5kmckUG3QcVdcHasRxVvO
- 5CZ9gkw51CN01rtllVq9d3NiKRqTaHww2MwTai89KgxbuS4W1A8SWS3Uy9VuqrxOBAhekW
- hzZcQ1oTJRAhneUa5KudEj74dnEn2/8o2J/fvFWL15Vlg9w8Ym9kT4ZW1emnLS/BPEAO73
- 6Q1vjAL0HGCaJuKzcKM5m1H9Tqm1+9SGSwUdxD2f9GU07ZvYIejf8gmlEXZz0w==
+ bh=YaSHoE8jt/2SITm9q9EVPFQBlwFeXQPys2l2BJ6Apr0=;
+ b=D8bjBYDYN5qmZXOIbroBrwMVZRHP+8Qkl8NAjNwySSyoh/FBjQllzVDwl2DSY4tetnZ1Kp
+ oOLw6GesjeEaC9IsKhzwfejZqJF6Fp6kmRdryb0WluJ0h8dBZvEU570iMq9TlZcAmU0vVC
+ voQr+WpVCgyo99Q4mqWxPiQVVRbxsSE2L1FTxWKy0VaWUpHoQF0ijV/wEToadzumtumNlV
+ bHOfpX4neH+IGRXftFFQMjhPx1twT3oJksQ18jyiPtVCzsPhAx8If4dc65uFN8S87FcuUe
+ GK8vhXClrslF/SnRMyNeaoUoxVmjNUmnY3/VMn9r5V6T4F4AXZCuQyIZwKKPBA==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates
  2001:67c:2050:b231:465::1 as permitted sender)
@@ -128,17 +126,17 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
  Sven Auhagen <sven.auhagen@voleatech.de>, netdev@vger.kernel.org,
  linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
  bpf@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net v7 6/7] igb: resume the device before changing XDP or XSK
- settings
-Date: Wed,  2 Dec 2026 01:23:14 +0100
-Message-ID: <20261202002317.3140591-7-antonio@mandelbit.com>
+Subject: [PATCH net v7 7/7] igb: only allow runtime PM if the device can wake
+ up
+Date: Wed,  2 Dec 2026 01:23:15 +0100
+Message-ID: <20261202002317.3140591-8-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202002317.3140591-1-antonio@mandelbit.com>
 References: <20261202002317.3140591-1-antonio@mandelbit.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfJQ82jrRz9tgK
+X-Rspamd-Queue-Id: 4jfJQ95BRhzNkH6
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -157,136 +155,93 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-igb_xdp() can run while the device is runtime suspended or resuming,
-and __igb_resume() rebuilds the queue counts and the rings without
-RTNL. igb_xdp_setup() and igb_xsk_pool_setup() can then see a queue
-count whose rings don't exist yet (NULL dereference), or a NAPI that
-isn't enabled yet (napi_disable() never returns). Changing the XDP
-program of a runtime suspended device also opened it twice.
+igb lets the device be runtime suspended even if it can't signal a
+wake-up from D3. Such a device doesn't notice the link coming back, so
+the port stays down until it is resumed from user space.
 
-Resume the device for the duration of igb_xdp(), as ethtool does. If
-resuming fails, the rings don't exist, or have no resources and their
-NAPIs were never enabled: don't touch them when disabling an XSK pool,
-and refuse to enable one. igb_close() doesn't close the device then, as
-it's detached (as during PCI error recovery, where changing the program
-also opened it twice): only update the software state when changing the
-XDP program. Only check the Rx buffer size when adding or replacing a
-program, as rings allocated by a resume don't know it until they are
-configured, which made removing a program fail.
+Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
+that can't wake up no longer runtime suspend, even with power/control
+set to auto. Checking it when scheduling the suspend, rather than at
+probe and remove as e1000e and r8169 do, keeps the runtime PM usage
+count balanced if the result changes while the driver is bound.
 
-Tested with the 82576 emulated by QEMU by closing a zero-copy AF_XDP
-socket and attaching an XDP program while the device is runtime
-suspended; the latter no longer warns in __netif_napi_del_locked()
-because of the double open. Also, with a test hook making the open fail
-on resume, by closing a socket and changing the XDP program after a
-failed resume, and by removing a program that needs 3K buffers while the
-interface is down and runtime suspended. The races themselves weren't
-reproduced.
+Tested with the 82576 emulated by QEMU.
 
-Fixes: 9cbc948b5a20 ("igb: add XDP support")
-Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
 Cc: stable@vger.kernel.org
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
 Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
-v7: igb_xdp_setup(): only update the software state on a detached device
-(failed resume, PCI error recovery), and only check the Rx buffer size
-when adding or replacing a program (Sashiko)
-v6: handle a failed resume: skip rings without resources, refuse to
-enable a pool or add an XDP program, and only update the software state
-when removing or replacing one (Sashiko); dropped Janis's Reviewed-by
-v5: new patch (Sashiko)
+v7: mention the wake-up condition in two comments (Sashiko)
+v6: no changes
+v5: check pci_dev_run_wake() when scheduling the suspend rather than
+at probe and remove, which keeps the usage count balanced (Sashiko)
+v4: no changes
+v3: no changes
+v2: no code changes; mention the tested hardware
 
- drivers/net/ethernet/intel/igb/igb_main.c | 34 +++++++++++++++++++----
- drivers/net/ethernet/intel/igb/igb_xsk.c  |  8 ++++--
- 2 files changed, 34 insertions(+), 8 deletions(-)
+Note: igc has the same issue: igc_probe() also allows runtime PM
+regardless of pci_dev_run_wake().
+
+ drivers/net/ethernet/intel/igb/igb_main.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 55352df..d7a4b41 100644
+index d7a4b41..6c29152 100644
 --- a/drivers/net/ethernet/intel/igb/igb_main.c
 +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -2896,8 +2896,17 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- 	bool running = netif_running(dev);
- 	bool need_reset;
- 
--	/* verify igb ring attributes are sufficient for XDP */
--	for (i = 0; i < adapter->num_rx_queues; i++) {
-+	/* igb_close() doesn't close a detached device (after a failed resume,
-+	 * or during PCI error recovery): only update the software state
-+	 */
-+	if (!netif_device_present(dev))
-+		running = false;
-+
-+	/* verify igb ring attributes are sufficient for XDP, only when adding
-+	 * or replacing a program: rings allocated by a resume don't know their
-+	 * buffer size until they are configured
-+	 */
-+	for (i = 0; prog && i < adapter->num_rx_queues; i++) {
- 		struct igb_ring *ring = adapter->rx_ring[i];
- 
- 		if (frame_size > igb_rx_bufsz(ring)) {
-@@ -2943,16 +2952,29 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- {
- 	struct igb_adapter *adapter = netdev_priv(dev);
-+	int err;
-+
-+	/* The rings only exist while the device is resumed, and resuming
-+	 * rebuilds them without RTNL. If resuming fails, igb_xdp_setup() and
-+	 * igb_xsk_pool_setup() find the device down.
-+	 */
-+	pm_runtime_get_sync(&adapter->pdev->dev);
- 
- 	switch (xdp->command) {
- 	case XDP_SETUP_PROG:
--		return igb_xdp_setup(dev, xdp);
-+		err = igb_xdp_setup(dev, xdp);
-+		break;
- 	case XDP_SETUP_XSK_POOL:
--		return igb_xsk_pool_setup(adapter, xdp->xsk.pool,
--					  xdp->xsk.queue_id);
-+		err = igb_xsk_pool_setup(adapter, xdp->xsk.pool,
-+					 xdp->xsk.queue_id);
-+		break;
- 	default:
--		return -EINVAL;
-+		err = -EINVAL;
- 	}
-+
-+	pm_runtime_put(&adapter->pdev->dev);
-+
-+	return err;
+@@ -5642,6 +5642,15 @@ static void igb_watchdog(struct timer_list *t)
+ 	schedule_work(&adapter->watchdog_task);
  }
  
- int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
-diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-index b6234e3..e70f818 100644
---- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-+++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-@@ -120,6 +120,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
- 	    qid >= netdev->real_num_tx_queues)
- 		return -EINVAL;
- 
-+	/* After a failed resume the rings have no resources */
-+	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
-+		return -ENODEV;
++/* A device that can't wake up wouldn't notice the link coming back while
++ * runtime suspended
++ */
++static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
++{
++	if (pci_dev_run_wake(adapter->pdev))
++		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
++}
 +
- 	err = xsk_pool_dma_map(pool, &adapter->pdev->dev, IGB_RX_DMA_ATTR);
- 	if (err)
- 		return err;
-@@ -160,11 +164,11 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
- 	rx_ring = adapter->rx_ring[qid];
- 	/* The stack can know more queues than the device has, e.g. while
- 	 * runtime suspended, which frees the rings: skip the rings it
--	 * doesn't have.
-+	 * doesn't have, or that have no resources after a failed resume.
- 	 */
- 	if_running = netif_running(adapter->netdev) &&
- 		     igb_xdp_is_enabled(adapter) &&
--		     qid < adapter->num_rx_queues;
-+		     qid < adapter->num_rx_queues && rx_ring->desc;
- 	if (if_running)
- 		igb_txrx_ring_disable(adapter, qid);
+ static void igb_watchdog_task(struct work_struct *work)
+ {
+ 	struct igb_adapter *adapter = container_of(work,
+@@ -5794,8 +5803,7 @@ no_wait:
+ 					return;
+ 				}
+ 			}
+-			pm_schedule_suspend(netdev->dev.parent,
+-					    MSEC_PER_SEC * 5);
++			igb_schedule_runtime_suspend(adapter);
  
+ 		/* also check for alternate media here */
+ 		} else if (!netif_carrier_ok(netdev) &&
+@@ -9594,7 +9602,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+ 	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
+ 	 * waits for the suspend to end: waiting for RTNL here would deadlock.
+ 	 * Only try to take it: -EBUSY keeps the device active, and
+-	 * igb_rpm_retry_task() schedules a new suspend.
++	 * igb_rpm_retry_task() schedules a new suspend if it can still wake up.
+ 	 */
+ 	if (!runtime) {
+ 		rtnl_lock();
+@@ -9764,13 +9772,13 @@ static int igb_runtime_idle(struct device *dev)
+ 	struct igb_adapter *adapter = netdev_priv(netdev);
+ 
+ 	if (!igb_has_link(adapter))
+-		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
++		igb_schedule_runtime_suspend(adapter);
+ 
+ 	return -EBUSY;
+ }
+ 
+ /* Resuming and releasing the device runs igb_runtime_idle(), which schedules
+- * a new suspend if the link is still down
++ * a new suspend if the link is still down and the device can wake up
+  */
+ static void igb_rpm_retry_task(struct work_struct *work)
+ {
 -- 
 2.56.1
 
