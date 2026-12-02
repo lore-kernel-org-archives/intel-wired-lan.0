@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA9E606A323
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 00:21:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BA2606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 00:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=yPjZpl6f;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lSC2ixnG
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=qjcbo3u3;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=X2X8pwfB
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 690A26079A;
-	Wed,  2 Dec 2026 00:21:36 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BB77A81F3E;
+	Wed,  2 Dec 2026 00:21:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9NPGRt5c0Wn8; Wed,  2 Dec 2026 00:21:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B76316083D
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796170895;
-	b=bqBazI0YpOCyOPhWn6VC5ZJeWMLIZTjXw8r4r+yx06O0OQqSadnGcqCj25y+ixKILaLh
-	 iNJfYkX93B3+NrGaapAGUPjWyDpzEW7F2npmb4UNjJ/D4/eTwqbuaw+qbJXExe+D0nQFT
-	 UgI9pxhQKI7e+qV9QCup+5UazMndo+bjW5MNYaxXbAwLEpgr8kfSOwhnu7dmmRFyUzTtf
-	 N8VwiNpam8PtEYKJgwyi2v7X4CwnfnyDIdjfnXUjtEzasbj0x16tusyYyTTnL0KwhyARz
-	 nzY0EliWJsHO229mX7MpvahJXZqQr0NF11k/FrGwNNaPgsbwYCO6BA/fqhTe1sesMBA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uC0dIiKO6z6H; Wed,  2 Dec 2026 00:21:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 92E9E81E58
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796170916;
+	b=qgI3hr+kxTH1uPJPLscVpspXkbRFRtOgfuEkhjL38TvzaUPVQxGqvGZ284JwGp3hIdi6
+	 qcZ/FuUVxOL7UDu0p2fjJcRkvgA9LINpk8eUOWTbXe8Tqbo/EvS7jySgXAvhcFk1oyDsb
+	 o9/ogqgmb+fFbh60zB9jjeDz9pbXIF2etSkaxcXGR5MLt4rXIUbw0mLA6UoTiGhxBrMCu
+	 ID3bP0jHnp1lCZOXc6Bxyf3NFKZwBLHgC0TXaq4yrRHHB/CODmTxNlv4q0ZHfmI9mOcv9
+	 WktytkfT6StGPWQxRvvZT8ZpnGO6juO8JgJYpA5DIDPspVw+NSdclAX+vPS0zIk/Tmw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796170895;
+	c=relaxed/relaxed; t=1796170916;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,76 +32,76 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Rspamd-Queue-Id:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=g392fzJfjJjMRCGusDtSC/rN7bC/ONb0alpVjJwms7I=;
-	b=bKJrmc/D5pr5FnjTKD3+YOYcbx16Dj5YyRcKnbgwGYn0ZoPlkDZDebliyESx7JlxDMie
-	 IjeKUuYCUl+Zl+TpWOezSUezXdPjBXCdUSGrDdPOECvwG8HLlMYIdLH8lxu0VK++XlcIN
-	 nuOdNptBwi7w8Lh5mm+XpMME1VRCnA9lQrqbCb360xKBCBP1jJH2lUp9xiuSbZ4TprXcJ
-	 mrM6VVpCs9zPtpmwoKZ2tRAY81B2gBa4AhA4IlKQXecmJjPdR8TKx630VtCaxHI/3cDvj
-	 k4Qsai92RfhFMXXQXVDvPs6SW5J0dQqjnTSgpa18TsYud4m2fCFEu/iubeJQTkzjc/g==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=UPFn6FVuB4FqVOJohqEwI37Em/SIgS5z3j3dc/ksgCo=;
+	b=lKASY5vmlu1cYCmRbCC1elViUKHeKhsvXBm7gv19TDTiJtij4MeDT1rUtRZNs/bpgR75
+	 Yv1c9kR3NBB5WLFp9sbh1LMxaXt6unVzus70Ec4zRGPk0SfBd1hkgRIdzXFf9dRvL14eY
+	 ePC0KE1S6eTV36eW8aEoFHcvBacsctOHEjFBe6OxtVONSTwpQqgxyxiG06ZyO3caQzESb
+	 wFcdEOkMlxVs1IOIaxXPDnPbUYstslijPCQAAbbJDlq5ZQLQj29jG4ZWMF67Bul1AafuW
+	 YSECboG896MdRqKIg1XHnoglDfdmJKb3ihwg7k/a7QAqipTVoafNVcLQ8vbFsvtqPYQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796170895;
-	bh=g392fzJfjJjMRCGusDtSC/rN7bC/ONb0alpVjJwms7I=;
+	s=default; t=1796170916;
+	bh=UPFn6FVuB4FqVOJohqEwI37Em/SIgS5z3j3dc/ksgCo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=yPjZpl6fo1elrzGMP8cNMdxHIq4RYrFXQzNDxtWdxPUZTUs/GsCN+ErXY3zfDEpDF
-	 KV8m4g7nDUs4AJi0CFTrRQCyYUBx0/flnkQqdPgkszGZA2YML3uP/shX5ZpB7lguva
-	 kGcXiXBLPoPtMNHpfzO3YnechNoTNGs2qQmT3fa/L6vK3c3pLH9rAJkjMFWcTihl4/
-	 6b3cZd7TKHEkcQ4LoDi4PzanbT5VY5XoPjS44c+v95zOpH7HGyhRZUV+URI3JLtwj4
-	 16av7U9Vy8l/VX/cOlyhAjChHe0fHbgcb2KcwDBrHOu0vtKbwMvIH1lBJnlKBikwGs
-	 jfxS6ueDfkI7A==
+	b=qjcbo3u34pMv+OMuwKMiRtbL1dbzwbovFFTz5al1cUtGA7xRvYkVjAY+jdEQHeE4N
+	 nAtTuHts+eAukA8rmejesujS3ZpQl/MFCOXZr3D7yZq3y3NtrWS1sKu0pkx2n+3tcd
+	 ZUpbxIRsEs8FxeQcq97ROJsXVWqFM8oOzKcPO4vcxTvJaeOvQ3EE8JNsEERdbIg4nC
+	 EaBKVPJnPwnoEVkFIntV2PJy4lDKnuE2kEJnyfVOjwNpv2q0lnORZ3FY3l1xQOS7uk
+	 GQEcxeQvP7lGwAlyQ/LXi6uPC6Pefn1T1Ie3FBF0fEdkIvWj2nXMbOWNsloMYGLa6f
+	 ZP33a9cG+wP3w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B76316083D;
-	Wed,  2 Dec 2026 00:21:35 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 92E9E81E58;
+	Wed,  2 Dec 2026 00:21:56 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id DF527325
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:21:33 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 72F05472
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:21:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id C5130406B8
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:21:33 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 63E45408B5
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:21:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5MvdlpkNJh6m for <intel-wired-lan@lists.osuosl.org>;
- Wed,  2 Dec 2026 00:21:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0FBFA40508
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=195.10.208.40
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.40;
- helo=mout-b-210.mailbox.org; envelope-from=antonio@mandelbit.com;
+ id PJv5nLRrivhe for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  2 Dec 2026 00:21:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1260940508
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=195.10.208.52
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.52;
+ helo=mout-b-203.mailbox.org; envelope-from=antonio@mandelbit.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
  dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=mandelbit.com header.i=@mandelbit.com
- header.a=rsa-sha256 header.s=MBO0001 header.b=lSC2ixnG
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 0FBFA40508
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:21:31 +0000 (UTC)
-Received: from smtp1.mailbox.org (smtp1.mailbox.org
- [IPv6:2001:67c:2050:b231:465::1])
+ header.a=rsa-sha256 header.s=MBO0001 header.b=X2X8pwfB
+Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 1260940508
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:21:53 +0000 (UTC)
+Received: from smtp202.mailbox.org (smtp202.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::202])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jfJMq6w7WzFpWh;
- Wed, 02 Dec 2026 01:21:27 +0100 (CET)
+ SHA512) (No client certificate requested)
+ by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jfJNG39rRzLm2s;
+ Wed, 02 Dec 2026 01:21:50 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1796170888;
+ s=MBO0001; t=1796170910;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=g392fzJfjJjMRCGusDtSC/rN7bC/ONb0alpVjJwms7I=;
- b=lSC2ixnGx8iEwsuO75MISVFQkpGOSD1hVxUMnZ/PhJeA0tm6vNcJYxcDi3tXufgZaCivq1
- gtNajly0H02xiiK2AWX/ZATvr2Ll9D7Khq+NRLNrLY/3fj6eMCMkLpw9acPSsHRK/l0GEw
- RC2oidcXV4XX9cyro2GfkgFGMjgWTZvs5k/hO5C9DJ7uTmRCADIk3f4az0Yt6Z/8pLNErz
- i0peDpVVAzFCC1x17IDSg+RIjli6MGyZ5keO7NFQ99610Mjr1pKh+iDGSvyyBlus6BQF5O
- 17WSVfujdYi2c5EgtGgnZML9gXkbzGMAKP5ELVHPSfulxDJNnHYWc6bkuTBAtQ==
+ bh=UPFn6FVuB4FqVOJohqEwI37Em/SIgS5z3j3dc/ksgCo=;
+ b=X2X8pwfBVlST/1zFPk1DQ8sj11utSmNYe1C95SKAbUXoLMPvqgIzXdB/2Lr8ZGVGuuiXhK
+ ozwxiGVmGyI1ONIUeN1sf7z01ySLXcBvHcEX5ksgJyriw6wqXgujnhbNWg9n8HQAzRCAcJ
+ gf2IxQXftVA7nXNM1KQ+Jk1DXQZ3V1IQ8AM5cfwXBjU4ayMUfnfY61D4n7ioWQL4ZHP1lP
+ qXAh0SywlyqkiOrYqCorpoJUD/ZbjOJX4ZhL8EyzR0MHtgGdU0ut4Kck8wZcLYRdddXBax
+ WxFM6bU/Rf2XpdzspESbSnWuRNY/8zF0YijsmNI7+YRk3TkKKNHU+DXR7XQQCw==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates
- 2001:67c:2050:b231:465::1 as permitted sender)
+ 2001:67c:2050:b231:465::202 as permitted sender)
  smtp.mailfrom=antonio@mandelbit.com
 From: Antonio Quartulli <antonio@mandelbit.com>
 To: intel-wired-lan@lists.osuosl.org
@@ -115,18 +115,18 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>, anthony.l.nguyen@intel.com,
  rafael@kernel.org, sven.auhagen@voleatech.de, netdev@vger.kernel.org,
  linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
  bpf@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v6 3/7] igb: fix RTNL assertion when resuming from
- runtime suspend
-Date: Wed,  2 Dec 2026 01:21:23 +0100
-Message-ID: <20261202002124.3136076-1-antonio@mandelbit.com>
+Subject: Re: [PATCH net v6 4/7] igb: keep the stack's Rx queues that still
+ have an XSK pool
+Date: Wed,  2 Dec 2026 01:21:45 +0100
+Message-ID: <20261202002146.3136938-1-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179616363685.3146.13049074289378045040@kernel.org>
-References: <20261130213740.3323814-4-antonio@mandelbit.com>
- <179616363685.3146.13049074289378045040@kernel.org>
+In-Reply-To: <179616363905.3146.10706452251262063361@kernel.org>
+References: <20261130213740.3323814-5-antonio@mandelbit.com>
+ <179616363905.3146.10706452251262063361@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfJMq6w7WzFpWh
+X-Rspamd-Queue-Id: 4jfJNG39rRzLm2s
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -144,9 +144,9 @@ X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Does runtime resume still hit an RTNL assertion a few lines below this?
+> Until the next open, can this leave the stack advertising Rx queues that
+> have no ring behind them?
 
-Yes, until patch 5. They are two bugs from different commits with
-different stable ranges (ac8c58f5b535 and b75a1dea500f, 6.16+), so they
-are fixed in separate patches; each one fixes the assertion its Fixes
-tag introduced.
+Yes, that's the trade-off: the alternative is a pool that can't be
+disabled anymore. A copy mode bind to such a queue in that window gets
+no traffic, as you say; I've left it like that.
