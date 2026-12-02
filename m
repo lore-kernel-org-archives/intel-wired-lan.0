@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEA7606A322
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 06:57:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D79E606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 06:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=7Zr2yS/O;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UffI9zh7
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=jw2ZzgWL;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K5iJpBwo
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id ED27F80E9B;
-	Wed,  2 Dec 2026 06:57:46 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 1F33880F50;
+	Wed,  2 Dec 2026 06:57:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id oHgo0k-pNdlV; Wed,  2 Dec 2026 06:57:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 535D780F1B
+ id HQ_3eW8Ec_PM; Wed,  2 Dec 2026 06:57:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7FAA680F22
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796194666;
-	b=R22oXAvc4D36oRj3TGv7RE30tXH1Bm4cL+LiqE/qoIllVOyFyoAwqIBjFdda9LhGlcnV
-	 jPpJUrBwMlykNd4U1RkNfeNIILDCaYRFvTKVksaJ87DAQ2cpInqYPJZWO5H1H2ekywCO8
-	 kL93R+BLLErZ6Al9ostMYoV/ZgYGhuWUtbEw90IrEk9EMyBBDZVWnFqavGYjEQiGDamCo
-	 vcm/+C063YXtCFuK6dDf8ysr1it7bN3QACg70VHBdnzsOi6ragX0D304f/a18HqURmIRR
-	 /n3aY5k8rrbiqlJznrPbSi3ISfBIQqnyEm1IXAFre9H50h3gCWVIHcvV3aLJ17KbL/A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796194667;
+	b=KghcZWbICYnjXBNnNs7gJ+EtU67qqNzdeQf02h+x3MMY8n65+uJoZQHQ6ndACzF6mQJf
+	 d0hpdfjtQFSBeFC9wM7pjhkM3swDAmuuR4ck4ZsXkOYdYmUE4jNduZvbtuaAquqGTBSet
+	 YHTKap27OYCxZFKRoZujFKpgNp+DfmEqFQOVXJmvRarVcHW4PnhmSpW3R8Dz0ED1ROMF5
+	 WEtwgQ8XrUJghtiMzJgTIyLToxrCXVXsaHfZv6wzjaUYaOoVBmPX8KSURnL/hGUayHv0Q
+	 wKxwmW25uuKBgdghGdza1kzJ9uuR+0vtqFC9mYtgjQhtlNuSO3FlRo1/lXUPPwjYBPA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796194666;
+	c=relaxed/relaxed; t=1796194667;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,105 +32,104 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Qs9xP5L2zFMKdelulcQy4FiUGmLE4F9b9BUZIHjcYiA=;
-	b=efXK3MKCGK46Yb9X1W1yexPYZ5dWl3ilYqKZFL1TR66SWfcobK0lRsAWKSfC/VIIflBV
-	 Z8H66NTJ4jeM/S6ZkOklUvD73FlP0efGtA/NlcC0rq+CmjHFh5vC0dpcSetDK8Lx0YiRU
-	 vIETqw8W+jNzg9a88UlbMov0+PgZCh25gbAc7vfuWmc0R0Jvgwz7TyznzQYeUV3pmAm0K
-	 moDf6/KQNcqBQ+v/XUfR756SGOKqbO8hb0m2wXscMACOm2dVZhEz5vwU2tpByWJVhTAkI
-	 xXhseVps2m+dz9CkhdCJHDnQAKep27DFZ/ZSiRRx6hH1X5OfnODEStTZ/d9bvQmR5tw==
+	bh=JpuLB2ABtKMrC3RumXednwnGDFPQ0l5JFAGo1QdSShE=;
+	b=gPc3dUnBLU5Y5AXjlMhzRzTaHgvM/76gFfJVLI9QXjBMM8eeooXnFgqpr53Oih/4l/S5
+	 T7p5x9c4CoHfdqQL2OPqLvY0KFSdcGH8XlSzFY1zNAfrmYbpMbtp28eG9HJ9GKQ4wSp/6
+	 2UXdW6lfAF6RDdFKLolMTzd7T3W7h7oVj9jXe9PMRrpl6Euh2H6wEKbiUSqtkc+MOcmua
+	 weO72Q07cgyhZ8TeQE5Mz2TXmGdlSyqoRtOHLz1nX6opgFBg6Oo2JfefilxENecEjWWIm
+	 /vhxGoDgCBkeVlUTmazylRDbOS40K3tEIUgIK4+IdiG5udzCGFzm3dPiTk3F/HqPukA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UffI9zh7;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K5iJpBwo;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796194666;
-	bh=Qs9xP5L2zFMKdelulcQy4FiUGmLE4F9b9BUZIHjcYiA=;
+	s=default; t=1796194667;
+	bh=JpuLB2ABtKMrC3RumXednwnGDFPQ0l5JFAGo1QdSShE=;
 	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=7Zr2yS/OWQST4f0AJ15tdfvvCsK24FzLXKX4GPVtG9H+7IwtOXmK61P+UAxvqjkrW
-	 mMtoVG/pgO1PZwfDMLiR0e5ccqhupoaiTs0mAa8mvJ2n+nhuBEpYiTWnLnmf/L0oio
-	 YbQzzFYn2e7LwqB9DwD0zc/AXsI8rpmgWOvqntznp7pYVIS+hfwe4xRTvDZxw7Lj4U
-	 qTjdS5JAbyvr4YeqWLmqDhMUOVHWxW8let5FRBy2Iw7rktUnONxFZBAaE/stL6HFak
-	 nWMKG000z9tjzem2H/Bubby4f8iEvrcXegzqByjVB1HH9BiqyV2bE5X0pG6aiPJ52d
-	 I+PldXZU0bSrg==
+	b=jw2ZzgWLdKJkr0yqDUbIUvxjepPt1SU//nE431CjcUgnpnG1rx4oQNO7lOOnr5Z+D
+	 xrlO4ZrmA24YhNuL8KS5FO81DeIvcDOISkO9Ut82/RcQMYG/4M482ns523ZvERNeUn
+	 19WpHXQDGR97MuJ47UoS11LxCIf2vSILCaXSXjaz0q0OSkGMzrLhCHNclxb8rTps6D
+	 t3BdZzlxhoOK1I00+aP20U30rxDPbfKshhS+KDlRe34I0HM/lwvoB50saPKSwu9c/t
+	 SbUxg53JV2xuyb1443A44DszR7AqsYUTQJK0pBsdvCEzZnrkGXF4WBdqMh1gEuj7gb
+	 xRfUYOzCnY5RA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 535D780F1B;
-	Wed,  2 Dec 2026 06:57:46 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 335C731A8
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 06:57:44 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7FAA680F22;
+	Wed,  2 Dec 2026 06:57:47 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id D69612FF
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 06:57:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 2235080BD4
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 06:57:44 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id A703F80F1C
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 06:57:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 95TqsgavWauy for <intel-wired-lan@lists.osuosl.org>;
- Wed,  2 Dec 2026 06:57:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 93EF680EDC
+ id drhO3I5sCpkX for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  2 Dec 2026 06:57:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 09BE880EDC
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::446"
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::648"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::446; helo=mail-pf1-x446.google.com;
+ client-ip=2607:f8b0:4864:20::648; helo=mail-pl1-x648.google.com;
  envelope-from=3zsepawykd4cv5yt95rzzrwp.nzxty4pw-7t2po-wlywt343.z35z3w.z2r@flex--kuniyu.bounces.google.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256
- header.s=20260707 header.b=UffI9zh7
-Received: from mail-pf1-x446.google.com (mail-pf1-x446.google.com
- [IPv6:2607:f8b0:4864:20::446])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 93EF680EDC
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 06:57:42 +0000 (UTC)
-Received: by mail-pf1-x446.google.com with SMTP id
- d2e1a72fcca58-8b691cf0eeaso15050464b3a.1
- for <intel-wired-lan@lists.osuosl.org>; Tue, 01 Dec 2026 22:57:42 -0800 (PST)
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
+ header.a=rsa-sha256 header.s=20260707 header.b=K5iJpBwo
+Received: from mail-pl1-x648.google.com (mail-pl1-x648.google.com
+ [IPv6:2607:f8b0:4864:20::648])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 09BE880EDC
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 06:57:43 +0000 (UTC)
+Received: by mail-pl1-x648.google.com with SMTP id
+ d9443c01a7336-2f0f5721453so49303315ad.0
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 01 Dec 2026 22:57:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796194662; x=1796799462; darn=lists.osuosl.org;
+ d=google.com; s=20260707; t=1796194663; x=1796799463; darn=lists.osuosl.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Qs9xP5L2zFMKdelulcQy4FiUGmLE4F9b9BUZIHjcYiA=;
- b=UffI9zh7s9omMn7hZkjKUOEHqcGvupvlrX3EhPEaZMQlwWMSNjfcnMDJZVmJ5RbbGT
- dGnz18sTBQMCuJ2YPcgWhsN6FEHG2TSeZzX2yBLIwbveTN3D86PNq5CulN7dOKeLCkJs
- XFCD1BcLfB7JFzvYKgQ+sho6wCQbv8xC4DWuDIgua7gtJnxpEInGiIu1JgYZbe6PmmeW
- /SIr3DAr1yeyugqL6LO7G+b+X1yRtNbf4V/RchMSKrlXokaeqPNbJK65ABzigISaGeD+
- yj6mStxD59IP5MzAzcNAlTZFKFZZdWL8ZzBdXp0IojmWPOcNFIDRAGa3M+XMFPvcsuoA
- RfuA==
+ :content-type; bh=JpuLB2ABtKMrC3RumXednwnGDFPQ0l5JFAGo1QdSShE=;
+ b=K5iJpBwo8BCACF71yx662F22zvAm+A3XB9Rpkacu98n/fP3aYlKmMOv93FNxXdN8np
+ A/2N1/QqKPfdeespT5B+dqFMjC9rnFJNk5X8EGuA8RVtpNIUEP3bpsmMxCyanLHQRtiG
+ QvkvWWQMAwfZWtxQ7viLHghhC/k5bvbPSqogCsGKl3RUec3h3rcrUON28R0Edu3YhMEj
+ XwIiuzmcqf9Xkn/iOZdUthIl1BDTUYM3jGOn4APVUEGK7ux2aCEY2G8aIQ+c7DOkyWh4
+ o/bWAueJ0/Wvdc0FWiNBHflTZVhx99RaNnfU0+OzYhU4Bg7ypqUYpkQKPsnd9pSH2aL8
+ ljaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796194662; x=1796799462;
+ d=1e100.net; s=20260707; t=1796194663; x=1796799463;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Qs9xP5L2zFMKdelulcQy4FiUGmLE4F9b9BUZIHjcYiA=;
- b=chBME5+nvthxgz0EdJLvdWrfNsM6uHfSDBHHPxKI4Uhyd5wfTZhfxsd80+2b68sDw1
- RmFfRZ+P+0/4t1sNfKido9EMaG9c3eRU+3W3o8q9TC4wLiZeVqslXoGAcepKHm9jrU64
- 2SGiLU0SyYlURtcQMT5R4cU/mhqRsb/ILqngGRHtBUemihD//lEiQqB/aHtdFurgAEcq
- NXC7Kw6PH+s9qmopnXPHIKIsL9XYumsxL2mzM5FKCALIcVFuN7pS9CGu3b2weNTgCPgc
- +sF8iCFg7dTdT0pNWI0z4J9mUz3SiNLJxg5wgCxyYWTLCye9DvwsnUHygvAWYogSmgSM
- qHOg==
+ bh=JpuLB2ABtKMrC3RumXednwnGDFPQ0l5JFAGo1QdSShE=;
+ b=WIOPhNRR9IwGkOly51Y/ATefEOqPf264j2Il5QmuCdNRBQFhJzxEcrK29B8kKEhIaz
+ wTi2EFCfqX7HekTAkBYue1yMO0FKq+7Ec+0LrVyxBQ62RMVhqBA08BSdGRDKKg4zyUCr
+ tX7q1WoYeMIrCxqm5+xhCCi4paPMw4g9k5xDJxXWVBXV1eT45cw7BJp/r2FYushLgG0B
+ Jd+jDje4G8VU0TogTfSMPKa+Eo9AE0sC4QEzn+P965cqCWfUS/Tb7optpYNWRKHig7L3
+ 6McDimRZ7Fq3Kh8pNSEo+kbJlvdkepcnFB7cnlvFcmfq4Fg3Pc9UVuI2ZNwFc810nZoB
+ hpFQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFvshqQgUCC0Wd9Jfzsra8SSDnVGboNm0vjESozkcmPvmiPDjQXldG2+j0NsNoqanTBso4LLRJ3+XMCRgw3Tuw=@lists.osuosl.org
-X-Gm-Message-State: APuU4Z/K+WsXv/0ZhrsPJ9mRrbwFoo2U51RFz7S4Os19lFZgrlwI28Mr
- BkLEP+CKdP0cm3tEF5AeaoF9qmEWNUx/qgg2yKsYbZzGu3FZ9fC76sKLLvXi7SPwfQNYkBDujDn
- ChOszcw==
-X-Received: from pfdu11-n2.prod.google.com
- ([2002:a05:6a00:c00b:20b0:8b6:acc9:5d6f])
+ AL+hErG2zTLLxS0wYA+jPi4dtnHu/Pdr2OAydgEJk7jIjA8tp8ZMNfJCyXLF4rmKJl8rXKhtn/lta3RZMt5lKI6TEh8=@lists.osuosl.org
+X-Gm-Message-State: APuU4Z93DwWWm7gyIiz/Zg8387TXCSOLTykN08wg3+p2RET7+j49hXoJ
+ xjIkyXbLAp/nhgFmpFk8WqOOw/14aeW3+yg0w8iAb3pAmyRUeAKQ9gtXpeU6OeEHOVPVxZa2Up+
+ ddQBSiA==
+X-Received: from plbla13.prod.google.com ([2002:a17:902:fa0d:b0:2f0:cf6f:8311])
  (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:94e3:b0:88b:7278:ebf4
- with SMTP id d2e1a72fcca58-8c87bdb41dcmr41073170b3a.18.1796194662172; Tue, 01
+ 2002:a17:902:f70f:b0:2ef:e1a8:ef1f
+ with SMTP id d9443c01a7336-2f03ef44b2emr398144925ad.5.1796194662924; Tue, 01
  Dec 2026 22:57:42 -0800 (PST)
-Date: Wed,  2 Dec 2026 15:57:21 +0900
+Date: Wed,  2 Dec 2026 15:57:22 +0900
 In-Reply-To: <20261202065737.207610-1-kuniyu@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202065737.207610-1-kuniyu@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202065737.207610-4-kuniyu@google.com>
-Subject: [PATCH v1 iwl-next 3/5] page_pool: Set dma_sync_for_cpu only under
- PP_FLAG_DMA_MAP.
+Message-ID: <20261202065737.207610-5-kuniyu@google.com>
+Subject: [PATCH v1 iwl-next 4/5] libeth: Allow opting out of page_pool DMA
+ mapping on Rx.
 From: Kuniyuki Iwashima <kuniyu@google.com>
 To: Alexander Lobakin <aleksander.lobakin@intel.com>,
  Tony Nguyen <anthony.l.nguyen@intel.com>, 
@@ -151,44 +150,58 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-page_pool_init() currently sets pool->dma_sync_for_cpu to true
-unconditionally even when PP_FLAG_DMA_MAP is not set, so callers
-that rely on page_pool_dma_sync_netmem_for_cpu() must check
-pp->dma_map or manually clear dma_sync_for_cpu.
+libeth_rx_fq_create() always configures PP_FLAG_DMA_MAP and
+PP_FLAG_DMA_SYNC_DEV, so drivers cannot manage page_pool DMA
+mappings themselves.
 
-Since syncing an unmapped page is invalid, let's set
-pool->dma_sync_for_cpu to true only under PP_FLAG_DMA_MAP.
+Let's add a no_dma_map flag to struct libeth_fq to omit
+PP_FLAG_DMA_MAP and PP_FLAG_DMA_SYNC_DEV.
 
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 ---
- net/core/page_pool.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/intel/libeth/rx.c | 3 ++-
+ include/net/libeth/rx.h                | 2 ++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/page_pool.c b/net/core/page_pool.c
-index d7c88c0b67e5..4b723bf60325 100644
---- a/net/core/page_pool.c
-+++ b/net/core/page_pool.c
-@@ -202,7 +202,6 @@ static int page_pool_init(struct page_pool *pool,
- 	memcpy(&pool->slow, &params->slow, sizeof(pool->slow));
+diff --git a/drivers/net/ethernet/intel/libeth/rx.c b/drivers/net/ethernet/intel/libeth/rx.c
+index 0c1a565a1b3a..c9ab17b16fef 100644
+--- a/drivers/net/ethernet/intel/libeth/rx.c
++++ b/drivers/net/ethernet/intel/libeth/rx.c
+@@ -153,7 +153,8 @@ int libeth_rx_fq_create(struct libeth_fq *fq, void *napi_dev)
+ {
+ 	struct napi_struct *napi = fq->no_napi ? NULL : napi_dev;
+ 	struct page_pool_params pp = {
+-		.flags		= PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV,
++		.flags		= fq->no_dma_map ? 0 :
++				  (PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV),
+ 		.order		= LIBETH_RX_PAGE_ORDER,
+ 		.pool_size	= fq->count,
+ 		.nid		= fq->nid,
+diff --git a/include/net/libeth/rx.h b/include/net/libeth/rx.h
+index 1333850f421a..9e721cf2aac6 100644
+--- a/include/net/libeth/rx.h
++++ b/include/net/libeth/rx.h
+@@ -70,6 +70,7 @@ enum libeth_fqe_type {
+  * @hsplit: flag whether header split is enabled
+  * @xdp: flag indicating whether XDP is enabled
+  * @no_napi: the queue is not a data queue and does not have NAPI
++ * @no_dma_map: opt out of page_pool DMA mapping
+  * @buf_len: HW-writeable length per each buffer
+  * @nid: ID of the closest NUMA node with memory
+  */
+@@ -87,6 +88,7 @@ struct libeth_fq {
+ 	bool			hsplit:1;
+ 	bool			xdp:1;
+ 	bool			no_napi:1;
++	bool			no_dma_map:1;
  
- 	pool->cpuid = cpuid;
--	pool->dma_sync_for_cpu = true;
- 
- 	/* Validate only known flags were used */
- 	if (pool->slow.flags & ~PP_FLAG_ALL)
-@@ -221,6 +220,7 @@ static int page_pool_init(struct page_pool *pool,
- 			return -EINVAL;
- 
- 		pool->dma_map = true;
-+		pool->dma_sync_for_cpu = true;
- 	}
- 
- 	if (pool->slow.flags & PP_FLAG_DMA_SYNC_DEV) {
+ 	u32			buf_len;
+ 	int			nid;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
