@@ -2,141 +2,127 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3981D60A3838
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 00:23:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC30606CCEC
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=URCbmUu4;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=D8bjBYDY
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=00h3YReH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+Y5ZLhT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1D26D60AC5;
-	Wed,  2 Dec 2026 00:23:38 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 41F14606F2;
+	Wed,  2 Dec 2026 02:40:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZWzmUjvKy-uT; Wed,  2 Dec 2026 00:23:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3575B60ABA
+ id gA9ureO0ObAo; Wed,  2 Dec 2026 02:40:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 81E2260740
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796171017;
-	b=YpGXnQjI/BI1a2QpK48ug6aluw/asQ8GiJnTQ1l9boMo7qpiuSAFJIC+bhp3L2e/wuq6
-	 gmQPBiUQfHKYiEv1jD4aW8fm5kQA0mX2WlPN4S03MqlU44ozIWeBX9ukb978XgL3Lftb5
-	 Z6Q8mPebKYowF4biuXqm5uetxrBJsJw8yzzW7B/I+77aHw2LVb+kqqGcJqb4HsuMhL7H4
-	 qB8LECS1hl1gfkh+YZGoMWVnvLiyUeOWWr6G2LdufYHFlc9d1lp2cmXAlsvhyFByDFE+A
-	 fIZ6K94Rzq3gbA1fFb22pZZP4ez68Amw++0rcty0mD0YWBb+2loGIJKFs/JWj+Lqyhg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796179222;
+	b=Th2faCifyNGa01H5OtRCwW9DJLQ22WWPAt68cWPNKZqTG5pmj+8YlUjOJ0+7iIBa+Vug
+	 7MpyMSqVOzXCwDcthkLdOvjWyXJS/FXEelejP2pZqQt4xsvdGfqrD8jNNmTwbg3QOGYez
+	 cPkdlGp0TAJBeiAATLSP/ZndojiH+UQ3ANQo2ByYx05zXsnkUaEYKTVvG9j3CalDpd6bs
+	 N/e2JOr91sqcHHb4LK7ueiZiz4TSG0SgSz4Qy90Vum3GG55y1qT9x8rgiT/zXYf0+teCV
+	 K5C4JgM0wpv0e6/q2JD5a5+T2Vf6QWuNGMqeJmMzcWcN9QfpaABjjoz1ThnS6mipUCg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796171017;
+	c=relaxed/relaxed; t=1796179222;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=YaSHoE8jt/2SITm9q9EVPFQBlwFeXQPys2l2BJ6Apr0=;
-	b=RBjZYnezfHBIWcQ88aND9BpVvWvaTjhIgaQ4s9jl9LYvUHhtIqxtRcMn03ukquTFS6N/
-	 2HjJ89qy6OjKIis98j+LmoD4vYC+qhzIEnv30555NMhZ3sGKOjVL2Lh4cb+YMFxKjkWVk
-	 dVxFW6caSWpL8n0TFyKuSCA3JhPc7DMIrhPWq3P5WkJz82qbuGBg9EBI/t3HhbxObpKGc
-	 v9X38/xdgiO4KHxag5tlKTbhADqujhq4RX7aGTYagAxwegKumXXXykaAnatwvCvMQKb89
-	 0YIHspDaK13ZP5XZYJukQd2++VKV5lOfr/6ur8tv/ppMQY5ostu20Ax7nfrblfsVclQ==
+	bh=sW5jsextPfs6MlELDVNAHHOXP2k08L2DSmv8kxrdfNo=;
+	b=Ox2/TYhEiRdIeaBWSinmbCBzOc9cbWtf0lxfTsMK/Ks7gseL73omaBz8ojtJJo0EvX3t
+	 uOW5kDip4LxfzUsPJ4IutVGaxSuqiKm0v97mrkmrzzTCIH3sedgoqhdm+7SO9rq8LDlMl
+	 ii6IutGgFbL6QR9PqGMsz2BLpd+sim9ozzCtL3U9O2bgly+Uy2xTHBjRtaJYaTghWWpda
+	 aoHz6xy4ckv25rgQ5jGU0rPgU5rf5AjGGf8+NqKVPoUsIAOH+Hxa+9ddxZKSaU75Y/T2v
+	 lSpBiJjZ639WFCtEeBFQIAk44LjJhxzb5fmmd8eTcuZacEwwTumj5c6ve5ks2Xcbxiw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+Y5ZLhT;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796171017;
-	bh=YaSHoE8jt/2SITm9q9EVPFQBlwFeXQPys2l2BJ6Apr0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	s=default; t=1796179222;
+	bh=sW5jsextPfs6MlELDVNAHHOXP2k08L2DSmv8kxrdfNo=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=URCbmUu4dthujAFVSlS1ycT/PmD0l1ITtA8R0296S0VBPMUTfOFtqjcqNNLtQVI+6
-	 11Yo8IAz48z3UUgAg4H6HDhJ/tBLtbIuxx2ok56kK/SBr4hu5pfNg9Cm0jhzRWS3Vb
-	 BiOh2JsnEcnVCbqMvsX8jOc9fhoESE2cfPOPTdF+JxXdsNUhzp7KbgSrXBafWGEJui
-	 P0YyuawNuZSrMGV+qjYKWgMEILnWNKuQMohFpIJvFUs5xwjSIMjq9sti3FIK7qftki
-	 iyhXIMs6hz7VW+isxKA2TlCrOdDn2syoEKajYAJ67MKTat5qEk4yYy55E2WN9pOVS1
-	 Pqz0ID/ENg9gA==
+	b=00h3YReHBU5SYvvSArOhIGIIGD8Rlo225SKIdXEpvoLPAyOg3ggTINYLjRdIFC2k2
+	 B2Ta+Yy8h3xr9NNPcfWIGttynvSZLP2PemTHIowiFtMEqM+cRCLzG3MXxMlUqiDNen
+	 ryKZd2vhYicJchYhnzIUcs7K199ppS1oaLwWd3TUdxnKDEsGQfjgqozY06vBq/4bLW
+	 tVXTX5k8TMF42t7GrIcULtbFY1gp/uyI4xATmvOHF8D0mWJwZPU6ouqMUudn6aUwzt
+	 0U9QMqMWVK1UIn2Say1gHRhdHWs8Ezm2S/2RrfygXNvwVGwUzyWhwjOObXH3kzGEfQ
+	 TAkzC/BmBF23w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3575B60ABA;
-	Wed,  2 Dec 2026 00:23:37 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 6CC48472
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:23:35 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 81E2260740;
+	Wed,  2 Dec 2026 02:40:22 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id EB7012BD
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 02:40:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 536E980F6F
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:23:35 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id D12DE606F2
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 02:40:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id L0xICM-xYVOR for <intel-wired-lan@lists.osuosl.org>;
- Wed,  2 Dec 2026 00:23:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 416F481E9A
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=195.10.208.46
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.46;
- helo=mout-b-106.mailbox.org; envelope-from=antonio@mandelbit.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=mandelbit.com header.i=@mandelbit.com
- header.a=rsa-sha256 header.s=MBO0001 header.b=D8bjBYDY
-Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 416F481E9A
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 00:23:33 +0000 (UTC)
-Received: from smtp1.mailbox.org (smtp1.mailbox.org
- [IPv6:2001:67c:2050:b231:465::1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jfJQ95BRhzNkH6;
- Wed, 02 Dec 2026 01:23:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1796171009;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=YaSHoE8jt/2SITm9q9EVPFQBlwFeXQPys2l2BJ6Apr0=;
- b=D8bjBYDYN5qmZXOIbroBrwMVZRHP+8Qkl8NAjNwySSyoh/FBjQllzVDwl2DSY4tetnZ1Kp
- oOLw6GesjeEaC9IsKhzwfejZqJF6Fp6kmRdryb0WluJ0h8dBZvEU570iMq9TlZcAmU0vVC
- voQr+WpVCgyo99Q4mqWxPiQVVRbxsSE2L1FTxWKy0VaWUpHoQF0ijV/wEToadzumtumNlV
- bHOfpX4neH+IGRXftFFQMjhPx1twT3oJksQ18jyiPtVCzsPhAx8If4dc65uFN8S87FcuUe
- GK8vhXClrslF/SnRMyNeaoUoxVmjNUmnY3/VMn9r5V6T4F4AXZCuQyIZwKKPBA==
-Authentication-Results: outgoing_mbo_mout; dkim=none;
- spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates
- 2001:67c:2050:b231:465::1 as permitted sender)
- smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- Janis Edvarts Lacis <janislacis06@gmail.com>,
- Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
- Kurt Kanzenbach <kurt@linutronix.de>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, Joe Damato <joe@dama.to>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Sven Auhagen <sven.auhagen@voleatech.de>, netdev@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net v7 7/7] igb: only allow runtime PM if the device can wake
- up
-Date: Wed,  2 Dec 2026 01:23:15 +0100
-Message-ID: <20261202002317.3140591-8-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202002317.3140591-1-antonio@mandelbit.com>
-References: <20261202002317.3140591-1-antonio@mandelbit.com>
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 79ZtQU5B3mO8 for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  2 Dec 2026 02:40:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D654B60740
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=patchwork-bot+netdevbpf@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=b+Y5ZLhT
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id D654B60740
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 02:40:19 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 28AA361B4A;
+ Wed,  2 Dec 2026 02:40:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B81291F00893;
+ Wed,  2 Dec 2026 02:40:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796179217;
+ bh=sW5jsextPfs6MlELDVNAHHOXP2k08L2DSmv8kxrdfNo=;
+ h=Subject:From:Date:References:In-Reply-To:To:Cc;
+ b=b+Y5ZLhT/Ubs4Snr8H0rPmb3M65uuhPv/9KbNDgai1y2X/jpLriw2C8Ncy9UmyuJ4
+ iusW6xziuxYx4s88Y35w+D0vxNyQXCXbG/2/uciwW2EOjKV8oDabcxETSM4W5BIO9/
+ NU9uHbn9DIMl8ChzDW1WB7J6jVcFdwBFRj/lhSwEPfU2xpGWUWkNlLUagoWHOMTEvF
+ bzY35nBpVKvTkokJHfl6Rvo/7mds1EN3qSRCFFmmBE1jB/8iOpzSLrghv9uhV8C5L8
+ hLn4oYyCdVDcqeXiOuzwu2ipjizz/s2LMBVZ9Oo20OL6yIklwTfEdtD3oHbzsjqbLy
+ CkykLHYZpxB6w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+ by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
+ AE7FF380821E; Wed,  2 Dec 2026 02:40:17 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfJQ95BRhzNkH6
+Subject: Re: [PATCH net v2] ice: do not report CHECKSUM_COMPLETE when an XDP
+ program is attached
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179617921624.1132066.4375377232160932208.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 02:40:16 +0000
+References: <20261125095201.98279-1-tianyi@cloudflare.com>
+In-Reply-To: <20261125095201.98279-1-tianyi@cloudflare.com>
+To: Tianyi Gao <tianyi@cloudflare.com>
+Cc: netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, paul.greenwalt@intel.com, alice.michael@intel.com,
+ eric.joyner@intel.com, jbrandeb@kernel.org, lorenzo@kernel.org,
+ alexander.duyck@gmail.com, maciej.fijalkowski@intel.com, bpf@vger.kernel.org, 
+ kernel-team@cloudflare.com, tianyi.gao@linux.dev
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -147,101 +133,38 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-igb lets the device be runtime suspended even if it can't signal a
-wake-up from D3. Such a device doesn't notice the link coming back, so
-the port stays down until it is resumed from user space.
+Hello:
 
-Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
-that can't wake up no longer runtime suspend, even with power/control
-set to auto. Checking it when scheduling the suspend, rather than at
-probe and remove as e1000e and r8169 do, keeps the runtime PM usage
-count balanced if the result changes while the driver is bound.
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Tested with the 82576 emulated by QEMU.
+On Wed, 25 Nov 2026 09:52:01 +0000 you wrote:
+> On E830, ice reports CHECKSUM_COMPLETE with the generic checksum (GCS)
+> that the hardware computes over the received frame. If an XDP program
+> changes the packet and returns XDP_PASS, that checksum no longer
+> matches. The stack then checks the packet again in software and calls
+> netdev_rx_csum_fault().
+> 
+> On Cloudflare servers, an XDP load balancer removes the encapsulation
+> of the packets that it accepts locally. Our production traffic hits
+> netdev_rx_csum_fault() all the time.
+> 
+> [...]
 
-Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
-Cc: stable@vger.kernel.org
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
----
-v7: mention the wake-up condition in two comments (Sashiko)
-v6: no changes
-v5: check pci_dev_run_wake() when scheduling the suspend rather than
-at probe and remove, which keeps the usage count balanced (Sashiko)
-v4: no changes
-v3: no changes
-v2: no code changes; mention the tested hardware
+Here is the summary with links:
+  - [net,v2] ice: do not report CHECKSUM_COMPLETE when an XDP program is attached
+    https://git.kernel.org/netdev/net/c/df0b4706d77f
 
-Note: igc has the same issue: igc_probe() also allows runtime PM
-regardless of pci_dev_run_wake().
-
- drivers/net/ethernet/intel/igb/igb_main.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index d7a4b41..6c29152 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -5642,6 +5642,15 @@ static void igb_watchdog(struct timer_list *t)
- 	schedule_work(&adapter->watchdog_task);
- }
- 
-+/* A device that can't wake up wouldn't notice the link coming back while
-+ * runtime suspended
-+ */
-+static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
-+{
-+	if (pci_dev_run_wake(adapter->pdev))
-+		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
-+}
-+
- static void igb_watchdog_task(struct work_struct *work)
- {
- 	struct igb_adapter *adapter = container_of(work,
-@@ -5794,8 +5803,7 @@ no_wait:
- 					return;
- 				}
- 			}
--			pm_schedule_suspend(netdev->dev.parent,
--					    MSEC_PER_SEC * 5);
-+			igb_schedule_runtime_suspend(adapter);
- 
- 		/* also check for alternate media here */
- 		} else if (!netif_carrier_ok(netdev) &&
-@@ -9594,7 +9602,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
- 	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
- 	 * waits for the suspend to end: waiting for RTNL here would deadlock.
- 	 * Only try to take it: -EBUSY keeps the device active, and
--	 * igb_rpm_retry_task() schedules a new suspend.
-+	 * igb_rpm_retry_task() schedules a new suspend if it can still wake up.
- 	 */
- 	if (!runtime) {
- 		rtnl_lock();
-@@ -9764,13 +9772,13 @@ static int igb_runtime_idle(struct device *dev)
- 	struct igb_adapter *adapter = netdev_priv(netdev);
- 
- 	if (!igb_has_link(adapter))
--		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
-+		igb_schedule_runtime_suspend(adapter);
- 
- 	return -EBUSY;
- }
- 
- /* Resuming and releasing the device runs igb_runtime_idle(), which schedules
-- * a new suspend if the link is still down
-+ * a new suspend if the link is still down and the device can wake up
-  */
- static void igb_rpm_retry_task(struct work_struct *work)
- {
+You are awesome, thank you!
 -- 
-2.56.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
