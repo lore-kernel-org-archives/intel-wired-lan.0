@@ -2,110 +2,138 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082E8606A332
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 07:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2EFF606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  2 Dec 2026 07:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FOwOkcet;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ai0voB8Q
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ii3O2aPu;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BWNZ3EZC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DA10680F69;
-	Wed,  2 Dec 2026 07:21:58 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9A75D80998;
+	Wed,  2 Dec 2026 07:33:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OJ5bIj_v6NcS; Wed,  2 Dec 2026 07:21:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8701980F7B
+ id V6T3ztqqslle; Wed,  2 Dec 2026 07:33:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AF02B808A0
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796196116;
-	b=ioicFc7O7b7tJ7qdha7pHOdpUqcCs//ktAGyHg8fda2qKbpumbYf2yxt27u6OHlJX31H
-	 9v+CP/e/gOVEwzXdAaq/kGYal1tLh4f+WTmeatk6pqPB96AYh/Ltkd1K/4Cx4m77ggUbh
-	 /z9Y6SaNfmDT+wHQSGshFeBJdfdf631GokT69yyGAU7vqOSP8T+jMfSrgT7USe0BkTaew
-	 A7xEvfWorSmal4/fbWK7gykE1pbYIMcqzd9ZX6W4a6P7sJy/fcA5FRSacuYg2M0XvvuM/
-	 40WLuOtAaZVEHdCwPMhmgd/9oKEwjuQ8HCQtEbJT4qz1ZNMSpN3FuWBqMxE70/2Qpiw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796196799;
+	b=IV+8GTXQ02sFihfR8kdEEg19ra8K6NtMfoeYJpEuKWEc28SQLhmOMy25xNfg62VwnTp7
+	 vApZIrs+ackXg2bOVzfezPed0x2sf7y8lRgc6MvgQStRKoN4++lDpurrCBiJwGR3fyh7e
+	 Hzn5Z6RiwFKhAPvojhLA6pZlmEV5ExHJYKQh8x5eSWVKW4nF6wy7nDu2B5XUYAUjVfpDB
+	 AcVOWFMTNIlCLIctaPYK+6SYkqYtomLBfjf6MMOXMw6onDgAXEJlTfidsn/61ambG27lC
+	 GOm8uZ6gLGw2SRnSrCXLku4yKio5NN1j7A8Gc7mMKDs4yvRLRNVw6toKPozGItpF/SQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796196116;
+	c=relaxed/relaxed; t=1796196799;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:Date:X-BeenThere:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Received:
+	 Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=PCcdLsOIQOUI4GEuQuAaEFe5Sxsaj6yF6SmOWm4DE6E=;
-	b=WDdc2jjgsawqGInGEx2HuRcOYyj9CceavFk5aR9lmJMf3HSgeUD28F9tkMN0mcov+HGj
-	 Y1s9AMwKBY5SkK6gBl/EO8ov5eTMDeaAxajHfww0fluyNDACTNhtOEPbN+8olPGbqyFPG
-	 z8WjrCj650WPndAdwSeBV4h4DgvczkoWr5HAcPsvM19Xv0GxtGKLCcu9+NThPy6TEQFtP
-	 4HaukmDk+NV5aZ26oECfHIXoVKB8DsW5iu62754+4EzIxWwo9fl0EaAyFh58VUGRuKBN4
-	 /6jdbSeQnIecp36Vn99oleHLCrPvmb0L/ipET9sCZi/aT4n+qEWAFjZxHPQ4yD5YL0A==
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=SrC4DLoBEkBSPQgS8AqhutzeiZFKhoWJPl2HfW+lwTw=;
+	b=II/Y4dtXmyGQy9yI6RcNmUjQlpNLcIEwKwTKFXzAICxuuDR+XGkSBH4L3NPLLNGR/Bie
+	 Dg3onOFy4o3lHkJoFaiFJgliOFIm7yHgAChRaQ1Mb1PVGN0w/ZXkVWH3PcOlJTMrErwoL
+	 ruX9NHRyF4Q+UQRSdItY4+4fkNf2x9wA1xQMKOr4Yl3TRvCn7HlrWntFBsbVfTivm9ASG
+	 1MW33EElc/7LgLwFmmKQpcfUiW3NUEACnD0C6e7x7w6rL2IPE7+igleG4euJdMVCINoSY
+	 H4Xe/uxsKTQohN+DwcyI9y2tnwfPIc71upFFSHXD/rcgHUBHEi5EtK4HaPVP5eTnV8A==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796196116;
-	bh=PCcdLsOIQOUI4GEuQuAaEFe5Sxsaj6yF6SmOWm4DE6E=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
+	s=default; t=1796196799;
+	bh=SrC4DLoBEkBSPQgS8AqhutzeiZFKhoWJPl2HfW+lwTw=;
+	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=FOwOkcet+tFZWjRmug+ZVoIr9K/wJLfm9y0d3QpFG+L7rLVXDG0m7BVLdwCVP9zrp
-	 Fev2aKLKV4hoM2N3Cs3r0n4Hhec2nlfqH+FkgO4qcC8ZItB7J5LWMD25zH8ssNE/Uh
-	 OnAmt1FT/4zYkktHJP2V/1Nw+bAoClPz3xxX3qzeK7ZxCTmI+SOsK4KpNww4HYvbel
-	 L6oHW93cHaZHqCas6xS3Pt3d1PaChGs5Wx3yFTilfubYumj7y/wAjiYAyEbURRJ3C0
-	 A324WdS2guPOfNxLTgLkXFXWq5OlwPQAmeWT1wSeZ8jkSdgfK4praSRxHc0VqsDcZA
-	 EHTilffVKTLDA==
+	 From;
+	b=ii3O2aPuruM8cLhNQEXFBRQurDV4JiRlr7erN0DhEDT0aSHEq/X4E7ejdPAVYpbfz
+	 Br9oDvc+4UbNtmMmHzLTxWDwhpps9Ew/6Z6YGzUdqAHkkGzZhcKJdTa7mJQFNMUeUs
+	 /i5wV29oUqmcnni2ECmAQOaYicb8jf0nJLaw1E2Z+XdFVcV+j0mUG2etcZ74DccIES
+	 1QX2EiMJu7sF7hWGubztsxlZya+NEgot6BhlZCYagUpYKmEvE9Tb+Wfg+nIkxdDW6/
+	 thaDlRZCSTRdNEgpnURtO+oQ2zbkXkc4V3rpsCqD1LdBi7iTNddB933hyAEc6I3NWG
+	 3GjAlc6u+Capw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8701980F7B;
-	Wed,  2 Dec 2026 07:21:56 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 0A8CD427
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:21:55 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id AF02B808A0;
+	Wed,  2 Dec 2026 07:33:19 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id EE26C2E4
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:33:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id F0C586076A
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:21:54 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id D3260403B7
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:33:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 19tO5gL0N9F8 for <intel-wired-lan@lists.osuosl.org>;
- Wed,  2 Dec 2026 07:21:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C341B606A6
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sfBI9Hb7bCWW for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  2 Dec 2026 07:33:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 004F740179
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1045"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::1045; helo=mail-pj1-x1045.google.com;
+ envelope-from=3vmkpawykd-0zjcxnjvddvat.rdbxcita-lxgts-apcaxhih.dhjdha.dgv@flex--kuniyu.bounces.google.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=Ai0voB8Q
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp3.osuosl.org (Postfix) with ESMTPS id C341B606A6
- for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:21:53 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 383B560F0F;
- Wed,  2 Dec 2026 07:21:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8281F00896;
- Wed,  2 Dec 2026 07:21:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796196111;
- bh=PCcdLsOIQOUI4GEuQuAaEFe5Sxsaj6yF6SmOWm4DE6E=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Ai0voB8QSqBuYdqrtM40mDxqd0s9wtm95/TvZWCXR1YinI9c7im6KaKAkugspQxit
- 6zD+UcfPciPzhmgkjC6cNQOah7NXKs7EpvFM3alU4aEkxHruTix9+Iv/+ZP51xBYWe
- LQUSXnOiF7RG+xl3HlW/AwGPlspxfRQl+27ApJXOg08NLY1hZoI1AquvtFa4tiNuVZ
- 5HMmaH4dmJJas+Y3ydJ7Hpml9eTmGQcY90szLPAeND1sshd0wxisMISVxTeqApgGOy
- cGWSNJ9bwmz19g3OVIJSuVw6a3jKl3WX2zsLJ8dl1sICzmGc/j1saEpf2/69MEhfth
- C2lBS0WInNbSg==
-Message-ID: <sashiko-outbox-245054@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next 2/4] e1000: use phylink for a CE4100 fixed link
-To: "Joseph Telaak" <joseph@telaak.dev>
-Cc: intel-wired-lan@lists.osuosl.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev>
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev>
-Content-Type: text/plain; charset=utf-8
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
+ header.a=rsa-sha256 header.s=20260707 header.b=BWNZ3EZC
+Received: from mail-pj1-x1045.google.com (mail-pj1-x1045.google.com
+ [IPv6:2607:f8b0:4864:20::1045])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 004F740179
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  2 Dec 2026 07:33:17 +0000 (UTC)
+Received: by mail-pj1-x1045.google.com with SMTP id
+ 98e67ed59e1d1-3b3b4208826so9144610a91.1
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 01 Dec 2026 23:33:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796196797; x=1796801597; darn=lists.osuosl.org;
+ h=content-transfer-encoding:content-type:cc:to:from:subject
+ :message-id:references:mime-version:in-reply-to:date:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=SrC4DLoBEkBSPQgS8AqhutzeiZFKhoWJPl2HfW+lwTw=;
+ b=BWNZ3EZC6BoEaBxY3OKXaemKNIIZG+69WPbMAKHRaLWWHsJR0zivILgKdq8Zx0BFr+
+ T4/m3YOW49hFm2/q+mLBSrUl1Euua2Br0MpKe2QQ8kS39/o6n8zWFtWFeZmeZKvwRDCm
+ 0P3kvN9XfRBY4EKWlkE3k+PRcLaRvqjFT0kJuksMTcLJEtHSklP9t7qpfOVR8ypcPnL9
+ B6ie+2O+wkhcvXEKeXZO9B93JUENPD4zvZsXkkKjhSuoJH+Bl+SzaAZKJKwnIr65KoNa
+ gCBj/UdsMeK+eNaPufzqrF++ftdmJDIF0Ye9cFtcuoEv7IwyPqoBHz56KAbvUt/9Hn1C
+ WO0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796196797; x=1796801597;
+ h=content-transfer-encoding:content-type:cc:to:from:subject
+ :message-id:references:mime-version:in-reply-to:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=SrC4DLoBEkBSPQgS8AqhutzeiZFKhoWJPl2HfW+lwTw=;
+ b=Reoc6TudsG9sTd6czf6kvki/N70+HGMJWwFtvc1E1aJau8zwj3vwKivWkUbklvab9D
+ tD4xGNJ9aCFrDw8kvMHyVRofmh2Vk9M5H8bq+ru0STv/y3NiyvJR18MCFACJHQrrlCsy
+ eUK+HC1cw9wDBnlk4vQxZ//fSek+RqkRiRQWgOhLWAZJBEjovGWeO4/tsz40MSwz02i8
+ cxUJmwZfOUqwS6IDt1hts44l34E+X217NlUJSLIBocSmOodbAuSIAdVPFifbpNCYDPYs
+ FYxTZWBIItIU58+ORQi/oVQ4UloPsDtslvl1yQJZQd/hz866Ef9v1C0UriNdMo1i1x+G
+ Ng7A==
+X-Gm-Message-State: APuU4Z+da1NM8N53CmZTUdbUQh67EKHlJEQqDMIiPc3IZOmHXe1mnRok
+ vevtOu9lgAecZ0HQpVCMGpW8KZiyPhzB07rLGxdf2AWQwW1fSiCK3kDETWpIFhCPEHpH3b8V+xx
+ C3Vk/kw==
+X-Received: from pjkk11.prod.google.com ([2002:a17:90b:57eb:b0:3ac:75d5:7398])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:5407:b0:3ac:9ad9:6afe
+ with SMTP id 98e67ed59e1d1-3b41c961ed9mr26405029a91.39.1796196796523; Tue, 01
+ Dec 2026 23:33:16 -0800 (PST)
+Date: Wed, 2 Dec 2026 16:33:16 +0900
+In-Reply-To: <sashiko-outbox-245048@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0
+References: <20261202065737.207610-1-kuniyu@google.com>
+ <20261202065737.207610-3-kuniyu@google.com>
+ <sashiko-outbox-245048@kernel.org>
+Message-ID: <aw_JpMq63riQGR85@google.com>
+Subject: Re: [PATCH v1 iwl-next 2/5] idpf: Use coherent DMA buffer for Rx
+ header split without XDP.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: intel-wired-lan@lists.osuosl.org
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 07:21:51 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -116,163 +144,84 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] e1000: race on TCTL transmit disable between e1000_down() and
-  e1000_mac_link_up()
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] e1000: use-after-free in e1000_remove() [1]
---
+On Wed, 02 Dec 2026 07:19:15 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] idpf: wrong RSC segment count in idpf_rx_rsc() on header
+>   buffer overflow
+> --
+>=20
+> commit 3759b354320e7c5e9977e8bab71b077ad23bfb55
+> Author: Kuniyuki Iwashima <kuniyu@google.com>
+>=20
+> idpf: Use coherent DMA buffer for Rx header split without XDP.
+>=20
+> This commit allocates a coherent DMA buffer array per buffer queue for Rx
+> header split on DMA-coherent devices under an IOMMU DMA domain without XD=
+P,
+> copying Rx headers into napi_alloc_skb() to avoid pinning page_pool heade=
+r
+> pages.
+>=20
+> > diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/=
+ethernet/intel/idpf/idpf_txrx.c
+> > index 7a33ab9130693..78558c16412f3 100644
+> > --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+> > +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+>=20
+> [ ... ]
+>=20
+> > @@ -3450,14 +3540,20 @@ static int idpf_rx_rsc(struct idpf_rx_queue *rx=
+q, struct sk_buff *skb,
+> >  	if (unlikely(!(ipv4 ^ ipv6)))
+> >  		return -EINVAL;
+> > =20
+> > +	if (unlikely(eth_type_vlan(skb->protocol)))
+> > +		l3_start =3D VLAN_HLEN;
+> > +
+> > +	if (unlikely(!pskb_may_pull(skb, l3_start +
+> > +					 (ipv4 ? sizeof(struct iphdr) :
+> > +						 sizeof(struct ipv6hdr)) +
+> > +					 sizeof(struct tcphdr))))
+> > +		return -EINVAL;
+> > +
+> >  	rsc_segments =3D DIV_ROUND_UP(skb->data_len, rsc_seg_len);
+>=20
+> [Severity: Medium]
+> Does idpf_rx_rsc() miscalculate rsc_segments on header buffer overflow wh=
+en
+> TCP options are present?
 
-commit 98cabf3b3791ddf89994822f980e3b1c0d669af1
-Author: Joseph Telaak <joseph@telaak.dev>
+Oops, will fix it in v2.
 
-e1000: use phylink for a CE4100 fixed link
 
-This commit adds phylink support for CE4100 GbE MAC devices configured
-with an RGMII fixed-link in Device Tree, delegating link state, ethtool
-settings, and MII ioctls to phylink.
-
-> diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/=
-ethernet/intel/e1000/e1000_main.c
-> index a52fff0259a17..2343252b89fa6 100644
-> --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-> +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-
-[ ... ]
-
-> @@ -901,6 +933,131 @@ static int e1000_init_hw_struct(struct e1000_adapte=
-r *adapter,
->  	return 0;
->  }
-> =20
-> +static struct e1000_adapter *e1000_from_phylink(struct phylink_config *c=
-onfig)
-> +{
-> +	return netdev_priv(to_net_dev(config->dev));
-> +}
-> +
-> +static void e1000_mac_config(struct phylink_config *config, unsigned int=
- mode,
-> +			     const struct phylink_link_state *state)
-> +{
-> +}
-> +
-> +static void e1000_mac_link_down(struct phylink_config *config,
-> +				unsigned int mode, phy_interface_t interface)
-> +{
-> +	struct e1000_adapter *adapter =3D e1000_from_phylink(config);
-> +	struct e1000_hw *hw =3D &adapter->hw;
-> +
-> +	mutex_lock(&adapter->phylink_lock);
-> +	adapter->phylink_up =3D false;
-> +	adapter->link_speed =3D 0;
-> +	adapter->link_duplex =3D 0;
-> +	ew32(TCTL, er32(TCTL) & ~E1000_TCTL_EN);
-> +	mutex_unlock(&adapter->phylink_lock);
-> +}
-> +
-> +static void e1000_mac_link_up(struct phylink_config *config,
-> +			      struct phy_device *phy, unsigned int mode,
-> +			      phy_interface_t interface, int speed, int duplex,
-> +			      bool tx_pause, bool rx_pause)
-> +{
-> +	struct e1000_adapter *adapter =3D e1000_from_phylink(config);
-> +	struct e1000_hw *hw =3D &adapter->hw;
-> +
-> +	mutex_lock(&adapter->phylink_lock);
-> +	hw->forced_speed =3D speed;
-> +	hw->forced_full_duplex =3D duplex =3D=3D DUPLEX_FULL;
-> +	if (tx_pause && rx_pause)
-> +		hw->fc =3D E1000_FC_FULL;
-> +	else if (tx_pause)
-> +		hw->fc =3D E1000_FC_TX_PAUSE;
-> +	else if (rx_pause)
-> +		hw->fc =3D E1000_FC_RX_PAUSE;
-> +	else
-> +		hw->fc =3D E1000_FC_NONE;
-> +	hw->original_fc =3D hw->fc;
-> +
-> +	e1000_setup_forced_link(hw);
-> +	e1000_set_fc_watermarks(hw);
-> +
-> +	adapter->link_speed =3D speed;
-> +	adapter->link_duplex =3D duplex =3D=3D DUPLEX_FULL ? FULL_DUPLEX :
-> +						       HALF_DUPLEX;
-> +	adapter->tx_timeout_factor =3D speed =3D=3D SPEED_10 ? 16 : 1;
-> +	adapter->phylink_up =3D true;
-> +
-> +	if (!test_bit(__E1000_DOWN, &adapter->flags))
-> +		ew32(TCTL, er32(TCTL) | E1000_TCTL_EN);
-> +	mutex_unlock(&adapter->phylink_lock);
-> +}
-
-[Severity: Medium]
-Can e1000_mac_link_up() race with e1000_down() and re-enable E1000_TCTL_EN
-while the adapter is being brought down?
-
-During an online reset or reconfiguration (such as e1000_reinit_locked() or
-e1000_change_mtu()), phylink remains running while e1000_down() executes.
-e1000_down() clears E1000_TCTL_EN without holding adapter->phylink_lock and
-only sets __E1000_DOWN after sleeping for 10ms and disabling NAPI and IRQs:
-
-CPU0                                  CPU1 (kworker)
-e1000_reinit_locked()
-  e1000_down()
-    tctl =3D er32(TCTL);
-    tctl &=3D ~E1000_TCTL_EN;
-    ew32(TCTL, tctl);
-    msleep(10);
-                                      phylink_resolve()
-                                        e1000_mac_link_up()
-                                          mutex_lock(&adapter->phylink_lock=
-);
-                                          if (!test_bit(__E1000_DOWN, ...))
-                                            ew32(TCTL,
-                                                 er32(TCTL) | E1000_TCTL_EN=
-);
-                                                 <-- TX re-enabled mid-tear=
-down
-                                          mutex_unlock(&adapter->phylink_lo=
-ck);
-    ...
-    e1000_down_and_stop()
-      set_bit(__E1000_DOWN, ...);
-
-This re-enables hardware transmit DMA while e1000_down() proceeds to disable
-NAPI and interrupts, reset the MAC, and clean the TX rings.
-
-[ ... ]
-
-> @@ -1270,6 +1436,8 @@ static void e1000_remove(struct pci_dev *pdev)
-> =20
->  	unregister_netdev(netdev);
-> =20
-> +	e1000_phylink_destroy(adapter);
-> +
->  	/* Only kill reset task if adapter is not resetting */
->  	if (!test_bit(__E1000_RESETTING, &adapter->flags))
->  		cancel_work_sync(&adapter->reset_task);
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but skipping
-cancel_work_sync(&adapter->reset_task) when __E1000_RESETTING is set
-[1] allows e1000_remove() to call free_netdev() while
-adapter->reset_task is still running or pending, causing a use-after-free in
-e1000_reset_task().
-
-[1] https://sashiko.dev/#/bug/linux-07ec582b-3a47-4b03-b81c-05ee2026cfe7
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-e1000-phyl=
-ink-v1-0-21e6f1c816a0@telaak.dev?part=3D2
+>=20
+> When hdr_len is 0 and pkt_len > L1_CACHE_BYTES, idpf_rx_splitq_clean_skb(=
+)
+> copies only ETH_HLEN bytes into the linear skb area and leaves the L3/L4
+> headers and payload in frags[0].  pskb_may_pull() here only pulls the fix=
+ed
+> L3 header and the 20-byte base struct tcphdr, leaving any TCP options (su=
+ch
+> as the 12-byte TCP timestamp option) in skb->data_len when
+> DIV_ROUND_UP(skb->data_len, rsc_seg_len) runs.  For an RSC packet with N
+> full segments of rsc_seg_len bytes plus TCP options, rsc_segments and
+> skb_shinfo(skb)->gso_segs become N + 1 instead of N, causing
+> tcp_gro_receive() to flush the packet without aggregation (or
+> tcp_gso_segment() to drop a 1-MSS RSC packet with -EINVAL).  Also, if
+> hdr_len is 0 and pkt_len <=3D L1_CACHE_BYTES, the entire frame is copied =
+into
+> linear data so skb->data_len is 0, setting rsc_segments and gso_segs to 0=
+.
+>=20
+> --=20
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202065737.20=
+7610-1-kuniyu@google.com?part=3D2
