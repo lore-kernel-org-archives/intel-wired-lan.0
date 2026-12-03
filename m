@@ -1,110 +1,155 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97649606A32C
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 10:23:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 684EC606A322
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 10:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=1bPpWi0d;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZXzLWuW
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=TyUk7rpE;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PLxu0Fl+
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 76A756135B;
-	Thu,  3 Dec 2026 10:23:25 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BPpWz12imWH8; Thu,  3 Dec 2026 10:23:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 96C7361371
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796293404;
-	b=rHeUAKI0H4p2Sd+19LiYR7A/8CggjO1wE6ulNFPj+n+6t/7Df+3ptZyevhzSIrv/ObGK
-	 CLnwxccp2dENlHA5o6orimHueE3GfAMK+3ammZHps6VDk2Hfv7292qgISGzyzS6g4AsWT
-	 aguGMYayRAVenDqZjpyoHmWj4dCYtAqPqjn3h7OzaJyWfKC4m+kH66qFekAey66MNifId
-	 Qlu50QQsme2LGp3zs4jhMdufAdww0jzHwCQcKQdTNSagSQ8zvDAFQZzcNhotU0AKGGNqr
-	 jdY/xelScI+9thfUz9ydauJbJtYkrE6wj7d2drnI021BlNV9MqwEdprBHmSAgJAi2DQ==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796293404;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:Date:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=udqqc54WG8NtrpbTPh1lIRhGjsG/6aqcouo9+NVrmLs=;
-	b=FnMEujDBFaV1ouoM6wfoGx2Nltf+S+KJo9hM8alGaN0EucZibDWqhowoS2FYsarRFykf
-	 hlmxc1uETJyM9fumtLBU4H1rIuOWdytrYB2BI3v3jnMCLLXKOeSI4WmWZ5pNT4bBnW9tW
-	 kGgSlspvMeNg9yvfNDVHTmomWKo7ziZipcJn+Onh5LVEiBOIHY92JZGvpr7ElFSn5OZ7O
-	 Pua4p8bdQQXqpJbDVV/18p4mr+P6vHm8idC3c/E3JXeWewsWt4n6g+MTfo/9wjFtj94FP
-	 9sLTly4OflZEvyjS4r3LyqDaEkYbJI5BrwyMpVSU99Bf6HozHVmvI3wcOxZ/rKaGxwQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796293404;
-	bh=udqqc54WG8NtrpbTPh1lIRhGjsG/6aqcouo9+NVrmLs=;
-	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=1bPpWi0ddgV7YZ7e1FJDcRTDtjpeAg0cGKuto+aFgO2u125yZUqhWUL7l2BpcCG3E
-	 1mJjealFWgd7X5gP3jPhci7wpblicNy3ZXFXH+3kxgvKD5+eK4wAdQSudYUQ4hMxrz
-	 uThhiHudndWbcFr/b0Ew0I6zZ2xOg5bqKJTIwctPeKesk6Q4amMaRDpzBDiAVu8bh5
-	 myUtRA0Vu+/neahhvqChMZDUeKS1xag0pB0qA0ROeGa/28HmzDCMGyOGAaHT8Qan7h
-	 WWC+cCgE+FQmS/ZgbJmUaNa1zB5bhCgdpXkJmjuBHRQqeRbdyjaxk7VhpArFkiOMPP
-	 Axv8ASdxrolmg==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 96C7361371;
-	Thu,  3 Dec 2026 10:23:24 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id CD2653DB
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:23:22 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B333D409EC
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:23:22 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 43AEC40983;
+	Thu,  3 Dec 2026 10:56:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mCnVt_hZd-xm for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 10:23:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CB8E0409E4
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+ id zzbIbS2ymMIg; Thu,  3 Dec 2026 10:56:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 821BC40984
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796295363;
+	b=N6iLJkE9AY7riikoQYm1MYJJBpztebV98aTWKR0n3iTqaifAce3nG6NqxqtPpKwsvGjX
+	 Wz1vJe+GrUjaLQ4xa8/JavzUd6aYrMti66ejgrEMB53Mf1OugZdQ3M6XmmZgR/EB+MRBF
+	 E3OIhZtc+EyF5r8qX1YYiZTEaBu6T529SywlUg3h/rPe1RfqBJPt80QG9YFo9Vk4IVrfz
+	 5iYFc9M7TxMoFZ67FZ1q67RNkqa4agZWJUqfrH01NJ6OS27c/wTyMvEZeTuoJh+ubfo6V
+	 qg92SUaksOz40pnjKz32YTg8l89WcEYymYlpL0K/ryeU8C5npGpXg8uggfCLIUBz0XQ==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796295363;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 Cc:References:From:In-Reply-To:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Language:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=Cs8rOSmcjuowtvgjvyxxmOPSQaQfzo4yYcjDC7xqAT0=;
+	b=OPlvj9ilxoUlCApJzsIptQAGMuuSJ6QANDq7TQHryJpsjqZgwQxzR2wDCDDwklq00ZNY
+	 W8vok0QJSi5Za1xap/hQNez3K7iMSCKwW0RNw6xKhEbB8dm/Yw706SrNZ3aBs5cxFgfQ4
+	 +LztDyMjmwzhmvTnLGneqkOnKdN/bKvKYarxqBkHaKUrxjvbFEQxfe3JJWKt/ojNE4gjH
+	 kWXvRvgA3y4P5dx3C3DaPZsX0V2+d/VO1UoVe4mhrcbntcu0StkSof/xwJZaucL9z5T46
+	 +lb4UzSXjRErSGk3UJJBlOy9ZhqOs0LyFxQog9rLJHj5fQWYeIzQpm8zqK2ZebyGJyg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1796295363;
+	bh=Cs8rOSmcjuowtvgjvyxxmOPSQaQfzo4yYcjDC7xqAT0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=TyUk7rpEIO+RTtMbo8TjgO5lMeQGu9EDYl+d0io/34CTb0BbJQtpWW5ct3ud6LMNS
+	 9BMQSKJYG1LOoP6Wds6wr8tZt9blqHww/TLeEKM/VL/ZxDL7hkHs2ZywWQwew/9wja
+	 PmVC07keCndYLy/LeL1h/w5dtqxc8Q0R31a0i+sXgDeYofXandouYnWstKsPq1RKIk
+	 oPnmlOsVgM+OEbNolGboJ3kDS+lM17Z/+Z73Y7kn55Nnro2JAXJyuvyWrWVhGgomiK
+	 N3QgJiXDTMFUyZa3K8mc2j8se2XVlWOM8A4iuNs9eQUFUWO8dwZUYyTsdohwsFuMGI
+	 w+WMzj8RFbcEA==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 821BC40984;
+	Thu,  3 Dec 2026 10:56:03 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 42C1096F
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:56:02 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 34DEA400C7
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:56:02 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cmcUtuNe5VXS for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 10:56:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 57D584008C
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=170.10.129.124
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.129.124;
+ helo=us-smtp-delivery-124.mimecast.com; envelope-from=ivecera@redhat.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=KZXzLWuW
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp4.osuosl.org (Postfix) with ESMTPS id CB8E0409E4
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:23:21 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1751641715;
- Thu,  3 Dec 2026 10:23:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0D41F00896;
- Thu,  3 Dec 2026 10:23:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796293401;
- bh=udqqc54WG8NtrpbTPh1lIRhGjsG/6aqcouo9+NVrmLs=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=KZXzLWuW1vU6jRIS6iJq7J+0h1o13hXaLgjfw4lhzwoZli+y7lJEh2i1Dt+yAmLzj
- e2GWFbkYZGrfpmfBGCzNMdPN9SqSdoIFBNgkAgLn9YL7Dzq3QNlwhNW0L/G03KwRbj
- wSnTkd/iMtGnJbB3lGEfYuOjniEP/XlwEXuhOiUmHCBxxvA8JC9ao67fe0A87DCqdT
- j2M6dO7NyEbayBf+lPQiKYqeHblsAXk2YjP83murWoHcr7u/dM12eXe9mUFGTaXiiy
- W1czPRK63jgg/GTx0FMiF2/I3bD9WjxO32WBygEcsC60Bq5e2ps0hNZ7EDRF6nViRy
- XklytUpV9+aOA==
-Message-ID: <sashiko-outbox-247566@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-net] e1000e: fix TX hang after failed S4 hibernate
- cycle
-To: "Dima Ruinskiy" <dima.ruinskiy@intel.com>, intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261203095751.1446451-1-dima.ruinskiy@intel.com>
-References: <20261203095751.1446451-1-dima.ruinskiy@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:23:20 +0000
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=redhat.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256
+ header.s=mimecast20190719 header.b=PLxu0Fl+
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 57D584008C
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:55:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796295357;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=Cs8rOSmcjuowtvgjvyxxmOPSQaQfzo4yYcjDC7xqAT0=;
+ b=PLxu0Fl+1ab+8Jefd1xQQmwA9svlj458dvkNq7B6gxp81LUGgcjt2W5Y8+IXLs1CWdyERd
+ a/hotxMegtUOQgUtyd/tTT9gmFGAE6fWDMIs92HcK05tMsHpgjTL+x2bwg3XpQmCfLJ/74
+ 6q7D+hJm0ZIaPuI6oJkr045l415mHmU=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-681-cQJzns2TO4ihNEk5oyVLYw-1; Thu,
+ 3 Dec 2026 10:55:52 +0000
+X-MC-Unique: cQJzns2TO4ihNEk5oyVLYw-1
+X-Mimecast-MFC-AGG-ID: cQJzns2TO4ihNEk5oyVLYw_1796295349
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 65C6219774F4; Thu,  3 Dec 2026 10:55:49 +0000 (UTC)
+Received: from [100.91.101.41] (headnet04.pony-001.prod.iad2.dc.redhat.com
+ [10.2.32.116])
+ by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id C7D95B8D; Thu,  3 Dec 2026 10:55:41 +0000 (UTC)
+Message-ID: <cdc7fdcc-8a68-4170-92d0-94d687b7932a@redhat.com>
+Date: Thu, 3 Dec 2026 11:55:40 +0100
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v7 1/4] ice: stop the service task before the PF is
+ unloaded
+To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+ Simon Horman <horms@kernel.org>,
+ Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+ Grzegorz Nitka <grzegorz.nitka@intel.com>,
+ Paul Menzel <pmenzel@molgen.mpg.de>,
+ Wojciech Drewek <wojciech.drewek@intel.com>,
+ Marcin Szycik <marcin.szycik@linux.intel.com>,
+ Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
+ Alice Michael <alice.michael@intel.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Jesse Brandeburg <jbrandeb@kernel.org>, Patryk Holda
+ <patryk.holda@intel.com>, Rinitha S <sx.rinitha@intel.com>,
+ Aaron Ma <aaron.ma@canonical.com>, intel-wired-lan@lists.osuosl.org,
+ linux-kernel@vger.kernel.org
+References: <20261202071642.2527605-1-poros@redhat.com>
+ <20261202071642.2527605-2-poros@redhat.com>
+From: Ivan Vecera <ivecera@redhat.com>
+In-Reply-To: <20261202071642.2527605-2-poros@redhat.com>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: UQPjKDDOXw48FMkm_QwEqU7F4KZt3hnqLjVXEweZjBk_1796295349
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -115,87 +160,51 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] e1000e: BUG_ON panic and TX ring desync via e1000e_reset() in
-  e1000e_pm_thaw()
-- [Medium] e1000e: duplicate hardware reset in e1000e_pm_thaw() on
-  resume and recovery
---
+On 12/2/26 08:16, Petr Oros wrote:
+> Commit 8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit
+> paths") moved the service task stop and the cancel of the AdminQ event
+> waiters from after ice_free_vfs() to the end of ice_remove(). Since then
+> a queued or running service task can still walk pf->vsi[] while
+> ice_remove_arfs(), ice_unload() and ice_deinit() free the aRFS filters,
+> the netdev, the LAG and the VSIs. A last run that takes longer than a
+> timer period also arms the service timer again after the stop at the
+> end has deleted it, and the timer then fires after the PF is freed.
+> 
+> Stop the service task and cancel the waiters after ice_free_vfs() again,
+> and make that stop final. The new ice_service_task_shutdown() also
+> disables the work and shuts the timer down, so a caller that passed the
+> ICE_SERVICE_DIS test before the stop can no longer queue the work, and
+> a run in progress can no longer arm the timer after its delete. The
+> recovery mode branch of ice_remove() gets the same final stop. The stop
+> in ice_deinit_dev() stays for its other callers. As
+> before that commit, a devlink flash that is still running when the
+> driver is removed fails, at the latest when its next AdminQ wait times
+> out.
+> 
+> This only hardens the removal path. ice_devlink_reinit_down() and the
+> error paths of ice_probe() and ice_devlink_reinit_up() also tear the PF
+> down before they stop the service task, all three are older than that
+> commit and are not changed here.
+> 
+> Found by AI code review. Validated on an E810-C (FW 8.1.1, ICE COMMS
+> package 1.3.55.0) with a test-only 12 s delay in ice_sync_fltr_subtask()
+> after it took the VSI pointer, armed right before a promisc change and
+> rmmod ice. Without this patch KASAN reports a slab-use-after-free in
+> ice_vsi_fltr_changed() on the freed main VSI, and the kernel then faults
+> in call_timer_fn() on the timer function of the unloaded module. With it
+> rmmod waits for the run and nothing is reported. Also tested by removing
+> the driver during switchdev sessions and with four VFs bound to iavf. No
+> kernel selftests cover this.
+> 
+> Fixes: 8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit paths")
+> Signed-off-by: Petr Oros <poros@redhat.com>
+Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 
-commit adb0449c9bbd60d253066f7b7823fc2a85104bf9
-Author: Dima Ruinskiy <dima.ruinskiy@intel.com>
-
-e1000e: fix TX hang after failed S4 hibernate cycle
-
-This commit adds a call to e1000e_reset() in e1000e_pm_thaw() before
-requesting interrupts and bringing the interface back up, to clear stale
-PHY state after a freeze/thaw cycle.
-
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/eth=
-ernet/intel/e1000e/netdev.c
-> index 1d592f61f2cbe..60125dca5d555 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-> @@ -6945,6 +6945,11 @@ static int e1000e_pm_thaw(struct device *dev)
-> =20
->  	rtnl_lock();
->  	if (netif_running(netdev)) {
-> +		/* Reset adapter to clear stale PHY state
-> +		 * after freeze/thaw cycle. Without this,
-> +		 * a failed hibernation leaves the TX path hung.
-> +		 */
-> +		e1000e_reset(adapter);
->  		rc =3D e1000_request_irq(adapter);
->  		if (rc)
->  			goto err_irq;
-
-[Severity: High]
-Can this e1000e_reset() call hit BUG_ON(tdt !=3D tx_ring->next_to_use) in
-e1000_flush_tx_ring() on I219 and newer PCH adapters?
-
-During hibernation freeze, e1000e_pm_freeze() calls e1000e_down(adapter,
-false), which skips e1000e_reset() and calls e1000_clean_tx_ring().  That
-resets tx_ring->next_to_use to 0 while hardware TDLEN(0) and TDT(0) retain
-their pre-freeze values.
-
-On thaw, e1000e_reset() calls e1000_flush_desc_rings() when
-hw->mac.type >=3D e1000_pch_spt.  If FLUSH_DESC_REQUIRED is still set in
-PCICFG_DESC_RING_STATUS (for instance, when PHYRA blocked the freeze-time
-flush), e1000_flush_tx_ring() panics whenever TDT(0) is non-zero.
-
-Even if TDT(0) is 0, e1000_flush_tx_ring() puts a dummy descriptor without
-E1000_TXD_CMD_RS at slot 0 and sets tx_ring->next_to_use to 1.  Since
-e1000e_up() -> e1000_configure_tx() resets TDH(0)/TDT(0) to 0 without
-cleaning tx_ring, slot 0 sends tx_ring->dma data and stalls TX cleanup.
-
-[Severity: Medium]
-Does calling e1000e_reset() unconditionally here cause a second full
-hardware reset on every S3/S0ix resume, S4 restore, and PCI error recovery?
-
-e1000e_pm_thaw() is also called by e1000e_pm_resume() right after
-__e1000_resume() has already called e1000e_reset() and
-e1000_init_manageability_pt(), and by e1000_io_resume() after
-e1000_io_slot_reset() has already reset the adapter.
-
-Running a second reset under global rtnl_lock() adds 35 to 60+ ms of resume
-latency (including a 10 ms busy-wait in e1000e_get_cfg_done_generic()) and
-blocks other asynchronously resuming network devices.
-
-If e1000_request_irq() fails, the redundant reset also wipes the
-manageability pass-through setup from e1000_init_manageability_pt().
-Should the reset only run from the standalone .thaw callback, for example
-via a helper taking a bool reset parameter?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203095751.1446=
-451-1-dima.ruinskiy@intel.com?part=3D1
