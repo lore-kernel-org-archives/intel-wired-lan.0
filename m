@@ -2,126 +2,117 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F013C606A322
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 02:21:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B38606A32C
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 03:01:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=DvPYKPAR;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=EkgurHm9
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=iQ4iPvec;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NlSMziUx
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id C2E9787185;
-	Thu,  3 Dec 2026 02:21:14 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 715588710A;
+	Thu,  3 Dec 2026 03:01:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id P7VfyuxBci9z; Thu,  3 Dec 2026 02:21:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B463C87184
+ id zxBcJ6bsnDBa; Thu,  3 Dec 2026 03:01:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6DA1F86BC7
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796264472;
-	b=m1E3ous8FSQYxUjMLQHpDnvGfiGvyREeZNogUflyOWd6nsHVQDAUX7Js1ZZvlHQVy0nr
-	 E0ZQGqJhpO6zcDopT5UROiKWpD4lM3KJKxEmxKhGYRlM/BLtEP9sII3mCWGX1AY9obHtJ
-	 GUZwZkdiP/RiUxb+NtHdsSy52y73lKamn7scOmb/mesAes6zBeD0Q07AyP0KkL3IC6JvS
-	 kyDeoTpQN2xUutDxcrBYRMxZ9fJBjK2WS4jQE8uCyYn6b1uW3XOg6uj3H889v28xp/72K
-	 h8IlUo0ab0iOC3g60ZPtycdW/41lCNO+MTF+HRN7smjTW/x6jfaK1FAPx2Oc17L+Fqw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796266881;
+	b=bOZ5gdDP6SFd35nhqJ4SOh+6/TxGS1mY7P/pymAos6yRCCbhPBXh86I4gi2o1hkEUgSS
+	 /1EuUC7/YIJsmPvD1jvQOJHOgxo7z91U8a3QH47ClAjEyOo+ViPju/AffdVrebWh+yn4x
+	 +wqDHlgxwjr/qroHOGcD1Pcimrs3u9UWY3O6VC7I9VA+4Xthr8cUviwOU+r418PpbfU0o
+	 Pb7gbo3MsCqFRxHl47iJCiUE99ipVQr7GI8nwmgJBM3grfhIicjI6R7BrmdTGFfzDvb7x
+	 sJd9LKfLJEif7S//b0oPgNnzE28FLpBx9yjU9hvmAgFLJYTuUcZONqAWDKkiXGEDYGg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796264472;
+	c=relaxed/relaxed; t=1796266881;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 X-MD-Sfrom:X-MD-SrcIP:From:To:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-originating-ip:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:DKIM-Signature:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=mIvoblLPx6pciopTTZq6ESWso9RL3vCb6Ju/UxDBIn0=;
-	b=Z5qFHpv68uQnYnNyYTSpd36FGvfnOnI6LIZgxKgBnieKa22GGttIJqtYT0bvLVaVC2yq
-	 9ANI7mQ4RpR+o0ahVE9eysvRXr8Ziz6Iux//xpAOomp2c1DUI2MqnRV3vJiLV1IXQzRiK
-	 yngOEEQy7g6lpAh2dxzdEAqeHxmQk7w+vD3HaDJckdUMb9dHaJlOC8VCgFCRbP4BPBDb7
-	 6yOvZOcxyUtWrnlz7FYf6XmluNcYHOZm/rCUPM2NtInmdQpArtZU5mmJ9a9XtPNQZlWcJ
-	 iGBahwrpngkWawqRJ+No4/ZMr7dg7WmggMBZIl5/eAmdTGWHFI1o99Y3sfQc1dcBcdA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=ITeQTQ7kRcDBFlw/yGgnKe+zxFsexMd+sNk71gUDz00=;
+	b=lkQYfyIxtoVDU30TtuQOHzCnmdIO6Ul9RzjHQ1kk1HLWs8abTcT1TYw7vNL2pJE3OQIl
+	 xVNB58wuA+9HzqOIcJp3mbjvWR0w73kXUR0W5Z+Pi3QF9VlC2nfvBMGxpCpT4LgWbLy1i
+	 BrctEY6Ev9wVlhfNnjDWPX/y/Il0JXYDUkcUrBalfyiGHmPqSNm0a3HiXA2fRFcdMQBMi
+	 KyRc05GHo0B1/YoZ2urutz6XPFV9aYurG3Y+o7N1yWB4Xf0SyQRRkYHG675FpIfyyDSyE
+	 6KS1p43kwAxpCjrscVsWsC21dOLISSS1y9L1NtyjhNfxDaVDEGLz1tUmUMsZ9mU7wCw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796264472;
-	bh=mIvoblLPx6pciopTTZq6ESWso9RL3vCb6Ju/UxDBIn0=;
-	h=From:To:Subject:Date:References:In-Reply-To:List-Id:
+	s=default; t=1796266881;
+	bh=ITeQTQ7kRcDBFlw/yGgnKe+zxFsexMd+sNk71gUDz00=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=DvPYKPARDwClpk2vU9M5BR1QRLKKlWeAd8w0zAfh3jcEfK+743+VqNieqJsNGkHd3
-	 lRRyxg8IZShQLp6ExUdKeG8eqnbglutx42gildQURzEt7/q19yvIYAyG/nUHBswaCO
-	 FevOriKvYW56/FTpMhq/KsvujC3BxSZLTCdduAcTBTJoOBGiUl8NW3E6C3bU8l2CGF
-	 CnAkmLF0yRNleJN24oJBqexWJuNS+Ei/BkV1M3ZYKJtzJOeggCAkgb9hjNTnVrrQsX
-	 p6lKTREsD1ydU9/wjagIQjCTXc2ShWo/HAYPR2ZO+IB1Gwi6k2S9LZiamutd/kcI4d
-	 dR8KlUEntMq7A==
+	b=iQ4iPvecj2Gsk5KTEIfL36HCh4XeZU3NBjQo4kckB3vUrC7OJ50FGvpHt/xRK29sZ
+	 0NHkBFnI+SVKAoFMLO75slnSBA72ygK2L5slONcTpk7LLR+R/vw28yC6UnhqM1VHFY
+	 TrmB9r5rQLkAlLxO2a3LkwX/7waaf+M+cbzF5WcKaWHKIxXYpNNUHnJJDeQ/MXslI3
+	 +mmKFdVUN7wzFO9cVKAmRfgQ6Mqhc6pff7k+r76J1iJBwneWGQscCNqPkSY4KXn/fP
+	 mV3cMMcqgI1jHu5bO0S4CxuTc31jykzfx15/5o2ryKCxdrGazxp0K8QghOwawi3fhe
+	 PVAsoZ2ooimiQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B463C87184;
-	Thu,  3 Dec 2026 02:21:12 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 6C04C2C7
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 02:21:11 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6DA1F86BC7;
+	Thu,  3 Dec 2026 03:01:21 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1ACD93DB
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 03:01:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 5225F403FA
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 02:21:11 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 01037616A3
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 03:01:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ly-DG0TN-7IX for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 02:21:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org ED85C4009D
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=180.76.5.236
-X-Greylist: delayed 125 seconds by postgrey-1.37 at util1.osuosl.org;
- Thu, 03 Dec 2026 02:21:02 UTC
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=baidu.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256
- header.s=selector1 header.b=EkgurHm9
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=180.76.5.236;
- helo=outbound.baidu.com; envelope-from=prvs=md1791e1ce3b=lirongqing@baidu.com;
- receiver=<UNKNOWN> 
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
- by smtp2.osuosl.org (Postfix) with ESMTPS id ED85C4009D
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 02:21:02 +0000 (UTC)
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.3.14
-From: "Li,Rongqing" <lirongqing@baidu.com>
-To: "Ertman, David M" <david.m.ertman@intel.com>, "Nguyen, Anthony L"
- <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
- <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S
- . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Daniel Machon
- <daniel.machon@microchip.com>, "intel-wired-lan@lists.osuosl.org"
- <intel-wired-lan@lists.osuosl.org>, "netdev@vger.kernel.org"
- <netdev@vger.kernel.org>
-Subject: =?gb2312?B?tPC4tDogWz8/Pz9dIFJFOiBbUEFUQ0ggbmV0XSBpY2U6IEZpeCB1bmluaXRp?=
- =?gb2312?B?YWxpemVkIG5kbGlzdCBpbiBpY2VfbGFnX3JlYnVpbGQoKQ==?=
-Thread-Topic: [????] RE: [PATCH net] ice: Fix uninitialized ndlist in
- ice_lag_rebuild()
-Thread-Index: AQHdgW1WATHCckZFOUia6J8DK2GhSLdJ2puAgAC7a+A=
-Date: Thu, 3 Dec 2026 02:18:49 +0000
-Message-ID: <c617db10426b486cba5ee60332ffc9f8@baidu.com>
-References: <20261201082402.2986-1-lirongqing@baidu.com>
- <LVUPR11MB981262EEC6AC4CB3E5C470C5DD4C2@LVUPR11MB9812.namprd11.prod.outlook.com>
-In-Reply-To: <LVUPR11MB981262EEC6AC4CB3E5C470C5DD4C2@LVUPR11MB9812.namprd11.prod.outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Fl4MDNmWt3e1 for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 03:01:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B217F6167D
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=NlSMziUx
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id B217F6167D
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 03:01:18 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 8020C60AA3;
+ Thu,  3 Dec 2026 03:01:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ADF21F000C1;
+ Thu,  3 Dec 2026 03:01:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796266876;
+ bh=ITeQTQ7kRcDBFlw/yGgnKe+zxFsexMd+sNk71gUDz00=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=NlSMziUxWMRgY6jlV0rygG6ZLpi4dXVntDqZ6bAYYdsI/lw9tugWLMl22v+O7ipPv
+ X5sWFa78ETgH+Ls95dZJ257PVm3Uj7FSN5DFSv1CEvTIfhBjydBiQpwt5owNJcOgwx
+ HMaMU8NIGYNODe0YbVjBpPg3y0meGz1MHglSoW6JCGvh/ZzOsh8kRkUo09/uEDE2Nh
+ H4tY9L1cFKqG4MyqDLPkoeerswVEJpS+tT39+VmG78ENtbxDWh+crUSUpRfZSFdUhm
+ Gm8+hwfx3JnwrhGSDg1g3FmWtMM/6VGNM5Li+PQ8xTsSUJyDEJRKNaeOnhtSxJvgh1
+ bG1BzBPVj2Agg==
+Subject: Re: [PATCH] e1000e: add Dell Pro 14 systems to disable K1 list
+From: netdev-bot+sashiko@kernel.org
+To: an.wu@canonical.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org
+Date: Thu, 03 Dec 2026 03:01:15 +0000
+Message-ID: <179626687510.3146.6763876873112708512@kernel.org>
+In-Reply-To: <20261202021543.119996-1-an.wu@canonical.com>
+References: <20261202021543.119996-1-an.wu@canonical.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
- s=selector1; t=1796264331;
- bh=mIvoblLPx6pciopTTZq6ESWso9RL3vCb6Ju/UxDBIn0=;
- h=From:To:Subject:Date:Message-ID:Content-Type;
- b=EkgurHm9En/zaea01fH4MO+S0C4U6k3ZND7ViI/jgOmbfyj6yvi1a9x27y+y8tPEG
- cdNKMZnpfG+dEEQNFtgOOq2pIdW5xVpcDNUYjKh3k5wpgoFIwP3pqxdNjVNLRXIkH7
- GoXWt5O7CZ/uEzJufpveBRn0fSu7JIkw2QQWv13XiVh/21DC2R2jgFFUk0mVg0osrY
- gv7TEg4JPJE7DrHrwJMW1UPpv7gotU3WLDGgb4FQrEA9kD9HzxlWfbhNBvNZpsO5sQ
- 7k0DdjpPW1okX86p/VuLc/FR7L26jl07Pq3zVq3GERu6LKUy03m93HYorLm8Yj0nDi
- xXHgjiZ/SYNnQ==
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -132,40 +123,146 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQo+ID4gaWNlX2xhZ19yZWJ1aWxkKCkgb25seSBwb3B1bGF0ZXMgbmRsaXN0IHdoZW4gdGhlIGxv
-Y2FsIGludGVyZmFjZSBpcw0KPiA+IG5vdCB0aGUgcHJpbWFyeSBpbnRlcmZhY2Ugb2YgdGhlIGFn
-Z3JlZ2F0ZSwgeWV0IGl0IHVuY29uZGl0aW9uYWxseQ0KPiA+IHBhc3NlcyBuZGxpc3QgdG8gaWNl
-X2xhZ19kZXN0cm95X25ldGRldl9saXN0KCkgb24gZXhpdC4gV2hlbg0KPiA+IHJlYnVpbGRpbmcg
-b24gYSBwcmltYXJ5IGludGVyZmFjZSwgbmRsaXN0Lm5vZGUgcmVtYWlucyB1bmluaXRpYWxpemVk
-LA0KPiA+IGNhdXNpbmcgdGhlIGNsZWFudXAgcGF0aCB0byB0cmF2ZXJzZSBnYXJiYWdlIHN0YWNr
-IG1lbW9yeSBhbmQgcGFzcyBpbnZhbGlkDQo+IHBvaW50ZXJzIHRvIGtmcmVlKCkuDQo+ID4NCj4g
-PiBJbml0aWFsaXplIG5kbGlzdC5ub2RlIHByaW9yIHRvIGFjcXVpcmluZyBsYWdfbXV0ZXggYW5k
-IGNoZWNraW5nIHRoZQ0KPiA+IHByaW1hcnkgaW50ZXJmYWNlIHN0YXR1cyBzbyB0aGUgY2xlYW51
-cCBwYXRoIGFsd2F5cyBvcGVyYXRlcyBvbiBhDQo+ID4gdmFsaWQgbGlzdCBoZWFkLg0KPiA+DQo+
-ID4gRml4ZXM6IDM1NzlhYTg2ZmI0MCAoImljZTogdXBkYXRlIHJlc2V0IHBhdGggZm9yIFNSSU9W
-IExBRyBzdXBwb3J0IikNCj4gPiBTaWduZWQtb2ZmLWJ5OiBMaSBSb25nUWluZyA8bGlyb25ncWlu
-Z0BiYWlkdS5jb20+DQo+ID4gLS0tDQo+ID4gIGRyaXZlcnMvbmV0L2V0aGVybmV0L2ludGVsL2lj
-ZS9pY2VfbGFnLmMgfCAyICsrDQo+ID4gIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlvbnMoKykN
-Cj4gPg0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9pY2UvaWNl
-X2xhZy5jDQo+ID4gYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9pY2UvaWNlX2xhZy5jDQo+
-ID4gaW5kZXggMDhhMTdkZS4uMThiMTFlZiAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL25ldC9l
-dGhlcm5ldC9pbnRlbC9pY2UvaWNlX2xhZy5jDQo+ID4gKysrIGIvZHJpdmVycy9uZXQvZXRoZXJu
-ZXQvaW50ZWwvaWNlL2ljZV9sYWcuYw0KPiA+IEBAIC0yNzA2LDYgKzI3MDYsOCBAQCB2b2lkIGlj
-ZV9sYWdfcmVidWlsZChzdHJ1Y3QgaWNlX3BmICpwZikNCj4gPiAgICAgICAgIGlmICghcGYtPmxh
-ZyB8fCAhcGYtPmxhZy0+Ym9uZGVkKQ0KPiA+ICAgICAgICAgICAgICAgICByZXR1cm47DQo+ID4N
-Cj4gPiArICAgICAgIElOSVRfTElTVF9IRUFEKCZuZGxpc3Qubm9kZSk7DQo+IA0KPiBJIHRoaW5r
-IGEgYmV0dGVyIHNvbHV0aW9uIHRvIHRoaXMgaXNzdWUgd291bGQgYmUgdG8gcmVkdWNlIHRoZSBz
-Y29wZSBvZiBuZGxpc3QgdG8NCj4gdGhlIGVsc2UgYmxvY2sgd2hlcmUgaXQgaXMgbmVlZGVkIGFu
-ZCB1c2VkIGV4Y2x1c2l2ZWx5LiAgSXQgY2FuIGJlIGluaXQnZCwgdXNlZCwNCj4gYW5kIGRlc3Ry
-b3llZCB3aXRoaW4gdGhhdCBibG9jay4gIFRoYXQgd2F5IHdlIGF2b2lkIHVubmVjZXNzYXJ5IGxp
-c3QgaW5pdCBvciBhbnkNCj4gImlmIiBjbHV0dGVyLg0KPiANCg0KT2ssIEkgd2lsbCBzZW5kIGEg
-djINCg0KVGhhbmtzDQoNCltMaSxSb25ncWluZ10gDQoNCg0KDQo+IFRoYW5rcywNCj4gRGF2ZUUN
-Cj4gDQo+ID4gKw0KPiA+ICAgICAgICAgbXV0ZXhfbG9jaygmcGYtPmxhZ19tdXRleCk7DQo+ID4N
-Cj4gPiAgICAgICAgIGxhZyA9IHBmLT5sYWc7DQo+ID4gLS0NCj4gPiAyLjkuNA0KPiANCg0K
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message and the diff do not match.
+- [Medium] The message describes symptoms only: a first link-up at "1000
+  Mbps Half Duplex", a link flap, then "1000 Mbps Full Duplex" with no…
+- [Medium] The patch adds a DMI quirk for a user-visible regression (no
+  usable link or DHCP after cable hot-plug) but has no Fixes: tag and no…
+
+--
+
+e1000e: add Dell Pro 14 systems to disable K1 list
+
+This commit adds three Dell DMI entries to disable_k1_list in e1000e:
+Dell Pro 5 14 P514270, Dell Pro 7 14 2-in-1 P704270 and Dell Pro
+Precision 5 14S PW514270. A match sets FLAG2_DISABLE_K1 by default. The
+commit message describes a link problem after cable hot-plug on the
+P514270 with an NVL I219-LM.
+
+> Signed-off-by: ChunAn Wu <an.wu@canonical.com>
+
+[Severity: Medium]
+Should this have Fixes: and Cc: stable tags?
+
+disable_k1_list was added by commit 578294b8b60d ("e1000e: Reconfigure
+PLL clock gate timeout and re-enable K1 on Meteor Lake"). That commit
+re-enabled K1 by default for e1000_pch_mtp and newer. Before it, commit
+3c7bf5af21960 had K1 disabled by default on those parts.
+
+The NVL I219-LM in this report maps to board_pch_ptp in e1000_pci_tbl:
+
+	PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_NVL_I219_LM29),
+		.driver_data = board_pch_ptp,
+
+Since e1000_pch_ptp >= e1000_pch_mtp, 578294b8b60d is the commit that
+turned K1 on for these systems.
+
+The previous entry in this table, commit 1d6500523b8d, was tagged with
+Fixes: 578294b8b60d and Cc: stable@vger.kernel.org. Without the same
+tags, stable kernels that carry 578294b8b60d won't get this quirk through
+the normal backport flow.
+
+> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+> index 6f85dab5c55c5..7d50cbe5f249d 100644
+> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
+> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+> @@ -67,6 +67,27 @@ static const struct dmi_system_id disable_k1_list[] = {
+>  			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 16 Plus PB16250"),
+>  		},
+>  	},
+> +	{
+> +		.ident = "Dell Pro 5 14 P514270",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
+> +			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 14 P514270"),
+> +		},
+> +	},
+
+[Severity: Medium]
+Is there evidence that K1 causes the symptom described for this system?
+
+The commit message only lists symptoms. The first link-up is reported as
+"1000 Mbps Half Duplex", the link flaps, then it comes back as "1000 Mbps
+Full Duplex" with no DHCP lease. The message doesn't say what the patch
+changes, and it doesn't show that disabling K1 fixes the problem.
+
+A match here only causes e1000_probe() to set FLAG2_DISABLE_K1:
+
+	/* disable K1 by default on known problematic systems */
+	if (hw->mac.type >= e1000_pch_mtp && dmi_check_system(disable_k1_list))
+		adapter->flags2 |= FLAG2_DISABLE_K1;
+
+With that flag set, e1000_reconfigure_k1_params() in ich8lan.c takes this
+path instead of tuning the K1 exit timeout:
+
+	if (hw->adapter->flags2 & FLAG2_DISABLE_K1)
+		return e1000_configure_k1_ich8lan(hw, false);
+
+The previous addition to this list, commit 1d6500523b8d ("e1000e: add
+system to disable K1 list"), included before and after results using
+"ethtool --set-priv-flags <if> disable-k1 on", plus Reported-by and Link
+tags.
+
+A half duplex negotiation followed by a flap on hot-plug also differs
+from the packet loss that the earlier K1 quirks fixed. If the real cause
+is something else, such as PHY or autonegotiation timing on Nova Lake,
+the hot-plug problem would remain and the K1 power savings would still
+be lost.
+
+Could the commit message describe the change and include results with
+disable-k1 on and off on this system?
+
+> +	{
+> +		.ident = "Dell Pro 7 14 2-in-1 P704270",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
+> +			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 14 2-in-1 P704270"),
+> +		},
+> +	},
+> +	{
+> +		.ident = "Dell Pro Precision 5 14S PW514270",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
+> +			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 14S PW514270"),
+> +		},
+> +	},
+
+[Severity: Medium]
+Were the Dell Pro 7 14 2-in-1 P704270 and the Dell Pro Precision 5 14S
+PW514270 tested, or reported to have the same problem?
+
+The commit message body only discusses the Dell Pro 5 14 P514270. The
+plural "Dell Pro 14 systems" in the subject is the only hint that other
+machines are included.
+
+A DMI match turns off K1 by default on these machines through
+e1000_probe(). Commit 578294b8b60d re-enabled K1 because disabling it
+"caused an increase in power consumption". These two entries would
+therefore cost power on systems that have no documented issue.
+
+Could the message list each affected system and say how each one was
+confirmed?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202021543.119996-1-an.wu%40canonical.com
