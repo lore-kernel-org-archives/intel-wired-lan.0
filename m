@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB23D606A682
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 21:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433CE606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 22:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=h42VyppZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0JperFr
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=O6w9+1Ng;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XS739QpJ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 84DC760E43;
-	Thu,  3 Dec 2026 21:54:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1DAD9616CB;
+	Thu,  3 Dec 2026 22:53:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ca6cLIKS3Be9; Thu,  3 Dec 2026 21:54:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 61E8E616FE
+ id EUFEAAfZt5dX; Thu,  3 Dec 2026 22:53:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0BB6161B32
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796334858;
-	b=OzC8Hl7ofNROkXYohGv0MxFBaTAcbmqPoItYKAcBszod5x2V02Arlsaozyjw55Vryl5K
-	 NaiIy2jNDcJ8XDoXgpJ4peCMkmGqhbfblkowo2rAZEu0Z6S8p7zvogELvWVJT29RCv3+l
-	 aHziAbH1/i77AR1nMQMdnZ8VlxIrszGCcj7z05NQgdxTjm/5TJULRtcB+Ed6igNbWY1Da
-	 SgIX0LCEleN2XUuo3PunDEw5+CDo40j4Q8v4vTCKzo8JcF0+BM62Te7HfadUIZZIhvy5L
-	 AajU9kSmXXMQ2c/htcssU7tB+XNIaEBDgmOmdAgTf7cVCsqho0DLAMDQDwUK6EOBP/A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796338413;
+	b=RVBna7jp33VVxAkazUHkjwglP1nGhPqPjIOabrHdrMESXl/C6lhOq1R/aHIgEvFjfpVB
+	 D1ciaHZxtomR7Wv2mlkv+cYMv5v5qG6lRPlDicwnxKOCUhayrb3SR2nQQUiF3764jk96H
+	 nV3NCrSSMFLLdySMbuiJFs+wsctpr4E9GcLBYDfF4cLMEjnagH6vG6vV4l5sbPpFeT1sL
+	 gUNrduVYpSXyVuqP1HZ3DK7v7+FUiBsYDPPOyO2N+aIcJBvte8JjsaHw7NHJm/vvjmMVg
+	 xNWkcUZOTkvm0LhPHTqNczHVqdxZq+r3Tj6vZM2PsOyCwzDtqqsklvTpTRxKyoco+UQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796334858;
+	c=relaxed/relaxed; t=1796338413;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,111 +33,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=c7LGYVOe2unTS/zi2cdFJkzTgfZjCcvSt/aoF0o+OZw=;
-	b=nGue2yUbdvcrw5qj+a5yILQkIn4ZRL0qO0pSl2r7s7pWhKiqVqvQAOBP9tWhZyJdWA1d
-	 KEV3iL6T5op4lIpcYCPJs3vPYGYGKagJK3BRkcrcPvbQqd09e69IeJ+ITJoIEMvpe2aNo
-	 rySJqn19eNolSIeBi3dsQ87P+fihb4YQCXIGV2qa1w9/x4uwMmZ1elTLHL9jjuw1TcZzM
-	 EMR7jY0AeT1qPelWvrvIJvHjb9j287pcwkuz/uvF5rcvUorZ8cl8qKAw2x6o6pMXc5upK
-	 jKuv0JLlxMHe0fHHX5LQg+LQUZFNg/1T9jJYi4OgtOTQdemjXdpzvxsjvU+axUbxfHQ==
+	bh=o2FMrr0ZpvJR7K7rvArOB4pTDwoeQS5z3KpPbkon+Ag=;
+	b=fs4qqvDYB3Y34yfnRwBnI6dj7rVJgzSPXZnoInKrrpoOV8DXNMz+x5IqrmCAuKEb4ViK
+	 DFlTAvWkb8vD8w5Lu845yzhPVqaZUy/5Dy8ZVbny+58IuQFcx3D6qjJmGCwVoLQzLjswG
+	 IzbhPE/VsjAW3BrwdmELCb89fRc3efRLw5gXFvtjG7acOUtCN5glW6FiqRbOBxWD6vI4l
+	 bOSNoifFW14bSzgLpiJvlFGMDC1kyiFsi1Y+rrBefXibzJsPABwo7zv5h6TMyF9W9ASqo
+	 wBzZYLrJgyNH6Ab4JRw3l0PqgvPuqslakHts1uF+l7xeijWlIoiai3o6qw+graQZEaw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XS739QpJ;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796334858;
-	bh=c7LGYVOe2unTS/zi2cdFJkzTgfZjCcvSt/aoF0o+OZw=;
+	s=default; t=1796338413;
+	bh=o2FMrr0ZpvJR7K7rvArOB4pTDwoeQS5z3KpPbkon+Ag=;
 	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Reply-To:From;
-	b=h42VyppZMt9P4k4uq/kJT7+tf6Sduzi77VBUW0uFeEFUMynWxJLUiWVbjQc5Z90gZ
-	 s/UEGHDpy7je5u18r90LPeN3syUQhK+AH6FTKv4lqwKw276iIqkcqjZwcHW/6nAS/w
-	 q/JOwh73Xt5KQTzIebqBkjMF5pft8mnI9fCUDUODWc4h0mYSDt34RY0k27MTMYidd4
-	 IZ0nNMgiLQ8f+BjMiACTnGkzwpY5bycoV9qV81lQytRSH7JHyhocmkgew67Ympf4Mn
-	 YfBGLKfdG3KrncLfOhJ5Z6kalZYic1FmcmBP9kN6MMzXMXOxD2zsRFTp+QOdvzwtnh
-	 5OheUnCrvHV4g==
+	b=O6w9+1NgHpAc321u/n18EGQnlTW3ujM0KvThZ5qNMNMiuhf45zwubzxzTVXC7bJt6
+	 vmUxQ+GYtwQ/DljWvZBYIaJeSVS6J0jkmXvnAaPp7qbpR98NWAyiP70YYDP0XEAbIP
+	 qzkem5tlfKvQ1kj5OPxc+oyVwrtI5m+CEvPSnjBUZO5qLQKIqcAbIBQ0hfylqNdNfj
+	 FGnUkMEaB/5tqcWaIFV/95OIcrNA4sz7e3Zmnvn1Gh82/AlNBjQgIx0W57waScyb8N
+	 HoQ3UvITldt3ECo72Z2PJ1HMNzmqqCfDkv6yRaxq2ONJTwGIPvA1WbGo1sJTTMyBRh
+	 mXYODWAH7AOBA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 61E8E616FE;
-	Thu,  3 Dec 2026 21:54:18 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 71D87E0
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:54:16 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0BB6161B32;
+	Thu,  3 Dec 2026 22:53:33 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 125B4932
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 22:53:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 57B718602A
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:54:16 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id EC1EE61B32
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 22:53:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0uhuaRLX15UZ for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 21:54:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 18D0884726
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org;
- envelope-from=devnull+choiniere.vincent.hydroquebec.com@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QeAk5nxxWOlY for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 22:53:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A1B68616CB
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=devnull+matt.boondocker.io@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=c0JperFr
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 18D0884726
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:54:14 +0000 (UTC)
+ header.s=k20260515 header.b=XS739QpJ
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id A1B68616CB
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 22:53:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1EC714364B;
- Thu,  3 Dec 2026 21:54:14 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 38A1C605C5;
+ Thu,  3 Dec 2026 22:53:28 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 0D94D1F000CE;
- Thu,  3 Dec 2026 21:54:12 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id AF2BD1F0092B;
+ Thu,  3 Dec 2026 22:53:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796334854;
- bh=c7LGYVOe2unTS/zi2cdFJkzTgfZjCcvSt/aoF0o+OZw=;
+ s=k20260515; t=1796338407;
+ bh=o2FMrr0ZpvJR7K7rvArOB4pTDwoeQS5z3KpPbkon+Ag=;
  h=From:Date:Subject:To:Cc:Reply-To;
- b=c0JperFrHwNHGZPIqdBbkylHrOIeGkM4UZFz2bsUokxmpVJWDietdEyR2tLHD1tQT
- 2ZRcvVdAgntRdKNnRzgkbfIy4bkdqcydbf6vkumOk53Ahhtn35xSiHk0eYRhbByiuy
- pqMEVZzbcuE7eXajk2n7tOQWBVvZ0ASk5eeolad5AMsMMag3O95w90UpZcQ7ak/dxl
- iGDhpay++vuKsIuScQJ5L1/WBaRyWnFRYrOQ+zKLPy0F4oKKzLumkMgTOIvAUbAZGl
- 697xEuNordblz4P7V+pllHZlNSeQWDRTfD219s61Efzw/ufN7oqTeMa7mYwN6lmdN8
- oA7LHxG2j4mDQ==
+ b=XS739QpJbHs4gtsOHRV7fnqTdTSOdB5tM/6mrVOwA4COsxA5JbM4t7AEIlKzIGGfR
+ vJj4vx6B8Ik3UVJbvPAEX+tYOyHWq2i3W5IZqGnNmy8uGzuVdxHMSl83NrRmdlBvq7
+ v1cINDx4EsQRYWt7BHgOboYjH5cPAbZjRZ6jjFsZRibxHuvB5APSjd2YCpA0cqPM69
+ KSlsc5+V3u6GW6AXEvcOYYtf36gVTpTv7KGreuc1FWAyO0mgGHjXYONZYxPS09RmwX
+ +ZTErLkIo33tRW0bH2dNTbuY8S+zBctUdY9DqKREZpfIGexDUOHziDxtSOkzkOnywo
+ 3pHwSLVPXXW4Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 619AA4FB25;
- Thu,  3 Dec 2026 21:54:11 +0000 (UTC)
-From: Vincent Choiniere via B4 Relay
- <devnull+choiniere.vincent.hydroquebec.com@kernel.org>
-Date: Thu, 03 Dec 2026 16:54:11 -0500
-Subject: [PATCH net v5] ice: fix Tx hang dump using stale tx_buf[0].skb
+ by lkml.kernel.org (Postfix) with ESMTP id 09C8F4FB4B;
+ Thu,  3 Dec 2026 22:53:26 +0000 (UTC)
+From: Matt Thompson via B4 Relay <devnull+matt.boondocker.io@kernel.org>
+Date: Thu, 03 Dec 2026 15:53:13 -0700
+Subject: [PATCH net v2] i40e: stop XSK queue pairs in VSI shutdown order
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-ice-tx-hang-dump-v5-v5-1-4a8c5e9257fa@hydroquebec.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQ6DIBBEf8XsuZsoCof+StMDLGvdJqUG0JAY/
- 71gj/Nm5h2QOAonuHcHRN4lyTfUoG8d0GLDi1F8zaB6ZQbVjyjEmAu2Dv32WXHXaIiU02biYfZ
- Qn2vkWcplfUDgDM8/TJt7M+XmazNnE6OLNtDSUC6XtPrcBOf5A8crUBmbAAAA
-X-Change-ID: 20261203-ice-tx-hang-dump-v5-6cc2b564e1fd
+Message-Id: <20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2@boondocker.io>
+X-B4-Tracking: v=1; b=H4sIANjyEWsC/4WNwQ6CMBBEf4Xs2TVtQUg8+R+GAy2LrCRdbYFgC
+ P9uwQ/wMslM3sysECkwRbhmKwSaObL4ZMwpA9c3/kHIbfJglCl1ErQFcqEIlzjge6KJUEJLAZV
+ WuTK5UVVjILVfgTpejuU7eBqh/oVxsk9y4765Yz3HUcLn+J/1Af+9mjVqrPLKdfbSKF2UNyviW
+ 3EDhTML1Nu2fQH1GWr92QAAAA==
+X-Change-ID: 20261202-b4-i40e-xsk-queue-order-0103023207a2
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
  Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>
 Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- Simon Horman <horms@kernel.org>, Matt Fleming <mfleming@cloudflare.com>, 
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>, stable@vger.kernel.org, 
- Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+ bpf@vger.kernel.org, stable@vger.kernel.org, 
+ Matt Thompson <matt@boondocker.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796334851; l=11209;
- i=choiniere.vincent@hydroquebec.com; s=20261016;
- h=from:subject:message-id;
- bh=3qHV2vvySZYdiWMGGCNRWFV5Ie8OOgTpGyC1MW2wVc0=;
- b=KQSVsilxAaE0tx1vdYWIEyAQ6+nNXCbt5tCaqBi+mRzYDHEOkq6wwQk07kTtZAPJ/mBPIPjQq
- Dn9vULQzMfoBAaFK4OZYgppcM71e6dp40d03fzsJJr3Dfo+OFFw25PF
-X-Developer-Key: i=choiniere.vincent@hydroquebec.com; a=ed25519;
- pk=MctQE067DucsZOaNqb+sjY7aQ+urhztuURanagEW3+8=
-X-Endpoint-Received: by B4 Relay for
- choiniere.vincent@hydroquebec.com/20261016 with auth_id=1210
-X-Original-From: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796338404; l=9148;
+ i=matt@boondocker.io; s=i40e-20261202; h=from:subject:message-id;
+ bh=Kw+/QoClE4bHU6sxwMHlGgxkmotvUFCpP7uSDzXIpN8=;
+ b=JMY3icTkYRjuI/ul2A6px6E2oxpaQEQvLeWvQo2lqBHsXnJd2h6DzOvwROBwtLqNYZxQXaZpX
+ 79Sd/EotFELDOWrcbSMFLUSTTpL5/enI+dF8zjAKY/RkeMXq689sniX
+X-Developer-Key: i=matt@boondocker.io; a=ed25519;
+ pk=l4B2XzLnJy69e+DD6+nU7pT3mKYQM4G28KIhAt5IOyA=
+X-Endpoint-Received: by B4 Relay for matt@boondocker.io/i40e-20261202 with
+ auth_id=1723
+X-Original-From: Matt Thompson <matt@boondocker.io>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -149,7 +153,7 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: choiniere.vincent@hydroquebec.com
+Reply-To: matt@boondocker.io
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -158,286 +162,279 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+From: Matt Thompson <matt@boondocker.io>
 
-ice_tx_hang_reporter_dump() always reads tx_ring->tx_buf[0].skb,
-regardless of next_to_clean. The Tx cleanup path frees the skb and
-marks the buffer empty without clearing the skb pointer, so slot 0 can
-hold a stale pointer. A NULL check alone does not cover this, and
-devlink_fmsg_dump_skb() can fault on the freed skb.
+An AF_XDP zero-copy pool transition on an active X710 can time out
+disabling the regular Tx ring. With 12 combined queues and simultaneous
+2048-frame bursts on queues 0 and 11, the original driver reported
+"VSI seid 390 Tx ring 11 disable timeout" and networking stopped
+responding.
 
-Using tx_buf[next_to_clean] alone does not fix the lifetime issues.
-The dump runs from the service task without synchronization with Tx
-cleanup or ring replacement:
+The queue-pair path disables Tx before Rx. The whole-VSI shutdown path
+first announces the Tx disable to firmware, disables Rx, waits for the
+Rx disable erratum, and then disables both regular and XDP Tx queues.
+Use that sequence for a single queue pair as well. Bring Rx up before
+Tx on enable, matching the whole-VSI start path.
 
-- ice_clean_tx_irq() can free the skb at next_to_clean while the
-  report is being prepared. It calls napi_consume_skb() before
-  marking the buffer empty.
-- The ring saved by ice_tx_timeout() can be replaced or freed before
-  the service task runs. ethtool -G replaces the ring contents and
-  frees tx_buf and desc, while ethtool -L can free whole rings.
+The Tx queue disable request is asynchronous. The X710 leaves QENA_STAT
+set until a disable marker has traversed the Tx pipe, including when
+the descriptor ring is empty. The original ten 10-20 us sleeps can
+report failure while QENA_REQ is clear and QENA_STAT is still set; in
+the test the status then cleared within milliseconds. Poll the status
+with an elapsed-time deadline before cleaning the rings and releasing
+the AF_XDP pool. The deadline covers the observed multi-millisecond
+transitions without using a fixed retry count.
 
-Record the queue index, next_to_clean and next_to_use at timeout time.
-Before reporting, take RTNL and check that the timeout was on the PF
-VSI, that the VSI is up and that the timed-out queue still maps to the
-saved ring. A freed ring can be reused for another queue, so a pointer
-match alone is not enough. Copy the descriptors and IRQ name while the
-ring storage is protected against replacement. If the check fails or
-the copy cannot be made, report only the values recorded at timeout
-time.
+With this change, 1,000 AF_XDP setup/teardown cycles at 12 queues
+completed 2,048 Tx descriptors per cycle on each of queues 0 and 11.
+Another 310 cycles closed the sockets with 2,048 Tx descriptors per
+queue still uncompleted. Neither test produced a disable timeout or
+AF_XDP teardown warning.
 
-As before this patch, a successful snapshot shows the ring when the
-report is generated. A reset of the same queue after the timeout, for
-example by ethtool -G or an MTU change, is not detected.
-
-Tx cleanup can still run while the ring state is copied, so do not
-dereference the skb. Retain only its pointer value in the dump and
-remove the skb contents.
-
-Release RTNL before calling devlink_health_report(), which takes the
-devlink instance lock. Build the dump from the copied data and free
-the descriptor copy after reporting.
-
-This leaves devlink_fmsg_dump_skb() without users; its removal is left
-to a net-next follow-up.
-
-Observed on an E810 PF passed through to a KVM guest with Ubuntu
-kernel 7.0.0-14 (PREEMPT_RT and a local scheduler patch): a delayed
-queue IRQ led to a Tx timeout and a page fault in
-devlink_fmsg_dump_skb():
-
- BUG: unable to handle page fault for address: 0000000004cd0c11
- Workqueue: ice ice_service_task [ice]
- RIP: devlink_fmsg_dump_skb+0x2d8/0x5d0
- Call Trace:
-  ice_tx_hang_reporter_dump+0x1ce/0x210 [ice]
-  devlink_health_do_dump+0xcc/0x190
-  devlink_health_report+0x1d7/0x260
-  ice_report_tx_hang+0x7d/0xa0 [ice]
-
-Fixes: 2a82874a3b7b ("ice: add Tx hang devlink health reporter")
-Link: https://lore.kernel.org/all/20260327072332.130320-1-aleksandr.loktionov@intel.com/
+Fixes: 123cecd427b6 ("i40e: added queue pair disable/enable functions")
 Cc: stable@vger.kernel.org
-Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Tested-by: Matt Fleming <mfleming@cloudflare.com>
-Signed-off-by: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+Signed-off-by: Matt Thompson <matt@boondocker.io>
 ---
-Tony, as requested in the v4 thread, this is sent directly to netdev.
-Simon's suggestion is taken: return early when next_to_clean is out of
-range, before the descriptor copy is allocated.
+Changes in v2:
+- Share the per-queue disable wait with the full-VSI path, as requested by Maciej Fijalkowski.
+- Order the new local declarations in reverse Christmas tree style.
+- Wait for Tx QENA_STAT with a time-based deadline so the hardware disable marker can drain before AF_XDP buffers are released.
+- Retain the v1 queue shutdown and startup ordering changes.
+- Link to v1: https://patch.msgid.link/20261202-b4-i40e-xsk-queue-order-v1-1-737cfb5a0146@boondocker.io
 
-Testing: checkpatch --strict clean; ice builds W=1 C=2 without warnings.
-Also tested on an E810 PF passed through to a KVM guest, on a net kernel
-(7.4.0-rc4, KASAN and lockdep enabled, threaded IRQs) with delays
-injected before the snapshot and before the dump. A Tx timeout was
-forced and ethtool -G was run during each delay: the dump was produced
-with no KASAN, lockdep or BUG report. Not covered: PREEMPT_RT and the
-ethtool -L case.
-
-Changes in v5:
-- Return early when ntc >= tx_ring->count, before kvmalloc(); drop the
-  else/kvfree (suggested by Simon Horman).
-- Rebase on net (90ae4042bd9).
-- Collect Acked-by from Tony and Tested-by from Matt Fleming.
-- Link to v4: https://lore.kernel.org/netdev/20261112-ice-tx-hang-dump-v4-1-9125f687669b@hydroquebec.com/
+To: Tony Nguyen <anthony.l.nguyen@intel.com>
+To: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Alexei Starovoitov <ast@kernel.org>
+To: Daniel Borkmann <daniel@iogearbox.net>
+To: Jesper Dangaard Brouer <hawk@kernel.org>
+To: John Fastabend <john.fastabend@gmail.com>
+To: Stanislav Fomichev <sdf@fomichev.me>
+Cc: intel-wired-lan@lists.osuosl.org
+Cc: netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org
 ---
- drivers/net/ethernet/intel/ice/devlink/health.c | 114 +++++++++++++++++++++---
- drivers/net/ethernet/intel/ice/devlink/health.h |   6 ++
- 2 files changed, 106 insertions(+), 14 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_main.c | 148 ++++++++++++++--------------
+ 1 file changed, 72 insertions(+), 76 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/devlink/health.c b/drivers/net/ethernet/intel/ice/devlink/health.c
-index 8e9a8a8178d..74c83ecf1ce 100644
---- a/drivers/net/ethernet/intel/ice/devlink/health.c
-+++ b/drivers/net/ethernet/intel/ice/devlink/health.c
-@@ -382,7 +382,13 @@ struct ice_tx_hang_event {
- 	u16 queue;
- 	u16 next_to_clean;
- 	u16 next_to_use;
--	struct ice_tx_ring *tx_ring;
-+	/* the fields below are only valid if @desc is set */
-+	char irq_name[ICE_INT_NAME_STR_LEN];
-+	void *desc_ptr;
-+	dma_addr_t dma;
-+	void *desc;
-+	u32 desc_size;
-+	void *skb_ptr;	/* pointer value only, never dereferenced */
- };
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+index abbc71e81..555eac07e 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_main.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+@@ -7,6 +7,7 @@
+ #include <linux/net/intel/libie/rx.h>
+ #include <linux/if_bridge.h>
+ #include <linux/if_macvlan.h>
++#include <linux/iopoll.h>
+ #include <linux/module.h>
+ #include <net/pkt_cls.h>
+ #include <net/xdp_sock_drv.h>
+@@ -4660,6 +4661,8 @@ static void i40e_netpoll(struct net_device *netdev)
+ #endif
  
- static int ice_tx_hang_reporter_dump(struct devlink_health_reporter *reporter,
-@@ -390,12 +396,10 @@ static int ice_tx_hang_reporter_dump(struct devlink_health_reporter *reporter,
- 				     struct netlink_ext_ack *extack)
+ #define I40E_QTX_ENA_WAIT_COUNT 50
++#define I40E_TXQ_ENABLE_TIMEOUT_US 1000
++#define I40E_TXQ_DISABLE_TIMEOUT_US 20000
+ 
+ /**
+  * i40e_pf_txq_wait - Wait for a PF's Tx queue to be enabled or disabled
+@@ -4674,20 +4677,16 @@ static void i40e_netpoll(struct net_device *netdev)
+  **/
+ static int i40e_pf_txq_wait(struct i40e_pf *pf, int pf_q, bool enable)
  {
- 	struct ice_tx_hang_event *event = priv_ctx;
--	struct sk_buff *skb;
+-	int i;
+ 	u32 tx_reg;
  
- 	if (!event)
- 		return 0;
+-	for (i = 0; i < I40E_QUEUE_WAIT_RETRY_LIMIT; i++) {
+-		tx_reg = rd32(&pf->hw, I40E_QTX_ENA(pf_q));
+-		if (enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK))
+-			break;
+-
+-		usleep_range(10, 20);
+-	}
+-	if (i >= I40E_QUEUE_WAIT_RETRY_LIMIT)
+-		return -ETIMEDOUT;
+-
+-	return 0;
++	/* QENA_STAT stays set until the disable marker leaves the Tx pipe.
++	 * The pipe can take milliseconds to drain even when the ring is empty.
++	 */
++	return read_poll_timeout(rd32, tx_reg,
++				 enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK),
++				 200, enable ? I40E_TXQ_ENABLE_TIMEOUT_US :
++				 I40E_TXQ_DISABLE_TIMEOUT_US, false, &pf->hw,
++				 I40E_QTX_ENA(pf_q));
+ }
  
--	skb = event->tx_ring->tx_buf->skb;
- 	devlink_fmsg_obj_nest_start(fmsg);
- 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, head);
- 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, intr);
-@@ -403,13 +407,14 @@ static int ice_tx_hang_reporter_dump(struct devlink_health_reporter *reporter,
- 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, queue);
- 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, next_to_clean);
- 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, next_to_use);
--	devlink_fmsg_put(fmsg, "irq-mapping", event->tx_ring->q_vector->name);
--	ice_fmsg_put_ptr(fmsg, "desc-ptr", event->tx_ring->desc);
--	ice_fmsg_put_ptr(fmsg, "dma-ptr", (void *)(long)event->tx_ring->dma);
--	ice_fmsg_put_ptr(fmsg, "skb-ptr", skb);
--	devlink_fmsg_binary_pair_put(fmsg, "desc", event->tx_ring->desc,
--				     event->tx_ring->count * sizeof(struct ice_tx_desc));
--	devlink_fmsg_dump_skb(fmsg, skb);
-+	if (event->desc) {
-+		devlink_fmsg_put(fmsg, "irq-mapping", event->irq_name);
-+		ice_fmsg_put_ptr(fmsg, "desc-ptr", event->desc_ptr);
-+		ice_fmsg_put_ptr(fmsg, "dma-ptr", (void *)(long)event->dma);
-+		ice_fmsg_put_ptr(fmsg, "skb-ptr", event->skb_ptr);
-+		devlink_fmsg_binary_pair_put(fmsg, "desc", event->desc,
-+					     event->desc_size);
+ /**
+@@ -5293,6 +5292,39 @@ static void i40e_pf_unquiesce_all_vsi(struct i40e_pf *pf)
+ 		i40e_unquiesce_vsi(vsi);
+ }
+ 
++static int i40e_queue_pair_wait_queues_disabled(struct i40e_vsi *vsi, int pf_q)
++{
++	struct i40e_pf *pf = vsi->back;
++	int ret;
++
++	ret = i40e_pf_txq_wait(pf, pf_q, false);
++	if (ret) {
++		dev_info(&pf->pdev->dev,
++			 "VSI seid %d Tx ring %d disable timeout\n",
++			 vsi->seid, pf_q);
++		return ret;
 +	}
- 	devlink_fmsg_obj_nest_end(fmsg);
- 
- 	return 0;
-@@ -424,6 +429,76 @@ void ice_prep_tx_hang_report(struct ice_pf *pf, struct ice_tx_ring *tx_ring,
- 	buf->vsi_num = vsi_num;
- 	buf->head = head;
- 	buf->intr = intr;
-+	buf->queue = tx_ring->q_index;
-+	buf->next_to_clean = tx_ring->next_to_clean;
-+	buf->next_to_use = tx_ring->next_to_use;
++
++	if (i40e_enabled_xdp_vsi(vsi)) {
++		int xdp_q = pf_q + vsi->alloc_queue_pairs;
++
++		ret = i40e_pf_txq_wait(pf, xdp_q, false);
++		if (ret) {
++			dev_info(&pf->pdev->dev,
++				 "VSI seid %d XDP Tx ring %d disable timeout\n",
++				 vsi->seid, xdp_q);
++			return ret;
++		}
++	}
++
++	ret = i40e_pf_rxq_wait(pf, pf_q, false);
++	if (ret)
++		dev_info(&pf->pdev->dev,
++			 "VSI seid %d Rx ring %d disable timeout\n",
++			 vsi->seid, pf_q);
++	return ret;
 +}
 +
-+/**
-+ * ice_tx_hang_snapshot - copy the timed-out queue's ring at report time
-+ * @pf: PF on which the Tx hang was detected
-+ * @tx_ring: ring saved by ice_tx_timeout(), possibly stale
-+ * @ev: event to fill in
-+ *
-+ * The saved ring may have been freed or replaced since the timeout (e.g. by
-+ * ethtool -G or -L), and a freed ring may be reused for another queue. Use it
-+ * only if the timeout was on the PF VSI, that VSI is up and the timed-out
-+ * queue still maps to it. Those paths, and the reset paths, replace or free
-+ * the rings under RTNL or from the service task itself, so with RTNL held the
-+ * accesses below are to live memory for them. The ring may still have been
-+ * reset in place since the timeout (e.g. by ethtool -G or an MTU change); as
-+ * before, its state is read when the report is generated. Driver removal and
-+ * devlink reload tear the VSIs down before the service task is stopped and are
-+ * not covered here. ice_clean_tx_irq() may still run and free the skb at
-+ * next_to_clean at any time, so only the pointer value is recorded and the skb
-+ * itself is never dereferenced.
-+ */
-+static void ice_tx_hang_snapshot(struct ice_pf *pf, struct ice_tx_ring *tx_ring,
-+				 struct ice_tx_hang_event *ev)
-+{
-+	struct ice_vsi *vsi = ice_get_main_vsi(pf);
-+	struct ice_q_vector *q_vector;
-+	struct ice_tx_buf *tx_buf;
-+	u16 ntc, ntu;
-+	void *desc;
-+	u32 size;
-+
-+	ASSERT_RTNL();
-+
-+	if (!tx_ring || !vsi || !vsi->tx_rings ||
-+	    test_bit(ICE_VSI_DOWN, vsi->state))
-+		return;
-+
-+	if (ev->vsi_num != vsi->vsi_num || ev->queue >= vsi->num_txq ||
-+	    vsi->tx_rings[ev->queue] != tx_ring)
-+		return;
-+
-+	q_vector = tx_ring->q_vector;
-+	if (!q_vector || !tx_ring->desc || !tx_ring->tx_buf || !tx_ring->count)
-+		return;
-+
-+	ntc = READ_ONCE(tx_ring->next_to_clean);
-+	ntu = READ_ONCE(tx_ring->next_to_use);
-+	if (ntc >= tx_ring->count)
-+		return;
-+
-+	size = tx_ring->count * sizeof(struct ice_tx_desc);
-+	desc = kvmalloc(size, GFP_KERNEL);
-+	if (!desc)
-+		return;
-+
-+	tx_buf = &tx_ring->tx_buf[ntc];
-+	if (tx_buf->type == ICE_TX_BUF_SKB)
-+		ev->skb_ptr = READ_ONCE(tx_buf->skb);
-+
-+	memcpy(desc, tx_ring->desc, size);
-+	ev->next_to_clean = ntc;
-+	ev->next_to_use = ntu;
-+	strscpy(ev->irq_name, q_vector->name);
-+	ev->desc_ptr = tx_ring->desc;
-+	ev->dma = tx_ring->dma;
-+	ev->desc_size = size;
-+	ev->desc = desc;
+ /**
+  * i40e_vsi_wait_queues_disabled - Wait for VSI's queues to be disabled
+  * @vsi: the VSI being configured
+@@ -5301,41 +5333,13 @@ static void i40e_pf_unquiesce_all_vsi(struct i40e_pf *pf)
+  **/
+ int i40e_vsi_wait_queues_disabled(struct i40e_vsi *vsi)
+ {
+-	struct i40e_pf *pf = vsi->back;
+ 	int i, pf_q, ret;
+ 
+ 	pf_q = vsi->base_queue;
+ 	for (i = 0; i < vsi->num_queue_pairs; i++, pf_q++) {
+-		/* Check and wait for the Tx queue */
+-		ret = i40e_pf_txq_wait(pf, pf_q, false);
+-		if (ret) {
+-			dev_info(&pf->pdev->dev,
+-				 "VSI seid %d Tx ring %d disable timeout\n",
+-				 vsi->seid, pf_q);
+-			return ret;
+-		}
+-
+-		if (!i40e_enabled_xdp_vsi(vsi))
+-			goto wait_rx;
+-
+-		/* Check and wait for the XDP Tx queue */
+-		ret = i40e_pf_txq_wait(pf, pf_q + vsi->alloc_queue_pairs,
+-				       false);
+-		if (ret) {
+-			dev_info(&pf->pdev->dev,
+-				 "VSI seid %d XDP Tx ring %d disable timeout\n",
+-				 vsi->seid, pf_q);
+-			return ret;
+-		}
+-wait_rx:
+-		/* Check and wait for the Rx queue */
+-		ret = i40e_pf_rxq_wait(pf, pf_q, false);
+-		if (ret) {
+-			dev_info(&pf->pdev->dev,
+-				 "VSI seid %d Rx ring %d disable timeout\n",
+-				 vsi->seid, pf_q);
++		ret = i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
++		if (ret)
+ 			return ret;
+-		}
+ 	}
+ 
+ 	return 0;
+@@ -13408,46 +13412,38 @@ static int i40e_queue_pair_toggle_rings(struct i40e_vsi *vsi, int queue_pair,
+ 					bool enable)
+ {
+ 	struct i40e_pf *pf = vsi->back;
+-	int pf_q, ret = 0;
++	int xdp_q, pf_q, ret;
++	bool has_xdp;
+ 
++	has_xdp = i40e_enabled_xdp_vsi(vsi);
+ 	pf_q = vsi->base_queue + queue_pair;
+-	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q,
+-				     false /*is xdp*/, enable);
+-	if (ret) {
+-		dev_info(&pf->pdev->dev,
+-			 "VSI seid %d Tx ring %d %sable timeout\n",
+-			 vsi->seid, pf_q, (enable ? "en" : "dis"));
+-		return ret;
+-	}
++	xdp_q = pf_q + vsi->alloc_queue_pairs;
+ 
+-	i40e_control_rx_q(pf, pf_q, enable);
+-	ret = i40e_pf_rxq_wait(pf, pf_q, enable);
+-	if (ret) {
+-		dev_info(&pf->pdev->dev,
+-			 "VSI seid %d Rx ring %d %sable timeout\n",
+-			 vsi->seid, pf_q, (enable ? "en" : "dis"));
+-		return ret;
+-	}
+-
+-	/* Due to HW errata, on Rx disable only, the register can
+-	 * indicate done before it really is. Needs 50ms to be sure
+-	 */
+-	if (!enable)
+-		mdelay(50);
+-
+-	if (!i40e_enabled_xdp_vsi(vsi))
+-		return ret;
++	if (!enable) {
++		/* Use the same firmware transition as i40e_vsi_stop_rings().
++		 * Both TX queues must be announced before RX is stopped.
++		 */
++		i40e_pre_tx_queue_cfg(&pf->hw, pf_q, false);
++		if (has_xdp)
++			i40e_pre_tx_queue_cfg(&pf->hw, xdp_q, false);
++		i40e_control_rx_q(pf, pf_q, false);
++		msleep(I40E_DISABLE_TX_GAP_MSEC);
++		wr32(&pf->hw, I40E_QTX_ENA(pf_q), 0);
++		if (has_xdp)
++			wr32(&pf->hw, I40E_QTX_ENA(xdp_q), 0);
+ 
+-	ret = i40e_control_wait_tx_q(vsi->seid, pf,
+-				     pf_q + vsi->alloc_queue_pairs,
+-				     true /*is xdp*/, enable);
+-	if (ret) {
+-		dev_info(&pf->pdev->dev,
+-			 "VSI seid %d XDP Tx ring %d %sable timeout\n",
+-			 vsi->seid, pf_q, (enable ? "en" : "dis"));
++		return i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
+ 	}
+ 
+-	return ret;
++	/* The whole-VSI enable path brings RX up before TX. */
++	i40e_control_rx_q(pf, pf_q, true);
++	ret = i40e_pf_rxq_wait(pf, pf_q, true);
++	if (ret)
++		return ret;
++	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q, false, true);
++	if (ret || !has_xdp)
++		return ret;
++	return i40e_control_wait_tx_q(vsi->seid, pf, xdp_q, true, true);
  }
  
- void ice_report_tx_hang(struct ice_pf *pf)
-@@ -435,13 +510,24 @@ void ice_report_tx_hang(struct ice_pf *pf)
- 		.head = buf->head,
- 		.intr = buf->intr,
- 		.vsi_num = buf->vsi_num,
--		.queue = tx_ring->q_index,
--		.next_to_clean = tx_ring->next_to_clean,
--		.next_to_use = tx_ring->next_to_use,
--		.tx_ring = tx_ring,
-+		.queue = buf->queue,
-+		.next_to_clean = buf->next_to_clean,
-+		.next_to_use = buf->next_to_use,
- 	};
- 
-+	if (!pf->health_reporters.tx_hang)
-+		return;
-+
-+	rtnl_lock();
-+	ice_tx_hang_snapshot(pf, tx_ring, &ev);
-+	rtnl_unlock();
-+
-+	/* devlink_health_report() takes the devlink instance lock, which nests
-+	 * outside RTNL, so only report once RTNL has been released.
-+	 */
- 	ice_devlink_health_report(pf->health_reporters.tx_hang, "Tx hang", &ev);
-+
-+	kvfree(ev.desc);
- }
- 
- static struct devlink_health_reporter *
-diff --git a/drivers/net/ethernet/intel/ice/devlink/health.h b/drivers/net/ethernet/intel/ice/devlink/health.h
-index 5edfc4d2adc..508e4115db4 100644
---- a/drivers/net/ethernet/intel/ice/devlink/health.h
-+++ b/drivers/net/ethernet/intel/ice/devlink/health.h
-@@ -37,6 +37,9 @@ enum ice_mdd_src {
-  * @head: descriptor head
-  * @intr: interrupt register value
-  * @vsi_num: VSI owning the queue that the hang occurred on
-+ * @queue: index of the queue that the hang occurred on
-+ * @next_to_clean: next_to_clean of the ring when the hang was detected
-+ * @next_to_use: next_to_use of the ring when the hang was detected
-  * @fw_status: buffer for last received FW Status event
-  * @port_status: buffer for last received Port Status event
-  */
-@@ -50,6 +53,9 @@ struct ice_health {
- 		u32 head;
- 		u32 intr;
- 		u16 vsi_num;
-+		u16 queue;
-+		u16 next_to_clean;
-+		u16 next_to_use;
- 	);
- 	struct ice_aqc_health_status_elem fw_status;
- 	struct ice_aqc_health_status_elem port_status;
+ /**
 
 ---
-base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
-change-id: 20261203-ice-tx-hang-dump-v5-6cc2b564e1fd
+base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+change-id: 20261202-b4-i40e-xsk-queue-order-0103023207a2
 
 Best regards,
 --  
-Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+Matt Thompson <matt@boondocker.io>
 
 
