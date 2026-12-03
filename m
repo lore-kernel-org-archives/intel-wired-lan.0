@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3E9606A6A3
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 01:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED0B606A680
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 01:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=yARmbwEa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5hJLvtf
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=YAK9YScO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv1hu/3I
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A24976FAAE;
-	Thu,  3 Dec 2026 01:04:16 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 79DD886E0A;
+	Thu,  3 Dec 2026 01:04:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZZzO3KF4TnlH; Thu,  3 Dec 2026 01:04:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7948B6F832
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796259855;
-	b=nCP0KZpLgUfPZDwNPI2tgpDwye33fAQ9nQM/Kl4Ae24yIefZxsD0PIVK2Fk3sxnh/Dgo
-	 bjaR0jiMZ7jJqpgqFP5rlmsLMOfecB/0v1YKWpUKU5hR8LyB+O90AC1SvrVet2qxUv8gE
-	 Ta2/NaFMRjUEnxbNYQJ+wgxO/qiNCRHOHdN22Ba0cITxGfIxnvLxoGzKIln96nuHo/7JG
-	 TAtCKwOCVsxantGpad3VHFR/JrkYRfUYAn+XOgHKssnW5t5rR1U/8jo8x0f++JJOyy96a
-	 ADWafMOxE23wyRmIVnzeskoG6byyUZhKQFUpc8cvn0/B/k2R6OGbSbCJquWd2durhRA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id qBJaqh5sFXL7; Thu,  3 Dec 2026 01:04:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6319586E10
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796259859;
+	b=brhUJ8Zxx8pX9Oagp9Ja6aT05rF015G9E2e1GXB0NHEBq3QKNshqXllX60aXdS3r7X5j
+	 dbrrX14qPSeaRxBvLHlanpznQH1YwsNLFKsrx26SheJO8/8D3EMxYq9mgr6OWzOMjg2y1
+	 ltG7LxN0kcxzddztf4GrjLh4dnH8XjSYrgWrVb7AXnnkMnY26srzd61CGuvSlgLeWZ3nU
+	 Nbvhh8KMXTqmPC0EjdZ+c/TJoB3BMiLfvvw5qDKRdI5I+z19R8i8duZAC8ankLwNB0KBb
+	 oVBvvIUzsiRDz5UmlyCEeibRFv7odIsM7V1+8XokFQ+lBgxt81ZfaL6ArY7kP1sH6pg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796259855;
+	c=relaxed/relaxed; t=1796259859;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,75 +32,72 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=jA6886b4KkKz4Hbjfu5BVWpwZiOhtpym0OZMyw7Utpo=;
-	b=rjBj+epa19jbccB8HrMcUVXF9tZPtZyPeoRdmYVc5bBFEIUdvgSEGtRZ1lmYcHjmWxIU
-	 xwbjrwTx2TuFbCdis7+VyrnLZKVCq3scJyJa0YlplbgLp8SmbXrrokALzb2ocmRYab7rs
-	 R6gA3WeqfQYr/Fr8OPRxeBw/bv/gqRdgZQwZ38zKqueEnB78akf11ai7arZ4AuGLdH2jl
-	 zf0I37y4RJrhlewVBcmj7CKkHv+gOF0JSskZT7pDO/vN1SkLcWZc7yPjMuBM+026VPbG8
-	 BXnxZbIdXe+1fyMtfHn741xzPKdmUYusviQgeNsWndk3ZDnaCX3vxQf/4SHmDY/3vEg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5hJLvtf;
+	bh=30+1M6rYJW4y5xhkVZrEXqppID9NGQm6ceEBKZdPb3E=;
+	b=Y6bj47nYbqHYmpuHY6HyZawl63RcGWDQi8UO4xPIJoohT1Wjy5dHgZzTZ3i9/2OXPbFo
+	 sQmvFjYVPvwZoWyKxGCgIzWUdMfJkkL4WwNp2BJyvh7XKu7JSoEaOah4E+BEobhGzyycm
+	 rHrW0JrSZ2rbWfgzgeTCddLiAuGi9W31Bk4gBHBProPQyJbm6SQKoV8bWE5GcHZn4YkL2
+	 kjULhUhBYepPzRvHse9DXgRoXRJb128DzzYEu3WjVIvG+qzfugGYwg4MRkQKRH2s/511c
+	 q+Z6gXs29YF/2L/RgX3sbY6WhqT9Vzi8OMoz7ummYNGYJKM9rj7+Tv2DHQnGw9LZqMw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796259855;
-	bh=jA6886b4KkKz4Hbjfu5BVWpwZiOhtpym0OZMyw7Utpo=;
+	s=default; t=1796259859;
+	bh=30+1M6rYJW4y5xhkVZrEXqppID9NGQm6ceEBKZdPb3E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=yARmbwEa0GYocbPaK2VrgledNgta1AfDrsgtfz+7SRmwa5SsN6mmk211y2BMuwTlv
-	 uMMsZT7y0Rnself0OHIprY17i0sGkWOyjS8xm4wJufP8AfBQZAz4nZS+QtkIjvBBU1
-	 4z2p3Wmg0GUkMrmzpY7W4HUkiT2y3Utf2mE89f2W14WYl555ZM5HURgnIrWFmyhZXw
-	 wrd2FKdNc3o10V/pYNS+CgAWKnhzljf4W7u8DCvaMMRW3M+5/PbC5QD73sF6nKtTNO
-	 SqUT4QGaHCkZynxCDHac2WAXEjVYCRGl6DBkXbCrQI/cwH3FvnyKUDXALSR+yU8jQf
-	 BpP7SA9ob5dlA==
+	b=YAK9YScOlDCK1NYUU8+CgxtcMYjsZ2XvVVHT2KxQpwcFJgV7/jb9nKWdqyoanIqCl
+	 3kOouHwzkIXuD4PRfwZ0msTOWQU7pZFkpfbQRjVmeGgnr1UXXBj8xF4f610CUpyCcB
+	 WG9+yua18SwtgTVs1wZGL62GvlCocY18OOVO99u77E3ESVrXi8pfU+c/+G5iavaxwt
+	 uzsKSS7ZN5bM4DBOCFr8NdT5QixfhX6a8pnCwhlK+BIxhk+dqJtzjN2PVsUncIqdGG
+	 2Amzy/CoxQdGp9zeHu5wElDgTO4WXmboRn2aLn8JJHITSEDU/NX9UDiCGFr3M7pjR7
+	 KXTjTcXUQX1+g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7948B6F832;
-	Thu,  3 Dec 2026 01:04:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6319586E10;
+	Thu,  3 Dec 2026 01:04:19 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id D9F1D3DB
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 01:04:13 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 7F317109
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 01:04:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id CBA946F832
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 01:04:13 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 653EE6FBB2
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 01:04:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aBTeGHWC7kif for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 01:04:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6B0216F811
-Authentication-Results: smtp3.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+ id HYH3REJA2sB6 for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 01:04:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5660B6F832
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=i5hJLvtf
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 6B0216F811
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 01:04:11 +0000 (UTC)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=hv1hu/3I
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 5660B6F832
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 01:04:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AE85940928;
- Thu,  3 Dec 2026 01:04:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC831F00896;
- Thu,  3 Dec 2026 01:04:10 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 99BEA404B8;
+ Thu,  3 Dec 2026 01:04:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C9721F00893;
+ Thu,  3 Dec 2026 01:04:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796259851;
- bh=jA6886b4KkKz4Hbjfu5BVWpwZiOhtpym0OZMyw7Utpo=;
+ s=k20260515; t=1796259853;
+ bh=30+1M6rYJW4y5xhkVZrEXqppID9NGQm6ceEBKZdPb3E=;
  h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=i5hJLvtfusn580p2MmpXgehZ5EejbVDdyPThSw2ALiwcQ2h4dIqZsK6gk/y+2BlgF
- P1zAqzlCruYt9rarlu5pamUbzQuq48dMCiqmYTV0hLAOKIt/XnfWtwNLtrVsFw7MT0
- 6zZ+N18Q3SiltU3k1C6sLIR9CwCTTcXftraFa8O4GkzSFnQWXkYgLSU3BfO5yP0JGg
- m0j5Av7LFT8wAaRU3cqOeEdM+x9dt5noVJf65HluemgqsyDg1dYdR/YgCjaDNn3xul
- yTpEre8XOlenz2A9r8PEVISlX31/XZz9Rs1SH5RYDeTfQ0GURINjnrjhuYpT18TZHK
- aFZ5mFafNKrbA==
-Subject: Re: [PATCH net v7 2/7] igb: don't touch rings that don't exist when
- disabling an XSK pool
+ b=hv1hu/3IQ/DJGwwMJgOFWNky97a6c7Zw0ta6biNVEIEyWnH5zWEu7EFZmCjuVaJ0e
+ WdBQkhe9Hrvsaf3vCTK7xF5jIblJWBAjYdUJW9MHfKjwhHL+fd1Mpmkdwi4/vCVOX/
+ rqM5eaXBe2/4J/MLA4KhLMMLa1B0cJgug00i4wUpxuRH/9TmWZaUQuGdLkPC1wJSY+
+ /V2hHqFlaxrIyvVuqlrrzjRkbYrhWRTeGx+GgKARQaGxkHBZq4Kd+GKA/V+PCm2CFV
+ v0HXy03MGqPdchmgCf0pWoS3iGrPFQ1jNSmeWYFWjSRcaa6DwgaPYxD3MrupnsjLNf
+ 2824qbuetGjvA==
+Subject: Re: [PATCH net v7 3/7] igb: fix RTNL assertion when resuming from
+ runtime suspend
 From: netdev-bot+sashiko@kernel.org
 To: antonio@mandelbit.com
 Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
@@ -112,10 +109,10 @@ Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
  joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
  netdev@vger.kernel.org, linux-pm@vger.kernel.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 01:04:09 +0000
-Message-ID: <179625984965.3146.15250464225643049078@kernel.org>
-In-Reply-To: <20261202002317.3140591-3-antonio@mandelbit.com>
-References: <20261202002317.3140591-3-antonio@mandelbit.com>
+Date: Thu, 03 Dec 2026 01:04:11 +0000
+Message-ID: <179625985176.3146.14979962176226526203@kernel.org>
+In-Reply-To: <20261202002317.3140591-4-antonio@mandelbit.com>
+References: <20261202002317.3140591-4-antonio@mandelbit.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -141,7 +138,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (4) · Low: 0
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -149,276 +146,207 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] At this commit, the new `qid < adapter->num_rx_queues` guard
-  in igb_xsk_pool_disable() and the num_tx_queues check in…
+- [Medium] The patch does not fully fix the RTNL assertion it targets on
+  runtime resume, but a later patch in the series closes the gap.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  rewrites these exact blocks and keeps the faulty assumption.
-- [Medium] At this commit, igb_xsk_pool_disable() decides whether to tear
-  down and rebuild the queue with only `netif_running() &&…
-- [Medium] This problem wasn't introduced by this patch, but
-  igb_xsk_wakeup() rejects any qid >= adapter->num_tx_queues and…
-- [Medium] This problem wasn't introduced by this patch, but in
-  igb_xsk_pool_disable(), if igb_realloc_rx_buffer_info(rx_ring, false)…
-- [Medium] This problem wasn't introduced by this patch, but
-  igb_txrx_ring_disable() clears RXDCTL/TXDCTL with posted MMIO writes.
+- [High] This problem wasn't introduced by this patch, but
+  `igb_save_cbs_params()` and `igb_save_txtime_params()` have an off-by-…
+- [High] This problem wasn't introduced by this patch, but the MSI-X to
+  MSI fallback in `igb_request_irq()` frees Rx/Tx descriptor rings and…
 
 --
 
-igb: don't touch rings that don't exist when disabling an XSK pool
+igb: fix RTNL assertion when resuming from runtime suspend
 
-This patch adds igb_xsk_tx_ring(), which returns NULL for a qid beyond
-num_tx_queues. igb_txrx_ring_disable() and igb_txrx_ring_enable() now
-skip the Tx part when there is no Tx ring. igb_xsk_pool_disable() also
-skips the ring teardown entirely when qid >= num_rx_queues, which covers
-82576 with VFs and the runtime suspended case.
+On runtime resume, __igb_open() no longer calls netif_set_real_num_queues()
+when RTNL isn't held. A new work item takes RTNL and sets the queue
+counts instead. Until that runs, igb_xmit_frame() drops packets whose
+queue_mapping is beyond the device's current TX queue count, rather than
+folding them onto a shared ring.
 
-Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
 
-> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-> index ce4a7b58cad2f..b6234e349ef20 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-> @@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
->  	return 0;
->  }
->  
-> +/* With VFs, the device has a single Tx queue but can have more Rx queues */
-> +static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
-> +{
-> +	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
-> +}
-
-[Severity: Medium]
-This is a pre-existing issue, but with this helper an Rx-only queue can
-now keep a zero-copy pool. How does igb_xsk_wakeup() handle such a queue?
-
-igb_xsk_wakeup() {
-    ...
-	if (qid >= adapter->num_tx_queues)
-		return -EINVAL;
-
-	ring = adapter->tx_ring[qid];
-
-	if (!READ_ONCE(ring->xsk_pool))
-		return -EINVAL;
-    ...
-}
-
-Take the scenario from the commit message: a pool is bound to queue 1,
-then VFs are enabled, so num_tx_queues == 1. igb_configure_rx_ring()
-re-attaches the pool to rx_ring[1].
-
-But every ndo_xsk_wakeup for queue 1 returns -EINVAL before the
-XDP_WAKEUP_RX branch. Does that mean the Rx need_wakeup kick never
-reaches rx_ring[1]->q_vector?
-
-The two paths also check the qid against different counters.
-igb_xsk_pool_enable() uses netdev->real_num_tx_queues and
-adapter->num_rx_queues, while igb_xsk_wakeup() uses
-adapter->num_tx_queues. Should these agree?
-
-> +
->  static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
->  {
-> -	struct igb_ring *tx_ring = adapter->tx_ring[qid];
-> +	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
->  	struct igb_ring *rx_ring = adapter->rx_ring[qid];
->  	struct e1000_hw *hw = &adapter->hw;
->  
-> -	set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
-> -
-> -	wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
-> +	if (tx_ring) {
-> +		set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
-> +		wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
-> +	}
->  	wr32(E1000_RXDCTL(rx_ring->reg_idx), 0);
->  
->  	synchronize_net();
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but these queue disables are
-posted MMIO writes that are never flushed or polled. Are synchronize_net()
-and napi_disable() enough to make sure the queue has stopped DMA? The rings
-are cleaned right after, and igb_xsk_pool_disable() then calls
-xsk_pool_dma_unmap().
-
-igb_down() in the same driver does this after disabling Rx and Tx:
-
-	/* flush both disables and wait for them to finish */
-	wrfl();
-	usleep_range(10000, 11000);
-
-igb_rx_fifo_flush_82575() also polls RXDCTL.
-
-If the queue hasn't actually stopped, could a late descriptor write-back
-or packet DMA land in a UMEM buffer already returned to the pool? Could it
-hit an IOVA that was just unmapped?
-
-> @@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
->  	/* Rx/Tx share the same napi context. */
->  	napi_disable(&rx_ring->q_vector->napi);
->  
-> -	igb_clean_tx_ring(tx_ring);
-> +	if (tx_ring) {
-> +		igb_clean_tx_ring(tx_ring);
-> +		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
-> +	}
-
-[Severity: High]
-This is a pre-existing issue, but since these blocks are being rewritten:
-does the "Rx/Tx share the same napi context" assumption hold when
-IGB_FLAG_QUEUE_PAIRS is clear?
-
-igb_set_flag_queue_pairs() never sets the flag on 82575/i211. On
-82576/82580/i350/i354/i210 it clears the flag when
-rss_queues <= max_rss_queues / 2.
-
-With the flag clear, igb_set_interrupt_capability() reserves separate Tx
-vectors. igb_alloc_q_vectors() then puts rx_ring[qid] and tx_ring[qid] on
-different q_vectors.
-
-The driver's own igb_xsk_wakeup() treats the sharing as conditional:
-
-		/* If IGB_FLAG_QUEUE_PAIRS is active, the q_vector
-		 * and NAPI is shared between RX and TX.
-
-Only rx_ring->q_vector->napi is disabled here. Can the Tx vector keep
-running this:
-
-igb_poll()
-  igb_clean_tx_irq(q_vector, budget)
-
-while this path runs igb_clean_tx_ring(tx_ring) on the same ring?
-IGB_RING_FLAG_TX_DISABLED only stops igb_xmit_zc() and
-igb_xmit_frame_ring(), not the completion loop.
-
-Both loops start from tx_ring->next_to_clean. Could skbs or xdp frames be
-freed twice, or the same DMA mapping be unmapped twice? Could
-netdev_tx_reset_queue() race netdev_tx_completed_queue() and hit this
-BUG_ON in dql_completed():
-
-	BUG_ON(count > num_queued - dql->num_completed);
-
-There is a related problem in igb_txrx_ring_enable().
-igb_configure_tx_ring() resets TDH/TDT and memsets tx_buffer_info while
-the Tx NAPI is still live.
-
-Could this also napi_disable()/napi_enable() tx_ring->q_vector->napi when
-it differs from the Rx one? This is unchanged at the end of the series.
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 2fb9615d3bab3..5774a4d3c9810 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
 
 [ ... ]
 
-> @@ -148,7 +158,13 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
->  		return -EINVAL;
+> @@ -4181,16 +4209,15 @@ static int __igb_open(struct net_device *netdev, bool resuming)
+>  	if (err)
+>  		goto err_req_irq;
 >  
->  	rx_ring = adapter->rx_ring[qid];
-> -	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
-> +	/* The stack can know more queues than the device has, e.g. while
-> +	 * runtime suspended, which frees the rings: skip the rings it
-> +	 * doesn't have.
+
+[Severity: High]
+
+This isn't a bug introduced by this patch, but the commit message relies
+on the MSI-X to MSI fallback in igb_request_irq(). Is that fallback safe
+for the hardware queues that igb_configure() has already enabled?
+
+__igb_open() calls igb_configure() before igb_request_irq(). For each of
+the N queues:
+
+- igb_configure_rx_ring() enables RXDCTL and programs the ring base.
+- igb_alloc_rx_buffers() advances RDT.
+- igb_setup_rctl() sets E1000_RCTL_EN.
+- igb_setup_mrqc() spreads RSS over all N queues.
+
+If igb_request_msix() fails:
+
+drivers/net/ethernet/intel/igb/igb_main.c:igb_request_irq() {
+    ...
+		/* fall back to MSI */
+		igb_free_all_tx_resources(adapter);
+		igb_free_all_rx_resources(adapter);
+
+		igb_clear_interrupt_scheme(adapter);
+		err = igb_init_interrupt_scheme(adapter, false);
+    ...
+		igb_configure(adapter);
+    ...
+}
+
+The descriptor rings and Rx pages are freed without any RXDCTL/TXDCTL
+write. The second igb_configure() only reconfigures the new, smaller set
+of queues. igb_setup_rctl() only disables queue 0:
+
+	/* disable queue 0 to prevent tail write w/o re-config */
+	wr32(E1000_RXDCTL(0), 0);
+
+Can queues 1..N-1 stay enabled, with base addresses and posted
+descriptors that point at freed memory?
+
+Packets could still be steered there in two ways:
+
+- RSS, until the second igb_setup_mrqc() rewrites RETA.
+- ntuple/etype filters with an action queue >= 1, permanently.
+  igb_nfc_filter_restore() re-adds them without checking them against the
+  new num_rx_queues. The only check is in igb_add_ethtool_nfc_entry().
+
+Would the NIC then DMA packet data and descriptor write-backs into freed
+pages?
+
+> -	/* Notify the stack of the actual queue counts. */
+> -	err = netif_set_real_num_tx_queues(adapter->netdev,
+> -					   adapter->num_tx_queues);
+> -	if (err)
+> -		goto err_set_queues;
+> -
+> -	err = netif_set_real_num_rx_queues(adapter->netdev,
+> -					   adapter->num_rx_queues);
+> -	if (err)
+> -		goto err_set_queues;
+> +	/* Notify the stack of the actual queue counts. This needs RTNL: on
+> +	 * runtime resume igb_rtnl_resume_task() does it.
 > +	 */
-> +	if_running = netif_running(adapter->netdev) &&
-> +		     igb_xdp_is_enabled(adapter) &&
-> +		     qid < adapter->num_rx_queues;
-
-[Severity: Medium]
-This is a pre-existing issue rather than something introduced here. The
-new gate catches a missing ring, but not a ring that exists and has no
-resources.
-
-What happens if __igb_open() failed earlier? That can happen in
-__igb_resume(), or after igb_close() in igb_xdp_setup(),
-igb_sriov_reinit() or igb_reinit_queues().
-
-The __igb_open() unwind frees ring->desc and the tx/rx buffer_info arrays.
-It leaves these in place:
-
-  - num_rx_queues > 0
-  - the ring structs, still allocated
-  - __LINK_STATE_START, still set
-  - the NAPI, never enabled
-
-Closing a zero-copy socket in that state still calls
-igb_txrx_ring_disable(). netif_napi_add() left SCHED|NPSVC set, so
-wouldn't napi_disable() spin forever with RTNL held?
-
-If it got past that, igb_txrx_ring_enable() would dereference NULL in two
-places:
-
-  - igb_configure_tx_ring(), in the memset of tx_buffer_info
-  - igb_configure_rx_ring(), at IGB_RX_DESC(ring, 0)
-
-igb_xsk_pool_enable() has the same gap.
-
-The later patch in this series, "igb: resume the device before changing
-XDP or XSK settings", seems to fix both paths:
-
-  - it adds "&& rx_ring->desc" to this gate
-  - igb_xsk_pool_enable() returns -ENODEV when
-    !adapter->rx_ring[qid]->desc
-  - a runtime PM reference is held across igb_xdp()
-
-[Severity: Medium]
-Can this check, and the num_tx_queues check in igb_xsk_tx_ring(), change
-under a concurrent runtime resume?
-
-This path holds only RTNL. __igb_resume() with rpm=true does not take
-RTNL. It rebuilds num_rx_queues, num_tx_queues and
-adapter->rx_ring[]/tx_ring[] through igb_init_interrupt_scheme().
-
-igb_set_interrupt_capability() publishes the count first:
-
-	adapter->num_rx_queues = adapter->rss_queues;
-
-The ring pointers are only filled in later by igb_alloc_q_vector(), and
-NAPI is enabled later still, in __igb_open(). rx_ring is also loaded
-before num_rx_queues is checked.
-
-Suppose a zero-copy socket is closed during that window. Could this check
-pass and the code still dereference a NULL rx_ring? Could it call
-napi_disable() on a NAPI that isn't enabled yet and spin with RTNL held?
-
-The later patch in this series, "igb: resume the device before changing
-XDP or XSK settings", appears to close this. It calls
-pm_runtime_get_sync() in igb_xdp() before igb_xsk_pool_setup().
-
->  	if (if_running)
->  		igb_txrx_ring_disable(adapter, qid);
+> +	if (rtnl_held) {
+> +		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
+> +						adapter->num_rx_queues);
+> +		if (err)
+> +			goto err_set_queues;
+> +	}
 >  
+>  	/* From here on the code is the same as igb_up() */
+>  	clear_bit(__IGB_DOWN, &adapter->state);
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but look further down in
-igb_xsk_pool_disable():
 
-	if (if_running) {
-		err = igb_realloc_rx_buffer_info(rx_ring, false);
-		if (err)
-			return err;
+Does this fully cover the RTNL assertion on runtime resume? A few lines
+further down in __igb_open(), the NAPI loop isn't guarded by rtnl_held:
 
-		igb_txrx_ring_enable(adapter, qid);
+	for (i = 0; i < adapter->num_q_vectors; i++) {
+		napi = &adapter->q_vector[i]->napi;
+		napi_enable(napi);
+		igb_set_queue_napi(adapter, i, napi);
 	}
 
-When igb_realloc_rx_buffer_info() fails, igb_txrx_ring_disable() and
-xsk_pool_dma_unmap() have already run, but igb_txrx_ring_enable() is
-skipped. Doesn't that leave the queue in this state?
+igb_set_queue_napi() calls netif_queue_set_napi(), which runs
+netdev_assert_locked_ops_compat_or_invisible(). igb is a registered
+netdev without the ops lock, so this becomes ASSERT_RTNL(). The runtime
+resume path is:
 
-  - RXDCTL/TXDCTL at 0
-  - IGB_RING_FLAG_TX_DISABLED set
-  - the q_vector NAPI disabled
-  - rx_ring->xsk_pool and tx_ring->xsk_pool pointing at a pool that the
-    XSK core then frees
+igb_runtime_resume()
+  __igb_resume(dev, true)
+    __igb_open(netdev, true, false)
+      igb_set_queue_napi()
+        netif_queue_set_napi()
 
-The next igb_down() would then disable the same NAPI again:
+Wouldn't this still print "RTNL: assertion failed" and write
+rxq->napi/txq->napi without RTNL? igb_rtnl_resume_task() only restores
+the queue counts, not the links between queues and NAPIs.
 
-igb_down()
-  napi_disable(&adapter->q_vector[i]->napi)
+The later patch in this series, "igb: link queues to NAPIs under RTNL
+after runtime resume", appears to fix this. It guards
+igb_set_queue_napi() with rtnl_held and calls igb_link_queue_napis() from
+igb_rtnl_resume_task(). So the gap only exists between these two commits.
+Since this patch carries the Fixes: and stable tags, should the two be
+combined?
 
-That call never returns, and RTNL stays held. igb_xsk_pool_enable() has the
-same pattern: on a realloc failure it only unmaps the pool and returns.
-This is unchanged at the end of the series.
+[ ... ]
+
+> @@ -6638,6 +6660,17 @@ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
+>  	if (skb_put_padto(skb, 17))
+>  		return NETDEV_TX_OK;
+>  
+> +	/* After a fallback to fewer queues on runtime resume, the stack can
+> +	 * use more queues than the device has until igb_rtnl_resume_task()
+> +	 * updates it: drop those packets instead of sharing a ring between
+> +	 * queues, which aren't serialized with each other.
+> +	 */
+> +	if (unlikely(skb->queue_mapping >= adapter->num_tx_queues)) {
+> +		dev_kfree_skb_any(skb);
+> +		dev_core_stats_tx_dropped_inc(netdev);
+> +		return NETDEV_TX_OK;
+> +	}
+
+[Severity: High]
+
+This isn't a bug introduced by this patch, but this check uses >=, while
+igb_save_cbs_params() and igb_save_txtime_params() use >:
+
+drivers/net/ethernet/intel/igb/igb_main.c:igb_save_cbs_params() {
+    ...
+	if (queue < 0 || queue > adapter->num_tx_queues)
+		return -EINVAL;
+
+	ring = adapter->tx_ring[queue];
+
+	ring->cbs_enable = enable;
+    ...
+}
+
+igb_save_txtime_params() has the same check before:
+
+	ring->launchtime_enable = enable;
+
+On i210, igb_offload_cbs() and igb_offload_txtime() accept queue 0 or 1,
+whatever num_tx_queues is:
+
+	if (qopt->queue < 0 || qopt->queue > 1)
+		return -EINVAL;
+
+num_tx_queues can be 1 in these cases:
+
+- a single online CPU
+- after ethtool -L combined 1
+- after the MSI-X to MSI fallback discussed in this commit
+
+In that case, can queue 1 pass both checks and dereference a NULL
+tx_ring[1]? That entry is either never assigned or set to NULL by
+igb_reset_q_vector().
+
+The netdev has 8 allocated TX queues, and mq_queue_get() only rejects
+ntx >= dev->num_tx_queues. So these commands reach igb_setup_tc() with
+queue 1:
+
+  tc qdisc add dev X root handle 1: mq
+  tc qdisc replace dev X parent 1:2 cbs ... offload 1
+
+An etf qdisc with offload takes the same path.
+
+Should both helpers check queue >= adapter->num_tx_queues instead?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202002317.3140591-1-antonio%40mandelbit.com
