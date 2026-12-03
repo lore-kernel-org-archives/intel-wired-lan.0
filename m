@@ -2,182 +2,112 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E49606B1EE
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 12:14:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72992606A32C
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 12:50:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=benXNFY8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=0+6U6YhR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRJkllpA
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A955861728;
-	Thu,  3 Dec 2026 12:14:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 50FE7616CA;
+	Thu,  3 Dec 2026 12:50:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id G2bbb2618Dj7; Thu,  3 Dec 2026 12:14:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1226F60ECE
+ id lNTFwYtp_aFt; Thu,  3 Dec 2026 12:50:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7FAC4616CF
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796300095;
-	b=q27npFguoBKdlwPGIC1iuuhifkDecnNQpTaaJyctj4hs0KlYJ+8O/pgBvyMWDOL0SWI4
-	 9uu/8H+PJj/08ntmj+WVmYkrvJhZeHo4nNpLYHMLh4BJimlnyJMCn8LMlnpH3Gg1JlRan
-	 cmbC/Sjnu1I2pUzpsAL71gobxpYPsgekyPWsyTevSvn3QZ2f9m2XlBjXTWpOAmuD85Mwp
-	 MS68zRP8DjFUNKXwzgKjyfbDczvXxHs0/X8rzfDH9nV0LQ7Y0J19Vlp+NTjTVjmD5lsif
-	 X0sToRrHjnLNiiW4EDmJx+yQKMI9WT63Cqx6ap9wanLIVmUAw+KwBVW8/DwvwtcdUXQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796302226;
+	b=qhglU28q51BIBNTzYJv4dmNQ7fB4Ggar7h2Xc/FMzMDHBFfMVwHF0BG1xDtG8UddVqAK
+	 vu+YUjoXc0r1SnFxHyIJwUioM9IKIWq6oxu0vAapzZ2/VPYF73P8CSjESgrY6z7etj5ad
+	 uQv7oZpHnxY/KHVDVmRMTC4klPW3JgeMAgl7GyHg0lq4ZESUyzEYUZuDR1PLWqyzsJz6y
+	 S3/1nMpQE4xVrmyFYm/MiMW0vcSJROy6oc6bPbHjrFeUCWoy4GfwaGopi/NeubA+qeCjw
+	 SYoOdPVNsd95VdfckFHqiRdwuzLaftKudUtcVW6M+eGPDi7G/XPY3y1Ft6fdwPqm4Gg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796300095;
+	c=relaxed/relaxed; t=1796302226;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:Date:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
-	b=Ii7xGH/GxL3KNMRYCwYcVdZAuERIrT3e7+uXySoNiCcfIPHp+fksVKz6AnruYvJeD/8U
-	 sGDFj/ovN6y2uZoEyVFd+sKb/jiWR4W5li3NvT3HF0orcg5PhzDm1SDUGDbiGev+HUnMo
-	 CMsahgvbiwqzuh/0LwemmysSo8pNVhLSMB0U45MzDuZoDPhoytz16CJNEm6uowuHbndx0
-	 bzpfDCRsVyAfoyAnLj74+Ia2SAeliogsLvWUuHun/CeXklc/I4V8dhvhSdPdF2S5pnEq9
-	 2QPI4qcMTb8HMqmUcfmWKxjMZsQjigJLwetiYNIzT9+OYiNHPAIHULBh8bNrjtTp7xg==
+	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=0fLhTqpzQ7wq62nHd2jn/CThqKLQoWclZkhjgtgLru4=;
+	b=PmrRvtXtjJpz2Fz8hJbhyhGtVcO0C9MQt0ikNSX9j3Uu3WJjuxpbYbo51AgWaUANmxfW
+	 lRax/TAuU0fqt5LjQi5jSww8ESxBJLHztClkzAUYTYk4QrM/YhJQQ4MrZbCj07q0wVcGh
+	 SEY3yt9r332myBXRORQ0y4TE89mYbMRhbe1Uw0KJtmnf25BkaeTBCTJjNfMbIX3GdCeki
+	 RrbjWsBIFBFmXsUEBkr+t8xNGZc8fJ1PITDeQkSi1U9G/tlOAgUrKTw7Sgnmnn6lUsD5J
+	 X+eS7IjEh33v6PIWOe4d3euy/30/lT4MIqfj1PePQ/Cp23EO0kMFQQH4UfL+lY4caXg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796300095;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	s=default; t=1796302226;
+	bh=0fLhTqpzQ7wq62nHd2jn/CThqKLQoWclZkhjgtgLru4=;
+	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=benXNFY8Okph6hK+YVSZZEyXHiiPgTrxtcmiMTr0Gv8rO13r3lm/p1/X9Igy5JQYf
-	 cAgL2J/fZ7H7vflbSL/J/2p4IwwLOQGrA2zQGJFXh4qfQCaGjophvlhU37W6oFKz54
-	 nS41LuX3KbR+9UQcUpUznu3fE0EGslVtUgWFTltoKp3VQK0S/+LSRAxW/Bu7TmN8Hf
-	 01sl+POsMM/lbbEZUlk03NaCCSckgAd72JtJZT3+QKpMwiDxgsExl13JJFo7NKg+Wh
-	 AN9KYzLObdtp+Iww4+pbu3g1VUt3V1Bo23Csc0eE9y6yVGIg6v9jyG2ivAc/PH1ZZF
-	 FBFudnqezXcug==
+	 Reply-To:From;
+	b=0+6U6YhRG1TpmR7csZ4pZhi06752JD2m7Yo/JXUYXLwYr7zS8dw6BN9asCjPf897x
+	 1jusF2l2CZjwEpLglqCI0CWWGbFQs8Kpg6sHrGYoXWB/poTq7K6d4ZSqnhh1XPobex
+	 ANzJe8gzv7y6Mv7Hv/dHgu7j5wL+DWLQqKAlO7jhVXrIHfyd9nM9vTaJ66dsp+3JFI
+	 zPIbg1pqoNHnMtmRUoNOKuY10VOaTQvFlOeAgtZ5iDwCHrdempbHgU2tIPPvhqRId/
+	 uh4y9+vAWE+Qz7ek3D6nPnddeoWXR4tKcdy1H6hgMAWUMV5EVg6wPcPMCqMoD5mk83
+	 aSvqAH9+X7XDA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1226F60ECE;
-	Thu,  3 Dec 2026 12:14:55 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 4EFDD40D
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:14:53 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7FAC4616CF;
+	Thu,  3 Dec 2026 12:50:26 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8C34D2C7
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:50:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 40C4F6069A
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:14:53 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 89A8D864B7
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:50:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 41mbq11WpHU8 for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 12:14:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8A26F60ECE
-Authentication-Results: smtp3.osuosl.org; arc=none
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id FcW2IVqQVZI3 for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 12:50:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8B025864B3
+Authentication-Results: smtp1.osuosl.org; arc=none
  smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=leon@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=GRJkllpA
 Received: from tor.source.kernel.org (tor.source.kernel.org
  [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 8A26F60ECE
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:14:51 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 8B025864B3
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:50:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 93243626A0;
- Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C867C1F00899;
- Thu,  3 Dec 2026 12:14:48 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 07CE760E1C;
+ Thu,  3 Dec 2026 12:50:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06D91F000C1;
+ Thu,  3 Dec 2026 12:50:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796300090;
- bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=oGSG9w7D+iHWFb62p4+tsbB7+//alskas6yMUxYhO9yNwB1518jN0Ip80rstTs01L
- YppfoHT4s8dNT9aJ4jzw2Ilyc6Z60mXHTnhs8KxzaIfJc9C8qY0c9f1IuojkA/r8Rm
- 9IfXrmXposY6Xc1CWVCoQkqxeWQfnhmyxVwS1Sb0/TExXe40BQxpt8Uqn799+c//C/
- mGEYliORk1wWLkDCDtjKIuuPfAabkScJK8mA9ErAryXiwidhgQYnFek6V08l5l38Zl
- rEfVFCe2uh2JuY+0duQKjwIkXQ5nb2tf6CuIVyn1n8wNpDfzr0c5At290bWvMwQ+i1
- O+ezW6p9n3vFg==
-Date: Thu, 3 Dec 2026 14:14:45 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Eric Curtin <eric.curtin@docker.com>,
- Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org,
- Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org,
- =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
- =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Muchun Song <muchun.song@linux.dev>, Mike Rapoport <rppt@kernel.org>,
- David Hildenbrand <david@kernel.org>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Sabrina Dubroca <sd@queasysnail.net>,
- Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
- Tony Luck <tony.luck@intel.com>,
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
- Richard Cochran <richardcochran@gmail.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Yixun Lan <dlan@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
- Russell King <linux@armlinux.org.uk>,
- Samuel Holland <samuel.holland@sifive.com>,
- Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>,
- Gary Yang <gary.yang@cixtech.com>, Fugang Duan <fugang.duan@cixtech.com>,
- CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>,
- Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>,
- Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>,
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>,
- linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
- rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev,
- x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- bpf@vger.kernel.org, linux-mediatek@lists.infradead.org,
- linux-renesas-soc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
- llvm@lists.linux.dev, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <20261203121445.GQ31440@unreal>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
- <aw_jWZ_swp33wzh7@gremlin>
- <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
- <axAo7QTXweUmrJry@gremlin>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAo7QTXweUmrJry@gremlin>
+ s=k20260515; t=1796302222;
+ bh=0fLhTqpzQ7wq62nHd2jn/CThqKLQoWclZkhjgtgLru4=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=GRJkllpAIvhVMsAee65KO/STax+N0/G9gyDh0UtVXCph8ljo0Eb6bdlF1Y+ipH/r6
+ ns7qRoztfsqST6HN8KYsbvC8y6i1CjFCXPs+7lW8Uax5AczWKnfqAOiuhHB7eZ+9tZ
+ zA5rYOcX5MdFlKcpsZllfNnFxdJX8TCiWzTLA3EqGQum8r8h9E7JVQJwSgttnW4aj0
+ Sx6FhK1ufl3GZH39+XXIADT2pWwdoL+eyctbcxGRvSwWo+UZMDqU30pYKqMDfc5t1W
+ 9cMZf3Ih9zV9CQkiONU1UOJaUr8uJP+LboxfI5iM4Y+MxPZwdu0jZXwBZpNwAKg9Y1
+ IFFtWP2+CUhag==
+Message-ID: <sashiko-outbox-247787@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net 2/3] ice: lock VF config while changing its MSI-X
+ vector count
+To: "Przemek Kitszel" <przemyslaw.kitszel@intel.com>
+Cc: intel-wired-lan@lists.osuosl.org
+In-Reply-To: <20261202124956.18277-3-przemyslaw.kitszel@intel.com>
+References: <20261202124956.18277-1-przemyslaw.kitszel@intel.com>
+ <20261202124956.18277-3-przemyslaw.kitszel@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 12:50:22 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -188,21 +118,67 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Wed, Dec 02, 2026 at 02:20:20PM +0000, Lorenzo Stoakes (ARM) wrote:
-> Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] ice: out-of-bounds write in ice_virt_free_irqs() [1]
+--
 
-I didn't expect anything else after that "<... 12 MiB of text ...>" line.
+commit 5bbee42971e00f22a76c9890c04b90f5cccc427d
+Author: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 
-Thanks
+ice: lock VF config while changing its MSI-X vector count
 
-> 
-> --
-> Cheers, Lorenzo
-> 
+This commit acquires vf->cfg_lock in ice_sriov_set_msix_vec_count() to
+prevent concurrent VF resets from racing with the VSI rebuild and queue
+or interrupt remapping.
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_sriov.c b/drivers/net/eth=
+ernet/intel/ice/ice_sriov.c
+> index c49f48b5ae38c..5916cf7bf914e 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_sriov.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_sriov.c
+[ ... ]
+> @@ -1012,6 +1017,7 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf=
+_dev, int msix_vec_count)
+> =20
+>  	vf->first_vector_idx =3D ice_virt_get_irqs(pf, vf->num_msix);
+>  	if (vf->first_vector_idx < 0) {
+> +		mutex_unlock(&vf->cfg_lock);
+>  		ice_put_vf(vf);
+>  		return -EINVAL;
+>  	}
+
+[Severity: Critical]
+This problem wasn't introduced by this patch, but if ice_vsi_rebuild()
+fails after ice_virt_get_irqs() succeeded, can jumping to unroll cause
+an out-of-bounds bitmap write in ice_virt_free_irqs() [1]?
+
+The unroll path does not free the newly allocated vectors before calling
+ice_virt_get_irqs() again to restore prev_msix.  If the tracker bitmap is
+exhausted and that second ice_virt_get_irqs() fails, vf->first_vector_idx
+is left set to -ENOENT while the VF remains active.  When SR-IOV is later
+disabled, ice_free_vfs() passes the negative vf->first_vector_idx to
+ice_virt_free_irqs(), where the u32 index parameter converts it into a
+large unsigned offset and bitmap_clear() writes past the end of
+pf->virt_irq_tracker.bm:
+
+drivers/net/ethernet/intel/ice/ice_irq.c:ice_virt_free_irqs() {
+	bitmap_clear(pf->virt_irq_tracker.bm, index - pf->virt_irq_tracker.base,
+		     irqs);
+}
+
+[1] https://sashiko.dev/#/bug/linux-2f7f0b58-cb12-4cdb-9375-aab49c0f5d75
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202124956.1827=
+7-1-przemyslaw.kitszel@intel.com?part=3D2
