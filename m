@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F661606A681
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 10:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC792606A322
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 10:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=v/A3y9fF;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DFnk3Uff
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=6Z+lDsMP;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hefWpire
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 155D7616A6;
-	Thu,  3 Dec 2026 10:57:14 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8BDB940A4B;
+	Thu,  3 Dec 2026 10:57:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ub2qtQoNbpza; Thu,  3 Dec 2026 10:57:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 67B31616B0
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796295433;
-	b=IAH3fbCVBjgeKUl8pzqG/4NhFavo2myV+SrfpgGVGqrtvqm6rHY2eKGZS59N++KhK3DG
-	 MRuc3L1MLSa9wE9uB7P1HGC7zUTeFzGcNomWqLOkzcTwdNDU0C/DG2oh1wJAWKSPcZDC3
-	 4+ukbQDAlwsdvpj2Mru8gkF0ca+GnKcfATTpG5oScmegA7hCkt5TbT1dMHoIG47WkA+hi
-	 jfSNyLcGmJdcc96kwAVVCgpAR6V47EcyO/8zURjQ0y3SAs8Wtmcdlgo20T+cqal/Hmf+0
-	 2vWxjnpbzusz69QF09kXw4r1NMr2HymMXJ/hMWNGd1x91xHbrllACztJ1/NQEbKeDsA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bg-paVALwU9T; Thu,  3 Dec 2026 10:57:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A7D7E40A4A
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796295450;
+	b=XWpY4t4e0vdD2RQzYWBaQeYJKu4uEwM3tg+LVGH39RFO0Br7jCE7u4MVRKdSirfa6PBb
+	 A0qrYLbTvdRU/HooUWeFpR0c3poSnT8ZGnpFx46ds/D8v6BRIH2iTxtXlF89JSRjAo9Fg
+	 vIxCk2DTGL+sI8/GLDZ310hcgGfNmXJpKxODaAoheM1XUNLxeq3d14G/bl1j8jLfU0xgM
+	 uPr4VUiayPDv420KMJ06HJT5Dx7IIYqBHeXwdqKNosZyhXOzg+gloweC5la9SZ1jGsPRF
+	 w3yvdzyMupeCLJiDSJk8o7B7mg8Dpc/DLqaybbqlbMjIgY5Q0S6J1JEQp8+duWl7Y8Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796295433;
+	c=relaxed/relaxed; t=1796295450;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -34,94 +34,92 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=+chvTWOddx7snZi0UNNdkvmOuCN29zBRbMCrEBQzHEI=;
-	b=AWWdxKOd6YgLQyvnt3hCCiIvAR6rvAD8GmYqH8UR4kN96NkuCx461DR+NuEVO0pRbQkY
-	 qfzNxIUfUhKX7XmCxzWqrQDjCMNu5h2FjQUCA+GrCpT+QBLbAgaU0IGgbjog0+947Ke9a
-	 2tWItNbK9FuhlXXQoPwu2IivXIsoY5ipTifvHHSdMjHtjwdG0AYplum9r04DJOEW/Glq6
-	 Ljs3Mbff8MFNm7y63nr5BTVNdQTMKR2Hz50xG5osa7jfZxABDWEmIM5b+LgCUjDLnpWhj
-	 akuZH3tiL/Woa6JGaM7S9jxfm1/mujRV8DP10iGBOtjQ4cHDTEjpxAM8VVTBbA3LytQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DFnk3Uff;
+	bh=727Jjeb7TkPaPZm1NeGcGhEnmqAidjtxyGn4RaKd8LA=;
+	b=MuI9eRZCYOB/VMjrNY+M5VFY1+nO47NqipmPGoin7oSOiyeQqdMdCxvHbByRVeMibDn0
+	 oO2Iz4MdjX/DPYTjFGUzX421amTKHO/ha+cWlfaJMsDy2IOsHZYg6D3yMHqJb83rYID6O
+	 AXr29+kaJW9Qk/y/GL6OflZYUSB6ajXeZrCPWVEj1O+JXMrkvUnaLm/F+9rMccDfM1+C1
+	 L8ZsvQdJunRzU0Z4N+Z9QXw3g1cgNQqISkg8ev9wikouW43eI4XsluyCEQw1m8yVWtgYI
+	 S/BPdY9+mpBq4FVKEE0e+krwN7QIOF6ez6ZEcMlQ79WR2RNGEKCAFzZmfhYGIrj75ng==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796295433;
-	bh=+chvTWOddx7snZi0UNNdkvmOuCN29zBRbMCrEBQzHEI=;
+	s=default; t=1796295450;
+	bh=727Jjeb7TkPaPZm1NeGcGhEnmqAidjtxyGn4RaKd8LA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=v/A3y9fFQecEh4qMzOQwzFnnr2M6TluMAC2ewu8Cu8OffKd53S6FNvVFmDknTG+zf
-	 q+6WIf5anytdiD3sXYiaV39A8CgJvrJnjNilS/tvE7tnm0YGAomqpYR0AJ1DiFFXre
-	 t2kl/i8X/IlLW0CY2/xQx+/TjzLL6h+XTP/OccnbG0ZPoHmm9Kq6O5P/5Z8B59R99c
-	 l8T/Lvp4PeLdquWbVWuoxQQF9TnuDNZFTL3I0feifh0K2ivsqG94wvfhfFS6/k8UOQ
-	 7/t+cp2y7kSSf6eY+peby3Q4xojdyn6oOSZFZNtr5JqQySsp/pd6ujUIuP++4nc+RZ
-	 Hs1wEssPTKTIA==
+	b=6Z+lDsMPlLIPXSUaT+8uH4nvnHvUuAwp7efXylK7YwTteJO9txF3norrmSgTray1k
+	 URZlVveOD/4zvf0Kn4nAeKuTKdhLNCYreJ7fosI6HfOpuGfjGzY3xGKSOtiQgKN0se
+	 vUyXTtkHlaMpUWKBxGVHpWxkmasWgdcJeuQHGFXnTyx4MhMntlKU8upyC6GNLE9pJP
+	 7QJgnlhSt+A6s+NP7j6h/zXYjc35+LUuRMT23WIcL1Eq6d92cKvil18Tb9d7KY4ocm
+	 6iXeyaB4/QWeIupesMq50VXVa3yUmIofGgF9IDNdbiy2YBXlaJbCkPO8zqlxcvbQiq
+	 sNEkYvBDBESoQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 67B31616B0;
-	Thu,  3 Dec 2026 10:57:13 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 541733DB
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:57:11 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A7D7E40A4A;
+	Thu,  3 Dec 2026 10:57:30 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 264F196F
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:57:29 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 3A134616B4
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:57:11 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 0CCE5864B4
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:57:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9LQ23wXeHfuj for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 10:57:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 42A3A61698
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Ze17ai1zIdMh for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 10:57:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org F295B86341
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=170.10.133.124
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.133.124;
  helo=us-smtp-delivery-124.mimecast.com; envelope-from=ivecera@redhat.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=redhat.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com
- header.a=rsa-sha256 header.s=mimecast20190719 header.b=DFnk3Uff
+ header.a=rsa-sha256 header.s=mimecast20190719 header.b=hefWpire
 Received: from us-smtp-delivery-124.mimecast.com
  (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 42A3A61698
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:57:10 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id F295B86341
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:57:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796295429;
+ s=mimecast20190719; t=1796295446;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=+chvTWOddx7snZi0UNNdkvmOuCN29zBRbMCrEBQzHEI=;
- b=DFnk3UffJ0xQMMLDNPqtuOLhWn1Kx/gVo8t07OP165KlXXQUZ/FvzlmxqpLsZSGbAoFxeC
- KwXsPNSMaQZCiUS9CrInRUsa+PhHkkPXqJs6e96hMMQQvBC4SBSdskC6NlBhYJgjG5zQMP
- +f6KJYgfEzoCyfFGwFYDe7xoADck+38=
+ bh=727Jjeb7TkPaPZm1NeGcGhEnmqAidjtxyGn4RaKd8LA=;
+ b=hefWpireiPl/d6v2v+286W/K0MHS7Hokg2kToyzMn/yovHsMoPwHpEEzSkJbCOyoURFaft
+ WkxrpgCKyiCo9288fpLN1Tqi/URWCFcQ50CCpSn2wwL+sMgs/mP27d96OSmukWGeE+h0Qc
+ uFbHSNyLAymj1GbqZpDUlgz6u4lJGd0=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-684-v7I64LYANfKe_d6owITP2g-1; Thu,
- 3 Dec 2026 10:57:04 +0000
-X-MC-Unique: v7I64LYANfKe_d6owITP2g-1
-X-Mimecast-MFC-AGG-ID: v7I64LYANfKe_d6owITP2g_1796295422
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-646-06Bbc2J6NgqWzuh0_Ew3iQ-1; Thu,
+ 3 Dec 2026 10:57:22 +0000
+X-MC-Unique: 06Bbc2J6NgqWzuh0_Ew3iQ-1
+X-Mimecast-MFC-AGG-ID: 06Bbc2J6NgqWzuh0_Ew3iQ_1796295440
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id BD4EC19774F4; Thu,  3 Dec 2026 10:57:01 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id CA1101865578; Thu,  3 Dec 2026 10:57:19 +0000 (UTC)
 Received: from [100.91.101.41] (headnet04.pony-001.prod.iad2.dc.redhat.com
  [10.2.32.116])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 5F19D1801904; Thu,  3 Dec 2026 10:56:55 +0000 (UTC)
-Message-ID: <bcdefaf6-6ca3-41da-b30e-2dcd77b3e8a9@redhat.com>
-Date: Thu, 3 Dec 2026 11:56:54 +0100
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id D72CA1956088; Thu,  3 Dec 2026 10:57:13 +0000 (UTC)
+Message-ID: <5d871f20-7cb9-4a11-9bd8-6901c896a1e1@redhat.com>
+Date: Thu, 3 Dec 2026 11:57:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v7 3/4] ice: resync uplink filters after a switchdev
- session
+Subject: Re: [PATCH net v7 4/4] ice: use a VLAN agnostic multicast promisc
+ rule pair for PF VSIs
 To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
 Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
  Przemek Kitszel <przemyslaw.kitszel@intel.com>,
@@ -143,11 +141,11 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
  Aaron Ma <aaron.ma@canonical.com>, intel-wired-lan@lists.osuosl.org,
  linux-kernel@vger.kernel.org
 References: <20261202071642.2527605-1-poros@redhat.com>
- <20261202071642.2527605-4-poros@redhat.com>
+ <20261202071642.2527605-5-poros@redhat.com>
 From: Ivan Vecera <ivecera@redhat.com>
-In-Reply-To: <20261202071642.2527605-4-poros@redhat.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-X-Mimecast-MFC-PROC-ID: BXnuq_-zhgJU3uUpV98H9azB9uQK91XAOHiJCo72OyE_1796295422
+In-Reply-To: <20261202071642.2527605-5-poros@redhat.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: AKdWZBvkaMj5SEPA5cDjaZ19mCZOlrlggMxMpIVnaiQ_1796295440
 X-Mimecast-Originator: redhat.com
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8; format=flowed
@@ -171,64 +169,81 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/2/26 08:16, Petr Oros wrote:
-> A switchdev session leaves the uplink filters out of sync with its
-> netdev. ice_eswitch_setup_env() removes the multicast promisc rules, and
-> ice_eswitch_release_env() removes the default VSI (DFLT) Rx rule that a
-> promiscuous uplink needs. ice_set_rx_mode() ignores the uplink during
-> the session and nothing syncs it when the session ends, so these rules
-> are not installed again, and flag changes made meanwhile are lost.
+> An allmulticast or promiscuous PF VSI with VLANs is subscribed to
+> multicast with an ICE_SW_LKUP_PROMISC_VLAN rule pair for every VID, and
+> each rule takes an entry of the switch lookup table (FLU), which has 32K
+> entries for all PFs of the device. A port of a vlan_filtering bridge is
+> allmulticast, so a wide trunk (vid 2-4094) over several such ports
+> overruns the table. Firmware then rejects Add Switch Rules with ENOSPC,
+> the trunk of the last port is only partly installed, and the default VSI
+> (DFLT) Rx rule fails to install when a port turns promiscuous:
 > 
-> Let the eswitch own the uplink promisc configuration during a session.
-> While the new ICE_VSI_ESWITCH_UPLINK bit is set, ice_vsi_sync_fltr()
-> leaves the promisc configuration of the uplink alone. Its address list
-> filters are still installed again during a session that starts with
-> the uplink up, an older behavior this patch does not change. When the
-> session ends, after is_running is cleared, ice_eswitch_resync_uplink()
-> clears the bit and queues a full filter sync, which programs the uplink
-> from the netdev flags. As before this patch, nothing retries a failed
-> promisc step on its own. A full barrier in ice_set_rx_mode() orders the
-> flag change of its caller before the is_running test, so a change made
-> while the session ends is not lost. The is_running accesses use
-> READ_ONCE() and WRITE_ONCE(), they are read locklessly in the Tx path.
-> ice_vsi_sync_fltr() releases ICE_CFG_BUSY with clear_bit_unlock() now,
-> like the new sections, so the stores it makes in its section are
-> ordered before the next one takes the bit.
-> ice_eswitch_setup_env() drops a filter sync that is still pending, so a
-> session that a reset creates again does not run the sync queued when
-> the old one ended. Also subscribe a promiscuous VSI to multicast when it
-> already holds the DFLT rule, and enable VLAN pruning on every promisc
-> off, because it can be off without our DFLT rule after a session or
-> with LAG.
+>    ice 0000:5c:00.1: Failed to set VSI 14 as the default forwarding
+>                      VSI, error -5
+>    ice 0000:5c:00.1 ens1f1: Error -5 setting default VSI 14 Rx rule
 > 
-> When the driver is removed during a session, the session ends in
-> ice_remove(), and the sync queued there needs "ice: stop the service
-> task before the PF is unloaded".
+> Subscribe PF VSIs with the VLAN agnostic pair (ICE_SW_LKUP_PROMISC, vid
+> 0) only. Drop the per-VID handling from ice_vlan_rx_add_vid() and
+> ice_vlan_rx_kill_vid(), and stop clearing the multicast rules in
+> ice_eswitch_resync_uplink(), whose queued sync now reconciles them. The
+> pair matches multicast on every VLAN. VLAN pruning still limits what it
+> delivers to the VLANs of the VSI, and with pruning off, as for the DFLT
+> holder, it delivers on every VLAN. The subscription now follows
+> IFF_PROMISC and IFF_ALLMULTI in one place, so clearing allmulti no
+> longer unsubscribes a promiscuous VSI unless another VSI holds the DFLT
+> rule, and a failed DFLT install does not remove it. As before this
+> patch, nothing retries a failed promisc step on its own. The service
+> task skips a VSI that has only ICE_VSI_PROMISC_CHANGED set, so the retry
+> comes with the next filter sync that an rx mode change or the end of a
+> switchdev session starts. ice_set_promisc() adds the Rx and the Tx rule
+> one at a time, so a rule left by an earlier failure does not keep the
+> other one from being added.
 > 
-> This does not restore the uplink VLAN filters that
-> ice_eswitch_setup_env() removes, a separate problem that now also shows
-> when promisc is cleared after a promiscuous session. It does not change
-> the unicast filter that ice_eswitch_release_env() adds back either,
-> which is for the permanent MAC address even if the PF uses another one.
+> A trusted VF that holds the DFLT rule no longer gets through it the
+> multicast on VLANs the PF is not a member of, because the promisc recipe
+> has a higher priority than the default one. It keeps what its own
+> multicast promisc rules match.
 > 
-> Found by AI code review, starting with the Sashiko review of v4, and
-> reproduced on an E810-C (FW 8.1.1, ICE COMMS package 1.3.55.0) without
-> kernel changes:
+> The overrun was observed on a machine in real use, and the allmulti
+> problem was found by the Sashiko review of v4. The overrun reproduces on
+> an E810-C (FW 8.1.1, ICE COMMS package 1.3.55.0) without kernel changes:
 > 
->    ip link set $PF promisc on
->    devlink dev eswitch set pci/$BDF mode switchdev
->    echo 1 > /sys/class/net/$PF/device/sriov_numvfs
->    echo 0 > /sys/class/net/$PF/device/sriov_numvfs
+>    for p in $P0 $P2 $P3; do
+>            ip link add br-$p type bridge vlan_filtering 1
+>            ip link set br-$p up
+>            ip link set $p master br-$p
+>            bridge vlan add vid 2-4094 dev $p
+>    done
+>    ip link set br-$P0 promisc on
 > 
-> after which unknown unicast no longer reaches the PF, and with this
-> patch it does again. Also tested on that E810-C with promisc changed
-> before, during and after sessions, allmulti across a session, and PF
-> resets and driver removal during sessions. LAG and switchdev setup
-> errors were not tested. No kernel selftests cover this.
+> With the per-VID pairs a trunked port took 12292 FLU entries, the third
+> bridge vlan add failed part way and the promisc on logged the errors
+> above. With this patch a trunked port takes 4104 entries, all three
+> trunks fit with 20387 of the 32768 entries free, and the DFLT rule
+> installs. The FLU numbers come from a test-only debugfs file that issues
+> Get Resource Allocation (AQ 0x0204). Also tested with multicast to
+> joined and unjoined groups on member and non-member VLANs, with promisc
+> and allmulti changed in every order, with VLANs added and removed while
+> allmulticast, with a trusted promiscuous VF, and with the DFLT install
+> made to fail by a test-only change. Also tested with a trusted VF in
+> allmulticast over its VLANs while the PF was allmulticast, which still
+> receives all of its multicast. No kernel selftests cover this.
 > 
-> Fixes: 1a1c40df2e80 ("ice: set and release switchdev environment")
-> Fixes: 2571a3fa6251 ("ice: Prohibit rx mode change in switchdev mode")
-> Fixes: 5c07be96d8b3 ("ice: Avoid setting default Rx VSI twice in switchdev setup")
-> Fixes: 776fe19953b0 ("ice: block default rule setting on LAG interface")
+> Fixes: 1273f89578f2 ("ice: Fix broken IFF_ALLMULTI handling")
+> Fixes: 43fbca02c2dd ("ice: fix lost multicast packets in promisc mode")
+> Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 > Signed-off-by: Petr Oros <poros@redhat.com>
+> ---
+> v6:
+> - No code changes. The message says that nothing retries a failed
+>    promisc step on its own and what starts the retry (Sashiko review of
+>    v5).
+> 
+> v6: https://lore.kernel.org/all/20261130132107.1177185-5-poros@redhat.com/
+> v5: https://lore.kernel.org/all/20261127085714.1207361-5-poros@redhat.com/
+> v4: https://lore.kernel.org/all/20260708125755.706263-2-poros@redhat.com/
+> v3: https://lore.kernel.org/all/20260701133601.2118382-2-poros@redhat.com/
+> v2: https://lore.kernel.org/all/20260622113428.2565255-2-poros@redhat.com/
+> v1: https://lore.kernel.org/all/89efbea9831175e6f57e9fe8557f7a0e48e050b7.1781786935.git.poros@redhat.com/
 Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 
