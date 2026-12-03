@@ -1,148 +1,146 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433CE606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 22:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C47606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 23:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=O6w9+1Ng;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XS739QpJ
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FfNwA6/i
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1DAD9616CB;
-	Thu,  3 Dec 2026 22:53:34 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C2D85865AD;
+	Thu,  3 Dec 2026 23:02:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EUFEAAfZt5dX; Thu,  3 Dec 2026 22:53:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0BB6161B32
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796338413;
-	b=RVBna7jp33VVxAkazUHkjwglP1nGhPqPjIOabrHdrMESXl/C6lhOq1R/aHIgEvFjfpVB
-	 D1ciaHZxtomR7Wv2mlkv+cYMv5v5qG6lRPlDicwnxKOCUhayrb3SR2nQQUiF3764jk96H
-	 nV3NCrSSMFLLdySMbuiJFs+wsctpr4E9GcLBYDfF4cLMEjnagH6vG6vV4l5sbPpFeT1sL
-	 gUNrduVYpSXyVuqP1HZ3DK7v7+FUiBsYDPPOyO2N+aIcJBvte8JjsaHw7NHJm/vvjmMVg
-	 xNWkcUZOTkvm0LhPHTqNczHVqdxZq+r3Tj6vZM2PsOyCwzDtqqsklvTpTRxKyoco+UQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rYSOWJrbZYNa; Thu,  3 Dec 2026 23:02:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3FAB4864DA
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796338934;
+	b=X0BHIUMw6+5d57LdFxIVUguwk7m2Zoa4DeR1Sv0lBbIOLdrpHFoGesJ03i06mI0hXKS+
+	 6C6HhzV/LkOValr43CaO3nOYhdzLkaUpGAcwOWsBtxJs1yWPNxrwqeKbEyOwhx87GZ19T
+	 ZDmd9MSfmcxkwv9B1Bus0xR0IqBT2nqeBXTzZLSoHJ/rjGVpBP+AsQEZRytK2mHd/X9H+
+	 3PCpzKp4BIf1Oqaj9T17uTwbK7srHXhaMSHACTSZzaogG0FMQKHoizEC5dF56Odz7fMeF
+	 yjav0+tCZe4L1iyUKIKHgZgc0jO8tGCUfzYdMlV3uoG6P2vbSHY6uYrEpBcZmCmlVNg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796338413;
+	c=relaxed/relaxed; t=1796338934;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Content-Transfer-Encoding:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=o2FMrr0ZpvJR7K7rvArOB4pTDwoeQS5z3KpPbkon+Ag=;
-	b=fs4qqvDYB3Y34yfnRwBnI6dj7rVJgzSPXZnoInKrrpoOV8DXNMz+x5IqrmCAuKEb4ViK
-	 DFlTAvWkb8vD8w5Lu845yzhPVqaZUy/5Dy8ZVbny+58IuQFcx3D6qjJmGCwVoLQzLjswG
-	 IzbhPE/VsjAW3BrwdmELCb89fRc3efRLw5gXFvtjG7acOUtCN5glW6FiqRbOBxWD6vI4l
-	 bOSNoifFW14bSzgLpiJvlFGMDC1kyiFsi1Y+rrBefXibzJsPABwo7zv5h6TMyF9W9ASqo
-	 wBzZYLrJgyNH6Ab4JRw3l0PqgvPuqslakHts1uF+l7xeijWlIoiai3o6qw+graQZEaw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XS739QpJ;
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=e0ez7cBPN4XJiWcBOqeM94K1VAgUxk+6kUeebLI2occ=;
+	b=UK39DRx0WQQVEFGscO9JpS0uBe5SSKIohRRA5CAnjEcs1h3M6oLWPvN1CuihAedy/Glg
+	 YUrh8OuZaAhR+rTjtWLEAF3p/dgqBA0IfKfzlfS7BAe6JDMLxeLCFN0Ga+Rro/ayYP/1u
+	 VP0dl5+AosaaAFnIRV8aVxCE71ElNGc2kqqD9KzXgfp+IrEVzhBirhT/VHvZNRx3s6TOA
+	 h8gxJQIwVNUSzwzsjwxqUfG84l5hHTfAAOUxtzG01p3irW0/3Vja+BAsU/TS30we3FrLP
+	 c16RVgGUXRnZwwBp6b4H/xl80jYTtkx3vEmrCbo5RCD6ZmMQqbBtatb7htHmj1TRgDQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796338413;
-	bh=o2FMrr0ZpvJR7K7rvArOB4pTDwoeQS5z3KpPbkon+Ag=;
-	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:From;
-	b=O6w9+1NgHpAc321u/n18EGQnlTW3ujM0KvThZ5qNMNMiuhf45zwubzxzTVXC7bJt6
-	 vmUxQ+GYtwQ/DljWvZBYIaJeSVS6J0jkmXvnAaPp7qbpR98NWAyiP70YYDP0XEAbIP
-	 qzkem5tlfKvQ1kj5OPxc+oyVwrtI5m+CEvPSnjBUZO5qLQKIqcAbIBQ0hfylqNdNfj
-	 FGnUkMEaB/5tqcWaIFV/95OIcrNA4sz7e3Zmnvn1Gh82/AlNBjQgIx0W57waScyb8N
-	 HoQ3UvITldt3ECo72Z2PJ1HMNzmqqCfDkv6yRaxq2ONJTwGIPvA1WbGo1sJTTMyBRh
-	 mXYODWAH7AOBA==
+	s=default; t=1796338934;
+	bh=e0ez7cBPN4XJiWcBOqeM94K1VAgUxk+6kUeebLI2occ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=FfNwA6/i2fSTowyvnIyhBBnjkicsqSgkA/DeOYYcB9bQ6nGHyOKK78JS4E2c926tp
+	 VzfsWw/mob96iNKTJr2BRBX5tC2F1AuMnyEP2yy0/q4xdeRkFtAMdloq2fsnLPXAE2
+	 zLy1qd6HuOyXBHvfAeMQwCPL/JQ5DRR94OA9VDUiOjris1oiPLLlLBridiYk8LAhpL
+	 3FfeprPVGXWmOAVee8YyrcYBu1d6cneisfKZBVESPHkcxYiRL3qOO6+Z6udCOuFYep
+	 fhWoARFLyyQfmRSk54R4sYn2xVPLaqm0FKehJ9O/+JTuw4MilTT1XCpNlTI71SYOAL
+	 4eioBqWiNeQgg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0BB6161B32;
-	Thu,  3 Dec 2026 22:53:33 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 125B4932
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 22:53:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3FAB4864DA;
+	Thu,  3 Dec 2026 23:02:14 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 73F62932
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 23:02:13 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id EC1EE61B32
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 22:53:31 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 6578061B62
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 23:02:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QeAk5nxxWOlY for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 22:53:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A1B68616CB
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=devnull+matt.boondocker.io@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=XS739QpJ
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A1B68616CB
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 22:53:29 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 38A1C605C5;
- Thu,  3 Dec 2026 22:53:28 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id AF2BD1F0092B;
- Thu,  3 Dec 2026 22:53:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796338407;
- bh=o2FMrr0ZpvJR7K7rvArOB4pTDwoeQS5z3KpPbkon+Ag=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=XS739QpJbHs4gtsOHRV7fnqTdTSOdB5tM/6mrVOwA4COsxA5JbM4t7AEIlKzIGGfR
- vJj4vx6B8Ik3UVJbvPAEX+tYOyHWq2i3W5IZqGnNmy8uGzuVdxHMSl83NrRmdlBvq7
- v1cINDx4EsQRYWt7BHgOboYjH5cPAbZjRZ6jjFsZRibxHuvB5APSjd2YCpA0cqPM69
- KSlsc5+V3u6GW6AXEvcOYYtf36gVTpTv7KGreuc1FWAyO0mgGHjXYONZYxPS09RmwX
- +ZTErLkIo33tRW0bH2dNTbuY8S+zBctUdY9DqKREZpfIGexDUOHziDxtSOkzkOnywo
- 3pHwSLVPXXW4Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 09C8F4FB4B;
- Thu,  3 Dec 2026 22:53:26 +0000 (UTC)
-From: Matt Thompson via B4 Relay <devnull+matt.boondocker.io@kernel.org>
-Date: Thu, 03 Dec 2026 15:53:13 -0700
-Subject: [PATCH net v2] i40e: stop XSK queue pairs in VSI shutdown order
+ id 7yK0faE2FF5E for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 23:02:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EDEEB616FE
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=209.85.128.177
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.85.128.177;
+ helo=mail-yw1-f177.google.com; envelope-from=jttelaak04@gmail.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=telaak.dev
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com
+ [209.85.128.177])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id EDEEB616FE
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 23:02:11 +0000 (UTC)
+Received: by mail-yw1-f177.google.com with SMTP id
+ 00721157ae682-8b4d26094beso3002087b3.1
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 03 Dec 2026 15:02:11 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796338930; x=1796943730;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=e0ez7cBPN4XJiWcBOqeM94K1VAgUxk+6kUeebLI2occ=;
+ b=rrdWpyrxKGZ+eSUyK29kDornVGmxir1Hy9i5V6URK1KZ1dLN+aJYzaPAF5NiwZGrw6
+ 3cJcaWPZYJNPkU/s9uylyrfamYb1kdUvJaTdhW8ytkM+RE90yWi2Vd1CMG0Klqa0McKc
+ ucF8wItsWScrD93ecOLZyNmTy62GLoEyMXdxlfCrBgXS8945VQPNswz/awXm+vVh2yHb
+ Rvf8RiZy1d2eOzDg0jnDZx5W0+sWzai+r9G2F3l7n6XmNRCJNpTKVyuSKre8WHYJFhbr
+ QpSP960rJSz6FPLCcK7PBWM+Vy1PkU4A3xp3tNuVI06WRfTDbwE84hAI8wfulo0/oOSq
+ mddg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGn5E7pOhTNSmqow47cspBiee0aaNMVDKTipbXCw/+tn8kij57Ia1ra8J/n1idYQrb9yJ/Sfsv/6XIrbwQeIfk=@lists.osuosl.org
+X-Gm-Message-State: APuU4Z/A5Cgxos0S2o9AWLzAXUI/2FhtQOfAXmyeD53NYxdhqsLrXiF7
+ TTEBGerrx6A05q9W79HyS8ZbEQoITcvzXio2XdBFXJ992kSErfiIRBRq
+X-Gm-Gg: AZFdTZeZQJYjP8jO8iuT7/+vML0LKo9Wm33WBsb0the4tCDqYcbaJeZrlpNXIpPSxSV
+ WX9npAC2cT8tENGqUnTjLRalYxHVJvaUxOJo3049T5o93XfBrENBWpGquoxG83X6AThMQesoM8b
+ DwFsVp2VtafsQuOtTP8dOiJzzBlqJHEbMa9IuERLwUSHg5f++KSgyJROlA5uD7TfkpfLRsF0FZN
+ Js8/OQuAJ/Ks98G39shY0xXoT/d7f9qxZ2XONpSzZmpfNpHJEtaFDGGyCpffToQY5slWd4tdVc9
+ nMUVlqbYDIkRBnRbtoGt52fB5ECVSr1gQrJAUXU6OHiWbM9m5/wQp70M0u8tXkB79XWhqszI7PQ
+ yLy04iKRtG68ZKhgujs5XgRkbvjmCat7xACmdqjgIda27JAxecSYyavhktyzYAnAoQD2WhhqyS0
+ Xkry/kRNS9FnP07cjWqHMX0LlfEEEoPLV7p21fpRdOUlSdg2RoT95kttDQ3Ii02G3vUNWeZxltn
+ ItNKHIPltAJeg9QcwbM4ZYUu8aYIcmwTrVLKcVQuq79gkfcIdHWVV1UGwuRI9cmCLB7DfI5QQyg
+ EPex+I14eDO+8qa8zP3jYW2Txffv9LoHMP+ng5Uh+Xd8cnirrBfOVhHPOEHb1XPfvnFrvr44BZE
+ wGBW7afOER5zBUFw8Ls/CDBc+aHig4EFR
+X-Received: by 2002:a05:690c:e3d1:b0:8b3:4b5d:b26f with SMTP id
+ 00721157ae682-8b660da0ef6mr2281597b3.50.1796338930304; 
+ Thu, 03 Dec 2026 15:02:10 -0800 (PST)
+Received: from localhost.localdomain ([71.68.170.161])
+ by smtp.gmail.com with ESMTPSA id
+ 00721157ae682-8b660d547e7sm1830147b3.17.2026.12.03.15.02.07
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Thu, 03 Dec 2026 15:02:09 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH iwl-next v2 1/4] dt-bindings: net: add the Intel CE4100 GbE
+Date: Thu,  3 Dec 2026 18:02:06 -0500
+Message-ID: <20261203230206.80920-1-joseph@telaak.dev>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <179630953121.127483.54201531801061673.b4-reply@b4>
+References: <20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev>
+ <20261203-e1000-phylink-v2-1-0a8f80515363@telaak.dev>
+ <179630953121.127483.54201531801061673.b4-reply@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2@boondocker.io>
-X-B4-Tracking: v=1; b=H4sIANjyEWsC/4WNwQ6CMBBEf4Xs2TVtQUg8+R+GAy2LrCRdbYFgC
- P9uwQ/wMslM3sysECkwRbhmKwSaObL4ZMwpA9c3/kHIbfJglCl1ErQFcqEIlzjge6KJUEJLAZV
- WuTK5UVVjILVfgTpejuU7eBqh/oVxsk9y4765Yz3HUcLn+J/1Af+9mjVqrPLKdfbSKF2UNyviW
- 3EDhTML1Nu2fQH1GWr92QAAAA==
-X-Change-ID: 20261202-b4-i40e-xsk-queue-order-0103023207a2
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- bpf@vger.kernel.org, stable@vger.kernel.org, 
- Matt Thompson <matt@boondocker.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796338404; l=9148;
- i=matt@boondocker.io; s=i40e-20261202; h=from:subject:message-id;
- bh=Kw+/QoClE4bHU6sxwMHlGgxkmotvUFCpP7uSDzXIpN8=;
- b=JMY3icTkYRjuI/ul2A6px6E2oxpaQEQvLeWvQo2lqBHsXnJd2h6DzOvwROBwtLqNYZxQXaZpX
- 79Sd/EotFELDOWrcbSMFLUSTTpL5/enI+dF8zjAKY/RkeMXq689sniX
-X-Developer-Key: i=matt@boondocker.io; a=ed25519;
- pk=l4B2XzLnJy69e+DD6+nU7pT3mKYQM4G28KIhAt5IOyA=
-X-Endpoint-Received: by B4 Relay for matt@boondocker.io/i40e-20261202 with
- auth_id=1723
-X-Original-From: Matt Thompson <matt@boondocker.io>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -153,288 +151,22 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: matt@boondocker.io
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Thompson <matt@boondocker.io>
+On Thu, Dec 03, 2026 at 03:52:11PM +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-03 01:13 -0500, Joseph Telaak wrote:
+>> +  managed: false
+>
+> Why do you need this? What is your intention?
 
-An AF_XDP zero-copy pool transition on an active X710 can time out
-disabling the regular Tx ring. With 12 combined queues and simultaneous
-2048-frame bursts on queues 0 and 11, the original driver reported
-"VSI seid 390 Tx ring 11 disable timeout" and networking stopped
-responding.
+I meant to keep "in-band-status" out, since e1000 has no in-band mode
+for this MAC. That is a driver limit rather than something the binding
+should describe, so I will drop it in v3.
 
-The queue-pair path disables Tx before Rx. The whole-VSI shutdown path
-first announces the Tx disable to firmware, disables Rx, waits for the
-Rx disable erratum, and then disables both regular and XDP Tx queues.
-Use that sequence for a single queue pair as well. Bring Rx up before
-Tx on enable, matching the whole-VSI start path.
-
-The Tx queue disable request is asynchronous. The X710 leaves QENA_STAT
-set until a disable marker has traversed the Tx pipe, including when
-the descriptor ring is empty. The original ten 10-20 us sleeps can
-report failure while QENA_REQ is clear and QENA_STAT is still set; in
-the test the status then cleared within milliseconds. Poll the status
-with an elapsed-time deadline before cleaning the rings and releasing
-the AF_XDP pool. The deadline covers the observed multi-millisecond
-transitions without using a fixed retry count.
-
-With this change, 1,000 AF_XDP setup/teardown cycles at 12 queues
-completed 2,048 Tx descriptors per cycle on each of queues 0 and 11.
-Another 310 cycles closed the sockets with 2,048 Tx descriptors per
-queue still uncompleted. Neither test produced a disable timeout or
-AF_XDP teardown warning.
-
-Fixes: 123cecd427b6 ("i40e: added queue pair disable/enable functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matt Thompson <matt@boondocker.io>
----
-Changes in v2:
-- Share the per-queue disable wait with the full-VSI path, as requested by Maciej Fijalkowski.
-- Order the new local declarations in reverse Christmas tree style.
-- Wait for Tx QENA_STAT with a time-based deadline so the hardware disable marker can drain before AF_XDP buffers are released.
-- Retain the v1 queue shutdown and startup ordering changes.
-- Link to v1: https://patch.msgid.link/20261202-b4-i40e-xsk-queue-order-v1-1-737cfb5a0146@boondocker.io
-
-To: Tony Nguyen <anthony.l.nguyen@intel.com>
-To: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>
-To: "David S. Miller" <davem@davemloft.net>
-To: Eric Dumazet <edumazet@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-To: Paolo Abeni <pabeni@redhat.com>
-To: Alexei Starovoitov <ast@kernel.org>
-To: Daniel Borkmann <daniel@iogearbox.net>
-To: Jesper Dangaard Brouer <hawk@kernel.org>
-To: John Fastabend <john.fastabend@gmail.com>
-To: Stanislav Fomichev <sdf@fomichev.me>
-Cc: intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org
----
- drivers/net/ethernet/intel/i40e/i40e_main.c | 148 ++++++++++++++--------------
- 1 file changed, 72 insertions(+), 76 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index abbc71e81..555eac07e 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -7,6 +7,7 @@
- #include <linux/net/intel/libie/rx.h>
- #include <linux/if_bridge.h>
- #include <linux/if_macvlan.h>
-+#include <linux/iopoll.h>
- #include <linux/module.h>
- #include <net/pkt_cls.h>
- #include <net/xdp_sock_drv.h>
-@@ -4660,6 +4661,8 @@ static void i40e_netpoll(struct net_device *netdev)
- #endif
- 
- #define I40E_QTX_ENA_WAIT_COUNT 50
-+#define I40E_TXQ_ENABLE_TIMEOUT_US 1000
-+#define I40E_TXQ_DISABLE_TIMEOUT_US 20000
- 
- /**
-  * i40e_pf_txq_wait - Wait for a PF's Tx queue to be enabled or disabled
-@@ -4674,20 +4677,16 @@ static void i40e_netpoll(struct net_device *netdev)
-  **/
- static int i40e_pf_txq_wait(struct i40e_pf *pf, int pf_q, bool enable)
- {
--	int i;
- 	u32 tx_reg;
- 
--	for (i = 0; i < I40E_QUEUE_WAIT_RETRY_LIMIT; i++) {
--		tx_reg = rd32(&pf->hw, I40E_QTX_ENA(pf_q));
--		if (enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK))
--			break;
--
--		usleep_range(10, 20);
--	}
--	if (i >= I40E_QUEUE_WAIT_RETRY_LIMIT)
--		return -ETIMEDOUT;
--
--	return 0;
-+	/* QENA_STAT stays set until the disable marker leaves the Tx pipe.
-+	 * The pipe can take milliseconds to drain even when the ring is empty.
-+	 */
-+	return read_poll_timeout(rd32, tx_reg,
-+				 enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK),
-+				 200, enable ? I40E_TXQ_ENABLE_TIMEOUT_US :
-+				 I40E_TXQ_DISABLE_TIMEOUT_US, false, &pf->hw,
-+				 I40E_QTX_ENA(pf_q));
- }
- 
- /**
-@@ -5293,6 +5292,39 @@ static void i40e_pf_unquiesce_all_vsi(struct i40e_pf *pf)
- 		i40e_unquiesce_vsi(vsi);
- }
- 
-+static int i40e_queue_pair_wait_queues_disabled(struct i40e_vsi *vsi, int pf_q)
-+{
-+	struct i40e_pf *pf = vsi->back;
-+	int ret;
-+
-+	ret = i40e_pf_txq_wait(pf, pf_q, false);
-+	if (ret) {
-+		dev_info(&pf->pdev->dev,
-+			 "VSI seid %d Tx ring %d disable timeout\n",
-+			 vsi->seid, pf_q);
-+		return ret;
-+	}
-+
-+	if (i40e_enabled_xdp_vsi(vsi)) {
-+		int xdp_q = pf_q + vsi->alloc_queue_pairs;
-+
-+		ret = i40e_pf_txq_wait(pf, xdp_q, false);
-+		if (ret) {
-+			dev_info(&pf->pdev->dev,
-+				 "VSI seid %d XDP Tx ring %d disable timeout\n",
-+				 vsi->seid, xdp_q);
-+			return ret;
-+		}
-+	}
-+
-+	ret = i40e_pf_rxq_wait(pf, pf_q, false);
-+	if (ret)
-+		dev_info(&pf->pdev->dev,
-+			 "VSI seid %d Rx ring %d disable timeout\n",
-+			 vsi->seid, pf_q);
-+	return ret;
-+}
-+
- /**
-  * i40e_vsi_wait_queues_disabled - Wait for VSI's queues to be disabled
-  * @vsi: the VSI being configured
-@@ -5301,41 +5333,13 @@ static void i40e_pf_unquiesce_all_vsi(struct i40e_pf *pf)
-  **/
- int i40e_vsi_wait_queues_disabled(struct i40e_vsi *vsi)
- {
--	struct i40e_pf *pf = vsi->back;
- 	int i, pf_q, ret;
- 
- 	pf_q = vsi->base_queue;
- 	for (i = 0; i < vsi->num_queue_pairs; i++, pf_q++) {
--		/* Check and wait for the Tx queue */
--		ret = i40e_pf_txq_wait(pf, pf_q, false);
--		if (ret) {
--			dev_info(&pf->pdev->dev,
--				 "VSI seid %d Tx ring %d disable timeout\n",
--				 vsi->seid, pf_q);
--			return ret;
--		}
--
--		if (!i40e_enabled_xdp_vsi(vsi))
--			goto wait_rx;
--
--		/* Check and wait for the XDP Tx queue */
--		ret = i40e_pf_txq_wait(pf, pf_q + vsi->alloc_queue_pairs,
--				       false);
--		if (ret) {
--			dev_info(&pf->pdev->dev,
--				 "VSI seid %d XDP Tx ring %d disable timeout\n",
--				 vsi->seid, pf_q);
--			return ret;
--		}
--wait_rx:
--		/* Check and wait for the Rx queue */
--		ret = i40e_pf_rxq_wait(pf, pf_q, false);
--		if (ret) {
--			dev_info(&pf->pdev->dev,
--				 "VSI seid %d Rx ring %d disable timeout\n",
--				 vsi->seid, pf_q);
-+		ret = i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
-+		if (ret)
- 			return ret;
--		}
- 	}
- 
- 	return 0;
-@@ -13408,46 +13412,38 @@ static int i40e_queue_pair_toggle_rings(struct i40e_vsi *vsi, int queue_pair,
- 					bool enable)
- {
- 	struct i40e_pf *pf = vsi->back;
--	int pf_q, ret = 0;
-+	int xdp_q, pf_q, ret;
-+	bool has_xdp;
- 
-+	has_xdp = i40e_enabled_xdp_vsi(vsi);
- 	pf_q = vsi->base_queue + queue_pair;
--	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q,
--				     false /*is xdp*/, enable);
--	if (ret) {
--		dev_info(&pf->pdev->dev,
--			 "VSI seid %d Tx ring %d %sable timeout\n",
--			 vsi->seid, pf_q, (enable ? "en" : "dis"));
--		return ret;
--	}
-+	xdp_q = pf_q + vsi->alloc_queue_pairs;
- 
--	i40e_control_rx_q(pf, pf_q, enable);
--	ret = i40e_pf_rxq_wait(pf, pf_q, enable);
--	if (ret) {
--		dev_info(&pf->pdev->dev,
--			 "VSI seid %d Rx ring %d %sable timeout\n",
--			 vsi->seid, pf_q, (enable ? "en" : "dis"));
--		return ret;
--	}
--
--	/* Due to HW errata, on Rx disable only, the register can
--	 * indicate done before it really is. Needs 50ms to be sure
--	 */
--	if (!enable)
--		mdelay(50);
--
--	if (!i40e_enabled_xdp_vsi(vsi))
--		return ret;
-+	if (!enable) {
-+		/* Use the same firmware transition as i40e_vsi_stop_rings().
-+		 * Both TX queues must be announced before RX is stopped.
-+		 */
-+		i40e_pre_tx_queue_cfg(&pf->hw, pf_q, false);
-+		if (has_xdp)
-+			i40e_pre_tx_queue_cfg(&pf->hw, xdp_q, false);
-+		i40e_control_rx_q(pf, pf_q, false);
-+		msleep(I40E_DISABLE_TX_GAP_MSEC);
-+		wr32(&pf->hw, I40E_QTX_ENA(pf_q), 0);
-+		if (has_xdp)
-+			wr32(&pf->hw, I40E_QTX_ENA(xdp_q), 0);
- 
--	ret = i40e_control_wait_tx_q(vsi->seid, pf,
--				     pf_q + vsi->alloc_queue_pairs,
--				     true /*is xdp*/, enable);
--	if (ret) {
--		dev_info(&pf->pdev->dev,
--			 "VSI seid %d XDP Tx ring %d %sable timeout\n",
--			 vsi->seid, pf_q, (enable ? "en" : "dis"));
-+		return i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
- 	}
- 
--	return ret;
-+	/* The whole-VSI enable path brings RX up before TX. */
-+	i40e_control_rx_q(pf, pf_q, true);
-+	ret = i40e_pf_rxq_wait(pf, pf_q, true);
-+	if (ret)
-+		return ret;
-+	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q, false, true);
-+	if (ret || !has_xdp)
-+		return ret;
-+	return i40e_control_wait_tx_q(vsi->seid, pf, xdp_q, true, true);
- }
- 
- /**
-
----
-base-commit: c1c39137dcc3134010566ff29a81c93124efa539
-change-id: 20261202-b4-i40e-xsk-queue-order-0103023207a2
-
-Best regards,
---  
-Matt Thompson <matt@boondocker.io>
-
-
+Thanks,
+Joseph
