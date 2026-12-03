@@ -1,228 +1,183 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3839E606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 10:59:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E49606B1EE
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 12:14:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Y5q1gm6F;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WS71UcWZ
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=benXNFY8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1A1FF40422;
-	Thu,  3 Dec 2026 10:59:23 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A955861728;
+	Thu,  3 Dec 2026 12:14:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AfEe3wOAMcD0; Thu,  3 Dec 2026 10:59:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 19A8840426
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796295562;
-	b=kX8FTMfwx+BIkHWoNLp2rnYKpysjN5szbXQrh0xpNRDHNc+shbjCWmiQOL6Z4MtF7JN1
-	 4Kions6CZkcO83BGlufGqEhhmqE4+BlM+b4cW4F+hE1ryjUwn3BfoC8ApbY5SJnrOZSV8
-	 vHTDgZowYTmQuhWLYGwIf53UJDq3bR0KAqtP1ywwg0tIhlG8SGpWjo/Pwk8g3QcKw7K0p
-	 iNXeppcwKC3gOp1gWKtzgJBPvqVhWYKb3NQ6bS1rytbPJ8PCwOXicDjdQwT1fan8mF/4J
-	 sZYo2qCMVqcOK3EQ/qK0l810oQGmesSaPV515c/gWpQcDhSUPsiblIDel+8t/A4yG3Q==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id G2bbb2618Dj7; Thu,  3 Dec 2026 12:14:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1226F60ECE
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796300095;
+	b=q27npFguoBKdlwPGIC1iuuhifkDecnNQpTaaJyctj4hs0KlYJ+8O/pgBvyMWDOL0SWI4
+	 9uu/8H+PJj/08ntmj+WVmYkrvJhZeHo4nNpLYHMLh4BJimlnyJMCn8LMlnpH3Gg1JlRan
+	 cmbC/Sjnu1I2pUzpsAL71gobxpYPsgekyPWsyTevSvn3QZ2f9m2XlBjXTWpOAmuD85Mwp
+	 MS68zRP8DjFUNKXwzgKjyfbDczvXxHs0/X8rzfDH9nV0LQ7Y0J19Vlp+NTjTVjmD5lsif
+	 X0sToRrHjnLNiiW4EDmJx+yQKMI9WT63Cqx6ap9wanLIVmUAw+KwBVW8/DwvwtcdUXQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796295562;
+	c=relaxed/relaxed; t=1796300095;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
-	 Date:From:To:CC:Subject:Message-ID:References:Content-Type:
-	 Content-Disposition:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=UIWA9Oan8o45BeH7O8pbca0XT+VlLeK3pqo4eROl0D8=;
-	b=nEydkz6qDsd/WsxiHvVXPFuVwM7ZdgVQOlCa+RsGqc8qBj3Jzlqbvsa6PHGJ5sDkaM9i
-	 i728cXeCkNnfMTLRdS+HUAoqSP7g1cTxP1A/jfhic75aqM/+f47mHtkiUNVie4hXWMhy7
-	 yGGvY77lyi8qUhZqW8xsFxs9jTBInDhFbU4Ut4zKFSrtgPJlhNo+f1aAJQpF0ZYbSHqs2
-	 4jGHcp5/nlntQlOWMahivflDqpORsBYSMcwIi87LdVe1W0CW31VBYXQbFvq6DDIJZMtBe
-	 +5FMGjC1iDeDgPmNS1EW09/L80TWDxJGLBGPuYvXLRysV2acCUkItDqoQj0mBPL2c5Q==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
+	b=Ii7xGH/GxL3KNMRYCwYcVdZAuERIrT3e7+uXySoNiCcfIPHp+fksVKz6AnruYvJeD/8U
+	 sGDFj/ovN6y2uZoEyVFd+sKb/jiWR4W5li3NvT3HF0orcg5PhzDm1SDUGDbiGev+HUnMo
+	 CMsahgvbiwqzuh/0LwemmysSo8pNVhLSMB0U45MzDuZoDPhoytz16CJNEm6uowuHbndx0
+	 bzpfDCRsVyAfoyAnLj74+Ia2SAeliogsLvWUuHun/CeXklc/I4V8dhvhSdPdF2S5pnEq9
+	 2QPI4qcMTb8HMqmUcfmWKxjMZsQjigJLwetiYNIzT9+OYiNHPAIHULBh8bNrjtTp7xg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796295562;
-	bh=UIWA9Oan8o45BeH7O8pbca0XT+VlLeK3pqo4eROl0D8=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:List-Id:
+	s=default; t=1796300095;
+	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Y5q1gm6F9UTfzZJWaMefrB2uGp2sqt3/qC6tXe3qfG6WKY514JFG548F5/quqJgOx
-	 4quNKSBpN1fVyX8W5zlZxh8sVNHfNomLYDaoCAvXQnNVPA1yu5+a3QUBtLBhfaOpoG
-	 4jXzKjY/xpRz+EKdz24XWbpS7MMUcGMRa6f+fnDbNzFjnsdQnRLe3+jTPaDNvpJQeY
-	 22sU6H9T/G6I5qsX3bwwglWLJ50cyS2YUQZ8M/DZDhUU8LjxPN+Dl39ulDG6+Y2We/
-	 ENhPFRAJHYZ36M3fnInCsMR+T+pkUYfgDZnjuJBoJrT82IOrHWpUDih45pSJQuxYo9
-	 ExxqrIbN4JYGg==
+	b=benXNFY8Okph6hK+YVSZZEyXHiiPgTrxtcmiMTr0Gv8rO13r3lm/p1/X9Igy5JQYf
+	 cAgL2J/fZ7H7vflbSL/J/2p4IwwLOQGrA2zQGJFXh4qfQCaGjophvlhU37W6oFKz54
+	 nS41LuX3KbR+9UQcUpUznu3fE0EGslVtUgWFTltoKp3VQK0S/+LSRAxW/Bu7TmN8Hf
+	 01sl+POsMM/lbbEZUlk03NaCCSckgAd72JtJZT3+QKpMwiDxgsExl13JJFo7NKg+Wh
+	 AN9KYzLObdtp+Iww4+pbu3g1VUt3V1Bo23Csc0eE9y6yVGIg6v9jyG2ivAc/PH1ZZF
+	 FBFudnqezXcug==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 19A8840426;
-	Thu,  3 Dec 2026 10:59:22 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id E13CE3DB
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:59:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1226F60ECE;
+	Thu,  3 Dec 2026 12:14:55 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4EFDD40D
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:14:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id C78DB409D9
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:59:20 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 40C4F6069A
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:14:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Kw9EN9hffH-a for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 10:59:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 6E982400C7
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=198.175.65.14
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.14;
- helo=mgamail.intel.com; envelope-from=maciej.fijalkowski@intel.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=WS71UcWZ
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 6E982400C7
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 10:59:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796295560; x=1827831560;
- h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=UIWA9Oan8o45BeH7O8pbca0XT+VlLeK3pqo4eROl0D8=;
- b=WS71UcWZ/m+nbka1OktBlvPQ+N59a5/etPVMgcohNO950ZlmZdDc0+3F
- SIR7+wskthvsWf4odSyfbCiUPQtBrHZJ4lLcxgbnXm8o2Trks5Yv/wATk
- HT4f6pyOIST//7mbyAO/+bJ2GSBt4KuDQZixBrfyfCac1Aar/jpIrx/l2
- wIkTliOO2SFln0tdgBSVeuZZAoeMllKZ9gGot18IAfVirwcjpZURYYhaj
- 5krM2fUpOYrlU/te5vKheWga27d2PAaxnGux43HVpURgtxLlaGptCUkK9
- Ogw3M08G5ZFn796rlaoEzzS3JC2ruUOFFTazhlhdKXs6IQ8pBlYZfyAii w==;
-X-CSE-ConnectionGUID: tUSPtgG9SwKyy4hK0ojYCg==
-X-CSE-MsgGUID: sKnhOUcwQouLJfAoNjwFCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5165192"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5165192"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 02:59:18 -0800
-X-CSE-ConnectionGUID: FvHleC5AQIaazaH3tSzK4A==
-X-CSE-MsgGUID: 5HP11LuhRuC0ql47xGrZLQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="13857970"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 02:59:18 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 02:59:17 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 02:59:17 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.64) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 02:59:17 -0800
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- (2603:10b6:408:422::13) by DS7PR11MB7690.namprd11.prod.outlook.com
- (2603:10b6:8:e6::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 10:59:14 +0000
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de]) by LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 10:59:14 +0000
-Date: Thu, 3 Dec 2026 11:59:03 +0100
-From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-To: <matt@boondocker.io>
-CC: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Alexei
- Starovoitov" <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- "Jesper Dangaard Brouer" <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>,
- <intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>,
- <bpf@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] i40e: stop XSK queue pairs in VSI shutdown order
-Message-ID: <axFLd42vdoszqR0A@boxer>
-References: <20261202-b4-i40e-xsk-queue-order-v1-1-737cfb5a0146@boondocker.io>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-b4-i40e-xsk-queue-order-v1-1-737cfb5a0146@boondocker.io>
-X-ClientProxiedBy: DUZPR01CA0247.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b5::17) To LV2PR11MB868673.namprd11.prod.outlook.com
- (2603:10b6:408:422::13)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 41mbq11WpHU8 for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 12:14:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8A26F60ECE
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=leon@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 8A26F60ECE
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:14:51 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 93243626A0;
+ Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C867C1F00899;
+ Thu,  3 Dec 2026 12:14:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796300090;
+ bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=oGSG9w7D+iHWFb62p4+tsbB7+//alskas6yMUxYhO9yNwB1518jN0Ip80rstTs01L
+ YppfoHT4s8dNT9aJ4jzw2Ilyc6Z60mXHTnhs8KxzaIfJc9C8qY0c9f1IuojkA/r8Rm
+ 9IfXrmXposY6Xc1CWVCoQkqxeWQfnhmyxVwS1Sb0/TExXe40BQxpt8Uqn799+c//C/
+ mGEYliORk1wWLkDCDtjKIuuPfAabkScJK8mA9ErAryXiwidhgQYnFek6V08l5l38Zl
+ rEfVFCe2uh2JuY+0duQKjwIkXQ5nb2tf6CuIVyn1n8wNpDfzr0c5At290bWvMwQ+i1
+ O+ezW6p9n3vFg==
+Date: Thu, 3 Dec 2026 14:14:45 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Eric Curtin <eric.curtin@docker.com>,
+ Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org,
+ Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org,
+ =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+ =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Muchun Song <muchun.song@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Sabrina Dubroca <sd@queasysnail.net>,
+ Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+ Tony Luck <tony.luck@intel.com>,
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>,
+ =?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+ Russell King <linux@armlinux.org.uk>,
+ Samuel Holland <samuel.holland@sifive.com>,
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>,
+ Gary Yang <gary.yang@cixtech.com>, Fugang Duan <fugang.duan@cixtech.com>,
+ CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>,
+ Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>,
+ linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev,
+ x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ bpf@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ linux-renesas-soc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
+ llvm@lists.linux.dev, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+Message-ID: <20261203121445.GQ31440@unreal>
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ <aw_jWZ_swp33wzh7@gremlin>
+ <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
+ <axAo7QTXweUmrJry@gremlin>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB868673:EE_|DS7PR11MB7690:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8e420a10-6baa-44a0-3e77-08df512c7808
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|7416014|23010399003|18002099003|22082099003|10067099003|56012099006|260925022911599003|260925021911599003|260925021311599003|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261009223027099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: O6ptA2AFlmUGzUvDx/AWZf+45dD5wRhCLOrMb/JqQ0B/wxBZ6SzpWACRAQC/OL6JwCqmVuMXeHv9Wbeckdr/2vWNl/rrFOf5FxZUioRJwxdZ3ggZivA3H8rTFtRCYr7sp00YVaUBskT+9XIAohP6zVsM36uJpSmlBmg0xqfHhSOj8x7va6lUaDDeeDPKMPBPp32vsR6jX3MgFh1ZS/k+obyDobWXr2zWaosgUDX+TBL12ey+2Jp8+NqHuv/SlG2Bkyy6pus5d0t1gH4jXt28DQ/oG0mo5OTJrOOY0aDWDfa6FT+3aaZDsWrbP+zwyzM9hR4Mw7soiaf74ir7fqmiH2W8NyuAY2BxCCbW1FpXEmQGNrQvG8zmkAZ6RYWIVTxyIKCzntMwIZi8u9cs7PICfZT9sBR7EdHc5AxAKZnRJg9fYZpgBHrSR4AKVJimOKTp7Twl9cfGqAYfIHmWgXVIhQHlqek1A/vb3iBIUcnKVgd4m63CATfhyOXvLRV9SeLv+pJStfX39UY4M2UDlGFq8pFaxvilDexumwP8BETs28FS28sueDUMoiaHwmChNINO23pbaUhAktMM1lL8hHV8x2s4XJ+H9y7akp1laa7i+SeZ5jrlvQo4uirya1wvqEa2S+UYtB5lR+QhnPekReZQ92bnjRuFUpnbwLEpEgHBtt8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV2PR11MB868673.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(260925022911599003)(260925021911599003)(260925021311599003)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261009223027099003)(11063799006)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?v7a9zLKFH13P15U7GjHYTb88ICrIaocsyHzRftnJ41DSQdWDl6+UMeFHrZr9?=
- =?us-ascii?Q?H69Uf/p5AcXFt4UH0dsZSDUfd968gwZX+6/VCPnxKOCm8cJY6D7yLRwpv6R9?=
- =?us-ascii?Q?DZCOtNmktV2frKcwC0GqS1md/1t+N9enIsZTSPIbYi0LDd2if851PYn4zSpW?=
- =?us-ascii?Q?Q+Mh7cSPeDDGMunR0lHzAnn14lOLugzdLFSojue2Zq/kat57KYHwjETgltvT?=
- =?us-ascii?Q?S370D2Go0VG5x00HDJFMl8UZAFZkzlrEMznCDFHFhZVbkyqtIPogSUY84Mxc?=
- =?us-ascii?Q?3iFqL/hA81ng3N3TkTGtOFLvnp+JFTh1QK2kTx0khaUUokjUhfN1ntUwUCeT?=
- =?us-ascii?Q?KkrjSKR8XBx456/344snuf3IEdMhVDmqRj3UJi9P0CSz7nnQzWbbtLV/+mG1?=
- =?us-ascii?Q?qMOa0ye/YWW5YIBxf7o0VwDoxNt32agVg1BadEMZyDVVsb21PXZ+mXEkwapL?=
- =?us-ascii?Q?OKJtytciEJxOSFfov5CdY8qeiuyQ/OjQjJWt3Jz47QB5lChNx/YMw6aec1Am?=
- =?us-ascii?Q?QozLeyXHD/wvGID2p5r2w18BNI+aqHf+2BPQY1oguTHwUxPSsHngzp4ttkz2?=
- =?us-ascii?Q?JQQdHHULkQdNT9I9InedUa6/AR+P4yffdlPFu4lo/LbN0ozh9ULnOwmEAVUN?=
- =?us-ascii?Q?oBFnxM7ArSTNBCvpSb8XmJ6hJYs21aL4RuHukHo2IqyeZHwjAWJSUMeowrZx?=
- =?us-ascii?Q?0SlZGBbmYL+2LvFJKrHqrBsoubBBUO6FqWTTkv1SsImIlBHlUkenDpFD3cDh?=
- =?us-ascii?Q?V5q3YViohNmMM8oLq61Sjpj1Wg/H/d9wVCzjf33lCTxoL8okcMKsgCaPyzMS?=
- =?us-ascii?Q?f0WuMNIf0URIpq+c8rh7B0QotJ+WWDq1RrzfPoBoeO2kJ00siWobWojnF6DH?=
- =?us-ascii?Q?t4DMTbTm7NDPXcBMNHDs+BVmH4AibHcs47vcqA92izFQYPACi9OZn90A3HvF?=
- =?us-ascii?Q?fFYlNKc2Fdq74ntNo17ju1DbBkR96gI3Gxw5LSt9Hc8lQ1sDVkb2O2tqelDL?=
- =?us-ascii?Q?JUjf1ptturIIRPrxPCv4o/47pFY5YVSb3E3LInvoDpf+bE07rzxPJpb2cEXD?=
- =?us-ascii?Q?+EM4DR61+XnRP8Td6PXlQndxtOErHIxV/kwlWOFr3nBwmCD14X3cLh+3KYZL?=
- =?us-ascii?Q?zeikE7VB5kYO0U+y1HATdEX3IPHZ8JW5JDH9mq+foAuN3OwMewrNpEMP+6wY?=
- =?us-ascii?Q?hkagugwbBqU3ljigv2hzbOaMvP+7k9SdiTWYDvJoMDQgs9eYdtIa7h6xqoVZ?=
- =?us-ascii?Q?/Vq4t4zg8KWGkjcE/fTWl81tih+tarflZbfnBFA8tjys3N4LzyvrvtVlAEQG?=
- =?us-ascii?Q?GgCGKvjKpDmxCd4tQ15CIGEJmyj+h0gXsL2M9CtfUDSAtYuMo4RhMffLn/sD?=
- =?us-ascii?Q?INURclqA5H+FL6ybxmSRYaFlUBPadUg+X4UNP1+ZhlTG9t3OIjWEqkj9wMnf?=
- =?us-ascii?Q?PHcZZTnauuH38v6K+6FZi72XXJzQlJX5Xq4xtP60vJlW2xTRE3N8W+0VI2Q9?=
- =?us-ascii?Q?Gsvw07OL85FTEkjMaTO0f9QW1VyJ0vEmsc/8oFbO179sS0esyiYGKYDGZ8L3?=
- =?us-ascii?Q?e9qEnoCrVIThhdtdvs6Ze+HnJVvPv+1UNEH7DiIecXjPuOGtuzwS+x9xcD6S?=
- =?us-ascii?Q?htqELEI1JhP0O/CcPP+6Mp7f9416dG2FIMxSM0rmyta9vqULpn/iUAD6J8/m?=
- =?us-ascii?Q?R+trs7Z6/u34zCK4DX3CH6HFwLunx0a22WcDo43amkMsOxexMU/rzKw57pLL?=
- =?us-ascii?Q?FYnoNQ2VN1Cd1aejexKqAQzu2uWytSY=3D?=
-X-Exchange-RoutingPolicyChecked: a+XS4SA555l78gSFf7IV3TTccSihTiagHKY0f9AigzyegeglFZY4IwUcN6IqzHR1qkS7JR/0pEBAob0H7u0e0pDHpOvrb4rNpA7YyeKXdufRSiiQeCTs5T3LuYar+M/iQRgffOsnVgwXF9Km0JZu0MQa2c6NBf2GJySaxm6SDyjCewVp04x0zrTwEi4qGjZDPA+FPdx801T6MmReVGtu0JVaHZJgD1uD3y7JX40X0ST1pPp8QwlukFYbsQ0t4ftMH8GNrLrWeDurBUZkNzTPUAPSvKg/FXm54+fBizC4FpK7Bf1PDYZTBvihfqR+UGJJbHLXvfB0mG9WKMfGZg8BjA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8e420a10-6baa-44a0-3e77-08df512c7808
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB868673.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:59:14.4883 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7iuOgcEKpwAMYTGGF9h10O2apmXxdjxXChBihWBF/Y9logxSABKc1qHo6dJgClp/AYOfzWx0wt7HsyyZTWDl0VmTH4xkjLQ6WIm8yEUSFN8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR11MB7690
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axAo7QTXweUmrJry@gremlin>
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -233,168 +188,21 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 10:49:52AM -0700, Matt Thompson via B4 Relay wrote:
-> From: Matt Thompson <matt@boondocker.io>
-> 
-> An AF_XDP zero-copy pool transition on an active X710 can time out
-> disabling the regular Tx ring. With 12 combined queues and simultaneous
-> 2048-frame bursts on queues 0 and 11, the original driver reported
-> "VSI seid 390 Tx ring 11 disable timeout" on the first bind cycle and
-> networking stopped responding.
-> 
-> The queue-pair path disables Tx before Rx. The whole-VSI shutdown path
-> first announces the Tx disable to firmware, disables Rx, waits for the
-> Rx disable erratum, and then disables both regular and XDP Tx queues.
-> Use that sequence for a single queue pair as well. Bring Rx up before
-> Tx on enable, matching the whole-VSI start path.
-> 
-> On the same X710, the order-only change completed 100 high-volume
-> AF_XDP setup/teardown cycles at 12 queues without a queue timeout.
-> 
-> Fixes: 123cecd427b6 ("i40e: added queue pair disable/enable functions")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Matt Thompson <matt@boondocker.io>
+On Wed, Dec 02, 2026 at 02:20:20PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
 
-Huh, I had a feeling I was fixing that in the past but I apparently the
-bug report was about pure XDP and I was too lazy to look at AF_XDP
-behavior ;)
+I didn't expect anything else after that "<... 12 MiB of text ...>" line.
 
-> ---
->  drivers/net/ethernet/intel/i40e/i40e_main.c | 79 ++++++++++++++++-------------
->  1 file changed, 45 insertions(+), 34 deletions(-)
+Thanks
+
 > 
-> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> index abbc71e81..d93023dde 100644
-> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> @@ -13408,46 +13408,57 @@ static int i40e_queue_pair_toggle_rings(struct i40e_vsi *vsi, int queue_pair,
->  					bool enable)
->  {
->  	struct i40e_pf *pf = vsi->back;
-> -	int pf_q, ret = 0;
-> +	int pf_q = vsi->base_queue + queue_pair;
-> +	int xdp_q = pf_q + vsi->alloc_queue_pairs;
-> +	bool has_xdp = i40e_enabled_xdp_vsi(vsi);
-> +	int ret;
-
-a minor thing is we usually require the Reverse Xmas Tree (RCT) rule which
-implies ordering local variables by their length (from longest to
-shortest).
-
->  
-> -	pf_q = vsi->base_queue + queue_pair;
-> -	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q,
-> -				     false /*is xdp*/, enable);
-> -	if (ret) {
-> -		dev_info(&pf->pdev->dev,
-> -			 "VSI seid %d Tx ring %d %sable timeout\n",
-> -			 vsi->seid, pf_q, (enable ? "en" : "dis"));
-> -		return ret;
-> -	}
-> +	if (!enable) {
-> +		/* Use the same firmware transition as i40e_vsi_stop_rings().
-> +		 * Both TX queues must be announced before RX is stopped.
-> +		 */
-> +		i40e_pre_tx_queue_cfg(&pf->hw, pf_q, false);
-> +		if (has_xdp)
-> +			i40e_pre_tx_queue_cfg(&pf->hw, xdp_q, false);
-> +		i40e_control_rx_q(pf, pf_q, false);
-> +		msleep(I40E_DISABLE_TX_GAP_MSEC);
-> +		wr32(&pf->hw, I40E_QTX_ENA(pf_q), 0);
-> +		if (has_xdp)
-> +			wr32(&pf->hw, I40E_QTX_ENA(xdp_q), 0);
->  
-> -	i40e_control_rx_q(pf, pf_q, enable);
-> -	ret = i40e_pf_rxq_wait(pf, pf_q, enable);
-> -	if (ret) {
-> -		dev_info(&pf->pdev->dev,
-> -			 "VSI seid %d Rx ring %d %sable timeout\n",
-> -			 vsi->seid, pf_q, (enable ? "en" : "dis"));
-> +		ret = i40e_pf_txq_wait(pf, pf_q, false);
-> +		if (ret) {
-> +			dev_info(&pf->pdev->dev,
-> +				 "VSI seid %d Tx ring %d disable timeout\n",
-> +				 vsi->seid, pf_q);
-> +			return ret;
-> +		}
-> +		if (has_xdp) {
-> +			ret = i40e_pf_txq_wait(pf, xdp_q, false);
-> +			if (ret) {
-> +				dev_info(&pf->pdev->dev,
-> +					 "VSI seid %d XDP Tx ring %d disable timeout\n",
-> +					 vsi->seid, xdp_q);
-> +				return ret;
-> +			}
-> +		}
-> +		ret = i40e_pf_rxq_wait(pf, pf_q, false);
-> +		if (ret)
-> +			dev_info(&pf->pdev->dev,
-> +				 "VSI seid %d Rx ring %d disable timeout\n",
-> +				 vsi->seid, pf_q);
-
-it seems this body is repeated from i40e_vsi_wait_queues_disabled() now.
-could we pull this out to a routine which disables single queue pair and
-use it here plus iterate over num_queue_pairs in mentioned function and
-call it there?
-
-Other than that, thanks for fixing this. Also let us see what Sashiko will
-punch you with, this driver has its issues.
-
-However, if sashiko would be unexpectedly calm then I would still vote for
-going with this refactor even though it is a fix and then I will ack the
-change.
-
-Thanks again!
-
->  		return ret;
->  	}
->  
-> -	/* Due to HW errata, on Rx disable only, the register can
-> -	 * indicate done before it really is. Needs 50ms to be sure
-> -	 */
-> -	if (!enable)
-> -		mdelay(50);
-> -
-> -	if (!i40e_enabled_xdp_vsi(vsi))
-> +	/* The whole-VSI enable path brings RX up before TX. */
-> +	i40e_control_rx_q(pf, pf_q, true);
-> +	ret = i40e_pf_rxq_wait(pf, pf_q, true);
-> +	if (ret)
->  		return ret;
-> -
-> -	ret = i40e_control_wait_tx_q(vsi->seid, pf,
-> -				     pf_q + vsi->alloc_queue_pairs,
-> -				     true /*is xdp*/, enable);
-> -	if (ret) {
-> -		dev_info(&pf->pdev->dev,
-> -			 "VSI seid %d XDP Tx ring %d %sable timeout\n",
-> -			 vsi->seid, pf_q, (enable ? "en" : "dis"));
-> -	}
-> -
-> -	return ret;
-> +	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q, false, true);
-> +	if (ret || !has_xdp)
-> +		return ret;
-> +	return i40e_control_wait_tx_q(vsi->seid, pf, xdp_q, true, true);
->  }
->  
->  /**
-> 
-> ---
-> base-commit: c1c39137dcc3134010566ff29a81c93124efa539
-> change-id: 20261202-b4-i40e-xsk-queue-order-0103023207a2
-> 
-> Best regards,
-> --  
-> Matt Thompson <matt@boondocker.io>
-> 
-> 
+> --
+> Cheers, Lorenzo
 > 
