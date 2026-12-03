@@ -2,112 +2,154 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72992606A32C
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 12:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B16606A334
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 12:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=0+6U6YhR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRJkllpA
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Uu697+Js;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO8uiKWN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 50FE7616CA;
-	Thu,  3 Dec 2026 12:50:27 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 471C9616CA;
+	Thu,  3 Dec 2026 12:51:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id lNTFwYtp_aFt; Thu,  3 Dec 2026 12:50:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7FAC4616CF
+ id 3QLSr_f463Jt; Thu,  3 Dec 2026 12:51:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 58BAC616CF
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796302226;
-	b=qhglU28q51BIBNTzYJv4dmNQ7fB4Ggar7h2Xc/FMzMDHBFfMVwHF0BG1xDtG8UddVqAK
-	 vu+YUjoXc0r1SnFxHyIJwUioM9IKIWq6oxu0vAapzZ2/VPYF73P8CSjESgrY6z7etj5ad
-	 uQv7oZpHnxY/KHVDVmRMTC4klPW3JgeMAgl7GyHg0lq4ZESUyzEYUZuDR1PLWqyzsJz6y
-	 S3/1nMpQE4xVrmyFYm/MiMW0vcSJROy6oc6bPbHjrFeUCWoy4GfwaGopi/NeubA+qeCjw
-	 SYoOdPVNsd95VdfckFHqiRdwuzLaftKudUtcVW6M+eGPDi7G/XPY3y1Ft6fdwPqm4Gg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796302264;
+	b=LETh9+8aGCKcedjQRvwZeU2PDqnF/yPtbGUdhAEK6v71WkSe3D8jlveWttMXGH1sHLlO
+	 Zcj1q2qYlhNFXT8T/zELJouIO8Y306Cd7KU3nNK51UgiyezpHCuvS5+W1iKlUwFZQN+k5
+	 hpOfHw7253GJ2jmve5zR69jVykfvNkNjg3f4boZjEKkeLnXzxw15cNaVFRG48DvGURmHv
+	 SmGsB5ZDwe4gFFP65Nnmgbqc+PQmwkzUGd+2Q6D1kTS8xXXnd5fiDqRVBEBIHDCH+0NSk
+	 EtBG3pxXpAYOfAj9vztg27Y5H7jyzLaGlvgf+Hqh+Vhjs/wd/e+tjx5YffI65PwFOkw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796302226;
+	c=relaxed/relaxed; t=1796302264;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:Date:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=0fLhTqpzQ7wq62nHd2jn/CThqKLQoWclZkhjgtgLru4=;
-	b=PmrRvtXtjJpz2Fz8hJbhyhGtVcO0C9MQt0ikNSX9j3Uu3WJjuxpbYbo51AgWaUANmxfW
-	 lRax/TAuU0fqt5LjQi5jSww8ESxBJLHztClkzAUYTYk4QrM/YhJQQ4MrZbCj07q0wVcGh
-	 SEY3yt9r332myBXRORQ0y4TE89mYbMRhbe1Uw0KJtmnf25BkaeTBCTJjNfMbIX3GdCeki
-	 RrbjWsBIFBFmXsUEBkr+t8xNGZc8fJ1PITDeQkSi1U9G/tlOAgUrKTw7Sgnmnn6lUsD5J
-	 X+eS7IjEh33v6PIWOe4d3euy/30/lT4MIqfj1PePQ/Cp23EO0kMFQQH4UfL+lY4caXg==
+	 Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=hwylzoMhorBfryCl1vhJiSGKfIwPP02z4A6pGui1rx4=;
+	b=DWhBy7CjcvYs+g26CEeZiRSfm1m+viZVLyz4EmK3slh8iiPAGHblYq5chlQQ/eow5unv
+	 SfOnMwSzE9CrUUcKTvkOVYOEHq8mKcUGkWDRTL5K3CUW0knK9mMJYLpkfWzkjbuWeR/ha
+	 CVBf+CRk5Zf+qVin9iBhwXo9BV20/T6eFjR4k9dTmQ5aWoB7KeMkS8axobFlPQJ+Lxoy/
+	 lbzkJyEvQVzIAKVwshwDYl09tBTk95vvfe7zRauDAr8jSCN8uhFo+c4jBbvbIZE3l8a3K
+	 Dk2iPkWrSWottcJtRFeiLVT+w/6KrvBv0IGPBaNP3kULQ/gk1DyS7WdQWE1YOLGHzSw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796302226;
-	bh=0fLhTqpzQ7wq62nHd2jn/CThqKLQoWclZkhjgtgLru4=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
+	s=default; t=1796302264;
+	bh=hwylzoMhorBfryCl1vhJiSGKfIwPP02z4A6pGui1rx4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=0+6U6YhRG1TpmR7csZ4pZhi06752JD2m7Yo/JXUYXLwYr7zS8dw6BN9asCjPf897x
-	 1jusF2l2CZjwEpLglqCI0CWWGbFQs8Kpg6sHrGYoXWB/poTq7K6d4ZSqnhh1XPobex
-	 ANzJe8gzv7y6Mv7Hv/dHgu7j5wL+DWLQqKAlO7jhVXrIHfyd9nM9vTaJ66dsp+3JFI
-	 zPIbg1pqoNHnMtmRUoNOKuY10VOaTQvFlOeAgtZ5iDwCHrdempbHgU2tIPPvhqRId/
-	 uh4y9+vAWE+Qz7ek3D6nPnddeoWXR4tKcdy1H6hgMAWUMV5EVg6wPcPMCqMoD5mk83
-	 aSvqAH9+X7XDA==
+	 From;
+	b=Uu697+Js/vAfg1goAI7OJYnGblnHhbFREx2SsSgPjU6SbMcvSqsjdButiXlkFIaqE
+	 VzrOj0id6F94cq5LKl6Ljp+4ca00eF1Iv43QeVT1lvpHOTat8IPauatwB7faupg4Lx
+	 xnWOoKIKAvWnssSJGR0Wv5Smeu7xZCKUH0gxt133YOcOb/ib6ENJEQgwXTzPNQaGhP
+	 URxaJbS7xVKq2iauPWsyPZz/cMdrYv9ZBuNQ8FI1+rYU0Tq2vdbssbYb4NseYfsb/+
+	 pDDx0wG/rNYzszFmpHub0bjfK1+v/hxahq/wCAkBfcDgNnSnivk97eI5iVAgtpcWkI
+	 EtK8ZIkMulq2A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7FAC4616CF;
-	Thu,  3 Dec 2026 12:50:26 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 8C34D2C7
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:50:25 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 58BAC616CF;
+	Thu,  3 Dec 2026 12:51:04 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 28550109
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:51:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 89A8D864B7
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:50:25 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 0EE7B409E0
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:51:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FcW2IVqQVZI3 for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 12:50:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8B025864B3
-Authentication-Results: smtp1.osuosl.org; arc=none
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id CzE_I2oCc5-J for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 12:51:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 998AF400C7
+Authentication-Results: smtp2.osuosl.org; arc=none
  smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ envelope-from=hawk@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=GRJkllpA
+ header.s=k20260515 header.b=QO8uiKWN
 Received: from tor.source.kernel.org (tor.source.kernel.org
  [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 8B025864B3
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:50:23 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 998AF400C7
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 12:51:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 07CE760E1C;
- Thu,  3 Dec 2026 12:50:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06D91F000C1;
- Thu,  3 Dec 2026 12:50:22 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CA8F160F0F;
+ Thu,  3 Dec 2026 12:50:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0FC11F00893;
+ Thu,  3 Dec 2026 12:50:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796302222;
- bh=0fLhTqpzQ7wq62nHd2jn/CThqKLQoWclZkhjgtgLru4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=GRJkllpAIvhVMsAee65KO/STax+N0/G9gyDh0UtVXCph8ljo0Eb6bdlF1Y+ipH/r6
- ns7qRoztfsqST6HN8KYsbvC8y6i1CjFCXPs+7lW8Uax5AczWKnfqAOiuhHB7eZ+9tZ
- zA5rYOcX5MdFlKcpsZllfNnFxdJX8TCiWzTLA3EqGQum8r8h9E7JVQJwSgttnW4aj0
- Sx6FhK1ufl3GZH39+XXIADT2pWwdoL+eyctbcxGRvSwWo+UZMDqU30pYKqMDfc5t1W
- 9cMZf3Ih9zV9CQkiONU1UOJaUr8uJP+LboxfI5iM4Y+MxPZwdu0jZXwBZpNwAKg9Y1
- IFFtWP2+CUhag==
-Message-ID: <sashiko-outbox-247787@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 2/3] ice: lock VF config while changing its MSI-X
- vector count
-To: "Przemek Kitszel" <przemyslaw.kitszel@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261202124956.18277-3-przemyslaw.kitszel@intel.com>
-References: <20261202124956.18277-1-przemyslaw.kitszel@intel.com>
- <20261202124956.18277-3-przemyslaw.kitszel@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:50:22 +0000
+ s=k20260515; t=1796302259;
+ bh=hwylzoMhorBfryCl1vhJiSGKfIwPP02z4A6pGui1rx4=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=QO8uiKWNrcaAt0H9pDlJ/+yvEhy2w07wkfUHg/Y2FUnFAj4QTHpjpYpOOBDzA5hGf
+ NVVsQMH2CR7+FEwCF4cCOf4gmfIKGdQBrshUDlG2GndxQYhKzu24s/Gi7MZvySWcVW
+ mO7QnJYkWfC+WgwKNCqeUX6I6CuUJEm1DcUc230xhHpTD9YGuoT5V7Eg933gqRpcu4
+ uOpRzMpOzRr7PTdQKffCHzTWBdlWQyjCe9daG+k5tdPmhjMbh1mZGj+kQw3aAEUsuU
+ xLWj9cds5efWxJDX0mi5zIJeVCRIbFdFGZtQxvhb1wdE3y9v2I6LFbQrqqnSN0/2UZ
+ CsDjZnY1dQEcw==
+Message-ID: <f4bc8388-e4b9-4451-bbd1-9f5d0a86256f@kernel.org>
+Date: Thu, 3 Dec 2026 13:50:48 +0100
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
+ metadata until skb creation
+To: Jakub Kicinski <kuba@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>
+Cc: Stanislav Fomichev <sdf.kernel@gmail.com>, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Martin KaFai Lau <martin.lau@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
+ <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Magnus Karlsson <magnus.karlsson@intel.com>,
+ Tushar Vyavahare <tushar.vyavahare@intel.com>,
+ Jason Xing <kerneljasonxing@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
+ <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
+ <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ llvm@lists.linux.dev, kernel-team@cloudflare.com,
+ Tianyi Gao <tianyi.gao@linux.dev>
+References: <cover.1794281983.git.tianyi@cloudflare.com>
+ <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
+ <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
+ <20261115113902.4834dda6@kernel.org>
+ <CAG4wq-dhd5a5zxQcSShaKifYd2z+pMpHaCYtZJRX1QCxEH4dfg@mail.gmail.com>
+ <20261116142710.347e8571@kernel.org>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <20261116142710.347e8571@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,67 +160,72 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [Critical] ice: out-of-bounds write in ice_virt_free_irqs() [1]
---
 
-commit 5bbee42971e00f22a76c9890c04b90f5cccc427d
-Author: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+On 11/16/26 23:27, Jakub Kicinski wrote:
+[...]
+> 
+> The question is _why_ you use it. Let's leave the cpumap case aside,
+> you provided no legitimate reason why having an XDP prog in that case
+> is a problem. With veth - you are right that attaching XDP causes
+> problems for pure skb traffic. For veth cases, however, there's no
+> strong reason to delay the skb allocation. Hence my question.
+> Why not let the driver allocate the skb if we know that the
+> redirect target will need to allocate one, anyway.
+> 
 
-ice: lock VF config while changing its MSI-X vector count
+The reason is the same for cpumap and veth: we do not just delay the
+skb allocation, we move it to another CPU.
 
-This commit acquires vf->cfg_lock in ice_sriov_set_msix_vec_count() to
-prevent concurrent VF resets from racing with the VSI rebuild and queue
-or interrupt remapping.
+In our RX-pipeline setup, the RX NAPI CPUs are isolated, and we keep
+their number small. They run the NIC XDP prog (DDoS drop, decap, load
+balancing), and then XDP_REDIRECT the xdp_frame away. Another CPU
+allocates the skb and runs the netstack: the cpumap kthread, or the veth
+NAPI threads. We run veth in threaded NAPI mode in production, and we
+pin the NAPI threads to CPUs outside the RX set. So an XDP_REDIRECT of
+an xdp_frame into veth always moves the skb work off the RX CPU.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_sriov.c b/drivers/net/eth=
-ernet/intel/ice/ice_sriov.c
-> index c49f48b5ae38c..5916cf7bf914e 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_sriov.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_sriov.c
-[ ... ]
-> @@ -1012,6 +1017,7 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf=
-_dev, int msix_vec_count)
-> =20
->  	vf->first_vector_idx =3D ice_virt_get_irqs(pf, vf->num_msix);
->  	if (vf->first_vector_idx < 0) {
-> +		mutex_unlock(&vf->cfg_lock);
->  		ice_put_vf(vf);
->  		return -EINVAL;
->  	}
+If the driver allocates the skb, the isolated RX CPU does the skb
+alloc, the receive path, and also the free: TCP and UDP free the skb
+with skb_attempt_defer_free(), which sends it back to skb->alloc_cpu.
+Keeping memory allocator work off the RX CPUs is the purpose of
+redirecting the xdp_frame:
+  - During a DDoS attack, these CPUs must spend their cycles on XDP_DROP.
+  - Page frees from the netstack (for example TCP ACKs that free TX skbs)
+    take the MM zone->lock with IRQs disabled, and stall NAPI behind
+    other CPUs that drain large batches. We see these stalls on RX CPUs
+    in production.
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but if ice_vsi_rebuild()
-fails after ice_virt_get_irqs() succeeded, can jumping to unroll cause
-an out-of-bounds bitmap write in ice_virt_free_irqs() [1]?
 
-The unroll path does not free the newly allocated vectors before calling
-ice_virt_get_irqs() again to restore prev_msix.  If the tracker bitmap is
-exhausted and that second ice_virt_get_irqs() fails, vf->first_vector_idx
-is left set to -ENOENT while the VF remains active.  When SR-IOV is later
-disabled, ice_free_vfs() passes the negative vf->first_vector_idx to
-ice_virt_free_irqs(), where the u32 index parameter converts it into a
-large unsigned offset and bitmap_clear() writes past the end of
-pf->virt_irq_tracker.bm:
+> Since your patches are not a natural / clean extension of the existing
+> infrastructure - we should step back and make sure the use case is
+> practically justified.
 
-drivers/net/ethernet/intel/ice/ice_irq.c:ice_virt_free_irqs() {
-	bitmap_clear(pf->virt_irq_tracker.bm, index - pf->virt_irq_tracker.base,
-		     irqs);
-}
+We found this gap in production testing of our RX-pipeline setup.
+After the cpumap redirect, the skb on the remote CPU has no RX hash,
+so GRO cannot spread the flows over its buckets. veth in threaded NAPI
+mode, which we already run in production, has the same gap. There the
+lost csum status also makes the netstack verify every checksum in
+software. In both cases the skb is built from the xdp_frame on a
+remote CPU, and the RX hash and csum status are lost on the way.
 
-[1] https://sashiko.dev/#/bug/linux-2f7f0b58-cb12-4cdb-9375-aab49c0f5d75
+On "natural extension": this adds infrastructure that XDP is missing.
+An XDP prog can change the packet (decap, VLAN), but it cannot tell
+the kernel which HW offload info it changed. You called the stale csum
+after a decap "a known bug" [1]. The kernel lists the same gap: the
+"currently missing" comment in __xdp_build_skb_from_frame(), and the
+"In the future" note in xdp-rx-metadata.rst. The open question is the
+API, which I answered in [2].
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202124956.1827=
-7-1-przemyslaw.kitszel@intel.com?part=3D2
+--Jesper
+
+[1] https://lore.kernel.org/all/20260722113525.34092660@kernel.org/
+[2] 
+https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
