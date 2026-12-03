@@ -1,157 +1,120 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F382606A32C
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 16:28:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 020E0606A322
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 21:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=6LGHi+jT;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FdUirtqj
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=unauIbzg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsJp87fL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 743F586592;
-	Thu,  3 Dec 2026 16:28:09 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id B88C240CC8;
+	Thu,  3 Dec 2026 21:11:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BDqt-OFAFrJ1; Thu,  3 Dec 2026 16:28:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ACC1C86597
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796315288;
-	b=jlB9WQnw4PGTiv9RAN76sfKLAYadeEsbHScNKnVxtaM2LKzQZEUKGehxmdI3feMYhWUJ
-	 TOE8xRbMV19zMD/s06n77F6Ell1UX27py4uP51nmXOX4huYx9sIXEhQ53FkZiCAaH4+4h
-	 kjMwDq+CJcdug0GfDiQpPDj8ozLRMstYmgWopAzzqyagbShuzQgOL+I8x5gwiubJEZxQV
-	 BxDGepQIMAFRKo9vuCvE6gpi91et1vtQC3NDxcdvYG69RWvPbvnVZEmEILdmq5gPvmtuj
-	 bn2VQXr7U3FVKCDtkmVHvlxHLUcJnFaKbJUhnkmVXmrZMTqd9XCLHHnvFdx3HTPj+6Q==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jY8OgvkEOon9; Thu,  3 Dec 2026 21:11:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C57EE40CD0
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796332286;
+	b=cxE1GEtxuoJKoB4eEgTRIU5zrH+uQkdJslFzej2RD29eFABL8pPHMpH73/nErUX3ZN7L
+	 H1fUz8hR5VYgWu0OmiOuVPYKE+cusioAdomM8Ckz1URTk9H7+xp1apVN6NeeLj+N+0/kr
+	 GNcYafUh4dwRMwr/gEfpc8iZWfW8cB+Yq7bmT+cHJ5TFuWJ7lOLqcLnMH9SgswVczOL+C
+	 kgDPCRBStVSJ5TfG1cwyhSM5qsUv9ij7Bqk2bh7bsL8izqCdVBzr53xzo9mcMrMqzD9pO
+	 OvdrZ6/Cph2hQk+zLUFpaNJcZtJlc+Mhb4RtpCx7jAh+b5vTGZ4QKSEANTQtExiodOA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796315288;
+	c=relaxed/relaxed; t=1796332286;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:
-	 Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=uW04mmc132+9+WPv4SOQ8o0YcKp9u2V9/nbIdsXfflA=;
-	b=otm0luaMtLh13FO6Ju+Of8x71kdvtDIZxsOUTJxSR7yP99LJg0OEsLqapcm/mTcW1w6U
-	 F8254a/NF77couC8UwJC0jd0jDW1NWGASAcDAyReX9vZhjg0ZFpS5TB+ixuoJT/I48NLV
-	 3dImuVbQvcp6sVmavzpayFT4UZEPXI7LLxJyBWs9/EJDj/dL7uI2t9J3IAdwNRdMzpnVK
-	 rjN+ZizYCUGACZAJQywSmyzuNdQ0VoS08AWolbmDwW+g7qtpyd+5J2SqCuY/t3hIEFzs1
-	 wKn/I8zMx+6AEABU64u+RxlQi2OX46N+9kgDT3xj/NP0SgKU7Nf/uERtZjojpEW0slQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=LwUOdqhqMrhu9MY+nc4+G3r9lRX9hKBverMcG418BZY=;
+	b=XHp90wiKgE5OmCd4BXDA9tr+Kq93qruhdaotX9kMaOECUYAspFKls8RsKDojCgFSf7Qv
+	 TjSpcRoFfOGN4co2I7/clBpPxkZC5zVyRkn5CkLAGjPeEp0JudgY4kyuDxKiJaApcY3vD
+	 bBYGLrmRoOKkitYrMBEP/MkwsE+U/W185FMII0iSgABR8iJMHkK7F6M4PQVcOGEjLRZlG
+	 mr70VEM7L7gvq1R7UZd94XDyBHxcfYliKyUsn21QNj5AW+cE8gBvN0AkVgNxVOKNZfC+f
+	 Kr/vWe5KBqzWdp/S/2NeotLJ8fJskfa3r82jq0dz0ih3cpzL7JqgzxNnXz7KYmQnFBw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796315288;
-	bh=uW04mmc132+9+WPv4SOQ8o0YcKp9u2V9/nbIdsXfflA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	s=default; t=1796332286;
+	bh=LwUOdqhqMrhu9MY+nc4+G3r9lRX9hKBverMcG418BZY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=6LGHi+jTDiA4OaFGkn8/cGBRaq+f8NF3u6+3UHCCrlnEjK5TT48ioDyxabdHdGtqV
-	 NxUXnP7SOLLKP/UdGjs4YpcktMjJAvC1g79uENOWgkBb5YU77Xc14iIytUx7Qq+HCt
-	 sSd9T8UVKv3BDLRE5uFh3hsL0LlNRjyjSNxiDuEUDJVN1xonq91nj4a8J8zYryo9OU
-	 L6a8iy7/oK1Ck5ifhGUGLVojxBk6+f3M96Vm2Znt6r/RmlT6t1pc68iJ2TgH4Vshv5
-	 qj5AlDrfupw0dxKZg+rjStrNdynrd66OhwMi4QfZ1Rp3tcAdMSxz32HYpm/YSLe810
-	 4bSlTJxir5nnQ==
+	b=unauIbzgaLJA80dQNSSVBOs0ndnqjI8UJz7fGbGalZ31xQXZlFa/ERlW0ZFyirmNA
+	 mLkba4LawFTDmKgI9aTBLGY9/naaIf4bbBKp+5Z2bh70oqRwNY/z+UOpTcn54PEO3g
+	 /CxFPK0cuC45tkffy/q6ALmBuYoGJ/lqKL0bDH2w2wMWleOoINHSEyM124/lq4qdtU
+	 IKesUb3Dklx72Mjx5Mg+g4C0S9KN4Z4fwFaNeLKhIOWWk4MeIJIYy/a3K/nTHv+NfI
+	 xUnMO0RcTvaRMnrCqwg94VwRNweGipy2yCj7hlN56/N9oPFr/5pffvkdvSti9hfviN
+	 Z3dQccvKFyJYw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id ACC1C86597;
-	Thu,  3 Dec 2026 16:28:08 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 661B63DB
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 16:28:07 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C57EE40CD0;
+	Thu,  3 Dec 2026 21:11:26 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3252939B
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:11:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 57B4E40A9A
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 16:28:07 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 21798864D3
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:11:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PgIq8CI48R_D for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 16:28:06 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 93C4B40A45
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=170.10.129.124
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.129.124;
- helo=us-smtp-delivery-124.mimecast.com; envelope-from=jramaseu@redhat.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=redhat.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com
- header.a=rsa-sha256 header.s=mimecast20190719 header.b=FdUirtqj
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 93C4B40A45
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 16:28:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796315283;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=uW04mmc132+9+WPv4SOQ8o0YcKp9u2V9/nbIdsXfflA=;
- b=FdUirtqjCBX87AVpqOzPbd6DB7EZiChsfjvh+k2GEDsYcS3njpe2vxaAGcYsxc9xfTDYe5
- NHdKt1jWDlE7vdZ5aITW6khs/BUHKYJ5HJis56oAXhLS/02dxWq0lt2tux7b13FB03exX9
- sSCxNpPP8eI3TdYTK86aDPCI+FpHhbE=
-X-MC-Rep: binary re
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-629-s3IiIZzJPeGKr2TqsicrtQ-1; Thu, 3 Dec 2026 16:28:00 +0000
-X-MC-Unique: s3IiIZzJPeGKr2TqsicrtQ-1
-X-Mimecast-MFC-AGG-ID: s3IiIZzJPeGKr2TqsicrtQ_1796315280
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-375bac6bd21so4779eec.0
- for <intel-wired-lan@lists.osuosl.org>; Thu, 03 Dec 2026 08:28:00 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796315280; x=1796920080;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=uW04mmc132+9+WPv4SOQ8o0YcKp9u2V9/nbIdsXfflA=;
- b=Qh/27NiV+8vzpDUMbaKrK5Up/BpfyR33vOTuIaygXkA8z/xTq/8Dg5h/AwE4jUWmLP
- CSw8QXYpRLoh8qqufbDbT4V2Em6nl0/JQH8toLmcOXdvqSCdVYwWoWAFH42dCE2s6SlS
- N2A2q4gOdruL+6VDt9fNrcSQwi31nOPCtJmm533P31XTzqKLIirl7Yhi3w3Ajh4uOds9
- F+5VWUlPTBSKaFsGKHPaKPx0Uv0Bd0LXsxML+1hppCNpzJvPQcYPM/iNwytGj688WJmE
- juLnWHCerJoIdDR6UkiFGV7k54wvrwBZhyY3a/Hg6Xbe7gA5u+iu2ruwTWVhX/3Wg2k4
- RpvQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHTIugNvWLP56lywqAD5aJnQZLSWggpGhuTjvL/ZEqQZPBt7lYuteo5Zt3lvixLeOW7zXxP3QC4nydV1hYDAWI=@lists.osuosl.org
-X-Gm-Message-State: APuU4Z/AmcKTlv3x8BjhYwb06EEZtn8EJ9AO6XL0clb/N4Lw7nSMIBr8
- zz2I/bXoiHcY1QQGqyLpS3XVi4ZPoiiuobM8xsSbk071i+/cM++1cVztsyWIKy39cYGNRD0Lf0K
- Gk4B+JXwZx5wwYyFv3YCuQY39BmWoUyCYshWqADvlvoGGhWxXnTu1I/S5zSNvG+/Y3FyBvYpOUm
- cKegPT/JeEpMbYpbBoxALYy9/cB7IsMqIZiwsYkO36xjPnlA==
-X-Gm-Gg: AZFdTZd+/r8yJhZ9OI8wf3vuKPZ6OdfNKaxT3UMXlpJy6NmOZVurnp5lgcUhlle3IoJ
- BWkSgVxiovlPv05OMFcZ05rjCl/FyN2/Sh9wepZO6UV6HiYUyXZ6rvjQjzdp0dOCH6/R3m6Sm0M
- MpF6l8nin7C2oQESAiFtA1zakNdtn0X/f8d6lzxY4/fd9331bl8KJcxn1j
-X-Received: by 2002:a05:693c:2d8a:b0:386:ebd4:c0e4 with SMTP id
- 5a478bee46e88-38742d7ff8fmr3229041eec.16.1796315279505; 
- Thu, 03 Dec 2026 08:27:59 -0800 (PST)
-X-Received: by 2002:a05:693c:2d8a:b0:386:ebd4:c0e4 with SMTP id
- 5a478bee46e88-38742d7ff8fmr3229012eec.16.1796315278952; Thu, 03 Dec 2026
- 08:27:58 -0800 (PST)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5wdjnOBQ2ZZS for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 21:11:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 139B38649A
+Authentication-Results: smtp1.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=NsJp87fL
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 139B38649A
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:11:23 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id B89BD40F3A;
+ Thu,  3 Dec 2026 21:11:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9281F0092B;
+ Thu,  3 Dec 2026 21:11:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796332282;
+ bh=LwUOdqhqMrhu9MY+nc4+G3r9lRX9hKBverMcG418BZY=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=NsJp87fL3GfKd8VYSyegSUwhbOiTpKZHNWcl5YjEdLWDn4BgamqJav7aUBsMMGF3j
+ 2coNFSXtk1Ce1DKDOtO/VOPG8X6DRzXqLoATHlaiEF4kkahXGICz85Y8HWa6ff3ZEG
+ qD+39u33Jy+1OLWyg/hHWzan0x1GO2rv9/gm4MhM0xeVYcBVn7Xg36raKemJl7Kb2w
+ ZMuplX29dkms3PJnBtSSVY8K5ovuN+gT+3WXs9vhZdaFD1o6B+9H5p9MsXUtuJPfNd
+ PluKBLsiPD9iOAKjQpZoT6N05/yYwrwIaCzZfsw1nYqqF1BlLNTLFgxWy0LYFUjmvS
+ rt7ttOcVIxmRw==
+Subject: Re: [PATCH net v2 1/2] ice: fix DPLL registration on boards without
+ the SMA clock mux
+From: netdev-bot+sashiko@kernel.org
+To: poros@redhat.com
+Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ arkadiusz.kubalewski@intel.com, alexander.nowlin@intel.com,
+ intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 21:11:21 +0000
+Message-ID: <179633228142.3146.7257777743538378508@kernel.org>
+In-Reply-To: <20261202211046.3007751-2-poros@redhat.com>
+References: <20261202211046.3007751-2-poros@redhat.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126123114.893916-1-jramaseu@redhat.com>
- <20261126123114.893916-3-jramaseu@redhat.com>
- <e8a1046e-c129-414f-9e90-d165c863c856@intel.com>
-In-Reply-To: <e8a1046e-c129-414f-9e90-d165c863c856@intel.com>
-From: Jakub Ramaseuski <jramaseu@redhat.com>
-Date: Thu, 3 Dec 2026 17:27:32 +0100
-X-Gm-Features: Aa3M54o9KLzHpf9GuWRKQngg_aTsTtxrU5ZKk3cv3h1BsgS2x1OeaYb34PYAaEg
-Message-ID: <CAMxPHxvb=YtHioYN_Gow+sev4NJ-=RaraJ7urBpPkZz3Zx0APw@mail.gmail.com>
-Subject: Re: [PATCH iwl-next 2/3] ice: share default RSS hash profiles between
- PFs
-To: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: anthony.l.nguyen@intel.com, intel-wired-lan@lists.osuosl.org, 
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: mmNmB-8Bzo_E0R9qrhyjIzT3ruxqqir8_KKhKN0TD1k_1796315280
-X-Mimecast-Originator: redhat.com
-Content-Type: multipart/alternative;
-	boundary="0000000000001b65360661bd3e38"
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -162,158 +125,159 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000001b65360661bd3e38
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Fri, Nov 27, 2026 at 2:39=E2=80=AFPM Przemek Kitszel <
-przemyslaw.kitszel@intel.com> wrote:
-> On 11/26/26 1:31 PM, Jakub Ramaseuski wrote:
-> > ...
-> > +      * The NACs of E825C, and devices without a serial number,
->
-> I would not care about devices w/o DNS - those are strictly "pre-prod",
-> and if someone at intel (those should not leave our lab) would have such
-> cards, it will be sufficient to just use only one per machine, or to
-> program DNS number to some other value.
->
-Got it, will drop the DSN part.
-> --
-> For the 2 NAC mode, it bothers me after working with the code around,
-> that it was melted with the "whole device" thing, except its shared
-> or not depending on the topic. Would be great to add one more level of
-> common abstraction. Of course its not easy given there are multiple
-> series in flight that touch the code.
-> (this is not an action item for you, just saying that improvement here
-> would be much welcomed by me personally)
-> > ...
-> >       struct ice_netdev_priv *np =3D netdev_priv(netdev);
-> >       struct ice_vsi *vsi =3D np->vsi;
-> >       struct ice_pf *pf =3D vsi->back;
-> > -     struct ice_rss_hash_cfg cfg;
-> > +     struct ice_rss_hash_cfg cfg =3D {};
-> rct
-Did not notice this, I'll reorder.
-> > ...
-> > + * Return: the adapter of the PF, if its PFs may share profile IDs of
-@blk,
-> > + * NULL otherwise.
-> > + */
-> > +static struct ice_adapter *
-> > +ice_shared_profs_adapter(struct ice_hw *hw, enum ice_block blk)
-> > +{
-> > +     struct ice_pf *pf =3D hw->back;
-> > +
-> > +     if (blk !=3D ICE_BLK_RSS || !pf->adapter ||
-!pf->adapter->rss_prof_share)
-> I guess pf->adapter cannot be null
->
-I assume it could be NULL for a PF in recovery mode.
-> > +             return NULL;
-> > ...
-> > +     u16 i;
->
-> the default type for variable is "int", and loop counters should be
-> declared in the loop header>
-> > +
-> > +     if (symm)
-> > +             return false;> > ...> > +     DEFINE_RAW_FLEX(struct
-ice_aqc_alloc_free_res_elem, buf, elem, 1);
-> > +     u16 res_type, idx;
-> > +     int status;>>in new code please name the variable "err", not
-"status"
-> we ban guard()() in netdev, scoped_guard() is fine
->
-> > +
-> > +     sp =3D share ? ice_find_shared_prof(adapter, es, fvw) : NULL;
-> > ...
-> > +     /* Firmware hands out unused IDs only, an entry for the ID is a
-stale
-> > +      * one, left from before a reset that cleared the IDs of all PFs.
-> > +      */
->
-> should we clear those at reset?
-We do; this is for suspend/resume. Will reword or remove the comment.
->
-> >  +     sp =3D ice_find_shared_prof_id(adapter, *prof_id);
-> > ...
-> >  +     /* without an entry the ID just stays private to the PF */
->
-> too many comments - general rule is to avoid (esp. in the AI era),
-> it's fine to comment about something that is not inferrable from the
-> code, like FW/HW behavior
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Hi, thank you for guidance, I'll try to work in this feedback
-to the v2 (hopefully) this week. As towards the thrashing rule under
-the third patch, I guess I'll follow and resort to sending
-it as whole via iwl-next, so once again thank you for your time!
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
---0000000000001b65360661bd3e38
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+- [Medium] The fix uses ICE_F_SMA_CTRL as proof that the PCA9575 SMA/U.FL
+  expander exists, but that flag and the expander lookup come from…
+- [Low] The patch hides the U.FL wrapper pins on boards without the clock
+  mux (`pin->hidden = !ice_is_feature_supported(pf, ICE_F_SMA_CTRL)` in…
 
-<div dir=3D"ltr">On Fri, Nov 27, 2026 at 2:39=E2=80=AFPM Przemek Kitszel &l=
-t;<a href=3D"mailto:przemyslaw.kitszel@intel.com">przemyslaw.kitszel@intel.=
-com</a>&gt; wrote:<br>&gt; On 11/26/26 1:31 PM, Jakub Ramaseuski wrote:<br>=
-&gt; &gt; ...<br>&gt; &gt; + =C2=A0 =C2=A0 =C2=A0* The NACs of E825C, and d=
-evices without a serial number,<br>&gt;<br>&gt; I would not care about devi=
-ces w/o DNS - those are strictly &quot;pre-prod&quot;,<br>&gt; and if someo=
-ne at intel (those should not leave our lab) would have such<br>&gt; cards,=
- it will be sufficient to just use only one per machine, or to<br>&gt; prog=
-ram DNS number to some other value.<br>&gt;<br>Got it, will drop the DSN pa=
-rt.<br>&gt; --<br>&gt; For the 2 NAC mode, it bothers me after working with=
- the code around,<br>&gt; that it was melted with the &quot;whole device&qu=
-ot; thing, except its shared<br>&gt; or not depending on the topic. Would b=
-e great to add one more level of<br>&gt; common abstraction. Of course its =
-not easy given there are multiple<br>&gt; series in flight that touch the c=
-ode.<br>&gt; (this is not an action item for you, just saying that improvem=
-ent here<br>&gt; would be much welcomed by me personally)<br>&gt; &gt; ...<=
-br>&gt; &gt; =C2=A0 =C2=A0 =C2=A0 struct ice_netdev_priv *np =3D netdev_pri=
-v(netdev);<br>&gt; &gt; =C2=A0 =C2=A0 =C2=A0 struct ice_vsi *vsi =3D np-&gt=
-;vsi;<br>&gt; &gt; =C2=A0 =C2=A0 =C2=A0 struct ice_pf *pf =3D vsi-&gt;back;=
-<br>&gt; &gt; - =C2=A0 =C2=A0 struct ice_rss_hash_cfg cfg;<br>&gt; &gt; + =
-=C2=A0 =C2=A0 struct ice_rss_hash_cfg cfg =3D {};<br>&gt; rct<br>Did not no=
-tice this, I&#39;ll reorder.<br>&gt; &gt; ...<br>&gt; &gt; + * Return: the =
-adapter of the PF, if its PFs may share profile IDs of @blk,<br>&gt; &gt; +=
- * NULL otherwise.<br>&gt; &gt; + */<br>&gt; &gt; +static struct ice_adapte=
-r *<br>&gt; &gt; +ice_shared_profs_adapter(struct ice_hw *hw, enum ice_bloc=
-k blk)<br>&gt; &gt; +{<br>&gt; &gt; + =C2=A0 =C2=A0 struct ice_pf *pf =3D h=
-w-&gt;back;<br>&gt; &gt; +<br>&gt; &gt; + =C2=A0 =C2=A0 if (blk !=3D ICE_BL=
-K_RSS || !pf-&gt;adapter || !pf-&gt;adapter-&gt;rss_prof_share)<br>&gt; I g=
-uess pf-&gt;adapter cannot be null<br>&gt;<br>I assume it could be NULL for=
- a PF in recovery mode.<br>&gt; &gt; + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 return NULL;<br>&gt; &gt; ...<br>&gt; &gt; + =C2=A0 =C2=A0 u16 i;<br=
->&gt;<br>&gt; the default type for variable is &quot;int&quot;, and loop co=
-unters should be<br>&gt; declared in the loop header&gt;<br>&gt; &gt; +<br>=
-&gt; &gt; + =C2=A0 =C2=A0 if (symm)<br>&gt; &gt; + =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 return false;&gt; &gt; ...&gt; &gt; + =C2=A0 =C2=A0 DEFIN=
-E_RAW_FLEX(struct ice_aqc_alloc_free_res_elem, buf, elem, 1);<br>&gt; &gt; =
-+ =C2=A0 =C2=A0 u16 res_type, idx;<br>&gt; &gt; + =C2=A0 =C2=A0 int status;=
-&gt;&gt;in new code please name the variable &quot;err&quot;, not &quot;sta=
-tus&quot;<br>&gt; we ban guard()() in netdev, scoped_guard() is fine<br>&gt=
-;<br>&gt; &gt; +<br>&gt; &gt; + =C2=A0 =C2=A0 sp =3D share ? ice_find_share=
-d_prof(adapter, es, fvw) : NULL;<br>&gt; &gt; ...<br>&gt; &gt; + =C2=A0 =C2=
-=A0 /* Firmware hands out unused IDs only, an entry for the ID is a stale<b=
-r>&gt; &gt; + =C2=A0 =C2=A0 =C2=A0* one, left from before a reset that clea=
-red the IDs of all PFs.<br>&gt; &gt; + =C2=A0 =C2=A0 =C2=A0*/<br>&gt;<br>&g=
-t; should we clear those at reset?<br>We do; this is for suspend/resume. Wi=
-ll reword or remove the comment.<br>&gt;<br>&gt; &gt; =C2=A0+ =C2=A0 =C2=A0=
- sp =3D ice_find_shared_prof_id(adapter, *prof_id);<br>&gt; &gt; ...<br>&gt=
-; &gt; =C2=A0+ =C2=A0 =C2=A0 /* without an entry the ID just stays private =
-to the PF */<br>&gt;<br>&gt; too many comments - general rule is to avoid (=
-esp. in the AI era),<br>&gt; it&#39;s fine to comment about something that =
-is not inferrable from the<br>&gt; code, like FW/HW behavior<br><br>Hi, tha=
-nk you for guidance, I&#39;ll try to work in this feedback<br>to the v2 (ho=
-pefully) this week. As towards the thrashing rule under<br>the third patch,=
- I guess I&#39;ll follow and resort to sending<br>it as whole via iwl-next,=
- so once again thank you for your time!</div>
+--
 
---0000000000001b65360661bd3e38--
+ice: fix DPLL registration on boards without the SMA clock mux
 
+This commit keys the software controlled SMA/U.FL pins on ICE_F_SMA_CTRL.
+Boards that have a CGU but no PCA9575 clock mux then no longer fail DPLL
+registration with -ENXIO. Without the mux, the SMA pins stay fixed inputs
+without DIRECTION_CAN_CHANGE, the U.FL pins are hidden, and the SMA control
+register initialization is skipped.
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
+> index 5148e419f49a0..4410dbd2b231b 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_dpll.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
+
+[ ... ]
+
+> @@ -4889,6 +4899,7 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
+>  		pin->idx = i;
+>  		pin->prop.type = DPLL_PIN_TYPE_EXT;
+>  		pin->prop.capabilities = caps;
+> +		pin->hidden = !ice_is_feature_supported(pf, ICE_F_SMA_CTRL);
+
+[Severity: Low]
+
+Now that the U.FL pins are hidden, can the notification helpers still send
+change notifications for them?
+
+ice_dpll_get_pins() still calls dpll_pin_get() for hidden entries, so
+ufl[i].pin is non-NULL. ice_dpll_register_pins() skips them, though:
+
+    if (!pins[i].hidden) {
+        ret = dpll_pin_register(dpll, pins[i].pin, ops, &pins[i]);
+
+ice_dpll_sw_pin_notify_peer() checks only the pointer. On a board without
+the mux, every SMA state or direction set then notifies the unregistered
+U.FL peer:
+
+    if (peer->pin)
+        __dpll_pin_change_ntf(peer->pin);
+
+ice_dpll_pin_ntf() has the same problem. ufl[1].input is the same CGU input
+that backs SMA2:
+
+    if (dplls->ufl[i].pin && dplls->ufl[i].input &&
+        dplls->ufl[i].input->pin == pin)
+        dpll_pin_change_ntf(dplls->ufl[i].pin);
+
+So every active input or phase offset change on that CGU input also
+notifies U.FL2.
+
+The kernel-doc of ice_dpll_pin_ntf() says it notifies "any registered
+SMA/U.FL pin". __dpll_pin_change_ntf() documents its argument as a
+"registered pin pointer".
+
+For the unregistered pin, dpll_pin_notify(DPLL_PIN_CHANGED) still runs.
+dpll_pin_event_send() returns -ENODEV, so no netlink message goes out and
+nothing is visible today.
+
+Should both helpers also check !hidden, as the register and unregister
+helpers already do?
+
+ice_dpll_pin_ntf() already notifies the hidden CGU inputs behind the SMA
+wrappers, so part of this predates the patch. The U.FL case is new,
+though, and the next patch in the series does not change these helpers.
+
+>  		pin->pf = pf;
+>  		pin->prop.board_label = ice_dpll_sw_pin_ufl[i];
+>  		if (i == ICE_DPLL_PIN_SW_1_IDX) {
+> @@ -4918,6 +4929,9 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
+>  		ice_dpll_phase_range_set(&pin->prop.phase_range, phase_adj_max);
+>  	}
+>  
+> +	if (!ice_is_feature_supported(pf, ICE_F_SMA_CTRL))
+> +		return 0;
+> +
+>  	/* Initialize the SMA control register to a known-good default state.
+>  	 * Without this write the PCA9575 GPIO expander retains its power-on
+>  	 * default (all outputs high) which makes all SW pins appear inactive.
+
+[Severity: Medium]
+
+Does ICE_F_SMA_CTRL guarantee that ice_read_sma_ctrl() will find the
+PCA9575 expander here?
+
+ice_init_feature_support() sets the flag from a CLK_MUX node check. It does
+this for all six E810 device IDs, including the BACKPLANE and XXV variants:
+
+    if (ice_is_clock_mux_in_netlist(&pf->hw))
+        ice_set_feature_support(pf, ICE_F_SMA_CTRL);
+
+ice_get_pca9575_handle() looks up a different node: GPIO_CTRL at an index
+that depends on the device ID. It checks for the PCA9575 part number and
+rejects any other device ID outright:
+
+    if (hw->device_id == ICE_DEV_ID_E810C_SFP)
+        idx = SW_PCA9575_SFP_TOPO_IDX;
+    else if (hw->device_id == ICE_DEV_ID_E810C_QSFP)
+        idx = SW_PCA9575_QSFP_TOPO_IDX;
+    else
+        return -ENXIO;
+
+The netlist could report a clock mux while the expander is missing, is not
+a PCA9575, or sits at another index. The device could also be a
+BACKPLANE/XXV variant with a CGU. In any of those cases, wouldn't the
+-ENXIO still propagate up this chain?
+
+ice_dpll_init_info()
+  ice_dpll_init_pins_info(pf, ICE_DPLL_PIN_TYPE_SOFTWARE)
+    ice_dpll_init_info_sw_pins()
+      ice_read_sma_ctrl()
+        ice_get_pca9575_handle() -> -ENXIO
+
+That would abort the whole DPLL registration with "DPLLs init failure
+err:-6" again.
+
+This is still true at the end of the series. The follow-up commit "ice:
+skip the SW pin description on boards with generic DPLL pins" still sends
+generic boards to init_sma_ctrl. A BACKPLANE/XXV board has no static CGU
+pin table, so it takes that path. If ICE_F_SMA_CTRL is set, it hits the
+same read.
+
+There is some history here. The original SMA support in commit
+325b2064d00a ("ice: Implement support for SMA and U.FL on E810-T") cleared
+ICE_F_SMA_CTRL when !ice_is_pca9575_present(). ice_ptp_setup_sma_pins_e810t()
+also treated SMA read failures as non-fatal.
+
+Could -ENXIO from the expander lookup be treated as "no mux"? Another option
+is to probe the expander once when the feature flag is set. Either would
+avoid relying on the firmware always reporting both nodes together.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202211046.3007751-1-poros%40redhat.com
