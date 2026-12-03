@@ -1,149 +1,144 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E740606A333
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 21:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB23D606A682
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 21:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=3NH6PC9Q;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eD7XA9+b
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=h42VyppZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0JperFr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 40995864DA;
-	Thu,  3 Dec 2026 21:16:33 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kG1Y8030Vj_v; Thu,  3 Dec 2026 21:16:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 64096864E3
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796332592;
-	b=NHoYAiIyIXURs/9OU8c4Ki6p0aBSxn3wYwPYRS/9Z6y3gxD2qRJpzeZWja6NYUqt5KDq
-	 iYyQnF6INvmekyD7WEEObCHqQ6Uo2taiTSuSamldWBjnEP5Oa/1jaseVzZI2Q6VRe/nH+
-	 irUerujKnFNcnyUF+Kap8lYBuoLicEPQlyqIAYIbBcujKj5LIgTbEJOy9JhkUYjFN+N/C
-	 yI+IRCOPStm3S+XPabUJatpKeN9K7ba6tgXhTuUzPxvI0K3rpnQjZN0tzlNF6/Lz0DBGQ
-	 5sl1fi03acBTL9Arl473fXuZwbwYPEWr/pe4hG+lXOIJ4cl+msNQJHhFY4b2j9Mxghg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796332592;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
-	b=fVtejyJstjhzQPYihVncgtldKzXIo1OiSYYQWrJUoj+AoSfSLD7tbGVa1lb++yUbGhXq
-	 eCMRSuWwpzz1cNiMZfrOKtlEjbfNkZkiFNHVaN8vexhwft6jJOSd2nx8qN5QJw90FOURB
-	 SgOqsigTpR4Tf3x3uUW2qba0PPQzYWIu4i7pxuqwFRlQtWMKSgqIitjbAYPreOyPClqDu
-	 wkONxwgqHrHjg1Eagg3nJnp681fP1XJpdLek6FvmKI7GhMqQrp0B9fegsYyc/H4SMawfG
-	 NFShRReA7NvTEul8dn2jKxeBzCWfU15sIkfii6e9IRBvefBDNS3yCMPr3mzT/TJyOlA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796332592;
-	bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=3NH6PC9QNMvXrdyoSx8VkCUimaTEIlt3RYtgMSolKzwIU+FT1APXIi2xicAjaMkCY
-	 6QjftX8Y+0Qg+PCWDgZiVHrtCcvshiz6rMiB42uaZQOFvIPhAGJ31A2D8Wha4ONcAM
-	 f2xOkc8Kb0DxImZMwS0er4smDDD8gPagaiqPcNQ8/iikPNzYK7XchQzpxlist7k799
-	 mTorz4fMr29+jSPhC6oRka3hTpjz8sM/HXTCAgY3Kjwy3+yjGaY57S8dASN3YGCKHc
-	 onqM6Nr3rFGuyawKx+MKXAgVpWYpZ77yDGxtYPtiDMeP9Uq+1D1YIyu65WOA+uJ7m6
-	 t5x2Eo8szMEPQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 64096864E3;
-	Thu,  3 Dec 2026 21:16:32 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id A553B932
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:16:30 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 9522D6170B
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:16:30 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 84DC760E43;
+	Thu,  3 Dec 2026 21:54:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AUO9fNRpwy_U for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 21:16:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 78F83616FB
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42d"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42d; helo=mail-wr1-x42d.google.com;
- envelope-from=emmaonana18@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=eD7XA9+b
-Received: from mail-wr1-x42d.google.com (mail-wr1-x42d.google.com
- [IPv6:2a00:1450:4864:20::42d])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 78F83616FB
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:16:28 +0000 (UTC)
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-4a3ac4ac65bso28915f8f.2
- for <intel-wired-lan@lists.osuosl.org>; Thu, 03 Dec 2026 13:16:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796332587; x=1796937387; darn=lists.osuosl.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
- b=eD7XA9+b1VKx+aAglUguMaHUfHTLhM+AfB/EisgH0SvfldABbyhIwdxokC/sWOdu39
- A89CUGSbVYNKKg4F1VvqMEAk4xckrkE2vOTZ97t+AxqI9cvLOY0JWXq2mNFI/CNHG7yy
- I2sBJB64sxgkF1lYEqrdV5VCRNkSpv3dLvL2g8xBqhlBxn1kUSwcU3XMuyI47VCeHZ6g
- ZQCCIHXRjvU0KARGyCnrK2CJgaNri1IZxE7C5tAjFls9tqg0i7Q8mIvTwFRmqji1WbQZ
- zZfkgM1udT9L0Nsr0xudvdUWf0TpCGEmc5/aCOusWiipmjeDd/TsSpbXL7sdvlho9lhB
- cZDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796332587; x=1796937387;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
- b=ZdDt9yRoDDAE6g4n7wIYoxp0oKE+80HlkuvcD1YAhnXYZaad0c5Syq4p6dZWJz0PAy
- rsmLr5m4XPHUZ6O2kmblg8x7Vm8swCe6HrzsCrXsbXnib36ulwoVzaZCDTWsHgB6keUi
- Z8Wni0xYVxo80RMveWuuMdFFuUu5lDJVZEaUtlM8rNp+QN1dfmn01d/KVC40Bh8enB08
- TSPBaT/ILlhLQNazDF6wZw4TJtrvGwlT1PyFoGUlhbKdpUKbk1cbNOAgLt9yIlDSNpV9
- lmwZfUZF/yAv5+PTrRmbfL+0qU5j0ASIRbgGn/LvA/SjonEqkFar+hK4V7aoQneFrVAb
- vp6w==
-X-Forwarded-Encrypted: i=1;
- AL+hErEv28pWSKnVeZPlqXTo21WXLyNdTEO2hMI7fV0/JozY1il8K6q+bJ0NEc/kLoZ2zRRKkwonyvd3SOrjWeanijk=@lists.osuosl.org
-X-Gm-Message-State: APuU4Z9JSwMFeX5fay/966n8HLJg9o/LbB/HCuVqIQ1/Rd5Xdbw1I61k
- jIw3205/94NTKKF6NwRPwGl3IgJ8CgwA7cy4/619JbV+OQwt4spZSoXr
-X-Gm-Gg: AZFdTZct9yqo5VXpOuxWjzhR0rDtFIpGM0vdUNac7DbKoyAM7yY1cWUb8EiLXbE5Gbi
- QqTqbq3nxJdZiz9wm9dv9loWpTaNyUffPfQz6lF+Kt8HtLC4yNjzxfCRjmuoY1IiaMg9pRdN59t
- NcY7kL0x/HhdW17UtaVImJ087RkkWLB4MkFaSTui9G2zw+Htoy1C8WXjjArk16cLEy7bYBmzH8M
- 6oScS8H5/8JJFWVqL2CnmXSyM6/Mbq9RPbo3VnwWTixLnNvYPNvBvxRrXAgY0YU1kPf0X2dipfR
- aMfnKPT8oVw9zC6OF7CrI1jj8VAeD4N20wJ6uEZ69CfNu4869b+wsA9WcI3lnISpTkoyNDRLTwI
- 69tfQdUK9SBFdqbVQlEoBlucTP/BAVRChMl+ttY2UE2hBnoHlm/sRIQuZdE5ZsrKu2j+Izse3vY
- xZCggbxIXJsWuq0pc3fC45bZZIp6b+JXpzkTx1lCBI+xaiAXOHotdFcHWp4a3geqqQ7jigTIIcm
- e041QU5uGWMSeMBjF9kzBspzG+mo6ExbanpusjAiuj5c0PO21DiiznNdgtTd2a9MoZOy2pmJbMR
- ybrO6pk46TTUkKSiFPz9ua2HWJcjMXDeyhcpwFMqGueYTUKcDNmpq8IV36I21lQIMJEXNnlAAA=
- =
-X-Received: by 2002:a05:6000:460c:b0:48d:f1b3:7e82 with SMTP id
- ffacd0b85a97d-4d1dcfd4ebcmr306878f8f.0.1796332587004; 
- Thu, 03 Dec 2026 13:16:27 -0800 (PST)
-Received: from Nuel20.localdomain ([105.112.213.213])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1724ace7csm1302412f8f.14.2026.12.03.13.16.23
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 13:16:26 -0800 (PST)
-From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-To: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- mchehab@kernel.org, aleksander.lobakin@intel.com,
- aleksandr.loktionov@intel.com, tudor.ambarus@linaro.org,
- bvanassche@acm.org, takano32@gmail.com,
- Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Subject: [PATCH v4] docs: kdoc: fix struct_group_tagged() parsing regression
-Date: Thu,  3 Dec 2026 22:16:16 +0100
-Message-ID: <20261203211616.10272-1-emmaonana18@gmail.com>
-X-Mailer: git-send-email 2.43.0
+ id ca6cLIKS3Be9; Thu,  3 Dec 2026 21:54:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 61E8E616FE
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796334858;
+	b=OzC8Hl7ofNROkXYohGv0MxFBaTAcbmqPoItYKAcBszod5x2V02Arlsaozyjw55Vryl5K
+	 NaiIy2jNDcJ8XDoXgpJ4peCMkmGqhbfblkowo2rAZEu0Z6S8p7zvogELvWVJT29RCv3+l
+	 aHziAbH1/i77AR1nMQMdnZ8VlxIrszGCcj7z05NQgdxTjm/5TJULRtcB+Ed6igNbWY1Da
+	 SgIX0LCEleN2XUuo3PunDEw5+CDo40j4Q8v4vTCKzo8JcF0+BM62Te7HfadUIZZIhvy5L
+	 AajU9kSmXXMQ2c/htcssU7tB+XNIaEBDgmOmdAgTf7cVCsqho0DLAMDQDwUK6EOBP/A==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796334858;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Content-Transfer-Encoding:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=c7LGYVOe2unTS/zi2cdFJkzTgfZjCcvSt/aoF0o+OZw=;
+	b=nGue2yUbdvcrw5qj+a5yILQkIn4ZRL0qO0pSl2r7s7pWhKiqVqvQAOBP9tWhZyJdWA1d
+	 KEV3iL6T5op4lIpcYCPJs3vPYGYGKagJK3BRkcrcPvbQqd09e69IeJ+ITJoIEMvpe2aNo
+	 rySJqn19eNolSIeBi3dsQ87P+fihb4YQCXIGV2qa1w9/x4uwMmZ1elTLHL9jjuw1TcZzM
+	 EMR7jY0AeT1qPelWvrvIJvHjb9j287pcwkuz/uvF5rcvUorZ8cl8qKAw2x6o6pMXc5upK
+	 jKuv0JLlxMHe0fHHX5LQg+LQUZFNg/1T9jJYi4OgtOTQdemjXdpzvxsjvU+axUbxfHQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1796334858;
+	bh=c7LGYVOe2unTS/zi2cdFJkzTgfZjCcvSt/aoF0o+OZw=;
+	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:From;
+	b=h42VyppZMt9P4k4uq/kJT7+tf6Sduzi77VBUW0uFeEFUMynWxJLUiWVbjQc5Z90gZ
+	 s/UEGHDpy7je5u18r90LPeN3syUQhK+AH6FTKv4lqwKw276iIqkcqjZwcHW/6nAS/w
+	 q/JOwh73Xt5KQTzIebqBkjMF5pft8mnI9fCUDUODWc4h0mYSDt34RY0k27MTMYidd4
+	 IZ0nNMgiLQ8f+BjMiACTnGkzwpY5bycoV9qV81lQytRSH7JHyhocmkgew67Ympf4Mn
+	 YfBGLKfdG3KrncLfOhJ5Z6kalZYic1FmcmBP9kN6MMzXMXOxD2zsRFTp+QOdvzwtnh
+	 5OheUnCrvHV4g==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 61E8E616FE;
+	Thu,  3 Dec 2026 21:54:18 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 71D87E0
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:54:16 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 57B718602A
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:54:16 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0uhuaRLX15UZ for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 21:54:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 18D0884726
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org;
+ envelope-from=devnull+choiniere.vincent.hydroquebec.com@kernel.org;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=c0JperFr
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 18D0884726
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 21:54:14 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 1EC714364B;
+ Thu,  3 Dec 2026 21:54:14 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 0D94D1F000CE;
+ Thu,  3 Dec 2026 21:54:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796334854;
+ bh=c7LGYVOe2unTS/zi2cdFJkzTgfZjCcvSt/aoF0o+OZw=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=c0JperFrHwNHGZPIqdBbkylHrOIeGkM4UZFz2bsUokxmpVJWDietdEyR2tLHD1tQT
+ 2ZRcvVdAgntRdKNnRzgkbfIy4bkdqcydbf6vkumOk53Ahhtn35xSiHk0eYRhbByiuy
+ pqMEVZzbcuE7eXajk2n7tOQWBVvZ0ASk5eeolad5AMsMMag3O95w90UpZcQ7ak/dxl
+ iGDhpay++vuKsIuScQJ5L1/WBaRyWnFRYrOQ+zKLPy0F4oKKzLumkMgTOIvAUbAZGl
+ 697xEuNordblz4P7V+pllHZlNSeQWDRTfD219s61Efzw/ufN7oqTeMa7mYwN6lmdN8
+ oA7LHxG2j4mDQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 619AA4FB25;
+ Thu,  3 Dec 2026 21:54:11 +0000 (UTC)
+From: Vincent Choiniere via B4 Relay
+ <devnull+choiniere.vincent.hydroquebec.com@kernel.org>
+Date: Thu, 03 Dec 2026 16:54:11 -0500
+Subject: [PATCH net v5] ice: fix Tx hang dump using stale tx_buf[0].skb
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-ice-tx-hang-dump-v5-v5-1-4a8c5e9257fa@hydroquebec.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQ6DIBBEf8XsuZsoCof+StMDLGvdJqUG0JAY/
+ 71gj/Nm5h2QOAonuHcHRN4lyTfUoG8d0GLDi1F8zaB6ZQbVjyjEmAu2Dv32WXHXaIiU02biYfZ
+ Qn2vkWcplfUDgDM8/TJt7M+XmazNnE6OLNtDSUC6XtPrcBOf5A8crUBmbAAAA
+X-Change-ID: 20261203-ice-tx-hang-dump-v5-6cc2b564e1fd
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ Simon Horman <horms@kernel.org>, Matt Fleming <mfleming@cloudflare.com>, 
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>, stable@vger.kernel.org, 
+ Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796334851; l=11209;
+ i=choiniere.vincent@hydroquebec.com; s=20261016;
+ h=from:subject:message-id;
+ bh=3qHV2vvySZYdiWMGGCNRWFV5Ie8OOgTpGyC1MW2wVc0=;
+ b=KQSVsilxAaE0tx1vdYWIEyAQ6+nNXCbt5tCaqBi+mRzYDHEOkq6wwQk07kTtZAPJ/mBPIPjQq
+ Dn9vULQzMfoBAaFK4OZYgppcM71e6dp40d03fzsJJr3Dfo+OFFw25PF
+X-Developer-Key: i=choiniere.vincent@hydroquebec.com; a=ed25519;
+ pk=MctQE067DucsZOaNqb+sjY7aQ+urhztuURanagEW3+8=
+X-Endpoint-Received: by B4 Relay for
+ choiniere.vincent@hydroquebec.com/20261016 with auth_id=1210
+X-Original-From: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -154,115 +149,295 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+Reply-To: choiniere.vincent@hydroquebec.com
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kernel-doc reports struct_group_tagged() members as excess because
-the macro transformation rewrites it to an anonymous struct and drops their
-member names.
+From: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
 
-Keep the tag and member name when transforming struct_group_tagged(). The
-nested members are then recorded as names such as fast.order; accept the
-existing unqualified @order documentation tag during validation.
+ice_tx_hang_reporter_dump() always reads tx_ring->tx_buf[0].skb,
+regardless of next_to_clean. The Tx cleanup path frees the skb and
+marks the buffer empty without clearing the skb pointer, so slot 0 can
+hold a stale pointer. A NULL check alone does not cover this, and
+devlink_fmsg_dump_skb() can fault on the freed skb.
 
-Add a regression test based on struct page_pool_params.
+Using tx_buf[next_to_clean] alone does not fix the lifetime issues.
+The dump runs from the service task without synchronization with Tx
+cleanup or ring replacement:
 
-Reported-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
-Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
-Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+- ice_clean_tx_irq() can free the skb at next_to_clean while the
+  report is being prepared. It calls napi_consume_skb() before
+  marking the buffer empty.
+- The ring saved by ice_tx_timeout() can be replaced or freed before
+  the service task runs. ethtool -G replaces the ring contents and
+  frees tx_buf and desc, while ethtool -L can free whole rings.
+
+Record the queue index, next_to_clean and next_to_use at timeout time.
+Before reporting, take RTNL and check that the timeout was on the PF
+VSI, that the VSI is up and that the timed-out queue still maps to the
+saved ring. A freed ring can be reused for another queue, so a pointer
+match alone is not enough. Copy the descriptors and IRQ name while the
+ring storage is protected against replacement. If the check fails or
+the copy cannot be made, report only the values recorded at timeout
+time.
+
+As before this patch, a successful snapshot shows the ring when the
+report is generated. A reset of the same queue after the timeout, for
+example by ethtool -G or an MTU change, is not detected.
+
+Tx cleanup can still run while the ring state is copied, so do not
+dereference the skb. Retain only its pointer value in the dump and
+remove the skb contents.
+
+Release RTNL before calling devlink_health_report(), which takes the
+devlink instance lock. Build the dump from the copied data and free
+the descriptor copy after reporting.
+
+This leaves devlink_fmsg_dump_skb() without users; its removal is left
+to a net-next follow-up.
+
+Observed on an E810 PF passed through to a KVM guest with Ubuntu
+kernel 7.0.0-14 (PREEMPT_RT and a local scheduler patch): a delayed
+queue IRQ led to a Tx timeout and a page fault in
+devlink_fmsg_dump_skb():
+
+ BUG: unable to handle page fault for address: 0000000004cd0c11
+ Workqueue: ice ice_service_task [ice]
+ RIP: devlink_fmsg_dump_skb+0x2d8/0x5d0
+ Call Trace:
+  ice_tx_hang_reporter_dump+0x1ce/0x210 [ice]
+  devlink_health_do_dump+0xcc/0x190
+  devlink_health_report+0x1d7/0x260
+  ice_report_tx_hang+0x7d/0xa0 [ice]
+
+Fixes: 2a82874a3b7b ("ice: add Tx hang devlink health reporter")
+Link: https://lore.kernel.org/all/20260327072332.130320-1-aleksandr.loktionov@intel.com/
+Cc: stable@vger.kernel.org
+Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Tested-by: Matt Fleming <mfleming@cloudflare.com>
+Signed-off-by: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
 ---
-v4:
-  - Rebase onto docs-next; drop the Assisted-by tag.
-v3: https://lore.kernel.org/all/20261129114700.12614-1-emmaonana18@gmail.com/
-  - Previous posting.
- tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
- tools/lib/python/kdoc/xforms_lists.py |  2 +-
- tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
- 3 files changed, 41 insertions(+), 2 deletions(-)
+Tony, as requested in the v4 thread, this is sent directly to netdev.
+Simon's suggestion is taken: return early when next_to_clean is out of
+range, before the descriptor copy is allocated.
 
-diff --git a/tools/lib/python/kdoc/kdoc_parser.py b/tools/lib/python/kdoc/kdoc_parser.py
-index ef5879b05308b..4bc36fba5fa8a 100644
---- a/tools/lib/python/kdoc/kdoc_parser.py
-+++ b/tools/lib/python/kdoc/kdoc_parser.py
-@@ -637,7 +637,9 @@ class KernelDoc:
-                 continue
-             if param_name.startswith("{unnamed_"):
-                 continue
--            if param_name in self.entry.parameterlist:
-+            if param_name in self.entry.parameterlist or \
-+               any(actual.endswith('.' + param_name)
-+                   for actual in self.entry.parameterlist):
-                 continue
+Testing: checkpatch --strict clean; ice builds W=1 C=2 without warnings.
+Also tested on an E810 PF passed through to a KVM guest, on a net kernel
+(7.4.0-rc4, KASAN and lockdep enabled, threaded IRQs) with delays
+injected before the snapshot and before the dump. A Tx timeout was
+forced and ethtool -G was run during each delay: the dump was produced
+with no KASAN, lockdep or BUG report. Not covered: PREEMPT_RT and the
+ethtool -L case.
+
+Changes in v5:
+- Return early when ntc >= tx_ring->count, before kvmalloc(); drop the
+  else/kvfree (suggested by Simon Horman).
+- Rebase on net (90ae4042bd9).
+- Collect Acked-by from Tony and Tested-by from Matt Fleming.
+- Link to v4: https://lore.kernel.org/netdev/20261112-ice-tx-hang-dump-v4-1-9125f687669b@hydroquebec.com/
+---
+ drivers/net/ethernet/intel/ice/devlink/health.c | 114 +++++++++++++++++++++---
+ drivers/net/ethernet/intel/ice/devlink/health.h |   6 ++
+ 2 files changed, 106 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/ice/devlink/health.c b/drivers/net/ethernet/intel/ice/devlink/health.c
+index 8e9a8a8178d..74c83ecf1ce 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/health.c
++++ b/drivers/net/ethernet/intel/ice/devlink/health.c
+@@ -382,7 +382,13 @@ struct ice_tx_hang_event {
+ 	u16 queue;
+ 	u16 next_to_clean;
+ 	u16 next_to_use;
+-	struct ice_tx_ring *tx_ring;
++	/* the fields below are only valid if @desc is set */
++	char irq_name[ICE_INT_NAME_STR_LEN];
++	void *desc_ptr;
++	dma_addr_t dma;
++	void *desc;
++	u32 desc_size;
++	void *skb_ptr;	/* pointer value only, never dereferenced */
+ };
  
-             hint = self.get_suggestions_hint(param_name, self.entry.parameterlist)
-diff --git a/tools/lib/python/kdoc/xforms_lists.py b/tools/lib/python/kdoc/xforms_lists.py
-index fa380055191c5..52415ef211538 100644
---- a/tools/lib/python/kdoc/xforms_lists.py
-+++ b/tools/lib/python/kdoc/xforms_lists.py
-@@ -62,7 +62,7 @@ class CTransforms:
-         #
-         (CMatch("struct_group"), r"struct { \2+ };"),
-         (CMatch("struct_group_attr"), r"struct { \3+ };"),
--        (CMatch("struct_group_tagged"), r"struct { \3+ };"),
-+        (CMatch("struct_group_tagged"), r"struct \1 { \3+ } \2;"),
-         (CMatch("__struct_group"), r"struct { \4+ };"),
-         (CMatch("context_lock_struct"), r"struct \1"),
-     ]
-diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
-index 709455a4b39c7..21462a1c391b6 100755
---- a/tools/unittests/test_kdoc_parser.py
-+++ b/tools/unittests/test_kdoc_parser.py
-@@ -567,6 +567,43 @@ class TestContextLockStruct(GenerateKdocItem):
-         self.assertEqual(entries[0].name, "debugfs_cancellation")
-         self.assertEqual(entries[0].warnings, [])
+ static int ice_tx_hang_reporter_dump(struct devlink_health_reporter *reporter,
+@@ -390,12 +396,10 @@ static int ice_tx_hang_reporter_dump(struct devlink_health_reporter *reporter,
+ 				     struct netlink_ext_ack *extack)
+ {
+ 	struct ice_tx_hang_event *event = priv_ctx;
+-	struct sk_buff *skb;
  
+ 	if (!event)
+ 		return 0;
+ 
+-	skb = event->tx_ring->tx_buf->skb;
+ 	devlink_fmsg_obj_nest_start(fmsg);
+ 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, head);
+ 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, intr);
+@@ -403,13 +407,14 @@ static int ice_tx_hang_reporter_dump(struct devlink_health_reporter *reporter,
+ 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, queue);
+ 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, next_to_clean);
+ 	ICE_DEVLINK_FMSG_PUT_FIELD(fmsg, event, next_to_use);
+-	devlink_fmsg_put(fmsg, "irq-mapping", event->tx_ring->q_vector->name);
+-	ice_fmsg_put_ptr(fmsg, "desc-ptr", event->tx_ring->desc);
+-	ice_fmsg_put_ptr(fmsg, "dma-ptr", (void *)(long)event->tx_ring->dma);
+-	ice_fmsg_put_ptr(fmsg, "skb-ptr", skb);
+-	devlink_fmsg_binary_pair_put(fmsg, "desc", event->tx_ring->desc,
+-				     event->tx_ring->count * sizeof(struct ice_tx_desc));
+-	devlink_fmsg_dump_skb(fmsg, skb);
++	if (event->desc) {
++		devlink_fmsg_put(fmsg, "irq-mapping", event->irq_name);
++		ice_fmsg_put_ptr(fmsg, "desc-ptr", event->desc_ptr);
++		ice_fmsg_put_ptr(fmsg, "dma-ptr", (void *)(long)event->dma);
++		ice_fmsg_put_ptr(fmsg, "skb-ptr", event->skb_ptr);
++		devlink_fmsg_binary_pair_put(fmsg, "desc", event->desc,
++					     event->desc_size);
++	}
+ 	devlink_fmsg_obj_nest_end(fmsg);
+ 
+ 	return 0;
+@@ -424,6 +429,76 @@ void ice_prep_tx_hang_report(struct ice_pf *pf, struct ice_tx_ring *tx_ring,
+ 	buf->vsi_num = vsi_num;
+ 	buf->head = head;
+ 	buf->intr = intr;
++	buf->queue = tx_ring->q_index;
++	buf->next_to_clean = tx_ring->next_to_clean;
++	buf->next_to_use = tx_ring->next_to_use;
++}
 +
-+class TestStructGroupTagged(GenerateKdocItem):
-+    def test_nested_struct_group_tagged_members(self):
-+        source = """
-+            /**
-+             * struct page_pool_params - page pool parameters
-+             * @fast: Fast path parameters.
-+             * @order: Order of pages.
-+             * @pool_size: Number of pages.
-+             * @slow: Slow path parameters.
-+             * @netdev: Net device pointer.
-+             * @queue_idx: Queue index.
-+             * @flags: Flags.
-+             */
-+            struct page_pool_params {
-+                struct_group_tagged(page_pool_params_fast, fast,
-+                                    unsigned int order;
-+                                    unsigned int pool_size;
-+                );
-+                struct_group_tagged(page_pool_params_slow, slow,
-+                                    struct net_device *netdev;
-+                                    unsigned int queue_idx;
-+                                    unsigned int flags;
-+                );
-+            };
-+        """
++/**
++ * ice_tx_hang_snapshot - copy the timed-out queue's ring at report time
++ * @pf: PF on which the Tx hang was detected
++ * @tx_ring: ring saved by ice_tx_timeout(), possibly stale
++ * @ev: event to fill in
++ *
++ * The saved ring may have been freed or replaced since the timeout (e.g. by
++ * ethtool -G or -L), and a freed ring may be reused for another queue. Use it
++ * only if the timeout was on the PF VSI, that VSI is up and the timed-out
++ * queue still maps to it. Those paths, and the reset paths, replace or free
++ * the rings under RTNL or from the service task itself, so with RTNL held the
++ * accesses below are to live memory for them. The ring may still have been
++ * reset in place since the timeout (e.g. by ethtool -G or an MTU change); as
++ * before, its state is read when the report is generated. Driver removal and
++ * devlink reload tear the VSIs down before the service task is stopped and are
++ * not covered here. ice_clean_tx_irq() may still run and free the skb at
++ * next_to_clean at any time, so only the pointer value is recorded and the skb
++ * itself is never dereferenced.
++ */
++static void ice_tx_hang_snapshot(struct ice_pf *pf, struct ice_tx_ring *tx_ring,
++				 struct ice_tx_hang_event *ev)
++{
++	struct ice_vsi *vsi = ice_get_main_vsi(pf);
++	struct ice_q_vector *q_vector;
++	struct ice_tx_buf *tx_buf;
++	u16 ntc, ntu;
++	void *desc;
++	u32 size;
 +
-+        kernel_doc = KernelDoc(self.config, "test.c", self.xforms)
-+        patcher = patch('builtins.open', new_callable=mock_open,
-+                        read_data=dedent(source))
-+        with patcher:
-+            _, entries = kernel_doc.parse_kdoc()
++	ASSERT_RTNL();
 +
-+        self.assertEqual(len(entries), 1)
-+        self.assertEqual(entries[0].warnings, [])
++	if (!tx_ring || !vsi || !vsi->tx_rings ||
++	    test_bit(ICE_VSI_DOWN, vsi->state))
++		return;
 +
++	if (ev->vsi_num != vsi->vsi_num || ev->queue >= vsi->num_txq ||
++	    vsi->tx_rings[ev->queue] != tx_ring)
++		return;
 +
- class TestUnusedWarnings(GenerateKdocItem):
-     """
-     Test that the parser itself only emits warnings of discarded entries.
--- 
-2.43.0
++	q_vector = tx_ring->q_vector;
++	if (!q_vector || !tx_ring->desc || !tx_ring->tx_buf || !tx_ring->count)
++		return;
++
++	ntc = READ_ONCE(tx_ring->next_to_clean);
++	ntu = READ_ONCE(tx_ring->next_to_use);
++	if (ntc >= tx_ring->count)
++		return;
++
++	size = tx_ring->count * sizeof(struct ice_tx_desc);
++	desc = kvmalloc(size, GFP_KERNEL);
++	if (!desc)
++		return;
++
++	tx_buf = &tx_ring->tx_buf[ntc];
++	if (tx_buf->type == ICE_TX_BUF_SKB)
++		ev->skb_ptr = READ_ONCE(tx_buf->skb);
++
++	memcpy(desc, tx_ring->desc, size);
++	ev->next_to_clean = ntc;
++	ev->next_to_use = ntu;
++	strscpy(ev->irq_name, q_vector->name);
++	ev->desc_ptr = tx_ring->desc;
++	ev->dma = tx_ring->dma;
++	ev->desc_size = size;
++	ev->desc = desc;
+ }
+ 
+ void ice_report_tx_hang(struct ice_pf *pf)
+@@ -435,13 +510,24 @@ void ice_report_tx_hang(struct ice_pf *pf)
+ 		.head = buf->head,
+ 		.intr = buf->intr,
+ 		.vsi_num = buf->vsi_num,
+-		.queue = tx_ring->q_index,
+-		.next_to_clean = tx_ring->next_to_clean,
+-		.next_to_use = tx_ring->next_to_use,
+-		.tx_ring = tx_ring,
++		.queue = buf->queue,
++		.next_to_clean = buf->next_to_clean,
++		.next_to_use = buf->next_to_use,
+ 	};
+ 
++	if (!pf->health_reporters.tx_hang)
++		return;
++
++	rtnl_lock();
++	ice_tx_hang_snapshot(pf, tx_ring, &ev);
++	rtnl_unlock();
++
++	/* devlink_health_report() takes the devlink instance lock, which nests
++	 * outside RTNL, so only report once RTNL has been released.
++	 */
+ 	ice_devlink_health_report(pf->health_reporters.tx_hang, "Tx hang", &ev);
++
++	kvfree(ev.desc);
+ }
+ 
+ static struct devlink_health_reporter *
+diff --git a/drivers/net/ethernet/intel/ice/devlink/health.h b/drivers/net/ethernet/intel/ice/devlink/health.h
+index 5edfc4d2adc..508e4115db4 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/health.h
++++ b/drivers/net/ethernet/intel/ice/devlink/health.h
+@@ -37,6 +37,9 @@ enum ice_mdd_src {
+  * @head: descriptor head
+  * @intr: interrupt register value
+  * @vsi_num: VSI owning the queue that the hang occurred on
++ * @queue: index of the queue that the hang occurred on
++ * @next_to_clean: next_to_clean of the ring when the hang was detected
++ * @next_to_use: next_to_use of the ring when the hang was detected
+  * @fw_status: buffer for last received FW Status event
+  * @port_status: buffer for last received Port Status event
+  */
+@@ -50,6 +53,9 @@ struct ice_health {
+ 		u32 head;
+ 		u32 intr;
+ 		u16 vsi_num;
++		u16 queue;
++		u16 next_to_clean;
++		u16 next_to_use;
+ 	);
+ 	struct ice_aqc_health_status_elem fw_status;
+ 	struct ice_aqc_health_status_elem port_status;
+
+---
+base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
+change-id: 20261203-ice-tx-hang-dump-v5-6cc2b564e1fd
+
+Best regards,
+--  
+Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+
 
