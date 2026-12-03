@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E13606A33E
-	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 08:01:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9989A606A33B
+	for <intel-wired-lan@archiver.kernel.org>; Thu,  3 Dec 2026 08:02:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=wQtI3PK8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2lyKwJu
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=U9MJwj8E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fb9d6EPC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id CB964409EF;
-	Thu,  3 Dec 2026 08:01:59 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7165386255;
+	Thu,  3 Dec 2026 08:02:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4v_Kw5KjIcxb; Thu,  3 Dec 2026 08:01:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D83A7409F7
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796284918;
-	b=T8G935qXCZEFWMccGBYUKmVG71Jh3hWG073+oxNz+XpKhWrTZn3g1xqYikuaE8GQhl9M
-	 JQQfxtBteyzK2Iz7BBfUL+cZQ5QhIiNuWs/01fKMzJCvO7RnRfp7m7eXYqgTz4ww+eMBH
-	 fx3C16rNu8wl5yKkIm4xzN3tUNKlUI9R1ekS/G7Z2H1kL5r5/At36b55EbvDsV4DpwTBq
-	 8ycKOWzJvrpyzTOpeR/YDcZ5/2cz+/iXKqv1MVJALchxKEHMQ3SANON1XgGiuZu2ElTQ5
-	 cu/ojp5aP++g2SHdN6+oNUPjQV1a5gDMfXppPfVj08K1bk04JTDEc2Inlp41UrDmZxQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id eN1FyOsj2gxr; Thu,  3 Dec 2026 08:02:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A7DCD86249
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796284922;
+	b=ciK95MRy12qszEWA0zXKueKIZ4wGvc2dI2/fByNoPgdU8YzdmrBi9lY3vLhMuIlUiEUL
+	 AN1zm2lql1fNaKBoOhf5TLY9U3B7TrIIX+DfBSXWQNH9ZL7Tu7OHsDhXUs1Nc3axEL24R
+	 qUQZGSiGxtTMJ9kfZYu+yPeFp6K036kP5V8w82YsOuLQ7ouk1u/FHe4aWbPt8Lgkcnyax
+	 3UfXXCkDFkUmhdD/Dentnvgi+PKCyxM2POLfWq9/qiYKO9QyW1MKPP2TD8v8KIWeTD+9D
+	 sWDJp/blyRU9RjdhU2ua82ZNxkUV65eY1UAjeUklWFj7sdGy/SGIRieo1HI2d0+79yA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796284918;
+	c=relaxed/relaxed; t=1796284922;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,72 +32,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=vBi8/Mx0xtlD5bQ1hSif6l6um898TQw0v4TSrtyV5+A=;
-	b=qDCRlO2nTNOTaVAiT5SXY5ppEjdCjul47Di7VvY70ZBH5uI3itUEF+E3qEakYdFU4wtr
-	 wyH6Tw8uxM6rwc9nn+nYFvL4P2rH7GNzCAA62K4j4Fc5kf5YUm8s4DRhDlJpu2xi6T1rd
-	 AbW8DdU21KizBzbVmudr3+bdJQQg8NMx7U54OyxOOFIZWNH1vCzPVoVLrNQVRQBSngbgY
-	 glRVuprpPRsWsV1bKnO+dBsXrCXqPOU9DTVaWQJP+Dxt+ef9p5a2VCfKjeC/SvESq/2le
-	 quZslzqRVL57Kvg9X0Sa2XciAum4RMfFqCigR/cpAHVF4pQA6NKTzzp9P3xhJOfM+Zg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=uKLjXxGG5z8zM0Nk4vXsc1p9z+Ka//cmQJQ4A0UrP0s=;
+	b=f2x4TZfMEG88Yklh7FuiMTNnxpftJZKEsc1QCfIqnGwAy7fCDAbZHXMyQw+0GXxQnGmp
+	 X2z82VmIq2w0EwXtVhvzd8nlXXjl6I0sEvav16LnHt7OruDyrbw+UCthjosLi751W+RVi
+	 OxWFk5c1V2CYfMcecpW3njx5r/eE1Ak2WgFfJ/SM/YMH1/6oXkWhSUwaDsZVy6gORk3Lk
+	 dSyS15TJVGOLsqveIZ4UDey/Uh2/a1Peq51HkiNnpJnDZcfDTAMxkYMZ1ARwJzJZnZxjv
+	 epieO8vXB+wb1MHBHAJUBl4XBpW3EEzoMvImNMes+B18A4tHVP3S4iWgZCA1wc/bLgA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796284918;
-	bh=vBi8/Mx0xtlD5bQ1hSif6l6um898TQw0v4TSrtyV5+A=;
+	s=default; t=1796284922;
+	bh=uKLjXxGG5z8zM0Nk4vXsc1p9z+Ka//cmQJQ4A0UrP0s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=wQtI3PK8wYiLOqXHRoaDAeKSdJyfR2xhb7/nw16STv6nxUB+0Mj8NH906SgW5E7M+
-	 cxaof3hF/p5Xtlq+KRb2Y1sAKrLEeFLc7wA8J4+0NoraeFIZNe/lODCb43tok26vCd
-	 D9UDToKgMbDPOgsod7diWNdHze+B3nz0rRvceySE62XDzqtZDuxwyAcXpUMZuFqCWG
-	 BoC3D3XN/HeyTWjLqdV4QfHPe7jfQbX/36dnVDJ5gjLdHncMbu0X7Rr9vAClVHJuKO
-	 BjgfB65MJfePNIZBrG7s0aaAqhNvd7MhoQNilGLzoLqMJK5NBt9yngEjwxMSfOauXs
-	 kqs2dEdD58jlQ==
+	b=U9MJwj8EOz5wBDm8wag4C9/1k7XrRBMygexZg9xj3adYdKqb0k7llq2D80tvE9U63
+	 jpWjy3hFXtz3HuYIrj6r6gm/NVLAT827JdJdAW9F0zFa49ga9oLNiuXTME457taEhf
+	 W8p1lV3ITwmfi8LxMF/8Ofm7aVCqe8r00HZ6n3H6d6hWAD5OMhmbxPXrnBV9mAERiW
+	 viergE2UA2fAx4evri4nf0UfeeURGGt6844PBsaIP8Bl71sAqLV3WOir0UgJA4xi8s
+	 cOI8vX6u87Eg2Qqhb67aT4becxfV7QsnOOtG4j0XExFeGmrRn1+52rw9SbZxnhmJbQ
+	 fbV7ZTgFghs5Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D83A7409F7;
-	Thu,  3 Dec 2026 08:01:58 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 9F8BC33E
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 08:01:57 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A7DCD86249;
+	Thu,  3 Dec 2026 08:02:02 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id CC3363DB
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 08:02:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 916046141E
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 08:01:57 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id B248B400FD
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 08:02:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id O00nui77b7Ux for <intel-wired-lan@lists.osuosl.org>;
- Thu,  3 Dec 2026 08:01:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5EBE5610D8
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id D0wRD8MzBFum for <intel-wired-lan@lists.osuosl.org>;
+ Thu,  3 Dec 2026 08:01:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 921CE400CB
+Authentication-Results: smtp2.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=c2lyKwJu
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 5EBE5610D8
- for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 08:01:56 +0000 (UTC)
+ header.s=k20260515 header.b=fb9d6EPC
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 921CE400CB
+ for <intel-wired-lan@lists.osuosl.org>; Thu,  3 Dec 2026 08:01:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9106B40E2E;
- Thu,  3 Dec 2026 08:01:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEF41F00893;
- Thu,  3 Dec 2026 08:01:53 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9893B61D33;
+ Thu,  3 Dec 2026 08:01:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE0A1F000C1;
+ Thu,  3 Dec 2026 08:01:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796284915;
- bh=vBi8/Mx0xtlD5bQ1hSif6l6um898TQw0v4TSrtyV5+A=;
+ s=k20260515; t=1796284917;
+ bh=uKLjXxGG5z8zM0Nk4vXsc1p9z+Ka//cmQJQ4A0UrP0s=;
  h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=c2lyKwJukTOHLliy6cbufOB9zNTm+K60oEoA8xhTqs0FNA/IBj8jjp1bVpT0/lnNz
- VH7HPSySxZNeiFPtCg+wZExgKtFc7N3v0TnqF18aYxx9FLkJrIAQvrIXKgo/tz+i8D
- IDgLN/ZFrNKHl9msptHUG7IFRwD+j0UMdFfUeY0gUrOmSlMeCCeE2DQMTopVnfY+ri
- Ede+S0wpQmG+09gnILdHVHj1WTdoBCBwoLDItAxsVMO97Ap5KqH4jsg9BhR0pVBS5A
- T/txqf/wnmVSsjmGQUKGutW20GXgRovK0PYaSFPo/tT+9BT/5r/gPgJAv9khnIx0/t
- 8AFdtvyaZCr5A==
-Subject: Re: [PATCH net v7 1/4] ice: stop the service task before the PF is
- unloaded
+ b=fb9d6EPCGdzVY3PgfByfDMKx+xEDJPalYnMZdq1RU9NULCKWOPJhcnSa3rXU+XGiQ
+ g3a3YmRnfe3PT785lWBLCvRysQbh2RxGyU8acA+XGcbNAYqLhBqzFnt0VrfjnUwWSR
+ oY00b0D9U+isuDbAy3XUpO4ynBQyU5HOZfCKo9OJZ34MMUmg7u6cMQX5iS65M40xlx
+ bzrYYyCHuE91oV+v3HL0WBeE0xcY34PWgG6ZYZ9AKoo3yl+y6Tifo3zissowGXsKFn
+ 8HGJs4ImQs7GjKxY6hO0GVzI1/CznEb0jBEyqMNu0/5FfhCFmX++09FkGcKVz0Ck7u
+ wRBPYWKfZSoNg==
+Subject: Re: [PATCH net v7 2/4] ice: do not leave switchdev mode while
+ subfunction ports exist
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
@@ -111,10 +112,10 @@ Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
  jbrandeb@kernel.org, patryk.holda@intel.com, sx.rinitha@intel.com,
  aaron.ma@canonical.com, intel-wired-lan@lists.osuosl.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 08:01:53 +0000
-Message-ID: <179628491355.3146.6554967854382312283@kernel.org>
-In-Reply-To: <20261202071642.2527605-2-poros@redhat.com>
-References: <20261202071642.2527605-2-poros@redhat.com>
+Date: Thu, 03 Dec 2026 08:01:55 +0000
+Message-ID: <179628491563.3146.9047666199900210939@kernel.org>
+In-Reply-To: <20261202071642.2527605-3-poros@redhat.com>
+References: <20261202071642.2527605-3-poros@redhat.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -133,7 +134,7 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -143,146 +144,72 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The patch fixes a second, older bug in the recovery mode branch
-  of ice_remove() (drivers/net/ethernet/intel/ice/ice_main.c), but the…
-- [Low] ice: clear_bit(ICE_SERVICE_SCHED) before disable_work_sync() in
-  shutdown
+- [Low] When SF ports still exist, the new refusal in
+  ice_eswitch_mode_set() (drivers/net/ethernet/intel/ice/ice_eswitch.c)…
 
 --
 
-ice: stop the service task before the PF is unloaded
+ice: do not leave switchdev mode while subfunction ports exist
 
-This patch moves the service task stop and the AdminQ waiter cancel in
-ice_remove() back to right after ice_free_vfs(). It adds
-ice_service_task_shutdown(), which also calls disable_work_sync() and
-timer_shutdown_sync() so nothing can re-arm the work or the timer. The
-recovery mode branch of ice_remove() now uses the same final stop.
+This patch makes ice_eswitch_mode_set() refuse a switch to legacy mode
+while subfunction ports exist, by checking pf->dyn_ports. Without the
+check, devlink core can let the change through when DCB is active and no
+rate nodes are exported. The representor xarray is then destroyed under
+a running switchdev session, which later leads to a use after free in
+devlink_nl_port_fill().
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 47c6798c97e8f..b05eda1bf50ae 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-
-[ ... ]
-
-> @@ -5375,7 +5391,7 @@ static void ice_remove(struct pci_dev *pdev)
->  	}
->  
->  	if (ice_is_recovery_mode(&pf->hw)) {
-> -		ice_service_task_stop(pf);
-> +		ice_service_task_shutdown(pf);
->  		scoped_guard(devl, priv_to_devlink(pf)) {
->  			ice_deinit_devlink(pf);
->  		}
+> diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+> index 6e7bba4738989..44ef1fcfc6e4a 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+> @@ -356,6 +356,13 @@ ice_eswitch_mode_set(struct devlink *devlink, u16 mode,
+>
+>  	switch (mode) {
+>  	case DEVLINK_ESWITCH_MODE_LEGACY:
+> +		/* subfunction ports have representors too */
+> +		if (!xa_empty(&pf->dyn_ports)) {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Remove all subfunction ports before changing eswitch mode");
+> +			return -EOPNOTSUPP;
+                               ^^^^^^^^^^^
 
 [Severity: Low]
-This change looks right, but it seems to fix a second, older bug that
-the Fixes tag doesn't cover. Should this also carry a Fixes tag for
-1de25c6b984d ("ice: support FW Recovery Mode")?
+Should this be -EBUSY rather than -EOPNOTSUPP? The condition is temporary
+and goes away once the SF ports are deleted.
 
-The recovery mode branch of ice_remove() comes from 1de25c6b984d, and
-8a37f9e2ff40 never changed it. Before this patch the branch called
-ice_service_task_stop() once and returned. That function runs
-timer_delete_sync() first and cancel_work_sync() second.
+The same user sequence (eswitch switchdev, port add pcisf, eswitch legacy)
+can also be refused one level up, in devlink_nl_eswitch_set_doit() in
+net/devlink/dev.c. That check runs before the driver callback:
 
-If ice_service_task_recovery_mode() is running at that moment, it
-re-arms the timer unconditionally after the delete:
+	err = devlink_rates_check(devlink, devlink_rate_is_node,
+				  info->extack);
+	if (err)
+		return err;
+	mode = nla_get_u16(info->attrs[DEVLINK_ATTR_ESWITCH_MODE]);
+	err = ops->eswitch_mode_set(devlink, mode, info->extack);
 
-ice_service_task_recovery_mode() {
-    ...
-	ice_service_task_complete(pf);
+When rate nodes exist, devlink_rates_check() returns -EBUSY with "Rate
+node(s) exists.".
 
-	mod_timer(&pf->serv_tmr, jiffies + msecs_to_jiffies(100));
-}
+ice only exports rate nodes when DCB and ADQ are off, because
+ice_repr_set_tx_topology() returns early if ice_is_dcb_active(pf). As a
+result, user space gets -EBUSY from devlink core with DCB off, and
+-EOPNOTSUPP from the driver with DCB on, for the same operation.
 
-cancel_work_sync() only waits for that run to finish. After that,
-ice_service_timer() keeps re-arming itself no matter what
-ICE_SERVICE_DIS says:
+-EOPNOTSUPP usually means the operation is not supported, not that it is
+blocked until other objects are removed. Could tools that branch on the
+errno treat a retryable condition as a missing feature?
 
-ice_service_timer() {
-    ...
-	mod_timer(&pf->serv_tmr, round_jiffies(pf->serv_tmr_period + jiffies));
-	ice_service_task_schedule(pf);
-}
+The existing ice_has_vfs() check just above in the same function also
+returns -EOPNOTSUPP for a similar temporary condition. So the patch
+follows local driver style, and that mismatch with devlink core already
+existed.
 
-So the timer can still fire after the PF has been freed and the module
-has been unloaded.
-
-The commit message only says "The recovery mode branch of ice_remove()
-gets the same final stop". Trees that have 1de25c6b984d but not
-8a37f9e2ff40 would not see that this fix applies to them. Could the
-message also say that this path is fixed, and add the extra tag?
-
-Fixes: 1de25c6b984d ("ice: support FW Recovery Mode")
-
-[ ... ]
-
-> @@ -1707,6 +1707,22 @@ static int ice_service_task_stop(struct ice_pf *pf)
->  	return ret;
->  }
->  
-> +/**
-> + * ice_service_task_shutdown - stop the service task for PF removal
-> + * @pf: board private structure
-> + *
-> + * A caller that passed the ICE_SERVICE_DIS test before the stop can
-> + * still queue the work after it, and a run in progress can arm the
-> + * timer after its delete. The PF is going away, so make both
-> + * permanently dead, nothing restarts them.
-> + */
-> +static void ice_service_task_shutdown(struct ice_pf *pf)
-> +{
-> +	ice_service_task_stop(pf);
-> +	disable_work_sync(&pf->serv_task);
-> +	timer_shutdown_sync(&pf->serv_tmr);
-> +}
+> +		}
 > +
->  /**
->   * ice_service_task_restart - restart service task and schedule works
->   * @pf: board private structure
-
-[Severity: Low]
-ice_service_task_shutdown() starts with ice_service_task_stop(), and
-that clears ICE_SERVICE_SCHED right after cancel_work_sync(), before
-disable_work_sync() has run. That leaves the window this helper is
-meant to close still open for the SCHED bit.
-
-ice_service_task_schedule() tests the bits and queues the work in
-separate steps:
-
-	if (!test_bit(ICE_SERVICE_DIS, pf->state) &&
-	    !test_and_set_bit(ICE_SERVICE_SCHED, pf->state) &&
-	    !test_bit(ICE_NEEDS_RESTART, pf->state))
-		queue_work(ice_wq, &pf->serv_task);
-
-So this interleaving looks possible:
-
-  1. CPU0 in ice_service_task_schedule() passes the ICE_SERVICE_DIS
-     test and sets ICE_SERVICE_SCHED.
-  2. CPU1 in ice_remove() runs ice_service_task_stop(), which sets
-     ICE_SERVICE_DIS, finds nothing queued in cancel_work_sync() and
-     clears ICE_SERVICE_SCHED.
-  3. CPU0 calls queue_work(), so pf->serv_task is now pending while
-     ICE_SERVICE_SCHED is clear.
-  4. A worker starts running it before CPU1 reaches
-     disable_work_sync(), which then waits for that run to finish.
-
-ice_service_task() and ice_service_task_recovery_mode() both finish
-through ice_service_task_complete(), which then hits:
-
-	WARN_ON(!test_bit(ICE_SERVICE_SCHED, pf->state));
-
-If CPU0 instead does its test_and_set_bit() after the clear, the work
-is cancelled by disable_work_sync() and ICE_SERVICE_SCHED is left set
-on a PF that is going away.
-
-Neither case is a use-after-free, since disable_work_sync() still
-drains the run before the VSIs are freed, but rmmod can splat a
-warning. Would it be cleaner to open code the final stop so the bit
-is cleared last: set ICE_SERVICE_DIS, timer_shutdown_sync(),
-disable_work_sync(), and only then clear_bit(ICE_SERVICE_SCHED)? Once
-the timer is shut down, a run that calls mod_timer() on its way out
-is a no-op, and once the work is disabled nothing can queue it again.
+>  		dev_info(ice_pf_to_dev(pf), "PF %d changed eswitch mode to legacy",
+>  			 pf->hw.pf_id);
+>  		xa_destroy(&pf->eswitch.reprs);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202071642.2527605-1-poros%40redhat.com
