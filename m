@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E843606A32F
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 14:21:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BA1606A330
+	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 14:21:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=QIMiqeI1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHf/p5Oj
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=x3DsmbPf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKCOOIpZ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 50CD240E90;
-	Fri,  4 Dec 2026 14:21:04 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7F73F61C14;
+	Fri,  4 Dec 2026 14:21:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cCM2y6-UuiZ7; Fri,  4 Dec 2026 14:21:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8485640E93
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796394063;
-	b=IA9VsYei4Cjk6zF9jvbJSGSWP1wUHTQIUyfCyKUwQGkTKkp7EfmKnDAStSRE+Ler15AU
-	 rszg9jdJeLEyrXvacb/KMUICCqwYykhdVWOQwmzLDCir28aOKbo7m/nQ0aA+hP4+2YbYP
-	 aXdG8DqE44oRXBHJVBUX0aZ5spjUrdhhs47RotVVsrCwNpVvBHrvaO3xV/HnPu3wC1GIc
-	 GFg8g0xC8TsQqyF+yqr7gdiVdZpzY3HSTvy/4KB0gjiOfrxs1gTq/fXy0PbE86WFqay9+
-	 SDVKGMjRhsf04k4Mrq357lzi4V9GYLUKdFwqjs+0XolMPcuoZI5vIUPcgIEImMTmyFA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id VmAUUaXx2aFY; Fri,  4 Dec 2026 14:21:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4CB3161B32
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796394070;
+	b=g4WpU3BURhpb2ivHlKF0m+uQyC6kbb+/wpJ1JOhOh7nVFCXNMnf9Ufv/GHCVyyfgRR56
+	 w5EQ31H1wpX7viKn68TempLRwXuKO6po/ov4hxTvPmRZEGi8P39PebWOCtAJW+q5mC/Yu
+	 57I3nSF5h8nuetBmRKqaOyy77FYHsXZ0DHgiJdLCOtXdjGGRc8GQ2rC8PRxy5sBKV/5FA
+	 Qa7/cl+ol017/yXRmXUVggwxoHBYB2MfPtPU7TvfGsVZFYnlaLZp00UL5tEzZUdIyzL2c
+	 /ti5eFPExGSMBwIqRAQ8tq71+S/dS4c8iX5Kv7PMnO5LmDN+tRpGRTMPnZeM3Y73Abg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796394063;
+	c=relaxed/relaxed; t=1796394070;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,69 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=xDHEh8w4J3/ULuK3BatF43bmWU5B4/DVxAqmRcJCAVw=;
-	b=IV072TupOguFuuz1pDGlo8pu6ZkDrNF1nSAxvqaIYMrxt6XX8fAyTHgdF3W8zkLzX1ey
-	 w+f+H/L4Z2L6SwxohoeCPAIoWiTt1H53R2apXqU2O4YzUgZeF4vUew55uIEuaBMUN2jxV
-	 SrOjn+ybJtiVN6eENofQU56QEeatOGI1serZrx+RGPkexdptWbGbBhihoE/fGIRYB+7kO
-	 f1v/Ri6iwyezAjn8bCUfYprvQNJtmQHCjzKQ3E8HvZHHlt1vFg46P4jKz1FOgV6StLl9M
-	 qp2L9R5glS+qcWD8TLKN8ir9p4DOSl7rsgNvbotMcOpxeNX0+rCxH2Lns9A12LL2LPQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=fLxlJD9SaU8MGMA0ZOC/ItMalM/OTNVRNO/rC8C7Wm4=;
+	b=tDz0E8zs+Ka6II9r62yc5BxRuYUgd3TrF1N1v4wnRKxZxbubsABvFKwM9AG18T3xPbfW
+	 XPpjAHoc+KZqpv1RB8xpEXLKm/X4jaTSSL6EMyw4lUPfmvyQni2hAegWQPId8h08A5J2X
+	 TdtV3b2PiVwf6JsP+xXsQRHUtmR0YiaocX3zP4ltO3KtbrlmFgdlMQrguorRkAr5OhqEL
+	 TA2gSYzzvmaIsIh+8CzyrYOvcO6iQx1YsFsYAiUkXg+BwxChCG+M/Prsv+6GR8UqUx/e3
+	 JGJehBLbeE2ZG0mnVqWylG/3eEj8xjlsy+lVnrgMCd3Z99MI7dDdorh+b9uJSt7eBvg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796394063;
-	bh=xDHEh8w4J3/ULuK3BatF43bmWU5B4/DVxAqmRcJCAVw=;
+	s=default; t=1796394070;
+	bh=fLxlJD9SaU8MGMA0ZOC/ItMalM/OTNVRNO/rC8C7Wm4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=QIMiqeI1E2kOrjaEs6rZktzgacyrwbYilRIUZF5p7Z38+E1QIY9618TnLGBTkc0DV
-	 Gpej4IzlBkODMN4uuSV4bN7q3sGymL3/KA2PHa1ZktDzZHUGHxJo2/qToa1Gucr9+N
-	 1m46QE2IxbNNkvgKwKBSjOe6VpgBSpYK5U6K2s+31GnPQJt0ly1CoPYf81H86CK68T
-	 iP51ZQB72lazJB2RWOAghD24Fhqng3IVKTcqEUvKe7C6owvO0fppATLutRqYr2aq+B
-	 pG5/IWVcGlflf809Nd1UduU73tZI3SagIwJgifeEZ+81q/qouI6uR5A5ldQaOO5WJ+
-	 nwign/CeuIgxg==
+	b=x3DsmbPfa2PevB/yr//jljtppT6XUgt5PzTGL9dJ+7oZFqb0TX8+8Rai+ZTdn9vjI
+	 woLmYvFwi0YtbtQVSU0LhsES0fcg9P007dJmqz32BJz9Q+d06Zv4F4jieeHING6aDt
+	 MXjpffwcRBAfgUitmuRQXeZjZv6+b0V/0icf0cSWAOn+IswFxoEgq1b0q9WGDawV95
+	 u5a9+/DNjzW5/g9a192C+7TrXBAfLKbXj6gmUcOkXd3WmQ1++3tvVZUcumyndojzcT
+	 cZe5Ayw4IxE1OwUXmB7meggTz08PDTwP+9vOLf+a0kyye4NHFki5Lte6amGnTskhEr
+	 9Nvfnf6XpLaWg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8485640E93;
-	Fri,  4 Dec 2026 14:21:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4CB3161B32;
+	Fri,  4 Dec 2026 14:21:10 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 38A06120
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:21:02 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 5342E120
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:21:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 1EF3B85F7D
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:21:02 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 50C3D85F7D
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:21:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id x7c_H8MlEnDw for <intel-wired-lan@lists.osuosl.org>;
- Fri,  4 Dec 2026 14:21:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2C80485ED0
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=bjorn@kernel.org;
- receiver=<UNKNOWN> 
+ id LAerqxHP1g3c for <intel-wired-lan@lists.osuosl.org>;
+ Fri,  4 Dec 2026 14:21:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5FFE985ED0
+Authentication-Results: smtp1.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=bjorn@kernel.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=jHf/p5Oj
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 2C80485ED0
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:20:59 +0000 (UTC)
+ header.a=rsa-sha256 header.s=k20260515 header.b=lKCOOIpZ
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 5FFE985ED0
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:21:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A854E62F75;
+ by sea.source.kernel.org (Postfix) with ESMTP id 75306443B9;
+ Fri,  4 Dec 2026 14:21:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCE201F000C2;
  Fri,  4 Dec 2026 14:20:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E958B1F00897;
- Fri,  4 Dec 2026 14:20:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796394058;
- bh=xDHEh8w4J3/ULuK3BatF43bmWU5B4/DVxAqmRcJCAVw=;
+ s=k20260515; t=1796394065;
+ bh=fLxlJD9SaU8MGMA0ZOC/ItMalM/OTNVRNO/rC8C7Wm4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=jHf/p5Oj4+wLMWz1sr3iupSQtpdgsW/JU7mjeqMvUsFf+WpL3YMjuxzCnbwyLkV1r
- /zWnISXwVJXbYjmT+XgpbVvN3o67scEfotLLeXlksx7ITir1u70f8uUUOZRHdRBa8C
- 4yp2x0GIVUDFWUiKuOS3WAtO7AeSBG/98lbdmIA6ZmwNm4VXLh1TQMjmLVvWPCJ0aW
- 86R+yKc7o5kRbJQJZqq9QcZPtXt3e0CCvN7o89JQ2eJiPkwfoLrGY1Eke3g7ScyYr7
- iMHw+DiAGssFMJ74ILpkuZg3eq94Cj2/ncL4bQTjHLXE9aCLnDRL4q+x4AcLWPSjhf
- FAR/7CNs8/acg==
+ b=lKCOOIpZVJFMMbAkcXRnQ+v0L8cep1as3v+OAWmREN8PWvE0snTWt2DH7xTij4az0
+ E1+dbc0iWHTauRlTY2ktcUnizNb1qfZrr1sSnN+oKzlHB6YoSSMfjcUkLDmVnBx/Zb
+ zUkvAVsF1/tR8xmOamGk9NhKtrIu+N76XMyht3Lkuu9u+eHGjbbxfONZL+Q6V7I53z
+ xry7pFOXRf0PEd2DYA/kEt6kERxqOpFx27exsjx7WZznEe3TpyfgZIoydaPjbtOLcd
+ G7pP9S6AYpwwlyrhwSis48L1Njjky+KLBh/K0wYwmt6MyWXlcP9N9e5YAs/q/eKnq2
+ zveIwnCQS3Bbg==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: Magnus Karlsson <magnus.karlsson@intel.com>,
  Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
@@ -123,9 +125,10 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
  Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
  Kurt Kanzenbach <kurt@linutronix.de>,
  Michal Kubiak <michal.kubiak@intel.com>
-Subject: [PATCH net v4 2/5] libeth: xsk: Count each XDP_TX buffer on its own
-Date: Fri,  4 Dec 2026 15:20:22 +0100
-Message-ID: <20261204142030.626820-3-bjorn@kernel.org>
+Subject: [PATCH net v4 3/5] xdp: Size zero-copy skbs from the data,
+ not the frame size
+Date: Fri,  4 Dec 2026 15:20:23 +0100
+Message-ID: <20261204142030.626820-4-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204142030.626820-1-bjorn@kernel.org>
 References: <20261204142030.626820-1-bjorn@kernel.org>
@@ -151,112 +154,127 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-libeth counts the completed buffers of an XSk XDP_TX frame from its
-shared info, which it reads at the bulk flush, not when it queues the
-frame. A zero-copy buffer keeps its shared info in the UMEM, which
-userspace may write at any time. Once the last patch of this series
-moves it into the buffer pool, the next multi-buffer frame of the poll
-can overwrite it first.
+xdp_build_skb_from_zc() gives the skb head the frame size of the XSk
+buffer, with the skb shared info at its end. Only multi-buffer pools
+reserve tailroom, so a device may fill a single-buffer XSk frame to
+its end. Packet data then overwrites the whole shared info of the new
+skb, 320 bytes on x86_64, its flags, frag list and destructor_arg
+included. With 2K chunks, no UMEM headroom and the default MTU, a 1514
+byte frame that XDP passes on ice, idpf or gve needs 256 + 1514 + 320
+= 2090 bytes and gets 2048, and the sender controls the first 48
+bytes. The last patch of this series lets multi-buffer pools and
+bpf_xdp_adjust_tail() reach the end of the frame as well.
 
-It also goes wrong without userspace. When the XDPSQ fills up inside a
-multi-buffer frame, libeth sends the first buffers, drops the rest,
-and still reports the whole frame.
+The copies of the head and the fragments also round the length up to
+16 bytes, and read and write past the data, with 4K chunks past the
+end of the page.
 
-That breaks the in-flight XDP_TX count that idpf keeps on its XSk
-queues, and idpf may then complete XDP_TX buffers as XSk xmit frames.
+Size the head from the data, and copy the exact length. Heads larger
+than a page come from kmalloc, not the page pool.
 
-Make libeth count each buffer on its own SQE, and the packet on the
-head. A partly sent frame now counts the bytes of the buffers sent.
-Stats stay the same for frames sent in full.
+Found again by an AI code review agent, and the 2K case by reading the
+code. Reproduced out of tree, with a test module and the AF_XDP
+page-pool RFC on fbnic in QEMU.
 
-Found by an AI agent while reviewing this code. Not triggered at
-runtime.
-
-Fixes: b3ad8450b4dc ("libeth: xsk: add XSk XDP_TX sending helpers")
+Reported-by: Clément Lecigne <clecigne@google.com>
+Link: https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
+Fixes: 560d958c6c68 ("xsk: add generic XSk &xdp_buff -> skb conversion")
 Acked-by: Alexander Lobakin <aleksander.lobakin@intel.com>
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
- include/net/libeth/tx.h  | 8 +++++---
- include/net/libeth/xdp.h | 9 ++++++++-
- include/net/libeth/xsk.h | 6 ++++--
- 3 files changed, 17 insertions(+), 6 deletions(-)
+ net/core/xdp.c | 40 ++++++++++++++++++++++++++++------------
+ 1 file changed, 28 insertions(+), 12 deletions(-)
 
-diff --git a/include/net/libeth/tx.h b/include/net/libeth/tx.h
-index 622c26059cb9..21c7fd7803df 100644
---- a/include/net/libeth/tx.h
-+++ b/include/net/libeth/tx.h
-@@ -22,7 +22,8 @@
-  * @LIBETH_SQE_XDP_XMIT: &xdp_frame, unmap and xdp_return_frame_bulk(), stats
-  * @LIBETH_SQE_XDP_XMIT_FRAG: &xdp_frame frag, only unmap DMA
-  * @LIBETH_SQE_XSK_TX: &libeth_xdp_buff on XSk queue, xsk_buff_free(), stats
-- * @LIBETH_SQE_XSK_TX_FRAG: &libeth_xdp_buff frag on XSk queue, xsk_buff_free()
-+ * @LIBETH_SQE_XSK_TX_FRAG: &libeth_xdp_buff frag on XSk queue, xsk_buff_free(),
-+ *			    stats
-  */
- enum libeth_sqe_type {
- 	LIBETH_SQE_EMPTY		= 0U,
-@@ -50,9 +51,10 @@ enum libeth_sqe_type {
-  * @xsk: XSk Rx frame from XDP_TX action
-  * @dma: DMA address to unmap
-  * @len: length of the mapped region to unmap
-- * @nr_frags: number of frags in the frame this buffer belongs to
-+ * @nr_frags: number of frags in the frame this buffer belongs to, not for XSk
-  * @packets: number of physical packets sent for this frame
-- * @bytes: number of physical bytes sent for this frame
-+ * @bytes: number of physical bytes sent for this frame, or for this buffer
-+ *	   on XSk
-  * @priv: driver-private scratchpad
-  */
- struct libeth_sqe {
-diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
-index 38fcd3fdff70..12284ed9fb48 100644
---- a/include/net/libeth/xdp.h
-+++ b/include/net/libeth/xdp.h
-@@ -1794,12 +1794,19 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
- 	switch (type) {
- 	case LIBETH_SQE_XDP_TX:
- 	case LIBETH_SQE_XDP_XMIT:
--	case LIBETH_SQE_XSK_TX:
- 		cp->xdp_tx += sqe->nr_frags;
+diff --git a/net/core/xdp.c b/net/core/xdp.c
+index 1d679e8fd649..33a6740b411f 100644
+--- a/net/core/xdp.c
++++ b/net/core/xdp.c
+@@ -709,7 +709,7 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+ 		}
  
- 		cp->xss->packets++;
- 		cp->xss->bytes += sqe->bytes;
- 		break;
-+	case LIBETH_SQE_XSK_TX:
-+		cp->xss->packets++;
-+		fallthrough;
-+	case LIBETH_SQE_XSK_TX_FRAG:
-+		/* One buffer per SQE, see libeth_xsk_tx_fill_buf() */
-+		cp->xdp_tx++;
-+		cp->xss->bytes += sqe->bytes;
-+		break;
- 	default:
- 		break;
- 	}
-diff --git a/include/net/libeth/xsk.h b/include/net/libeth/xsk.h
-index 249b1c740788..2cd4252a3445 100644
---- a/include/net/libeth/xsk.h
-+++ b/include/net/libeth/xsk.h
-@@ -129,6 +129,10 @@ libeth_xsk_tx_fill_buf(struct libeth_xdp_tx_frame frm, u32 i,
+ 		memcpy(page_address(page) + offset, skb_frag_address(frag),
+-		       LARGEST_ALIGN(len));
++		       len);
+ 		__skb_fill_page_desc_noacc(sinfo, i, page, offset, len);
  
- 	sqe = &sq->sqes[i];
- 	sqe->xsk = xdp;
-+	/* Count each buffer on its own SQE. The shared info of the frame
-+	 * may change before the bulk is flushed.
-+	 */
-+	sqe->bytes = desc.len;
- 
- 	if (!(desc.flags & LIBETH_XDP_TX_FIRST)) {
- 		sqe->type = LIBETH_SQE_XSK_TX_FRAG;
-@@ -136,8 +140,6 @@ libeth_xsk_tx_fill_buf(struct libeth_xdp_tx_frame frm, u32 i,
- 	}
- 
- 	sqe->type = LIBETH_SQE_XSK_TX;
--	libeth_xdp_tx_fill_stats(sqe, &desc,
--				 xdp_get_shared_info_from_buff(&xdp->base));
- 
- 	return desc;
+ 		tsize += truesize;
+@@ -723,6 +723,27 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+ 	return true;
  }
+ 
++static struct sk_buff *xdp_zc_alloc_head(struct page_pool *pp,
++					 struct net_device *dev, u32 size)
++{
++	u32 truesize = SKB_HEAD_ALIGN(size);
++	struct sk_buff *skb;
++	void *data;
++
++	if (truesize > PAGE_SIZE)
++		return __netdev_alloc_skb(dev, size, GFP_ATOMIC | __GFP_NOWARN);
++
++	data = page_pool_dev_alloc_va(pp, &truesize);
++	if (unlikely(!data))
++		return NULL;
++
++	skb = napi_build_skb(data, truesize);
++	if (unlikely(!skb))
++		page_pool_free_va(pp, data, true);
++
++	return skb;
++}
++
+ /**
+  * xdp_build_skb_from_zc - create an skb from XSk &xdp_buff
+  * @xdp: source XSk buff
+@@ -730,7 +751,8 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+  * Similar to xdp_build_skb_from_buff(), but for XSk frames. Allocate an skb
+  * head, new buffer for the head, copy the data and initialize the skb fields.
+  * If there are frags, allocate new buffers for them and copy.
+- * Buffers are allocated from the system percpu pools to try recycling them.
++ * Buffers are allocated from the system percpu pools to try recycling them,
++ * except a head that does not fit into a page.
+  * If new skb was built successfully, @xdp is returned to XSk pool's freelist.
+  * On error, it remains untouched and the caller must take care of this.
+  *
+@@ -738,33 +760,27 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+  */
+ struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
+ {
++	u32 size = xdp->data_end - xdp->data_hard_start;
+ 	const struct xdp_rxq_info *rxq = xdp->rxq;
+ 	u32 len = xdp->data_end - xdp->data_meta;
+-	u32 truesize = xdp->frame_sz;
+ 	struct sk_buff *skb = NULL;
+ 	struct page_pool *pp;
+ 	int metalen;
+-	void *data;
+ 
+ 	if (!IS_ENABLED(CONFIG_PAGE_POOL))
+ 		return NULL;
+ 
+ 	local_lock_nested_bh(&system_page_pool.bh_lock);
+ 	pp = this_cpu_read(system_page_pool.pool);
+-	data = page_pool_dev_alloc_va(pp, &truesize);
+-	if (unlikely(!data))
+-		goto out;
+ 
+-	skb = napi_build_skb(data, truesize);
+-	if (unlikely(!skb)) {
+-		page_pool_free_va(pp, data, true);
++	skb = xdp_zc_alloc_head(pp, rxq->dev, size);
++	if (unlikely(!skb))
+ 		goto out;
+-	}
+ 
+ 	skb_mark_for_recycle(skb);
+ 	skb_reserve(skb, xdp->data_meta - xdp->data_hard_start);
+ 
+-	memcpy(__skb_put(skb, len), xdp->data_meta, LARGEST_ALIGN(len));
++	memcpy(__skb_put(skb, len), xdp->data_meta, len);
+ 
+ 	metalen = xdp->data - xdp->data_meta;
+ 	if (metalen > 0) {
 -- 
 2.53.1
 
