@@ -1,141 +1,262 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89345606A322
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 14:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05B2606A32C
+	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 14:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=gFCt/dP6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXnbPHAc
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=3Y6GrVh8;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LOJXhLLd
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 68F51607D8;
-	Fri,  4 Dec 2026 14:21:24 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 44CF740DD4;
+	Fri,  4 Dec 2026 14:51:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eHdwu6KFzBuX; Fri,  4 Dec 2026 14:21:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 764BA61B32
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796394083;
-	b=Q8tta//K7sHGGogR59mYuaBLFcwhOR+RaB0PKFXWYlMGjImkyfa8dpTef9cgKZjCxIm6
-	 TCbSddI5JnjPncndKitul6JoSXIE4YaroirZgsFyyOvGtg/GHcsl02+g6LerckxOADB4z
-	 fkWo8Jf4Gt8nRqy/ls2uaWwXLoYxF6vfTxZ+g3cHxulZkIF+RF/96A7Q42lsyMqVAsJJ1
-	 oAnS0IYAmWFG7DqEeAMrPV5Wce+bRQKyVAODPYNfitfabibUEBQCpASVUiCtakENxfvxq
-	 lX5epSsSKI4/96lFXejndLHsUbdgxacaQQ185vyCqEDfd+sclvWYmYc95ddP1j3QNFg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id AAioczrWU2eH; Fri,  4 Dec 2026 14:51:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 72F1540DDE
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796395908;
+	b=IgAhh5CtdZRrHwjM85k47uLDBaOHqnDb28B94JzrVYy97JVaoYAR9RPL9+0pcdQiSZVL
+	 jT6fcU9Crhkp87sR9WesW2op8RMySS8IhD4tEaDEvy73eTbzgnVC8GzcKiniXncVqOzRF
+	 kirPop4yvQ9sHtPUSpC/mZ2PPP5JQ/FvlTOyQlPwIzJyKEmu9IFCFRPk+DyS2t02tPjbT
+	 9t0kgKrLPuDEgSzmc5cvOk59abhw34aTxHh1zdUBMuLSfuHzjnGSLeHS/JRAOkBZdY7hi
+	 OFwoFN3A9Jy91+jcWymbA572qUTsHqmPcTUE9Tngj+eaKA2jFpB/9yt1XWEh3+lhk/Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796394083;
+	c=relaxed/relaxed; t=1796395908;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=7huKDKhxH+ZYlOqSWo7WmpVKHO6FEq64BQG6tO5BMsQ=;
-	b=EB15FFOebu7efF2INQdVbQWO0+5joKwXGCnFP+hv362PXc8QOvkHwXQwU3WZuTNQScwm
-	 7SlSYssXSSnD5w0R42epQZsKlr84qn9vpj11JTe1XVS/owmhhXqWQr8/fqTXaiGi8t+TN
-	 JXG3S7LPCriugPiX9PsosoCyQpXUtBmrdnoA4ml4EiWuswNf2ddHJdJclLyjYYKVkTRkW
-	 BFDPgTUr2tQjjukRHSuuF+VJimoESzTX019++tJkCtmzelOIdAf3zTBha7bKIoBXMBN1t
-	 03wAvkQQCJDMRfTdk6VgJV6BYKVteT1vaDusjRtXSg/9Z2U3YCnZquO/Z+5CQqkAdTQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
+	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=9SWTHRWsOU/lRN0rhQo50Fronbg7/1Eqsiy3SdcQ2kk=;
+	b=ntLgUKXnSdMIcovEZmUxMDG6Thn8dooH7zMcrRSgDXSQMRLj0WshWcHdsJatmmmdo2lc
+	 dpPMh+oLNDN/yYyHClMKmJTyxrH6Z3Uo9VAHmZwIgHjejbTa1YaSki4OHGDcywb1+3GI7
+	 /gjClusVltztyr0gnHMZ17xPYsf6mQAs3fXMaXekz2UCJLFM0T3Nm+anA0g95XefZ2KL6
+	 meM23EFfephfti7BEUJibqV0yBFoRzRaPdH55jExzNlX0ZLAyXKqrkmnt4VIz5vc6QREo
+	 GPXMxFsAz4OkAQuDaES3BHZSTaNWpPf5qPCjJkn+lbr5PQ8CluCT/nzQ+ln8sJH5Ynw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LOJXhLLd;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796394083;
-	bh=7huKDKhxH+ZYlOqSWo7WmpVKHO6FEq64BQG6tO5BMsQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	s=default; t=1796395908;
+	bh=9SWTHRWsOU/lRN0rhQo50Fronbg7/1Eqsiy3SdcQ2kk=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=gFCt/dP68Kx3dWCV2GNDsQHK+7FW20ivnpXWWJyShoKkNMWi2XK1Jx60i6I/oJTdK
-	 xQ5ZGBbgN5mK/RPv4dOFu4n21bTTSRdyzgiu6GLGHYuKpisrG3zn49oXzmMGnkS/8V
-	 m5G5OAVf+8QXe1yNePjIAeDNuOcHDRE6xo2cB9Iw9yKBLs0FF6VivaCBA6f3ycN8gT
-	 6/5aoH2j7jAdhhAeBuNGzZxnslpMVPJQZ0lju4VENYE6/cz7sMLu7uFVUnrAE86gle
-	 3CdZu9rmCsAROVusu/27CxOYI7OtczmXd5xZN/HkC0rjeLEhQYMNHDL22nd865ZlNL
-	 omvEujFqRFDLw==
+	b=3Y6GrVh8UjwQcLaVQ3Hrtdbpra2DLM8Qv0pvZwF6wJ8ZwYmyN7jDf1IWECeZR+Asy
+	 gxxnw6Biq6h3WqAP8/onc7ken2KYAQJ/e7ZFRS3PwTyDA3YTRxJVOVD59LuwO940Y4
+	 MHBmUg6G9YHAhbmYfbY3vkR6fsWlGif7X6pQWzlIkFix60nkZZI6dWJ2bA3JolHI3B
+	 7dfa0k+ZPXGNy1AEpXrQKXelwRWqItBOwtJQi/bMaG3u4Fojzuk4d1j4pUeByXy2pn
+	 G/5pLMNI7v7AsarBZ7QzwnlBI5omr8iD1vWV0Hi+XYPxwm1RZviOk2MvoN9hDLtdhX
+	 gkDKyYNpx09dw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 764BA61B32;
-	Fri,  4 Dec 2026 14:21:23 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id D4C319BA
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:21:21 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 72F1540DDE;
+	Fri,  4 Dec 2026 14:51:48 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1D8679BA
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:51:47 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id BACF9400A7
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:21:21 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 0BDEF40DDE
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:51:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id O_gNei01fn8H for <intel-wired-lan@lists.osuosl.org>;
- Fri,  4 Dec 2026 14:21:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A806040048
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=bjorn@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=TXnbPHAc
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id A806040048
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:21:20 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6A2BC62D08;
- Fri,  4 Dec 2026 14:21:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC8D91F000CE;
- Fri,  4 Dec 2026 14:21:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796394079;
- bh=7huKDKhxH+ZYlOqSWo7WmpVKHO6FEq64BQG6tO5BMsQ=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=TXnbPHAcv3hvDegQMnu27mXmplr/6chg/ksTtTiGP3GELbTbnr+PqIBdcGq+arxCq
- 09ds7sUYwS7tv4haUqSOm5J6pmjE8TWWPuFJ1OvDPF7odYxLgwBIXbE4BflGNvfHjp
- bYGHcXxQgCr7faBQb9hjAmS2ERaYivUs8LyQmeFuKVv8fxk4oVUO4AGNuVaWser3lv
- gxcrCCXjp+7xAADLR7XHGmWttk9isfseUN7aB8tAbGaYIp1RighOQBaT6tXGwJR7P2
- g6PaJe7mVzlyw5nrUWG9nQOSzU4Am39u21rzAB73UbHdYyIGnS2ocJzELtx5ShpEzC
- m951Je9GLtPQQ==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, netdev@vger.kernel.org,
- bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
- Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, intel-wired-lan@lists.osuosl.org,
- =?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>,
- Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
- Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
- Kurt Kanzenbach <kurt@linutronix.de>,
- Michal Kubiak <michal.kubiak@intel.com>
-Subject: [PATCH net v4 5/5] xsk: Keep the shared info of zero-copy buffers in
- kernel memory
-Date: Fri,  4 Dec 2026 15:20:25 +0100
-Message-ID: <20261204142030.626820-6-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204142030.626820-1-bjorn@kernel.org>
-References: <20261204142030.626820-1-bjorn@kernel.org>
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QgwZLUxThgkB for <intel-wired-lan@lists.osuosl.org>;
+ Fri,  4 Dec 2026 14:51:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CC6E440DD4
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=198.175.65.15
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.15;
+ helo=mgamail.intel.com; envelope-from=aleksandr.loktionov@intel.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=LOJXhLLd
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id CC6E440DD4
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 14:51:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796395906; x=1827931906;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=9SWTHRWsOU/lRN0rhQo50Fronbg7/1Eqsiy3SdcQ2kk=;
+ b=LOJXhLLdZZ3ysnx/2mBdFta3RL5eAhDa8vpaE7bjQBtOjZZ27WbWX93Q
+ 9/3i89l9VQyDQKYubIYohC0lyr0eh0SkdmjHKUMCNYe5Lepafusn3HTMG
+ jdeJxynktJrnBbeDxH3nlBsI0bl9lJgXI3onAHta2cvTZ+J4TgV0oBKKC
+ MFv+qOK6BT6cl18OMVArOGBLQWi+9zvjddApuJVD7mTnIYziX3deWlcjB
+ zqVDtSddu5nk1c7/MSmmdabk4nrjpbC5NxkXyaHH3fXQPwgH8Dj6RHalT
+ 6v1bUTJ6FLKqGiIn1waaD3ntMD0njEENUpHLY0bGF8KQAKExPX0zw6O0S g==;
+X-CSE-ConnectionGUID: Ugv3h97xSLyPNX1CK911tg==
+X-CSE-MsgGUID: PaRUEdLTTQ6u2TcAF+HrSg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5377517"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5377517"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 06:51:44 -0800
+X-CSE-ConnectionGUID: sVusUicmR5KSeap2MvP2UQ==
+X-CSE-MsgGUID: tefZukAoSOKcmUe6hKTuWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14002378"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 06:51:44 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 06:51:43 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 06:51:43 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.12) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 06:51:43 -0800
+Received: from CH3PR11MB566895.namprd11.prod.outlook.com
+ (2603:10b6:610:34d::22) by DS0PR11MB190939.namprd11.prod.outlook.com
+ (2603:10b6:8:4ea::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 14:51:40 +0000
+Received: from CH3PR11MB566895.namprd11.prod.outlook.com
+ ([fe80::87f5:c8cf:d52:e584]) by CH3PR11MB566895.namprd11.prod.outlook.com
+ ([fe80::87f5:c8cf:d52:e584%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 14:51:40 +0000
+From: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>
+To: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, "Karlsson, Magnus"
+ <magnus.karlsson@intel.com>, "Fijalkowski, Maciej"
+ <maciej.fijalkowski@intel.com>, "Lobakin, Aleksander"
+ <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, "Kumar Kartikeya
+ Dwivedi" <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "bpf@vger.kernel.org"
+ <bpf@vger.kernel.org>
+CC: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong
+ Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ =?utf-8?B?Q2zDqW1lbnQgTGVjaWduZQ==?= <clecigne@google.com>, "Michal
+ Swiatkowski" <michal.swiatkowski@linux.intel.com>, Sriram Yagnaraman
+ <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>
+Subject: RE: [PATCH net v3 3/4] intel: Copy the exact length of XSk packets to
+ skbs
+Thread-Topic: [PATCH net v3 3/4] intel: Copy the exact length of XSk packets
+ to skbs
+Thread-Index: AQHdgwzJjK0dYrkWJk+3xOpSkbNkhrdM98IA
+Date: Fri, 4 Dec 2026 14:51:40 +0000
+Message-ID: <CH3PR11MB5668958D634847FC2CBAB46BEAE54A2@CH3PR11MB566895.namprd11.prod.outlook.com>
+References: <20261203095647.3448925-1-bjorn@kernel.org>
+ <20261203095647.3448925-4-bjorn@kernel.org>
+In-Reply-To: <20261203095647.3448925-4-bjorn@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH3PR11MB566895:EE_|DS0PR11MB190939:EE_
+x-ms-office365-filtering-correlation-id: 51f5ffdf-cba9-43da-d914-08df52161adb
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|1800799024|376014|7416014|23010399003|5023799004|11063799006|4143699003|261009223027099003|921020|18002099003|22082099003|56012099006|10067099003|261021130227099003|261102123227099003|261022115727099003|261021121427099003|261022105027099003|261021123027099003|261021133027099003|261026130827099003|261026140227099003|261021135927099003|261022075727099003|261022113327099003|261026135527099003|261028144727099003|261026121527099003|38070700021;
+x-microsoft-antispam-message-info: 1JHgTYvs4UrJPTIAq4FUHKOqd4clDx6N0hDr6+qikrsFueBF6uVSIQv/LZ7fuIq1h0BV6k7K2UrDHEvuHVBjgSbtUUV5FzDQEooT1sX5nHGCcWolfPymbPvVtdzhUE8wgcKrO0DY6ibKYHu+1vuLrmxXHGZCmDLslv3kIQWDeRIZ7RdfDxH7BYtppGP/xWNSMNTB7HmZG1aPRvHBUbvtrZgxlW1FrKDWL7524+Jrep2Q/nPwDbXVRyI6ZfBwG83TXh+SjF9GpRQnwRgYChIHGQFPQFYy+wpsXNRipegsvJKsbGRP20SZ8A8wy3vW05NYQUoi8XccnFgI3J+xaarUB7cWwwgYb8i5CCqhOI0JvQntftfCwJ5GpIfwQp3R4Ho/OFmwzhnIvMd8VMY8O2ps5JRDXDWOZYcDAKbm4prfRA29BeNYeTXduHKB6Ypi9hS41I9pCMmGdUGk5hKTvnYmkvyWBNpXGiwgILXI30AyztbnhQmIAc0MlRIPmNcFYBRU8FxUgioPnmzPiiiBVSWK+6+lJJu5hICrCAVBh7Ufwmdti7PmHFMXz+3wJkplQCrHpjQPWlN7FTVefLUbUk6mYwLQK6L0ZAZv51+/lIHeT6hEAUxAZoBXkJ9hZtx62mRQ3Ho4mseOMeJspggxGbJiERueFByUjAYrpYaBItGxYABYFnM6xrZCZmGpQmf8wbHOxmCIb8G5tnO2As0VWpvp/yJh0NjFd0FY0lue6K4UnE4=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CH3PR11MB566895.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(5023799004)(11063799006)(4143699003)(261009223027099003)(921020)(18002099003)(22082099003)(56012099006)(10067099003)(261021130227099003)(261102123227099003)(261022115727099003)(261021121427099003)(261022105027099003)(261021123027099003)(261021133027099003)(261026130827099003)(261026140227099003)(261021135927099003)(261022075727099003)(261022113327099003)(261026135527099003)(261028144727099003)(261026121527099003)(38070700021);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?QjdKRWdKMGlYK3pTaHZhRTJBMnZVZzlBL09ST0pzZU0wZ1RGUkxWUFk1LzVS?=
+ =?utf-8?B?dmF2cjdhMkhhYThweTVzSVV0a1UrRHhUcTNPZVJpRGJJZHZsSVpsVjA3S2la?=
+ =?utf-8?B?R0padXlRTGlBaUFRVllFRStKTGFnMW10SDdZTFplZTBUZUdYWVlaSXZwcDNR?=
+ =?utf-8?B?U0F1S1NnVCthYjZKT3l0WDBmdWRVc3lnMTVmYlRScnluTUpWMjBRZmF6SjVI?=
+ =?utf-8?B?MnNkRXN4L3lYZytHdE5YYTBWWHB6MStRMkwvU2VOb0FyNUtvdzhDOEdRbzhU?=
+ =?utf-8?B?RUlUR3l5NGpqd0M5R1BZN0p0bHFSbjkzSXVlVll5QzNqRVIvR21Oc2hCY1Zy?=
+ =?utf-8?B?M0FmS01Vcm1yQ1phYWplSS8wbjFpTGhkRnpkMXlySnFQdTZUZ3VMWUNqcy83?=
+ =?utf-8?B?bjlZNkg4MVBsWFZHZlBOUFpqanJaVUM2Z3ozaTRsdUtSZVFxcXNSYUp4ZUEr?=
+ =?utf-8?B?Vys4Mjh5Yng0bG90VWZEOGNwQ0hhYm9IcTZZSCt4TU5ib3JwVjhETlBlVXVR?=
+ =?utf-8?B?VHl6WThsRWVseEtOWTRwVW1BUUhtZmN3elpDTjFuZDBSajI4NHhySjBGT1BW?=
+ =?utf-8?B?Q2pKTzhTRDZ6Tm5jb0VtYzNTcUx1R0ZQNHVkT0E1bW42MWtab0h5NmRRbDll?=
+ =?utf-8?B?dy8xQVhGZHlST2NzWXorLzdnVkNXb2lneDUyRFZFRDlPc3BzajRhdDVqbnlU?=
+ =?utf-8?B?ZVUxWjRNa3EzcmVkRHJFek9URFkrNENFeXp0SXNOTlZjc3VxWkNXV2R5dWdp?=
+ =?utf-8?B?bElwOEVJR3ZibWQ4NE1uUnFuSHVBRUJZMmtONlNudEswd1hzL3QvSG9Obk9N?=
+ =?utf-8?B?ci83WnhvcWdDc0RCWENjUDZ5TkJPSS90bjJiMHh3SlU5TURmREJraUVCQUNF?=
+ =?utf-8?B?RVJYeVBwYitjRmlVcVJSbEZGL3krS1FsYnZXZjJ2TGRZZWdESDJFNXVBUzlT?=
+ =?utf-8?B?WkhjNEJGUFl0YVUzOG9BYjFlT1ozSzdpN0ttRCtvdHp4TnR1TnZCTWFzaHNk?=
+ =?utf-8?B?QnB5ODIxMlJLbUZaSzUrZXRYYisrajdyblIvdHBHOEQ0ck05Szd0MEowVSt4?=
+ =?utf-8?B?aDRnUmF0K1IveEV4UThYdGJodng3eTFweVR6M0Q5cnJOUnRGV2VlWGtJdERr?=
+ =?utf-8?B?aWtjUFlkT25nd01QeCs4U2JjdWlJdlVOak5ucENDWG80M3lUcnJSSEVVV2d0?=
+ =?utf-8?B?MldTT0VrSUs2VXpmeHJEbFlxVUVOU3pxSWxyQ29DNHVMZmgvY3ArNHMxYmZp?=
+ =?utf-8?B?dWJ6VTAvTW1pbW00b1MzNFVBRlhEZ0hTM3BYQjRCQlBLVFgzOUFPeGtNMk1o?=
+ =?utf-8?B?eks1VHFIbC9scW5haTJYK2toVkZPWU1ONVdONzBTZWxjM3NiVEtqd1VhMHlP?=
+ =?utf-8?B?VWNvM3FYbjVUQ2Rrazc0VVRDUVl2blhPdFRyZ3h1WUJpOEFCalZxS0lZTjQ4?=
+ =?utf-8?B?MUw0S0V5M3ptTGdjWXR1eWR2SFhNcVVLeWRVZHNFQXg0MHUxM09rVXhJdHZ1?=
+ =?utf-8?B?NnNmZVZyeHNGa3I4b0hoOGRhdWxPY3FNVDZpbDBRa1d0eCtTRmpRc2RkZllY?=
+ =?utf-8?B?WFVCRG9Ccy8vNm9oaXl5R21aK3VZUS91dkFTWUFmRENidzhmY050Qmhja1FY?=
+ =?utf-8?B?WCtpSWtwNXA3TnJzcWpFendGRFlYdFNrQUt2SGIzWTgyclJRb1ZBenQ5R3da?=
+ =?utf-8?B?OTZldThzMzlSelVlNG03MFRjOVpHTHFJczlQZGl1MXdiRWhxcnlzb2hDR1ha?=
+ =?utf-8?B?ayt0THFoWFFGRjBuOWoxNllxSUozeUJsTlpVa3JwT2NiWE9kdzAyZU54c3Vy?=
+ =?utf-8?B?ZHZ2c3Z5TGx1WU1WNW9aeHVXZzVvYXBOanlVZ29mK2hhUitjTWFNcXhLT2JJ?=
+ =?utf-8?B?eUdlMGgxb0lLVEMzWldHa3lOdE9uTTZIcG9IaTVmRzZBcW1DTHp4cG15QjRv?=
+ =?utf-8?B?UFR2anNZcEQrODZ2dzh2Ykg5MDNpVENpcnBJUnM2anUyR1JzSUtvRU1DdHBl?=
+ =?utf-8?B?VDhhcXNlNFFucFJQU1M0NkR6VTVnb2kyTzgxNUVFMXV6K1pWdGxkOXFsMU9K?=
+ =?utf-8?B?Qkc1c3JyQmx6UGQ2ZTlYYTlOMjdHcTNvL21nV3VaY0RZRUFEYTY1OCt6RFMw?=
+ =?utf-8?B?SE5Ob1pCU3hXaC9QWDdJakRMUDlLWndVUks3aFBpVWhuVnZGYXdYbXpnWUE4?=
+ =?utf-8?B?dXVsTFdmckJvRDY0V2JmRURRL2I2QVFKMkduZW1LckFYRGlBRGY3Z25RZE1G?=
+ =?utf-8?B?TEdiZjZ6VG1ZMm9WWk4wTjFpRUNEY25PRmRhK2J2blM3bHVKWWpja1lOa25T?=
+ =?utf-8?B?U1lKR1lmS2I5bGxuQlV0ZUJ5dS9OQXZsOHlVdXJJL0dPZmNyUmZISExVVGJJ?=
+ =?utf-8?Q?U8oxDr9emirDf0k8=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: f49JD08caO5z0YvscOEzl1QXuH1LBDXfskO7xJhqTm3cke7E9+qN7ES4dxxPIt+ftWu1SLjFpa6JwExP48zfAVyyWPUsrA4vr9x3JNaUaeEKiFhg8pPbyMEHIP77EXztOXEZQDyFHSJB+PgmBD67hPrTpmXMiJbWkk2WfrJoY1K+AbdINF1i0RrLj4nWY0PFuIejYx3f0GSdzccfRSdhrovBcw8AKm//OtsstLW49mzBhQZ4RRJFEdWyf/J7XZmqLFyoacdhQOnlLPFO13vpbyG/PATv9Ub1ZnOwoZEex3ZYgepuaYbYTKgQSmkSCwVB2C09BIxkor2g5pLKSo8MmQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB566895.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 51f5ffdf-cba9-43da-d914-08df52161adb
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 14:51:40.2382 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: lYQJkezjkiYIPyZRfpAWZhtprg9P+BOQ6qmMe4kWanFkAImXvKIh6UGuaVDIrvVvGo963G3E/U9PXaRWl/fjK/KTqdGTLHqJRUZ2qxPRh4g=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB190939
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -146,265 +267,118 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A multi-buffer packet received in zero copy keeps its shared info, the
-fragment list and its count, in the tailroom of the UMEM chunk of its
-head. Userspace may write the UMEM at any time. A forged page, offset
-and length of a fragment make xdp_copy_frags_from_zc() copy kernel
-memory at an address userspace picks into an skb, and
-bpf_xdp_frags_increase_tail() clear memory there. A forged count makes
-the next fragment land up to 4 KB past the chunk. This needs
-CAP_NET_RAW in the user namespace of the netns, a zero-copy device and
-a socket bound with XDP_USE_SG.
-
-Keep the shared info in the buffer pool, which outlives its buffers
-and the queues that point to it. One shared info per pool is enough,
-as a pool builds one multi-buffer packet at a time. Buffers carry a
-flag for this, set again on every reuse, as drivers may clear it.
-
-Multi-buffer pools now give the device the whole chunk, as
-single-buffer pools already do. Every UMEM accepts a larger headroom,
-also in copy mode, and bpf_xdp_adjust_tail() can grow a zero-copy
-packet up to the end of its chunk.
-
-A backport needs the earlier patches of this series.
-
-Found by an AI code review agent, in its review of another series. Not
-triggered at runtime.
-
-Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Fixes: 24ea50127ecf ("xsk: support mbuf on ZC RX")
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
- include/net/xdp.h           | 32 ++++++++++++++++++++++++++------
- include/net/xdp_sock_drv.h  | 26 ++++++--------------------
- include/net/xsk_buff_pool.h |  2 ++
- net/core/filter.c           |  2 +-
- net/xdp/xdp_umem.c          |  3 +--
- net/xdp/xsk_buff_pool.c     | 20 ++++++++++++--------
- 6 files changed, 48 insertions(+), 37 deletions(-)
-
-diff --git a/include/net/xdp.h b/include/net/xdp.h
-index 07231adfb5f8..052402766988 100644
---- a/include/net/xdp.h
-+++ b/include/net/xdp.h
-@@ -65,6 +65,10 @@ struct xdp_rxq_info {
- 	u32 reg_state;
- 	struct xdp_mem_info mem;
- 	u32 frag_size;
-+	/* Shared info of buffers with %XDP_FLAGS_SINFO_EXT, in the XSk buffer
-+	 * pool, set by xsk_pool_set_rxq_info().
-+	 */
-+	struct skb_shared_info *ext_sinfo;
- } ____cacheline_aligned; /* perf critical, avoid false-sharing */
- 
- struct xdp_txq_info {
-@@ -81,6 +85,13 @@ enum xdp_buff_flags {
- 	 * XDP program is not attached.
- 	 */
- 	XDP_FLAGS_FRAGS_UNREADABLE	= BIT(2),
-+	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
-+	 * the frame, as userspace may write the frame. The frame reserves no
-+	 * tailroom, so the data may reach its end. The pool builds one such
-+	 * buffer at a time, so a consumer that uses the shared info later
-+	 * must copy what it needs.
-+	 */
-+	XDP_FLAGS_SINFO_EXT		= BIT(3),
- };
- 
- struct xdp_buff {
-@@ -178,17 +189,26 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
- 
- /* Reserve memory area at end-of data area.
-  *
-- * This macro reserves tailroom in the XDP buffer by limiting the
-- * XDP/BPF data access to data_hard_end.  Notice same area (and size)
-- * is used for XDP_PASS, when constructing the SKB via build_skb().
-+ * This reserves tailroom in the XDP buffer by limiting the XDP/BPF data
-+ * access to data_hard_end.  Notice same area (and size) is used for
-+ * XDP_PASS, when constructing the SKB via build_skb(). Buffers with
-+ * %XDP_FLAGS_SINFO_EXT keep the shared info elsewhere and reserve none.
-  */
--#define xdp_data_hard_end(xdp)				\
--	((xdp)->data_hard_start + (xdp)->frame_sz -	\
--	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
-+static __always_inline void *xdp_data_hard_end(const struct xdp_buff *xdp)
-+{
-+	u32 tailroom = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
-+
-+	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
-+		tailroom = 0;
-+	return xdp->data_hard_start + xdp->frame_sz - tailroom;
-+}
- 
- static inline struct skb_shared_info *
- xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
- {
-+	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
-+		return READ_ONCE(xdp->rxq)->ext_sinfo;
-+
- 	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
- }
- 
-diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-index a40ad3f90f13..ec74bf3ffa51 100644
---- a/include/net/xdp_sock_drv.h
-+++ b/include/net/xdp_sock_drv.h
-@@ -41,11 +41,6 @@ static inline u32 xsk_pool_get_headroom(struct xsk_buff_pool *pool)
- 	return XDP_PACKET_HEADROOM + pool->headroom;
- }
- 
--static inline u32 xsk_pool_get_tailroom(bool mbuf)
--{
--	return mbuf ? SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) : 0;
--}
--
- static inline u32 xsk_pool_get_chunk_size(struct xsk_buff_pool *pool)
- {
- 	return pool->chunk_size;
-@@ -58,18 +53,7 @@ static inline u32 __xsk_pool_get_rx_frame_size(struct xsk_buff_pool *pool)
- 
- static inline u32 xsk_pool_get_rx_frame_size(struct xsk_buff_pool *pool)
- {
--	u32 frame_size =  __xsk_pool_get_rx_frame_size(pool);
--	struct xdp_umem *umem = pool->umem;
--	bool mbuf;
--
--	/* Reserve tailroom only for zero-copy pools that opted into
--	 * multi-buffer. The reserved area is used for skb_shared_info,
--	 * matching the XDP core's xdp_data_hard_end() layout.
--	 */
--	mbuf = pool->dev && (umem->flags & XDP_UMEM_SG_FLAG);
--	frame_size -= xsk_pool_get_tailroom(mbuf);
--
--	return ALIGN_DOWN(frame_size, 128);
-+	return ALIGN_DOWN(__xsk_pool_get_rx_frame_size(pool), 128);
- }
- 
- static inline u32 xsk_pool_get_rx_frag_step(struct xsk_buff_pool *pool)
-@@ -152,7 +136,6 @@ static inline void xsk_buff_free(struct xdp_buff *xdp)
- 		xp_free(pos);
- 	}
- 
--	xdp_get_shared_info_from_buff(xdp)->nr_frags = 0;
- 	xdp_buff_clear_frags_flag(xdp);
- out:
- 	xp_free(xskb);
-@@ -226,8 +209,11 @@ static inline void xsk_buff_set_size(struct xdp_buff *xdp, u32 size)
- 	xdp->data = xdp->data_hard_start + XDP_PACKET_HEADROOM;
- 	xdp->data_meta = xdp->data;
- 	xdp->data_end = xdp->data + size;
--	/* Frags flag is cleared when the frags of a head are released */
--	xdp->flags &= XDP_FLAGS_HAS_FRAGS;
-+	/* Frags flag is cleared when the frags of a head are released. The
-+	 * shared info stays in the pool, see xp_set_rxq_info(), also for a
-+	 * buffer whose flags a driver cleared.
-+	 */
-+	xdp->flags = (xdp->flags & XDP_FLAGS_HAS_FRAGS) | XDP_FLAGS_SINFO_EXT;
- }
- 
- static inline dma_addr_t xsk_buff_raw_get_dma(struct xsk_buff_pool *pool,
-diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-index 02e89350faf9..ef4bbf7f66b9 100644
---- a/include/net/xsk_buff_pool.h
-+++ b/include/net/xsk_buff_pool.h
-@@ -95,6 +95,8 @@ struct xsk_buff_pool {
- 	 * destructor callback.
- 	 */
- 	spinlock_t cq_prod_lock;
-+	/* Own cache lines, as zero-copy multi-buffer Rx writes it per packet */
-+	struct skb_shared_info sinfo ____cacheline_aligned_in_smp;
- 	struct xdp_buff_xsk *free_heads[];
- };
- 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index b7d38b075ef3..d1c618a546fb 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -4522,7 +4522,7 @@ BPF_CALL_2(bpf_xdp_adjust_tail, struct xdp_buff *, xdp, int, offset)
- 		return bpf_xdp_frags_increase_tail(xdp, offset);
- 	}
- 
--	/* Notice that xdp_data_hard_end have reserved some tailroom */
-+	/* Notice that xdp_data_hard_end may have reserved some tailroom */
- 	if (unlikely(data_end > data_hard_end))
- 		return -EINVAL;
- 
-diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
-index ad72bd96905c..de8a2747ac9f 100644
---- a/net/xdp/xdp_umem.c
-+++ b/net/xdp/xdp_umem.c
-@@ -195,8 +195,7 @@ static int xdp_umem_reg(struct xdp_umem *umem, struct xdp_umem_reg *mr)
- 	if (!unaligned_chunks && chunks_rem)
- 		return -EINVAL;
- 
--	if (headroom > chunk_size - XDP_PACKET_HEADROOM -
--		       SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) - 128)
-+	if (headroom > chunk_size - XDP_PACKET_HEADROOM - 128)
- 		return -EINVAL;
- 
- 	if (mr->flags & XDP_UMEM_TX_METADATA_LEN) {
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index 5ec092f7cb6f..28bdc63551bf 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -107,6 +107,7 @@ struct xsk_buff_pool *xp_create_and_assign_umem(struct xdp_sock *xs,
- 		xskb = &pool->heads[i];
- 		xskb->pool = pool;
- 		xskb->xdp.frame_sz = umem->chunk_size - umem->headroom;
-+		xskb->xdp.flags = XDP_FLAGS_SINFO_EXT;
- 		INIT_LIST_HEAD(&xskb->list_node);
- 		if (pool->unaligned)
- 			pool->free_heads[i] = xskb;
-@@ -125,8 +126,15 @@ void xp_set_rxq_info(struct xsk_buff_pool *pool, struct xdp_rxq_info *rxq)
- {
- 	u32 i;
- 
-+	/* Userspace may write the UMEM. Keep the shared info in the pool,
-+	 * and let the device write up to the end of each chunk. A NAPI may
-+	 * still run on the buffers, so publish the shared info first.
-+	 */
-+	rxq->ext_sinfo = &pool->sinfo;
-+	/* Pairs with READ_ONCE(xdp->rxq) in xdp_get_shared_info_from_buff() */
-+	smp_wmb();
- 	for (i = 0; i < pool->heads_cnt; i++)
--		pool->heads[i].xdp.rxq = rxq;
-+		WRITE_ONCE(pool->heads[i].xdp.rxq, rxq);
- }
- EXPORT_SYMBOL(xp_set_rxq_info);
- 
-@@ -229,12 +237,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 		segs = 1;
- 	}
- 
--	/* open-code xsk_pool_get_rx_frame_size() as pool->dev is not
--	 * set yet at this point; we are before getting down to driver
--	 */
--	frame_size = __xsk_pool_get_rx_frame_size(pool) -
--		     xsk_pool_get_tailroom(mbuf);
--	frame_size = ALIGN_DOWN(frame_size, 128);
-+	frame_size = xsk_pool_get_rx_frame_size(pool);
- 
- 	if (needed > frame_size * segs) {
- 		err = -EINVAL;
-@@ -629,7 +632,8 @@ struct xdp_buff *xp_alloc(struct xsk_buff_pool *pool)
- 
- 	xskb->xdp.data = xskb->xdp.data_hard_start + XDP_PACKET_HEADROOM;
- 	xskb->xdp.data_meta = xskb->xdp.data;
--	xskb->xdp.flags &= XDP_FLAGS_HAS_FRAGS;
-+	xskb->xdp.flags = (xskb->xdp.flags & XDP_FLAGS_HAS_FRAGS) |
-+			  XDP_FLAGS_SINFO_EXT;
- 
- 	if (pool->dev)
- 		xp_dma_sync_for_device(pool, xskb->dma, pool->frame_len);
--- 
-2.53.1
-
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogQmrDtnJuIFTDtnBlbCA8
+Ympvcm5Aa2VybmVsLm9yZz4NCj4gU2VudDogVGh1cnNkYXksIERlY2VtYmVyIDMsIDIwMjYgMTA6
+NTcgQU0NCj4gVG86IEthcmxzc29uLCBNYWdudXMgPG1hZ251cy5rYXJsc3NvbkBpbnRlbC5jb20+
+OyBGaWphbGtvd3NraSwgTWFjaWVqDQo+IDxtYWNpZWouZmlqYWxrb3dza2lAaW50ZWwuY29tPjsg
+TG9iYWtpbiwgQWxla3NhbmRlcg0KPiA8YWxla3NhbmRlci5sb2Jha2luQGludGVsLmNvbT47IEFs
+ZXhlaSBTdGFyb3ZvaXRvdiA8YXN0QGtlcm5lbC5vcmc+Ow0KPiBEYW5pZWwgQm9ya21hbm4gPGRh
+bmllbEBpb2dlYXJib3gubmV0PjsgSmVzcGVyIERhbmdhYXJkIEJyb3Vlcg0KPiA8aGF3a0BrZXJu
+ZWwub3JnPjsgSm9obiBGYXN0YWJlbmQgPGpvaG4uZmFzdGFiZW5kQGdtYWlsLmNvbT47IEFuZHJp
+aQ0KPiBOYWtyeWlrbyA8YW5kcmlpQGtlcm5lbC5vcmc+OyBFZHVhcmQgWmluZ2VybWFuIDxlZGR5
+ejg3QGdtYWlsLmNvbT47DQo+IEt1bWFyIEthcnRpa2V5YSBEd2l2ZWRpIDxtZW14b3JAZ21haWwu
+Y29tPjsgRGF2aWQgUy4gTWlsbGVyDQo+IDxkYXZlbUBkYXZlbWxvZnQubmV0PjsgRXJpYyBEdW1h
+emV0IDxlZHVtYXpldEBrZXJuZWwub3JnPjsgSmFrdWINCj4gS2ljaW5za2kgPGt1YmFAa2VybmVs
+Lm9yZz47IFBhb2xvIEFiZW5pIDxwYWJlbmlAcmVkaGF0LmNvbT47IFdpbGxlbSBkZQ0KPiBCcnVp
+am4gPHdpbGxlbWJAZ29vZ2xlLmNvbT47IEFuZHJldyBMdW5uIDxhbmRyZXcrbmV0ZGV2QGx1bm4u
+Y2g+Ow0KPiBOZ3V5ZW4sIEFudGhvbnkgTCA8YW50aG9ueS5sLm5ndXllbkBpbnRlbC5jb20+OyBL
+aXRzemVsLCBQcnplbXlzbGF3DQo+IDxwcnplbXlzbGF3LmtpdHN6ZWxAaW50ZWwuY29tPjsgbmV0
+ZGV2QHZnZXIua2VybmVsLm9yZzsNCj4gYnBmQHZnZXIua2VybmVsLm9yZw0KPiBDYzogQmrDtnJu
+IFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz47IFNpbW9uIEhvcm1hbiA8aG9ybXNAa2VybmVsLm9y
+Zz47DQo+IFN0YW5pc2xhdiBGb21pY2hldiA8c2RmQGZvbWljaGV2Lm1lPjsgTWFydGluIEthRmFp
+IExhdQ0KPiA8bWFydGluLmxhdUBsaW51eC5kZXY+OyBTb25nIExpdSA8c29uZ0BrZXJuZWwub3Jn
+PjsgWW9uZ2hvbmcgU29uZw0KPiA8eW9uZ2hvbmcuc29uZ0BsaW51eC5kZXY+OyBKaXJpIE9sc2Eg
+PGpvbHNhQGtlcm5lbC5vcmc+OyBFbWlsIFRzYWxhcGF0aXMNCj4gPGVtaWxAZXRzYWxhcGF0aXMu
+Y29tPjsgSWhvciBTb2xvZHJhaSA8aWhvci5zb2xvZHJhaUBsaW51eC5kZXY+OyBpbnRlbC0NCj4g
+d2lyZWQtbGFuQGxpc3RzLm9zdW9zbC5vcmc7IENsw6ltZW50IExlY2lnbmUgPGNsZWNpZ25lQGdv
+b2dsZS5jb20+Ow0KPiBNaWNoYWwgU3dpYXRrb3dza2kgPG1pY2hhbC5zd2lhdGtvd3NraUBsaW51
+eC5pbnRlbC5jb20+OyBTcmlyYW0NCj4gWWFnbmFyYW1hbiA8c3JpcmFtLnlhZ25hcmFtYW5AZXJp
+Y3Nzb24uY29tPjsgS3VydCBLYW56ZW5iYWNoDQo+IDxrdXJ0QGxpbnV0cm9uaXguZGU+DQo+IFN1
+YmplY3Q6IFtQQVRDSCBuZXQgdjMgMy80XSBpbnRlbDogQ29weSB0aGUgZXhhY3QgbGVuZ3RoIG9m
+IFhTayBwYWNrZXRzDQo+IHRvIHNrYnMNCj4gDQo+IGk0MGUsIGlnYiwgaWdjIGFuZCBpeGdiZSBj
+b3B5IGFuIFhTayB6ZXJvLWNvcHkgcGFja2V0IHRoYXQgdGhlIFhEUA0KPiBwcm9ncmFtIHBhc3Nl
+cyBpbnRvIGEgbmV3IHNrYiwgYW5kIHJvdW5kIHRoZSBsZW5ndGggb2YgdGhlIGNvcHkgdXAgdG8g
+YQ0KPiBtdWx0aXBsZSBvZiA4IGJ5dGVzLiBUaGUgY29weSB0aGVuIHJlYWRzIHVwIHRvIDcgYnl0
+ZXMgcGFzdCB0aGUgZW5kIG9mDQo+IHRoZSBkYXRhLiBXaGVuIHRoZSBkYXRhIGVuZHMgYXQgdGhl
+IGVuZCBvZiB0aGUgbGFzdCBjaHVuayBvZiB0aGUgVU1FTSwNCj4gdGhlIHJlYWQgaGl0cyB0aGUg
+Z3VhcmQgcGFnZSBhZnRlciB0aGUgVU1FTSBtYXBwaW5nIGFuZCBmYXVsdHMuDQo+IA0KPiBPbiBp
+NDBlIHRoZSBkZXZpY2UgY2FuIGFscmVhZHkgZmlsbCBhIHNpbmdsZS1idWZmZXIgY2h1bmsgdG8g
+aXRzIGVuZC4NCj4gVGhlIGxhc3QgcGF0Y2ggb2YgdGhpcyBzZXJpZXMgbGV0cyBtdWx0aS1idWZm
+ZXIgcG9vbHMgYW5kDQo+IGJwZl94ZHBfYWRqdXN0X3RhaWwoKSByZWFjaCB0aGUgZW5kIG9mIGEg
+Y2h1bmsgb24gYWxsIGZvdXIuDQo+IA0KPiBDb3B5IHRoZSBleGFjdCBsZW5ndGguDQo+IA0KPiBG
+b3VuZCBieSBhbiBBSSBjb2RlIHJldmlldyBhZ2VudCBpbiByZXZpZXcgb2YgdGhpcyBzZXJpZXMu
+IFJlcHJvZHVjZWQgb24NCj4gaWdiIGluIFFFTVUuIEFuIEFGX1hEUCBzb2NrZXQgaW4gemVybyBj
+b3B5IHdpdGggNEsgY2h1bmtzIGFuZCBvbmx5IHRoZQ0KPiBsYXN0IGNodW5rIG9mIHRoZSBVTUVN
+IGluIHRoZSBGSUxMIHJpbmcsIGFuZCBhbiBYRFAgcHJvZ3JhbSB0aGF0IGFkZHMgNA0KPiBieXRl
+cyBvZiBtZXRhZGF0YSwgZ3Jvd3MgdGhlIHRhaWwgdG8gdGhlIGVuZCBvZiB0aGUgY2h1bmsgYW5k
+IHBhc3NlcyB0aGUNCj4gcGFja2V0Og0KPiANCj4gICBCVUc6IHVuYWJsZSB0byBoYW5kbGUgcGFn
+ZSBmYXVsdCBmb3IgYWRkcmVzczogZmZhMDAwMDAwMTA0ODAwMA0KPiAgIFJJUDogMDAxMDptZW1j
+cHkrMHhjLzB4MzANCj4gICAgaWdiX2NsZWFuX3J4X2lycV96YysweDhhNy8weDE1MjANCj4gICAg
+aWdiX3BvbGwrMHgxMDM5LzB4NGY1MA0KPiANCj4gV2l0aCB0aGlzIHBhdGNoIHRoZSBzYW1lIHRl
+c3QgcGFzc2VzLg0KPiANCj4gRml4ZXM6IDZkYmEyOTUzN2MwZiAoImk0MGU6IHJlc3BlY3QgbWV0
+YWRhdGEgb24gWFNLIFJ4IHRvIHNrYiIpDQo+IEZpeGVzOiBmMzIyYTYyMGJlNjkgKCJpeGdiZTog
+cmVzcGVjdCBtZXRhZGF0YSBvbiBYU0sgUnggdG8gc2tiIikNCj4gRml4ZXM6IGY5ZTYxZDM2NWJh
+ZiAoImlnYzogZG9uJ3QgcmVzZXJ2ZSBleGNlc3NpdmUgWERQX1BBQ0tFVF9IRUFEUk9PTQ0KPiBv
+biBYU0sgUnggdG8gc2tiIikNCj4gRml4ZXM6IDJjNjE5NjAxM2Y4NCAoImlnYjogQWRkIEFGX1hE
+UCB6ZXJvLWNvcHkgUnggc3VwcG9ydCIpDQo+IEFja2VkLWJ5OiBBbGV4YW5kZXIgTG9iYWtpbiA8
+YWxla3NhbmRlci5sb2Jha2luQGludGVsLmNvbT4NCj4gU2lnbmVkLW9mZi1ieTogQmrDtnJuIFTD
+tnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4NCj4gLS0tDQo+ICBkcml2ZXJzL25ldC9ldGhlcm5ldC9p
+bnRlbC9pNDBlL2k0MGVfeHNrLmMgICB8IDMgKy0tDQo+ICBkcml2ZXJzL25ldC9ldGhlcm5ldC9p
+bnRlbC9pZ2IvaWdiX3hzay5jICAgICB8IDMgKy0tDQo+ICBkcml2ZXJzL25ldC9ldGhlcm5ldC9p
+bnRlbC9pZ2MvaWdjX21haW4uYyAgICB8IDMgKy0tDQo+ICBkcml2ZXJzL25ldC9ldGhlcm5ldC9p
+bnRlbC9peGdiZS9peGdiZV94c2suYyB8IDMgKy0tDQo+ICA0IGZpbGVzIGNoYW5nZWQsIDQgaW5z
+ZXJ0aW9ucygrKSwgOCBkZWxldGlvbnMoLSkNCj4gDQo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25l
+dC9ldGhlcm5ldC9pbnRlbC9pNDBlL2k0MGVfeHNrLmMNCj4gYi9kcml2ZXJzL25ldC9ldGhlcm5l
+dC9pbnRlbC9pNDBlL2k0MGVfeHNrLmMNCj4gaW5kZXggNWY1ZjMzYjJhMDk3Li4wM2RkOTQ5YTE2
+YjUgMTAwNjQ0DQo+IC0tLSBhL2RyaXZlcnMvbmV0L2V0aGVybmV0L2ludGVsL2k0MGUvaTQwZV94
+c2suYw0KPiArKysgYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9pNDBlL2k0MGVfeHNrLmMN
+Cj4gQEAgLTMwOCw4ICszMDgsNyBAQCBzdGF0aWMgc3RydWN0IHNrX2J1ZmYgKmk0MGVfY29uc3Ry
+dWN0X3NrYl96YyhzdHJ1Y3QNCj4gaTQwZV9yaW5nICpyeF9yaW5nLA0KPiAgCWlmICh1bmxpa2Vs
+eSghc2tiKSkNCj4gIAkJZ290byBvdXQ7DQo+IA0KPiAtCW1lbWNweShfX3NrYl9wdXQoc2tiLCB0
+b3RhbHNpemUpLCB4ZHAtPmRhdGFfbWV0YSwNCj4gLQkgICAgICAgQUxJR04odG90YWxzaXplLCBz
+aXplb2YobG9uZykpKTsNCj4gKwltZW1jcHkoX19za2JfcHV0KHNrYiwgdG90YWxzaXplKSwgeGRw
+LT5kYXRhX21ldGEsIHRvdGFsc2l6ZSk7DQo+IA0KPiAgCWlmIChtZXRhc2l6ZSkgew0KPiAgCQlz
+a2JfbWV0YWRhdGFfc2V0KHNrYiwgbWV0YXNpemUpOw0KPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9u
+ZXQvZXRoZXJuZXQvaW50ZWwvaWdiL2lnYl94c2suYw0KPiBiL2RyaXZlcnMvbmV0L2V0aGVybmV0
+L2ludGVsL2lnYi9pZ2JfeHNrLmMNCj4gaW5kZXggY2U0YTdiNThjYWQyLi5hYTAwYzM2ZmU2M2Yg
+MTAwNjQ0DQo+IC0tLSBhL2RyaXZlcnMvbmV0L2V0aGVybmV0L2ludGVsL2lnYi9pZ2JfeHNrLmMN
+Cj4gKysrIGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50ZWwvaWdiL2lnYl94c2suYw0KPiBAQCAt
+MjgwLDggKzI4MCw3IEBAIHN0YXRpYyBzdHJ1Y3Qgc2tfYnVmZiAqaWdiX2NvbnN0cnVjdF9za2Jf
+emMoc3RydWN0DQo+IGlnYl9yaW5nICpyeF9yaW5nLA0KPiAgCWlmICh0aW1lc3RhbXApDQo+ICAJ
+CXNrYl9od3RzdGFtcHMoc2tiKS0+aHd0c3RhbXAgPSB0aW1lc3RhbXA7DQo+IA0KPiAtCW1lbWNw
+eShfX3NrYl9wdXQoc2tiLCB0b3RhbHNpemUpLCB4ZHAtPmRhdGFfbWV0YSwNCj4gLQkgICAgICAg
+QUxJR04odG90YWxzaXplLCBzaXplb2YobG9uZykpKTsNCj4gKwltZW1jcHkoX19za2JfcHV0KHNr
+YiwgdG90YWxzaXplKSwgeGRwLT5kYXRhX21ldGEsIHRvdGFsc2l6ZSk7DQo+IA0KPiAgCWlmICht
+ZXRhc2l6ZSkgew0KPiAgCQlza2JfbWV0YWRhdGFfc2V0KHNrYiwgbWV0YXNpemUpOw0KPiBkaWZm
+IC0tZ2l0IGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50ZWwvaWdjL2lnY19tYWluLmMNCj4gYi9k
+cml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9pZ2MvaWdjX21haW4uYw0KPiBpbmRleCAxZmI1ZjNj
+YmU5M2MuLmEzYjE1M2JiYjA4MSAxMDA2NDQNCj4gLS0tIGEvZHJpdmVycy9uZXQvZXRoZXJuZXQv
+aW50ZWwvaWdjL2lnY19tYWluLmMNCj4gKysrIGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50ZWwv
+aWdjL2lnY19tYWluLmMNCj4gQEAgLTI3NDksOCArMjc0OSw3IEBAIHN0YXRpYyBzdHJ1Y3Qgc2tf
+YnVmZiAqaWdjX2NvbnN0cnVjdF9za2JfemMoc3RydWN0DQo+IGlnY19yaW5nICpyaW5nLA0KPiAg
+CWlmICh1bmxpa2VseSghc2tiKSkNCj4gIAkJcmV0dXJuIE5VTEw7DQo+IA0KPiAtCW1lbWNweShf
+X3NrYl9wdXQoc2tiLCB0b3RhbHNpemUpLCB4ZHAtPmRhdGFfbWV0YSwNCj4gLQkgICAgICAgQUxJ
+R04odG90YWxzaXplLCBzaXplb2YobG9uZykpKTsNCj4gKwltZW1jcHkoX19za2JfcHV0KHNrYiwg
+dG90YWxzaXplKSwgeGRwLT5kYXRhX21ldGEsIHRvdGFsc2l6ZSk7DQo+IA0KPiAgCWlmIChtZXRh
+c2l6ZSkgew0KPiAgCQlza2JfbWV0YWRhdGFfc2V0KHNrYiwgbWV0YXNpemUpOw0KPiBkaWZmIC0t
+Z2l0IGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50ZWwvaXhnYmUvaXhnYmVfeHNrLmMNCj4gYi9k
+cml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9peGdiZS9peGdiZV94c2suYw0KPiBpbmRleCA4OWY5
+NmM0NjNmMDIuLjBkNTY0NjY5NTZjMSAxMDA2NDQNCj4gLS0tIGEvZHJpdmVycy9uZXQvZXRoZXJu
+ZXQvaW50ZWwvaXhnYmUvaXhnYmVfeHNrLmMNCj4gKysrIGIvZHJpdmVycy9uZXQvZXRoZXJuZXQv
+aW50ZWwvaXhnYmUvaXhnYmVfeHNrLmMNCj4gQEAgLTIyNCw4ICsyMjQsNyBAQCBzdGF0aWMgc3Ry
+dWN0IHNrX2J1ZmYgKml4Z2JlX2NvbnN0cnVjdF9za2JfemMoc3RydWN0DQo+IGl4Z2JlX3Jpbmcg
+KnJ4X3JpbmcsDQo+ICAJaWYgKHVubGlrZWx5KCFza2IpKQ0KPiAgCQlyZXR1cm4gTlVMTDsNCj4g
+DQo+IC0JbWVtY3B5KF9fc2tiX3B1dChza2IsIHRvdGFsc2l6ZSksIHhkcC0+ZGF0YV9tZXRhLA0K
+PiAtCSAgICAgICBBTElHTih0b3RhbHNpemUsIHNpemVvZihsb25nKSkpOw0KPiArCW1lbWNweShf
+X3NrYl9wdXQoc2tiLCB0b3RhbHNpemUpLCB4ZHAtPmRhdGFfbWV0YSwgdG90YWxzaXplKTsNCj4g
+DQo+ICAJaWYgKG1ldGFzaXplKSB7DQo+ICAJCXNrYl9tZXRhZGF0YV9zZXQoc2tiLCBtZXRhc2l6
+ZSk7DQo+IC0tDQo+IDIuNTMuMS1NZXRhDQoNClJldmlld2VkLWJ5OiBBbGVrc2FuZHIgTG9rdGlv
+bm92IDxhbGVrc2FuZHIubG9rdGlvbm92QGludGVsLmNvbT4NCg==
