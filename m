@@ -1,110 +1,120 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82ADB606A322
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 22:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D01606A322
+	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 23:47:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=aPoIeSgl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFwwpjnU
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=3B4fLheh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/eClI/x
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5A6FD60A38;
-	Fri,  4 Dec 2026 22:53:46 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3653E40ECD;
+	Fri,  4 Dec 2026 23:47:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id c75M6Co13d0G; Fri,  4 Dec 2026 22:53:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1ECCF608AD
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796424824;
-	b=d6LTwWasNrSr6Mf2hHNs2F+IKH5m8k9Os+EyeGi0BCIXxeN1gvGrNlgYwfFYk5Tr4XmL
-	 nE7SIMkGpAq1mtiXKnV0SsSOQszS1WFaW6Hfr+bPio7QPeUUUnnwsdeo1k1h+PdxhtYwx
-	 Xf0bXXVMkHgD5MwYmIxPvGLSspqWsM/9E7Bu7WvRUazd6HnHPLcENqIUOWJQQVxLJbckc
-	 mOpmaKOriQlHI9xE7SjzTcoChBZ+NuZwAvafXQ0TJCWcZZQhBYAuxWyWMcEiPA8NZw2dk
-	 jfWpEfukK9KMM9aL6Uo3l/VxK5qQtdEM0EGWVhrwZPFR86FvR0jlCoj2thO9y/Fkszw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2vQA7Y7jEbXB; Fri,  4 Dec 2026 23:47:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0A70C40ECE
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796428040;
+	b=hlbKUqta3pM5feURAQZwixbGnbHGam6WI6yIn7p8uJ9MMDEJcTqNJJPvRRANvU5AIvKL
+	 O6WGgCVPvtrxk2/y9kGWbPe7F1iFPEVXw5ecqW1K+AFMVHTfn/4/QbfFSQeyYA3IhO+Zu
+	 UhuCihVoHqNAPn8D0xFI5myeiLFWhZJnNbS3RReguOb9NMpcyt9SAKc/ytOG5Ljhdap3g
+	 VcoWzvTFKlpcRq37+AAymkbltTjmlRepiTRONIpYJPIQu3S75cHxRcSLA925DE8q9gZpP
+	 PxV03fuVbDxV1wayGjviL+WbaAAG48/GYxpQbwEj9m//HEl+EAzYgQSetoPmfYh1WjA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796424824;
+	c=relaxed/relaxed; t=1796428040;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:Date:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=t05yhjKhonmR6kUdKzRabzCA/mOJsksQxnoBquOafMI=;
-	b=A+IT6ffo/nEALvkn6gyz65hi5Jduwn29G8ZHxmxvdkBZvzS7CmI23bl6lx2ZkzLFFOHZ
-	 2KY2Bpmd8PyurxTgok7OaTjkLy3Ro1ShvIfn4Yj0OFMdnaonb8CzOvKMgxLpCktKDfW8R
-	 i1ftxZgwAH9hIVAGBIxs9yMNsuyS7m6ktBHj2OB0Gfp3t0hZsfwrS94RpKt0k9ZCCNtnU
-	 hQS1QFXKkOBfsTNObdcnJaZSxyHYthschPmegeXMvAyUNNUtLNq6TtBhj9FEuwi/wDP2y
-	 rr25wANkhpjznIDeMiJ5LsmI3ZRyF5CdiW9ijJ2puyvm/9+BXovWGAxOJpvaxDtoK/Q==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=pKHrwfJcvE78yZYGYSRgkVuTzSox/roeIpZeTNUkP7Y=;
+	b=VXTZem03NmAxypOqDpatKcB03+V/o3BeJrNXcvUIgorLnF4w7oHilevsA4qaUSj3T+CP
+	 hk50Cothm91hHHhUGoR5npwF8G7mAMVl846+QmRL2uaW+G/UkW1o/lFyavIuGF5lvOeGp
+	 XY+LjXr2VSvjMJFoxZa1a6RcgZidelU4PWy7vSeOJkaucjh7ToWC6Xu4mUxEqmglvsloe
+	 PMAc8mHyFiAvmPy/P+NcWOjyNn1LPC2XL4tBQim+VgbIuW9x5vr/TDpQsZB7r7cC+PSs8
+	 JR6OkWvPOWbIks7JPWdLqoDb5MtAGCDHdmGLxt4zBoqNV1dRhW67Yidc7paQ3/UE/qQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/eClI/x";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796424824;
-	bh=t05yhjKhonmR6kUdKzRabzCA/mOJsksQxnoBquOafMI=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
+	s=default; t=1796428040;
+	bh=pKHrwfJcvE78yZYGYSRgkVuTzSox/roeIpZeTNUkP7Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=aPoIeSgl24FPOlBJGl8Vnv8O0MIaExPC3mID2nQSXIVXTgWWW+0fxqZdOFkmUzQ/A
-	 upkDGlrk/MB6xjRKu0IlgP6ako05HbA8k76RdPYV8SSFx/QPWnBAZQL4CJgBwNbkVf
-	 WZrSQlu7Blep+Lfo3CECFPj+LGFpdKiNpG1RCKHNNqQcnGRAdUahBajHuOsk41111T
-	 RIVP24zNP1a+3zIPVLRBTARnCv7a9lKs5ixoICGWvbQ48yfpoN+dTgUem2TXau/wQj
-	 qrl2imdaVan5innF7Ytq+wZtM5qFRPCJeENVil14faHq0fGZHcC0fMbqagqdnnqirc
-	 wgbxrl+Ug03fA==
+	 From;
+	b=3B4fLhehQbYuYr5TH6fen6tBbDyM2207pGlrTammQVsHKFiDJu5oXtaDUqI5GrsYN
+	 IneljMtKBVj8jLPDx2mHdWYx9dxr2tDQa2jBNXkr6YD9R6VcwaJIwKN+0KYM3oPIel
+	 9J5PwB/FOQ2QzzvWIfrEf9W4pm1yx8cJGNXYBmRhPxHO+2g4npzttxmsjHPFGnRxM9
+	 8bqVXN+VITVzdW+sKcWwD3MQhulBl2afi6C5m1Z1G9mMKNCehAmiafzPyz5NXJX4Et
+	 VutHB5TKJht+muOet+RckWApmNxtUOMUm+IDifcAh5S4AxrlHXSfqblPnpniBnUZWr
+	 bSzwnWRF0LyJw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1ECCF608AD;
-	Fri,  4 Dec 2026 22:53:44 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 5390B158
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 22:53:43 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0A70C40ECE;
+	Fri,  4 Dec 2026 23:47:20 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 35FA4158
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 23:47:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 3950C81F99
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 22:53:43 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 1C0AA40ECE
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 23:47:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bXRJyyCWeY9G for <intel-wired-lan@lists.osuosl.org>;
- Fri,  4 Dec 2026 22:53:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 45E4281F8D
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0B9jLz-taZgR for <intel-wired-lan@lists.osuosl.org>;
+ Fri,  4 Dec 2026 23:47:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C33E240ECD
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=QFwwpjnU
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 45E4281F8D
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 22:53:41 +0000 (UTC)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=Y/eClI/x
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C33E240ECD
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 23:47:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5E26545082;
- Fri,  4 Dec 2026 22:53:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AC0B1F00936;
- Fri,  4 Dec 2026 22:53:41 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id D253360CD4;
+ Fri,  4 Dec 2026 23:47:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A33621F00936;
+ Fri,  4 Dec 2026 23:47:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796424821;
- bh=t05yhjKhonmR6kUdKzRabzCA/mOJsksQxnoBquOafMI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QFwwpjnU6T3Qf4WC2QS0E/CvRhUu0jzrpQWkcqovmcwhcsQ/t15x/esDAmWvxW8P9
- JOeS4ozl9wXTefmjcMKzQ7VU488VRIoro+3498q5T4JmbEVvE5Oo8tJlaScIzWi9lk
- 02QWTf+xxxkR3QqxFf7jLJjPSqKW8qR8rW6xf1yQifGw0H6O1x6+KHLLiCmnBH81jF
- wq2ZYGNxCr9e3nZJFLTjKKpzR0vUigVWfo6BKta18DsKK17x1KdiHsRzRB8+l7ZPuq
- a8Toc1T6gTLez3ipdNBlbJyoFoqLcejdWS6rzgqWj2tLAb25pfrlpZnMamW8MBYoJ0
- HEoAUEYK0aO+g==
-Message-ID: <sashiko-outbox-250788@kernel.org>
-From: sashiko-bot@kernel.org
+ s=k20260515; t=1796428035;
+ bh=pKHrwfJcvE78yZYGYSRgkVuTzSox/roeIpZeTNUkP7Y=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=Y/eClI/xRMn3lDgCZtcqvqFhpKFcKy7bL8gPrz1XFRWNV4bHDAVG+2WG2hoidVyww
+ QvPCBJFdR8rm7xRWD6WSD58NaBZFunOKcw58WJx1aNFutGwndUUtRzovZ4wKuj7nHr
+ BXpyz9llBujb5uvsxkSQq4gA6iQWNBx+2FlkbhpH6WvEWRlue130ZXjAK7A322kgjs
+ f43UkE8hQS7mNCwiKOmlSYr/WVWHg6v6GRtF00vO1u1FnlOodfGC+rMmwUywtcBTib
+ LnUvzfurdLaA84dP3UnllmwPlMUDhBvQXNlcvdYStKPFrfIRrLyUDqyydjIHF4cO5A
+ SONv0vnf8Nacg==
 Subject: Re: [PATCH net v2] i40e: stop XSK queue pairs in VSI shutdown order
-To: "Matt Thompson" <matt@boondocker.io>
-Cc: intel-wired-lan@lists.osuosl.org, bpf@vger.kernel.org
+From: netdev-bot+sashiko@kernel.org
+To: matt@boondocker.io
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, bpf@vger.kernel.org, 
+ stable@vger.kernel.org
+Date: Fri, 04 Dec 2026 23:47:14 +0000
+Message-ID: <179642803419.3146.8192971095663256302@kernel.org>
 In-Reply-To: <20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2@boondocker.io>
 References: <20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2@boondocker.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:53:40 +0000
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -115,35 +125,50 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] i40e: i40e_pf_txq_wait() 20 ms timeout multiplies
-  sequentially across VFs
-- [Low] i40e: Rx enable timeout log dropped in
-  i40e_queue_pair_toggle_rings()
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 3
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] If a queue-pair disable times out, the error path still frees
+  buffers the device may own and leaves the PF stuck in…
+- [Medium] i40e: i40e_pf_txq_wait() 20 ms timeout multiplies sequentially
+  across VFs
+- [Low] The patch changes timing for every caller of the shared helper
+  i40e_pf_txq_wait(), but the commit message only describes the AF_XDP…
+- [Low] In the rewritten enable branch of i40e_queue_pair_toggle_rings(),
+  an Rx enable timeout is now silent.
+- [Low] The concern is that the kernel-doc of i40e_pf_txq_wait()
+  ("Returns -ETIMEDOUT in case of failing to reach the requested state…
+
+Pre-existing issues:
+- [High] The per-queue-pair disable path never stops the netdev Tx
+  subqueue before tearing down the regular Tx ring.
+
 --
-
-commit 93f51afdbe4fd98b091222e08a53b9e822832e16
-Author: Matt Thompson <matt@boondocker.io>
 
 i40e: stop XSK queue pairs in VSI shutdown order
 
-This commit updates i40e_queue_pair_toggle_rings() to match the whole-VSI
-shutdown and startup sequence, shares the per-queue disable wait with
-i40e_vsi_wait_queues_disabled(), and converts i40e_pf_txq_wait() to
-read_poll_timeout() with a 20 ms disable timeout.
+This commit makes the i40e per-queue-pair disable path follow the
+whole-VSI shutdown sequence, and on enable it brings Rx up before Tx. It
+also converts i40e_pf_txq_wait() to read_poll_timeout() with a 1ms enable
+deadline and a 20ms disable deadline. The per-queue disabled wait moves
+into a new helper, i40e_queue_pair_wait_queues_disabled().
 
-> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/et=
-hernet/intel/i40e/i40e_main.c
+> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
 > index abbc71e815ae3..555eac07e28b8 100644
 > --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
 > +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
@@ -152,95 +177,249 @@ hernet/intel/i40e/i40e_main.c
 
 > @@ -4660,6 +4661,8 @@ static void i40e_netpoll(struct net_device *netdev)
 >  #endif
-> =20
+>  
 >  #define I40E_QTX_ENA_WAIT_COUNT 50
 > +#define I40E_TXQ_ENABLE_TIMEOUT_US 1000
 > +#define I40E_TXQ_DISABLE_TIMEOUT_US 20000
-> =20
+>  
 >  /**
 >   * i40e_pf_txq_wait - Wait for a PF's Tx queue to be enabled or disabled
-> @@ -4674,20 +4677,16 @@ static void i40e_netpoll(struct net_device *netde=
-v)
+> @@ -4674,20 +4677,16 @@ static void i40e_netpoll(struct net_device *netdev)
 >   **/
 >  static int i40e_pf_txq_wait(struct i40e_pf *pf, int pf_q, bool enable)
 >  {
 > -	int i;
 >  	u32 tx_reg;
-> =20
-> -	for (i =3D 0; i < I40E_QUEUE_WAIT_RETRY_LIMIT; i++) {
-> -		tx_reg =3D rd32(&pf->hw, I40E_QTX_ENA(pf_q));
-> -		if (enable =3D=3D !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK))
-> -			break;
-> -
-> -		usleep_range(10, 20);
-> -	}
-> -	if (i >=3D I40E_QUEUE_WAIT_RETRY_LIMIT)
-> -		return -ETIMEDOUT;
-> -
-> -	return 0;
+>  
+
+[Severity: Medium]
+Could the longer disable deadline turn into a multi-second stall on
+SR-IOV setups?
+
+i40e_reset_all_vfs() walks every VF up to pf->num_alloc_vfs and calls
+i40e_vsi_wait_queues_disabled() for each VF VSI. It ignores the return
+value. i40e_free_vfs() does the same for VFs without
+I40E_VF_STATE_INIT set.
+
+Neither loop stops on the first -ETIMEDOUT, and neither shares one
+deadline across VFs. The earlier VPGEN_VFRSTAT wait in
+i40e_reset_all_vfs() does share one. i40e_pf_wait_queues_disabled()
+stops on the first error.
+
+Before this patch, a Tx queue that never cleared QENA_STAT cost about
+100-200us per VSI. With I40E_TXQ_DISABLE_TIMEOUT_US it costs 20ms per
+VSI. With I40E_MAX_VF_COUNT (128) VFs, that adds up to about 2.56
+seconds.
+
+A surprise removal or PCIe link loss is enough to hit this. rd32() then
+returns 0xffffffff, so QENA_STAT reads as set forever and every call
+runs for the full 20ms. i40e_control_tx_q(), i40e_control_rx_q() and
+the VFRSTAT loop all finish quickly on such reads. That leaves
+i40e_pf_txq_wait() as the bottleneck.
+
+When lock_acquired is true, i40e_rebuild() keeps rtnl held across
+i40e_reset_all_vfs(). That covers callers such as
+i40e_do_reset_safe() and the i40e_io_resume() path, so the whole stall
+happens under rtnl.
+
+Should i40e_pf_txq_wait() give up early on an all-ones read? Or should
+the VF loops share a single deadline, or stop after the first timeout?
+Is the 20ms disable deadline needed for VF queues at all, or only for
+the XSK queue-pair path this patch is fixing?
+
+[ ... ]
+
 > +	/* QENA_STAT stays set until the disable marker leaves the Tx pipe.
 > +	 * The pipe can take milliseconds to drain even when the ring is empty.
 > +	 */
 > +	return read_poll_timeout(rd32, tx_reg,
-> +				 enable =3D=3D !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK),
+> +				 enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK),
 > +				 200, enable ? I40E_TXQ_ENABLE_TIMEOUT_US :
 > +				 I40E_TXQ_DISABLE_TIMEOUT_US, false, &pf->hw,
 > +				 I40E_QTX_ENA(pf_q));
 >  }
 
-[Severity: Medium]
-Can the 20 ms disable timeout in i40e_pf_txq_wait() multiply into a
-multi-second stall across VFs?
+[Severity: Low]
 
-i40e_reset_all_vfs() and i40e_free_vfs() call
-i40e_vsi_wait_queues_disabled() per VF and ignore -ETIMEDOUT.  If a
-wedged Tx pipe or PCIe link loss (rd32() returning 0xffffffff) leaves
-QENA_STAT set, up to 128 VFs wait 20 ms each sequentially (up to 2.56 s).
+i40e_pf_txq_wait() is shared by every Tx queue enable and disable in the
+driver, not only the AF_XDP queue-pair path. Before this patch both
+directions waited roughly 100-200us (10 x usleep_range(10, 20)). Now
+disable waits up to 20ms and enable waits up to 1ms.
 
-When i40e_rebuild() runs with lock_acquired true (such as from
-i40e_do_reset_safe()), i40e_reset_all_vfs() holds global rtnl_lock()
-across the whole loop.  Exiting early on tx_reg =3D=3D ~0U and aborting or
-sharing a deadline across VFs would avoid this.
+Callers include i40e_vsi_enable_tx() via i40e_control_wait_tx_q(),
+i40e_vsi_wait_queues_disabled() from i40e_vsi_stop_rings(),
+i40e_pf_wait_queues_disabled(), the VF reset paths, and
+i40e_ctrl_vf_tx_rings() in i40e_virtchnl_pf.c.
+
+Could the commit message say that queue control timing changes across the
+whole driver? Could it also say where the new 1ms enable deadline
+(I40E_TXQ_ENABLE_TIMEOUT_US) comes from?
 
 [ ... ]
 
-> @@ -13408,46 +13412,38 @@ static int i40e_queue_pair_toggle_rings(struct =
-i40e_vsi *vsi, int queue_pair,
+> @@ -13408,46 +13412,38 @@ static int i40e_queue_pair_toggle_rings(struct i40e_vsi *vsi, int queue_pair,
 >  					bool enable)
+>  {
+>  	struct i40e_pf *pf = vsi->back;
+> -	int pf_q, ret = 0;
+> +	int xdp_q, pf_q, ret;
+> +	bool has_xdp;
+>  
+> +	has_xdp = i40e_enabled_xdp_vsi(vsi);
+>  	pf_q = vsi->base_queue + queue_pair;
 
 [ ... ]
 
-> -	i40e_control_rx_q(pf, pf_q, enable);
-> -	ret =3D i40e_pf_rxq_wait(pf, pf_q, enable);
-> -	if (ret) {
-> -		dev_info(&pf->pdev->dev,
-> -			 "VSI seid %d Rx ring %d %sable timeout\n",
-> -			 vsi->seid, pf_q, (enable ? "en" : "dis"));
-> -		return ret;
-> -	}
+> +	if (!enable) {
+> +		/* Use the same firmware transition as i40e_vsi_stop_rings().
+> +		 * Both TX queues must be announced before RX is stopped.
+> +		 */
+> +		i40e_pre_tx_queue_cfg(&pf->hw, pf_q, false);
+> +		if (has_xdp)
+> +			i40e_pre_tx_queue_cfg(&pf->hw, xdp_q, false);
+> +		i40e_control_rx_q(pf, pf_q, false);
+> +		msleep(I40E_DISABLE_TX_GAP_MSEC);
+> +		wr32(&pf->hw, I40E_QTX_ENA(pf_q), 0);
+> +		if (has_xdp)
+> +			wr32(&pf->hw, I40E_QTX_ENA(xdp_q), 0);
 
+[Severity: High]
+
+This is a pre-existing issue and was not introduced by this patch. Since
+the patch rewrites this disable sequence, though: what stops
+ndo_start_xmit on this queue while the regular Tx ring is torn down?
+
+i40e_queue_pair_disable() only disables the IRQ and NAPI. None of
+i40e_queue_pair_disable(), i40e_queue_pair_toggle_rings(),
+i40e_xsk_pool_enable() or i40e_xsk_pool_disable() calls
+netif_tx_stop_queue() or synchronize_net(). In this driver,
+netif_tx_disable() is only called from i40e_down().
+
+For the regular ring, the cleanup then runs with no synchronization
+against xmit:
+
+drivers/net/ethernet/intel/i40e/i40e_main.c:i40e_queue_pair_clean_rings() {
+	i40e_clean_tx_ring(vsi->tx_rings[queue_pair]);
+	if (i40e_enabled_xdp_vsi(vsi)) {
+		...
+		synchronize_rcu();
+		i40e_clean_tx_ring(vsi->xdp_rings[queue_pair]);
+	}
+	...
+}
+
+i40e_clean_tx_ring() frees every tx_bi skb, clears tx_bi and the
+descriptor ring with memset(), and resets next_to_use. Meanwhile,
+i40e_lan_xmit_frame()->i40e_xmit_frame_ring() checks no driver state
+before doing this:
+
+	first = &tx_ring->tx_bi[tx_ring->next_to_use];
+	first->skb = skb;
+
+If the cleaner frees that slot, can i40e_tso() or i40e_tx_map() go on to
+use a freed skb, or can the skb be freed twice?
+
+The XDP ring is covered by the __I40E_CONFIG_BUSY check in
+i40e_xdp_xmit() plus the synchronize_rcu() above. The window is not new
+either: the old code already had mdelay(50) before cleanup.
+
+>  
 [ ... ]
+> +		return i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
 
+[Severity: High]
+
+What happens when this still returns -ETIMEDOUT? The Tx and XDP Tx
+deadline is a fixed 20ms (I40E_TXQ_DISABLE_TIMEOUT_US), and
+i40e_pf_rxq_wait() still polls 10 x usleep_range(10, 20). If the regular
+Tx queue times out, i40e_queue_pair_wait_queues_disabled() also returns
+before it polls the XDP Tx and Rx queues.
+
+The caller does not make cleanup depend on the result:
+
+drivers/net/ethernet/intel/i40e/i40e_main.c:i40e_queue_pair_disable() {
+	err = i40e_enter_busy_conf(vsi);
+	...
+	err = i40e_queue_pair_toggle_rings(vsi, queue_pair, false /* off */);
+	i40e_clean_rx_ring(vsi->rx_rings[queue_pair]);
+	i40e_queue_pair_clean_rings(vsi, queue_pair);
+	i40e_queue_pair_reset_stats(vsi, queue_pair);
+
+	return err;
+}
+
+So the ring and XSK buffers are released while QENA_STAT may still be
+set. __I40E_CONFIG_BUSY is not cleared, and NAPI and the IRQ for the pair
+stay disabled.
+
+i40e_xsk_pool_disable() then returns early:
+
+drivers/net/ethernet/intel/i40e/i40e_xsk.c:i40e_xsk_pool_disable() {
+	if (if_running) {
+		err = i40e_queue_pair_disable(vsi, qid);
+		if (err)
+			return err;
+	}
+
+	clear_bit(qid, vsi->af_xdp_zc_qps);
+	xsk_pool_dma_unmap(pool, I40E_RX_DMA_ATTR);
+	...
+}
+
+This skips clear_bit(), xsk_pool_dma_unmap() and i40e_queue_pair_enable().
+i40e_queue_pair_enable() is the only queue-pair path that clears
+__I40E_CONFIG_BUSY. i40e_xsk_pool_enable() has the same early return, and
+it leaves the earlier xsk_pool_dma_map() and set_bit(af_xdp_zc_qps) in
+place.
+
+xp_disable_drv_zc() only WARNs on this error. xp_release_deferred() then
+frees the UMEM, which the device may still reference.
+
+With __I40E_CONFIG_BUSY left set, i40e_watchdog_subtask() and
+i40e_reset_subtask() bail out. A later MTU change goes through
+i40e_change_mtu()->i40e_vsi_reinit_locked(), which spins forever while
+holding rtnl:
+
+	while (test_and_set_bit(__I40E_CONFIG_BUSY, pf->state))
+		usleep_range(1000, 2000);
+
+The commit message says the status is polled "before cleaning the rings
+and releasing the AF_XDP pool". Nothing makes the cleanup or the pool
+release depend on the poll succeeding, though.
+
+Could a link partner sending PAUSE or PFC XOFF frames stall the Tx pipe
+for more than 20ms and reach this path? That would give the same
+"networking stopped responding" result the commit is trying to fix.
+
+>  	}
+>  
+> -	return ret;
 > +	/* The whole-VSI enable path brings RX up before TX. */
 > +	i40e_control_rx_q(pf, pf_q, true);
-> +	ret =3D i40e_pf_rxq_wait(pf, pf_q, true);
+> +	ret = i40e_pf_rxq_wait(pf, pf_q, true);
 > +	if (ret)
 > +		return ret;
-> +	ret =3D i40e_control_wait_tx_q(vsi->seid, pf, pf_q, false, true);
+
+[Severity: Low]
+
+Is it intended that an Rx enable timeout is now silent here?
+i40e_pf_rxq_wait() does not log anything. The old code printed "VSI seid
+%d Rx ring %d %sable timeout" in this case. The whole-VSI path in
+i40e_vsi_enable_rx() also logs it:
+
+	dev_info(&pf->pdev->dev,
+		 "VSI seid %d Rx ring %d enable timeout\n",
+		 vsi->seid, pf_q);
+
+Tx enable failures and all disable failures still log. That makes an XSK
+setsockopt failing here with -ETIMEDOUT the only case that leaves nothing
+in the kernel log.
+
+> +	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q, false, true);
 > +	if (ret || !has_xdp)
 > +		return ret;
 > +	return i40e_control_wait_tx_q(vsi->seid, pf, xdp_q, true, true);
 >  }
 
-[Severity: Low]
-Should this keep the dev_info() Rx ring enable timeout log and reuse
-i40e_control_wait_rx_q()?
-
-Unlike i40e_control_wait_tx_q() below, i40e_pf_rxq_wait() does not log on
-timeout, so an Rx ring enable failure now returns -ETIMEDOUT silently.
-i40e_vsi_enable_rx() calls i40e_control_wait_rx_q() and logs the timeout
-explicitly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-b4-i40e-xs=
-k-queue-order-v2-1-e14b712d5fc2@boondocker.io?part=3D1
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2%40boondocker.io
