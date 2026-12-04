@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D217606A68C
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 10:39:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68085606A322
+	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 10:39:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=GM0SZJBE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oy+ILzf4
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=UlNJHi63;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9uB26Y6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F318740E0E;
-	Fri,  4 Dec 2026 10:39:43 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4840C40E08;
+	Fri,  4 Dec 2026 10:39:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FmE_RhkcUdMu; Fri,  4 Dec 2026 10:39:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5F4AA40D4E
+ id Qhl-7Q3ufF3r; Fri,  4 Dec 2026 10:39:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4FBB140D4E
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796380782;
-	b=imfa/1W7qma/1xeWYhqrVMpmSJBYQsRsXlPQUUnTlc4F32N7/91cS4p6u9dFJX1bMhIU
-	 8enfns48iLUNArejlY/77sor7ZzUFMXhFK6UA6W76doHr25b3nXWh63CWAFCTSihhVrCg
-	 K3n0tmkluP8N5UeZTb1r16DOMP6bQMLhQfwBh0ahcNYgD1q4uXLSUdSlvh4IBStbgcZLu
-	 pkEmGkAujVmZ38nBWnxeS4H/WJthezq5OhKo4LfaVdAl2lzms9ayTjBbHLm8WxKh5DDUR
-	 ezS/T4Z2V8qWm97FPLSPi6eW9JoeAXqNUwRb7T7SxZ60RQ+lkLDIvwZK89dYbsUjjLg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796380786;
+	b=pJuLeg4gVxLGOT5lcijD/p7vuSJeKmjNKkeB9azkQHaMBpq6GG+2QEv+Pi5f8plpmfTi
+	 lynFdIMRI5/Dt4APX27q+RftdbNXdAVX485GjPoLeBhR/45D7Uc67edXoHzQFYXfFsxeq
+	 3twTCghAyRVlJpSGx3kAE+302cbWoffu/zyMaQosyvDCOi538rSt2BhJQiZMFhRyCBY8B
+	 ZCBkfYMAGCzeyanpRxz7Wwloj2tybaxp6B3fx3A+TgbfSWpGz5+J5unAS+5zOrEoOOF+6
+	 GayixS4MwHyV63AqU6vBplfOUxIOjDikRgHtmkclc8jsCCfTCFr2cKyab6r9OXHTuHQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796380782;
+	c=relaxed/relaxed; t=1796380786;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,71 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=01GPd3po7dauFBY70VCg6ZoG1f2PpPQfMizTEnfy6zc=;
-	b=Zh2de5Qf34XPoSjvA57eKSHk7ypPGCaFn5+0n1IWjVxpWKvtzKZNSE2dTCoBUof0TdIy
-	 49btbu2G6ST8zyrRqDfirLupS4P3qG5rMXSiVduHXSj02hwTWx/lWnuYfp/qKrrdc89dN
-	 ZTcad3vq+KJjSF1zIiCbEgqf8KB6XBKgXOdd9H8HS3vmrqp1k56T+sJZLnGUz+/OdoiMd
-	 MMPLF962lT1NwzPjNRAzo6mbtuTSKkYdF5MTbO5tpfiBqNjiVxV9ZUxGYb6yVHsj+m0o6
-	 wizlJxrWzeuvh5v3I9Xqu8V6FYV5bFlLzx3y+Kwz8lV3QXIfg9hMEjSKCBYLPlrBYYQ==
+	bh=NvMqtwTJ0gPIXlQ2cGXtbbpJEcWjV1pfZphOh2t3qU8=;
+	b=m/jCdrXxfcH3bfxNfjJfTy3gVjAD4LMv/+CJYz/K4tABgWlHPnYD6pTUXbHzAXSPknQ3
+	 Rb8jJ622phSFwkzHb6/1GL3QS2rIHq1dYZjfvTBB43glYgaL0HzLJKVeh2NJBFMJlScUr
+	 E/DKnfl2XvioGUEm8LzD65lITFNgpkzCB35xeDXw2+I0sFCXE8bg/9662mJwm2DqyAH2Z
+	 vROdRK32mtwYMqlTkVRIw5bSxQ7Dse0FAv5KR/xy4qjMTVlkH/ZwzYDcwHGeTVv3RYeph
+	 XpxsY56/SzRJtH52myDhv2eTi4VNVaJWEN8AfXNUO2PYunD+Rcrk3P9QlW/XHqZ2MVA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796380782;
-	bh=01GPd3po7dauFBY70VCg6ZoG1f2PpPQfMizTEnfy6zc=;
+	s=default; t=1796380786;
+	bh=NvMqtwTJ0gPIXlQ2cGXtbbpJEcWjV1pfZphOh2t3qU8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=GM0SZJBEE0/bLWPL2R05GIJBw4ftM43nl6koVOztL+te1OJpfRMnsRZZ+UeL6GMR5
-	 c6/X21yLPlcW1UNKON1BE3fbl5ExatZIho4Jzp7Zo4dpzCUn6uRjI2sMigHym0H50I
-	 22/F3dPAYbyLjOCy7Xg1NncchVgTOBiRY2E01XY/QeWDusCcIKHCZJkDkIpbIQwlLY
-	 r7F52cJiHYvl/ib3Q9D3XIqabgvKYIjcwexYtpoeVmI49UTyPR7UsFAORNBw++v1Zs
-	 jHuoA6HFnC8r2uQ3azoAgV08bHEWVFNdUurn3QvTdpB/TqstIqVH6iXCMpaHkz8OsH
-	 z0UVPC5teIL5g==
+	b=UlNJHi63F6V6OPPRWihC/g4lrCXIBxFWRFGRv9NyyYz24l67xjS4ghuPD1WJAiJkq
+	 QjEqU9eZXHhNdpI2W28oUmiUfTigbzoF0YA0QOrJYEY2Zx5MIAPzxQrQUmeoUfp3A9
+	 ERVONKqWi8/9bLA6WI6nE9u13dDoEFKPgpK3OyyA0Oy7bo2s+mNluLfGG+raUCAfkf
+	 gdaQNWPRSpYvydJyC7t7Vf+tELaa1E1unfebEMcofpP+w4YpQHVHuuNxAYsyzg6TKz
+	 Dkw93rrPzHm36Qck1GdNUgUHJkR2+1ENNl9SYVAx+vg2wMuhqk69M31Muq0BxdKbXp
+	 fVpvrpJa+X7qQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5F4AA40D4E;
-	Fri,  4 Dec 2026 10:39:42 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 000912FF
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:39:39 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4FBB140D4E;
+	Fri,  4 Dec 2026 10:39:46 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 214712A8
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:39:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E4DDB615F8
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:39:39 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 075AE849D2
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:39:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MMyiIoCW6LB2 for <intel-wired-lan@lists.osuosl.org>;
- Fri,  4 Dec 2026 10:39:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C5E2A6086C
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kRke4OpLv6N0 for <intel-wired-lan@lists.osuosl.org>;
+ Fri,  4 Dec 2026 10:39:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 99ABC83FB6
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
  helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Oy+ILzf4
+ header.s=k20260515 header.b=F9uB26Y6
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp3.osuosl.org (Postfix) with ESMTPS id C5E2A6086C
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:39:38 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 99ABC83FB6
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:39:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id EC65F62D5E;
- Fri,  4 Dec 2026 10:39:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B411F000CE;
- Fri,  4 Dec 2026 10:39:34 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9735E62D72;
+ Fri,  4 Dec 2026 10:39:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE9E1F000CE;
+ Fri,  4 Dec 2026 10:39:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796380776;
- bh=01GPd3po7dauFBY70VCg6ZoG1f2PpPQfMizTEnfy6zc=;
+ s=k20260515; t=1796380781;
+ bh=NvMqtwTJ0gPIXlQ2cGXtbbpJEcWjV1pfZphOh2t3qU8=;
  h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=Oy+ILzf4XJiJcj1m9DFdFGOgA9RBskLZg3p5ogGXD9z3KTPhnQRP0N8hNMTYUwnfj
- UR0DE4vVWBPncCsCJ0uh3/h6icOUmGxz3fK1CV58Lreefs5sfoblbL1mIQgFrKhjZC
- 6qD1CBe8R7qx11EAwlinxRVjcZxLbfiOBc/YglO2MbKFMm5fQG02KQrKgrGDRMUgih
- glCapiw09FF/fSLYzGUk5SsRuCmiT3a+CP3SlseqwTXJgtPAz5nQByLOJX56gPM5nr
- eNfAVTwTt70WkZJs//kILfiYHeYnga3J/UOochzKY9UiPFA1pEZqnej9VNIYMivtc+
- VhGu2ukiHvSOQ==
-Subject: Re: [PATCH net v3 1/4] libeth: xsk: Count each XDP_TX buffer on its
- own
+ b=F9uB26Y6d9D2IB8pyuZ8ZPDzAzaNyvjZULAmbKtb8yO2d9YaSQGqawNn0K4CYKyjC
+ hDCF9mrSVRP3YGPpygG9WLffJiy3xxEWdfXUM54jWp5W8rCCjs9Ha+aIToPEDhuSTf
+ WL3/rGA4+p3SQZ0ckvFM87D7yC7ygpcyO6ZmZXl6y2daBw/D3T4SYIeWWjQB+prtfO
+ 2HkuQYWCRTv/YA2xujQ8UbZCVrGkL+WJnFTl4FPCiMhE78UJWo2LiIkU9/lDwSp/Zv
+ 8UQGbSe3sIqyzkqVp9i8PZuKvVJYyzhFdqDydSP/E99+RxRn97CZLA4VmpFUoh/nd/
+ ez+3weobvMYZA==
+Subject: Re: [PATCH net v3 4/4] xsk: Keep the shared info of zero-copy buffers
+ in kernel memory
 From: netdev-bot+sashiko@kernel.org
 To: bjorn@kernel.org
 Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
@@ -111,11 +111,11 @@ Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
  ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
  clecigne@google.com, michal.swiatkowski@linux.intel.com,
  sriram.yagnaraman@ericsson.com, kurt@linutronix.de
-Date: Fri, 04 Dec 2026 10:39:34 +0000
-Message-ID: <179638077454.3146.35797073950689629@kernel.org>
-In-Reply-To: <20261203095647.3448925-2-bjorn@kernel.org>
-References: <20261203095647.3448925-2-bjorn@kernel.org>
-X-sashiko-severity: High
+Date: Fri, 04 Dec 2026 10:39:39 +0000
+Message-ID: <179638077906.3146.4204032299868924468@kernel.org>
+In-Reply-To: <20261203095647.3448925-5-bjorn@kernel.org>
+References: <20261203095647.3448925-5-bjorn@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -137,166 +137,124 @@ X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The in-flight XDP_TX count uses opposite signs on the two sides,
-  so this patch does not fix the count it is meant to fix.
-- [Low] The commit message names two causes for the wrong XSk XDP_TX in-
-  flight count: userspace rewriting the shared info in the UMEM, and a…
+- [Low] The commit message understates the bug it fixes.
+- [Low] The AF_XDP selftests still model the old UMEM layout, in which ZC
+  multi-buffer pools reserved skb_shared_info tailroom at the end of…
 
 --
 
-libeth: xsk: Count each XDP_TX buffer on its own
+xsk: Keep the shared info of zero-copy buffers in kernel memory
 
-This commit changes libeth so that each XSk XDP_TX SQE counts one
-completed buffer and its own byte length. It no longer reads the frame's
-shared info at bulk flush time, because that shared info lives in the UMEM
-and can change before the flush. The goal is to keep the idpf in-flight
-XDP_TX count on XSk queues correct.
+This moves the skb_shared_info of zero-copy multi-buffer packets out of the
+user-writable UMEM chunk tailroom and into the xsk_buff_pool. A new
+XDP_FLAGS_SINFO_EXT flag tells xdp_get_shared_info_from_buff() to use
+rxq->ext_sinfo, and xdp_data_hard_end() then reserves no tailroom. The
+UMEM headroom limit in xdp_umem_reg() is relaxed to match.
 
-> libeth takes the number of buffers of an XSk XDP_TX frame from its
-> shared info, and reports that many completed buffers to the driver. It
-> reads the shared info when it flushes the bulk, not when it queues the
-> frame. The shared info of a zero-copy buffer lives in the UMEM, which
-> userspace may write at any time, so a rewritten count makes libeth
-> report a wrong number.
+> A packet that a driver receives in zero-copy mode over several buffers
+> keeps its shared info, the fragment list and its count, in the
+> tailroom of the UMEM chunk of its head. Userspace may write the UMEM
+> at any time, also while the kernel walks the fragments, and a
+> rewritten list or count makes the kernel read and write out of bounds.
+
+[Severity: Low]
+Does "read and write out of bounds" fully describe the impact?
+
+Before this patch, xdp_get_shared_info_from_buff() returned a pointer into
+the UMEM chunk tailroom for a zero-copy head. Each skb_frag_t stored there
+holds a netmem_ref plus len and offset. That means userspace could forge
+the page pointer, the length and the offset, not just nr_frags.
+
+The consumers use those values directly. xdp_copy_frags_from_zc() does:
+
+	memcpy(page_address(page) + offset, skb_frag_address(frag),
+	       len);
+
+This copies from a kernel address that userspace chooses into an skb that
+is passed up the stack. bpf_xdp_frags_increase_tail() does:
+
+	memset(skb_frag_address(frag) + skb_frag_size(frag), 0, offset);
+
+This writes at an address that userspace chooses.
+
+__xdp_buff_add_frag() also reads nr_frags back from the UMEM. It only
+rejects nr_frags == MAX_SKB_FRAGS, so a forged count of up to 255 sends
+the frags[] write far past the chunk.
+
+This gives userspace a kernel read and write at addresses it picks, not an
+access limited to the area next to the chunk. To reach it you need
+ns_capable(CAP_NET_RAW) in xsk_create(), a netdev that supports zero-copy,
+and an AF_XDP socket bound with XDP_USE_SG in zero-copy mode.
+
+Could the commit message state the real impact and the privilege needed?
+Stable reviewers and backporters use that to triage. The patch also relaxes
+the headroom check in xdp_umem_reg(), so they need it to weigh that change.
+
+> diff --git a/include/net/xdp.h b/include/net/xdp.h
+> index 07231adfb5f82..0524027669882 100644
+> --- a/include/net/xdp.h
+> +++ b/include/net/xdp.h
 
 [ ... ]
 
-> Make libeth count each buffer on its own SQE. Head and fragments each
-> count one completed buffer, and the head counts the packet. Stats stay
-> the same for frames sent in full.
->
-> Found by an AI agent while reviewing this code. Not triggered at
-> runtime.
+> @@ -178,17 +189,26 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+
+[ ... ]
+
+> -#define xdp_data_hard_end(xdp)				\
+> -	((xdp)->data_hard_start + (xdp)->frame_sz -	\
+> -	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
+> +static __always_inline void *xdp_data_hard_end(const struct xdp_buff *xdp)
+> +{
+> +	u32 tailroom = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+> +
+> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+> +		tailroom = 0;
+> +	return xdp->data_hard_start + xdp->frame_sz - tailroom;
+> +}
 
 [Severity: Low]
-This isn't a bug, but should the message mention another trigger? It needs
-no userspace action and was reachable before this patch: a multi-buffer
-XSk XDP_TX frame that is only partly sent when the XDPSQ ring is full.
+Should the AF_XDP selftests be updated along with this layout change?
 
-libeth_xdp_tx_xmit_bulk() limits the send to the free ring space and only
-counts what it wrote:
+They still assume that zero-copy multi-buffer chunks reserve
+skb_shared_info tailroom at the end. test_xsk() in prog_tests/xsk.c and
+main() in xskxceiver.c both compute:
 
-	n = min(n, prep(xdpsq, &sq));
-	...
-	if (sq.xdp_tx)
-		*sq.xdp_tx += n;
+	/* 48 bytes is a part of skb_shared_info w/o frags array;
+	 * 16 bytes is sizeof(skb_frag_t)
+	 */
+	umem_tailroom = ALIGN(48 + (max_frags * 16), cache_line_size);
 
-__libeth_xdp_finalize_rx() then does the final flush with drop set:
+In prog_tests/test_xsk.c, testapp_adjust_tail_grow_mb() still has the
+comment "4k is truesize, 3k payload, 256 HR, 320 TR". It also subtracts
+umem_tailroom from grow_size.
 
-	if (bq->count)
-		flush_bulk(bq, flags | LIBETH_XDP_TX_DROP);
+testapp_stats_rx_dropped() subtracts umem_tr when it sets frame_headroom.
+That lands exactly on the old xdp_umem_reg() limit
+(4096 - 256 - 128 - 320 = 3392).
 
-libeth_xdp_tx_exception() then drops the unsent tail through
-libeth_xsk_tx_return_bulk(). That tail can include trailing frags of a
-frame whose head was already sent.
+These sizes are conservative, so the tests still pass. However, no test
+covers a zero-copy bpf_xdp_adjust_tail() grow up to the end of the chunk.
+No test uses a UMEM headroom above the old limit either.
 
-Before this patch, the head SQE's nr_frags covered the whole frame
-(1 + sinfo->nr_frags), and frag SQEs counted nothing. So the in-flight
-count was off by the number of dropped frags.
+Wouldn't these tests pass just the same if the kernel still reserved the
+tailroom?
 
-The per-SQE counting in this patch also covers that case. The message only
-hints at it with "Stats stay the same for frames sent in full". Bytes
-reported for a partly sent frame also change, from the full frame size to
-the sum of the buffers that were sent.
-
-Could the message describe this path, since normal load can reach it?
-
-> diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
-> index 898723ab62e81..66a3c4ec9967e 100644
-> --- a/include/net/libeth/xdp.h
-> +++ b/include/net/libeth/xdp.h
-> @@ -1794,12 +1794,19 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
->  	switch (type) {
->  	case LIBETH_SQE_XDP_TX:
->  	case LIBETH_SQE_XDP_XMIT:
-> -	case LIBETH_SQE_XSK_TX:
->  		cp->xdp_tx -= sqe->nr_frags;
->
->  		cp->xss->packets++;
->  		cp->xss->bytes += sqe->bytes;
->  		break;
-> +	case LIBETH_SQE_XSK_TX:
-> +		cp->xss->packets++;
-> +		fallthrough;
-> +	case LIBETH_SQE_XSK_TX_FRAG:
-> +		/* One buffer per SQE, see libeth_xsk_tx_fill_buf() */
-> +		cp->xdp_tx--;
-
-[Severity: High]
-Does this decrement move the idpf in-flight count the wrong way?
-
-cp.xdp_tx is a u32, and idpf starts it at 0 because its initializer does
-not set the field. idpf then expects a positive count of completed
-buffers:
-
-drivers/net/ethernet/intel/idpf/xsk.c:idpf_xsksq_complete_slow() {
-	struct libeth_cq_pp cp = {
-		.dev	= xdpsq->pool->dev,
-		.bq	= &bq,
-		.xss	= &ss,
-		.napi	= true,
-	};
-    ...
-	xdpsq->xdp_tx -= cp.xdp_tx;
-}
-
-idpf_xdpsq_complete() in idpf/xdp.c works the same way. The kernel-doc
-for struct libeth_cq_pp also describes @xdp_tx as "number of XDP-not-XSk
-frames processed".
-
-After k XSk XDP_TX completions, cp.xdp_tx is 2^32 - k. The subtraction in
-idpf therefore adds k to xdpsq->xdp_tx. The send side in
-libeth_xdp_tx_xmit_bulk() also adds to it:
-
-	if (sq.xdp_tx)
-		*sq.xdp_tx += n;
-
-So the count goes up by two for each XDP_TX buffer and does not get back
-to 0.
-
-Would that stop idpf_xsksq_complete() from ever taking its fast path
-again?
-
-	if (likely(!xdpsq->xdp_tx)) {
-		...
-		xsk_frames = done_frames;
-
-		goto finalize;
-	}
-
-After about 2^31 XDP_TX buffers the u32 can wrap to exactly 0 while
-XDP_TX SQEs are still in flight. In that case, can those SQEs be reported
-through xsk_tx_completed() as XSk xmit frames? libeth_xdp_complete_tx()
-would never be called for them.
-
-Their UMEM buffers would not be freed. The SQEs would keep
-LIBETH_SQE_XSK_TX as their type and a stale xsk pointer. That seems to be
-the same "idpf may then complete XDP_TX buffers as XSk xmit frames" result
-the commit message says this patch prevents.
-
-The existing cp->xdp_tx -= sqe->nr_frags for LIBETH_SQE_XDP_TX and
-LIBETH_SQE_XDP_XMIT uses the same sign, and the new branch copies it.
-
-Should this fix change the sign on one side, either in the libeth
-completion code or in the idpf consumers? No later patch in the series
-appears to touch include/net/libeth/ or drivers/net/ethernet/intel/idpf/.
-
-> +		cp->xss->bytes += sqe->bytes;
-> +		break;
->  	default:
->  		break;
->  	}
+>  
+>  static inline struct skb_shared_info *
+>  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
+>  {
+> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
+> +
+>  	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
+>  }
 
 [ ... ]
 
