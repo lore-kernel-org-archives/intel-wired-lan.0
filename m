@@ -2,134 +2,135 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D5F606A68D
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 20:44:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8279B606A697
+	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 20:44:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=YyJKIhdr;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7vYKewG
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=fQ5eI87l;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mSC6YV2O
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 18DF382F13;
-	Fri,  4 Dec 2026 20:44:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 590F682ED1;
+	Fri,  4 Dec 2026 20:44:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id K88do2RsKB3F; Fri,  4 Dec 2026 20:44:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1A1DB82D14
+ id sEm3S7Johf8t; Fri,  4 Dec 2026 20:44:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0620782C3C
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796417054;
-	b=qS+PGGqN3jXPoyTBI+yqd6Jf42bBHctietAFEsDPlGcCvRMSxZocHWrYIM0mK7Pr20eE
-	 smDisEvz89/sGEDI+wpUoXLXyKkAnKQPVKLSai8rVAs01/6FidFGKX7FYzQ+3SAsGtm1o
-	 ZJQT5IMe/QMrnXOOvv9wuT7T+gRq17HvsNtTcJDIclk/3t2o5BOanpk+fAsEKuZ4qme9i
-	 p8QoSotVFnnTiBMEkXwe6lUoImj/GxU76A3dDQ4nT4U/geGeUfIzJC2kml9jRAoUMvQ+l
-	 JtnHX9AgV7/NOFVG7vgwSMlF5f+k7lLO8ZU9Kbv/0fahSfIUot+rW2R9ELRMU3UmyfA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796417055;
+	b=G29jqZqGo9dchnTaODYPotVJZRlVjz42xAea2RNHBGtLV+b+BBmsH5p/hW6lPmRev+an
+	 iVnvioo0W6LZlWHBfOwyPButyED7QDXMaHcage2tdNPqmW33mbYzKmSjhP2g7CKrTS8/f
+	 P+Z7zV02sfPaRKR+fEJACx5NrwlSpC9ODkxdML3Kl/OswJ54aGB8Q1bRI8tQNOfTHAsqq
+	 oj7aSoiw6QQHxWQ+ZghTQmREZESUfQ0wij2WPCBFzNjjcchs77r9+bkBCKDU9wypZw2vx
+	 5WNGHKb4CUMJ2WuiEGYQ0puts7E6x8j5BqfvQjnYyFEeyltcuoTLCKu7QRuJYPlxd6Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796417054;
+	c=relaxed/relaxed; t=1796417055;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
-	b=LtsPC3JkqwL6uKYF5w7V1EXTT6enuISHKAq3fAKDs2hbQZdrGRoQwFbg7fxDSeal4TqM
-	 0M74vw/CoXZewHT1OEL6DjesZY67lQngL5z9c0THuDg/C4+amnxkOvVjPydGL5ksf5hl4
-	 jkyxjYDFTuq45el46HrpmJOcYiHWC/9Ea+04ilTcOtq4BHUCJVATC8bMRyD31O/SIiFys
-	 oEHlu5bk0Cy35m7F2qIMoZfKN4RDvhzS7nSm9wjL9jOnY3Wq06PBAlLsXpGlwuml0qU8c
-	 TUn6qz1VpPv91ICww/5TDlTbq5giFE5CXPP6ikd5ju3C2cy9FMKcIAVR1dBT3g46KMg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+	b=AoqM2vriKFEbB7LPVX2WPfRkapGaRWXzVAEN269aufPn7ABz9ndGCuvZtVGh4q+e3WGc
+	 lmur+Ga96tc2qmmLPrp3ecIMPAFnCmFfYDkSdKLVxiAdT7yH8exgl9EUkX9cyDC7QCQKS
+	 bv3xNcldrNgcdwOs4fH5YFfyn2B5fwaDTLE/p/G8/0Xi+pPu/RJ8M4dcsvdmh/yDuNpO6
+	 EOPddcUSe6j0AICfyQ0G/P6PwZzF50NEzx8SacDt6m89prbaMCZJy45t8dVYPsUSUa3k6
+	 Ya2ZFVdoSBesyFAfqrsWpNVmcqzj74Tgr9284D+DMt+6F7Ryky8k1HercN1TWG1FNjQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7vYKewG;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796417054;
-	bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=YyJKIhdrb73qpfGFlCEkkQhb7Xd6fbdZIUXSg6NRt3y6PdZQe9miBjI2I28DwUrhV
-	 YZLNRDc4iLG6F2jU4pUMS222HhK6Wb0epqZXaEJvR8qpb4bHp6ylm8YKnVLNumt11r
-	 rimYhcLPASvH55Vk8At9wOFcVDUr7IUbtfJAdSxJLd0n2faOzI+j62/78SAWA8Nlzx
-	 o2z8w7wKszhtAYv1HzVJbzde9Wyt06s2BKifE1ot3aKsUqfzMaD9vIwc2/vmdxX1Jb
-	 h6PnWu3wnncpUqQf5/O3q632WvlayRiEEZAYI4nldxWqjGz70BkZxV+6yRNZTCZEiM
-	 nyB8lJbIXT5JQ==
+	s=default; t=1796417055;
+	bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=fQ5eI87l18xeRf5qTi+5dY7Om85ry1suVQztJMzBNrpcxzGvUVkHqPv2Xp3ofTL3S
+	 UHUOotNlhJKjyxZlrB+iyWKxxB5w1t6VX5+GCnoyJu7GcJiBkm4WmfE7Oj5gTH4is5
+	 CYAx3kDYD7y7J6kSzo/i3quyJzlq8OymnQp9Dqy/XA1UwLSFF5vz4cT33bWRCs8qR5
+	 sa55Ou4RPSV+DWiGnV0OsF4uOeAkOlcbUMFHtW455O6Bj69n45r/lBq8OwWRjWq62t
+	 YALboRPRQFXUCxQ2T8TrHNn/ozdxFBw6/1GNcsQDM/kwd07thcGS/R901iqTggW7zw
+	 xzntzvm1TP08g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1A1DB82D14;
-	Fri,  4 Dec 2026 20:44:14 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 1E5B69BA
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0620782C3C;
+	Fri,  4 Dec 2026 20:44:15 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3C03B9BA
  for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 20:44:13 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 1040082ED1
+ by smtp2.osuosl.org (Postfix) with ESMTP id 220F94049A
  for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 20:44:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JsXpEZ-gjpuE for <intel-wired-lan@lists.osuosl.org>;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id GE9ItL3WNU-B for <intel-wired-lan@lists.osuosl.org>;
  Fri,  4 Dec 2026 20:44:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 97D0382C3C
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::434"
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 29EB240141
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::429"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com;
+ client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com;
  envelope-from=technoboy85@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=x7vYKewG
-Received: from mail-wr1-x434.google.com (mail-wr1-x434.google.com
- [IPv6:2a00:1450:4864:20::434])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 97D0382C3C
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 20:44:10 +0000 (UTC)
-Received: by mail-wr1-x434.google.com with SMTP id
- ffacd0b85a97d-4a7b8abe209so943714f8f.0
- for <intel-wired-lan@lists.osuosl.org>; Fri, 04 Dec 2026 12:44:10 -0800 (PST)
+ header.s=20260707 header.b=mSC6YV2O
+Received: from mail-wr1-x429.google.com (mail-wr1-x429.google.com
+ [IPv6:2a00:1450:4864:20::429])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 29EB240141
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 20:44:11 +0000 (UTC)
+Received: by mail-wr1-x429.google.com with SMTP id
+ ffacd0b85a97d-4c4b8e58c9aso912333f8f.0
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 04 Dec 2026 12:44:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796417049; x=1797021849; darn=lists.osuosl.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
- b=x7vYKewG/W4cigeEBSmLFrx30VblUu7Rxp5koXoFzrZ8RW9txWRVrsDpB1+NNat+jr
- /zJT+WA6tOj6sDtzI1G9nl54s4vzgTSHNpLSykY1kO0dBrFyq6/SBJfyG24+0Mro4bo6
- zT9qM9b1I7aN9zfIjgGi5J3HGvwLSYRgsiHeH1MHwWxTSyKprRCZs/etsHQ/C4lvrc/e
- 28RHUkiFx1n1M/4EomcUFWEM0BQdoSvGZ5O9gHRnZhcJ5TkPVtl23mzb8+JZ3hyJs7dc
- /6S9vEznrfU2LK1vuC1qQNQXx0VMhE5SrdeGWGspKsz5c7Tjit1i4nrRTL1s9CAACkNX
- PnfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796417049; x=1797021849;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796417050; x=1797021850; darn=lists.osuosl.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
- b=NKZhRVyagFPU0rMoMSMBLM3rgBW7PPWWGKabbRNd9NV1ebBhz856DhdtpzwpiqiY2D
- 73F9EnZW0IlzQhxUDfBZqNKFIKMkVXzoEzo+dxyvIX6GGJBCPh6DFDx4N0MoPVVGrEU4
- vlNZch2SCsCm3jNe0FKES+6glTFWysyVjjKbvLFG+ZXZHbmxFdu3azEVxZ1AJzeAy5zM
- Cn2pO8lA9Uw48GfhTtRkKv+UrgDyUFDT/UdfOLJ5ktffIIVCwe1f2P/uMgUZm+cccJ4Q
- 3aagXLe+/5dWmCVZRYBmyCAheafNj3WOI3EHFQ4IK2kPaMMiBC0tFhTELInes8yp1dPp
- MJcg==
+ bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+ b=mSC6YV2OK/ByEWKT8/LxzukrQqOe643vQprUERAfxRJWTMMMGyMCiAo673gvFrQKGc
+ t7VDYbN4uETBR9hiaRiQvCjw3DEOpEQ7Uf9KSdpdT3h5iqh+i7YpfsezQ9Zcx44Qq+Vs
+ tw/tIEHHcN0Y6+XNex+yztBH3WQE2uSw4LqKw5gxyatK4m1TPsPGiBwOO8I1pBHhpi+c
+ IXXRiavxvDbJ78pYz1lxbSseMWPk5a0FOtoDeTBmPYNH5ZRwAkJNSmfEV+EZ/rtZrKu5
+ Qng5CpY8bDX26Ao4nJaBiyvTpPLspCHgYepQSSdchv7YOny6iHqs6vVhGfOtbr6vf7PZ
+ b04A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796417050; x=1797021850;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+ b=vPE528vfaCvztGQIB0hx4BX5zvdmoQzenJT+SQ2OZSdE/CVqjvFA4FxcFmXpmmfmYf
+ hRPUs3nPAhQ24zsHAR9b9XyIOMmtC+wSPS8gwFAhZbmNgiP9TR3yiDjRzEuLIaE3OTr1
+ QxEqieyQg67qggXriTUEJytwqmMJdnDvJaSfrg6APMY1raN59MlPCdUxYolBoGxElA7R
+ 5tOKdJff8T8ENxbFiiXGzYV6e9u9JrlEZt7lVTRvzEftdsyqZ2De4hO0sLBdp6+uk7ME
+ aXwibyQs84gzBPCmYbGcr1yaovSatDLlxYas7BY09JqlTqr2/Zkr3BBt1LII9vSVf6XT
+ S5yA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEPS8VjrJ+wszM2/C2eiUjRo8BA7jGH8bs5TX+rtwY/VFeocsbUAq0QiFZf3okdus7992arCXveWJNkgmZNBT4=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uHb+GEIJtyMJh1nzjTKikJSChXX9QFeg4JCyu4tA6sUU+uUMNXg
- 2qMEcOvBJje5x6Uq3v4U3v/n3+pPwWHmeIWFIlm1rwcAdrrEABuVt8nI
-X-Gm-Gg: AZFdTZdkuUM3Jco65rRtCzlCpI1muhCl/raAGOQxL7oXh3GcK072hZ8nAqg9h7ME52V
- lMGXWDv/8uit8AEjQglCnAg7tyiBSAhwx+kTvlZTgBj34KM30OB7NGE9JuwGBzw2AvPeTNpRdjY
- GirXMKHNMahE/g/BxQpfgpBPU/EgvluzG0LWY7o9QjPp/+f8QnH4wN2DKA3lT6CIpS5JPr9Ehmj
- JDEV1w36vOZdNS7PRHjLhGMpYamwh/9bkHiox8Rxssyho5m477mB6SCZFowSNl6/9T5Z5w3SraS
- u1Nj5QaHS15D0NP3sJPF6qED0LNVqV7jK2mnf7nPaooAWhJ5PdtgsCs4U6SKQpRz2hadRrQYAm4
- 8zUQ3sdpq90M85cFHtwpIP2se6+eUo94op0oub6MnOkXx8N7BRvqswjTMaBypYuqKHXbAJnJLF0
- QjvLx8otmR/Fjpi6OOHXWlwRvG5HuGn6+3ml4RhfQGRBIwnq6fygzibfswFv5dj3iXdf/b/ih1w
- AzGusyIdCtA3Kc0NYiVlaY1pa1zhHfKr4jr09MnpQfEEY71+7mewU/RvZ/SZeyhjhOkGAIYR+74
- q9k4thvQ64n7K0M3F30u41sbq7kDU5kI7POTpjzGgqhQ
-X-Received: by 2002:a05:6000:2f87:b0:490:71a7:6f51 with SMTP id
- ffacd0b85a97d-4d1ea5a8a51mr5947676f8f.45.1796417048946; 
- Fri, 04 Dec 2026 12:44:08 -0800 (PST)
+ AL+hErEocn7n1JNoiOC+I/E4ACXJ7w6GPUtZxECu2A7WvRs9cCdWGhYquS4KhWKuP62PVsIeRkCiYDFG9QUw3oRhdW8=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uExCHrhHWsK/hdUpjSTI7Y92n1rv4QMrD/10LEYcS0y2GevXX9M
+ VYyntHL4TyHbzV/P9oc7rlaDcoKbtKeRMEBlIA1Oi6CFTkYDim8doaYG
+X-Gm-Gg: AZFdTZffM2x0kU1/HkPneVD9J5bk+87OWiTT8098XDTIa0andMqm/p+JyXcX7qtd+5j
+ ipBewfhMpLPMe7V5oX604r6SkYdYfk1EWRMrU97GdyhLDkZ71qB6YzGmxr3/TWaGEqvpTiqUCVa
+ mtjC7qhau2CEMKEMFYzLaAdQnJMXaxB4DGqPkq36aCJYhpfrgNmPwkWyUGC4oA3zLQf0SnKouYX
+ xandAgtkpElZJ61yeP+02xD4ED+zu2E1c+4Ob9Fn8i7i3FVsNISkYBgHSfU0V7XMos+ry7LPJB1
+ OVaogySxO0jT+iWLiaoc3T1lKPVundf8Fcvx8QqyMElhnoT7rgYghlLHa61eleXp5zVL3qnwaVd
+ cWviV/LYYqHuyqhFxebQn4SsdlUeFF8oXAykS84i877TT54FHJNInkVhnTSu/ZUfyJHPnpa0na4
+ sjon3/MIn/pQk85tntr6ExPJPnyy5gdERaAEiVxLNleAsEFOSmZ/LZpsZqdZSIvofmP71Q6of06
+ aCxmVC3KF2Ea8hHHvOF/pyOufof+z5H53aBO2t9wRuELbQANF+x7j2ssmpxhC2CZL3Z4rnxjiOq
+ QT3qeqCJAWzcDhrNNe+b4FckvBwoDdSmoKmO1oZ7g0XC
+X-Received: by 2002:a05:6000:4310:b0:4a7:790c:4a56 with SMTP id
+ ffacd0b85a97d-4d1e909af5cmr6429232f8f.33.1796417049882; 
+ Fri, 04 Dec 2026 12:44:09 -0800 (PST)
 Received: from turbo.teknoraver.net ([195.182.211.216])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.07
+ ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 12:44:08 -0800 (PST)
+ Fri, 04 Dec 2026 12:44:09 -0800 (PST)
 From: Matteo Croce <technoboy85@gmail.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>,
  Przemek Kitszel <przemyslaw.kitszel@intel.com>,
@@ -144,10 +145,13 @@ To: Tony Nguyen <anthony.l.nguyen@intel.com>,
  "Nemo D'ACREMONT" <nemo.dacremont@dacremont.xyz>
 Cc: netdev@vger.kernel.org, bpf@vger.kernel.org,
  intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v5 0/6] e1000e: add XDP support
-Date: Fri,  4 Dec 2026 21:43:54 +0100
-Message-ID: <20261204204400.87468-1-technoboy85@gmail.com>
+Subject: [PATCH net-next v5 1/6] e1000e: clean the Tx ring from NAPI in MSI-X
+ mode
+Date: Fri,  4 Dec 2026 21:43:55 +0100
+Message-ID: <20261204204400.87468-2-technoboy85@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
+References: <20261204204400.87468-1-technoboy85@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -161,140 +165,98 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds XDP support to the e1000e driver, with multi-buffer
-frames, XDP_TX, XDP_REDIRECT and .ndo_xdp_xmit.
+In MSI-X mode, which is only used by 82574, Tx completions are processed
+directly in the Tx hard interrupt handler, while in MSI and legacy
+interrupt modes they are processed by the NAPI poll routine.
 
-As suggested in the v4 review, the Rx path is reworked first: the three
-Rx routines, and the clean_rx and alloc_rx_buf function pointers, are
-replaced by a single routine using the libeth helpers, and XDP is built
-on top of it:
+Freeing buffers coming from a page_pool, as it will happen with XDP_TX,
+is not allowed from hard interrupt context.
 
-- patch 1 processes Tx completions from NAPI also in MSI-X mode (82574),
-  as page_pool buffers can't be returned from hard interrupt context;
-- patch 2 disables NAPI in e1000e_down(), as a page_pool tied to a NAPI
-  instance can only be destroyed while the NAPI is disabled;
-- patch 3 removes the packet split Rx routine;
-- patch 4 replaces the two remaining Rx routines with a single one:
-  buffers are allocated from a libeth page_pool and assembled into an
-  xdp_buff, which can span multiple descriptors, then converted into an
-  skb;
-- patch 5 adds XDP support, including XDP_TX and XDP_REDIRECT, for both
-  single and multi-buffer frames;
-- patch 6 adds .ndo_xdp_xmit, so that the device can be a redirect
-  target, with or without a program attached.
+Make the MSI-X Tx interrupt schedule NAPI as the Rx one does, always
+clean the Tx ring from the poll routine, and re-enable both the Rx and
+Tx interrupt causes when polling is complete.
 
-The hardware only supports power of two Rx buffer sizes, so it is always
-programmed for 2 KB buffers, and frames bigger than that span multiple
-descriptors. With the standard MTU, long packet reception is disabled
-and frames never exceed a VLAN tagged frame, so the buffers are
-allocated just big enough for it, two per 4 KB page.
+Signed-off-by: Matteo Croce <technoboy85@gmail.com>
+---
+ drivers/net/ethernet/intel/e1000e/netdev.c | 32 +++++++++++-----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-The device has a single Tx queue, shared with the regular transmit path,
-so XDP_TX and .ndo_xdp_xmit place the frames on it with the Tx queue lock
-held. The libeth_xdp Tx helpers assume dedicated XDP queues, e.g. a frame
-can be split across bulk flushes, so like ice the Tx side is handled by
-the driver.
-
-Attaching or removing a program resets the device, as the Rx buffers
-are reallocated with the XDP headroom. Programs without frags support
-are rejected when the MTU allows jumbo frames, and the MTU can't be
-raised above 1500 while one is attached.
-
-User visible changes: the copybreak module parameter and the
-rx_header_split ethtool statistic are removed, as the copy and the
-header split Rx paths they refer to are gone.
-
-Tested in QEMU, with three emulated 82574L devices connected to the same
-hub, one of them moved into a network namespace as the remote end:
-- drivers/net/xdp.py selftest: 21 of 27 tests pass, the other 6 are the
-  qstats ones, as e1000e doesn't report queue stats; same result with
-  MSI-X and with legacy interrupts;
-- UDP frames reflected with XDP_TX, with a redirect to the same device
-  and with a redirect to another e1000e without a program attached:
-  250 single buffer frames of 18 to 1472 bytes and 450 multi-buffer
-  frames of up to 8972 bytes in each mode, none lost or corrupted;
-- 60 seconds of bidirectional TCP traffic (8.95 GB) while about 180k
-  frames were reflected onto the same Tx rings with XDP_TX and redirect,
-  with 17 reconfigurations in the meantime (ring sizes, MTU, program,
-  link down and up): no corrupted frame, and the device works normally
-  afterwards;
-- no page_pool left with in-flight pages after the interfaces go down;
-- the same on a kernel with KASAN, lockdep, DMA API debugging, kmemleak
-  and a strict IOMMU, without any warning or leak report.
-The other driver selftests give the same results with and without this
-series. ping.py's native XDP tests fail, as they ping right after
-attaching the program, while the link is still down after the device
-reset; without this series one of them is skipped, the other fails.
-
-Tested on an Intel 82574L (PCIe x1), connected at 1 Gbps through a
-switch to a Realtek RTL8111, which generates the traffic with pktgen.
-The RTL8111 can't send more than about 0.53 Mpps of 64 byte frames,
-below the 82574L line rate, and the 82574L handles all of them in every
-mode, so this is the load of the CPU handling its interrupts at that
-rate, with generic XDP before the series and native XDP after it:
-
-                     before    after
-  no program           53%      51%
-  XDP_DROP             19%     4.5%
-  XDP_PASS             58%      54%
-  XDP_TX               28%     8.5%
-  XDP_REDIRECT         28%      11%
-
-XDP_REDIRECT sends the frames back on the same device, as there is no
-other e1000e. TCP throughput is 941 Mbit/s in both directions, with and
-without the series, and with and without a program attached. The
-XDP_TX and redirect tests done in QEMU pass also on hardware, with
-MSI-X, MSI and legacy interrupts, and with the link at 100 Mbps. The
-device keeps working after 12 reconfigurations under 0.15 Mpps of
-XDP_TX and redirect traffic, without leaving page_pool pages in flight.
-
-v4: https://lore.kernel.org/all/20260323182823.5813-1-teknoraver@meta.com/
-
-v5:
-- rework the Rx path to use libeth with a single Rx routine, and add
-  multi-buffer support (Maciej)
-- take the Tx queue lock for XDP_TX, as the ring is shared with the
-  regular transmit path (Aleksandr)
-- don't put the program reference on ndo_bpf failure, it's done by the
-  core (Aleksandr), the interface is now reset with down/up which can't
-  fail
-- .ndo_xdp_xmit still stops at the first frame which doesn't fit: the
-  caller frees the remaining ones and reports them as dropped with the
-  xdp_devmap_xmit tracepoint, so they are not lost silently (Aleksandr)
-- clean the Tx ring from NAPI also in MSI-X mode, freeing XDP buffers
-  from the hard interrupt handler was not allowed
-- fix the cover letter, this series is not about AF_XDP (Maciej)
-v4: bugfixes
-v3: removed a leftover file.
-v2: added a missing 'select PAGE_POOL' which triggered a build failure
-with some configurations.
-
-Matteo Croce (6):
-  e1000e: clean the Tx ring from NAPI in MSI-X mode
-  e1000e: disable NAPI when bringing the interface down
-  e1000e: remove packet split Rx
-  e1000e: use libeth for Rx buffer management
-  e1000e: add XDP support
-  e1000e: add .ndo_xdp_xmit support
-
- .../device_drivers/ethernet/intel/e1000e.rst  |   15 -
- drivers/net/ethernet/intel/Kconfig            |    1 +
- drivers/net/ethernet/intel/e1000e/e1000.h     |   66 +-
- drivers/net/ethernet/intel/e1000e/ethtool.c   |    1 -
- drivers/net/ethernet/intel/e1000e/netdev.c    | 1853 +++++++----------
- drivers/net/ethernet/intel/e1000e/param.c     |    6 -
- 6 files changed, 792 insertions(+), 1150 deletions(-)
-
-
-base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 6f85dab5c55c..996bd6f5fa83 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -1934,18 +1934,17 @@ static irqreturn_t e1000_intr_msix_tx(int __always_unused irq, void *data)
+ {
+ 	struct net_device *netdev = data;
+ 	struct e1000_adapter *adapter = netdev_priv(netdev);
+-	struct e1000_hw *hw = &adapter->hw;
+-	struct e1000_ring *tx_ring = adapter->tx_ring;
+-
+-	adapter->total_tx_bytes = 0;
+-	adapter->total_tx_packets = 0;
+-
+-	if (!e1000_clean_tx_irq(tx_ring))
+-		/* Ring was not completely cleaned, so fire another interrupt */
+-		ew32(ICS, tx_ring->ims_val);
+ 
+-	if (!test_bit(__E1000_DOWN, &adapter->state))
+-		ew32(IMS, adapter->tx_ring->ims_val);
++	/* Tx completions are processed in NAPI context, the Tx interrupt is
++	 * re-enabled when polling is done.
++	 */
++	if (napi_schedule_prep(&adapter->napi)) {
++		adapter->total_tx_bytes = 0;
++		adapter->total_tx_packets = 0;
++		adapter->total_rx_bytes = 0;
++		adapter->total_rx_packets = 0;
++		__napi_schedule_irqoff(&adapter->napi);
++	}
+ 
+ 	return IRQ_HANDLED;
+ }
+@@ -1968,6 +1967,8 @@ static irqreturn_t e1000_intr_msix_rx(int __always_unused irq, void *data)
+ 	}
+ 
+ 	if (napi_schedule_prep(&adapter->napi)) {
++		adapter->total_tx_bytes = 0;
++		adapter->total_tx_packets = 0;
+ 		adapter->total_rx_bytes = 0;
+ 		adapter->total_rx_packets = 0;
+ 		__napi_schedule_irqoff(&adapter->napi);
+@@ -2683,13 +2684,11 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
+ 						     napi);
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	struct net_device *poll_dev = adapter->netdev;
+-	int tx_cleaned = 1, work_done = 0;
++	int tx_cleaned, work_done = 0;
+ 
+ 	adapter = netdev_priv(poll_dev);
+ 
+-	if (!adapter->msix_entries ||
+-	    (adapter->rx_ring->ims_val & adapter->tx_ring->ims_val))
+-		tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
++	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
+ 
+ 	adapter->clean_rx(adapter->rx_ring, &work_done, budget);
+ 
+@@ -2704,7 +2703,8 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
+ 			e1000_set_itr(adapter);
+ 		if (!test_bit(__E1000_DOWN, &adapter->state)) {
+ 			if (adapter->msix_entries)
+-				ew32(IMS, adapter->rx_ring->ims_val);
++				ew32(IMS, adapter->rx_ring->ims_val |
++					  adapter->tx_ring->ims_val);
+ 			else
+ 				e1000_irq_enable(adapter);
+ 		}
 -- 
 2.56.1
 
