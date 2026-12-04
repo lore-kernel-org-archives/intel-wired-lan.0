@@ -1,246 +1,188 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A5E606A338
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 12:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A15606A681
+	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 12:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=hGWNbAo9;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iZpP8ktf
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=HjCVXLHZ;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=C9HNqeBL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9FD2985E54;
-	Fri,  4 Dec 2026 12:01:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0CDD260816;
+	Fri,  4 Dec 2026 12:44:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aSo5woUvfYBW; Fri,  4 Dec 2026 12:01:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 471B085F7D
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796385676;
-	b=V/sjPAs0VJxNGsNjWfEnA4Yq8CPBpcxu9XL4s5w57Rzn4xi7xeQ7oVbw4At7XL7p1Onp
-	 vW25ujhZ3FmBQDyKdbzHtSdnG2ANFc2p6ho/fhFVbdWmY0ZeAvAfzxUuabPPTulSb+bUt
-	 LxUYtpvan14JfbxwyUGMZ9XmgVUDu9rNxEBe2plzlY41gxf2TVG0XpN+rlFwfg3C6Cd9C
-	 KQaltIZsscs4qMMcS2S3+icnkDn6wqfmOJ+uE+DygnbB5uUNJ7NuDwcUI5lB1FXCFXLul
-	 ixkp54HUoNOeZ3zffa6HkSXyt7fsleFSPpVzpw1/cr2F0tKNnGgK54nUuSYjBi/ICgg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id e58lHrWX64XL; Fri,  4 Dec 2026 12:44:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BDC4A60DC0
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796388293;
+	b=m+E1mUHGdPDmsNTLomcaSuZz/NZNH1QbnV/kAH2bkv3eZBAgzVt0Yvom6zrMSOjaD7uL
+	 1+DH3O3DcIE/6EHq8sWU/n9F33cgPzgoWfrqrXyev3U1Bgl7Dxgwgm/QVKSF6duxYlOpB
+	 lkOcFI/1EwXcXFILZdPzYW1WUn5juOdonCRixl+GamBH2Imd8FvbPuH/eWYFuKRKx3lLI
+	 /CFvxzCBt/0/5HEb3S8rW0kyHnOMEQaSgl5pFWYCIiDyJz++Iw7Qsx+EGt9olY6ZJ7gBD
+	 0RtlZLtFrIRjTRhcwO0Jiu1yXfJjyx3VQ2GAXESTN5JOMedfNblknnkWMdyPNnMvdog==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796385676;
+	c=relaxed/relaxed; t=1796388293;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
-	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ld-processed:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
+	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=KLJ2oGt5wQDJuBG8ZrzkTu+yL8PJ6EC9srQXyZtaZTQ=;
-	b=lcX7s5clisiEq32NpbjEtevxOxJY40IkC5Mk9CFh2k5QT0Uo/kYaLvuKHmHvTKrg6lld
-	 e9lpYe0vXS2pFBy94Vp0WTvQzgCrBsYvmFVkilsJ9ecjZmTtRZFPwNPhbhDxB6xCMx/QX
-	 96/S4UOQthaQD3IiR4Is51E7mhrWt8aUFise//XaGMUAFJ5sscwt4srx8bgQ1bOAgQmhQ
-	 V9rluvTFa7aoM8pS/IkpWUHmnpMTyir1uGKQh9OPnsBdgaljm2Yzgat0TF6imzkOdUBv4
-	 QU7HaTY36GOBzkJawBaTts0Yq6dtXM9AmTPBM8f0cM4+elk6j4Q4oqhnQE5QRc5gFtg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=NKeVG3YmbZ8WYGrjB3ZBlv0NHvhKA3b5H1WoJPTn+0I=;
+	b=Pse9/j7FicGeKH1v2DBO+3RfpmUF7Pxp/sKxBA59QvnrhSjw/MQSD9Jkg/riGMXAOY6g
+	 I90TD7b9ajX44STfGvx/XQmr2hxqKj1qCf1AwCNk7pQ+ngUQNT9v8OasnFAJkced1Vq+l
+	 7cM7an9K51+JMfP1acPDeKDZQ6I83Yn+2jRzHnCgVv7x7ALfelu/KFadjBUXxMQMWSnqR
+	 lZXf3bZTGE2wYcdMZvxTWTaaDtsFcU5VLvkwflyrroUm/BhBvNxd5x5u99lP8uvuYRO+1
+	 LdFHzdl5/TddSFLLXwpIXMWe4B1Qf0g8jxpPz+votWuofBYil/7iLlJqrr8xT/AmP6w==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796385676;
-	bh=KLJ2oGt5wQDJuBG8ZrzkTu+yL8PJ6EC9srQXyZtaZTQ=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
+	s=default; t=1796388293;
+	bh=NKeVG3YmbZ8WYGrjB3ZBlv0NHvhKA3b5H1WoJPTn+0I=;
+	h=From:To:CC:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=hGWNbAo9yHMkhHpPaj8oujt7ctvQdvZl4kCMuhmRWrVAsaLxDAAHD61BpEGeyq/de
-	 Vd1Vs2bOVLb5UrpykVTbQWrK9rvqcj6EPpziRFKCwY8SE+ZnNhqUOI3rciFxTqD6aN
-	 cbSEfs4r5yPH4p08JZ6QeFMY533JwslZVnl072dHGiNpwJlCJtwCZEGGLeSBBu6CHU
-	 tq6l0j883WwsGgMHRSErRDckpl1CiCt06AtU6Jld8A+rYSKZpt9gMEZOFWgO6cvdTz
-	 lo/vEOQimxt0l/gGHreRhsvpmoI4fkBnUt2pSHKCyPw34fWWaNOYYp2vH/mdcyy7Sw
-	 hD3RQBtpKUIHg==
+	b=HjCVXLHZ/uQIUoKqCPiD5JDllF0ayALyE3H8KSKGIte80j/cby0t0BHLy1pt8d+PK
+	 ef5ler91660KfMu9GElxkvq7eai1Evc6dzHXOcHumgpwPjPgcxA62LTiLgtXMoGM5o
+	 Gs0L30QmUdRdcksHzE5Z/QAMyhhSjfoNfbO3+d8XMzBBT881vVtSZP9djgUO8HT/46
+	 qtpsE0Peoc/il7NXHwyFdngLu+NWDYc+huMlYoiLhpyWgC+3A7Tg4yGR9fb06VErJD
+	 fy7f7Uqt+fPaqmm1y3YoQqyLJeWBzg8nF1gpCo25RvsOeyxcYaSUYfRbkFMrZNB3cs
+	 C4t99tm3H9qAQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 471B085F7D;
-	Fri,  4 Dec 2026 12:01:16 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id BE5E2E0
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 12:01:14 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BDC4A60DC0;
+	Fri,  4 Dec 2026 12:44:53 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 55D1AE0
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 12:44:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id A40CC40E7D
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 12:01:14 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 3DE53400A7
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 12:44:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id DcS0lqH0atdL for <intel-wired-lan@lists.osuosl.org>;
- Fri,  4 Dec 2026 12:01:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AF40C40E80
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=198.175.65.15
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.15;
- helo=mgamail.intel.com; envelope-from=arkadiusz.kubalewski@intel.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=iZpP8ktf
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by smtp4.osuosl.org (Postfix) with ESMTPS id AF40C40E80
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 12:01:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796385673; x=1827921673;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=KLJ2oGt5wQDJuBG8ZrzkTu+yL8PJ6EC9srQXyZtaZTQ=;
- b=iZpP8ktfePcVLWwjqyKDcWCl3aQ/cX2ro/736B6AaU+YQ/C1pdsCIJj1
- 5mPrM40dVPFdEkqtl7uj5y+ExEHqYmOpNjcmRZ4cH3M7DfqfYnRw3KFIq
- 4mdbCjRbnndtlppwb9fHs3s0/nb/Mc9Xd0V0Ka3XEV4yhPQyqbUpQc3Xj
- rgRQjv2YSuNHZrdwQjGCdoR+pjpTZX4qBSEX3rWLW42Ec6twFIWCjYG+0
- Ky9gcH3XqKEA22Hz8U08adDzSzBFRPbRkh55b62HhuugmgHSVklsQ0xj7
- zCOtTUXppHbjYgyoj7vJ/DmWM/9+HcPjXMsD9Ws/qqRAbQO7ghFvF4des Q==;
-X-CSE-ConnectionGUID: GTQUYnpyRlqlJ3Bnalb9xg==
-X-CSE-MsgGUID: GzdskJeKQRiYjrXGdRSnsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5365688"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5365688"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 04:01:08 -0800
-X-CSE-ConnectionGUID: /QnA0uDHSQ+GNgyQcLFCSA==
-X-CSE-MsgGUID: r0NYBH4mROaDHyR5unBZqQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14353430"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 04:01:07 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 04:01:06 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 04:01:06 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.17) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 04:01:05 -0800
-Received: from MW4PR11MB6984.namprd11.prod.outlook.com (2603:10b6:303:22e::22)
- by SJ0PR11MB4893.namprd11.prod.outlook.com (2603:10b6:a03:2ac::17)
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nJ05yS97wCph for <intel-wired-lan@lists.osuosl.org>;
+ Fri,  4 Dec 2026 12:44:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org C217840A45
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=40.107.200.20
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=40.107.200.20;
+ helo=ch5pr02cu005.outbound.protection.outlook.com;
+ envelope-from=petrm@nvidia.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256
+ header.s=selector2 header.b=C9HNqeBL
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012020.outbound.protection.outlook.com
+ [40.107.200.20])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id C217840A45
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 12:44:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NKeVG3YmbZ8WYGrjB3ZBlv0NHvhKA3b5H1WoJPTn+0I=;
+ b=C9HNqeBLXeB72owYRcjNfPKAUC6Xxj3Jt9DAVS9hNraM7PIIejJy4oYOezFIGMVxqFVEQoWiyFrFTy1NRYHQ6PICTstU+zpfKxFT0ZUIZuAoKPq2cisgvt8N96Edic/Qat6qkp6nipT3/49zNwfNxj/51K94DcBQUHzsX53/3bNfGWJqkoPyODDtHykoqFS6WLj+qyaI5a5N6TaNshqcLOOGnhmHaK3pud0d+QNjFQWMs7NTqHjUvb139tzI2Cs186MhisNoRxdeo5txVhhPboyaE2gT7bn8JL1n78Ipo9vV6p3GtgyVsPBvA8j+DEmf6AU8oX6pK+5m5RKr6scivw==
+Received: from CH2PR12CA0008.namprd12.prod.outlook.com (2603:10b6:610:57::18)
+ by SJ0PR12MB6832.namprd12.prod.outlook.com (2603:10b6:a03:47e::12)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 12:00:57 +0000
-Received: from MW4PR11MB6984.namprd11.prod.outlook.com
- ([fe80::924e:9c6d:73ec:27f2]) by MW4PR11MB6984.namprd11.prod.outlook.com
- ([fe80::924e:9c6d:73ec:27f2%6]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 12:00:52 +0000
-From: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>
-To: "Vecera, Ivan" <ivecera@redhat.com>, "netdev@vger.kernel.org"
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 12:44:37 +0000
+Received: from CH01EPF000BE941.namprd02.prod.outlook.com
+ (2603:10b6:610:57:cafe::64) by CH2PR12CA0008.outlook.office365.com
+ (2603:10b6:610:57::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.10 via Frontend Transport; Fri, 4
+ Dec 2026 12:44:37 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160)
+ smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CH01EPF000BE941.mail.protection.outlook.com (10.167.244.133) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 12:44:36 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 04:44:20 -0800
+Received: from tuxedo.mtl.com (10.126.230.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 04:44:13 -0800
+From: Petr Machata <petrm@nvidia.com>
+To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
  <netdev@vger.kernel.org>
-CC: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko
- <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
- <horms@kernel.org>, Donald Hunter <donald.hunter@gmail.com>, "Nguyen, Anthony
- L" <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
- <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>, Richard Cochran
- <richardcochran@gmail.com>, "linux-doc@vger.kernel.org"
- <linux-doc@vger.kernel.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "intel-wired-lan@lists.osuosl.org"
- <intel-wired-lan@lists.osuosl.org>, Min Li <min.li@microchip.com>, "Nitka,
- Grzegorz" <grzegorz.nitka@intel.com>, Karol Kolacinski
- <karol.kolacinski@intel.com>, Saeed Mahameed <saeedm@nvidia.com>, "Tariq
- Toukan" <tariqt@nvidia.com>, "Oros, Petr" <poros@redhat.com>
-Subject: RE: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-Thread-Topic: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-Thread-Index: AQHdfeVWUBXyi0A7gkaspdUIgAd87LdLnKCg
-Date: Fri, 4 Dec 2026 12:00:52 +0000
-Message-ID: <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
-References: <20261126203231.934632-1-ivecera@redhat.com>
-In-Reply-To: <20261126203231.934632-1-ivecera@redhat.com>
-Accept-Language: en-US, pl-PL
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MW4PR11MB6984:EE_|SJ0PR11MB4893:EE_
-x-ms-office365-filtering-correlation-id: 8e1852b9-361a-4422-cd02-08df51fe3e87
-x-ld-processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|7416014|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261102123227099003|261102130727099003|261022075727099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|261021123027099003|261021135927099003|261009223027099003|11063799006|5023799004|3023799007;
-x-microsoft-antispam-message-info: OmrIMcJF66wmniXNsJ6gQOF/DF66F00gr7wt8jsEsnmnyv4xrlgwTYmRqr5EP8frMvjsuL+pZM29k13uq0v5noYZRMHIJ7pufDPYyvhLm4/asHHMcOxqTK/55pVdjW/BA2QXs2temiZ3Oy1PftyuDHLRTJNULpCIuzVslUifvpypIePtuqkNJAL/mT+13A9csLKfK0uxpGq6tia3kXT2GQLJDtQ1U0hENaC8llh62388i6vogjpU+z3cFdP9lIjmzvhT4unUdBGP/nEofkPndyBylt7G54paDLSEHZBFqeJb5GDCx1NvPenePWanutYll6qXr9fb1Pr11GSP0aGPDZ0EOwNigVieX1+iVcIGndv3NJaUGK8ULhDtxmzxAVN/r1+Z9S3Y+vXNQVYBiqBmcnJHHMmK7KcFt58uMo6ICXerJKeIfuSDTCco3ITe7dlrETmjo1WQkzWV9UyxMIxOO6ZdGctYoFzJmEIVUe0oOs+Fx44ujWaL8peHurb8Da5ixSoLpy7j8Abfb73D+TyRgAMmORSkmexK8O129EQa5FxbXKjnoffhKsLmXMOShw6llEGV0SHpQyZiEiFRmcdwvAgbBCCLn6dZVNjgwy4hXshKArhClV2ee7t3ATvF63WrpPEbAKRQsqLm8L5BWG8qBQSBuZZL179g9Ilt59neMrY=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW4PR11MB6984.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261102130727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261021135927099003)(261009223027099003)(11063799006)(5023799004)(3023799007);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?YqDH1MG0Q6yES9pUrA4JyVd0Z2fRVPUMA405/xvkFhL9dE8AanxnCcr4f1yZ?=
- =?us-ascii?Q?YTDahP9rWjrVMzFkOvoMuNmWc/TOUtQzG9T1ifoV5HLk8mBWiVwn3rBgFl5+?=
- =?us-ascii?Q?/UQtWdhzELcvQsX0Qv4TP6Uo6nIiDG2fZGn0/5iFyYuSZkF6jm1yEpok3TvT?=
- =?us-ascii?Q?+87o9WkkzTULlvPdyXRQ2OemkgjV6JOfP7VzwmEquot9HeJbgc53XhN9thkX?=
- =?us-ascii?Q?cGsmBYDxhThS16JslQPa5Eb4ZEp3WMBarlXiDXAX1yoThquxZop8IGZGSBlF?=
- =?us-ascii?Q?KrxwT/Se4onXT9icnObHnsP69IDb+m/H1eng6mANW8Hca80Y3UQXe+cjyGVU?=
- =?us-ascii?Q?6IPjJffk8XF2XBZzWTX/JLOVmHSbgb/uedQgR8IV89RhJYf+QMRgqW+9lG2f?=
- =?us-ascii?Q?nIeEiBO4pAFyqKviHLTs5RvpiqxH23Q4psS2i+YWuU09xtNerQVusOg4bvNZ?=
- =?us-ascii?Q?3a+I6HxGKYUKNc4rAUYWbvtiHhou2WP7SviZtPHy49vC+vEvbPtGaVbJ52/W?=
- =?us-ascii?Q?x+jAc57r/P6nhxDDQs7BlrYdqana+xdMQGbipvCuBkMyHMoVHmCOwrSF8Mhg?=
- =?us-ascii?Q?0AWL96M3/3oqRZ5KQ1k5ABylNuZp+JUmorJV/l4zc3o+1U9pyt2J/XkWJapL?=
- =?us-ascii?Q?7E+EIINe2anMmG54lTad/Ie2LXXM7C8Efco2rDX1Td/I5ZxSyjSl+5FjkNUR?=
- =?us-ascii?Q?mb6TwwjUn9QibGjMmrOJBKA7ozqb8TKJt3nSE52pG14s1kM2stNO4ZL585dt?=
- =?us-ascii?Q?rlkIHN9So1kspBaf0ecMlTg6Lt5npIAOdPhxwdmGCXJRK6SLnVUAhtMK1ej5?=
- =?us-ascii?Q?QjJ6X78tpWjeB41pTfup1/uo/oxtTeA/BD2q+cUsHGzxhQDSdR7P9gKCYxE9?=
- =?us-ascii?Q?kj1Boz9RrtU4TC9QGIQSdbh8G5ht1aIiXNM41zdUCCLH0Pr/apbNWX0JKEDY?=
- =?us-ascii?Q?+B6mjq9bMUNRLblTXpHmQpMokZfKoUgUUrVnyKn28n6VXH1O4Ks3alg3XguN?=
- =?us-ascii?Q?54aHTDqFmNnzq4anbS+CfxhMGLszwTUTrFllvuBhafxX3BuwpsNsfiCex0U4?=
- =?us-ascii?Q?OquHjqGzy28lvuVWyuWZljPXqgMToxTxGlIZrS/e2jNtF0YUHY9XCB6Cr7zr?=
- =?us-ascii?Q?5IZ5oF03KfhrBPZ/o6bmTHCt8RXVEIWbFffT986SQ7w6L4/k5t3KyPKVL3pu?=
- =?us-ascii?Q?wHk0VNFM9H9SON3wLsV/K2tcoR+s1X1pGihVW1jet5KNxWl+oaKoyYXtJMR7?=
- =?us-ascii?Q?YXMxqpT7etQlP5AS3C0g9RWmh6cyBInUHp8H5imwin16kiDY5AoFoFpHLHER?=
- =?us-ascii?Q?RyArparJV6lqhfvZj1VjaJ/Z9iBP2yKBUOhSUA4viYfoc9pUXfG1+YgiL4a5?=
- =?us-ascii?Q?RIT0PtWknUkcU6p8o5+M5OY3VfUDKX2e+0f7qNzGiPCxsIOEbtS+/9xwP25n?=
- =?us-ascii?Q?zswBRRJmmXLVBfYDPA7mjxqUyxNA2Oz4tVbbOk5JlYNqm5+ClpDwwFm0be0A?=
- =?us-ascii?Q?y/0yE+zttJSivRevDEG8Q/2IRQzqS4AVit96DJ8kBNn7skvWni88kt+3jywH?=
- =?us-ascii?Q?WhKBsE3roVSXrEQRyoSZh1MtwS8mxUjht/qql9Pk+9gk4w+QwwbFn82EHpwR?=
- =?us-ascii?Q?5IWoU+h4OHmW3K9Bc3OFML1lqcBFAbwNyjFUXUj50h5vXcGTDa9nlO4dsdbJ?=
- =?us-ascii?Q?j97zYE/4eZj7rpu+aK4FGt2CbnKEEKZliDPm2mOoH6Q2PxSMZXH0C5cBIglT?=
- =?us-ascii?Q?35xplIntXNek1iB2/tXCOSvBKathgvc=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+CC: Andrew Lunn <andrew+netdev@lunn.ch>, Nikolay Aleksandrov
+ <razor@blackwall.org>, <bridge@lists.linux.dev>, Ido Schimmel
+ <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Andy Roulin
+ <aroulin@nvidia.com>, <mlxsw@nvidia.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Tony Nguyen <anthony.l.nguyen@intel.com>,
+ <intel-wired-lan@lists.osuosl.org>, Vladimir Oltean
+ <vladimir.oltean@nxp.com>, <UNGLinuxDriver@microchip.com>, Shahed Shaikh
+ <shshaikh@marvell.com>, Manish Chopra <manishc@marvell.com>,
+ <GR-Linux-NIC-Dev@marvell.com>
+Subject: [PATCH net-next v3 01/13] net: Introduce struct ndo_fdb_parms
+Date: Fri, 4 Dec 2026 13:43:44 +0100
+Message-ID: <a1df2defaac9b6028154c88c5b4c2b4b3c1a2a76.1796387296.git.petrm@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796387296.git.petrm@nvidia.com>
+References: <cover.1796387296.git.petrm@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Nd9ogKrPIxfBbRxILyum6AfyjImS4C1SdnRZpHiYgVXkVAD0Myj+R8W24JlsJxCoByqyAHN4zOn++wdNlG3HWCpWTuYzIgdVuwRWz/BvPUxz2kWXm6xRTwab6lwRcHU2FzWGjOLIpryiDRTqyjZPsiPHk+FIc8OQLZWm08MzgBnuPvQVdLBTHqAV5H14oSM2vYxmviF2ttndQLs7nPZu/tbMCRP3vHJrvTk1i8HwGdclke8IJMZtRltG58QFmJRpVdC9LVTuLAS5IAsWb4956YONwejC1fjQrckxMhssqdd/ede0nLPfS2UWsTFbNyVyZX9qWQ4MjzRNlgXR5ggZ/g==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR11MB6984.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8e1852b9-361a-4422-cd02-08df51fe3e87
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 12:00:52.2300 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: uvWWYCIWzoTlkVIYPxPfuytMF3EBqT4oDeIsYaPclOT4xm7xf+QW8YXwzsfrreHE5xhyqrkIZ28MVxeVTvhUab/V14hpv71OYAGRB5TLV4E=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB4893
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE941:EE_|SJ0PR12MB6832:EE_
+X-MS-Office365-Filtering-Correlation-Id: 55ea29a7-0290-46bb-7504-08df52045aa4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|376014|1800799024|36860700016|7416014|82310400026|261026140227099003|56012099006|261021135927099003|10067099003|11063799006|261102123227099003|261021121427099003|261028144727099003|261009223027099003|261021123027099003|261026121527099003|261022075727099003|261022105027099003|22082099003|18002099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: WFWdIUwGh6wB1ZKt+9UtYUL9HAzh7B0AsE1/g7GtCestew/c899vYt3PaREBqo/9KEHu4M287Dlk/7MRzJ55JyiAIx4h9R1v75VnjYssYfBL54jAkhErmLO0UO2soNfHBKMgI8StKdPi8CagEE4OoPXzbit6BLa2gVPSV4nYHPmKQR8cG3shF96LXxOUQ6RAJuWA0O4ATCLs6dB3/tpICDOt6gSAztda9AruEHtJFwMgwmZsfWe8WUE6c9XX7Ogs7YsEdSQZTI0H18kI0SBnd2W9/1PhGaBe8a7e2yMCfFrFT7DKC15hYOurfQgpbzx7CoQ1clrIugMmtaoLNE4IxIuoYyyTP2Esg5MngTxv/31Z5tT7ogspmC9RMmjK6nqxSIYgUOMchgOjxDHZmAOaDNXUB1GwdBZ9asTYvJw4FU4dOC3cA6r7+/np7RN6273zZyaO1e4X+ZPCdaqE+sNNvB5FLnvf/yfWX/7JFI/tmmkFapAbBK6b7YXHqbeXKTfiyY41gx2TvOh/JS4funAA8p4O4AJyvC2HwxFZ0deOWcB2xEwbaDmHiKs2DpbCmn59pSby4ZD/F06qoeRqFFyodGjF/l5cXAyFL0p9b/qEOOzMigfuyxSZT9TCKiSuCB8jl51FN7im5EA1WngtWYJB25RArnfmQ0rroFIdLQc7QXMu2j1//K0Egwl4w2gFimanAIsNxxCruck2eeuvIYfrOA==
+X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(1800799024)(36860700016)(7416014)(82310400026)(261026140227099003)(56012099006)(261021135927099003)(10067099003)(11063799006)(261102123227099003)(261021121427099003)(261028144727099003)(261009223027099003)(261021123027099003)(261026121527099003)(261022075727099003)(261022105027099003)(22082099003)(18002099003)(6133799003)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 3Q2INx8wP/9XL2iizy1XGmwN47FGNAH66wV4Ra+MUQ58zYvEpwmrYNClVu0/1BlRqs1VExd8YQyEsGuoAXyU1RjvcfBfbdAEfiC1b+2p4ody2njocTJNq6YrZNjHPN3QRCAdeyiH1lFuh9F3KtAxAO0z9rG7yLV0Ao43qqrMdmHwd4Hav9uVN5z454rfBHwER0nl4oLuvl6g1hBonlPOH6/eN3zk55gdyIt+1lkUZLQFXfQUXrV2RzYQJd5RsI8/hL9uIAay86KsNh1eWoV9PcC1PIXWLj7xY1CrhpHiMlNnWNR06fCLN7bhAOgjLh8fvTJ5BOaemQ/TlTj8tI8+HrepB7GYK6+K4gtyIUU3Jx5RTpP0tNhcXuIZ/PdnLR5ICuqMllhcZ56ghb0S6h/o4umyYAfOWlfL5mGcnfyW6N2rFSS9oP2Vyjl6k4EPysRW
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:44:36.2600 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 55ea29a7-0290-46bb-7504-08df52045aa4
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
+ Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: CH01EPF000BE941.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6832
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -251,270 +193,956 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_NONE autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
->From: Ivan Vecera <ivecera@redhat.com>
->Sent: Thursday, November 26, 2026 9:32 PM
->
->Sorry for the size, I know 19 patches is over the netdev limit of 15.
->For the RFC I kept each step in its own patch, so all the changes are
->easy to see one by one. The final series will squash some of them.
->
->In the thread on "dpll: do not serialize driver callbacks under global
->dpll_lock" [1], Jakub was not convinced: relations between DPLL objects
->are hard to follow, objects of one driver plug into objects of another,
->and the driver API should be much more "dummy-proof" [2]. Vadim agreed
->and asked to step back, because the subsystem was shaped to model one
->NIC family and is getting more complex for its next generation [3].
->Jiri agreed with Vadim [4]. This RFC removes the sharing of pin objects
->between drivers instead of picking a lock scheme for it.
->
->Problems in DPLL today
->Model:
->- One pin, two owners: on E825, ice registers zl3073x output pins with
->  its DPLLs (c191b319f208) and hangs its recovered clock pins under
->  zl3073x inputs, so one request runs callbacks of two drivers.
->- Per-registration needs on one object: a state change bypass for
->  firmware node pins (521b6d5de08d), zl3073x inputs typed MUX although
->  the mux is in the NIC, one pin that is both an output and an input.
->Driver API:
->- ice waits for the zl3073x pins on a notifier chain (2be467588d6b) and
->  holds references to them, so probe order and lifetime are its job.
->- Core code exists only for that: the owner check exception, the
->  notifier source id (0bf47f722fa9), the owner ref selection
->  (2c1bd78dc8e2, 84e85c325e5e) and a cached module name.
->- Callbacks run under dpll_lock and must use __dpll_*_change_ntf(),
->  notifications go out without driver locks. Only comments say so.
->Locking:
->- dpll_lock serializes every callback of every driver. With a dual NAC
->  E825 and a ZL80132B, ice DPLL requests during zl3073x ToD writes took
->  a median of 1448 ms, at most 3.9 s (idle 0.1 ms). zl3073x is narrowing
->  its waits, but callbacks that wait for hardware stay (planned zl3073x
->  resync, up to 1 s; mlx5 commands, 60 s timeout).
->- No lock scheme fits pins shared between drivers. Options A-E from the
->  thread each cost something, from callbacks invisible to lockdep (A)
->  to one domain for everything connected, the global lock again (D).
->Fragility: 13 fixes in a year in the (un)register, on-pin and
->notification paths, e.g. 32239d600236, df0ba51ccf87, 1a2292101c0d.
->
->All of these come from one dpll_pin being both a pad of a chip and a
->wire on the board, so two drivers end up sharing one object.
->
->Proposal
->- I1: a pin is registered only with DPLLs and parent pins of its owner,
->  the module and clock_id it was created with. The core enforces it.
->- I2: so a request about an object runs only its owner's callbacks.
->- I3: a wire between pins of two devices is a link. The driver of one
->  end adds it to its own pin with dpll_pin_link_add() and names the
->  other end by its firmware node, so no driver holds a pin of another.
->- I4: a link is only a wire, with no state and no callbacks. pin-get
->  reports DPLL_A_PIN_LINK with the peer id for both pins while both are
->  registered, the peer is notified when one of them comes or goes.
->On E825 this covers the TX reference (zl3073x output to the ice TXC
->DPLL), the time reference (zl3073x output to the ice TSPLL) and the
->recovered clock crossbar: two ice mux devices, one per CGU output, with
->the port pins as inputs and outputs linked with zl3073x inputs.
->
->This removes the model and driver API problems and options A-E. The
->code of one fix is gone, the cross-owner cases behind other fixes cannot
->happen. The stall and unenforced rules stay, per-owner locks become
->possible. Not addressed: a netdev names only its recovered clock pin.
->
+The ndo_fdb_add, ndo_fdb_del and ndo_fdb_get callbacks share a growing list
+of arguments: device, address, VLAN ID and, for add, the netlink message
+flags. A following patch will add another argument to that list: a port ID.
+With that addition, the prototypes get unwieldy. Any such change also
+prompts updates of the corresponding NDO callbacks in several drivers.
 
-Hi Ivan, Looks good at least in theory :)
+Collect the common arguments in a new struct ndo_fdb_parms, similarly to
+how struct neigh_parms is used for ndo_neigh_setup, and pass a pointer to
+it instead of these arguments. The ndmsg, nlattr array, the "notified"
+flag, extack, and for ndo_fdb_get also the port ID and sequence number,
+stay separate arguments.
 
->For a driver
->TX reference and recovered clock, before and after (the first PF of the
->adapter creates the muxes):
->
+In rtnl_fdb_del(), the structure is only initialized for non-bulk requests,
+which is where the VLAN ID and address are parsed, and the only place where
+the callbacks consume it.
 
-This is where first confusion comes, I don't get the examples, you
-Mention 'before and after', don't see this here, probably needs a fix
-on a proper submission.
+With this change, addition of a new parameter then consists of adding a new
+field to this struct and a proper initialization, and avoids the NDO update
+dance.
 
->  pin =3D fwnode_dpll_pin_find(fwnode, &tracker); /* or wait for it */
->  dpll_pin_register(txc_dpll, pin, &txclk_ops, priv);
->  dpll_pin_on_pin_register(zl_input, rclk_pin, &rclk_ops, priv);
->
->  pin =3D dpll_pin_get(txc_clock_id, idx, THIS_MODULE, &prop, &tracker);
->  dpll_pin_link_add(pin, fwnode);
->  dpll_pin_register(txc_dpll, pin, &txclk_ops, priv);
->  dpll_device_register(mux, DPLL_TYPE_GENERIC, &mux_ops, adapter_mux);
->  dpll_pin_link_add(mux_out, rclk_fwnode);
->  dpll_pin_register(mux, mux_out, &out_ops, adapter_mux);
->  dpll_pin_register(mux, rclk_pin, &rclk_ops, priv);
->
+No functional change intended.
 
-Why mux is a device if we already have mux type pins?
-Without a dpll-device the pins are not visible? It is the only reason?
+Signed-off-by: Petr Machata <petrm@nvidia.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
+Acked-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+---
 
->For user space (ids from the GNR-D below)
->The zl3073x output OUT3 (id 36) no longer lists the ice TXC DPLLs as
->parents; it is linked with the EXT_SYNCE pins of the eight PFs, which
->are inputs of their TXC DPLLs:
->
->  {'id': 36, 'module-name': 'zl3073x', 'package-label': 'OUT3',
->   'parent-device': [{'parent-id': 11, 'direction': 'output', ...}],
->   'link': [{'id': 4}, {'id': 8}, ..., {'id': 26}]}
+Notes:
+    v3:
+    - Clarify at @flags that the field is only relevant for ndo_fdb_add.
+    
+---
+CC: Tony Nguyen <anthony.l.nguyen@intel.com>
+CC: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+CC: intel-wired-lan@lists.osuosl.org
+CC: Vladimir Oltean <vladimir.oltean@nxp.com>
+CC: UNGLinuxDriver@microchip.com
+CC: Shahed Shaikh <shshaikh@marvell.com>
+CC: Manish Chopra <manishc@marvell.com>
+CC: GR-Linux-NIC-Dev@marvell.com
 
-A attribute name 'link' seems a bit confusing as id is used for both
-dplls and pins, we could make sure that link refers explicitly only
-to pins and means only that within docs.
+ drivers/net/ethernet/intel/i40e/i40e_main.c   | 29 ++++----
+ drivers/net/ethernet/intel/ice/ice_main.c     | 43 ++++++------
+ drivers/net/ethernet/intel/igb/igb_main.c     | 15 +++--
+ drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 15 +++--
+ drivers/net/ethernet/mscc/ocelot_net.c        | 19 +++---
+ .../net/ethernet/qlogic/qlcnic/qlcnic_main.c  | 40 +++++------
+ drivers/net/macvlan.c                         | 33 +++++----
+ drivers/net/vxlan/vxlan_core.c                | 27 ++++----
+ include/linux/netdevice.h                     | 38 ++++++-----
+ net/bridge/br_fdb.c                           | 67 ++++++++++---------
+ net/bridge/br_private.h                       | 14 ++--
+ net/core/rtnetlink.c                          | 37 +++++++---
+ 12 files changed, 195 insertions(+), 182 deletions(-)
 
->  {'id': 4, 'module-name': 'ice', 'board-label': 'EXT_SYNCE',
->   'parent-device': [{'parent-id': 1, 'direction': 'input', ...}],
->   'link': [{'id': 36}]}
-
->
->The port pin of eno1np0 (id 2) had the zl3073x inputs as parent pins.
->It is now an input of the muxes 2 and 3, and RCLK0 (id 0) is linked
->with REF1P (id 29):
->
->  {'id': 2, 'module-name': 'ice', 'type': 'synce-eth-port',
->   'parent-device': [{'parent-id': 2, 'state': 'connected', ...},
->                     {'parent-id': 3, 'state': 'disconnected', ...}]}
->  {'id': 0, 'board-label': 'RCLK0', 'link': [{'id': 29}], ...}
->
->pin-set {"id": 2, "parent-device": {"parent-id": 2, "state":
->"connected"}} routes the port and disconnects the one routed before.
->The clock-id of the port pin is the adapter index instead of the DSN.
->The E825 pins exist without zl3073x too.
->
->What it removes
->Core: everything under driver API above, cross-owner on-pin registration
->is rejected. ice: the notifier work, the firmware node parent pins and
->the foreign pin references. The tolerance for a DPLL without
->registrations (33f016b23a21) stays: on E810 the recovered clock pins of
->the PFs without the CGU stay registered with the DPLLs of the PF with
->the CGU when that PF goes first.
->
->  core (dpll_core, dpll_netlink, dpll.h)  +224/-173
->  ice                                     +727/-503
->  KUnit tests and build                   +563
->  docs, spec, uapi                        +69
->  exported symbols 21 -> 20 (+2 for KUnit only), ops unchanged
->
->ice grows, as the PFs of an ASIC share the muxes and the adapter
->records the routing. An E825 with N ports had N+1 DPLL devices (TXC per
->port, TSPLL) and 2N ice pins, now N+3 devices and 3N+3 ice pins. A mux
->is not a DPLL, but the generic type is for devices outside the EEC and
->PPS classes, and two driver-local devices replace two core mechanisms:
->cross-owner on-pin registration and a MUX parent of another driver.
->
->Locking series: v3 is on hold until the direction is agreed. On top of
->this the rule for drivers becomes "your callbacks run under your lock",
->and options A-E are not needed.
->
->Status: W=3D1 build at every patch, full build, sparse, kernel-doc,
->ynl-regen, htmldocs, KUnit (12 tests, UML, lockdep). Tested on a GNR-D
->platform with a dual NAC E825 and a ZL80132B: links, routing of all
->eight ports with notifications, the recovered clock at the zl3073x
->inputs, PF reset, CORER, GLOBR, PF unbind and bind, zl3073x reload and
->the TX reference; the test script and its results are in [5]. Not
->tested: EMPR, and the recovered clock of the second NAC, whose ports had
->no link. Prepared with the help of an AI coding assistant.
->
->Questions
->1. The E825 TX reference and recovered clock views change. Fine, or
->   should netlink translate the old view?
-
-We shall never break userspace, right?
-
->2. Is a mux fine as a generic DPLL device that reports locked while it
->   routes a port, and are N+3 DPLL devices for N ports fine?
-
-Not sure if the number of dplls itself is problematic but number of the
-same type could be, in the end user needs a way to determine which is which=
-.
-
-Mux type pin is still there, why not use it, could link the pin and
-such linked pin is available for userspace as long as the linked is?
-
->3. The two muxes share module, clock-id and type, so device-id-get
->   finds neither. Is finding them through their output pins enough?
-
-Yeah, that's some issue I was thinking ad.2, seems a bit problematic to me.
-
->4. The firmware still types the zl3073x inputs as MUX. Leave it?
-
-The idea is that mux is moved away from zl right? But this seems fine as
-long as it links with mux-type something.
-
->5. The ice pin does not know the frequency on the wire. Omit it, as
->   now, or read it from a firmware node property?
-
-This could be also a problem for some designs, frequency may change due to
-link speed changes, as we design time-critical stuff we shall be sure that
-it would be possible in the future to read/write the frequency from driver
-over the linked pin?
-
->6. Should the locking series be rebased on top of this?
->
-
-Those needs to be serialized?
-
-Thanks!
-Arkadiusz
-
->[1] https://lore.kernel.org/netdev/20261111164021.273409-1-
->ivecera@redhat.com/
->[2] https://lore.kernel.org/netdev/20261119133851.3f25074c@kernel.org/
->[3] https://lore.kernel.org/netdev/ff8b63b7-b943-444a-bd37-
->b6fb493b5d9f@linux.dev/
->[4] https://lore.kernel.org/netdev/awMP9Gj3Xhia0ZeI@FV6GYCPJ69/
->[5] https://gist.github.com/ivecera/b31f67adac6deac318719bbe0f282707
->
->Ivan Vecera (19):
->  dpll: add pin links
->  dpll: report pin links
->  dpll: notify linked pins when a pin is registered or unregistered
->  dpll: add KUnit tests for pin links
->  ice: dpll: use own pins for the TX and time references
->  ice: dpll: drop the filter of notifications from own registrations
->  dpll: register pins only with a DPLL of their owner
->  dpll: drop the state change exception for pins with a firmware node
->  dpll: drop the source clock id from pin notifications
->  dpll: drop device events from the in-kernel notifier
->  dpll: drop the cached module name of a pin
->  ice: dpll: track the E825 recovered clock routing in the adapter
->  ice: dpll: register the E825 recovered clock muxes as DPLL devices
->  ice: dpll: route the E825 recovered clock through the mux devices
->  dpll: register pins only with a parent pin of their owner
->  dpll: drop the in-kernel notifier chain
->  dpll: require a registered DPLL for pin registration
->  dpll: drop the owner reference selection of pins
->  dpll: add KUnit tests for the pin owner checks
->
-> Documentation/driver-api/dpll.rst            |   53 +
-> Documentation/netlink/specs/dpll.yaml        |   15 +
-> drivers/dpll/.kunitconfig                    |    5 +
-> drivers/dpll/Kconfig                         |   18 +
-> drivers/dpll/Makefile                        |    2 +
-> drivers/dpll/dpll_core.c                     |  253 ++--
-> drivers/dpll/dpll_core.h                     |   20 +-
-> drivers/dpll/dpll_netlink.c                  |   82 +-
-> drivers/dpll/dpll_netlink.h                  |   10 +-
-> drivers/dpll/tests/dpll_kunit.c              |  538 ++++++++
-> drivers/net/ethernet/intel/ice/ice_adapter.c |    3 +-
-> drivers/net/ethernet/intel/ice/ice_adapter.h |   33 +
-> drivers/net/ethernet/intel/ice/ice_dpll.c    | 1175 ++++++++++--------
-> drivers/net/ethernet/intel/ice/ice_dpll.h    |   11 +-
-> drivers/net/ethernet/intel/ice/ice_ptp_hw.c  |    8 -
-> include/linux/dpll.h                         |   32 +-
-> include/uapi/linux/dpll.h                    |    1 +
-> 17 files changed, 1583 insertions(+), 676 deletions(-)
-> create mode 100644 drivers/dpll/.kunitconfig
-> create mode 100644 drivers/dpll/tests/dpll_kunit.c
->
->
->base-commit: 2388bb763e323442f4dd8189238ac0c5f334c4a0
->--
->2.56.1
->
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+index abbc71e815ae..c8337bef5dbf 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_main.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+@@ -13022,28 +13022,24 @@ static int i40e_get_phys_port_id(struct net_device *netdev,
+  * i40e_ndo_fdb_add - add an entry to the hardware database
+  * @ndm: the input from the stack
+  * @tb: pointer to array of nladdr (unused)
+- * @dev: the net device pointer
+- * @addr: the MAC address entry being added
+- * @vid: VLAN ID
+- * @flags: instructions from stack about fdb operation
++ * @parms: common FDB parameters
+  * @notified: whether notification was emitted
+  * @extack: netlink extended ack, unused currently
+  */
+ static int i40e_ndo_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+-			    struct net_device *dev,
+-			    const unsigned char *addr, u16 vid,
+-			    u16 flags, bool *notified,
++			    const struct ndo_fdb_parms *parms, bool *notified,
+ 			    struct netlink_ext_ack *extack)
+ {
+-	struct i40e_netdev_priv *np = netdev_priv(dev);
++	struct i40e_netdev_priv *np = netdev_priv(parms->dev);
+ 	struct i40e_pf *pf = np->vsi->back;
+ 	int err = 0;
+ 
+ 	if (!test_bit(I40E_FLAG_SRIOV_ENA, pf->flags))
+ 		return -EOPNOTSUPP;
+ 
+-	if (vid) {
+-		pr_info("%s: vlans aren't supported yet for dev_uc|mc_add()\n", dev->name);
++	if (parms->vid) {
++		pr_info("%s: vlans aren't supported yet for dev_uc|mc_add()\n",
++			parms->dev->name);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -13051,19 +13047,20 @@ static int i40e_ndo_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 	 * ndm_state is given only allow permanent addresses
+ 	 */
+ 	if (ndm->ndm_state && !(ndm->ndm_state & NUD_PERMANENT)) {
+-		netdev_info(dev, "FDB only supports static addresses\n");
++		netdev_info(parms->dev, "FDB only supports static addresses\n");
+ 		return -EINVAL;
+ 	}
+ 
+-	if (is_unicast_ether_addr(addr) || is_link_local_ether_addr(addr))
+-		err = dev_uc_add_excl(dev, addr);
+-	else if (is_multicast_ether_addr(addr))
+-		err = dev_mc_add_excl(dev, addr);
++	if (is_unicast_ether_addr(parms->addr) ||
++	    is_link_local_ether_addr(parms->addr))
++		err = dev_uc_add_excl(parms->dev, parms->addr);
++	else if (is_multicast_ether_addr(parms->addr))
++		err = dev_mc_add_excl(parms->dev, parms->addr);
+ 	else
+ 		err = -EINVAL;
+ 
+ 	/* Only return duplicate errors if NLM_F_EXCL is set */
+-	if (err == -EEXIST && !(flags & NLM_F_EXCL))
++	if (err == -EEXIST && !(parms->flags & NLM_F_EXCL))
+ 		err = 0;
+ 
+ 	return err;
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+index e49edf97f5d3..6e30284796dc 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -6110,39 +6110,37 @@ ice_set_tx_maxrate(struct net_device *netdev, int queue_index, u32 maxrate)
+  * ice_fdb_add - add an entry to the hardware database
+  * @ndm: the input from the stack
+  * @tb: pointer to array of nladdr (unused)
+- * @dev: the net device pointer
+- * @addr: the MAC address entry being added
+- * @vid: VLAN ID
+- * @flags: instructions from stack about fdb operation
++ * @parms: common FDB parameters
+  * @notified: whether notification was emitted
+  * @extack: netlink extended ack
+  */
+ static int
+ ice_fdb_add(struct ndmsg *ndm, struct nlattr __always_unused *tb[],
+-	    struct net_device *dev, const unsigned char *addr, u16 vid,
+-	    u16 flags, bool *notified,
++	    const struct ndo_fdb_parms *parms, bool *notified,
+ 	    struct netlink_ext_ack __always_unused *extack)
+ {
+ 	int err;
+ 
+-	if (vid) {
+-		netdev_err(dev, "VLANs aren't supported yet for dev_uc|mc_add()\n");
++	if (parms->vid) {
++		netdev_err(parms->dev,
++			   "VLANs aren't supported yet for dev_uc|mc_add()\n");
+ 		return -EINVAL;
+ 	}
+ 	if (ndm->ndm_state && !(ndm->ndm_state & NUD_PERMANENT)) {
+-		netdev_err(dev, "FDB only supports static addresses\n");
++		netdev_err(parms->dev, "FDB only supports static addresses\n");
+ 		return -EINVAL;
+ 	}
+ 
+-	if (is_unicast_ether_addr(addr) || is_link_local_ether_addr(addr))
+-		err = dev_uc_add_excl(dev, addr);
+-	else if (is_multicast_ether_addr(addr))
+-		err = dev_mc_add_excl(dev, addr);
++	if (is_unicast_ether_addr(parms->addr) ||
++	    is_link_local_ether_addr(parms->addr))
++		err = dev_uc_add_excl(parms->dev, parms->addr);
++	else if (is_multicast_ether_addr(parms->addr))
++		err = dev_mc_add_excl(parms->dev, parms->addr);
+ 	else
+ 		err = -EINVAL;
+ 
+ 	/* Only return duplicate errors if NLM_F_EXCL is set */
+-	if (err == -EEXIST && !(flags & NLM_F_EXCL))
++	if (err == -EEXIST && !(parms->flags & NLM_F_EXCL))
+ 		err = 0;
+ 
+ 	return err;
+@@ -6152,29 +6150,26 @@ ice_fdb_add(struct ndmsg *ndm, struct nlattr __always_unused *tb[],
+  * ice_fdb_del - delete an entry from the hardware database
+  * @ndm: the input from the stack
+  * @tb: pointer to array of nladdr (unused)
+- * @dev: the net device pointer
+- * @addr: the MAC address entry being added
+- * @vid: VLAN ID
++ * @parms: common FDB parameters (device, address, VLAN ID)
+  * @notified: whether notification was emitted
+  * @extack: netlink extended ack
+  */
+ static int
+ ice_fdb_del(struct ndmsg *ndm, __always_unused struct nlattr *tb[],
+-	    struct net_device *dev, const unsigned char *addr,
+-	    __always_unused u16 vid, bool *notified,
++	    const struct ndo_fdb_parms *parms, bool *notified,
+ 	    struct netlink_ext_ack *extack)
+ {
+ 	int err;
+ 
+ 	if (ndm->ndm_state & NUD_PERMANENT) {
+-		netdev_err(dev, "FDB only supports static addresses\n");
++		netdev_err(parms->dev, "FDB only supports static addresses\n");
+ 		return -EINVAL;
+ 	}
+ 
+-	if (is_unicast_ether_addr(addr))
+-		err = dev_uc_del(dev, addr);
+-	else if (is_multicast_ether_addr(addr))
+-		err = dev_mc_del(dev, addr);
++	if (is_unicast_ether_addr(parms->addr))
++		err = dev_uc_del(parms->dev, parms->addr);
++	else if (is_multicast_ether_addr(parms->addr))
++		err = dev_mc_del(parms->dev, parms->addr);
+ 	else
+ 		err = -EINVAL;
+ 
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index c75d78badf71..42b2fd3ed95c 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -2517,21 +2517,22 @@ static int igb_set_features(struct net_device *netdev,
+ }
+ 
+ static int igb_ndo_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+-			   struct net_device *dev,
+-			   const unsigned char *addr, u16 vid,
+-			   u16 flags, bool *notified,
++			   const struct ndo_fdb_parms *parms, bool *notified,
+ 			   struct netlink_ext_ack *extack)
+ {
+ 	/* guarantee we can provide a unique filter for the unicast address */
+-	if (is_unicast_ether_addr(addr) || is_link_local_ether_addr(addr)) {
+-		struct igb_adapter *adapter = netdev_priv(dev);
++	if (is_unicast_ether_addr(parms->addr) ||
++	    is_link_local_ether_addr(parms->addr)) {
++		struct igb_adapter *adapter = netdev_priv(parms->dev);
+ 		int vfn = adapter->vfs_allocated_count;
+ 
+-		if (netdev_uc_count(dev) >= igb_available_rars(adapter, vfn))
++		if (netdev_uc_count(parms->dev) >=
++		    igb_available_rars(adapter, vfn))
+ 			return -ENOMEM;
+ 	}
+ 
+-	return ndo_dflt_fdb_add(ndm, tb, dev, addr, vid, flags);
++	return ndo_dflt_fdb_add(ndm, tb, parms->dev, parms->addr,
++				parms->vid, parms->flags);
+ }
+ 
+ #define IGB_MAX_MAC_HDR_LEN	127
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+index 6458cb2e511e..26d1a7253cf3 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+@@ -10603,21 +10603,22 @@ static int ixgbe_set_features(struct net_device *netdev,
+ }
+ 
+ static int ixgbe_ndo_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+-			     struct net_device *dev,
+-			     const unsigned char *addr, u16 vid,
+-			     u16 flags, bool *notified,
++			     const struct ndo_fdb_parms *parms, bool *notified,
+ 			     struct netlink_ext_ack *extack)
+ {
+ 	/* guarantee we can provide a unique filter for the unicast address */
+-	if (is_unicast_ether_addr(addr) || is_link_local_ether_addr(addr)) {
+-		struct ixgbe_adapter *adapter = ixgbe_from_netdev(dev);
++	if (is_unicast_ether_addr(parms->addr) ||
++	    is_link_local_ether_addr(parms->addr)) {
++		struct ixgbe_adapter *adapter = ixgbe_from_netdev(parms->dev);
+ 		u16 pool = VMDQ_P(0);
+ 
+-		if (netdev_uc_count(dev) >= ixgbe_available_rars(adapter, pool))
++		if (netdev_uc_count(parms->dev) >=
++		    ixgbe_available_rars(adapter, pool))
+ 			return -ENOMEM;
+ 	}
+ 
+-	return ndo_dflt_fdb_add(ndm, tb, dev, addr, vid, flags);
++	return ndo_dflt_fdb_add(ndm, tb, parms->dev, parms->addr,
++				parms->vid, parms->flags);
+ }
+ 
+ /**
+diff --git a/drivers/net/ethernet/mscc/ocelot_net.c b/drivers/net/ethernet/mscc/ocelot_net.c
+index 4d45e136f08f..65f9dee62dc5 100644
+--- a/drivers/net/ethernet/mscc/ocelot_net.c
++++ b/drivers/net/ethernet/mscc/ocelot_net.c
+@@ -765,30 +765,29 @@ static void ocelot_get_stats64(struct net_device *dev,
+ }
+ 
+ static int ocelot_port_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+-			       struct net_device *dev,
+-			       const unsigned char *addr,
+-			       u16 vid, u16 flags, bool *notified,
+-			       struct netlink_ext_ack *extack)
++			       const struct ndo_fdb_parms *parms,
++			       bool *notified, struct netlink_ext_ack *extack)
+ {
+-	struct ocelot_port_private *priv = netdev_priv(dev);
++	struct ocelot_port_private *priv = netdev_priv(parms->dev);
+ 	struct ocelot_port *ocelot_port = &priv->port;
+ 	struct ocelot *ocelot = ocelot_port->ocelot;
+ 	int port = priv->port.index;
+ 
+-	return ocelot_fdb_add(ocelot, port, addr, vid, ocelot_port->bridge);
++	return ocelot_fdb_add(ocelot, port, parms->addr, parms->vid,
++			      ocelot_port->bridge);
+ }
+ 
+ static int ocelot_port_fdb_del(struct ndmsg *ndm, struct nlattr *tb[],
+-			       struct net_device *dev,
+-			       const unsigned char *addr, u16 vid,
++			       const struct ndo_fdb_parms *parms,
+ 			       bool *notified, struct netlink_ext_ack *extack)
+ {
+-	struct ocelot_port_private *priv = netdev_priv(dev);
++	struct ocelot_port_private *priv = netdev_priv(parms->dev);
+ 	struct ocelot_port *ocelot_port = &priv->port;
+ 	struct ocelot *ocelot = ocelot_port->ocelot;
+ 	int port = priv->port.index;
+ 
+-	return ocelot_fdb_del(ocelot, port, addr, vid, ocelot_port->bridge);
++	return ocelot_fdb_del(ocelot, port, parms->addr, parms->vid,
++			      ocelot_port->bridge);
+ }
+ 
+ static int ocelot_port_fdb_do_dump(const unsigned char *addr, u16 vid,
+diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+index 23ae76ca81db..85017de2161b 100644
+--- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
++++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+@@ -366,24 +366,24 @@ static int qlcnic_set_mac(struct net_device *netdev, void *p)
+ }
+ 
+ static int qlcnic_fdb_del(struct ndmsg *ndm, struct nlattr *tb[],
+-			struct net_device *netdev,
+-			const unsigned char *addr, u16 vid, bool *notified,
++			const struct ndo_fdb_parms *parms, bool *notified,
+ 			struct netlink_ext_ack *extack)
+ {
+-	struct qlcnic_adapter *adapter = netdev_priv(netdev);
++	struct qlcnic_adapter *adapter = netdev_priv(parms->dev);
+ 	int err = -EOPNOTSUPP;
+ 
+ 	if (!adapter->fdb_mac_learn)
+-		return ndo_dflt_fdb_del(ndm, tb, netdev, addr, vid);
++		return ndo_dflt_fdb_del(ndm, tb, parms->dev, parms->addr,
++					parms->vid);
+ 
+ 	if ((adapter->flags & QLCNIC_ESWITCH_ENABLED) ||
+ 	    qlcnic_sriov_check(adapter)) {
+-		if (is_unicast_ether_addr(addr)) {
+-			err = dev_uc_del(netdev, addr);
++		if (is_unicast_ether_addr(parms->addr)) {
++			err = dev_uc_del(parms->dev, parms->addr);
+ 			if (!err)
+-				err = qlcnic_nic_del_mac(adapter, addr);
+-		} else if (is_multicast_ether_addr(addr)) {
+-			err = dev_mc_del(netdev, addr);
++				err = qlcnic_nic_del_mac(adapter, parms->addr);
++		} else if (is_multicast_ether_addr(parms->addr)) {
++			err = dev_mc_del(parms->dev, parms->addr);
+ 		} else {
+ 			err =  -EINVAL;
+ 		}
+@@ -392,15 +392,15 @@ static int qlcnic_fdb_del(struct ndmsg *ndm, struct nlattr *tb[],
+ }
+ 
+ static int qlcnic_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+-			struct net_device *netdev,
+-			const unsigned char *addr, u16 vid, u16 flags,
+-			bool *notified, struct netlink_ext_ack *extack)
++			const struct ndo_fdb_parms *parms, bool *notified,
++			struct netlink_ext_ack *extack)
+ {
+-	struct qlcnic_adapter *adapter = netdev_priv(netdev);
++	struct qlcnic_adapter *adapter = netdev_priv(parms->dev);
+ 	int err = 0;
+ 
+ 	if (!adapter->fdb_mac_learn)
+-		return ndo_dflt_fdb_add(ndm, tb, netdev, addr, vid, flags);
++		return ndo_dflt_fdb_add(ndm, tb, parms->dev, parms->addr,
++					parms->vid, parms->flags);
+ 
+ 	if (!(adapter->flags & QLCNIC_ESWITCH_ENABLED) &&
+ 	    !qlcnic_sriov_check(adapter)) {
+@@ -408,16 +408,16 @@ static int qlcnic_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	if (ether_addr_equal(addr, adapter->mac_addr))
++	if (ether_addr_equal(parms->addr, adapter->mac_addr))
+ 		return err;
+ 
+-	if (is_unicast_ether_addr(addr)) {
+-		if (netdev_uc_count(netdev) < adapter->ahw->max_uc_count)
+-			err = dev_uc_add_excl(netdev, addr);
++	if (is_unicast_ether_addr(parms->addr)) {
++		if (netdev_uc_count(parms->dev) < adapter->ahw->max_uc_count)
++			err = dev_uc_add_excl(parms->dev, parms->addr);
+ 		else
+ 			err = -ENOMEM;
+-	} else if (is_multicast_ether_addr(addr)) {
+-		err = dev_mc_add_excl(netdev, addr);
++	} else if (is_multicast_ether_addr(parms->addr)) {
++		err = dev_mc_add_excl(parms->dev, parms->addr);
+ 	} else {
+ 		err = -EINVAL;
+ 	}
+diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
+index c7afa736c472..06079c697772 100644
+--- a/drivers/net/macvlan.c
++++ b/drivers/net/macvlan.c
+@@ -1054,49 +1054,46 @@ static int macvlan_vlan_rx_kill_vid(struct net_device *dev,
+ }
+ 
+ static int macvlan_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+-			   struct net_device *dev,
+-			   const unsigned char *addr, u16 vid,
+-			   u16 flags, bool *notified,
++			   const struct ndo_fdb_parms *parms, bool *notified,
+ 			   struct netlink_ext_ack *extack)
+ {
+-	struct macvlan_dev *vlan = netdev_priv(dev);
++	struct macvlan_dev *vlan = netdev_priv(parms->dev);
+ 	int err = -EINVAL;
+ 
+ 	/* Support unicast filter only on passthru devices.
+ 	 * Multicast filter should be allowed on all devices.
+ 	 */
+-	if (!macvlan_passthru(vlan->port) && is_unicast_ether_addr(addr))
++	if (!macvlan_passthru(vlan->port) && is_unicast_ether_addr(parms->addr))
+ 		return -EOPNOTSUPP;
+ 
+-	if (flags & NLM_F_REPLACE)
++	if (parms->flags & NLM_F_REPLACE)
+ 		return -EOPNOTSUPP;
+ 
+-	if (is_unicast_ether_addr(addr))
+-		err = dev_uc_add_excl(dev, addr);
+-	else if (is_multicast_ether_addr(addr))
+-		err = dev_mc_add_excl(dev, addr);
++	if (is_unicast_ether_addr(parms->addr))
++		err = dev_uc_add_excl(parms->dev, parms->addr);
++	else if (is_multicast_ether_addr(parms->addr))
++		err = dev_mc_add_excl(parms->dev, parms->addr);
+ 
+ 	return err;
+ }
+ 
+ static int macvlan_fdb_del(struct ndmsg *ndm, struct nlattr *tb[],
+-			   struct net_device *dev,
+-			   const unsigned char *addr, u16 vid, bool *notified,
++			   const struct ndo_fdb_parms *parms, bool *notified,
+ 			   struct netlink_ext_ack *extack)
+ {
+-	struct macvlan_dev *vlan = netdev_priv(dev);
++	struct macvlan_dev *vlan = netdev_priv(parms->dev);
+ 	int err = -EINVAL;
+ 
+ 	/* Support unicast filter only on passthru devices.
+ 	 * Multicast filter should be allowed on all devices.
+ 	 */
+-	if (!macvlan_passthru(vlan->port) && is_unicast_ether_addr(addr))
++	if (!macvlan_passthru(vlan->port) && is_unicast_ether_addr(parms->addr))
+ 		return -EOPNOTSUPP;
+ 
+-	if (is_unicast_ether_addr(addr))
+-		err = dev_uc_del(dev, addr);
+-	else if (is_multicast_ether_addr(addr))
+-		err = dev_mc_del(dev, addr);
++	if (is_unicast_ether_addr(parms->addr))
++		err = dev_uc_del(parms->dev, parms->addr);
++	else if (is_multicast_ether_addr(parms->addr))
++		err = dev_mc_del(parms->dev, parms->addr);
+ 
+ 	return err;
+ }
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index f8e66905b419..96ae61f326e8 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -1241,12 +1241,11 @@ static int vxlan_fdb_parse(struct nlattr *tb[], struct vxlan_dev *vxlan,
+ 
+ /* Add static entry (via netlink) */
+ static int vxlan_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+-			 struct net_device *dev,
+-			 const unsigned char *addr, u16 vid, u16 flags,
+-			 bool *notified, struct netlink_ext_ack *extack)
++			 const struct ndo_fdb_parms *parms, bool *notified,
++			 struct netlink_ext_ack *extack)
+ {
+ 	const struct vxlan_config *cfg;
+-	struct vxlan_dev *vxlan = netdev_priv(dev);
++	struct vxlan_dev *vxlan = netdev_priv(parms->dev);
+ 	/* struct net *net = dev_net(vxlan->dev); */
+ 	union vxlan_addr ip;
+ 	__be16 port;
+@@ -1273,7 +1272,8 @@ static int vxlan_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 		return -EAFNOSUPPORT;
+ 
+ 	spin_lock_bh(&vxlan->hash_lock);
+-	err = vxlan_fdb_update(vxlan, addr, &ip, ndm->ndm_state, flags,
++	err = vxlan_fdb_update(vxlan, parms->addr, &ip, ndm->ndm_state,
++			       parms->flags,
+ 			       port, src_vni, vni, ifindex,
+ 			       ndm->ndm_flags | NTF_VXLAN_ADDED_BY_USER,
+ 			       nhid, true, extack);
+@@ -1320,11 +1320,10 @@ int __vxlan_fdb_delete(struct vxlan_dev *vxlan,
+ 
+ /* Delete entry (via netlink) */
+ static int vxlan_fdb_delete(struct ndmsg *ndm, struct nlattr *tb[],
+-			    struct net_device *dev,
+-			    const unsigned char *addr, u16 vid, bool *notified,
++			    const struct ndo_fdb_parms *parms, bool *notified,
+ 			    struct netlink_ext_ack *extack)
+ {
+-	struct vxlan_dev *vxlan = netdev_priv(dev);
++	struct vxlan_dev *vxlan = netdev_priv(parms->dev);
+ 	union vxlan_addr ip;
+ 	__be32 src_vni, vni;
+ 	u32 ifindex, nhid;
+@@ -1337,8 +1336,8 @@ static int vxlan_fdb_delete(struct ndmsg *ndm, struct nlattr *tb[],
+ 		return err;
+ 
+ 	spin_lock_bh(&vxlan->hash_lock);
+-	err = __vxlan_fdb_delete(vxlan, addr, ip, port, src_vni, vni, ifindex,
+-				 true);
++	err = __vxlan_fdb_delete(vxlan, parms->addr, ip, port, src_vni, vni,
++				 ifindex, true);
+ 	spin_unlock_bh(&vxlan->hash_lock);
+ 
+ 	if (!err)
+@@ -1400,12 +1399,10 @@ static int vxlan_fdb_dump(struct sk_buff *skb, struct netlink_callback *cb,
+ 
+ static int vxlan_fdb_get(struct sk_buff *skb,
+ 			 struct nlattr *tb[],
+-			 struct net_device *dev,
+-			 const unsigned char *addr,
+-			 u16 vid, u32 portid, u32 seq,
++			 const struct ndo_fdb_parms *parms, u32 portid, u32 seq,
+ 			 struct netlink_ext_ack *extack)
+ {
+-	struct vxlan_dev *vxlan = netdev_priv(dev);
++	struct vxlan_dev *vxlan = netdev_priv(parms->dev);
+ 	const struct vxlan_config *cfg;
+ 	struct vxlan_fdb *f;
+ 	__be32 vni;
+@@ -1420,7 +1417,7 @@ static int vxlan_fdb_get(struct sk_buff *skb,
+ 
+ 	rcu_read_lock();
+ 
+-	f = vxlan_find_mac_rcu(vxlan, cfg, addr, vni);
++	f = vxlan_find_mac_rcu(vxlan, cfg, parms->addr, vni);
+ 	if (!f) {
+ 		NL_SET_ERR_MSG(extack, "Fdb entry not found");
+ 		err = -ENOENT;
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 694b6d29f680..6d2af23d8bf0 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -1087,6 +1087,20 @@ struct netdev_net_notifier {
+ 	struct notifier_block *nb;
+ };
+ 
++/**
++ * struct ndo_fdb_parms - parameters for ndo_fdb_{add,del,get}
++ * @dev: device the FDB entry is added to, deleted from or looked up on
++ * @addr: MAC address of the FDB entry
++ * @vid: VLAN ID of the FDB entry, 0 if none
++ * @flags: netlink message flags (NLM_F_*) of the request; ndo_fdb_add only
++ */
++struct ndo_fdb_parms {
++	struct net_device	*dev;
++	const unsigned char	*addr;
++	u16			vid;
++	u16			flags;
++};
++
+ /*
+  * This structure defines the management hooks for network devices.
+  * The following hooks can be defined; unless noted otherwise, they are
+@@ -1330,17 +1344,15 @@ struct netdev_net_notifier {
+  *	Must return >0 or -errno if it changed dev->features itself.
+  *
+  * int (*ndo_fdb_add)(struct ndmsg *ndm, struct nlattr *tb[],
+- *		      struct net_device *dev,
+- *		      const unsigned char *addr, u16 vid, u16 flags,
++ *		      const struct ndo_fdb_parms *parms,
+  *		      bool *notified, struct netlink_ext_ack *extack);
+- *	Adds an FDB entry to dev for addr.
++ *	Adds an FDB entry to parms->dev for parms->addr.
+  *	Callee shall set *notified to true if it sent any appropriate
+  *	notification(s). Otherwise core will send a generic one.
+  * int (*ndo_fdb_del)(struct ndmsg *ndm, struct nlattr *tb[],
+- *		      struct net_device *dev,
+- *		      const unsigned char *addr, u16 vid
++ *		      const struct ndo_fdb_parms *parms,
+  *		      bool *notified, struct netlink_ext_ack *extack);
+- *	Deletes the FDB entry from dev corresponding to addr.
++ *	Deletes the FDB entry from parms->dev corresponding to parms->addr.
+  *	Callee shall set *notified to true if it sent any appropriate
+  *	notification(s). Otherwise core will send a generic one.
+  * int (*ndo_fdb_del_bulk)(struct nlmsghdr *nlh, struct net_device *dev,
+@@ -1614,17 +1626,12 @@ struct net_device_ops {
+ 
+ 	int			(*ndo_fdb_add)(struct ndmsg *ndm,
+ 					       struct nlattr *tb[],
+-					       struct net_device *dev,
+-					       const unsigned char *addr,
+-					       u16 vid,
+-					       u16 flags,
++					       const struct ndo_fdb_parms *parms,
+ 					       bool *notified,
+ 					       struct netlink_ext_ack *extack);
+ 	int			(*ndo_fdb_del)(struct ndmsg *ndm,
+ 					       struct nlattr *tb[],
+-					       struct net_device *dev,
+-					       const unsigned char *addr,
+-					       u16 vid,
++					       const struct ndo_fdb_parms *parms,
+ 					       bool *notified,
+ 					       struct netlink_ext_ack *extack);
+ 	int			(*ndo_fdb_del_bulk)(struct nlmsghdr *nlh,
+@@ -1637,9 +1644,8 @@ struct net_device_ops {
+ 						int *idx);
+ 	int			(*ndo_fdb_get)(struct sk_buff *skb,
+ 					       struct nlattr *tb[],
+-					       struct net_device *dev,
+-					       const unsigned char *addr,
+-					       u16 vid, u32 portid, u32 seq,
++					       const struct ndo_fdb_parms *parms,
++					       u32 portid, u32 seq,
+ 					       struct netlink_ext_ack *extack);
+ 	int			(*ndo_mdb_add)(struct net_device *dev,
+ 					       struct nlattr *tb[],
+diff --git a/net/bridge/br_fdb.c b/net/bridge/br_fdb.c
+index b601245ad923..8ed7af3e410d 100644
+--- a/net/bridge/br_fdb.c
++++ b/net/bridge/br_fdb.c
+@@ -1146,17 +1146,15 @@ int br_fdb_dump(struct sk_buff *skb,
+ 
+ int br_fdb_get(struct sk_buff *skb,
+ 	       struct nlattr *tb[],
+-	       struct net_device *dev,
+-	       const unsigned char *addr,
+-	       u16 vid, u32 portid, u32 seq,
++	       const struct ndo_fdb_parms *parms, u32 portid, u32 seq,
+ 	       struct netlink_ext_ack *extack)
+ {
+-	struct net_bridge *br = netdev_priv(dev);
++	struct net_bridge *br = netdev_priv(parms->dev);
+ 	struct net_bridge_fdb_entry *f;
+ 	int err = 0;
+ 
+ 	rcu_read_lock();
+-	f = br_fdb_find_rcu(br, addr, vid);
++	f = br_fdb_find_rcu(br, parms->addr, parms->vid);
+ 	if (!f) {
+ 		NL_SET_ERR_MSG(extack, "Fdb entry not found");
+ 		err = -ENOENT;
+@@ -1360,9 +1358,8 @@ static const struct nla_policy br_nda_fdb_pol[NFEA_MAX + 1] = {
+ 
+ /* Add new permanent fdb entry with RTM_NEWNEIGH */
+ int br_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+-	       struct net_device *dev,
+-	       const unsigned char *addr, u16 vid, u16 nlh_flags,
+-	       bool *notified, struct netlink_ext_ack *extack)
++	       const struct ndo_fdb_parms *parms, bool *notified,
++	       struct netlink_ext_ack *extack)
+ {
+ 	struct nlattr *nfea_tb[NFEA_MAX + 1], *attr;
+ 	struct net_bridge_vlan_group *vg;
+@@ -1372,26 +1369,27 @@ int br_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 	u32 ext_flags = 0;
+ 	int err = 0;
+ 
+-	trace_br_fdb_add(ndm, dev, addr, vid, nlh_flags);
++	trace_br_fdb_add(ndm, parms->dev, parms->addr, parms->vid,
++			 parms->flags);
+ 
+ 	if (!(ndm->ndm_state & (NUD_PERMANENT|NUD_NOARP|NUD_REACHABLE))) {
+ 		pr_info("bridge: RTM_NEWNEIGH with invalid state %#x\n", ndm->ndm_state);
+ 		return -EINVAL;
+ 	}
+ 
+-	if (is_zero_ether_addr(addr)) {
++	if (is_zero_ether_addr(parms->addr)) {
+ 		pr_info("bridge: RTM_NEWNEIGH with invalid ether address\n");
+ 		return -EINVAL;
+ 	}
+ 
+-	if (netif_is_bridge_master(dev)) {
+-		br = netdev_priv(dev);
++	if (netif_is_bridge_master(parms->dev)) {
++		br = netdev_priv(parms->dev);
+ 		vg = br_vlan_group(br);
+ 	} else {
+-		p = br_port_get_rtnl(dev);
++		p = br_port_get_rtnl(parms->dev);
+ 		if (!p) {
+ 			pr_info("bridge: RTM_NEWNEIGH %s not a bridge port\n",
+-				dev->name);
++				parms->dev->name);
+ 			return -EINVAL;
+ 		}
+ 		br = p->br;
+@@ -1416,19 +1414,20 @@ int br_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 		memset(nfea_tb, 0, sizeof(struct nlattr *) * (NFEA_MAX + 1));
+ 	}
+ 
+-	if (vid) {
+-		v = br_vlan_find(vg, vid);
++	if (parms->vid) {
++		v = br_vlan_find(vg, parms->vid);
+ 		if (!v || !br_vlan_should_use(v)) {
+-			pr_info("bridge: RTM_NEWNEIGH with unconfigured vlan %d on %s\n", vid, dev->name);
++			pr_info("bridge: RTM_NEWNEIGH with unconfigured vlan %d on %s\n",
++				parms->vid, parms->dev->name);
+ 			return -EINVAL;
+ 		}
+ 
+ 		/* VID was specified, so use it. */
+-		err = __br_fdb_add(ndm, br, p, addr, nlh_flags, v, nfea_tb,
+-				   notified, extack);
++		err = __br_fdb_add(ndm, br, p, parms->addr, parms->flags, v,
++				   nfea_tb, notified, extack);
+ 	} else {
+-		err = __br_fdb_add(ndm, br, p, addr, nlh_flags, NULL, nfea_tb,
+-				   notified, extack);
++		err = __br_fdb_add(ndm, br, p, parms->addr, parms->flags,
++				   NULL, nfea_tb, notified, extack);
+ 		if (err || !vg || !vg->num_vlans)
+ 			goto out;
+ 
+@@ -1439,8 +1438,9 @@ int br_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 		list_for_each_entry(v, &vg->vlan_list, vlist) {
+ 			if (!br_vlan_should_use(v))
+ 				continue;
+-			err = __br_fdb_add(ndm, br, p, addr, nlh_flags, v,
+-					   nfea_tb, notified, extack);
++			err = __br_fdb_add(ndm, br, p, parms->addr,
++					   parms->flags, v, nfea_tb, notified,
++					   extack);
+ 			if (err)
+ 				goto out;
+ 		}
+@@ -1481,8 +1481,7 @@ static int __br_fdb_delete(struct net_bridge *br,
+ 
+ /* Remove neighbor entry with RTM_DELNEIGH */
+ int br_fdb_delete(struct ndmsg *ndm, struct nlattr *tb[],
+-		  struct net_device *dev,
+-		  const unsigned char *addr, u16 vid, bool *notified,
++		  const struct ndo_fdb_parms *parms, bool *notified,
+ 		  struct netlink_ext_ack *extack)
+ {
+ 	struct net_bridge_vlan_group *vg;
+@@ -1490,34 +1489,36 @@ int br_fdb_delete(struct ndmsg *ndm, struct nlattr *tb[],
+ 	struct net_bridge *br;
+ 	int err;
+ 
+-	if (netif_is_bridge_master(dev)) {
+-		br = netdev_priv(dev);
++	if (netif_is_bridge_master(parms->dev)) {
++		br = netdev_priv(parms->dev);
+ 		vg = br_vlan_group(br);
+ 	} else {
+-		p = br_port_get_rtnl(dev);
++		p = br_port_get_rtnl(parms->dev);
+ 		if (!p) {
+ 			pr_info("bridge: RTM_DELNEIGH %s not a bridge port\n",
+-				dev->name);
++				parms->dev->name);
+ 			return -EINVAL;
+ 		}
+ 		vg = nbp_vlan_group(p);
+ 		br = p->br;
+ 	}
+ 
+-	if (vid) {
+-		err = __br_fdb_delete(br, p, addr, vid, notified);
++	if (parms->vid) {
++		err = __br_fdb_delete(br, p, parms->addr, parms->vid,
++				      notified);
+ 	} else {
+ 		struct net_bridge_vlan *v;
+ 
+ 		err = -ENOENT;
+-		err &= __br_fdb_delete(br, p, addr, 0, notified);
++		err &= __br_fdb_delete(br, p, parms->addr, 0, notified);
+ 		if (!vg || !vg->num_vlans)
+ 			return err;
+ 
+ 		list_for_each_entry(v, &vg->vlan_list, vlist) {
+ 			if (!br_vlan_should_use(v))
+ 				continue;
+-			err &= __br_fdb_delete(br, p, addr, v->vid, notified);
++			err &= __br_fdb_delete(br, p, parms->addr, v->vid,
++					       notified);
+ 		}
+ 	}
+ 
+diff --git a/net/bridge/br_private.h b/net/bridge/br_private.h
+index 7b12ba946d44..7f308b3463d0 100644
+--- a/net/bridge/br_private.h
++++ b/net/bridge/br_private.h
+@@ -1021,17 +1021,17 @@ void br_fdb_update(struct net_bridge *br, struct net_bridge_port *source,
+ 		   unsigned long flags);
+ 
+ int br_fdb_delete(struct ndmsg *ndm, struct nlattr *tb[],
+-		  struct net_device *dev, const unsigned char *addr, u16 vid,
+-		  bool *notified, struct netlink_ext_ack *extack);
++		  const struct ndo_fdb_parms *parms, bool *notified,
++		  struct netlink_ext_ack *extack);
+ int br_fdb_delete_bulk(struct nlmsghdr *nlh, struct net_device *dev,
+ 		       struct netlink_ext_ack *extack);
+-int br_fdb_add(struct ndmsg *nlh, struct nlattr *tb[], struct net_device *dev,
+-	       const unsigned char *addr, u16 vid, u16 nlh_flags,
+-	       bool *notified, struct netlink_ext_ack *extack);
++int br_fdb_add(struct ndmsg *nlh, struct nlattr *tb[],
++	       const struct ndo_fdb_parms *parms, bool *notified,
++	       struct netlink_ext_ack *extack);
+ int br_fdb_dump(struct sk_buff *skb, struct netlink_callback *cb,
+ 		struct net_device *dev, struct net_device *fdev, int *idx);
+-int br_fdb_get(struct sk_buff *skb, struct nlattr *tb[], struct net_device *dev,
+-	       const unsigned char *addr, u16 vid, u32 portid, u32 seq,
++int br_fdb_get(struct sk_buff *skb, struct nlattr *tb[],
++	       const struct ndo_fdb_parms *parms, u32 portid, u32 seq,
+ 	       struct netlink_ext_ack *extack);
+ int br_fdb_sync_static(struct net_bridge *br, struct net_bridge_port *p);
+ void br_fdb_unsync_static(struct net_bridge *br, struct net_bridge_port *p);
+diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
+index e141340172ce..b1649f1cb33a 100644
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -4814,6 +4814,7 @@ static int rtnl_fdb_add(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	struct net *net = sock_net(skb->sk);
+ 	struct ndmsg *ndm;
+ 	struct nlattr *tb[NDA_MAX+1];
++	struct ndo_fdb_parms parms;
+ 	struct net_device *dev;
+ 	u8 *addr;
+ 	u16 vid;
+@@ -4852,6 +4853,13 @@ static int rtnl_fdb_add(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	if (err)
+ 		return err;
+ 
++	parms = (struct ndo_fdb_parms) {
++		.dev = dev,
++		.addr = addr,
++		.vid = vid,
++		.flags = nlh->nlmsg_flags,
++	};
++
+ 	err = -EOPNOTSUPP;
+ 
+ 	/* Support fdb on master device the net/bridge default case */
+@@ -4861,8 +4869,7 @@ static int rtnl_fdb_add(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		const struct net_device_ops *ops = br_dev->netdev_ops;
+ 		bool notified = false;
+ 
+-		err = ops->ndo_fdb_add(ndm, tb, dev, addr, vid,
+-				       nlh->nlmsg_flags, &notified, extack);
++		err = ops->ndo_fdb_add(ndm, tb, &parms, &notified, extack);
+ 		if (err)
+ 			goto out;
+ 		else
+@@ -4874,9 +4881,7 @@ static int rtnl_fdb_add(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		bool notified = false;
+ 
+ 		if (dev->netdev_ops->ndo_fdb_add)
+-			err = dev->netdev_ops->ndo_fdb_add(ndm, tb, dev, addr,
+-							   vid,
+-							   nlh->nlmsg_flags,
++			err = dev->netdev_ops->ndo_fdb_add(ndm, tb, &parms,
+ 							   &notified, extack);
+ 		else
+ 			err = ndo_dflt_fdb_add(ndm, tb, dev, addr, vid,
+@@ -4927,6 +4932,7 @@ static int rtnl_fdb_del(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	const struct net_device_ops *ops;
+ 	struct ndmsg *ndm;
+ 	struct nlattr *tb[NDA_MAX+1];
++	struct ndo_fdb_parms parms;
+ 	struct net_device *dev;
+ 	__u8 *addr = NULL;
+ 	int err;
+@@ -4966,6 +4972,12 @@ static int rtnl_fdb_del(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		err = fdb_vid_parse(tb[NDA_VLAN], &vid, extack);
+ 		if (err)
+ 			return err;
++
++		parms = (struct ndo_fdb_parms) {
++			.dev = dev,
++			.addr = addr,
++			.vid = vid,
++		};
+ 	}
+ 
+ 	if (dev->type != ARPHRD_ETHER) {
+@@ -4984,7 +4996,7 @@ static int rtnl_fdb_del(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		ops = br_dev->netdev_ops;
+ 		if (!del_bulk) {
+ 			if (ops->ndo_fdb_del)
+-				err = ops->ndo_fdb_del(ndm, tb, dev, addr, vid,
++				err = ops->ndo_fdb_del(ndm, tb, &parms,
+ 						       &notified, extack);
+ 		} else {
+ 			if (ops->ndo_fdb_del_bulk)
+@@ -5004,7 +5016,7 @@ static int rtnl_fdb_del(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		ops = dev->netdev_ops;
+ 		if (!del_bulk) {
+ 			if (ops->ndo_fdb_del)
+-				err = ops->ndo_fdb_del(ndm, tb, dev, addr, vid,
++				err = ops->ndo_fdb_del(ndm, tb, &parms,
+ 						       &notified, extack);
+ 			else
+ 				err = ndo_dflt_fdb_del(ndm, tb, dev, addr, vid);
+@@ -5327,6 +5339,7 @@ static int rtnl_fdb_get(struct sk_buff *in_skb, struct nlmsghdr *nlh,
+ 	const struct net_device_ops *ops = NULL;
+ 	struct net *net = sock_net(in_skb->sk);
+ 	struct nlattr *tb[NDA_MAX + 1];
++	struct ndo_fdb_parms parms;
+ 	struct sk_buff *skb;
+ 	int brport_idx = 0;
+ 	u8 ndm_flags = 0;
+@@ -5404,8 +5417,14 @@ static int rtnl_fdb_get(struct sk_buff *in_skb, struct nlmsghdr *nlh,
+ 
+ 	if (br_dev)
+ 		dev = br_dev;
+-	err = ops->ndo_fdb_get(skb, tb, dev, addr, vid,
+-			       NETLINK_CB(in_skb).portid,
++
++	parms = (struct ndo_fdb_parms) {
++		.dev = dev,
++		.addr = addr,
++		.vid = vid,
++	};
++
++	err = ops->ndo_fdb_get(skb, tb, &parms, NETLINK_CB(in_skb).portid,
+ 			       nlh->nlmsg_seq, extack);
+ 	if (err)
+ 		goto out;
+-- 
+2.56.1
 
