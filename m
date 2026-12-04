@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A07606A68D
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 04:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 200EA606A68C
+	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 04:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=gu10FPhO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSWfUw1T
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=GNluiTo5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVu10RPq
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8D22440C94;
-	Fri,  4 Dec 2026 04:27:21 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id F1A3760ED4;
+	Fri,  4 Dec 2026 04:27:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1pV9bffFcpnf; Fri,  4 Dec 2026 04:27:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0491040C93
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796358440;
-	b=YBs4hG4FfEMlGQ4LRRlJxrPJckgv7md+EHqizCu5bF6zaIiWg8+M8jYtUwtdrEWmqGQ8
-	 xkLIVCdteDzcVz85cWi3BlDTzZLmUa/KGpGbWiYe51vMfhAeIyLWWOeZ597437ccWvUKw
-	 gj1P7REwnvh8rlT/oWB7K4pZ7ccPjGa210h538qF6yRowOrRpR1lccW2B8Y/M/MCAESPu
-	 D9MssZrdsjE0XiU1vhljia83OgOTpSLUSHJ8Auk70EDWUQTuId4BwOEsmuNZHxynFH6IQ
-	 kDraGmLwm7wykIlLwbNtscVxFfO8KVa12c3dISa89t1P7OW698LMCgJpJJfNApatOxw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5IINhIBu3YL5; Fri,  4 Dec 2026 04:27:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DD35460E00
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796358443;
+	b=g1I9zSZDXf+zOiMgdX1lEAn6AE6q1SNTdx5EVMRGiZjpJWISa0nRo1A5dW4GhbQhmR/d
+	 hdlBpsyj4jCQ0xdpjFSDzUrWAxnCl1VUcmUFGaEiJvypL/uikGw9efOfV7yRqmlp13IfR
+	 B+wrUNB/hiJNHpr5xga4jdEnBp+RxnYq48rMgqOpmXQ2NfxeiJrDgdtyou4yt3BOzPykW
+	 VAnR/CkO14maxPLGas9aSEqARpEsqSHj4xRzM+gaDxJewTaVvm4VpA5DPxpibRSGivYPo
+	 apTIIfoKuOsTdZHuv3eFefzKp3Q4LCx/PulRt2MZ79Ef0dhmP8QobtGvX08HdPQRIdQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796358440;
+	c=relaxed/relaxed; t=1796358443;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,85 +32,82 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=XsZjpz2Bj4VGYOSRiktEdn50kjwXyz6y6M0B1XN8RrE=;
-	b=ZvKJpewxBB95FPTx10qgUlSdwrrmMVevtrudKePKhrZ2/2JWBat/TC6i+r5TFCWFo1cO
-	 QH+jGSoTJmgk6wKgwGWOL587aWWiyASwqHMS65C7XAANr4DhHuZXN3HDm0fkZ3Jd7pM33
-	 /DIXQAaa0yKgqiA2AwXQIKZyEGpnYAjG0hv+jFpo0CzrGClqw2dMC4p+lCBqWj42PXo7A
-	 Or8IBp+53+xtC8268oaBgzc6wtD/FQKeRmAzDjGct4hUC6DgQPfSPfwkc2NLcDHbkYfEM
-	 9wWpjJT9HeTVvjGrvBpffy/69V3d7vKm02SyLg0ZUEWm/kz0xVjoZD80myAvlXOf0+g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSWfUw1T;
+	bh=DQGCnZtdX/N9ie2JgKvLr6jcgQeezwpBp88i6vQZMKw=;
+	b=Lg4mTDExqKC6daT2Nf/TAZ8IGY5q77OeeTkK1OmtgLfAPTnHYUbOWdBrbVuQDnX7KNft
+	 bulvdWqJmcwjhcQY8svr/YwG1VA9jUGF4t6oEn9Coh01v9Vtb2SqajG27+8VzLpbNKCZK
+	 mO4QYmakgKBo4NC5HqJWOB6bLCcMu7M0gIxTMmUtpsqTKXy7HQbud/YQ9rYAtr5dgur8G
+	 Rrgb5+UCJMgcUlBkom7XAq+izVjNMWPnRWscMvEnj3ByhLyJL5W+sTXQOLpPURlwDB9Cw
+	 +ItYdJ31MR/8vYGPTK6G/VHC7PlMXNecs3Wdceq2NIkZO4Qh6tmJSNYU1HSKes+y/Fw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796358440;
-	bh=XsZjpz2Bj4VGYOSRiktEdn50kjwXyz6y6M0B1XN8RrE=;
+	s=default; t=1796358442;
+	bh=DQGCnZtdX/N9ie2JgKvLr6jcgQeezwpBp88i6vQZMKw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=gu10FPhOAe0MolL5dmgfVm9dJCzr0ubsKUfAd+pOLrEWR5edFISQliLgtWyjYjF1w
-	 iEtFVkXstJ6uJ6Vh0dOqMzZrNbTS10mEccm3UTnanM+qZf1hU/BKGkRhp10cQu0gLj
-	 eo3YGKP1UjI3C/5QXVFLNuxW1E/eRdzfk0IhPWg4wRI4We9eZJU2kwYn8k/sxv+RDW
-	 wyiBGIPmVlu8S0f0+B1wFEXqn63upMYZLhKtRFfLwQfdWG/xrmHguCrGzThzem/fQf
-	 5c3cwC4n9o0VXItnGI1NvOruJOHSoBqCR4IOdhyKiI3GApK/AImt0NxYmuZa+TLdBQ
-	 6wr2SYd1n9wXA==
+	b=GNluiTo5QfZ0HDGSH5DiZGolv5lQjE2pA4CAmCEn8WqhVuW/HIFkXxpEoERHQtEa5
+	 cM31XVAKCtFH2EE6eTEQtl2YSCvgXiK5ITnwY/e55qh7/YGpj8e7/y2XRnLBLhuNEO
+	 BnGwa8kKjljS1utyVLCRKEzsq+B7S/pG7KEWjKpn9YQOAcZv/Oczc3qmiefR4RkYzm
+	 lSK9TOPreUGsTE8gWEO9Yr+BxGmhIj1JMT90g1mRtGRCxTd65WO95mR2+ttJEt+Xh2
+	 IfEq1zCSI6laElYttG9flVncm7T0mMaI8W39eAYjsE/iNaXW5sR/GwMb3+ybGXKMkQ
+	 vH5pteNnHvLcQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0491040C93;
-	Fri,  4 Dec 2026 04:27:20 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 4434D2C7
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 04:27:18 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DD35460E00;
+	Fri,  4 Dec 2026 04:27:22 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id F317476B
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 04:27:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 2A49340C94
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 04:27:18 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id D9D2240D40
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 04:27:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6IOhmAQa_I9z for <intel-wired-lan@lists.osuosl.org>;
- Fri,  4 Dec 2026 04:27:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8544D40C93
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+ id 6dCcdj89BssV for <intel-wired-lan@lists.osuosl.org>;
+ Fri,  4 Dec 2026 04:27:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B64E240C93
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=KSWfUw1T
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 8544D40C93
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 04:27:16 +0000 (UTC)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=jVu10RPq
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id B64E240C93
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 04:27:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B6A7242A34;
- Fri,  4 Dec 2026 04:27:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED2EF1F00933;
- Fri,  4 Dec 2026 04:27:14 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 1146A60E2B;
+ Fri,  4 Dec 2026 04:27:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39BB21F00933;
+ Fri,  4 Dec 2026 04:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796358435;
- bh=XsZjpz2Bj4VGYOSRiktEdn50kjwXyz6y6M0B1XN8RrE=;
+ s=k20260515; t=1796358436;
+ bh=DQGCnZtdX/N9ie2JgKvLr6jcgQeezwpBp88i6vQZMKw=;
  h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=KSWfUw1Tr89UQxmkOgya2/2TXuKjtww8VTkAARx+aBLpTzgLURbHQh666oOxpAb7y
- 0rilUo3+ll6u2QTHHgD0Tkka/40LmdaxVVbDCvnNJcdSk6G2lv6AI9t6MncYtiA+s3
- NBVKG6CWZdZfPH1Up0HW57wgKf5ZJ+4El5w91YlSwa03SHE6T27Qnu0gEwXkix/vjv
- hqfEpTdh3X2FH0F4ZJjMdXGWHFwxVRziD4/jG0R+lL9oEYIf+S7lIhRovA2yiVb9Pq
- blp8HYXdvx7d+Pgqg0yNjy0VzHtMTqhMR7P8+9jxbaUZXR/G8nRHYKlj7MB3oohm3g
- cWOhwqSPbGtQw==
-Subject: Re: [PATCH net v3 1/2] ice: restore DDP state during PFR recovery
+ b=jVu10RPqP8gBPBxPhjHeJQmCBnxzY3P5OKqYb/pvfCU2jv6B+W1/19aqJwMBBPRjY
+ bwWERpb+BZQG2bqy63ugauu6M3FcrlrPQAilOR1iQBzGZYHkn9IgG+df1h2dl6VQ3T
+ oQpOdgIDCIfduFaaPKIwA8hZKYs3VO5FknmemHRlEk8IkZ1PzkNPGtgZv7hkMhbwmR
+ mV1Po+7HjMgDC9Hi1EjZ0ize/FiV9xzhn4pJwBIhoDYZ0vdFrJVGXV6yHYMLYO/wO6
+ /2su+OqKDADvCXZ+OG9D3NloFZPJWJaWimI/tXpH98m/6mFP2Jqz1BZeKRo1rCKdRA
+ 2N/tKnMF9fQ1Q==
+Subject: Re: [PATCH net v3 2/2] ice: clear Flow Director entries before reset
+ cleanup
 From: netdev-bot+sashiko@kernel.org
 To: aaron.ma@canonical.com
 Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
  andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
  henry.w.tieman@intel.com, intel-wired-lan@lists.osuosl.org
-Date: Fri, 04 Dec 2026 04:27:14 +0000
-Message-ID: <179635843450.3146.2932853121277793586@kernel.org>
-In-Reply-To: <20261203035320.187412-1-aaron.ma@canonical.com>
-References: <20261203035320.187412-1-aaron.ma@canonical.com>
-X-sashiko-severity: High
+Date: Fri, 04 Dec 2026 04:27:15 +0000
+Message-ID: <179635843579.3146.11258874149190474073@kernel.org>
+In-Reply-To: <20261203035320.187412-2-aaron.ma@canonical.com>
+References: <20261203035320.187412-2-aaron.ma@canonical.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -128,14 +125,14 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 6 · Low: 5
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -143,468 +140,199 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] When PFR is promoted to CORER, UDP tunnel ports are never
-  replayed.
-- [High] Teardown still frees hw and netdev state before the service task
-  is stopped, and the new PFR rebuild code uses that state.
-- [Medium] The adapter-lifetime fix carries the wrong Fixes: tag.
-- [Medium] Every PFR now re-runs DDP initialisation and can hard-fail the
-  rebuild, which the commit message does not say.
-- [Medium] The "restore DVM mode" branch in ice_reload_pkg_pfr() probably
-  cannot restore device DVM.
-- [Medium] If ice_reload_pkg_pfr() fails, ice_rebuild() leaves the
-  driver's tunnel ports zeroed while the udp_tunnel_nic core still holds…
-- [Medium] During a successful PFR, a tunnel delete can race with the
-  window in which ports are zeroed.
-- [Medium] ice_rebuild() checks vsi->netdev before taking rtnl but uses
-  it after.
-- [Low] The permanent commit body omits several behaviour changes outside
-  PFR; they appear only in the v2->v3 notes below '---'.
-- [Low] The failure log quoted in the commit message cannot come from the
-  pre-patch PFR path that the message blames.
-- [Low] Two kernel-doc blocks no longer match their functions.
-- [Low] The new PFR path rewrites device-global default recipes without
-  any firmware lock.
-- [Low] On a PFR package-load error, the wait for the firmware-initiated
-  reset is skipped.
+- [Medium] If ice_flow_add_prof() fails in ice_fdir_replay_flows(), the
+  new error path only logs and continues.
+- [Low] The commit message understates the VF half of the use-after-free.
+- [Low] The patch makes ice_vsi_manage_fdir() return int and adds kernel-
+  doc saying 'Return: 0 on success, negative errno on failure.' The…
 
 --
 
-ice: restore DDP state during PFR recovery
+ice: clear Flow Director entries before reset cleanup
 
-This patch adds a per-adapter rebuild_lock in ice_rebuild() that
-serializes ice_clear_pf_cfg(), the DDP reload and the UDP tunnel replay.
-On PFR, a new ice_reload_pkg_pfr() helper reloads the cached DDP package
-and restores DVM mode and default recipes, and ice_rebuild() then replays
-the UDP tunnel ports with udp_tunnel_nic_reset_ntf(). The patch also moves
-ice_adapter_put() after ice_deinit_dev() in the ice_probe() unwind and in
-ice_remove().
+Before ice_clear_hw_tbls() runs during reset, this patch frees the VF
+Flow Director profiles and invalidates the PF Flow Director entry handles
+and profile IDs. It also serializes PF Flow Director updates, reset
+cleanup and replay with hw->fdir_fltr_lock, and checks the return value
+of ice_flow_add_prof() during replay.
 
-> During system suspend and resume, affected adapters lose firmware DDP,
-> DVM, and UDP tunnel state, while PFR recovery only rebuilds software
-> tables and runs concurrently across PFs of the same adapter:
->
->   ice 0000:04:00.0: Update pkg failed: err -5
->   ice 0000:04:00.0: package load failed, -12
->   ice 0000:04:00.0: Rebuild failed, unload and reload driver
-
-[Severity: Low]
-Could this log have come from the PFR path described here?
-
-"Update pkg failed" and "package load failed" are ice_debug() prints from
-the package download path and ice_init_pkg(). Before this patch,
-ice_rebuild() only reached ice_init_pkg() for non-PFR resets:
-
-	if (!ice_is_safe_mode(pf)) {
-		/* reload the SW DB of filter tables */
-		if (reset_type == ICE_RESET_PFR)
-			ice_fill_blk_tbls(hw);
-		else
-			/* Reload DDP Package after CORER/GLOBR reset */
-			ice_load_pkg(NULL, pf);
-	}
-
-So the log seems to come from a CORER/GLOBR/EMPR rebuild, or from an
-earlier version of this patch. One example would be a resume PFR that was
-promoted to CORER on a bonded PF. With this patch, a PFR failure would
-print "failed to reload DDP package during PFR" instead.
-
-> Serialize PF configuration clearing, package reload, and PFR UDP tunnel
-> replay per adapter in ice_rebuild(). On PFR, reload the cached package
-> without rescanning hints, restore DVM mode and default recipes, and
-> reprogram offloaded UDP tunnel ports under rtnl_lock(). Release the
-> adapter reference after stopping the service task in probe error unwind
-> and driver removal, found by code inspection.
-
-[Severity: Low]
-This isn't a bug, but the commit message leaves out several changes that
-go beyond PFR. They only appear in the v2->v3 notes below the --- line:
-
-- ice_clear_pf_cfg() now runs before the DDP reload for every reset type,
-  including CORER/GLOBR/EMPR. Before, ice_load_pkg() ran first.
-
-- The hint-skip and tunnel port clear logic lives in the shared
-  ice_init_pkg(), so CORER/GLOBR reloads through ice_load_pkg(NULL, pf)
-  also take the new hw->seg == seg branch. It is not limited to PFR.
-
-- ice_update_recipe_lkup_idx() now skips the Add Recipe write when the
-  recipe already matches. This changes ice_set_dvm() on every package
-  download, including at probe.
-
-Could these be described in the commit message?
-
-> Fixes: 462acf6aca85 ("ice: Enable DDP package download")
-
-[Severity: Medium]
-Is this the right Fixes: tag for the ice_adapter_put() reordering?
-
-That part looks like a fix for 8a37f9e2ff40 ("ice: move ice_deinit_dev()
-to the end of deinit paths"). That commit moved ice_service_task_stop() out
-of the early part of ice_remove() and into ice_deinit_dev(), which runs
-after ice_adapter_put(). The service task could then use pf->adapter after
-the last PF had freed it.
-
-Also, struct ice_adapter was only added by 0e2bddf9e5f9 in 2024. Stable
-trees selected by 462acf6aca85 have no adapter to hold the new
-rebuild_lock.
-
-Should 8a37f9e2ff40 be referenced in a Fixes: tag here?
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_ddp.c b/drivers/net/ethernet/intel/ice/ice_ddp.c
-> index d50c555851fbd..bedb9362d4098 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_ddp.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_ddp.c
+> PF and VF Flow Director profiles keep handles to flow entries freed by
+> ice_clear_hw_tbls() during reset. If PF rebuild fails during system
+> resume before replay replaces them, driver unload dereferences a freed
+> entry:
 
 [ ... ]
 
-> @@ -2234,7 +2235,14 @@ enum ice_ddp_state ice_init_pkg(struct ice_hw *hw, u8 *buf, u32 len)
->  		return state;
->  
->  	/* initialize package hints and then download package */
+> By code inspection, VF Flow Director profiles are not replayed across
+> reset, and ice_fdir_replay_flows() uses hw_prof without checking
+> ice_flow_add_prof().
 
 [Severity: Low]
-This isn't a bug, but this comment no longer matches the code. The
-ice_init_pkg() kernel-doc ("Next, the function will cache any hints from
-the package, followed by downloading the package itself") is also out of
-date.
+Does this understate the VF side of the use-after-free? Before this
+patch, the VF part did not seem to need a rebuild failure, a resume or a
+driver unload. Any PFR, CORER, GLOBR or EMPR reset with VF Flow Director
+rules installed looks like enough to trigger it:
 
-Both describe unconditional hint caching. Hints are now cached only when
-hw->seg != seg. Otherwise the tunnel ports are zeroed, and neither comment
-mentions that.
+ice_prepare_for_reset()
+  ice_clear_hw_tbls()
+    ice_free_flow_profs()
+      frees every ice_flow_prof and ice_flow_entry on
+      hw->fl_profs[ICE_BLK_FD], including the entries referenced by
+      vf->fdir.fdir_prof[flow]->entry_h[][]
 
-The ice_update_recipe_lkup_idx() kernel-doc ("Finally, use the add recipe
-AQ to update the pre-existing recipe with the modifications") also doesn't
-mention the new early return when the lookup index and mask already match.
+ice_do_reset() or ice_reset_subtask()
+  ice_rebuild()
+  ice_reset_all_vfs()
+    ice_vf_fdir_exit()
+      ice_vc_fdir_rem_prof_all()
+        ice_vc_fdir_rem_prof()
+          ice_flow_rem_entry(hw, ICE_BLK_FD, vf_prof->entry_h[i][tun])
 
-> -	ice_init_pkg_hints(hw, seg);
-> +	if (hw->seg != seg) {
-> +		ice_init_pkg_hints(hw, seg);
-> +	} else {
-> +		mutex_lock(&hw->tnl_lock);
-> +		for (i = 0; i < hw->tnl.count; i++)
-> +			hw->tnl.tbl[i].port = 0;
-> +		mutex_unlock(&hw->tnl_lock);
-> +	}
+ice_flow_rem_entry() then reads entry->prof from the freed entry. It
+also calls list_del() and devm_kfree() on it a second time.
 
-[Severity: Medium]
-Can a tunnel delete race with this window during a PFR that succeeds?
+The new ice_vc_fdir_free_prof_all() call in ice_prepare_for_reset() is
+what fixes this common path. The message presents it as an extra found
+by code inspection.
 
-The ports are zeroed here under hw->tnl_lock only. At this point
-ice_rebuild() holds adapter->rebuild_lock but not rtnl.
+Could the commit message describe the VF trigger? Would a Fixes: tag for
+the commit that added VF Flow Director support also make sense? The
+current tag only points at the PF Flow Director init commit.
 
-The udp_tunnel_nic core isn't resynced until much later. That only happens
-after the download, the pkg info query, the table fill, the DVM restore and
-the recipe read-back, when ice_rebuild() calls udp_tunnel_nic_reset_ntf()
-under rtnl_lock().
-
-If a VXLAN or Geneve device is removed in that window, the sync work takes
-rtnl and utn->lock and calls:
-
-udp_tunnel_nic_device_sync_work()
-  ice_udp_tunnel_unset_port()
-    ice_destroy_tunnel()
-        if (WARN_ON(!hw->tnl.tbl[index].valid ||
-                    hw->tnl.tbl[index].type != type ||
-                    hw->tnl.tbl[index].port != port)) {
-
-valid and type still match, but port is now 0. Wouldn't this WARN_ON fire
-and the removal fail with -EIO?
-
->  	state = ice_download_pkg(hw, pkg, seg);
+> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+> index 8805f0efe9773..38d7aea103ee6 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 9644b25e79355..179516e4c419c 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-> @@ -4296,6 +4296,49 @@ ice_load_pkg(const struct firmware *firmware, struct ice_pf *pf)
->  	set_bit(ICE_FLAG_ADV_FEATURES, pf->flags);
->  }
+> @@ -431,16 +453,25 @@ void ice_fdir_replay_flows(struct ice_hw *hw)
+>  		for (tun = 0; tun < ICE_FD_HW_SEG_MAX; tun++) {
+>  			struct ice_flow_prof *hw_prof;
+>  			struct ice_fd_hw_prof *prof;
+> -			int j;
+> +			int err, j;
 >  
-> +static int ice_reload_pkg_pfr(struct ice_pf *pf)
-> +{
-
-[ ... ]
-
-> +	dvm = ice_is_dvm_ena(hw);
-> +	state = ice_init_pkg(hw, hw->pkg_copy, hw->pkg_size);
-> +	if (!ice_is_init_pkg_successful(state)) {
-> +		dev_err(dev, "failed to reload DDP package during PFR: %d\n",
-> +			state);
-> +		return -EIO;
-> +	}
-
-[Severity: Low]
-If ice_init_pkg() returns ICE_DDP_PKG_LOAD_ERROR here, is the wait for the
-firmware-initiated reset skipped? ice_log_pkg_init() is the only code that
-handles that state:
-
-	case ICE_DDP_PKG_LOAD_ERROR:
-		dev_err(dev, "An error occurred on the device while loading the DDP package.  The device will be reset.\n");
-		/* poll for reset to complete */
-		if (ice_check_reset(hw))
-
-Returning -EIO before that call sends ice_rebuild() straight to
-err_init_ctrlq. ice_shutdown_all_ctrlq() then runs while the firmware reset
-may still be in progress.
-
-The CORER/GLOBR path through ice_load_pkg() still does the poll.
-
-> +	ice_log_pkg_init(hw, state);
+>  			prof = hw->fdir_prof[flow];
+> -			ice_flow_add_prof(hw, ICE_BLK_FD, ICE_FLOW_RX,
+> -					  prof->fdir_seg[tun], TNL_SEG_CNT(tun),
+> -					  false, &hw_prof);
+> +			if (!prof->fdir_seg[tun])
+> +				continue;
 > +
-> +	if (state != ICE_DDP_PKG_SUCCESS && dvm && !ice_is_dvm_ena(hw)) {
-> +		err = ice_aq_set_port_params(hw->port_info, true, NULL);
-> +		if (!err)
-> +			ice_post_pkg_dwnld_vlan_mode_cfg(hw);
-> +	}
-
-[Severity: Medium]
-Can this branch actually restore DVM on the device?
-
-It only sends Set Port Params. After that,
-ice_post_pkg_dwnld_vlan_mode_cfg()->ice_cache_vlan_mode() reads the device
-mode again with Get VLAN Mode:
-
-	hw->dvm_ena = ice_aq_is_dvm_ena(hw) ? true : false;
-
-The existing DVM bring-up in ice_set_dvm() calls ice_aq_set_vlan_mode(),
-ice_dvm_update_dflt_recipes(), ice_aq_set_port_params() and
-ice_set_dvm_boost_entries(). It does this under the global config lock on
-the PF that downloads the package. This path never sends Set VLAN Mode and
-skips the boost entries.
-
-If firmware reports SVM, won't the re-read still report SVM? The check
-below would then return -EIO and the rebuild would fail, and the port
-DOUBLE_VLAN_ENA write would stay in place.
-
-ice_aq_is_dvm_ena() also returns false when the AQ command fails, so an AQ
-error is treated the same as firmware being in SVM.
-
-ice_rebuild() also calls ice_aq_set_port_params(pf->hw.port_info, dvm, NULL)
-later, so the extra port params write here doesn't seem to add anything.
-
-> +
-> +	if (dvm && !ice_is_dvm_ena(hw)) {
-> +		dev_err(dev, "failed to restore DVM mode during PFR\n");
-> +		return -EIO;
-> +	}
-
-[Severity: Medium]
-What happens to the tunnel state if this return, or another error return
-in ice_reload_pkg_pfr(), is taken?
-
-By then ice_init_pkg() has already zeroed hw->tnl.tbl[].port, but
-ice_rebuild() skips udp_tunnel_nic_reset_ntf() because of its !err check.
-The udp_tunnel_nic core still has these entries in use, while the driver
-now has port 0 for them.
-
-The "Rebuild failed, unload and reload driver" message tells the user to
-unload the driver, which gives:
-
-ice_unload()
-  unregister_netdev()
-    udp_tunnel_nic_unregister()
-      udp_tunnel_nic_flush()
-        __udp_tunnel_nic_device_sync()
-          ice_udp_tunnel_unset_port()
-            ice_destroy_tunnel()
-
-Wouldn't the WARN_ON(hw->tnl.tbl[index].port != port) in
-ice_destroy_tunnel() then fire once for each offloaded tunnel port?
-
-> +
-> +	/* PFR can lose DVM recipes after system suspend when the
-> +	 * package itself remained loaded in firmware.
-> +	 */
-> +	if (state != ICE_DDP_PKG_SUCCESS && ice_is_dvm_ena(hw)) {
-> +		err = ice_dvm_update_dflt_recipes(hw);
-
-[Severity: Low]
-Should this recipe update hold a firmware lock?
-
-On this path ice_download_pkg() returned an already-loaded state because
-the global config lock wasn't granted, so no firmware lock is held.
-ice_dvm_update_dflt_recipes() does a Get Recipe / Add Recipe
-read-modify-write through ice_update_recipe_lkup_idx().
-
-Normally this runs from ice_set_dvm() under the global config lock. Also,
-ice_add_sw_recipe() wraps ice_aq_add_recipe() in ice_acquire_change_lock().
-
-adapter->rebuild_lock only covers PFs owned by this driver instance. A
-function driven elsewhere, such as one passed through to a guest, could
-write the same recipes at the same time.
-
-> +		if (err) {
-> +			dev_err(dev, "failed to restore default DVM recipes: %d\n",
-> +				err);
-> +			return err;
-> +		}
-> +	}
-
-[ ... ]
-
-> @@ -5292,11 +5335,13 @@ ice_probe(struct pci_dev *pdev, const struct pci_device_id __always_unused *ent)
->  unroll_dev_init:
->  	need_dev_deinit = true;
->  unroll_adapter:
-> -	ice_adapter_put(pdev);
-> -unroll_hw_init:
->  	ice_deinit_hw(hw);
->  	if (need_dev_deinit)
->  		ice_deinit_dev(pf);
-> +	ice_adapter_put(pdev);
-> +	return err;
-> +unroll_hw_init:
-> +	ice_deinit_hw(hw);
->  	return err;
->  }
->  
-> @@ -5405,10 +5450,10 @@ static void ice_remove(struct pci_dev *pdev)
->  	ice_setup_mc_magic_wake(pf);
->  	ice_set_wake(pf);
->  
-> -	ice_adapter_put(pdev);
->  	ice_deinit_hw(&pf->hw);
->  
->  	ice_deinit_dev(pf);
-> +	ice_adapter_put(pdev);
-
-[Severity: High]
-This keeps pf->adapter alive until ice_deinit_dev() stops the service
-task. Isn't the other state that the new PFR code uses still freed before
-that point?
-
-In ice_remove(), ice_unload()->ice_decfg_netdev() frees vsi->netdev. Then
-ice_deinit_hw() calls ice_free_seg() (which frees pkg_copy),
-ice_free_hw_tbls() and mutex_destroy(&hw->tnl_lock). All of this happens
-before ice_deinit_dev()->ice_service_task_stop().
-
-The new PFR path uses exactly these objects:
-
-ice_rebuild()
-  ice_reload_pkg_pfr()
-    ice_init_pkg(hw, hw->pkg_copy, hw->pkg_size)
-      mutex_lock(&hw->tnl_lock)
-      ice_fill_blk_tbls()
-  udp_tunnel_nic_reset_ntf(vsi->netdev)
-
-ice_remove() only waits ICE_MAX_RESET_WAIT x 100ms for a reset in
-progress. A reset can also start after that wait and before ice_deinit()
-sets ICE_SERVICE_DIS and ICE_DOWN. ice_rebuild() only checks ICE_DOWN on
-entry.
-
-Can a rebuild that is already running then use pkg_copy, the HW tables or
-the netdev after they are freed? The probe unroll_adapter path above has
-the same ordering, with ice_deinit_hw() before ice_deinit_dev().
-
-Running ice_deinit_hw() before the service task stop predates this patch.
-However, the patch targets this window and adds new accesses inside it.
-Would stopping the service task before teardown be a better fix?
-
->  	ice_aq_cancel_waiting_tasks(pf);
->  	set_bit(ICE_DOWN, pf->state);
->  }
-> @@ -7684,21 +7729,28 @@ static void ice_rebuild(struct ice_pf *pf, enum ice_reset_req reset_type)
->  		goto err_init_ctrlq;
->  	}
->  
-> +	mutex_lock(&pf->adapter->rebuild_lock);
-> +	err = ice_clear_pf_cfg(hw);
-> +	if (err)
-> +		dev_err(dev, "clear PF configuration failed %d\n", err);
-> +
->  	/* if DDP was previously loaded successfully */
-> -	if (!ice_is_safe_mode(pf)) {
-> -		/* reload the SW DB of filter tables */
-> -		if (reset_type == ICE_RESET_PFR)
-> -			ice_fill_blk_tbls(hw);
-> -		else
-> +	if (!err && !ice_is_safe_mode(pf)) {
-> +		if (reset_type == ICE_RESET_PFR) {
-> +			err = ice_reload_pkg_pfr(pf);
-> +			if (!err && vsi && vsi->netdev) {
-> +				rtnl_lock();
-> +				udp_tunnel_nic_reset_ntf(vsi->netdev);
-> +				rtnl_unlock();
+> +			err = ice_flow_add_prof(hw, ICE_BLK_FD, ICE_FLOW_RX,
+> +						prof->fdir_seg[tun],
+> +						TNL_SEG_CNT(tun), false,
+> +						&hw_prof);
+> +			if (err) {
+> +				dev_err(ice_hw_to_dev(hw), "Could not replay Flow Director, flow type %d\n",
+> +					flow);
+> +				continue;
 > +			}
 
 [Severity: Medium]
-Is vsi->netdev stable across rtnl_lock() here? It is checked before rtnl
-is taken and read again afterwards.
+If ice_flow_add_prof() fails here, can the Flow Director state for this
+flow get stuck? For example, ice_flow_add_prof_sync() can return -ENOSPC
+or -ENOMEM.
 
-ice_decfg_netdev() runs from ice_unload() without rtnl or rebuild_lock.
-That covers ice_remove() and devlink DRIVER_REINIT:
+ice_fdir_clear_flow_handles() zeroed entry_h[] and set prof_id[] to all
+0xff. It left prof->fdir_seg[tun] and prof->cnt unchanged. After this
+continue, software still holds a segment for a profile that no longer
+exists in hardware.
 
-	free_netdev(vsi->netdev);
-	vsi->netdev = NULL;
+A later ethtool -N with the same input set goes through:
 
-ice_unload() calls unregister_netdev() first, and that holds rtnl. This
-thread can therefore block in rtnl_lock() just as teardown is about to
-free the netdev.
+ice_add_ntuple_ethtool()
+  ice_cfg_fdir_xtrct_seq()
+    ice_fdir_set_hw_fltr_rule()
 
-Once rtnl is released, couldn't udp_tunnel_nic_reset_ntf() get a NULL or
-freed net_device? ice_devlink_reload_down() doesn't check for a reset in
-progress either.
+That function finds the leftover segment:
 
-> +		} else {
->  			/* Reload DDP Package after CORER/GLOBR reset */
->  			ice_load_pkg(NULL, pf);
+ice_fdir_set_hw_fltr_rule() {
+    ...
+	old_seg = hw_prof->fdir_seg[tun];
+	if (old_seg) {
+		...
+		if (!memcmp(old_seg, seg, sizeof(*seg)))
+			return -EEXIST;
+    ...
+}
+
+ice_cfg_fdir_xtrct_seq() then turns that into success:
+
+	if (ret == -EEXIST) {
+		/* Rule already exists, free memory and count as success */
+		ret = 0;
+
+The filter is added to the SW list and programmed through the control
+VSI. However, no HW flow profile or entry backs it for this flow type,
+so it would never match. Filters that ice_fdir_replay_fltrs() replays
+for that flow seem to end up the same way.
+
+Nothing appears to re-create the profile until the input set changes,
+which is only allowed once fdir_fltr_cnt[flow] is 0, or until ntuple is
+turned off and on again.
+
+The ice_flow_add_entry() failure branch later in this loop seems to have
+the same problem. Both are an improvement over the old code, which used
+an uninitialized hw_prof.
+
+Would clearing prof->fdir_seg[tun], or calling ice_fdir_rem_flow() for
+this flow on replay failure, let a later add re-create the profile?
+
+[ ... ]
+
+> @@ -1636,20 +1666,27 @@ void ice_fdir_del_all_fltrs(struct ice_vsi *vsi)
+>   * ice_vsi_manage_fdir - turn on/off flow director
+>   * @vsi: the VSI being changed
+>   * @ena: boolean value indicating if this is an enable or disable request
+> + *
+> + * Return: 0 on success, negative errno on failure.
+>   */
+> -void ice_vsi_manage_fdir(struct ice_vsi *vsi, bool ena)
+> +int ice_vsi_manage_fdir(struct ice_vsi *vsi, bool ena)
+>  {
+>  	struct ice_pf *pf = vsi->back;
+>  	struct ice_hw *hw = &pf->hw;
+>  	enum ice_fltr_ptype flow;
+> +	int ret = 0;
+>  
+> +	mutex_lock(&hw->fdir_fltr_lock);
+>  	if (ena) {
+> +		if (ice_is_reset_in_progress(pf->state)) {
+> +			ret = -EBUSY;
+> +			goto release_lock;
 > +		}
-
-[Severity: High]
-Does the CORER/GLOBR/EMPR branch need the same UDP tunnel replay?
-
-ice_load_pkg(NULL, pf) calls ice_init_pkg(hw, hw->pkg_copy, ...), where
-hw->seg == seg, so the new else branch zeroes every hw->tnl.tbl[i].port.
-The full re-download also drops the boost TCAM tunnel entries. Nothing
-notifies the udp_tunnel_nic core, which still counts those ports as
-offloaded.
-
-This branch is also reached on resume. ice_resume() schedules a PFR, but
-ice_do_reset() promotes it to CORER on a bonded PF:
-
-	if (pf->lag && pf->lag->bonded && reset_type == ICE_RESET_PFR) {
-		dev_dbg(dev, "PFR on a bonded interface, promoting to CORER\n");
-		reset_type = ICE_RESET_CORER;
-	}
-
-In that case, isn't VXLAN/Geneve offload silently lost after resume? A
-later tunnel delete or netdev unregister would then hit the
-WARN_ON(hw->tnl.tbl[index].port != port) in ice_destroy_tunnel() and
-return -EIO.
-
-The global reset gap existed before this patch, because
-ice_init_pkg_hints() memsets hw->tnl. But the commit message says this
-patch restores the UDP tunnel state lost across suspend/resume. Should the
-replay run after every package reload, not only for PFR?
-
+>  		set_bit(ICE_FLAG_FD_ENA, pf->flags);
+>  		ice_fdir_create_dflt_rules(pf);
+> -		return;
+> +		goto release_lock;
 >  	}
-> -
-> -	err = ice_clear_pf_cfg(hw);
-> -	if (err) {
-> -		dev_err(dev, "clear PF configuration failed %d\n", err);
-> +	mutex_unlock(&pf->adapter->rebuild_lock);
-> +	if (err)
->  		goto err_init_ctrlq;
-> -	}
 
-[Severity: Medium]
-With this change, every PFR runs ice_reload_pkg_pfr() instead of the void
-ice_fill_blk_tbls(). That includes TX timeout recovery, ethtool and
-devlink resets and VF-driven resets, not only resume. It reruns
-ice_init_pkg(), the VLAN mode query, the DVM recipe read-back and the
-tunnel replay.
+[Severity: Low]
+The new kernel-doc says this returns a negative errno on failure. Should
+the result of ice_fdir_create_dflt_rules() be passed back here?
 
-Any failure in those steps now jumps to err_init_ctrlq, which sets
-ICE_RESET_FAILED and ICE_NEEDS_RESTART, so the driver has to be reloaded.
-Possible failures include a transient AQ error reported as
-ICE_DDP_PKG_ERR, a VLAN mode mismatch, or a recipe read or write error.
-The CORER path falls back to Safe Mode instead.
+Through ice_create_init_fdir_rule(), ice_fdir_create_dflt_rules() can
+fail with -EOPNOTSUPP, -ENOMEM or -EINVAL. ice_init_fdir() treats that
+failure as fatal and calls ice_fdir_release_flows().
 
-Is it intended that a routine PFR, which used to recover the device, can
-now leave it unusable until a driver reload? The commit message doesn't
-mention this change in behaviour.
+In this branch ret stays 0, so on enable the only error ice_set_features()
+can see is -EBUSY:
+
+ice_set_features() {
+    ...
+		ret = ice_vsi_manage_fdir(vsi, ena);
+		if (ret)
+			return ret;
+		ena ? ice_init_arfs(vsi) : ice_clear_arfs(vsi);
+    ...
+}
+
+A failed default rule setup therefore looks like success, with
+ICE_FLAG_FD_ENA set and profiles only partly created. The runtime
+behavior is the same as the old void version. The documented return
+contract now says otherwise, though.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203035320.187412-1-aaron.ma%40canonical.com
