@@ -1,129 +1,139 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17B6606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 15:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9DE0606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Fri,  4 Dec 2026 16:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=e3jGDFrk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azGg9eFV
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=DPqKH6dK;
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Ejq/iDXq
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B8FA261BC4;
-	Fri,  4 Dec 2026 15:37:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7969086059;
+	Fri,  4 Dec 2026 16:21:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OWQhNC5zB_T6; Fri,  4 Dec 2026 15:37:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3670261BE2
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796398674;
-	b=G7eeG5Ildjp4YdxODwggUDb1OMBAyiT6y/GpDmm9phWs/ply+sT98/UjnoPbcFvcHEPw
-	 R4Kq19sTgucARszxh2XCS0yz82IwdM/Ve4kOTNj/iviM65g+oYVjaluVNQwezAezpVYgs
-	 dnODtcSFBTJW24cE/GKex9seabxOjO8tQeLLgtzmllUmPbWzkJ/yocefUj6r0eddR1gSR
-	 WBXbJgVNoKxKNZy3dtjV6+XcPVRmZTWXXuqP5RCRtjQWQ1ksYWcWse3tijfOhHtqZSuHp
-	 3b8iCYjP4Sgez+cgqcVK9y8jE+COa6IMP2mm8H4fD5XrUG0BZ6ktcQET5XqcpxULsyw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id e7rbzcq1kXgW; Fri,  4 Dec 2026 16:21:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 837FF86045
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796401310;
+	b=az8XEepjQyWPdHAHQyzzRBBX9asBCy3zIpemoJsln1nhqjEoDrcYbtO+iBWUvrEl+AoV
+	 9AfR+MDBMUUvPHavNhQIP9FYcshR+y8LNDd+CKm4IHWULJNbbS373nmksrA8HWVyH85G6
+	 V1TerCskHozItQn8bbR59Q2FlGdcCnSZqrv9QgRbCfS5BO1VlbWDC9VFxoJ6FvB/gRALJ
+	 PkzqR3+8PD6UQuDdsVGrweGRh0jHl96DSGsEryS4MEn2sHZGK5x12CYx/tU9pwgoy055H
+	 6PG1l7illV5NbrDkXNWErWbD4V8hWVsjlFwcKgMTp6fNNyJoR4SZuUxALnZ26zv+5dQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796398674;
+	c=relaxed/relaxed; t=1796401310;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 Received:DKIM-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:Content-Language:From:
+	 In-Reply-To:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:X-RootMTR:X-EPHeader:X-CMS-RootMailID:References:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=fil8s+9NUvq2gzr73ConQZ18hWseLTSFJOgR4KGbBLQ=;
-	b=KhEmzYBTJohzHeJnr8GY+lNTWjk+XfarDIufOLyJ5J+8yW5URzHPpdPBUHIUsKrqcX72
-	 0feB0CT5cjplbABZcjAa2rQigvuHpafPj/fZ6YU/SoVYAVo2mg4UVQnrWLz94E7jeMVTk
-	 ejlMvzMrUUowrhdNbqwooIgALqwzqNVIbY1BUW55GUaDcdPU/Ne3Y6mb/LOm+Gqbh7jLk
-	 yGdCRdcDvFMFK0iGez74jUzEGPDP4Gyw9zi59cc7O1NMug9JUJfoAebpa/t7EHtEdx8on
-	 4r2uSvYsezS8epI4KQHqWjUtVAGOzbiH9mN4fMJVvLgjuJAbaAiUylNN/oMHPi4Z4VA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=Q8mHt4IMm52gbv64y/qDTvQUtXItMmkS1Q52t2MpML0=;
+	b=DQfF1wO8dRbYFHDdI1KgsUPjG0lGGolTSrgzxUICFz9Y5C6RB+nqOKkwbuss/rWOktF4
+	 RNyX14jtvKaE7XJZOSrC/FdMw88gsxgc6qIkVj+ZYoWorNtPoBPiVjkuARzt7KaZSZPn0
+	 ESXUo5oqIgPl+0OOqvfaXINWPJv1LUMdzZd1eK+b5E3fUIzbIl7EK9R40x13VQbSu4izj
+	 5tiXhDaXk8v2/m0PRKC0hwDDW6V5yI+ack1acnr9J9z4SJZL8SmRprZbN3GK/yNLILliL
+	 mMhmPMbiwnkMca5077DC3hMYHr5NSpbrtVj+mG4LwuAFhCRsTGt60jEVzXVSFNOdj/Q==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="Ejq/iDXq";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796398674;
-	bh=fil8s+9NUvq2gzr73ConQZ18hWseLTSFJOgR4KGbBLQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	s=default; t=1796401310;
+	bh=Q8mHt4IMm52gbv64y/qDTvQUtXItMmkS1Q52t2MpML0=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=e3jGDFrkUuJknPXoXoT5ZxnhJJWkM2aw6Bwk8oVprlpNYPySZ3dUqJocOrCwk+nNt
-	 cCFh/pvsid+gQNC/PppwAESuYPmP61meJBTSpSr+GgBYI2HnU5zWko27P2uLP21HJT
-	 Z+1/W6CI54JIBrPxKfIYTHwozqB4srEhlC3dO6y2QrW+WzumCRvaMBLA7ifsFL9PIk
-	 XLlxPAH30ZCnFUoAd0DRvS+ysWO2fdkkJ5H00ECE5eUxu9PMxBCu2v/lKozKjkHjjO
-	 nLvGhhiv/zt2/Wb2/uHqzf23KTloz/NRVafajGfZiulkx0EnKspWOwFFEyTi0mqcnO
-	 sx0y8bzsOs6lQ==
+	b=DPqKH6dKFggmUAkgq+eukZL4dKO0sO+tlIrueOiuBGkOXQ/ZIJqJKXHRXqcfmCRGB
+	 8idSLdGSTpNq/5HwFlnZG8KH9UIIpoU8g1ZLsrYcWi5htEJON9ae+MyvP7XBBDRumX
+	 KM7YrlFS7JQhdz+L+JzgeQkbiOCNvUBvggzZ29/GNt5nSoXejN/MoQLRtG3uG9AeRA
+	 jCgewDmjkNNbOhzpBPwR5bya1HzO/CVBuA/aYxaf/vOvOLCgrBoIE++wbC/mH/8g3H
+	 ZMy1icnykIpLJJsqaIVUii9j+/FhBPAFftZLquGiIHxK0FYF8wnyEIRU9q3bR+V+Vh
+	 tVn0Nc4+L/AXQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3670261BE2;
-	Fri,  4 Dec 2026 15:37:54 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 5CEA0E0
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 15:37:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 837FF86045;
+	Fri,  4 Dec 2026 16:21:50 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8E4C82A8
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:33:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 5A5A540C4D
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 15:37:53 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 7460684625
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:33:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9ojj0PQzVUrK for <intel-wired-lan@lists.osuosl.org>;
- Fri,  4 Dec 2026 15:37:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org C4F9240A45
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=hawk@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=azGg9eFV
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id C4F9240A45
- for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 15:37:52 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7F3F14074C;
- Fri,  4 Dec 2026 15:37:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967AE1F000CE;
- Fri,  4 Dec 2026 15:37:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796398671;
- bh=fil8s+9NUvq2gzr73ConQZ18hWseLTSFJOgR4KGbBLQ=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=azGg9eFV9xax5oubUfiD4wMqMtS8IvluwSmrFI8Xutv8pydLPmVuwEzl+Yt0IqShq
- AR+vQdVYFzOnUr2dEwcPVMaCdaqoALsL6w8pEtbO/RwC/p+YDI3be+/vNoETZrr96Q
- +UgexpZdiAY/IOyiiAtFdcYCNZP08mi2F/q0afoEHvemBiOXJMXX9mApT4I18qPaI1
- 9yDHXlTt0y6Ky2Fvozv3E7kj0Azx/JzD0n3QSXV9g+WY+gAFLi5+X4gO0ZqpKBsXQb
- o55thEAfjDg4Yj/TaYPFrhhYiiWERnI0s+cMBV80liCLKEdmyLAVhfF/7KGrKKiNrw
- z7m9SPNCGXQnQ==
-Message-ID: <0decb7ce-f359-4d77-9baa-0d9c8f5f6154@kernel.org>
-Date: Fri, 4 Dec 2026 16:37:44 +0100
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8f1sMVusywk7 for <intel-wired-lan@lists.osuosl.org>;
+ Fri,  4 Dec 2026 10:33:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AF620844AB
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=210.118.77.12
+X-Greylist: delayed 536 seconds by postgrey-1.37 at util1.osuosl.org;
+ Fri, 04 Dec 2026 10:33:54 UTC
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256
+ header.s=mail20170921 header.b=Ejq/iDXq
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=210.118.77.12;
+ helo=mailout2.w1.samsung.com; envelope-from=m.wilczynski@samsung.com;
+ receiver=<UNKNOWN> 
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com
+ [210.118.77.12])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id AF620844AB
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:33:53 +0000 (UTC)
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+ by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261204102456euoutp0250ec4cc9a302df999ac7a9caade3c08f~uBf97hKCt0051400514euoutp02M
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  4 Dec 2026 10:24:56 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
+ 20261204102456euoutp0250ec4cc9a302df999ac7a9caade3c08f~uBf97hKCt0051400514euoutp02M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1796379896;
+ bh=Q8mHt4IMm52gbv64y/qDTvQUtXItMmkS1Q52t2MpML0=;
+ h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+ b=Ejq/iDXqLkQu7DcvsXMGnvXlnrlq8yUaJ7jrD/sCuOjivGR/vw3qIfNHqDf+wDsj+
+ VCcDQNVuhRGH2H5/kiiHi4ffRJkx+EvPKUWcIG5opcR0yreZbvqldLGJQGgH9nVRv8
+ YtHIqZhCp+tLsWmWyh+E5B/hBYrN2uj37fVkkLIU=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+ eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261204102455eucas1p15b1f1bdc59e3bbc6d67eb44199113eaa~uBf9DApld1986319863eucas1p1o;
+ Fri,  4 Dec 2026 10:24:55 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+ eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261204102454eusmtip1d24dae09c6c5d64bcb48610cbd052dbf~uBf8mPl1e2149221492eusmtip12;
+ Fri,  4 Dec 2026 10:24:54 +0000 (GMT)
+Message-ID: <21ddc233-c57e-458f-97f3-63771d7fc6ea@samsung.com>
+Date: Fri, 4 Dec 2026 11:24:54 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] ice: Fix page fault on XDP_PASS skb allocation failure
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Frederick Lawler <fred@cloudflare.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Michal Kubiak
- <michal.kubiak@intel.com>, Jacob Keller <jacob.e.keller@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- bpf@vger.kernel.org, kernel-team@cloudflare.com, stable@vger.kernel.org
-References: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
- <axLapClCVubkBxg4@boxer>
+Subject: Re: [PATCH iwl-net] ice: Do not free a preallocated node in
+ ice_sched_add_node()
+To: Przemek Kitszel <przemyslaw.kitszel@intel.com>, Yuqiang Sun
+ <izaiahsun@gmail.com>, anthony.l.nguyen@intel.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <axLapClCVubkBxg4@boxer>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <66f02676-a5ce-4e5d-9bda-26e23fe91418@intel.com>
 Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261204102455eucas1p15b1f1bdc59e3bbc6d67eb44199113eaa
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261127100723eucas1p278389983a51a1f070f5b3944b753ca8d
+X-EPHeader: CA
+X-CMS-RootMailID: 20261127100723eucas1p278389983a51a1f070f5b3944b753ca8d
+References: <20261119055731.55798-1-izaiahsun@gmail.com>
+ <CGME20261127100723eucas1p278389983a51a1f070f5b3944b753ca8d@eucas1p2.samsung.com>
+ <66f02676-a5ce-4e5d-9bda-26e23fe91418@intel.com>
+X-Mailman-Approved-At: Fri, 04 Dec 2026 16:21:48 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -134,42 +144,77 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 12/4/26 16:22, Maciej Fijalkowski wrote:
-> On Wed, Dec 02, 2026 at 05:01:46PM -0600, Frederick Lawler wrote:
->> In the XDP_PASS receive path, xdp_build_skb_from_buff() can return
->> NULL when it cannot allocate an skb head. ICE currently clears
->> xdp->data before checking for that failure, then passes the buffer to
->> libeth_xdp_return_buff_slow(). The return helper needs xdp->data to
->> find and recycle the page-pool buffer, so the NULL pointer can cause
->> a page fault instead.
->>
->> Leave xdp->data intact on the failure path so the helper can recycle
->> the buffer; it clears the pointer afterward. On success, clear the
->> pointer only after the skb has taken ownership of the buffer.
->>
->> Observed on a real machine. Patch not yet tested on a real machine.
+On 11/27/26 11:04, Przemek Kitszel wrote:
+> On 11/19/26 6:57 AM, Yuqiang Sun wrote:
+>> ice_devlink_rate_node_new() allocates a scheduler node and stores it in
+>> the devlink rate as priv. When the parent is set, ice_devlink_set_parent()
+>> passes it to ice_sched_add_node() as prealloc_node. If allocating
+>> node->children fails, ice_sched_add_node() frees the node with
+>> devm_kfree(), but priv still points to it, and later rate operations
+>> (setting tx_max or tx_share, or setting the parent again) use the freed
+>> node.
 > 
-> Hi Frederick,
-> what stopped you from testing?
+> nit: commit msg is too verbose
+> 
+>>
+>> Only free the node when ice_sched_add_node() allocated it.
+>>
+>> Fixes: bdf96d965a20 ("ice: Add an option to pre-allocate memory for ice_sched_node")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Yuqiang Sun <izaiahsun@gmail.com>
+> 
+> Thank you for the patch, and props for resolving Michal email to his
+> current company :)
+
+AI agents are getting good these days :-).
+
+> 
+>> ---
+>>
+>> Notes:
+>>      Bug was found by kbound, an internal static analysis prototype.
+>>      The fix was written with the help of Claude Opus 5.5.
+>>           Compile-tested only (x86_64 and arm64 allmodconfig, W=1, sparse): I do
+>>      not have E800 hardware.
+>>
+>>   drivers/net/ethernet/intel/ice/ice_sched.c | 3 ++-
+>>   1 file changed, 2 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_sched.c b/drivers/net/ethernet/intel/ice/ice_sched.c
+>> index a5c7a4e1ceba..dba6cc912b7b 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_sched.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_sched.c
+>> @@ -210,7 +210,8 @@ ice_sched_add_node(struct ice_port_info *pi, u8 layer,
+>>                              *node->children,
+>>                              hw->max_children[layer]);
+>>           if (!node->children) {
+>> -            devm_kfree(ice_hw_to_dev(hw), node);
+>> +            if (!prealloc_node)
+> 
+> this is correct in machine-code way, and shortest possible C code, but
+> semantically wrong
+> the condition should be `if (node != prealloc_node)`
+> 
+>> +                devm_kfree(ice_hw_to_dev(hw), node);
+>>               return -ENOMEM;
+>>           }
+>>       }
+>>
+>> base-commit: 6055ab4d82e42de89871db03045b568ed706ef50
+> 
 > 
 
-This have been backported to CF kernels and is currently rolling to 
-production.  I guess at the time of writing this was true.
+With Przemek comment addressed:
 
+Reviewed-by: Michal Wilczynski <m.wilczynski@samsung.com>
 
-> Besides, nice finding!
-> Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-
-Acked-by: Jesper Dangaard Brouer <hawk@kernel.org>
-
---Jesper
