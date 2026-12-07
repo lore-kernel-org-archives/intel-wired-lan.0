@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B667606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 10:21:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCC7606A330
+	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 10:21:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ubdrS43u;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UtuLBwX8
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Uf3fqB7h;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WSVSExWe
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4625780F6C;
-	Mon,  7 Dec 2026 10:21:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4EE1040648;
+	Mon,  7 Dec 2026 10:21:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GSvxHnQ3AiaA; Mon,  7 Dec 2026 10:21:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 704D380F4C
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796638863;
-	b=LaKc0slHib6R3m6cTQkrKwXki1QNZuM8PDLXUCfJWJjwUiMgo8gNk/Jl0MA9E4tGnv7q
-	 yPkXM0SWeO3wUP6wmkI9+NI1MLTVUHMW6tIs2lowvkDJFTb77PhWJ2rxFYMdzPSJpatmC
-	 1YZP//yBCb84LH+BjS5EffscK9rJK4KCWI4nI2gGOWY/Yo6S676/zBo89j1EKOY6uN1ee
-	 8NzvsKTv0Tn8g6S1vbamJE3QpN6Wca/HBSErC295B+Hya8Ufz+BaKCYjbHqDLm/GWcPT+
-	 b7tOchs9wWEuPXj+N1KqyoTCDvpIXOkvnwF+0jlvFNYYnDQVW5fZkZrzxT5nMcsHKlQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id OuEMMLfOwxcl; Mon,  7 Dec 2026 10:21:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8B68340698
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796638870;
+	b=iKvRR/QMVjBDCpBencIsKvkzylyTqtsUxNITPlwTt8PRt5TNJM+TvZYU3Vf7ED7aI8zp
+	 dB5iEeREcF8sPzEHaqq27khXHusyZMrkNnvW/mr3am3Q+loCaaW3UX4yOd7WjU/C+0f5/
+	 HfrYflL9JfnAfDfznqxc+Vy4dCwaMN4zNd1LvZywffj+KphNAARnQ4GfJA5SVa+m0tSBa
+	 9tRp/REl0BfVSuM3Uodprh4GF/3civlMZJCAQC0RvKLVx6u8QVhTjOZsr24sUgPnDXWTj
+	 CI8zcEtrk5v9gv48H2EyBaceKganwO2MMMItClceFx7vOt+ymRgZnZUrG1U+byQeKGA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796638863;
+	c=relaxed/relaxed; t=1796638870;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -33,85 +33,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=904fqTmGXOhnve2wAIURcO0QeheCzAqXheBKdAtGhC8=;
-	b=cWiC/YGfwJ9XwSpI8Al9IHCdcN85qmMYZyR/AjTo9olkIu/mkSXGber6qSWSViLumZU4
-	 LCFbxtm+DNB1isWoB1Miu47VOxKm8wipTUATNFXUu3JoCjhLIo2P9TF524g6c7iDzLlPQ
-	 ljuclpo/bUF071CZNnCeBW6R4BglPb9dYEflZybAlVDTHa+DedDAMg8sTLCbVr1zs0pUw
-	 Q5yccDdaHsob+uhdptI6pE4ce2ong7Uw6GfMlQGEbWB+wJiz2hqCEJmv4ffibPyKB8Kxi
-	 1g1TCsW4qCr78kJjCUTW6I0owRjVoInwqZU2zO5QWuiET7EJ37I6QDsLphwWj+kKnjA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=1aJdyGybpvjLaXJktItEGsjS0X05EiMQW3XsjLDte5Q=;
+	b=lPf/b7yXdaNXS7umxUWUqhF41PYNivmfG0/LrnKACuRj7bhYic7n18Ea/i0irle91SsZ
+	 NrzcjLRmlCs20vJR0csemMOQxf4AqAvhVK1AvmHyHb/2nedxtrU6fQArR2kqhXceY9Nnq
+	 0T+mz+zaLb3CG19ohENzZ7Vd7j3TX3F1aQnxXNb1iZPHMAf0pU261Z0YaDRxh3tx6IV6Q
+	 s76VjL2ECoehmz0W8/2hrRn8fGR9qTP73onUiYdqs1jUdShP0EpM3RHx5xxQEE6ycHPMx
+	 JbHcmdesbGXFzzVz+Uup6LjAYSIRojq5NQcuBBMZNU1CgfHAgqb/UC+1Fz4sy7yir/w==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796638863;
-	bh=904fqTmGXOhnve2wAIURcO0QeheCzAqXheBKdAtGhC8=;
+	s=default; t=1796638870;
+	bh=1aJdyGybpvjLaXJktItEGsjS0X05EiMQW3XsjLDte5Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ubdrS43uTf4QI8oHiWFgGUUHmHMhANyXZ/WtT1U6jlOnrAY7CuE8rAIC0rXw/hzVN
-	 ycpQQtstSW1cQ5s4Qb2UqQ11du6Ay/C9qE0JtYthAXFEVrES2DhtRQQLms/R0ZdS7Q
-	 8MKxtGoUZFJ/CT6OPr6i1psY6YoDO3AGgirMngQeSINrnHho03SdsSQmglIe3nMCYM
-	 uVLfMtjeoVsVcIROGjoekH9vyVTPrabh5333Mu4PPbptRvjsDACI8tlPuYgyGMbpfY
-	 V4EBneFrHIfLmLolBK8FbWUKl15FqC8AcC38EYQKNDBWzFBChpDuyMUZLvieNSP8o5
-	 52ACQPhsaIPPw==
+	b=Uf3fqB7h9tKf9JgJcx4Sjb3B+h1cj17h9bdLwnrbA2AZaU7S0C7/2KhjTYRZyonH+
+	 8HpddfoMbzy+RQ8rYU7YA9Ai4SBTRRK5+Qx4/vdAgdgr9RlOUNFDg8+7AzXg3GxLR6
+	 EruLBSZxLEq6DW9MEY+OsuxfDTq0/sMmB2ilc5fpLDfVO+aOI/kieWAjR51iKbj8lt
+	 XQz5oMg6wizSKwSPX+VDjWwNaSxeWGfX2TGZH9AUq28v3fyu1a3eA6O8W0RpbfYPs9
+	 +LAPqDh0Z4HDLUK9DWVvmmCZuYcV6qpb4lrWXmW5xkvgEN5bq36+MNPVElyUcmoPm1
+	 95xLDyn1eeBSQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 704D380F4C;
-	Mon,  7 Dec 2026 10:21:03 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 7F08125C
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 10:21:02 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8B68340698;
+	Mon,  7 Dec 2026 10:21:10 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7703925C
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 10:21:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 64C9C4065B
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 10:21:02 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 6869660606
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 10:21:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SXzD9-RJ3sh4 for <intel-wired-lan@lists.osuosl.org>;
- Mon,  7 Dec 2026 10:21:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 414EC40652
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=170.10.129.124
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.129.124;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wWE9YIh5nNs1 for <intel-wired-lan@lists.osuosl.org>;
+ Mon,  7 Dec 2026 10:21:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6F609605F8
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=170.10.133.124
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.133.124;
  helo=us-smtp-delivery-124.mimecast.com; envelope-from=poros@redhat.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=redhat.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256
- header.s=mimecast20190719 header.b=UtuLBwX8
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com
+ header.a=rsa-sha256 header.s=mimecast20190719 header.b=WSVSExWe
 Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 414EC40652
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 10:21:00 +0000 (UTC)
+ (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 6F609605F8
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 10:21:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796638861;
+ s=mimecast20190719; t=1796638868;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=904fqTmGXOhnve2wAIURcO0QeheCzAqXheBKdAtGhC8=;
- b=UtuLBwX8SGemk7go7cNVhCsrOfTb7ktjn/fDDzV2hv+fbXFj3//Oy3V8tJlK7C6KRBuF8v
- uB0dBvC6As9x5MIcCE7bX8D0Mn7Ung0NamVd5qlk23RjuwXT7UdA3+kCuSRHFGPoa+ye9I
- ENTppZ7YmHb7tea65I+qJ7DYQFpWjs0=
+ bh=1aJdyGybpvjLaXJktItEGsjS0X05EiMQW3XsjLDte5Q=;
+ b=WSVSExWe1LWy8NELMX995Bw3yFRYTEbZi8ny85O4tvDRdZlAZfyNNMmcoaUDBukuRaEvci
+ bMb7tMf/AtlRtBJgppxA48ONEQXsnZ3RBJMUcUOjA2cYYr2ICH4s6xw/RPEkKEhc7IlIOZ
+ LD0Su0t2nWP/5DYSu+RSv6X/sU6MFZk=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-167-TU7ZdNbWNE-QjAet9KAAHA-1; Mon,
- 7 Dec 2026 10:20:55 +0000
-X-MC-Unique: TU7ZdNbWNE-QjAet9KAAHA-1
-X-Mimecast-MFC-AGG-ID: TU7ZdNbWNE-QjAet9KAAHA_1796638852
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-338-xh6mTgwZNPycs8aGLVwRhg-1; Mon,
+ 7 Dec 2026 10:21:02 +0000
+X-MC-Unique: xh6mTgwZNPycs8aGLVwRhg-1
+X-Mimecast-MFC-AGG-ID: xh6mTgwZNPycs8aGLVwRhg_1796638859
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 7B88B1955DBB; Mon,  7 Dec 2026 10:20:52 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id E7164193FA86; Mon,  7 Dec 2026 10:20:58 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp
  (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
  by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id C264D18004F7; Mon,  7 Dec 2026 10:20:45 +0000 (UTC)
+ id C1AEC18004F7; Mon,  7 Dec 2026 10:20:52 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>, Tony Nguyen <anthony.l.nguyen@intel.com>,
@@ -135,18 +135,17 @@ Cc: Petr Oros <poros@redhat.com>, Tony Nguyen <anthony.l.nguyen@intel.com>,
  Stephen Hemminger <stephen@networkplumber.org>,
  intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org,
  bpf@vger.kernel.org, Alexander Nowlin <alexander.nowlin@intel.com>,
- Ivan Vecera <ivecera@redhat.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH net v2 02/10] ice: fix IRQ freeing in ice_vsi_req_irq_msix()
- error path
-Date: Mon,  7 Dec 2026 11:20:19 +0100
-Message-ID: <20261207102028.1027184-3-poros@redhat.com>
+ Ivan Vecera <ivecera@redhat.com>
+Subject: [PATCH net v2 03/10] ice: stop the LAN Tx queues when ice_vsi_open()
+ fails
+Date: Mon,  7 Dec 2026 11:20:20 +0100
+Message-ID: <20261207102028.1027184-4-poros@redhat.com>
 In-Reply-To: <20261207102028.1027184-1-poros@redhat.com>
 References: <20261207102028.1027184-1-poros@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-MFC-PROC-ID: ww7Aak5iQGMhlaoVAcpwkZlBZ9aPIKGizBUUHO_AkgA_1796638852
+X-Mimecast-MFC-PROC-ID: AdUaf6SkFrALIJSYuDt1hzyICpdbPbHgKJN4XELG_Qg_1796638859
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
@@ -163,37 +162,34 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The vectors are requested with the q_vector as dev_id, but the error
-path frees them with &vsi->q_vectors[vector], which is the address of
-the array slot. devm_free_irq() finds no matching devres entry, warns
-and leaves the IRQ requested. The unwind also tries to free vectors that
-the request loop skipped because they have no rings.
+ice_vsi_cfg_lan() adds the LAN (and XDP) Tx queues to the scheduler and
+enables them in hardware. If anything after it fails in ice_vsi_open(),
+for example requesting the MSI-X vectors, the error path only frees the
+ring memory and leaves the queues configured. Every following open then
+fails to add the same queues again and the netdev can not be brought up
+until the driver is reloaded:
 
-Forcing request_irq to fail on the fourth vector during ndo_open gives:
+  ice 0000:04:00.2: Failed to set LAN Tx queue context, error: -5
+  ice 0000:04:00.2 enp4s0f2np2: Failed to open VSI 0x0010 on switch 0x0002
 
-  ice 0000:04:00.2 enp4s0f2np2: MSIX request_irq failed, error: -16
-  WARNING: kernel/irq/devres.c:191 at devm_free_irq+0x30/0x40
-  WARNING: kernel/irq/devres.c:191 at devm_free_irq+0x30/0x40
-  WARNING: kernel/irq/devres.c:191 at devm_free_irq+0x30/0x40
+Stop the Tx queues on the error paths that run after ice_vsi_cfg_lan().
+The ice_up_complete() failure path already does it through ice_down(),
+so let it skip the new step.
 
-and the three IRQs stay registered in /proc/interrupts while the
-interface is down.
-
-Pass the q_vector as dev_id and skip the vectors without rings, which
-the request loop never requested.
-
-i40e fixed the same mistake in commit 915470e1b44e ("i40e: fix IRQ
-freeing in i40e_vsi_request_irq_msix error path").
+There is no i40e counterpart of this fix, i40e does not add its Tx
+queues through the admin queue. It was found while verifying the
+previous patch. With the IRQ unwind fixed the warnings were gone, but
+the netdev still could not be opened again after the forced
+request_irq failure.
 
 Fixes: cdedef59deb0 ("ice: Configure VSIs for Tx/Rx")
 Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
 Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Signed-off-by: Petr Oros <poros@redhat.com>
 ---
 v2:
@@ -201,30 +197,46 @@ v2:
 - dropped the Assisted-by tag, the process documentation no longer asks
   for it
 
-v1: https://lore.kernel.org/all/20261002130752.2597259-3-poros@redhat.com/
+v1: https://lore.kernel.org/all/20261002130752.2597259-4-poros@redhat.com/
 ---
- drivers/net/ethernet/intel/ice/ice_main.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/intel/ice/ice_main.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index b32b532ec30175..5533f5d2a38dc2 100644
+index 5533f5d2a38dc2..2857f83fc5ef71 100644
 --- a/drivers/net/ethernet/intel/ice/ice_main.c
 +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -2513,8 +2513,12 @@ static int ice_vsi_req_irq_msix(struct ice_vsi *vsi, char *basename)
+@@ -7501,13 +7501,13 @@ int ice_vsi_open(struct ice_vsi *vsi)
  
- free_q_irqs:
- 	while (vector--) {
--		irq_num = vsi->q_vectors[vector]->irq.virq;
--		devm_free_irq(dev, irq_num, &vsi->q_vectors[vector]);
-+		struct ice_q_vector *q_vector = vsi->q_vectors[vector];
-+
-+		if (!q_vector->tx.tx_ring && !q_vector->rx.rx_ring)
-+			continue;
-+
-+		devm_free_irq(dev, q_vector->irq.virq, q_vector);
- 	}
- 	return err;
- }
+ 	err = ice_vsi_cfg_lan(vsi);
+ 	if (err)
+-		goto err_setup_rx;
++		goto err_stop_tx;
+ 
+ 	snprintf(int_name, sizeof(int_name) - 1, "%s-%s",
+ 		 dev_driver_string(ice_pf_to_dev(pf)), vsi->netdev->name);
+ 	err = ice_vsi_req_irq_msix(vsi, int_name);
+ 	if (err)
+-		goto err_setup_rx;
++		goto err_stop_tx;
+ 
+ 	if (bitmap_empty(pf->txtime_txqs, pf->max_pf_txqs))
+ 		ice_vsi_cfg_netdev_tc(vsi, vsi->tc_cfg.ena_tc);
+@@ -7533,8 +7533,14 @@ int ice_vsi_open(struct ice_vsi *vsi)
+ 
+ err_up_complete:
+ 	ice_down(vsi);
++	ice_vsi_free_irq(vsi);
++	goto err_setup_rx;
+ err_set_qs:
+ 	ice_vsi_free_irq(vsi);
++err_stop_tx:
++	ice_vsi_stop_lan_tx_rings(vsi, ICE_NO_RESET, 0);
++	if (vsi->xdp_rings)
++		ice_vsi_stop_xdp_tx_rings(vsi);
+ err_setup_rx:
+ 	ice_vsi_free_rx_rings(vsi);
+ err_setup_tx:
 -- 
 2.56.1
 
