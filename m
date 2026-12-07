@@ -1,124 +1,110 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A97E606A31C
-	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 20:07:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868FB606A697
+	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 20:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=meTEERgZ;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lXeD5QK9
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=X1++EA0s;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ejsq/3cV
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 20A4D605D9;
-	Mon,  7 Dec 2026 20:07:06 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id adhtsBOy7jpA; Mon,  7 Dec 2026 20:07:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4820E605DF
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796674025;
-	b=J7aDnGpw+TgCI2316WuAoIvvJR/yo2t4IsWwxj6R2qMXZ76dAzFXBabeCiOmcQmxYe54
-	 hUFOIdFcafS82PqiEOrqvk/1ic66zK33SUYAlBwv83tf+tR+wdfW1E66D8jYjYhJu7Kx3
-	 4jBDEoyrP9l5fupl28wzh1PNLsBZzD6jDlpKEi9Ji7+7NAGLX3XRjTJnIsKn8XYQpicV1
-	 +lPwL7tSAZ36YDEEjQ75ZUgTode/7nvD3numAYB6kbIKWNEUJJDa6x6YfpJ0NSwN3OoAk
-	 Grkfcm8adcL7m4CV6/4na0qgCAxennndPqyAUnkIPKCQe3skM4cG+b+ECgSynAi+Xnw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796674025;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=ODcTm+UdmZanHIGlFG5BFxA757E2r4eD59u1UEc9QUk=;
-	b=S80Z8DIzB592kSMQA2gSWLOkNVYyn0lO2vsZf3984dcGMKF3ls3JWzNGqHy1VLqYPQq8
-	 WVXwrV923a4n/kkJwrnWxjTN92zZTZZfhL2jpvB4bfB59qGlrj+7ieoHG26QpKR9UFbkM
-	 j0HNb8FCuHoaWZQQxoCZxtr1Yfm5XtT6ZpiuwpBroWorkRmHDVxJzPXQMwSYv8cTjJUB9
-	 V1cE0HKbtwZq+YzKn+DxusbUmkrKclJikzzQCTMNF/xUDCr+dYLGFtWB+GCiyugNkWb+C
-	 ZBwdJdFCZJSL8iP3t2C4u7P8fGfXOG+aue4T1m3FgBtdM2+hYjndUms80aLFqsa4SnQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796674025;
-	bh=ODcTm+UdmZanHIGlFG5BFxA757E2r4eD59u1UEc9QUk=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=meTEERgZcOh9+YQHKCO3lbFDieXi1Bz87heuTEBi8rU5aNUJEt5esmR0uRGb3ZVmq
-	 Db18hmONxIcc260L4ikCmxC9lir1awziOoeY/x79BVQeF5eMTJ6R65m6Vk5TvEroRo
-	 giIlBxparceNcJwsNj3imCAI2bat89NMoAVwqApgWIY2OZVtZcfre4bQUZHZF7m+lO
-	 /uSVXBuE7bKDZLVKYyDBGwMPmo0BaMd8QJdxW6olbVXQGrn948aNpK+ouNvKtN90t+
-	 o69CXlJHp+OgzIWPDiD69pK7pbNZpN2px+Ay/A/RPopmF4usga/cEUkmPnaohWsQNE
-	 Zoo8i5FSR5tcA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4820E605DF;
-	Mon,  7 Dec 2026 20:07:05 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 96117372
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 20:07:03 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 937FD80B09
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 20:07:03 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6AA9E80C38;
+	Mon,  7 Dec 2026 20:40:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fCD3i-FRhJWq for <intel-wired-lan@lists.osuosl.org>;
- Mon,  7 Dec 2026 20:07:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9DCD880A82
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=198.175.65.9
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.9;
- helo=mgamail.intel.com; envelope-from=maciej.machnikowski@intel.com;
+ id IU93rbBhW6zS; Mon,  7 Dec 2026 20:40:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9B19280C45
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796676034;
+	b=eQU2ING1v2Su35c+pRPdrABtM0QrP3+dmmlj12QhsePBX1NS3HeMZJ/26ncNYUzoZgU6
+	 SDv4pHVbTustnTKOxCJpzxfsNT5rVNKys8BjB+2sECXiW5NII6xlvtaLcfv0qHYsLS7c4
+	 jMYM7Uqz+x62kf6wui1SSKiKhSjl40qVcjngZ/GYfImDRKcsqlDYCaonqg0eOB6wclDhj
+	 FAmxIZYKpYdYtWqHvvq/OS7c7nmJJc5IuycR9RKzNblGVvearp9hmzyThxEOd+8cZqu2i
+	 oqXtdUcFUrEsBSPlsmt+XBGJD2hLp5Ug8gcG7f8JRHxSuMNpejKlVBPGMkilhbXAt4w==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796676034;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:Date:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=xwySBOOkfe7p0Ah9ddnFURoIdUPwEGwkiKDbA4sQI2Q=;
+	b=a1g2UeAbSrfVqeKvSMwXEXOmwV5qYtHpGlY0YGXx6hmKpwhC17u7Efs8I8v8fP0ZhQyv
+	 D4rOile26cYZshzwgG3TwMpHHpZIfsv/9afwBPsUwPg6QJ51ANFQCEOChZ1H6M1fZmhSQ
+	 8uLt6+QSX1F8Ksw1lgyokzFoRLhZ3yR7el9MA5mzUt0w0y2PuJPLGVITm3uCf4HipM4oL
+	 JyFVj0p44y2SXCBjo1VrQoEFNT4YayKs59aZHezryNNAkAwplJKur+fVoJQU1RVRboQBO
+	 Xf4nY64XBGh42sSe5ggtJe7HSSDso6QCYHrFyEXsx8s2im2wU54d/vDN3D9/GELQukQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1796676034;
+	bh=xwySBOOkfe7p0Ah9ddnFURoIdUPwEGwkiKDbA4sQI2Q=;
+	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Reply-To:From;
+	b=X1++EA0sFcz5PULdm5+fOWQsv3RasT9DGLIAkSyWVeyqgAhMStWbUvlmcb7C1XaN9
+	 F+J8ccfZlijqpprtrq6WJclYk4DOH0KeK3srwQ/bcg+BzwVceKCILG78wKIJJNicY/
+	 bUgOgdYBCUTEa75+t1O8g3jjULgRiZ73xD1v87ueeE92umtG1uTz3N+eHtWj8poXVV
+	 8BSPjL8oYiCeWuCP7eS0onBtUf7BzbeDKWjaCtIb2yKwdry3YSRMNrMOailyzUbThA
+	 9g22+EvOgQZILNe0GXsgWrg8jDD/f/iBlbIGXIIdx5Iw09se7gnFCaZi640K9upIME
+	 SR42fAVpodBGg==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9B19280C45;
+	Mon,  7 Dec 2026 20:40:34 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 93EE12FF
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 20:40:32 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 7A53C400F1
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 20:40:32 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id E05Mv78BusLS for <intel-wired-lan@lists.osuosl.org>;
+ Mon,  7 Dec 2026 20:40:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 9A58B40082
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=lXeD5QK9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9DCD880A82
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 20:07:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796674022; x=1828210022;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=ODcTm+UdmZanHIGlFG5BFxA757E2r4eD59u1UEc9QUk=;
- b=lXeD5QK9Ix8tMEd4orTyYT04ooaQnvP46eYP2pWhIioXtFN3xaFefN6J
- 7+H14qffOhQ8JieSXN5YkbmIFPDu4AnlQfz02Ao1uHD4jbSw3F4iwknSz
- MfW+CiM30gGe2YWcO31e+q+aMH+I4kpaFyGyUxq7K9XvuGVeCfdozmCXv
- dZntBbDBUvBmyPU+k7FAZahpoQ3Xb2dJEyC8aVq4U+1r4ViefFiENpsSb
- USwZes4yXN8HBgnU0bms+B9/+p6IJmGdahJE4z5c4O1KaHX+7+enTwnQN
- x9iIFpdLf2ZqlQBgkwktt1yAG1gRVS+muTMJtOC/bSwXCN/aXxJ8BptX9 A==;
-X-CSE-ConnectionGUID: DR6Nuc9vQb++Oz5WM706Zg==
-X-CSE-MsgGUID: UQJUUGdjTT60FGFnwFO3JQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5516837"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5516837"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 12:07:01 -0800
-X-CSE-ConnectionGUID: 6sRJfIYFTWSt0GO+sbulSQ==
-X-CSE-MsgGUID: Kgo8/TkOTC2fZNM1QVZYmA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15256534"
-Received: from unknown (HELO localhost.igk.intel.com) ([172.28.191.211])
- by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 12:07:00 -0800
-From: Maciek Machnikowski <maciej.machnikowski@intel.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: maciek@machnikowski.net, netdev@vger.kernel.org, vadim.fedorenko@linux.dev,
- Maciek Machnikowski <maciej.machnikowski@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Subject: [PATCH iwl-net v2] ice: fix slow signal rise on SDPs
-Date: Mon,  7 Dec 2026 15:06:37 -0500
-Message-ID: <20261207200637.151741-1-maciej.machnikowski@intel.com>
-X-Mailer: git-send-email 2.56.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=Ejsq/3cV
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 9A58B40082
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 20:40:31 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id BE4476244A;
+ Mon,  7 Dec 2026 20:40:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649671F0093B;
+ Mon,  7 Dec 2026 20:40:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796676029;
+ bh=xwySBOOkfe7p0Ah9ddnFURoIdUPwEGwkiKDbA4sQI2Q=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Ejsq/3cVatszx3GPTQOCvq8i210jeJ7PyNFZJPOKWcTEyDYKtTPHSpJI8708fjfim
+ 1nW2qbxVH5zGZEWNtpLQN928GWtk8DOnSBTNRr0YMqWyP2f5oEH7kGZD7+mzlhU+eH
+ PUwWX4FbRoaQVmKn1VU0JLmgeZcEV4djlEqFMqzihvSdNkEn1OeQDwquziZj+nASXv
+ unOi9dBBP0kTIX6k0A8MJCGZNHpr3EEaTTN3+WEd+0sgs4p+KZ1OEF6m1aSAngIfEI
+ Pz+IDCsbqz9XXuH9jiypQ9O7JdeALpzyBxqxks8kXftYXL58iaK0ima4C7JA/RPDjr
+ 9eCpsfd0y/pdQ==
+Message-ID: <sashiko-outbox-255048@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [[PATCH iwl-net 1/2] idpf: bump req minimum vectors and fail
+ gracefully if not available
+To: "Joshua Hay" <joshua.a.hay@intel.com>, intel-wired-lan@lists.osuosl.org
+In-Reply-To: <20261207194411.262917-2-joshua.a.hay@intel.com>
+References: <20261207194411.262917-1-joshua.a.hay@intel.com>
+ <20261207194411.262917-2-joshua.a.hay@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:40:29 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -129,90 +115,85 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-When an SDP (Software Definable Pin) is configured as a periodic output,
-the driver already sets PIN_DIR (output) and PIN_FUNC (routing the pin
-to the timer's AUX output) in GPIO_CTL, but leaves TRI_CTL cleared. Per
-the hardware definition, TRI_CTL (bit 5) is meaningful only for single
-ended GPIOs configured as output and driven high: 0b tristates the pin,
-1b drives it high.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] idpf: u16 underflow in idpf_intr_req() causes vector_stack OOB
+  reads
+--
 
-With TRI_CTL cleared, the pin is driven low but tristated instead of
-driven high, so the high level comes only from the pull-up and the
-rising edge is slow. A device that timestamps this signal sees the
-rising edge late. The measured delay was ~6 us, and it depends on the
-board and the load on the line. This adds an offset and jitter between
-the PHC and the device that consumes the signal. Examples are a second
-NIC using EXTTS, a DPLL input or a measurement instrument.
+commit 127d54b59f0de789e68db423f80d75666ca67451
+Author: Joshua Hay <joshua.a.hay@intel.com>
 
-The problem was found during development, while validating periodic
-output signal quality with an oscilloscope. It was not found by static
-analysis.
+idpf: bump req minimum vectors and fail gracefully if not available
 
-To reproduce, enable a 1 PPS periodic output on one of the SDPs, e.g.:
+This patch raises IDPF_MIN_Q_VEC from 1 to 2 to account for the reserved
+NOIRQ vector and propagates vector allocation failures in vport init and
+soft reset paths.
 
-  testptp -d /dev/ptpX -L <pin>,2
-  testptp -d /dev/ptpX -p 1000000000
+[ ... ]
 
-and probe the pin with an oscilloscope. The rising edge is delayed by
-~6 us.
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.h b/drivers/net/et=
+hernet/intel/idpf/idpf_txrx.h
+> index fe0c913f9bb95..ac243a62d8d84 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.h
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
+> @@ -58,7 +58,7 @@
+> =20
+>  /* Default vector sharing */
+>  #define IDPF_MBX_Q_VEC		1
+> -#define IDPF_MIN_Q_VEC		1
+> +#define IDPF_MIN_Q_VEC		2
+>  #define IDPF_MIN_RDMA_VEC	2
+>  /* Data vector for NOIRQ queues */
+>  #define IDPF_RESERVED_VECS			1
 
-Set TRI_CTL, the only missing bit, whenever the pin is configured as an
-output, so it is actively driven high. TRI_CTL has no effect while the
-pin is driven low, so it is safe to set it also when the periodic output
-is disabled. With this change the rising edge delay drops from ~6 us to
-~50 ns. This has no effect on pins that are not single ended SDPs, such
-as the differential 1PPS output.
+[Severity: High]
+Can raising IDPF_MIN_Q_VEC to 2 underflow adapter->num_avail_msix in
+idpf_intr_req() and cause out-of-bounds reads of stack->vec_idx[]?
 
-This change was tested on E835-CCQDA1 and E830-XXVDA2. It is firmware
-agnostic.
+In idpf_intr_req(), pci_alloc_irq_vectors() only requires
+min_lan_vecs + min_rdma_vecs, and the RDMA fallback only triggers when
+actual_vecs < total_vecs:
 
-Fixes: 172db5f91d5f ("ice: add support for auxiliary input/output pins")
-Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Signed-off-by: Maciek Machnikowski <maciej.machnikowski@intel.com>
----
-v2:
-- always set TRI_CTL, also when disabling the output (Vadim)
-- add tested hardware to the commit message
-v1: https://lore.kernel.org/intel-wired-lan/20261201080620.149128-1-maciej.machnikowski@intel.com/
+drivers/net/ethernet/intel/idpf/idpf_lib.c:idpf_intr_req() {
+	...
+	if (idpf_is_rdma_cap_ena(adapter)) {
+		if (actual_vecs < total_vecs) {
+			...
+			num_rdma_vecs =3D IDPF_MIN_RDMA_VEC;
+		}
+		...
+	}
 
- drivers/net/ethernet/intel/ice/ice_hw_autogen.h | 1 +
- drivers/net/ethernet/intel/ice/ice_ptp.c        | 3 ++-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+	num_lan_vecs =3D actual_vecs - num_rdma_vecs;
+	...
+	adapter->num_avail_msix =3D num_lan_vecs - min_lan_vecs;
+}
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_hw_autogen.h b/drivers/net/ethernet/intel/ice/ice_hw_autogen.h
-index 082ad33c53dc..1d538a04196c 100644
---- a/drivers/net/ethernet/intel/ice/ice_hw_autogen.h
-+++ b/drivers/net/ethernet/intel/ice/ice_hw_autogen.h
-@@ -154,6 +154,7 @@
- #define GLGEN_CLKSTAT_SRC			0x000B826C
- #define GLGEN_GPIO_CTL(_i)			(0x000880C8 + ((_i) * 4))
- #define GLGEN_GPIO_CTL_PIN_DIR_M		BIT(4)
-+#define GLGEN_GPIO_CTL_TRI_CTL_M		BIT(5)
- #define GLGEN_GPIO_CTL_PIN_FUNC_S		8
- #define GLGEN_GPIO_CTL_PIN_FUNC_M		ICE_M(0xF, 8)
- #define GLGEN_RSTAT				0x000B8188
-diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ethernet/intel/ice/ice_ptp.c
-index 30bc2d8aed9e..10ff28e0bf5a 100644
---- a/drivers/net/ethernet/intel/ice/ice_ptp.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
-@@ -1761,7 +1761,8 @@ static int ice_ptp_write_perout(struct ice_hw *hw, unsigned int chan,
- 	wr32(hw, GLTSYN_AUX_OUT(chan, tmr_idx), val);
- 
- 	/* 4. write GPIO CTL reg */
--	val = GLGEN_GPIO_CTL_PIN_DIR_M;
-+	/* TRI_CTL=1 drives SDPs high instead of tristating them */
-+	val = GLGEN_GPIO_CTL_PIN_DIR_M | GLGEN_GPIO_CTL_TRI_CTL_M;
- 	if (!!period)
- 		val |= FIELD_PREP(GLGEN_GPIO_CTL_PIN_FUNC_M,
- 				  8 + chan + (tmr_idx * 4));
--- 
-2.56.0
+With default_vports =3D 1, total_vecs =3D 6, and num_rdma_vecs =3D 4 (valid=
+ when
+IDPF_MIN_Q_VEC was 1), min_lan_vecs becomes 3 and min_vectors becomes 5.
+pci_alloc_irq_vectors() returns actual_vecs =3D=3D total_vecs, skipping the
+fallback and leaving num_lan_vecs =3D 2 < min_lan_vecs.
 
+The u16 subtraction underflows adapter->num_avail_msix, so
+idpf_init_vector_stack() sets stack->base and stack->top past stack->size.
+idpf_req_rel_vector_indexes() and idpf_vector_lifo_pop() (which checks
+stack->top =3D=3D stack->size) then read stack->vec_idx[] out of bounds.
+
+Should idpf_intr_req() also fall back to IDPF_MIN_RDMA_VEC whenever
+actual_vecs - num_rdma_vecs < min_lan_vecs, and should
+idpf_vector_lifo_pop() check stack->top >=3D stack->size?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207194411.2629=
+17-1-joshua.a.hay@intel.com?part=3D1
