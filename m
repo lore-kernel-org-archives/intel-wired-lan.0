@@ -2,141 +2,148 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D605606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 16:07:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6DC606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 16:07:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=qoGig7gA;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBG8HlfD
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FPuuoPri;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fhlw9rxg
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3296680F80;
-	Mon,  7 Dec 2026 16:07:08 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C8A35810BE;
+	Mon,  7 Dec 2026 16:07:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Wy6Mu3H1-ldv; Mon,  7 Dec 2026 16:07:06 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 30F1E80F55
+ id soqHP6eM_H60; Mon,  7 Dec 2026 16:07:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 4913180F97
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796659626;
-	b=IeewQMbfd7opx2QWmYbOTnBEcLZLJmEOfj1sUilgCVKaBnh/zmpbAkaBVbycyXaZpmIj
-	 OFkga6BiHII3BntFvZQnB1wRqLI1cmwwbQv1BnLjfyQQHkxjdvBgoxjR7hQ74T5XZs+cf
-	 R1mTaAWQRy9SMpjIPY7jokNaFr05sgR6dVVDu0HEvsJ7md75TJ++CMMkzDaPOZQr0G/9M
-	 D+8jN8eAPRpdqEYngkOVUpghP/uYLDtgbcTcePcnrl3rqAzS//0TgYkSrdlXMGd1aQuI9
-	 nAFHqb4YxFKKANdpkAqYzw0EWn2Ttxe5BVjIsHsKpZXYBj5xFssdmBc46EEEVg0pCfg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796659630;
+	b=qrbfLTNz7mYo1GHN14wcCJv0kIdVFKVxJKPQxv2WSm8iaeHXIcgJvP1QK17WeiCM6CPV
+	 KWDNFwkPJFsbu7qdDtKL8PRx3Peo2LpPmVAVXDITcDNt1dGiwyvwjiAmfC3Y1Nli3ZjJk
+	 ZoSioegpvbBOmesjNe3GOU54r6CwfbKpsKcknWi7a5Haf1WbdEf2uiom0tOruIw0F/YFv
+	 S7hHT8ApR69eKGyoonxwIIBD6ypGLagdpJjqYYu9iEGwIVlhO5yxBm7OgjJmRMUcKG0Ie
+	 Z57ot1KVjLIR7Z05zdqpla7qRqRoKHJX9PuRDWQGUa1QfvlRprC/wpg/AahIbbRBk4A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796659626;
+	c=relaxed/relaxed; t=1796659630;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Subject:From:To:Cc:Date:Message-ID:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=L/p+o3H7sv063pzpspRl8lAGqan637rVxxHIW2/M9fU=;
-	b=dG2TMaObtEhfqIVWvDqc0yh3/OOQmAflPQDCgbZ7ra19xXzGtlifHyP6TEN6s+rnbU6A
-	 BNCSvRKkJMp1BrLVxiCc+0vNVpTfG4hsAs8YGxk913/ehN6nWiKuAxduu844X4YIuYBye
-	 IQcIOjCrXoN/96bhcw0PuNtIVkOHxwQYpCl3dxIIsUBGsaBlnBe8rL1ILyLs17me5RF8e
-	 iby4yVpy4qclaqERO5qwD5tk/giQ8qfeEUYEQUVk0O8DPcfrKsmNiILK2tLFuB2ukxAP6
-	 4R7PBC4DETzn7yJTeFLBhJeajz5h3dxyYis81N9CIBvRENRmHnbOT1lVfJiETHADY0Q==
+	bh=XonP5oAPC9jZUDgJyyHWQXNC9JifAYSl8FGdvjnPhOI=;
+	b=juRgrYfllR0FY1uPqjOM7/EKhaQomxA9GvVpaJ+HzUm76JbNmC9RD6Nv+aJ2EcH3g9ha
+	 Vi9kPqmNHumXIyz9TICPYGBeiMeI9snZ8tXSoaDPHQAtsqsS2gBErhSDBGZun7mcrjgAp
+	 gBNAU6IP/X6FVNLoqiJ54ftCKs3o1lT1887kQGkGKfNEnqUcnJX4ruy0OJjPSMdPEPMKs
+	 57m72xdWVdZi/sNMMdSOn+rgB9BYJtslvAqxeIM86B6pGtq8mNHlTMBE/8pikMIocnzT/
+	 6HPlwGtB4EPkC/iIMzNmhaL/MLDoW2zraNqZsmusHW3kKROpRq75uoRYq70NCBk/RXA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796659626;
-	bh=L/p+o3H7sv063pzpspRl8lAGqan637rVxxHIW2/M9fU=;
-	h=Subject:From:To:Cc:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=qoGig7gAxnUZnTSvY+RhhLfsD/caCZz6YCyuSNWPKkZ60WmlxIIPhGtod3bjF1nsH
-	 ieqEFxuShNCruDyZkTevBvsgSLaWVKAz2itF0anyGn92EsaS3+eKKJ1bqhgEA0ihr2
-	 bLl1seQL+NLrWHJCLS8XDyz9M6dqxg719TrGPW9r+NdgdLKy7qKoA7hFgvVHGH3jSO
-	 qVGjY2kjp+1ARsD/0ZW6tF6RRfq/4yQMsLNmZeKkMoRpYrLrtmZhsctVEw0xRRuv7Z
-	 9AGqas3fE5aWrRMYOayzxJEkKoOMbHwZgBja5PlAjw8wv+nEk1VWvJ3yzqHN0/Txmz
-	 DcxdrLyNG9khQ==
+	s=default; t=1796659630;
+	bh=XonP5oAPC9jZUDgJyyHWQXNC9JifAYSl8FGdvjnPhOI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=FPuuoPriASYH3x41kc8dGzn+QpXbxKtHfm1akYwh9ub/+dpf83qV4AwuJWZrCksSD
+	 x3JaN5BjXpiRLBnIPKjA/4/WHgj7DTZmPw+QmJjHVySKpoHkoBvXKLa9ZmcGx3nLcx
+	 DWC3G1uH7f6sfkdOpeB8YAUlCSpLrLokef5w736D08356Fu5wBV3EFGeegs28mMy5Y
+	 n9h21+lhGTYZpaOAZwphpFYpCOL7U5tXE9picveIlicDR90Y7Pmr59I3/FIXD0VoeF
+	 WbQtfyo9i6Hk5hpY+ajSvRBbbm8XzuSukY5eY3MedoJWamYiq1pq0xp4jp1fLYCZny
+	 RGNt8mUOtEaEg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 30F1E80F55;
-	Mon,  7 Dec 2026 16:07:06 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id BF78C372
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 15:40:52 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4913180F97;
+	Mon,  7 Dec 2026 16:07:10 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id F34DCB6C
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 16:06:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id BD0FB400B5
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 15:40:52 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id F0F1940692
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 16:06:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QuZ9cb75wECd for <intel-wired-lan@lists.osuosl.org>;
- Mon,  7 Dec 2026 15:40:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2329640085
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::635"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id skqyppqLPn9U for <intel-wired-lan@lists.osuosl.org>;
+ Mon,  7 Dec 2026 16:06:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2F98C4068B
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::433"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::635; helo=mail-pl1-x635.google.com;
+ client-ip=2607:f8b0:4864:20::433; helo=mail-pf1-x433.google.com;
  envelope-from=alexguo1023@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=aBG8HlfD
-Received: from mail-pl1-x635.google.com (mail-pl1-x635.google.com
- [IPv6:2607:f8b0:4864:20::635])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2329640085
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 15:40:51 +0000 (UTC)
-Received: by mail-pl1-x635.google.com with SMTP id
- d9443c01a7336-2f0481b35c9so23855785ad.0
- for <intel-wired-lan@lists.osuosl.org>; Mon, 07 Dec 2026 07:40:51 -0800 (PST)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=Fhlw9rxg
+Received: from mail-pf1-x433.google.com (mail-pf1-x433.google.com
+ [IPv6:2607:f8b0:4864:20::433])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 2F98C4068B
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 16:06:53 +0000 (UTC)
+Received: by mail-pf1-x433.google.com with SMTP id
+ d2e1a72fcca58-8dfd285e3b9so1021797b3a.1
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 07 Dec 2026 08:06:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796658051; x=1797262851; darn=lists.osuosl.org;
- h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=L/p+o3H7sv063pzpspRl8lAGqan637rVxxHIW2/M9fU=;
- b=aBG8HlfDfkuDeGIsZkUJS/ds+PdhQ+WNwNV7DpEJits5ZhS9Cs4yZ2pJDdFRVAdaYA
- ypMa0cTCXNvvNeET1SvljMVD5+Qdm2hncmS9kvUBvqsUU6jQWdn44uCz3YwfWf1iz929
- TY+ING2r0PifZ9UZtHnUbHAH/+3kNAl/8BKjt+AEOFLT87KjVGUtUSJB/onoNdeyrabQ
- 9cbqNlaNtry1bwZ8Q+xihgNNVn6rJvb47h5lkCUgAzmN4M+CkXYoPJJcg8zVEybe+RUG
- TYbScRvfTpROUHe8G4FKC84brv6nHd4PNGDgKLw7JsAQ2612TudVjSDVjaRXYDmTW+vh
- X14w==
+ d=gmail.com; s=20260707; t=1796659613; x=1797264413; darn=lists.osuosl.org;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=XonP5oAPC9jZUDgJyyHWQXNC9JifAYSl8FGdvjnPhOI=;
+ b=Fhlw9rxgIncnm12Ry1r3d6zMEHX8MQ0wXL7nJcS59qMnWxbKbsAJ2PZO/+mWhQfLdV
+ 9rhh8fVYZ9ZgZmkO+BLk3vwtbSvUrycqMfHYS+dCwoy6gKjUjVZMbUIAhS0X4qys+YTc
+ CpNwt/tS0urQDNzDyNgqz0BKHNMoUJniEThcFejRIKUh8TBVdbixTE9JIrSsRe2WKywn
+ oeRQZ6WL21NIXG39iEcfAWmCoTKLfxXPL3RmV+UjfBv+Ub/lP38mZmlzjJBZ7xjiwqMu
+ EGuvezr6/BFQRoOAz7J+85vSvgOZ2J+86D7dvqdBJtwyUfdj02WmPVUGNn1cIcs01gHt
+ 0v8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796658051; x=1797262851;
- h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=L/p+o3H7sv063pzpspRl8lAGqan637rVxxHIW2/M9fU=;
- b=On0ZSwqXuxU+otiEo7XWvYjn+gnXJnP3lqyyQF6/OhdM8BWGg14BCTR6mw7GNOxHo8
- 2ILBIUnWbaeaPSufxAsjbPKCHr7mE7Gm1U/XuRW3scDbe+qqhmB3RXxIILkD9F3L3r0O
- X4uTiU8lnocHB1huzeE+Df0i8Shur/K0EGLpUVLO5dNaC62WU0Pv4RIV+3TJdzceqK4Y
- OXH9woy4kEhQiU5N+JYHYQ6kBZRc5/FFfG8OSSKWe1bbVgiPm13woSY4ELS6W1Rt/Kwg
- RKWv4Uibo+qV7yeaLFXKrsAqCNh5lncRwwJy3gsrJlfMmNyiSdKtl2T5GEYtMcU3mmDa
- 1EQA==
-X-Gm-Message-State: AB4q+uF985hKEFwCKgBTGJNMDlG9gB1wyoPtT6s5ki4ImbpBoWioiT7t
- 0AICi9zNBuoV7PUhvGQkcCLqvCCO4nIiF9asHrNR7NNLwKXEGi80kqAO4kqj6DnF
-X-Gm-Gg: AZFdTZew6mfgei4BM9H9WdZLw0iIBk4bKJ9rCwtUgzyar0AjUcqrpRKBscqJhfuEIjm
- WrY7slkhz07iyy4UKwueb9k49Z/ywcsRGV9tzmhbl5bMRPOzc/rgSTQtzs1L804Fu3Ft7RDLAuD
- lhCMMxpyDFQpUP/wmVLR5u8lzgutRxWsrf5B9xiNW+dQRpouCp0X+zbcxrz4dL6FidZeD8X5dDz
- C6kBLFzdKcsRTIKNXce5gjAjeq6V7SoCAuWiqTKVCndDIST9w+qpw1azTwnD/OGtxfmIJ158nBb
- krHie5nf4w4ZH+J71HHALtb28TWIMjB53ydg1MOaZ/Y04ounjqcS0sDw0sMeIbnWdn0EgwqAqjy
- Z+YCak/bHj8aWVyi3qrzae3U0eL1SEZ972yLw6bwV52GsKkG86h7tRnXVkVDSCLL0eO4le2jVcC
- gLUXrmRhU6zq5bgcS8qRtoduqk08anyaQFBDY3Kg+YcIcA7N5bgaAUpqRL8p5CETrR1XRZZqnPK
- DVj11PD4ZsHSbt3h/u4tkcD6r1B4kuDndlZfapjhMYKVkJBnozGPwzOZVsNJVJUegK9qMDvXWAF
- MbqHVv2yCx7iEAzVqm849BGst8EtUuPa1FH1NqZK
-X-Received: by 2002:a17:903:18a:b0:2f1:7196:7ef2 with SMTP id
- d9443c01a7336-2f1ba1a879dmr100630695ad.67.1796658050948; 
- Mon, 07 Dec 2026 07:40:50 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796659613; x=1797264413;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=XonP5oAPC9jZUDgJyyHWQXNC9JifAYSl8FGdvjnPhOI=;
+ b=L/MIi6oeKwQUvWvsuZm44hXVTH9giS4FLTwyrq9NtlLxw8SlUKTZnVd7DbTsd2660k
+ Ec546WlfChbRBcpE/zQLtlJcS7mwyWnV1WV2UVth0eeqpqmekglE3oKvoV72K978cPwn
+ 8x77AToJ6X882zDGQSIhlmhnQp1cghjdFmd9KA4RPJrcGKUhVt6JzdUu6GMbo9iIgVpw
+ iQvHbvtZ3aZHiizAZE/nEs/9n0KCPgTFRbjvuaaVAjatexLGvSC7PAc72Of0MH/aNXMl
+ 92LCP6YJMWA1uAxh9tHfm//Bosm5QUgNrjVIP8qH3nkZkuMHn1tC6lT+A7B+FIV9lREe
+ rxvQ==
+X-Gm-Message-State: APuU4Z+LfNR2abWjU/jFenN++DJpEW9lBcyhuH9GW3wwJjuvQUi0EkDG
+ MSuUnoEdG/loNNEbRDKQFDC+oYDrCgo5Rn1VFEcTLZaCu0SoOeky4L+/
+X-Gm-Gg: AZFdTZeXz9DFuLZYHZGbj0suZOSO1rqPMO6bVecBs6TSsM5IH64j4YSMlM7jc6gdtR4
+ +fguJ+jfYtA/5OxJ7sbf/ZO8UBTWXI2/UWQZtkre7dJ1fnExnsop53tQO9BWpzu/qINnF0Mw6QU
+ tjTxFtAr2FtcijYX5bu+XQQeajC3rtkdcoxoa5ozHEH4kS7EmxdiLTtUwygnRK5k8BgV7Pf1YF1
+ 9eKqfihObOVfI+1Rt1YYfQgOSKLpe4C1mjuKZArf2zLJi3fK60Pp/AS6VLvNVoTt69AAvDpaoE6
+ PS1iLFwNdhbBTclCmxKaDW1SSB4/IlyPFki9gMgNswY6sRLgpiVC3IHMy7yR17CTuzwhEyfvXhD
+ hcrkWlAjskUZYr167cs+njVhXWTIxtW9wyqFmP3Ooid3QB/mZUmZxC0ezBbhq/3X+CIpEHWLMtG
+ xb/cTay39DKvRuz5wIRDhITfCXrZa+3jhQNqRQJZX1vwUh3uIZPdlbmTxPeP0WF4r9sWBr+fGUS
+ ErsOg4ux52HxfG5omelXIUxQG4AF3FtQ2f7hhzz+sTT6RZ3Q3zJojPKeolOmffaD5p7veu8P9Og
+ Cv69zmbwWzmV7Sq2GcHYS5hppcmy0e1HL6//NGn8
+X-Received: by 2002:a05:6a00:3d42:b0:8e0:d02a:bba6 with SMTP id
+ d2e1a72fcca58-8e0d02abf8amr4706794b3a.41.1796659612667; 
+ Mon, 07 Dec 2026 08:06:52 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b78faa33sm52850985ad.13.2026.12.07.07.40.48
+ d2e1a72fcca58-8e0daf71c7asm2750176b3a.47.2026.12.07.08.06.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 07:40:50 -0800 (PST)
-Subject: [PATCH iwl-net] ice: map 200G PHY types to a media type
+ Mon, 07 Dec 2026 08:06:52 -0800 (PST)
 From: Alex Guo <alexguo1023@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+To: netdev@vger.kernel.org
+Cc: intel-wired-lan@lists.osuosl.org, alice.michael@intel.com,
  linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 15:40:44 +0000
-Message-ID: <179665804477.1184304.5098156870738807181@gmail.com>
-X-Mailman-Approved-At: Mon, 07 Dec 2026 16:07:04 +0000
+Subject: Re: [PATCH iwl-net] ice: map 200G PHY types to a media type
+Date: Mon, 07 Dec 2026 16:06:47 +0000
+Message-ID: <179665960713.1196348.3940485650575641005@gmail.com>
+In-Reply-To: <179665804477.1184304.5098156870738807181@gmail.com>
+References: <179665804477.1184304.5098156870738807181@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Mailman-Approved-At: Mon, 07 Dec 2026 16:07:09 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -147,75 +154,35 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-ice_get_media_type() translates the PHY type reported by firmware into
-pi->phy.media_type. Commit 24407a01e57c ("ice: Add 200G speed/phy type
-use") added the 200G phy_type_high bits (ICE_PHY_TYPE_HIGH_200G_*), but
-did not add them to the phy_type_high switch here, so every 200G PHY
-type falls through to ICE_MEDIA_UNKNOWN.
+Hi,
 
-On an E830 port with a 200G link, phy_type_low is 0 and phy_type_high
-holds one of the 200G bits, so the media type becomes unknown. As a
-result ice_get_link_ksettings() reports PORT_OTHER without a media link
-mode, and ice_set_link_ksettings() returns -EOPNOTSUPP while the link is
-up, so the speed and advertised modes cannot be changed.
+(Resending to the lists as plain text; my earlier reply was rejected
+by the lists for containing HTML. Sorry for the noise.)
 
-Map the 200G PHY types the same way as their 100G counterparts: CR4 as
-DA, KR4 as backplane, SR4/FR4/LR4/DR4 and AUI4 AOC/ACC as fiber, and
-AUI4 as DA or backplane depending on whether a cage is present. This is
-the same omission that commit 2a6d8f2de222 ("ice: fix 200G PHY types to
-link speed mapping") fixed for the link speed translation.
+Some missing information for reviewers:
 
-Fixes: 24407a01e57c ("ice: Add 200G speed/phy type use")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
-    
-    Similar fixes:
-    - 2a6d8f2de222 ("ice: fix 200G PHY types to link speed mapping"): the
-      same 200G types were missing from the link speed translation added by
-      the same commit.
-    - c1eb3b6b6868 ("ice: Report AOC PHY Types as Fiber"): AOC PHY types were
-      missing from this same switch and reported as unknown.
-    
- drivers/net/ethernet/intel/ice/ice_common.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+- How it was found: by an LLM-based static analysis tool that starts
+  from existing bug fixes and looks for other code with a similar bug
+  pattern. The report was then confirmed by reading the code:
+  ice_get_media_type() has no case for the ICE_PHY_TYPE_HIGH_200G_*
+  types, so they fall through to ICE_MEDIA_UNKNOWN.
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
-index 90e01eb49ea2..ce51f74f2535 100644
---- a/drivers/net/ethernet/intel/ice/ice_common.c
-+++ b/drivers/net/ethernet/intel/ice/ice_common.c
-@@ -605,14 +605,23 @@ static enum ice_media_type ice_get_media_type(struct ice_port_info *pi)
- 		switch (hw_link_info->phy_type_high) {
- 		case ICE_PHY_TYPE_HIGH_100G_AUI2:
- 		case ICE_PHY_TYPE_HIGH_100G_CAUI2:
-+		case ICE_PHY_TYPE_HIGH_200G_AUI4:
- 			if (ice_is_media_cage_present(pi))
- 				return ICE_MEDIA_DA;
- 			fallthrough;
- 		case ICE_PHY_TYPE_HIGH_100GBASE_KR2_PAM4:
-+		case ICE_PHY_TYPE_HIGH_200G_KR4_PAM4:
- 			return ICE_MEDIA_BACKPLANE;
- 		case ICE_PHY_TYPE_HIGH_100G_CAUI2_AOC_ACC:
- 		case ICE_PHY_TYPE_HIGH_100G_AUI2_AOC_ACC:
-+		case ICE_PHY_TYPE_HIGH_200G_SR4:
-+		case ICE_PHY_TYPE_HIGH_200G_FR4:
-+		case ICE_PHY_TYPE_HIGH_200G_LR4:
-+		case ICE_PHY_TYPE_HIGH_200G_DR4:
-+		case ICE_PHY_TYPE_HIGH_200G_AUI4_AOC_ACC:
- 			return ICE_MEDIA_FIBER;
-+		case ICE_PHY_TYPE_HIGH_200G_CR4_PAM4:
-+			return ICE_MEDIA_DA;
- 		}
- 	}
- 	return ICE_MEDIA_UNKNOWN;
--- 
-2.43.0
+- Whether it was triggered: no, it has not been reproduced at runtime.
+  The report is based on code inspection only. The media type chosen
+  for each 200G PHY type follows the matching 100G type, so please
+  check that it is right for E830.
 
+- Testing: compile-tested only (x86_64 allmodconfig). It was not tested
+  on E830 hardware.
+
+Also adding Alice Michael, the author of the commit in the Fixes tag.
+
+Thanks,
+Alex
