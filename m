@@ -1,121 +1,246 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D7A606A31C
-	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 21:53:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B8D606A32F
+	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 23:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=r0DAZ8uo;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CKhTStqF
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=DR/aZ8F/;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bfQWWjOZ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id AB728405D1;
-	Mon,  7 Dec 2026 21:53:01 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A5D176066B;
+	Mon,  7 Dec 2026 23:28:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9twQ3gYbxPSR; Mon,  7 Dec 2026 21:53:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6F34D405D6
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796680380;
-	b=Yl5XWuFK56etZPOcAm/6FL21kC+HYl7GmI97oDDcMiizlH6/bUw5uSS9dnTCmONygNva
-	 2QzDQJVlNzg1EdyDvDG6rNuCSVdaeg0CBRxX+MEQ01LDgaxpir6gc7hhI+jkGIqnhs23O
-	 07hyzb+RuhQg2ESyA2PlAH5kjyhqhRJPN4vXjtWo4WnLKwCrsTqBSvDEk5fTQ1DuFnuSp
-	 DBNM0bmjR3Ob6fShEWHk6dpU65h6Ln6bZIKQrLrvgVpAwGVB44zWfM7P5ttCA1q2D+izb
-	 8fgtLp5Oc6bdeDq1Ya+FuC9MEyhARiMcMiobYEIKgXqUW/cDKLoFBCTs6LgJvcoOoqA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JmMYBe1cgAdX; Mon,  7 Dec 2026 23:28:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5918D6071B
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796686102;
+	b=aQvZ7T0onHjVN0wavt+5UKueR3O150YvVYL/1UGed+0w264SEVCD68yW1fVbQE2G4EIC
+	 H9MDbBEVnYBXacbghT4y/tUnOLfMjwkEum4jitQiLHtdmoze+jMHbinX2M/f2hOiG1z9Y
+	 QumDb8Wp+AXmaGq7c+H37RPB3e8jeWRHypigiT4QyAr5vEghy8HfnkRfRw3B+UBBsFYMg
+	 73LaElQfzRUfGueBdZMyH9wi+zbzYGUpafu5yG/WGwScR5jI2RdKVTj9J9AxMMUESiJKe
+	 BI6fpweYYNUn+JkW1KklPx3enCgb2TPH8AQLL1t8k96h3L0TxznFGsFbt84FIpn4bIg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796680380;
+	c=relaxed/relaxed; t=1796686102;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:X-Mizu-Trace-ID:
-	 X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=2RsOnqnv2DqfrJRTdNNFA9+UTTHq99xHScZpMvXOr+A=;
-	b=UhGFL09ggjS2EUzRAQ7JF85viiHQaVz0zhYcHIShIOHkEqI0xLPmH6Kzs0eoSJwutdu1
-	 Xx8vcuyE4umRyU7X+nvLi56nraTftD3AVM3A70yWSoiA+sqb2ed6ng2aHM+xhvxDwax1S
-	 NtU0rZqPvIqZx9C2nR/LVGUGiVy3jU++fx7+b0d6W/taZ02+tFeJC/TNufePaUCjbL4ex
-	 VdbnyubjxeCtw1o3+qbm2fCz1gj2DKFJ6s0be3beWdOcnWodictVcEyo/HzDabzsNoZaG
-	 w4PGKUqPNPCrbzKJt3jIQFX4hxO82Y60au5nlyAMkHhKWSLcTpP506zYj0ItjgClImA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CKhTStqF;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
+	 Message-ID:Date:User-Agent:Subject:To:CC:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=0CfFecgsaTST59WxSR9bGnD8BEI1GCQ0RM2zCGUBCHU=;
+	b=Oy+ews1zUmuDLhxnITdcj18dahpnrbbVCkMuwK0shhPx1qiFpnxTqXLI9FuYO/1CvtxI
+	 ZIEMNZoZQfy0w6sAUrgXNJDxYpwcYx4mji5qXDx9XqC2qZ5kRG6Nzc4c3EsSW4SN3ifiA
+	 I5D9QmedKMay7xFeMD1CCGZ8acyv1qZND1JASJw8KJFT1WpznxTqX8+AoFRpnwusouOlD
+	 jp+CPLJ+sLA2MqVgZAZIQ9B65kFzpcWrAG+TWfGOxtuQoUNZXbtM3Ok1SiAYXpYNfSkXp
+	 0zC+hxBuhD2GzHm4hzqg1uKXszAkJ9GicLNKLkoWC2ehp0I90Rm05c9lnv38dtNlpEQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796680380;
-	bh=2RsOnqnv2DqfrJRTdNNFA9+UTTHq99xHScZpMvXOr+A=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	s=default; t=1796686102;
+	bh=0CfFecgsaTST59WxSR9bGnD8BEI1GCQ0RM2zCGUBCHU=;
+	h=Date:Subject:To:CC:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=r0DAZ8uoDoLqBjDzHDGksXGF93lnHUyagmD4xT5XIqT214bCDpzXoyXM1jKE9mTpw
-	 VResrDi5NmeSldxFB947vCd60F5QkvswI5WFdQ0qqMsTDaXn5Yy8ljsWWOjaoTqIIM
-	 pJvj6r3ax1kNr/aqU5uomlgjp3fwFJFnB5YbB06WnJO0mjBTObhmIlbPDsAf/j09ge
-	 Wco/ilXCT1f5ZBPC0ukec2UNWx8VyJMnk1DW02Jy21psVePIpRfVjV60H0BWYFKqMQ
-	 VO3u6XOM1j2JQB6Z2awgSYcA5rcNgd6vSbgEg7t9Je3KuOhA2it7XGahYcICTc/4J6
-	 qFrdRNyHafwFw==
+	b=DR/aZ8F/spZRM3d+9wizRh0Wis0q12jI07jK1c1ZZsub4og3gvTmYJ/YYZX4vc9fc
+	 oq8OhunUJE9Rm3en5qJhfvlOg+X1Ir0aRmdCaeCh86Bwc+1uu+GeWtzfeCXj+4V+Wd
+	 NsdhqqGLfa5yRpO9NTmjATlgfegPkwjnpyO2+25IxQ0QjslARNGKbIB2xSGaZ/NkKU
+	 2AfF6vGaoCD6jVUIs9VvBhMYoMTiV/uG3FhLcbDOiV3smTxISPJdrkk3KECzRv2Tjc
+	 a9U2U6AebtIvjboTO+9PkEAf6wdu8vzpDj9cKjWjULXc0HTXXnjmyLZKWCMZ0VrOoe
+	 esPYrkknXrsKg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6F34D405D6;
-	Mon,  7 Dec 2026 21:53:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5918D6071B;
+	Mon,  7 Dec 2026 23:28:22 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id C3E582FF
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 21:52:58 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id DE83B36A
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 23:28:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id A9F58405D6
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 21:52:58 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id C41D3405E5
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 23:28:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bhUrbfpHeOdr for <intel-wired-lan@lists.osuosl.org>;
- Mon,  7 Dec 2026 21:52:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org ECCA0405D1
+ id mSS-N5MnY8Kc for <intel-wired-lan@lists.osuosl.org>;
+ Mon,  7 Dec 2026 23:28:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 503BF405CC
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=198.175.65.19
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.19;
+ helo=mgamail.intel.com; envelope-from=anthony.l.nguyen@intel.com;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2001:41d0:203:375::2a"
-X-Greylist: delayed 63 seconds by postgrey-1.37 at util1.osuosl.org;
- Mon, 07 Dec 2026 21:52:55 UTC
+ dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256
- header.s=key1 header.b=CKhTStqF
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:41d0:203:375::2a; helo=mta1.migadu.com;
- envelope-from=vadim.fedorenko@linux.dev; receiver=<UNKNOWN> 
-Received: from mta1.migadu.com (out-42.mta1.migadu.com
- [IPv6:2001:41d0:203:375::2a])
- by smtp4.osuosl.org (Postfix) with ESMTPS id ECCA0405D1
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 21:52:55 +0000 (UTC)
-X-Envelope-To: intel-wired-lan@lists.osuosl.org
-DKIM-Signature: a=rsa-sha256; bh=0Vw141tKgXgc/XuZaQvxXSxHD26CXMAfXwGVH8YwAno=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796680372; v=1; x=1797285172;
- b=CKhTStqFufhZafIzt9qrHHq9RBYCG7d4SSgw1TjYS8wmEbAoZ3dZbRaY0/TrIVhHKUe1fhx9
- ROesD5n99imUEk8dfD6KGqbLo8tZhR0SAKAKGw7mvkg5eG3ynS9kidPFcToYGwJNPSXYlAC3pFb
- jv3yA2sSzNeHRG/5E8dxgYPQ=
-X-Envelope-To: intel-wired-lan@lists.osuosl.org
-Received: by smtp.migadu.com with ESMTPS id 8676a90dd030eadf;
- Mon, 07 Dec 2026 21:51:48 +0000
-X-Mizu-Trace-ID: 8676a90dd030eadf
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2a5d4b10-0b6d-46d5-8023-cd6321359d37@linux.dev>
-Date: Mon, 7 Dec 2026 21:51:46 +0000
+ dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
+ header.a=rsa-sha256 header.s=Intel header.b=bfQWWjOZ
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 503BF405CC
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 23:28:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796686100; x=1828222100;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=0CfFecgsaTST59WxSR9bGnD8BEI1GCQ0RM2zCGUBCHU=;
+ b=bfQWWjOZsTtFQSk9qYRyfjJD4LpDBJ5gsqkslhysXP9be/vRxjzI1sYo
+ HarN7xCHjRYFsahne0pfIM0ob0ZlRa0BN0UB5ZHXTKXs1s8tSdbMuSUBK
+ 9HOqUm/EUB4VNgulqnMFXyg4efRXpXLtMblVI3QyULBLbi7sMoKXUD0zF
+ 7vZpbRg11Nv8O59bKk17NtATeGN05szdt48XGW3yFd+eFQ99tv6UZcUuD
+ GaqFlbzZ0qkIJsBYOq/fzcP4OulImkXO74hbEIAGYIV+n35XVyICBCpPw
+ ClSiZlUXN5ZqtAOkjZui+3VvGGYEHBuSwPKXbl0GCIxQsAthXuWjQAHTx g==;
+X-CSE-ConnectionGUID: Ed5O4mSMSWu/H0byiLAylg==
+X-CSE-MsgGUID: XAa7/TfhRG+/HIh5QiSvjA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5692724"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5692724"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 15:28:18 -0800
+X-CSE-ConnectionGUID: /ppbJrSRTreFnbVN2L7mCg==
+X-CSE-MsgGUID: lmi+mFJvQTiNDzalKhjhkw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14701922"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 15:28:17 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 15:28:16 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 15:28:16 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.2) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 15:28:16 -0800
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SN7PR11MB7707.namprd11.prod.outlook.com (2603:10b6:806:322::17)
+ by SJ2PR11MB7546.namprd11.prod.outlook.com (2603:10b6:a03:4cc::8)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 23:28:13 +0000
+Received: from SN7PR11MB7707.namprd11.prod.outlook.com
+ ([fe80::4f8d:df4d:ca31:37f2]) by SN7PR11MB7707.namprd11.prod.outlook.com
+ ([fe80::4f8d:df4d:ca31:37f2%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 23:28:13 +0000
+Message-ID: <d932b89f-9370-4a04-a9ca-95440a6baad6@intel.com>
+Date: Mon, 7 Dec 2026 15:28:09 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] igb: leave room for the Rx timestamp header in 2 KiB
+ build_skb buffers
+To: <willemb@google.com>, Tjerk Kusters via B4 Relay
+ <devnull+tkusters.aweta.nl@kernel.org>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Alexei
+ Starovoitov" <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ "Jesper Dangaard Brouer" <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Sven
+ Auhagen <sven.auhagen@voleatech.de>
+CC: <intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>,
+ <bpf@vger.kernel.org>, <stable@vger.kernel.org>, Tjerk Kusters
+ <tkusters@aweta.nl>
+References: <20261127-igb-skb-pad-v1-1-7e069eaf16d7@aweta.nl>
+ <willemb.100da25edad7b@google.com>
+Content-Language: en-US
+From: Tony Nguyen <anthony.l.nguyen@intel.com>
+In-Reply-To: <willemb.100da25edad7b@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MW4PR03CA0008.namprd03.prod.outlook.com
+ (2603:10b6:303:8f::13) To SN7PR11MB7707.namprd11.prod.outlook.com
+ (2603:10b6:806:322::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net v2] ice: fix slow signal rise on SDPs
-To: Maciek Machnikowski <maciej.machnikowski@intel.com>,
- intel-wired-lan@lists.osuosl.org
-Cc: maciek@machnikowski.net, netdev@vger.kernel.org,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>
-References: <20261207200637.151741-1-maciej.machnikowski@intel.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261207200637.151741-1-maciej.machnikowski@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR11MB7707:EE_|SJ2PR11MB7546:EE_
+X-MS-Office365-Filtering-Correlation-Id: df31c2bc-fe1d-4eea-247d-08df54b9c2f6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|366016|7416014|23010399003|376014|22082099003|18002099003|921020|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261022113327099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|4143699003|5023799004|11063799006|6133799003|13003099007;
+X-Microsoft-Antispam-Message-Info: 3MfilhCwWe+P6cF0mFBX1t90Aa8Tz6eztewYobWfQ+9Ukj0/gSrHkZpmc3Zz4JYrI/4NMjd+DBI2XGrbpXIQGn20fXUce3jParGE1EfJgXfuwwuiIoUpfeh7pdb6b2Rw1YsOqm8zwQqUil2qPAbxz1GR0IawJIhSaKe/kvK2NTVN6V5LOpPPGeRW7ROy/Y/FJQjMv9jH9JGhgLLeXmY8DUZviWpuvrCKsVugSrKfx3Xp7GEsD46KA5yEtWTD2enBNogzy6vnt7r3IEndCW+4jv51CiwMXTFRkDJwJM+ft7EHW6lGEZmgZRrOgLtdMpmwhYSpE5yY2FpyeXybosBWyLDtG9qsQDrVXSKbP5j/8Y9nM9rENkqJz8EQ8dzIK8q5kDnFMlnjmmxKSLrN608I8hm1INyuMFrZoeKch/mEY8ae/VZ+VDAkDruSQsHcI/eYablQ/FMv4gJldroUJHPDG+Vs/dWHrvnb6KxFEua85ngvYmUDoafig2tPchH4KtqQe6W8/cKSEtm/Y4qSbbfgJ/ocAhUUZoLROWhjPNfc8ZRKmPgiDa8ko0svSvvtEyeIbFwfczeekVZ1xfBIl/2yGpwmeXE2p/qjQ2C3Ue+9SAxzhUwNlBrtGtahFX7a+mgjCoXRA15DJxgLtTKS+rp9ng==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SN7PR11MB7707.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(7416014)(23010399003)(376014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(4143699003)(5023799004)(11063799006)(6133799003)(13003099007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RXRqYzZCZjBNRlhiT2g1ZHZ2VWdKOG4zUjFGK3MwVU9HelQxc0s0d01hSDhI?=
+ =?utf-8?B?Z21CVXEyNlBSOXRhaEJtMmNpbWtIQUF0cElXT1pkdUdtMzBnNllSOGV1em5P?=
+ =?utf-8?B?bFo2U3JobTBJZTN3UVBKVS9iV1dnUStMV0VFTDYyYTlHR21yZ0paU3BHMWx1?=
+ =?utf-8?B?USs2WFNLOXZhSlY2T29paUJHb2tqenlNYjBkWm5Pd2NuRlhPOGg3OUVQZElm?=
+ =?utf-8?B?NmI4V0gxb2VnSXZKZkVQU3BpMzV3eEdqaXc3aDFWSENvVHExRDlNZzhEbWM4?=
+ =?utf-8?B?Qk9haUlFOVc4Yk1sS3hQSHU0aDcvNk5FVzZkcG5RVXFjb2ZFQzNvcStCTnhE?=
+ =?utf-8?B?T3J6dXZaT0dORFQrZHZjenhOc2JoeVZEaEx5ZTRiNE9CR2FsKytqVy9xWWln?=
+ =?utf-8?B?WWRQWU00UUFuNDRrcjhCb3ZiMTBCVDJtV2NUcksyM0s1MTFGK2lzcXp4SDU3?=
+ =?utf-8?B?VnJ2cDF6UHZkSll6blYwdWxEWGN1SS96dG5vNUdwdmJwN29qZVd0Y29wcTQ4?=
+ =?utf-8?B?REtldmFKa0k4ODgwVGFBUTN3WHg0Vk55dk44ZVAxRzZjYUtML2lmRnVyVGww?=
+ =?utf-8?B?eFg1V0VicysxY3MyUFlwdzlKL014NGZoU21VTWdHWWJiU0JoejJOeWxHY3p1?=
+ =?utf-8?B?N09BdlVaQmVMRG0xN3REdGpTZEtLdXpzcmFNOVp4UlBtNngzWnFlcGY5MEtX?=
+ =?utf-8?B?djdLM01lbnNCZTVtb2s4SnQ2K3Z1NnNWbFJKaHUrWEN4RmNJNWh5bTlIQWVB?=
+ =?utf-8?B?UFp3QSs0U28zSENKRVN4bERaZ0dpcVNDb3MzU0lhVWh4N0ZkMUVQeGhXOWxl?=
+ =?utf-8?B?eWJpdzVBRDlKL1VQSWxzdkhqTldkOUVRc0NITEo1R2RhelpGLzFMWFZKR1BQ?=
+ =?utf-8?B?UjVicnFPaTZTenNzL3lYNGdGcWsvc0g0TkkvNGQ3Z0RZOGtFeGJXcjAyUjRr?=
+ =?utf-8?B?Q3p3SElsa1EvR3hZUHNlMElnV0Frb3dqeU5ST1pkYlhTS0VIa1ozdGdqVHor?=
+ =?utf-8?B?TTcvbEtoakUxQ1RWb00vYXRxVWNlSnd6YzAvU2RYTm1mbW01ZGhDaVBjNU8v?=
+ =?utf-8?B?UUlPOER1eG1ZdWE3KzZSamkxSmVJRGJRZzIxSWdtZzhiWUplWkpJWGhGU1c5?=
+ =?utf-8?B?cUc0V0ZmakZ3aGxwdzFqMWdIZHV6YURyUTBrVllwRVNqQitMaVN6NzhVdzRi?=
+ =?utf-8?B?cGEzRmNaemhoVmZoa3RqR1Q0eW83N3NDNUU3MnQyTVgyYWRtdkdwTk0rTHE4?=
+ =?utf-8?B?eVpMdHA0OElXdzZaRGNYakVxL0tCZjAzT0VVcW1NY0hHMnRTNUNwM3c3bE9u?=
+ =?utf-8?B?cnJnSVNHRUJZT1JGRVk3Snp5NFViVjZmSGFaYzNhaVBVUzFrMlVnQUxUdHhJ?=
+ =?utf-8?B?bnNJQUxrSjZ6SXF4LzRIb2ZoZFUzTlpYbC9uTmNWTm5OSHZtRmhPZzZPYkxl?=
+ =?utf-8?B?bGJOU2JqaGl4dEh0UU1WWis5Z3EzSm1iaTZJMEZYbG5yNFpucmpKb2hhUmp5?=
+ =?utf-8?B?N1pRaWg2Vy9RZkxpbkUyeGdPTUdyTlJHbkRST0tHY053YTFjVGFqOXhIMGhz?=
+ =?utf-8?B?YXFEMEp0Sm5kbGdLZ0xtMHlVK0dxMWtZdS92cVNrNDloOTY0b3AvT2MyQ3hK?=
+ =?utf-8?B?a0lqd3ZxYmRIdDJqbmpEMWNWY29jdkV0YXhxR01DZlRiTUhmQXE4TW1hL0Fs?=
+ =?utf-8?B?bThpVC82SzI3UXVnbUhWazRVallJVWNSaVNJNEJFazZOZWtPMmZlU3dCVjdw?=
+ =?utf-8?B?Qk41bHJ4L0JpajFTT3VuSmt1R3ptRjFhS3FNMUxDU0VxaElRZjZhcnRVbURo?=
+ =?utf-8?B?YitIY3Y4aCtLZERuVER3djc2UmY4V3VvdkROeElxUkVSdnpSTjliRkc3cksw?=
+ =?utf-8?B?MjMyUjdNZXRJczJibnhsNXlWLzVlbTZ1ZW5tcCtuZk9YRGJldXNjRzVnU2hN?=
+ =?utf-8?B?SEdHNzZJaGtZWlh0N2NLUWluWUFiVm1DR1drMmdTcVZPVG5wczREcmtPZlBE?=
+ =?utf-8?B?UmZLTFRFckJJdFlOb3VYaHN3bmdHaW40M3dXNDBDeUdXVUpmdEtzaXlHR3Bv?=
+ =?utf-8?B?Mkt2Tzl6NzcvUHRsdldsbUhEUTNsWk5tZHBPUkJaM0hIRWtKSStWR1cwbkUv?=
+ =?utf-8?B?TU1vUG1zdEZXK2M2WXJYYkRrT1hvOGxENlROR1paYmxDYllwc2theHBxYTBX?=
+ =?utf-8?B?MTBBV0cxSGtzM2hKQ2I0S1MrdCtmalVuQ3B3cWVGSEU1SGpqSlF6cEFMczlG?=
+ =?utf-8?B?RWU1azBhcE9jMDBBaVpuTDY3UkZLS0Q3YzJHaTN1TURqNkYxZmFKNy9SbklK?=
+ =?utf-8?B?cEsvYzBTUHdVZzlaVURnaGdQNWRlWVh5dW5rcjRodVV4bWg5Y09qMGQ1SlN4?=
+ =?utf-8?Q?p5fZU0jRggKz4n0c=3D?=
+X-Exchange-RoutingPolicyChecked: Sz7F9RJghm45oRkRL6+VT3zEESttgsX0RvZOjcToDB9rc9id1YKvXyMQ0DET5v6MUB6P3opaZmc4FalRsz8qh3cGr8weI7ud+4OX6aivYLQX5+nU7sWerkSPlJLISBCv4aJlslKrCPmO1nQmohOHXQX3Cqz3g92T3D66blDS9wfmQXgnAGBzGnYrKe9yMcmTebWly8M1Ilalu8yXqy/FeTuSm07EU8fkebYJOwUz463q8CnV+pcnHBMnk4OwKMd2FCaWovt8Z5gWklSzaSm+F6Nbv2eVkAuFq9PF1lXqxk+cFQRqOnYTNzw4GH1oRU0uLPFGXh/yoMa5kQRYMhkoHw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: df31c2bc-fe1d-4eea-247d-08df54b9c2f6
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR11MB7707.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 23:28:12.8849 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: W0xbGN20kkgg4CB5pUHnTtMrHSjub9ZNlgmNl2Z7O1/hOTo4UdMNoHOWAaky1HWoskZM9QpS2D6QtthvfZdH4Q30NgC85IMAVnWRI2Ef6ds=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR11MB7546
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -126,94 +251,187 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 07/12/2026 20:06, Maciek Machnikowski wrote:
-> When an SDP (Software Definable Pin) is configured as a periodic output,
-> the driver already sets PIN_DIR (output) and PIN_FUNC (routing the pin
-> to the timer's AUX output) in GPIO_CTL, but leaves TRI_CTL cleared. Per
-> the hardware definition, TRI_CTL (bit 5) is meaningful only for single
-> ended GPIOs configured as output and driven high: 0b tristates the pin,
-> 1b drives it high.
-> 
-> With TRI_CTL cleared, the pin is driven low but tristated instead of
-> driven high, so the high level comes only from the pull-up and the
-> rising edge is slow. A device that timestamps this signal sees the
-> rising edge late. The measured delay was ~6 us, and it depends on the
-> board and the load on the line. This adds an offset and jitter between
-> the PHC and the device that consumes the signal. Examples are a second
-> NIC using EXTTS, a DPLL input or a measurement instrument.
-> 
-> The problem was found during development, while validating periodic
-> output signal quality with an oscilloscope. It was not found by static
-> analysis.
-> 
-> To reproduce, enable a 1 PPS periodic output on one of the SDPs, e.g.:
-> 
->    testptp -d /dev/ptpX -L <pin>,2
->    testptp -d /dev/ptpX -p 1000000000
-> 
-> and probe the pin with an oscilloscope. The rising edge is delayed by
-> ~6 us.
-> 
-> Set TRI_CTL, the only missing bit, whenever the pin is configured as an
-> output, so it is actively driven high. TRI_CTL has no effect while the
-> pin is driven low, so it is safe to set it also when the periodic output
-> is disabled. With this change the rising edge delay drops from ~6 us to
-> ~50 ns. This has no effect on pins that are not single ended SDPs, such
-> as the differential 1PPS output.
-> 
-> This change was tested on E835-CCQDA1 and E830-XXVDA2. It is firmware
-> agnostic.
-> 
-> Fixes: 172db5f91d5f ("ice: add support for auxiliary input/output pins")
-> Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-> Signed-off-by: Maciek Machnikowski <maciej.machnikowski@intel.com>
-> ---
-> v2:
-> - always set TRI_CTL, also when disabling the output (Vadim)
-> - add tested hardware to the commit message
-> v1: https://lore.kernel.org/intel-wired-lan/20261201080620.149128-1-maciej.machnikowski@intel.com/
-> 
->   drivers/net/ethernet/intel/ice/ice_hw_autogen.h | 1 +
->   drivers/net/ethernet/intel/ice/ice_ptp.c        | 3 ++-
->   2 files changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_hw_autogen.h b/drivers/net/ethernet/intel/ice/ice_hw_autogen.h
-> index 082ad33c53dc..1d538a04196c 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_hw_autogen.h
-> +++ b/drivers/net/ethernet/intel/ice/ice_hw_autogen.h
-> @@ -154,6 +154,7 @@
->   #define GLGEN_CLKSTAT_SRC			0x000B826C
->   #define GLGEN_GPIO_CTL(_i)			(0x000880C8 + ((_i) * 4))
->   #define GLGEN_GPIO_CTL_PIN_DIR_M		BIT(4)
-> +#define GLGEN_GPIO_CTL_TRI_CTL_M		BIT(5)
->   #define GLGEN_GPIO_CTL_PIN_FUNC_S		8
->   #define GLGEN_GPIO_CTL_PIN_FUNC_M		ICE_M(0xF, 8)
->   #define GLGEN_RSTAT				0x000B8188
-> diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ethernet/intel/ice/ice_ptp.c
-> index 30bc2d8aed9e..10ff28e0bf5a 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_ptp.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
-> @@ -1761,7 +1761,8 @@ static int ice_ptp_write_perout(struct ice_hw *hw, unsigned int chan,
->   	wr32(hw, GLTSYN_AUX_OUT(chan, tmr_idx), val);
->   
->   	/* 4. write GPIO CTL reg */
-> -	val = GLGEN_GPIO_CTL_PIN_DIR_M;
-> +	/* TRI_CTL=1 drives SDPs high instead of tristating them */
-> +	val = GLGEN_GPIO_CTL_PIN_DIR_M | GLGEN_GPIO_CTL_TRI_CTL_M;
->   	if (!!period)
->   		val |= FIELD_PREP(GLGEN_GPIO_CTL_PIN_FUNC_M,
->   				  8 + chan + (tmr_idx * 4));
 
-Tested this patch on E835-CCQDA1 with Tektronix scope, can confirm that
-rising edge now within 50ns, while without patch it was 5-6us.
 
-Tested-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+On 12/5/2026 6:22 PM, willemb@google.com wrote:
+> Tjerk Kusters via B4 Relay wrote:
+>> From: Tjerk Kusters <tkusters@aweta.nl>
+> 
+>> On 2 KiB build_skb Rx rings (PAGE_SIZE < 8192, legacy-rx off),
+>> igb_skb_pad() places the DMA start so that exactly
+>> IGB_MAX_FRAME_BUILD_SKB bytes (1536 on x86_64) are left before
+>> skb_shared_info, and RLPML, or the PF pool limit in VMOLR when VFs are
+>> allocated, is set to the same value. With Rx timestamping on, 82580 and
+>> later MACs write a 16-byte timestamp header in front of the frame, so a
+>> frame of more than 1520 bytes (without FCS) runs into skb_shared_info.
+>> napi_build_skb() then zeroes the start of skb_shared_info, which holds
+>> the last bytes of the frame, and __skb_put() moves skb->tail past
+>> skb->end.
+> 
+>> The MAC has checked the TCP or UDP checksum before that, so the payload
+>> is delivered with its last bytes zeroed and without an error. Any
+>> sender on the link can trigger this with frames of 1525 to 1536 bytes on
+>> the wire, for example double-tagged frames or a peer with a larger MTU.
+>> Any Rx timestamp filter is enough, as these MACs then timestamp all
+>> packets. With XDP_TX, or XDP_REDIRECT to a device or CPU map,
+>> xdp_update_frame_from_buff() hits the "missing reserved tailroom" WARN
+>> for each such frame and drops it.
+> 
+>> Before commit 9cbc948b5a20 ("igb: add XDP support"),
+>> IGB_MAX_FRAME_BUILD_SKB left room for the header. That commit fixed the
+>> frame size at 1536 bytes and gave the rest of the 2 KiB buffer to the
+>> headroom. Reserve the header again in igb_skb_pad(). IGB_SKB_PAD is the
+>> same for all build_skb rings, so the headroom goes from 192 to 176 bytes
+>> on x86_64 for 2 KiB and for 3 KiB rings, and XDP programs have 16 bytes
+>> less for bpf_xdp_adjust_head() and metadata. It was already below
+>> XDP_PACKET_HEADROOM. The frame limit, the buffer size selection and the
+>> MTU range for XDP do not change. IGB_2K_TOO_SMALL_WITH_PADDING already
+>> counts the header, so the headroom stays at least NET_SKB_PAD.
+> 
+>> That commit also took the header out of igb_rx_bufsz(), which is the
+>> length of the DMA sync when a buffer goes to the hardware. Add
+>> igb_rx_dma_len() for the two syncs. igb_rx_bufsz() itself stays as it
+>> is, because it is also the frame size limit for XDP.
+> 
+>> Tested on an I350 with kernel 7.3.1 (igb in net is the same apart from
+>> the treewide kmalloc_obj conversions) at MTU 1500, with the Rx timestamp
+>> filter set to ALL. A peer sent UDP datagrams of 0xff bytes in frames of
+>> 1521 to 1532 bytes (without FCS). Before this patch they were delivered
+>> with their last 1 to 12 bytes zeroed, starting 1520 bytes into the
+>> frame, and pings with a 0xff pattern of those sizes failed. With this
+>> patch all of them arrive intact, also with an XDP program attached.
+>> Frames of 1533 bytes and more are dropped by the MAC, as before. With
+>> the timestamp filter off, and at MTU 3000 (3 KiB rings), nothing
+>> changes. Frames that a VF sends to the PF, of up to 1536 bytes, arrive
+>> intact with and without this patch; the MAC does not put the header in
+>> front of them.
+> 
+>> This was found by the Sashiko AI review of another igb series.
+> 
+>> Link: https://lore.kernel.org/ 
+>> all/179551973551.3135.7270095499525377709@kernel.org/
+>> Fixes: 9cbc948b5a20 ("igb: add XDP support")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Tjerk Kusters <tkusters@aweta.nl>
+>> ---
+>> The Sashiko AI review reported this on v4 to v7 of my igb Rx timestamp
+>> series; it is older than that series. Most recently:
+>> https://lore.kernel.org/ 
+>> all/179551973551.3135.7270095499525377709@kernel.org/
+> 
+>> This patch is independent of that series and applies on its own.
+> 
+>> At MTU 1500, iperf3 TCP and UDP from a peer run at line rate (938 and
+>> 950 Mbit/s) with and without this patch, with the Rx timestamp filter
+>> off and on, and the receiver's CPU load does not change measurably
+>> (6 runs of 10 s per case, the differences are within the spread).
+> 
+>> The patch and its description were prepared with the help of an AI
+>> coding assistant (Claude). I reviewed them and ran the tests described in
+>> the commit message on my test bench.
+>> ---
+>>   drivers/net/ethernet/intel/igb/igb.h      | 21 +++++++++++++++++----
+>>   drivers/net/ethernet/intel/igb/igb_main.c |  4 ++--
+>>   2 files changed, 19 insertions(+), 6 deletions(-)
+> 
+>> diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ 
+>> ethernet/intel/igb/igb.h
+>> index 8c9b02058cec..74e441a140c1 100644
+>> --- a/drivers/net/ethernet/intel/igb/igb.h
+>> +++ b/drivers/net/ethernet/intel/igb/igb.h
+>> @@ -153,9 +153,9 @@ struct vf_mac_filter {
+> 
+>>   /* Attempt to maximize the headroom available for incoming frames.  We
+>>    * use a 2K buffer for receives and need 1536/1534 to store the data 
+>> for
+>> - * the frame.  This leaves us with 512 bytes of room.  From that we need
+>> - * to deduct the space needed for the shared info and the padding needed
+>> - * to IP align the frame.
+>> + * the frame, plus IGB_TS_HDR_LEN for the timestamp the hardware can 
+>> place
+>> + * in front of it.  From the rest we need to deduct the space needed for
+>> + * the shared info and the padding needed to IP align the frame.
+>>    *
+>>    * Note: For cache line sizes 256 or larger this value is going to end
+>>    *     up negative.  In these cases we should fall back to the 3K
+>> @@ -190,7 +190,7 @@ static inline int igb_skb_pad(void)
+>>       if (IGB_2K_TOO_SMALL_WITH_PADDING)
+>>           rx_buf_len = IGB_RXBUFFER_3072 + SKB_DATA_ALIGN(NET_IP_ALIGN);
+>>       else
+>> -        rx_buf_len = IGB_RXBUFFER_1536;
+>> +        rx_buf_len = IGB_RXBUFFER_1536 + IGB_TS_HDR_LEN;
+> 
+>>       /* if needed make room for NET_IP_ALIGN */
+>>       rx_buf_len -= NET_IP_ALIGN;
+>> @@ -421,6 +421,19 @@ static inline unsigned int igb_rx_bufsz(struct 
+>> igb_ring *ring)
+>>       return IGB_RXBUFFER_2048;
+>>   }
+> 
+>> +/* Number of bytes the hardware can write to an Rx buffer. On 2K 
+>> build_skb
+>> + * rings the frame is limited to IGB_MAX_FRAME_BUILD_SKB, and the 
+>> timestamp
+>> + * header comes in front of it.
+>> + */
+>> +static inline unsigned int igb_rx_dma_len(struct igb_ring *ring)
+>> +{
+>> +#if (PAGE_SIZE < 8192)
+>> +    if (ring_uses_build_skb(ring) && !ring_uses_large_buffer(ring))
+>> +        return IGB_MAX_FRAME_BUILD_SKB + IGB_TS_HDR_LEN;
+>> +#endif
+>> +    return igb_rx_bufsz(ring);
+>> +}
+>> +
+>>   static inline unsigned int igb_rx_pg_order(struct igb_ring *ring)
+>>   {
+>>   #if (PAGE_SIZE < 8192)
+>> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ 
+>> ethernet/intel/igb/igb_main.c
+>> index 131df3e09ba1..67fd24d71746 100644
+>> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+>> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+>> @@ -5084,7 +5084,7 @@ void igb_clean_rx_ring(struct igb_ring *rx_ring)
+>>           dma_sync_single_range_for_cpu(rx_ring->dev,
+>>                             buffer_info->dma,
+>>                             buffer_info->page_offset,
+>> -                          igb_rx_bufsz(rx_ring),
+>> +                          igb_rx_dma_len(rx_ring),
+>>                             DMA_FROM_DEVICE);
+> 
+>>           /* free resources associated with mapping */
+>> @@ -9225,7 +9225,7 @@ void igb_alloc_rx_buffers(struct igb_ring 
+>> *rx_ring, u16 cleaned_count)
+>>       bi = &rx_ring->rx_buffer_info[i];
+>>       i -= rx_ring->count;
+> 
+>> -    bufsz = igb_rx_bufsz(rx_ring);
+>> +    bufsz = igb_rx_dma_len(rx_ring);
+> 
+>>       do {
+>>           if (!igb_alloc_mapped_page(rx_ring, bi))
+> 
+>> ---
+>> base-commit: cc7fe6e741730fef549e484379281736d32746f0
+>> change-id: 20261127-igb-skb-pad-8d96ea0a6e05
+> 
+>> Best regards,
+>> -- 
+>> Tjerk Kusters <tkusters@aweta.nl>
+> 
+> This probably targets intel-wired-lan
+
+Patch looks ok to me but since we missed our window, with the status 
+changed, I'll take it through IWL.
+
+Thanks,
+Tony
+
