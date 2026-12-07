@@ -2,117 +2,122 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888B3606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 19:41:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAEF606A31C
+	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 19:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ru6qOedG;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=PKiouoe5
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=z+8j5Ybd;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=evFr4NLm
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6263B40599;
-	Mon,  7 Dec 2026 19:41:56 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7B5D3405CF;
+	Mon,  7 Dec 2026 19:45:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rcnvncUorpp1; Mon,  7 Dec 2026 19:41:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9C02F405A9
+ id cMWWI10H6ez9; Mon,  7 Dec 2026 19:45:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C5EF8405C5
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796672515;
-	b=esj1X1RbjXRPbh1k12TZ2JX/vX0InFouuh1uqahpwSFBvf3MI6ik1k16vxQGZ7Xhrjsp
-	 EXDl7Aeh2Tsu3uuzO1Hz7EyNQtpi9CCOOJ/XNVXi9+dcgPbhdRNCiIMeZ0pcYarNkjjd9
-	 yVR4Mnxx5wrrfaQtcGCGUEpzNhMIJICosln2iTNyA1VZENSkLkB34CVqmPg4TqSweOBzQ
-	 Qg+LeEjLqRcVsSUk0uDmwQbm43dQ/Oo3wCHWqQt5sg21UMNBVyir7NPXNc16FhUuUH6Qy
-	 B5NX0bXa/C/vkvkaHGUgifog2J5d3XVF/mUenA8LChOvgPv7oLZqgrbLSpzW1OM8Jcg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796672756;
+	b=sOuakOemrAtsdjJF93diQ3MEnWKBtRY/j2ccB8VHdTuW0X3nrAuE+FLIg5xAaTLmJU4v
+	 pFC9btNzMZXTlWmAiNFYQo6oQiFXEn+5QMkmJ8q+WjA9/o34jtzVaYsc2fQ71uZPz0buH
+	 g5mWyqxpw/XQEu9mN5iKKOobh3bmWoTN70Ta8tNxso9OMLgpqmLO2BFbD0kgeVgQ2xOh+
+	 S3m4zEkNNuI9X14EF3rEs2qPzfY/IKcwNIV6w4I9VXeMhLQzV21HVeRaDRwNycYvkxCRr
+	 TeS3YsCyB2VCjWeMoevFC5MUDnup73cfx/R+QB6Xg5XYwovXmPTF/Zpg2Kl5i4hIg6w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796672515;
+	c=relaxed/relaxed; t=1796672756;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=4/tkPv5XfkuKeUNECYkYaNSL+f7JalYdeg2h8X3pYMo=;
-	b=XxUMRHyNNLRibGkJ92NnkdNg/FdJjYFlvSJ/aO0hw74R01At2FQUO+GwhInvtUH3ZEG5
-	 /QqIICGSOye1bbrWHRaAgfJ6lR3y1+49UNr59N/Di5xQ2hjYauoLCWudKdG8/qzTbcnJF
-	 7s1Pd/Fy9ijzFqHLOogG5co1qldA0wULPQU6SOjzHPq27mRvNcJ44KnhdvpHm5mFjpW1h
-	 NnzNGpniu6AuAYRmaiU+KoioEpYI/0/qCcTFmura1kO7myVmitZs+cEJY0JGBw4iDliYM
-	 qCsJdmy+iV8Y5tAkiu+/oVkJec4F92hUR0DfwzgW6nBFaq1uNm8lkAafrUzJb3uGNUA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=kng8V49qm21X3ZmIiJkaIFFCKNGctBsPHVPL3roea08=;
+	b=Vg4kvwudnPor5WbYbXwKSVWgC8//5lRulFt3v4rC1M03TFPiiyQSCAJXHxQtjGvgftRW
+	 0cDfdFLse7CasyPELjWo5xQ+eDcB+vgHyA3fqH+BlZAf2WF1Y0+iGjGTU24rLEFe9t2Ke
+	 YJo2Z14Us41b45/o8P9YVjnX7zxLBoJPDwEo9gBx8f7SjdQSXivDg0GVy4nZcebaKJru9
+	 NqyfIZWrud9Zjtxv814XA7gRftpsdh6j8HyAp7iNyQglbPPJVeSY0pzWpgqCW78X1w4KW
+	 nnRLWMqA6UcrhkfRjdi8U/+tflMmX14U1BToKFv3dQp/BezepaMJBRn379F6W4wsh5A==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796672515;
-	bh=4/tkPv5XfkuKeUNECYkYaNSL+f7JalYdeg2h8X3pYMo=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=ru6qOedGXpKqFUcFY+KuHLx0ep8FNwD6AV0+d2m4jQqUInegT+fqUKfyf1OfjC13H
-	 UlTrTIl/GA5F12Y1xy8qeLg6+13Jpk6riJcQuMrfQFMUXayo3WvA9vyIufi2N2z4jI
-	 RU4EbXbcK08jIX9E6WusY/V6iH3+YdhpssIF79qTOcI9+jsKvJX0xRcRtAterUDRmC
-	 eq+dwvO2tFpFAfh6kO9iHa9v7aCueJy6vvF3q1BF+ZcdWI8Lmdy+NI2xcJh3xuPKtE
-	 QvWi2dJ+9KnNzIUQhm7R/3ku8LfCpwRRR057+WqggiFxumhtunki1bBK2/BIRHQ0kN
-	 BkOf1e81iPHwQ==
+	s=default; t=1796672756;
+	bh=kng8V49qm21X3ZmIiJkaIFFCKNGctBsPHVPL3roea08=;
+	h=From:To:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=z+8j5YbdGEpMvU0GB1kikAwS06PnpOdHccqcARRuTYbzK0v/1bLahPBsYpIxJJ8aB
+	 f7fdyw46eeIn9S7vJEuk/A0rGWA60xzV4+WLYvwp3ZvpCQnZ33L0S2CZvci8fW3P5P
+	 FtNnwfhSFqRFBgL2JiqVzqxXXhumfDaBRKV32QVdWzAAAvPUuUpmuiEuGi0MzlqpfZ
+	 j8vVncfq/+S3ap4ibDrUVgXSkZFYNWcKr26qTJx1Q4fO1nzwg1EeOJ3bzL/S59l1dP
+	 bDOjv0SV8XcE5QCo3FVd7BaRwC8nSk33MumEd5SqFjtMQHBlz1haWDFPZs+fCwEoRC
+	 5dExP3ePNtzSw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9C02F405A9;
-	Mon,  7 Dec 2026 19:41:55 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C5EF8405C5;
+	Mon,  7 Dec 2026 19:45:56 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id B0382158
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 19:41:53 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id BCEAB372
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 19:45:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9643040100
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 19:41:53 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id AEB554017C
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 19:45:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id l_PMxLK5Sipx for <intel-wired-lan@lists.osuosl.org>;
- Mon,  7 Dec 2026 19:41:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 82F13400F1
+ id jlk7qptUe64p for <intel-wired-lan@lists.osuosl.org>;
+ Mon,  7 Dec 2026 19:45:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A2F8A400F1
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2600:3c01:e000:3a1::42"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c01:e000:3a1::42; helo=ms.lwn.net;
- envelope-from=corbet@lwn.net; receiver=<UNKNOWN> 
+ arc=none smtp.remote-ip=192.198.163.12
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.12;
+ helo=mgamail.intel.com; envelope-from=joshua.a.hay@intel.com;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=lwn.net
+ dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256
- header.s=20201203 header.b=PKiouoe5
-Received: from ms.lwn.net (ms.lwn.net [IPv6:2600:3c01:e000:3a1::42])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 82F13400F1
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 19:41:52 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net BBFBD40662
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
- t=1796672510; bh=4/tkPv5XfkuKeUNECYkYaNSL+f7JalYdeg2h8X3pYMo=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
- b=PKiouoe5b/uAdFjAtFiYW5MrLMuKtD89B4x0jruhrvzd1LcTbxefEpWwr/qC86z0D
- CwsBMLtYm8QyikeUBEKGu6abOicsU73hspQ82mujgckWseET7pngBnzWxFGpwvq4xv
- nos52QcmSY2smUYAnHuSIxr3687H88IIUzCb9MulCzyYJV70DGgwHnbTJnSRzuR0MS
- vRyYGCj1M832LS/oVgstH0npaJfIxo+okBIicexlfZKQIis24bzE0SDW09BJxV8Tzb
- vD9QyGD5Q1UTO4dwq4SpPXpOCPRDi8MfuDjcK2a6kaJO+FfWzbaP7oAnb4p32mY+wh
- wB+qM6z+bHVlQ==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1)
- server-digest SHA256) (No client certificate requested)
- by ms.lwn.net (Postfix) with ESMTPSA id BBFBD40662;
- Mon,  7 Dec 2026 19:41:50 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mchehab@kernel.org,
- aleksander.lobakin@intel.com, aleksandr.loktionov@intel.com,
- tudor.ambarus@linaro.org, bvanassche@acm.org, takano32@gmail.com, Omokefe
- Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Subject: Re: [PATCH v4] docs: kdoc: fix struct_group_tagged() parsing
- regression
-In-Reply-To: <20261203211616.10272-1-emmaonana18@gmail.com>
-References: <20261203211616.10272-1-emmaonana18@gmail.com>
-Date: Mon, 07 Dec 2026 12:41:49 -0700
-Message-ID: <87zeug2802.fsf@trenco.lwn.net>
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=evFr4NLm
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A2F8A400F1
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 19:45:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796672755; x=1828208755;
+ h=from:to:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=kng8V49qm21X3ZmIiJkaIFFCKNGctBsPHVPL3roea08=;
+ b=evFr4NLmxZO9/eQvK09eVNQavD440XipAX5EMF33Vixvya/e4/7iqRjn
+ p3OTyMWafk1HbDRALsmG76q2q69+1ZgWCgqo+qCovQf71SGuvsv0hOMfD
+ 0fZ1ZT4r+LSm69u8xoZPIORWTHx/5SiFDLAwBTQ0U9+uDPEoZKH8LNu0+
+ JOwaGVYdb8mjjxECq0sMtMQ+QYibm/LyjOrDsgxC0p7akhzrdXetCT7ID
+ UX3TVtDkrTCwzajvNiIvO9wPXO4aFBHWoeDfRNICItUbF9sF1MupHAqDS
+ 6IpVcXVp2uomueGaVL0nYiaXNKgFDWVCtJyNvnQEFyS/rBGWcwqJv3x1b g==;
+X-CSE-ConnectionGUID: EJ9gQQGaTDuu/0ZL5aL7Xg==
+X-CSE-MsgGUID: JL9mbGYqQlKpefjOOPih1w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5499534"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5499534"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:45:54 -0800
+X-CSE-ConnectionGUID: VtouxI46Q6ORcFwtxgwb0g==
+X-CSE-MsgGUID: QrNjtM8eSUiPfrv0+zpAaA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14839045"
+Received: from dcskidmo-m40-v2.jf.intel.com ([10.166.80.33])
+ by fmviesa005.fm.intel.com with ESMTP; 07 Dec 2026 11:45:54 -0800
+From: Joshua Hay <joshua.a.hay@intel.com>
+To: intel-wired-lan@lists.osuosl.org
+Subject: [[PATCH iwl-net 0/2] idpf: fix vector exhaustion and hardcoded queue
+ limits
+Date: Mon,  7 Dec 2026 11:44:09 -0800
+Message-ID: <20261207194411.262917-1-joshua.a.hay@intel.com>
+X-Mailer: git-send-email 2.49.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -123,40 +128,45 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com> writes:
+When idpf is loaded on a high core count system, interface bring up
+might fail either because of vector exhaustion or because the driver is 
+trying to manage more queues than it was hardcoded to handle.  This
+series increases the minimum vector requirement and gracefully fails if
+not enough vectors are available. It also removes hardcoded queue limits
+and uses the values provided by the firmware.
 
-> kernel-doc reports struct_group_tagged() members as excess because
-> the macro transformation rewrites it to an anonymous struct and drops their
-> member names.
->
-> Keep the tag and member name when transforming struct_group_tagged(). The
-> nested members are then recorded as names such as fast.order; accept the
-> existing unqualified @order documentation tag during validation.
->
-> Add a regression test based on struct page_pool_params.
->
-> Reported-by: Randy Dunlap <rdunlap@infradead.org>
-> Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
-> Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
-> Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
-> Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-> ---
-> v4:
->   - Rebase onto docs-next; drop the Assisted-by tag.
-> v3: https://lore.kernel.org/all/20261129114700.12614-1-emmaonana18@gmail.com/
->   - Previous posting.
->  tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
->  tools/lib/python/kdoc/xforms_lists.py |  2 +-
->  tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
->  3 files changed, 41 insertions(+), 2 deletions(-)
+The first patch addresses an issue where the first vport to come up can
+hog all of the vectors. Previously, one vector was left for the
+remaining default vports, but the NOIRQ vector was not accounted for.
+It would grab the last vector and leave none for the data queues,
+resulting in a divide by zero when the driver tried to calculate how
+many queues per vector.
 
-Applied, thanks.
+The second patch addresses an issue where either the
+netif_get_num_default_rss_queues returns more than or the user requests
+more than than hardcoded limit (assuming control plan also provided more
+vectors). The queue register and ID arrays were capped at 256, meaning
+the extra queues would not be configured with their registers and IDs
+properly, thus failing initialization.
 
-jon
+Joshua Hay (2):
+  idpf: bump req minimum vectors and fail gracefully if not available
+  idpf: remove hardcoded max queue limits
+
+ drivers/net/ethernet/intel/idpf/idpf_lib.c    | 11 +++-
+ drivers/net/ethernet/intel/idpf/idpf_txrx.c   | 26 ++++++++
+ drivers/net/ethernet/intel/idpf/idpf_txrx.h   | 11 ++--
+ .../net/ethernet/intel/idpf/idpf_virtchnl.c   | 60 +++++++++++++++----
+ 4 files changed, 86 insertions(+), 22 deletions(-)
+
+-- 
+2.49.0
+
