@@ -1,27 +1,27 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569FE606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E4F606A330
 	for <intel-wired-lan@archiver.kernel.org>; Mon,  7 Dec 2026 09:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Pg+sIXsD;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nrlal1v6
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=9KNiqOXQ;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ec9+d+4V
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2DF514069C;
+	by smtp1.osuosl.org (Postfix) with ESMTP id 62D7980CA2;
 	Mon,  7 Dec 2026 09:07:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eEFY5o1Jmrjw; Mon,  7 Dec 2026 09:07:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F397A4064A
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kjHxL-EDg1vv; Mon,  7 Dec 2026 09:07:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BDB3380C4E
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
 ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796634477;
-	b=VnY0rIuXzuFP5e55iqDF7sSOAVh6ZQfnTAtMGou4uQ0LVzRklLsfST0aOkIEWdss/VHk
-	 yMkS2xjupkWGz42yA7bH+d3uqM/TBaconzliOrcUFpDjOfrpfZ4reH5FNVHpsNmXGkoIm
-	 YCt6Pp6thtqQLtxUIsMgTvMf+SXE4wShkj77Qe7F6pG5AdjhBgXIfsIMHZffDLcAiYJWV
-	 GSmWe0QczPu66XA9KeaD5cSXoBJSuHTO1zPnhiqPKHgj2jsLETdVcjNgl6Ol/xNak9SqT
-	 cTh5VxhDndAGsLpIkJcbP9gDXkxoAOXurm1t7OobRIjtDDRIHIPzFEuklCyOHDd2LBg==
+	b=DxviMoZ2kgjXLXm+43wFue6CD5xg9LZ2LUbVsc3EeFJ861WWH49OgYi6EGoJ49BMtwa9
+	 DyyUIS6InMxjhuiUs3RMZ3t5DawvK9oHFbjFjVaqEbFAIki8fxrg4AU0wUR04pUt6LJAj
+	 UKImLVs8cWkBqsTpi1QR0YGEtxvuUvH2/MGHhIhoepY6Lpe+asNd49yds34N0Co4Ed/Xx
+	 lo1Bsi4TS/2wE7xia5ZDBRVB0S4+PAs/n0G1UtCsgkoQUe2/e927HxBdrJ2tH/r9Ro03m
+	 Elc1WC8LBFQqlHFLblRlOxEjOxipk75qVt4LSeIE/Ri28E/w19Sz86Y/Ugw64oljtMg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796634477;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
@@ -32,104 +32,101 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=68Jj44gzOYx8nwbKCBPFiJabgu8ZzD087ajYQ3WOoxs=;
-	b=TflQYo4kw+XuEmwQJqm4kWenV9BRXporafbqHTrkf5O14Egj6HpI8vjlXzy4Q7baUjKm
-	 qdC39Zxi4uzfreA8UUCEsIZmmFXnhVHQ8oAueTS82d6aU1d3HYNCyenRzmVc0hNT8xOnX
-	 Vml8XA317/r3S97FXU7CO07gwYvsy+NlwbvEEl0ElAtbpLKj5Xx+TYJDMkpPHYG+H7QNX
-	 fgquSwyv1Qh+mfUzJS4gb5CVywt01eGsloRuerH0Sr2/ECm46vzhC8E1cSyFBWHxqYGRz
-	 BeRZPg4ADB8VIAw5roLruo82X8GuJiZnJzYCKFa7YzgrXf9bPcOmEHn5fn2iGL1u/Ag==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nrlal1v6;
+	bh=XtGrf26ucHlNZ34PmqMxgCjEvguhqFoR9T6nVKlRypQ=;
+	b=Uixnj9488nYTbMpM/jDmBkomNroyOQdSGSjgIHLXlZMOqfyj/1Vk+92py56cvWkdAaHT
+	 Uy1e9KhEvw0cDQjq50XOEwve+KDFfiYDqzZwc+S27GP3+nN2fYX3AIlxwnvnoTmoYDFu1
+	 zOQRbx3vUXxR3YD5Ofc5DfyWdZwI8uwfjkfPvAnIjWbG2DM9YiTai7xHA4bJ1uoZWDxoI
+	 yrOdP86b9w53ITJtwYLgcoyKECpFj/kwTW4/UVdm5OB0ICE7ODRFieRd3ggRlzir49eb6
+	 zmp5tBBX6or0DChMNsTZaNkB7uwedEyxcor2NcubXwqza1116ewZ3vBvcXyP72SCxvA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
 	s=default; t=1796634477;
-	bh=68Jj44gzOYx8nwbKCBPFiJabgu8ZzD087ajYQ3WOoxs=;
+	bh=XtGrf26ucHlNZ34PmqMxgCjEvguhqFoR9T6nVKlRypQ=;
 	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Pg+sIXsDxQoQGIwgz51UwLliYyxdhEKhqD6PNM7HwEObUmDF1j7GYsBHSofL8K7Qx
-	 V7BPNKu0CZvK/pMPy9sLXAAaV/LKymwLNGuI5FjQwPUNjJ52UE/9rjpddbcaM1kDOA
-	 mQsdpzuGgNT78LOj6OivtPHFTzHojOEVFkzu+GM9njJWo1GTLj0iqPMfhtiaHKPG9N
-	 W47kvUBhWijONtz2mQ3N7QqXu+P+jfoOePAXYY7gXiLiA+0INAmbBzV3EnChI0lKtN
-	 7UpBL9Va0x/Z7sqZHVK+O6hsoZ0AX9McNCp2XV9/ro3XB8ZceIqv4cI4bk90EzCZAh
-	 KuY8o8C3lBNEg==
+	b=9KNiqOXQAPanIm9MkVoNBad0o7Z10ZY6/ez6T3mETbK3YhOF6RKKKi6miXAnF5wWV
+	 0riPXe8MEmuTaHLko3DHt55QoIWLG1khyAkZYR9uTQ6TZ0awRom136nfbBdpVDUBQT
+	 dTn1Tnq/g3GRemR6PexTBydJy1XHuRPP3zI2QXNtF/Q3pWla0CIsICOC5Gr99ID10k
+	 WLSOFTLbIfN2z6IIJlVKwoae+eUwY5LV4HnkTPBLs3oBYFQ596A/5jb00XUSoYGEHA
+	 zy0b/M3Q8jSaL02on7h1nbY4+KRLrTza/CtECoTNgme0R714ZFkbyNIfhpI0TxzlSF
+	 7MqCXPuUEA6iQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F397A4064A;
-	Mon,  7 Dec 2026 09:07:56 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id AC5AA95F
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 09:07:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BDB3380C4E;
+	Mon,  7 Dec 2026 09:07:57 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1BD72E0
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 09:07:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id AA1E140648
- for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 09:07:53 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 0230D40085
+ for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 09:07:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JKKvX0_-OvHS for <intel-wired-lan@lists.osuosl.org>;
- Mon,  7 Dec 2026 09:07:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 73CEC4064A
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::547"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id A2vfnQCiKVDP for <intel-wired-lan@lists.osuosl.org>;
+ Mon,  7 Dec 2026 09:07:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4E30440070
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::646"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::547; helo=mail-pg1-x547.google.com;
+ client-ip=2607:f8b0:4864:20::646; helo=mail-pl1-x646.google.com;
  envelope-from=3z3cwawykdxa0a3yeaw44w1u.s42y39u1-cy7ut-1q31y898.48a481.47w@flex--kuniyu.bounces.google.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
- header.a=rsa-sha256 header.s=20260707 header.b=nrlal1v6
-Received: from mail-pg1-x547.google.com (mail-pg1-x547.google.com
- [IPv6:2607:f8b0:4864:20::547])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 73CEC4064A
+ header.a=rsa-sha256 header.s=20260707 header.b=Ec9+d+4V
+Received: from mail-pl1-x646.google.com (mail-pl1-x646.google.com
+ [IPv6:2607:f8b0:4864:20::646])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 4E30440070
  for <intel-wired-lan@lists.osuosl.org>; Mon,  7 Dec 2026 09:07:52 +0000 (UTC)
-Received: by mail-pg1-x547.google.com with SMTP id
- 41be03b00d2f7-cddf142187aso1822543a12.2
+Received: by mail-pl1-x646.google.com with SMTP id
+ d9443c01a7336-2efe8f2bdc0so27047305ad.0
  for <intel-wired-lan@lists.osuosl.org>; Mon, 07 Dec 2026 01:07:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796634471; x=1797239271; darn=lists.osuosl.org;
+ d=google.com; s=20260707; t=1796634472; x=1797239272; darn=lists.osuosl.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=68Jj44gzOYx8nwbKCBPFiJabgu8ZzD087ajYQ3WOoxs=;
- b=nrlal1v6e5dw5b//qbMmkFIcweINgcL9yWHgW0ErmnoDFLlmfWa6N3kH0UzEsGbiZ2
- KqKjLnzKPhdqGXelYL5SnfPO6j2VxzRWZunzD8piunGewAA2tDS11lrySAd6+JaT/2Wr
- zmypCLJnFwQunIeobOBNgoV50+Ss2ncSZGIc3lZLUJAwYVM0ccIzKRyNt8DyJ25P8WGg
- zNEtv9/8y7PPVKdGYwseGPPZBJPkZRC9rTHfVcVWs2YRh0MIfIr0trJywnR08r7Ysogg
- hAkswWGOZcCBFSvWv0c/9ZmUqMLGnlwlKL1FfFxCHGL9gxoU4EkCpfdkKWFNvYJTbxg8
- 0/1Q==
+ :content-type; bh=XtGrf26ucHlNZ34PmqMxgCjEvguhqFoR9T6nVKlRypQ=;
+ b=Ec9+d+4VA1kHHue69iqDHLjAXqHuhN8SmXyBesuVbqpvDx9rZbn33WNp2jetYQ/+ce
+ bdScBPQjL7//eZUsBscsJXN/9xKnHj2FSVAMljPZW22Arl/0fP7znAvdk/ww53PUR8AY
+ ytDGJcjAbdB09fVCUXTnHEvxQaRs6S/N6vE6mqydvdumbwjjVH0My9EPzYb5qppFDwWe
+ xEGbvFm48bdBgfdHo8g1GXrAalb652PL6yzSWWUdVUJkYjNUI63bTof9DMEiOacn8jsK
+ v0+0Sc0a2C/rcf6lt/sx/QVqKQerA4Y6KI2td9KVZHDgqYBODebFnoGBT0xDJbV74U2x
+ i6OQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796634471; x=1797239271;
+ d=1e100.net; s=20260707; t=1796634472; x=1797239272;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=68Jj44gzOYx8nwbKCBPFiJabgu8ZzD087ajYQ3WOoxs=;
- b=YB31biMgMJwMgcXYcy1hAUWXGNj5my3ogbrGrfdwJHfEcRk8m1u5BuyMlU6/sHLAtv
- TCVs8qd4dmhHL6bh7f8GL3SkS58fMQzDSjQGV2JWDIl6ZCJgQEXLXm6jbkptmoiF3JGs
- QxSScf691KYMuR37Raqoc9Ruj9tYi2iQIn3ZoDbC/z5Crh9gDKkc8weY8r/KWngYFEEL
- d9FL6m+/0ifZa+dNGduDH8H793g06tagIIHsdSMPsMell4c2AUgqQ/4lWMrySuMeKUjO
- NcaDAPoh+5VvAOaI3tO29MZC1pLoBVfJ8kdFMhdVVfx+sy+sq2TSdT1WLckhZFfrZ467
- pQaA==
+ bh=XtGrf26ucHlNZ34PmqMxgCjEvguhqFoR9T6nVKlRypQ=;
+ b=rQIX5tCMCMqYXZRG5PUp3tSNq8datHmuEcGzB0sdAvhwm1d/nZ9RzByKOGBPhu1b23
+ zSDji3Mj9InmnNHG3OHyK7igNi4acPly6Bf0TJ619pbZpvFCokJtKmK7ZPirYSHXAg6r
+ tAHFBWaLwdZ87GP+Hros61QuoadfZJnVfOGsPK6TkPcHu3yrxfdCYi2hWQyqdXiqhrbm
+ kGfPofN1OeSnYJ3kcZ10QreW3HWS6SFe5JJxWUL/XRSsbLUVHzmhUBvN8LW8EfnksVa3
+ 6Gx2U6+VXfi0CWsnDbSocSPxYNNWB5GTu/W2tQUqVtI/eqpUrGAyB9suPytEdWclN4SP
+ Id9Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErEhdUKzw2LM8anVY3OCFO6+fn/8Ufv7AnFqqadWB4f+uOhdyXPx5FRJA4rtNQF3xjfQkZzP2f0O1UPiO2DOuEs=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uGcpYDMNOxv2ndPrt0wFc5kRVoCgqsOCenqr9vbwbZTPwLnYPFk
- RnJgeZTM4hLDAdSjdb/2XofELjEgNSS88dahbPzwD6eC+QBChiWGKJLO5CJ1Hur2qWoiUOwo929
- nE8MczQ==
-X-Received: from pjbie12.prod.google.com ([2002:a17:90b:400c:b0:3b6:321a:2d1c])
+ AL+hErE6MZ5UEYc33/Wb9fKOaJJ89DezkTptYjend5JqAE5BIKbGJsnOByz2JDJoPf+ENgGmL0GrKX3olOI7Zb1T83g=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uE3DQGOaoobI/j0HrkEMU0oukpy3KxaP+bDYwDZMDHtq+5uR4cQ
+ to3G1SrYpyjwfnKF4x6e+FABValXbHcjtJeLh5HcvVmo1F9/v/oCLmZl9LnxsOPafY5gijiv81n
+ encFbWA==
+X-Received: from plru3.prod.google.com ([2002:a17:902:b283:b0:2f0:2b47:1980])
  (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3d8d:b0:3ac:17c:6e89
- with SMTP id 98e67ed59e1d1-3b5e0603ab7mr7880408a91.19.1796634471065; Mon, 07
+ 2002:a17:903:2ad0:b0:2ef:d0b0:c386
+ with SMTP id d9443c01a7336-2f1ba186154mr95576135ad.32.1796634471739; Mon, 07
  Dec 2026 01:07:51 -0800 (PST)
-Date: Mon,  7 Dec 2026 18:07:15 +0900
+Date: Mon,  7 Dec 2026 18:07:16 +0900
 In-Reply-To: <20261207090747.2862150-1-kuniyu@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261207090747.2862150-1-kuniyu@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207090747.2862150-3-kuniyu@google.com>
-Subject: [PATCH v3 iwl-next 2/5] idpf: Use coherent DMA buffer for Rx header
- split without XDP.
+Message-ID: <20261207090747.2862150-4-kuniyu@google.com>
+Subject: [PATCH v3 iwl-next 3/5] netmem: Annotate data-races around pp_magic.
 From: Kuniyuki Iwashima <kuniyu@google.com>
 To: Alexander Lobakin <aleksander.lobakin@intel.com>,
  Tony Nguyen <anthony.l.nguyen@intel.com>, 
@@ -159,568 +156,88 @@ X-Spam-Status: No, score=-26.8 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With header split enabled under an IOMMU DMA domain, idpf uses
-page_pool backed by 4K pages for Rx header buffers.
+page->pp_magic shares storage with page->lru.next, which also holds
+the pfmemalloc bit (BIT(1)).
 
-Since a single 4K page is sliced across multiple header buffers,
-queued skbs in socket receive and out-of-order queues pin these
-pages and retain their DMA mappings, exhausting the 32-bit IOVA
-window and causing alloc_iova() contention and Rx drops.
+During page_pool_scrub(), a reader can also call
+netmem_get_dma_index() concurrently with netmem_clear_pp_magic()
+and netmem_set_dma_index().
 
-Commit 90912f9f4f2d ("idpf: convert header split mode to libeth +
-napi_build_skb()") removed coherent header allocation in favour
-of page_pool.
+Furthermore, we will allow unmapping DMA early in page_pool while
+earlier fragments of the same page may still be in flight on remote
+CPUs, allowing netmem_set_dma_index() to run concurrently with
+readers of pp_magic and page_is_pfmemalloc().
 
-Let's allocate a single coherent DMA buffer array per buffer
-queue when header split is enabled on a DMA-coherent device under
-an IOMMU DMA domain without XDP.
-
-If dma_alloc_coherent_node() fails, the queue group falls back to
-the existing page_pool path.
-
-Rx headers are small and fixed-size, so copying headers into
-napi_alloc_skb() from a pre-allocated coherent array eliminates all
-per-packet IOMMU mapping churn and page_pool overhead for header
-buffers.
-
-On Rx, idpf_rx_splitq_clean_skb() copies headers from the coherent
-array (or the full frame when pkt_len <= L1_CACHE_BYTES, or
-ETH_HLEN otherwise on header buffer overflow) into napi_alloc_skb()
-and attaches or coalesces payload fragments directly.
-
-If an allocation or bounds check fails mid-frame, rxq->rx_drop
-drops remaining descriptors of a multi-descriptor frame across
-NAPI polls.
+Let's annotate accesses to page->pp_magic and page->lru.next with
+READ_ONCE() and WRITE_ONCE().
 
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 ---
-v3:
-  * Clear HSPLIT_COHERENT on bufq and rxq when releasing queues
+ include/linux/mm.h     | 4 ++--
+ net/core/netmem_priv.h | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-v2:
-  * Coalesce contiguous payload frags in idpf_rx_splitq_clean_skb()
-  * Bound NAPI loop by dropped EOP frames as well
----
- drivers/net/ethernet/intel/idpf/idpf_txrx.c | 276 ++++++++++++++++++--
- drivers/net/ethernet/intel/idpf/idpf_txrx.h |  22 +-
- 2 files changed, 277 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-index d271b5382285..7f3ee222d6f4 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-@@ -1,12 +1,17 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /* Copyright (C) 2023 Intel Corporation */
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 040cff64381b..b4bcd0e389c4 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3354,7 +3354,7 @@ static inline bool page_is_pfmemalloc(const struct page *page)
+ 	 * pfmemalloc reserves.  Callers may simply overwrite it if
+ 	 * they do not need to preserve that information.
+ 	 */
+-	return (uintptr_t)page->lru.next & BIT(1);
++	return (uintptr_t)READ_ONCE(page->lru.next) & BIT(1);
+ }
  
-+#include <linux/dma-mapping.h>
-+#include <linux/iommu.h>
-+
- #include "idpf.h"
- #include "idpf_ptp.h"
- #include "idpf_virtchnl.h"
- #include "xdp.h"
- #include "xsk.h"
- 
-+#define IDPF_RX_HDR_BUF_SIZE		ALIGN(LIBETH_MAX_HEAD, LIBETH_RX_BUF_STRIDE)
-+
- #define idpf_tx_buf_next(buf)		(*(u32 *)&(buf)->priv)
- LIBETH_SQE_CHECK_PRIV(u32);
- 
-@@ -362,10 +367,25 @@ static void idpf_rx_page_rel(struct libeth_fqe *rx_buf)
-  */
- static void idpf_rx_hdr_buf_rel_all(struct idpf_buf_queue *bufq)
+ /*
+@@ -5764,7 +5764,7 @@ int arch_lock_shadow_stack_status(struct task_struct *t, unsigned long status);
+ #ifdef CONFIG_PAGE_POOL
+ static inline bool page_pool_page_is_pp(const struct page *page)
  {
--	struct libeth_fq fq = {
--		.fqes	= bufq->hdr_buf,
--		.pp	= bufq->hdr_pp,
--	};
-+	struct libeth_fq fq;
-+
-+	if (idpf_queue_has(HSPLIT_COHERENT, bufq)) {
-+		if (!bufq->hdr_buf_va)
-+			return;
-+
-+		dma_free_coherent(&bufq->q_vector->vport->adapter->pdev->dev,
-+				  bufq->desc_count * IDPF_RX_HDR_BUF_SIZE,
-+				  bufq->hdr_buf_va, bufq->hdr_buf_pa);
-+		bufq->hdr_buf_va = NULL;
-+		bufq->hdr_buf_pa = 0;
-+		return;
-+	}
-+
-+	if (!bufq->hdr_pp)
-+		return;
-+
-+	fq.fqes = bufq->hdr_buf;
-+	fq.pp = bufq->hdr_pp;
+-	return (page->pp_magic & PP_MAGIC_MASK) == PP_SIGNATURE;
++	return (READ_ONCE(page->pp_magic) & PP_MAGIC_MASK) == PP_SIGNATURE;
+ }
+ #else
+ static inline bool page_pool_page_is_pp(const struct page *page)
+diff --git a/net/core/netmem_priv.h b/net/core/netmem_priv.h
+index 23175cb2bd86..7bf216b85eec 100644
+--- a/net/core/netmem_priv.h
++++ b/net/core/netmem_priv.h
+@@ -5,7 +5,7 @@
  
- 	for (u32 i = 0; i < bufq->desc_count; i++)
- 		idpf_rx_page_rel(&bufq->hdr_buf[i]);
-@@ -381,11 +401,17 @@ static void idpf_rx_hdr_buf_rel_all(struct idpf_buf_queue *bufq)
-  */
- static void idpf_rx_buf_rel_bufq(struct idpf_buf_queue *bufq)
+ static inline unsigned long netmem_get_pp_magic(netmem_ref netmem)
  {
-+	bool coherent_hdr = idpf_queue_has(HSPLIT_COHERENT, bufq);
- 	struct libeth_fq fq = {
- 		.fqes	= bufq->buf,
- 		.pp	= bufq->pp,
- 	};
+-	return netmem_to_nmdesc(netmem)->pp_magic & ~PP_DMA_INDEX_MASK;
++	return READ_ONCE(netmem_to_nmdesc(netmem)->pp_magic) & ~PP_DMA_INDEX_MASK;
+ }
  
-+	if (coherent_hdr) {
-+		idpf_rx_hdr_buf_rel_all(bufq);
-+		idpf_queue_clear(HSPLIT_COHERENT, bufq);
-+	}
-+
- 	/* queue already cleared, nothing to do */
- 	if (!bufq->buf)
- 		return;
-@@ -399,7 +425,7 @@ static void idpf_rx_buf_rel_bufq(struct idpf_buf_queue *bufq)
- 	for (u32 i = 0; i < bufq->desc_count; i++)
- 		idpf_rx_page_rel(&bufq->buf[i]);
+ static inline void netmem_or_pp_magic(netmem_ref netmem, unsigned long pp_magic)
+@@ -17,7 +17,7 @@ static inline void netmem_clear_pp_magic(netmem_ref netmem)
+ {
+ 	WARN_ON_ONCE(netmem_to_nmdesc(netmem)->pp_magic & PP_DMA_INDEX_MASK);
  
--	if (idpf_queue_has(HSPLIT_EN, bufq))
-+	if (!coherent_hdr && idpf_queue_has(HSPLIT_EN, bufq))
- 		idpf_rx_hdr_buf_rel_all(bufq);
+-	netmem_to_nmdesc(netmem)->pp_magic = 0;
++	WRITE_ONCE(netmem_to_nmdesc(netmem)->pp_magic, 0);
+ }
  
- 	libeth_rx_fq_destroy(&fq);
-@@ -443,8 +469,16 @@ static void idpf_rx_desc_rel(struct idpf_rx_queue *rxq, struct device *dev,
- 	if (!rxq)
- 		return;
- 
--	if (!idpf_queue_has(XSK, rxq))
--		libeth_xdp_return_stash(&rxq->xdp);
-+	if (!idpf_queue_has(XSK, rxq)) {
-+		if (idpf_queue_has(HSPLIT_COHERENT, rxq)) {
-+			dev_kfree_skb_any(rxq->skb);
-+			rxq->skb = NULL;
-+			rxq->rx_drop = false;
-+			idpf_queue_clear(HSPLIT_COHERENT, rxq);
-+		} else {
-+			libeth_xdp_return_stash(&rxq->xdp);
-+		}
-+	}
- 
- 	if (!idpf_is_queue_model_split(model))
- 		idpf_rx_buf_rel_all(rxq);
-@@ -623,6 +657,12 @@ static int idpf_rx_update_bufq_desc(struct idpf_buf_queue *bufq, u32 buf_id,
- 	buf_desc->pkt_addr = cpu_to_le64(addr);
- 	buf_desc->qword0.buf_id = cpu_to_le16(buf_id);
- 
-+	if (idpf_queue_has(HSPLIT_COHERENT, bufq)) {
-+		buf_desc->hdr_addr = cpu_to_le64(bufq->hdr_buf_pa +
-+						 (dma_addr_t)buf_id * IDPF_RX_HDR_BUF_SIZE);
-+		return 0;
-+	}
-+
- 	if (!idpf_queue_has(HSPLIT_EN, bufq))
+ static inline bool netmem_is_pp(netmem_ref netmem)
+@@ -43,7 +43,7 @@ static inline unsigned long netmem_get_dma_index(netmem_ref netmem)
+ 	if (WARN_ON_ONCE(netmem_is_net_iov(netmem)))
  		return 0;
  
-@@ -747,7 +787,8 @@ static int idpf_rx_buf_alloc_all(struct idpf_buf_queue *rxbufq)
- {
- 	int err = 0;
+-	magic = netmem_to_nmdesc(netmem)->pp_magic;
++	magic = READ_ONCE(netmem_to_nmdesc(netmem)->pp_magic);
  
--	if (idpf_queue_has(HSPLIT_EN, rxbufq)) {
-+	if (idpf_queue_has(HSPLIT_EN, rxbufq) &&
-+	    !idpf_queue_has(HSPLIT_COHERENT, rxbufq)) {
- 		err = idpf_rx_hdr_buf_alloc_all(rxbufq);
- 		if (err)
- 			goto rx_buf_alloc_all_out;
-@@ -764,6 +805,46 @@ static int idpf_rx_buf_alloc_all(struct idpf_buf_queue *rxbufq)
- 	return err;
+ 	return (magic & PP_DMA_INDEX_MASK) >> PP_DMA_INDEX_SHIFT;
  }
+@@ -57,6 +57,6 @@ static inline void netmem_set_dma_index(netmem_ref netmem,
+ 		return;
  
-+static void idpf_rx_hdr_buf_alloc_coherent(struct idpf_rxq_group *rx_qgrp,
-+					   u16 num_bufqs)
-+{
-+	struct idpf_buf_queue *bufq = &rx_qgrp->splitq.bufq_sets[0].bufq;
-+	struct device *dev = &bufq->q_vector->vport->adapter->pdev->dev;
-+
-+	if (!idpf_queue_has(HSPLIT_COHERENT, bufq))
-+		return;
-+
-+	for (unsigned int j = 0; j < num_bufqs; j++) {
-+		dma_addr_t pa;
-+		void *va;
-+
-+		bufq = &rx_qgrp->splitq.bufq_sets[j].bufq;
-+		va = dma_alloc_coherent_node(dev,
-+					     bufq->desc_count * IDPF_RX_HDR_BUF_SIZE,
-+					     &pa, GFP_KERNEL | __GFP_NOWARN,
-+					     idpf_q_vector_to_mem(bufq->q_vector));
-+		if (!va)
-+			goto fallback;
-+
-+		bufq->hdr_buf_va = va;
-+		bufq->hdr_buf_pa = pa;
-+		bufq->rx_hbuf_size = IDPF_RX_HDR_BUF_SIZE;
-+	}
-+
-+	return;
-+
-+fallback:
-+	for (unsigned int j = 0; j < num_bufqs; j++) {
-+		bufq = &rx_qgrp->splitq.bufq_sets[j].bufq;
-+		idpf_rx_hdr_buf_rel_all(bufq);
-+		idpf_queue_clear(HSPLIT_COHERENT, bufq);
-+	}
-+
-+	for (unsigned int j = 0; j < rx_qgrp->splitq.num_rxq_sets; j++)
-+		idpf_queue_clear(HSPLIT_COHERENT,
-+				 &rx_qgrp->splitq.rxq_sets[j]->rxq);
-+}
-+
- /**
-  * idpf_rx_bufs_init - Initialize page pool, allocate rx bufs, and post to HW
-  * @bufq: buffer queue to create page pool for
-@@ -835,6 +916,9 @@ int idpf_rx_bufs_init_all(struct idpf_vport *vport,
- 			continue;
- 		}
- 
-+		idpf_rx_hdr_buf_alloc_coherent(rx_qgrp,
-+					       rsrc->num_bufqs_per_qgrp);
-+
- 		/* Otherwise, allocate bufs for the buffer queues */
- 		for (unsigned int j = 0; j < rsrc->num_bufqs_per_qgrp; j++) {
- 			enum libeth_fqe_type type;
-@@ -1861,8 +1945,10 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
- 				u16 num_rxq)
- {
- 	struct idpf_adapter *adapter = vport->adapter;
-+	struct device *dev = &adapter->pdev->dev;
- 	struct idpf_rxq_group *rxq_grps;
--	bool hs, rsc;
-+	struct iommu_domain *domain;
-+	bool hs, rsc, coherent_hdr;
- 	int err;
- 
- 	rxq_grps = kzalloc_objs(struct idpf_rxq_group, rsrc->num_rxq_grp);
-@@ -1872,6 +1958,11 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
- 	hs = idpf_vport_get_hsplit(vport) == ETHTOOL_TCP_DATA_SPLIT_ENABLED;
- 	rsc = idpf_is_feature_ena(vport, NETIF_F_GRO_HW);
- 
-+	domain = iommu_get_domain_for_dev(dev);
-+	coherent_hdr = hs && !idpf_xdp_enabled(vport) &&
-+		domain && iommu_is_dma_domain(domain) &&
-+		!dma_dev_need_sync(dev);
-+
- 	for (unsigned int i = 0; i < rsrc->num_rxq_grp; i++) {
- 		struct idpf_rxq_group *rx_qgrp = &rxq_grps[i];
- 
-@@ -1917,6 +2008,7 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
- 			q->rx_buffer_low_watermark = IDPF_LOW_WATERMARK;
- 
- 			idpf_queue_assign(HSPLIT_EN, q, hs);
-+			idpf_queue_assign(HSPLIT_COHERENT, q, coherent_hdr);
- 			idpf_queue_assign(RSC_EN, q, rsc);
- 
- 			bufq_set->refillqs = kcalloc(num_rxq, swq_size,
-@@ -1960,6 +2052,7 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
- 				      &rx_qgrp->splitq.bufq_sets[1].refillqs[j];
- 
- 			idpf_queue_assign(HSPLIT_EN, q, hs);
-+			idpf_queue_assign(HSPLIT_COHERENT, q, coherent_hdr);
- 			idpf_queue_assign(RSC_EN, q, rsc);
- 			q->rx_ptype_lkup = adapter->splitq_pt_lkup;
- 
-@@ -3656,13 +3749,139 @@ static bool idpf_rx_splitq_test_staterr(const u8 stat_err_field,
-  * Return: %true if the buffer is an EOP buffer, %false otherwise, indicating
-  * that this is in fact a non-EOP buffer.
-  */
--static bool idpf_rx_splitq_is_eop(struct virtchnl2_rx_flex_desc_adv_nic_3 *rx_desc)
-+static bool idpf_rx_splitq_is_eop(const struct virtchnl2_rx_flex_desc_adv_nic_3 *rx_desc)
- {
- 	/* if we are the last buffer then there is nothing else to do */
- 	return likely(idpf_rx_splitq_test_staterr(rx_desc->status_err0_qw1,
- 						  IDPF_RXD_EOF_SPLITQ));
+ 	magic = netmem_get_pp_magic(netmem) | (id << PP_DMA_INDEX_SHIFT);
+-	netmem_to_nmdesc(netmem)->pp_magic = magic;
++	WRITE_ONCE(netmem_to_nmdesc(netmem)->pp_magic, magic);
  }
- 
-+static void idpf_rx_splitq_clean_skb(struct idpf_rx_queue *rxq,
-+				     const struct idpf_buf_queue *rx_bufq,
-+				     const struct virtchnl2_rx_flex_desc_adv_nic_3 *rx_desc,
-+				     struct libeth_fqe *rx_buf, u16 buf_id, u32 hdr_len,
-+				     u32 pkt_len, struct sk_buff **skb_p,
-+				     struct libeth_rq_napi_stats *rs, u32 *drops)
-+{
-+	bool eop = idpf_rx_splitq_is_eop(rx_desc);
-+	struct sk_buff *skb = *skb_p;
-+	bool sync;
-+	u32 len;
-+
-+	if (unlikely(rxq->rx_drop)) {
-+		libeth_rx_recycle_slow(rx_buf->netmem);
-+		if (eop) {
-+			rxq->rx_drop = false;
-+			(*drops)++;
-+		}
-+		return;
-+	}
-+
-+	sync = libeth_rx_sync_for_cpu(rx_buf, pkt_len);
-+
-+	if (!skb) {
-+		const void *va;
-+		u32 copy;
-+
-+		if (hdr_len) {
-+			if (unlikely(hdr_len > IDPF_RX_HDR_BUF_SIZE))
-+				goto drop_sync;
-+
-+			va = rx_bufq->hdr_buf_va +
-+			     (size_t)buf_id * IDPF_RX_HDR_BUF_SIZE;
-+			copy = hdr_len;
-+
-+			rs->hsplit++;
-+		} else {
-+			u64_stats_update_begin(&rxq->stats_sync);
-+			u64_stats_inc(&rxq->q_stats.hsplit_buf_ovf);
-+			u64_stats_update_end(&rxq->stats_sync);
-+
-+			if (!sync)
-+				goto drop;
-+
-+			if (unlikely(netmem_is_net_iov(rx_buf->netmem)))
-+				goto drop_sync;
-+
-+			copy = pkt_len <= L1_CACHE_BYTES ? pkt_len : ETH_HLEN;
-+			va = page_address(__netmem_to_page(rx_buf->netmem)) +
-+			     rx_buf->offset + rx_bufq->pp->p.offset;
-+			rx_buf->offset += copy;
-+			pkt_len -= copy;
-+		}
-+
-+		skb = napi_alloc_skb(rxq->napi, copy);
-+		if (unlikely(!skb))
-+			goto drop_sync;
-+
-+		skb_put_data(skb, va, copy);
-+		if (sync && !pkt_len) {
-+			libeth_rx_recycle_slow(rx_buf->netmem);
-+			sync = false;
-+		}
-+	}
-+
-+	if (sync) {
-+		int nr_frags = skb_shinfo(skb)->nr_frags;
-+		u32 off = rx_buf->offset + rx_bufq->pp->p.offset;
-+
-+		if (nr_frags) {
-+			skb_frag_t *prev = &skb_shinfo(skb)->frags[nr_frags - 1];
-+
-+			if (rx_buf->netmem == skb_frag_netmem(prev) &&
-+			    off == skb_frag_off(prev) + skb_frag_size(prev)) {
-+				skb_coalesce_rx_frag(skb, nr_frags - 1,
-+						     pkt_len, rx_buf->truesize);
-+				libeth_rx_recycle_slow(rx_buf->netmem);
-+				goto check_eop;
-+			}
-+		}
-+
-+		if (unlikely(nr_frags >= MAX_SKB_FRAGS)) {
-+			dev_kfree_skb_any(skb);
-+			*skb_p = NULL;
-+			goto drop_sync;
-+		}
-+
-+		skb_mark_for_recycle(skb);
-+		skb_add_rx_frag_netmem(skb, nr_frags, rx_buf->netmem, off,
-+				       pkt_len, rx_buf->truesize);
-+	}
-+
-+check_eop:
-+	if (!eop) {
-+		*skb_p = skb;
-+		return;
-+	}
-+
-+	skb_record_rx_queue(skb, rxq->idx);
-+	len = skb->len;
-+	skb->protocol = eth_type_trans(skb, rxq->napi->dev);
-+
-+	if (unlikely(__idpf_rx_process_skb_fields(rxq, skb, rx_desc))) {
-+		napi_consume_skb(skb, true);
-+		*skb_p = NULL;
-+		(*drops)++;
-+		return;
-+	}
-+
-+	rs->packets++;
-+	rs->bytes += len;
-+
-+	napi_gro_receive(rxq->napi, skb);
-+	*skb_p = NULL;
-+	return;
-+
-+drop_sync:
-+	if (sync)
-+		libeth_rx_recycle_slow(rx_buf->netmem);
-+drop:
-+	if (!eop)
-+		rxq->rx_drop = true;
-+	else
-+		(*drops)++;
-+}
-+
- /**
-  * idpf_rx_splitq_clean - Clean completed descriptors from Rx queue
-  * @rxq: Rx descriptor queue to retrieve receive buffer queue
-@@ -3677,18 +3896,23 @@ static bool idpf_rx_splitq_is_eop(struct virtchnl2_rx_flex_desc_adv_nic_3 *rx_de
-  */
- static int idpf_rx_splitq_clean(struct idpf_rx_queue *rxq, int budget)
- {
-+	bool coherent_hdr = idpf_queue_has(HSPLIT_COHERENT, rxq);
-+	struct sk_buff *skb = coherent_hdr ? rxq->skb : NULL;
- 	struct idpf_buf_queue *rx_bufq = NULL;
- 	struct libeth_rq_napi_stats rs = { };
- 	u16 ntc = rxq->next_to_clean;
- 	LIBETH_XDP_ONSTACK_BUFF(xdp);
- 	LIBETH_XDP_ONSTACK_BULK(bq);
-+	u32 drops = 0;
- 
--	libeth_xdp_tx_init_bulk(&bq, rxq->xdp_prog, rxq->xdp_rxq.dev,
--				rxq->xdpsqs, rxq->num_xdp_txq);
--	libeth_xdp_init_buff(xdp, &rxq->xdp, &rxq->xdp_rxq);
-+	if (!coherent_hdr) {
-+		libeth_xdp_tx_init_bulk(&bq, rxq->xdp_prog, rxq->xdp_rxq.dev,
-+					rxq->xdpsqs, rxq->num_xdp_txq);
-+		libeth_xdp_init_buff(xdp, &rxq->xdp, &rxq->xdp_rxq);
-+	}
- 
- 	/* Process Rx packets bounded by budget */
--	while (likely(rs.packets < budget)) {
-+	while (likely(rs.packets + drops < budget)) {
- 		struct virtchnl2_rx_flex_desc_adv_nic_3 *rx_desc;
- 		struct libeth_fqe *hdr, *rx_buf = NULL;
- 		struct idpf_sw_queue *refillq = NULL;
-@@ -3736,7 +3960,7 @@ static int idpf_rx_splitq_clean(struct idpf_rx_queue *rxq, int budget)
- 
- 		rx_buf = &rx_bufq->buf[buf_id];
- 
--		if (!rx_bufq->hdr_pp)
-+		if (!coherent_hdr && !rx_bufq->hdr_pp)
- 			goto payload;
- 
- #define __HBO_BIT	VIRTCHNL2_RX_FLEX_DESC_ADV_STATUS0_HBO_M
-@@ -3752,6 +3976,16 @@ static int idpf_rx_splitq_clean(struct idpf_rx_queue *rxq, int budget)
- #undef __HDR_LEN_MASK
- #undef __HBO_BIT
- 
-+		if (coherent_hdr) {
-+			idpf_rx_splitq_clean_skb(rxq, rx_bufq, rx_desc, rx_buf,
-+						 buf_id, hdr_len, pkt_len, &skb,
-+						 &rs, &drops);
-+			rx_buf->netmem = 0;
-+			idpf_post_buf_refill(refillq, buf_id);
-+			IDPF_RX_BUMP_NTC(rxq, ntc);
-+			continue;
-+		}
-+
- 		hdr = &rx_bufq->hdr_buf[buf_id];
- 
- 		if (unlikely(!hdr_len && pkt_len && !xdp->data)) {
-@@ -3783,10 +4017,14 @@ static int idpf_rx_splitq_clean(struct idpf_rx_queue *rxq, int budget)
- 		idpf_xdp_run_pass(xdp, &bq, rxq->napi, &rs, rx_desc);
- 	}
- 
--	idpf_xdp_finalize_rx(&bq);
-+	if (coherent_hdr) {
-+		rxq->skb = skb;
-+	} else {
-+		idpf_xdp_finalize_rx(&bq);
-+		libeth_xdp_save_buff(&rxq->xdp, xdp);
-+	}
- 
- 	rxq->next_to_clean = ntc;
--	libeth_xdp_save_buff(&rxq->xdp, xdp);
- 
- 	u64_stats_update_begin(&rxq->stats_sync);
- 	u64_stats_add(&rxq->q_stats.packets, rs.packets);
-@@ -3794,7 +4032,7 @@ static int idpf_rx_splitq_clean(struct idpf_rx_queue *rxq, int budget)
- 	u64_stats_add(&rxq->q_stats.hsplit_pkts, rs.hsplit);
- 	u64_stats_update_end(&rxq->stats_sync);
- 
--	return rs.packets;
-+	return min_t(int, rs.packets + drops, budget);
- }
- 
- /**
-@@ -3876,7 +4114,7 @@ static void idpf_rx_clean_refillq_all(struct idpf_buf_queue *bufq, int nid)
- 	int i;
- 
- 	page_pool_nid_changed(bufq->pp, nid);
--	if (bufq->hdr_pp)
-+	if (!idpf_queue_has(HSPLIT_COHERENT, bufq) && bufq->hdr_pp)
- 		page_pool_nid_changed(bufq->hdr_pp, nid);
- 
- 	bufq_set = container_of(bufq, struct idpf_bufq_set, bufq);
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.h b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
-index 0f16f9a376f4..3fad569d27b8 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_txrx.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
-@@ -288,6 +288,7 @@ struct idpf_ptype_state {
-  * @__IDPF_Q_CRC_EN: enable CRC offload in singleq mode
-  * @__IDPF_Q_RSC_EN: enable Receive Side Coalescing on Rx (splitq)
-  * @__IDPF_Q_HSPLIT_EN: enable header split on Rx (splitq)
-+ * @__IDPF_Q_HSPLIT_COHERENT: use coherent DMA buffer for Rx header split
-  * @__IDPF_Q_PTP: indicates whether the Rx timestamping is enabled for the
-  *		  queue
-  * @__IDPF_Q_NOIRQ: queue is polling-driven and has no interrupt
-@@ -303,6 +304,7 @@ enum idpf_queue_flags_t {
- 	__IDPF_Q_CRC_EN,
- 	__IDPF_Q_RSC_EN,
- 	__IDPF_Q_HSPLIT_EN,
-+	__IDPF_Q_HSPLIT_COHERENT,
- 	__IDPF_Q_PTP,
- 	__IDPF_Q_NOIRQ,
- 	__IDPF_Q_XDP,
-@@ -491,6 +493,8 @@ struct idpf_tx_queue_stats {
-  * @xdp: XDP buffer with the current frame
-  * @xsk: current XDP buffer in XSk mode
-  * @pool: XSk pool if installed
-+ * @skb: partially built skb in coherent header split mode
-+ * @rx_drop: drop remaining descriptors of the current Rx packet
-  * @cached_phc_time: Cached PHC time for the Rx queue
-  * @stats_sync: See struct u64_stats_sync
-  * @q_stats: See union idpf_rx_queue_stats
-@@ -552,6 +556,10 @@ struct idpf_rx_queue {
- 			struct libeth_xdp_buff *xsk;
- 			struct xsk_buff_pool *pool;
- 		};
-+		struct {
-+			struct sk_buff *skb;
-+			bool rx_drop;
-+		};
- 	};
- 	u64 cached_phc_time;
- 
-@@ -731,6 +739,8 @@ libeth_cacheline_set_assert(struct idpf_tx_queue, 64,
-  * @pool: &xsk_buff_pool on XSk queues
-  * @hdr_buf: &libeth_fqe for header buffers
-  * @hdr_pp: &page_pool for header buffers
-+ * @hdr_buf_va: virtual address of coherent header buffer array
-+ * @hdr_buf_pa: DMA address of coherent header buffer array
-  * @tail: Tail offset
-  * @flags: See enum idpf_queue_flags_t
-  * @desc_count: Number of descriptors
-@@ -762,8 +772,16 @@ struct idpf_buf_queue {
- 			struct xsk_buff_pool *pool;
- 		};
- 	};
--	struct libeth_fqe *hdr_buf;
--	struct page_pool *hdr_pp;
-+	union {
-+		struct {
-+			struct libeth_fqe *hdr_buf;
-+			struct page_pool *hdr_pp;
-+		};
-+		struct {
-+			void *hdr_buf_va;
-+			dma_addr_t hdr_buf_pa;
-+		};
-+	};
- 	void __iomem *tail;
- 
- 	DECLARE_BITMAP(flags, __IDPF_Q_FLAGS_NBITS);
+ #endif
 -- 
 2.56.1.915.g69d5ec7298-goog
 
