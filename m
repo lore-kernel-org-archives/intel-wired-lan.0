@@ -2,111 +2,125 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F063606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 21:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30331606A682
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 22:22:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=WnobBP9o;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Txuz6ZlD
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=r9cT07kt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2O/99s9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 122DC60ACF;
-	Tue,  8 Dec 2026 21:50:26 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0C79160AC0;
+	Tue,  8 Dec 2026 22:22:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mzeTxYV4ERa0; Tue,  8 Dec 2026 21:50:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B4D8960ADC
+ id tM9bcP5bSpLZ; Tue,  8 Dec 2026 22:22:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CF74060A8D
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796766624;
-	b=qY4/xoGVKVihGm12z9xGg5wQSjzBZjmPFC6ysEgvS9Dj7EwZzpNQEtru3TYTHKCn78TH
-	 g/xjksuJd4JoUOqIBYN/GdXeyOWmp2p2zpkDLBBZ7ZCBgZwBcb0PVdpXn8Dr1FZt0NhoS
-	 F8AsQ+0+nnbZLrVUMKYUqPvvOnwhDTmlfRuA50JQyvJo+SB2GJ0zbndOmmm4Jm4s3dCIF
-	 dXaWQ46rPt9EMutU/WtOjsin9m+PmsGVQ3mYk4AUxJT2AXC3miOTVho3uRLeHn9IUCB7O
-	 tQHFYTaVsuUeAVE+4QSyScI0gh21/XVhd6aW+Er1KYpUP8O2xWU+eVTvr4oRcnS22jg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796768563;
+	b=OpASUakrIPSljP/3Wh7Ty8nJEmgldOCqG2tNnOV/SvIrHi3XIsBs3jFr40RK21An1WKU
+	 XVodptHDOdaI1a4COHV7cUKgccqAOXEZ1vMULPjP52WeT6SmbAYwtl9xXr+V5fJX2ZA/O
+	 FD1AxojH8S3OMJ8xTT31BxY02BK/c2lKhJt55WzEvK9lSFnNwNGbleA2qoKnWvk0z5uv8
+	 w71o3VdDE30tUhummkt0UCq8twI1TM4NkPVMXH9R1Whtmw4JZeOz6tGYmwquwi467YNLt
+	 78J7VJD1oGoXTOzzYzuOlSbgCiSEpKaRjdG/qPrkC1+SUGbvKMEQtJpODhmOGDwOpCQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796766624;
+	c=relaxed/relaxed; t=1796768563;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=8NH4589NygXNQ3BgOSfmj6g2+sm+gk494CkS4g67qGE=;
-	b=H7bTBT8LoiL9q65M3OWBnEwnQn/BNdHjw3Ims+Pv1/qvCYzgiTk0bWorHyddpfyatBK7
-	 cIQJKFOPSXhm/vZ7+kMBS6sqiUT6YbOq+yR9JMSNR5KLWW83eCpdf1VYST0/x2Hfpuyh4
-	 4Y6omKpKhfxIoAODjDYMQ0DJQMxi3Ndgf+2KZiq9XYOvWr+WyP1PxHWF0rqtKOhVo9+Gc
-	 dujNwRhtunukwzN1aQtWg+6i4XocHZ1XbIIDf7gVzLCMFFPuNijBFBPRbCn94zbApeFBq
-	 s0GSKNrlFMxnYVkP6TJR1g6wioWqGJJxA7zoLrkpCh9JTWus4jShveokHl6iVFdl5Sg==
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=oJV8kxoGs28UJeHifplfgx2yarkAV2/GGODme+/YF0Q=;
+	b=gfhh0NgKgEpOwLo0rlgGafIY84LW2xZAc/Ou27Il2jIlwW+86WwQ0oSWMlBOLavnp4eV
+	 CajxUHBJpW0DSddNJqp1s2hxRg6OXhl131Q6ubBd5hots3H7+1h0WFDf6cE5mhVJL0+UC
+	 d8A6iTFH2cO/AwFQ13V5paJpnBmZONYvlhDIUQv4hIm2eDv4dhezlOXNxaSmR7NRn6DRK
+	 plq1QKjq6dzu8mQNOvYOxqkSPwXinvDDJL05VP8XOCT4u6NgrxQxz9vqFuOZ0Qy6PPgz1
+	 L3swgwQL8EY1EBsd70KO++WYca8Zr4BU5ASoFjj6y+wyjlGBe+xtZ0Q3e1rJtlBzu4Q==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796766624;
-	bh=8NH4589NygXNQ3BgOSfmj6g2+sm+gk494CkS4g67qGE=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
+	s=default; t=1796768563;
+	bh=oJV8kxoGs28UJeHifplfgx2yarkAV2/GGODme+/YF0Q=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=WnobBP9ostzEox3cxhTb23eTgBxjpPSt8IZSVMo5hKS3XosKYPtUTL50dVWJjAHG1
-	 3NUoLpf1KiBkbB+klIMw10lhn6RU6ysjkU7OicCHpSw14q80OlFMsHlKsQwfiJf8Kv
-	 KqrZ0HuvToJWmmgRZZIT5VALgBHSDxlX/WC4bT1MzNQzIvv8MHDBBs7BKFsIcoAxax
-	 ci6tfWG3K5IvJhaLpKLxQs/bYZacBasvWFLrxs7p5DQdlDeGbPI2/WFaw2iU5HLjIG
-	 1ysSIH6Oq+6DWay7ly7JBcu2JFZYeTmA7AJ38ztjDm1j7Zy5z5ZSRb7W7AcWgGaW+v
-	 WH/QFxW6gC9Gw==
+	 From;
+	b=r9cT07ktF35gAv2jMXQoUnxpTs+RcA9nv0r8WOndy2603GwWy5tvUBVzB3aSo2fVz
+	 /FxbpOmp28UhsZLt+Jj1mxmYiZlaWlM/ULSBZoLdlKArzwfPx26crX25Qq1C1aZHXw
+	 ptzl0P6GvKkZJOW1BdHQdE0GqIUfFinheWawBKGy612f5MDjmWkoA71FtmijICgnNj
+	 09oH91GromXr7o31x7OSr/DpEbA0NafP2jxdRr1SMRk4LI/unG3h4QUa8KAFw0cG62
+	 BQ4eRCYv+w1UqgMwZs+Bqa6u5V8Sj/kqPVp+MZ8JwuEWgqx6QyONvVRRG44d2Od1S5
+	 QRtibp9YOMj+Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B4D8960ADC;
-	Tue,  8 Dec 2026 21:50:24 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CF74060A8D;
+	Tue,  8 Dec 2026 22:22:43 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D6FA2317
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 21:50:20 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 6CD761C6
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 22:22:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 8546480D85
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 21:50:20 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 5E9278103B
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 22:22:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HOYcurFYMAdC for <intel-wired-lan@lists.osuosl.org>;
- Tue,  8 Dec 2026 21:50:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 18CDC80D84
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
- receiver=<UNKNOWN> 
+ id vAmAqiuhJ6Bu for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  8 Dec 2026 22:22:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1F34681036
+Authentication-Results: smtp1.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
 Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Txuz6ZlD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 18CDC80D84
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 21:50:18 +0000 (UTC)
+ header.s=k20260515 header.b=O2O/99s9
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 1F34681036
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 22:22:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A517961885;
- Tue,  8 Dec 2026 21:50:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41CD51F0092B;
- Tue,  8 Dec 2026 21:50:17 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 4757760CD7;
+ Tue,  8 Dec 2026 22:22:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C7D1F0092B;
+ Tue,  8 Dec 2026 22:22:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796766617;
- bh=8NH4589NygXNQ3BgOSfmj6g2+sm+gk494CkS4g67qGE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Txuz6ZlDNxyJJWdT0hqscxMVYu2+1WpozXpb1+fl1XUppaSJ+G1bA7LC/33IXmU8Q
- y7kMzrOao0KZsZ7gPLixG9ish8QbIfxRWLVzhPvZGO4B3ouY3mLwjcpqJ2LPz+0JD8
- DE7o3gc+e98LpsXCiQ8mxi/qfPkhnhnSAKKVRAAmqECttz18alsk60Uw54wmdcS0UX
- 4cKm4H+LbYaOn/hYAI/92lILTGaljdJ43mj97cgNeletcBOVXt5xEdUpyEWoKBljfZ
- Jm/lWUtKGAiyYO1X1/sfU/BS83IviS0xnNptADCA21rMZ1DKdK7JjZUSvJ2S8oqy0n
- cPBhdoIehIxuQ==
-Message-ID: <sashiko-outbox-257561@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 6/6] e1000e: add .ndo_xdp_xmit support
-To: "Matteo Croce" <technoboy85@gmail.com>
-Cc: bpf@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261204204400.87468-7-technoboy85@gmail.com>
-References: <20261204204400.87468-1-technoboy85@gmail.com>
- <20261204204400.87468-7-technoboy85@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1796768559;
+ bh=oJV8kxoGs28UJeHifplfgx2yarkAV2/GGODme+/YF0Q=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=O2O/99s9cMJbhH/xmcQ8n/ChuxO0rdMsdKv6PTD4xwjobPh+LiaSG0MD4Wui197Ve
+ QAMMRpxvtNbwl5nAvXNy+JK2LtCl92a7Jky9WWk2pJMiXfPhXMVq1foGoNw4wuPt8G
+ bIpufsq3Sh/7her8YVzA4hiOWCxQLvjpyRNo9nATG4DWGnYe629XEPPkyH/fbdRXK7
+ wxvZ/G7nq/SDmxz3V8peYgKPOy+K4TFsLC92HRN7zulcm5kpjH0cVZsf91vJAM8257
+ RGPMW1md8qsb+iid69BH4SqZSm5OE21GHcGcNKp01bBYJtWCXn+/MeoFGANkLn6mSg
+ RLazG89XxFmIg==
+Subject: Re: [PATCH net v2 01/10] ice: replay UDP tunnel ports after a core or
+ global reset
+From: netdev-bot+sashiko@kernel.org
+To: poros@redhat.com
+Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ henry.w.tieman@intel.com, anirudh.venkataramanan@intel.com,
+ michal.swiatkowski@linux.intel.com, jbrandeb@kernel.org,
+ preethi.banala@intel.com, kiran.patil@intel.com, dan.nowlin@intel.com,
+ stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, alexander.nowlin@intel.com, 
+ aleksandr.loktionov@intel.com, ivecera@redhat.com
+Date: Tue, 08 Dec 2026 22:22:37 +0000
+Message-ID: <179676855713.3148.7556078167147902437@kernel.org>
+In-Reply-To: <20261207102028.1027184-2-poros@redhat.com>
+References: <20261207102028.1027184-2-poros@redhat.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:50:16 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -117,7 +131,6 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
@@ -125,288 +138,258 @@ X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] e1000e: multi-frag xdp_frame freed before fragment DMA unmap
-- [High] e1000e: deferred TDT update in e1000_xdp_xmit() triggers BUG_ON
-  on down
-- [High] e1000e: missing carrier check in e1000_xdp_xmit() causes reset
-  loop
-- [Medium] e1000e: e1000_xdp_xmit_frame() omits 17-byte minimum Tx
-  length check
-- [Medium] e1000e: e1000_xdp_tx_buff() omits 17-byte minimum Tx length
-  check
-- [Medium] e1000e: unconditional txq_trans_cond_update() hides Tx hangs
-- [Medium] e1000e: missing write barrier before next_to_use in
-  e1000_xdp_xmit_frame()
-- [Medium] e1000e: e1000_xdp_xmit_frame() does not split buffers by
-  tx_fifo_limit
-- [Medium] e1000e: missing acquire/release ordering on __E1000_DOWN in
-  e1000_xdp_xmit()
-- [Medium] e1000e: missing write barrier before next_to_use in
-  e1000_xdp_xmit_frame()
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
+
+Critical: 0 · High: 2 · Medium: 0 · Low: 2
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] ice_rebuild() (drivers/net/ethernet/intel/ice/ice_main.c:7805)
+  now calls udp_tunnel_nic_reset_ntf(vsi->netdev) from the service task…
+- [High] ice: udp_tunnel_nic_reset_ntf() runs too late in ice_rebuild()
+- [Low] The patch carries `Fixes: a4e82a81f573` (v5.8), so it is a stable
+  candidate for every LTS tree from 5.10 to 6.12.
+- [Low] In ice_rebuild(), the only gate on the new
+  udp_tunnel_nic_reset_ntf() call is reset_type != ICE_RESET_PFR.
+
 --
 
-commit f8835d3ab54a3395f0a50fc48e8b39e8213ce948
-Author: Matteo Croce <technoboy85@gmail.com>
+ice: replay UDP tunnel ports after a core or global reset
 
-e1000e: add .ndo_xdp_xmit support
+This patch calls udp_tunnel_nic_reset_ntf() from ice_rebuild() after a
+CORER, GLOBR or EMPR. The udp_tunnel_nic core then reprograms the VXLAN
+and GENEVE ports that were lost when the DDP package was reloaded. PF
+resets are left alone because they keep the package and the tunnel table.
 
-This commit implements .ndo_xdp_xmit for e1000e so the device can be a
-target of XDP_REDIRECT, including multi-buffer frames, sharing the Tx ring
-with the regular transmit path under the Tx queue lock.  It also switches
-e1000e_down() to netif_tx_disable() so Tx ring cleanup waits for concurrent
-.ndo_xdp_xmit calls, and advertises the XDP features via
-libeth_xdp_set_features().
-
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/eth=
-ernet/intel/e1000e/netdev.c
-> index 9926cd84ce21f..607da8121d42d 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-
-[ ... ]
-
-> @@ -6875,6 +6884,138 @@ static int e1000_xdp(struct net_device *netdev, s=
-truct netdev_bpf *xdp)
-
-[ ... ]
-
-> +	if (unlikely(e1000_desc_unused(tx_ring) < nr_frags + 1))
-> +		return false;
-> +
-> +	first =3D tx_ring->next_to_use;
-> +	i =3D first;
-> +
-> +	for (u32 f =3D 0; f <=3D nr_frags; f++) {
-> +		dma_addr_t dma;
-> +		u32 len;
-> +
-> +		if (!f) {
-> +			len =3D xdpf->len;
-> +			dma =3D dma_map_single(dev, xdpf->data, len,
-> +					     DMA_TO_DEVICE);
-> +		} else {
-> +			const skb_frag_t *frag =3D &sinfo->frags[f - 1];
-> +
-> +			len =3D skb_frag_size(frag);
-> +			dma =3D skb_frag_dma_map(dev, frag);
-> +		}
-
-[Severity: Medium]
-Can a linear buffer or fragment exceed adapter->tx_fifo_limit here?
-
-e1000_xmit_frame() and e1000_tx_map() split buffers into chunks of at most
-adapter->tx_fifo_limit bytes (6048 bytes on ICH9/ICH10 with jumbo frames,
-1952 bytes at default MTU, and capped at 24 KB across all variants).  A
-redirected jumbo frame on ICH9/ICH10, or a frame grown by a devmap egress
-XDP program via bpf_xdp_adjust_tail() after xdp_ok_fwd_dev(), can exceed
-tx_fifo_limit and overrun the Tx FIFO or hang the Tx unit; if a segment
-ever exceeds 65535 bytes, assigning len to u16 buffer_info->length also
-truncates the unmap length and ORs upper bits into lower.data in
-e1000_xdp_tx_desc().
-
-Splitting buffers by adapter->tx_fifo_limit and accounting for the
-resulting descriptor count before placing the frame on the ring would match
-the regular Tx path.
-
-[Severity: Medium]
-Does e1000_xdp_xmit_frame() need to enforce the 17-byte minimum packet
-length required by e1000e hardware?
-
-As documented in commit 6e97c170db38 ("e1000e: Minimum packet size must be
-17 bytes") and enforced by skb_put_padto(skb, 17) in e1000_xmit_frame(),
-hardware with TCTL.PSP set requires at least 17 bytes before hardware
-padding and FCS insertion.  XDP programs can shrink frames down to ETH_HLEN
-(14 bytes) via bpf_xdp_adjust_tail(), which would violate that limit and
-risk corrupted transmissions or Tx hangs.
-
-> +
-> +		if (dma_mapping_error(dev, dma))
-> +			goto unmap;
-> +
-> +		buffer_info =3D &tx_ring->buffer_info[i];
-> +		buffer_info->type =3D E1000_TX_BUF_XDP_XMIT;
-> +		buffer_info->xdpf =3D f ? NULL : xdpf;
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+> index 9644b25e79355..b32b532ec3017 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+> @@ -7799,8 +7799,11 @@ static void ice_rebuild(struct ice_pf *pf, enum ice_reset_req reset_type)
+>  		ice_rebuild_arfs(pf);
+>  	}
+>  
+> -	if (vsi && vsi->netdev)
+> +	if (vsi && vsi->netdev) {
+>  		netif_device_attach(vsi->netdev);
+> +		if (reset_type != ICE_RESET_PFR)
+> +			udp_tunnel_nic_reset_ntf(vsi->netdev);
 
 [Severity: High]
-Does storing xdpf on the first buffer free fragment pages before they are
-DMA-unmapped?
+Does this call come too late in ice_rebuild()?
 
-e1000_clean_tx_irq() walks descriptors forward from first to last, calling
-e1000_put_txbuf() on each slot.  On the first descriptor, e1000_put_txbuf()
-calls xdp_return_frame(buffer_info->xdpf), which immediately returns all
-fragment pages in sinfo->frags[] to their page_pool or allocator while
-subsequent descriptors still hold active DMA_TO_DEVICE mappings and have
-not yet called dma_unmap_page().
+For CORER, GLOBR and EMPR, ice_load_pkg() -> ice_init_pkg() ->
+ice_init_pkg_hints() clears hw->tnl near the top of ice_rebuild(). The
+ports are only restored here, after ice_vsi_rebuild_by_type(pf,
+ICE_VSI_PF) and ice_fdir_replay_fltrs() have already run. Both of those
+look up the open tunnel ports through ice_get_open_tunnel_port().
 
-Storing xdpf on buffer_info[last] (like skb in e1000_tx_map()) fixes
-e1000_clean_tx_irq(); e1000_clean_tx_ring() also iterates from index 0 to
-count - 1, so it would still need to unmap before freeing for wrapped
-multi-frag frames.
+ice_vsi_rebuild_by_type() replays the switch rules through this chain:
 
-[ ... ]
+  ice_replay_vsi()
+    ice_replay_vsi_all_fltr()
+      ice_replay_vsi_adv_rule()
+        ice_add_adv_rule()
+          ice_fill_adv_packet_tun()
 
-> +		e1000_xdp_tx_desc(tx_ring, i, dma, len, f =3D=3D nr_frags);
+Take an ICE_SW_TUN_VXLAN or ICE_SW_TUN_GENEVE rule, such as a tc flower
+filter on the PF VSI that matches on a tunnel. For that rule,
+ice_fill_adv_packet_tun() returns -EIO when ice_get_open_tunnel_port()
+finds no port.
 
-[Severity: Medium]
-Does e1000_xdp_tx_buff() (added earlier in this series by commit
-"e1000e: add XDP support") have the same missing 17-byte minimum length
-check before calling e1000_xdp_tx_desc()?
+hw->tnl is still empty at that point, so the replay fails and
+ice_rebuild() jumps to err_vsi_rebuild. That sets ICE_RESET_FAILED and
+ICE_NEEDS_RESTART, and the new udp_tunnel_nic_reset_ntf() call is never
+reached. The interface then stays down until the driver is reloaded.
 
-An attached XDP program can shrink a received packet to 14-16 bytes with
-bpf_xdp_adjust_tail() and return XDP_TX, submitting a sub-17-byte frame to
-hardware with TCTL.PSP enabled.
+The same thing happened before this patch, because the ports were never
+restored at all. But the patch is meant to make tunnel offloads survive
+these resets. With the call placed here, the configuration that uses
+tunnel rules still breaks.
 
-[ ... ]
+Flow Director has a quieter version of the same problem.
+ice_fdir_replay_fltrs() -> ice_fdir_write_all_fltr() skips the
+ICE_FD_HW_SEG_TUN segment when ice_get_open_tunnel_port(..., TNL_ALL)
+returns false. The tunneled half of each ntuple filter is therefore
+silently not reprogrammed. A few lines later this call brings the ports
+back.
 
-> +	/* the frame is completed when its last descriptor is done */
-> +	tx_ring->buffer_info[first].next_to_watch =3D last;
-> +	tx_ring->buffer_info[last].segs =3D 1;
-> +	tx_ring->buffer_info[last].bytecount =3D xdp_get_frame_len(xdpf);
-> +
-> +	tx_ring->next_to_use =3D i;
+When such a filter is deleted later, ice_fdir_write_all_fltr() sees an
+open port and tries to remove a tunnel entry that was never programmed.
+Hardware and hw->fdir_list_head no longer agree.
 
-[Severity: Medium]
-Is a write barrier missing before publishing tx_ring->next_to_use?
+There is also a smaller issue. ice_vsi_rebuild_by_type() enables the PF
+VSI via ice_ena_vsi(), so Rx traffic flows before the boost TCAM
+entries are back.
 
-Unlike e1000_tx_queue(), which runs wmb() before updating next_to_use,
-e1000_xdp_xmit_frame() updates next_to_use directly while
-e1000_clean_tx_irq() can run locklessly on another CPU.  On weakly-ordered
-architectures, e1000_clean_tx_irq() can observe the new next_to_use before
-buffer_info[first].next_to_watch and buffer_info[last] metadata are
-visible, reading a stale next_to_watch from a previous ring wraparound and
-misaccounting Tx packets/bytes or BQL state.
+ice_udp_tunnel_set_port() -> ice_create_tunnel() -> ice_update_pkg()
+only seems to need the control queues and the reloaded package. Could
+the replay move up so it runs before ice_vsi_rebuild_by_type(pf,
+ICE_VSI_PF), for example right after the package reload?
 
-[ ... ]
+If the udp_tunnel_nic core cannot be asked to sync that early, for
+instance while the netdev is still detached, would ice need to restore
+hw->tnl itself before the switch and Flow Director replays?
 
-> +	/* e1000e_down() takes the lock after setting the flag, so the Tx ring
-> +	 * can't be cleaned while the frames are being placed on it
-> +	 */
-> +	if (unlikely(test_bit(__E1000_DOWN, &adapter->state))) {
-> +		__netif_tx_unlock(nq);
-> +		return -ENETDOWN;
+[Severity: High]
+Can this race with udp_tunnel_nic_unregister() and access a freed
+struct udp_tunnel_nic?
+
+ice_rebuild() runs from the service task without RTNL.
+__udp_tunnel_nic_reset_ntf() reads the pointer without a lock and then
+takes a mutex that lives inside the object it points to:
+
+net/ipv4/udp_tunnel_nic.c:__udp_tunnel_nic_reset_ntf() {
+    ...
+	utn = dev->udp_tunnel_nic;
+	if (!utn)
+		return;
+
+	mutex_lock(&utn->lock);
+    ...
+}
+
+On the unregister side, which holds RTNL from unregister_netdev(), utn is
+freed before the pointer is cleared:
+
+net/ipv4/udp_tunnel_nic.c:udp_tunnel_nic_unregister() {
+    ...
+	cancel_delayed_work_sync(&utn->work);
+
+	udp_tunnel_nic_free(utn);
+release_dev:
+	dev->udp_tunnel_nic = NULL;
+    ...
+}
+
+utn->lock serializes table operations, but it cannot keep the object that
+contains it alive. Only RTNL orders a reader against this free.
+
+In ice_remove(), the netdev is unregistered before the service task is
+stopped:
+
+ice_remove()
+  ice_unload()
+    ice_unregister_netdev()
+      unregister_netdev()
+        udp_tunnel_nic_unregister()   frees utn
+  ice_deinit()                        sets ICE_SERVICE_DIS / ICE_DOWN
+    ice_deinit_dev()
+      ice_service_task_stop()
+
+Firmware or another PF can raise a CORER, GLOBR or EMPR during
+ice_unload(). That would still schedule ice_service_task() ->
+ice_reset_subtask() -> ice_rebuild(). ice_rebuild() checks ICE_DOWN only
+on entry, and for EMPR it first sleeps for ICE_EMP_RESET_SLEEP_MS.
+
+The rebuild could then:
+
+- load utn and block on utn->lock while unregister holds it,
+- walk utn->entries and call the ice set_port callbacks while
+  udp_tunnel_nic_free() runs,
+- call mutex_unlock() on freed memory.
+
+The kernel-doc for udp_tunnel_nic_reset_ntf() in include/net/udp_tunnel.h
+still says:
+
+ * This function must be called with rtnl lock held, and will issue all
+ * the callbacks before returning.
+
+The commit message says:
+
+    No rtnl_lock is needed since commit 1ead7501094c
+    ("udp_tunnel: remove rtnl_lock dependency").
+
+Is that accurate? Commit 1ead7501094c replaced RTNL with utn->lock for
+serializing table operations. It does not seem to protect the lifetime of
+utn when the caller does not hold RTNL.
+
+The i40e fix cited in the commit message takes RTNL around the same call:
+
+drivers/net/ethernet/intel/i40e/i40e_main.c:i40e_rebuild() {
+    ...
+	if (!lock_acquired)
+		rtnl_lock();
+
+	/* repopulate tunnel port filters */
+	udp_tunnel_nic_reset_ntf(main_vsi->netdev);
+    ...
+}
+
+mlx5e and qede also take RTNL around this call. Would it be safer to wrap
+it in rtnl_lock()/rtnl_unlock() here too?
+
+A later patch in the series reorders ice_remove() by moving
+ice_setup_mc_magic_wake() earlier. The call site stays the same, and so
+does the order of unregister and service task stop. The window still
+seems open at the end of the series.
+
+[Severity: Low]
+This patch has a Fixes: tag for a4e82a81f573 ("ice: Add support for tunnel
+offloads"), which makes it a stable candidate for the 5.10 through 6.12
+LTS trees. Is it safe to backport there as is?
+
+Before 1ead7501094c, __udp_tunnel_nic_reset_ntf() started with
+ASSERT_RTNL(). RTNL was the only serialization for the udp_tunnel_nic
+tables, and the sync work ran under rtnl_lock().
+
+The ice_rebuild() context is unchanged in those trees, so a clean
+cherry-pick would trigger the ASSERT_RTNL() warning. It would also race
+the table walk and the set_port callbacks against RTNL-protected updates
+and the sync work.
+
+The tags don't mention the dependency on 1ead7501094c. They also don't say
+that older trees need the call wrapped in rtnl_lock()/rtnl_unlock(), as
+i40e_rebuild() does. Taking RTNL here, as suggested above, would make the
+backport safe as well.
+
+[Severity: Low]
+Should this replay be skipped if the PF fell into safe mode earlier in the
+same rebuild?
+
+For non-PFR resets, ice_rebuild() reloads the package earlier:
+
+	if (!ice_is_safe_mode(pf)) {
+		...
+		else
+			/* Reload DDP Package after CORER/GLOBR reset */
+			ice_load_pkg(NULL, pf);
+	}
+
+If that reload fails, ice_load_pkg() puts the PF into safe mode:
+
+	if (!ice_is_init_pkg_successful(state)) {
+		/* Safe Mode */
+		clear_bit(ICE_FLAG_ADV_FEATURES, pf->flags);
+		return;
+	}
+
+The netdev's udp_tunnel_nic registration and hw->tnl are kept.
+ice_init_pkg_hints() runs before the download, so the entries still look
+valid.
+
+The new call then runs ice_udp_tunnel_set_port() -> ice_create_tunnel() ->
+ice_update_pkg() for every previously offloaded port. Each one sends a
+boost TCAM package update AdminQ command to firmware that has no DDP
+package active.
+
+The likely result is failed AQ commands and repeated "Error adding UDP
+tunnel" and "UDP tunnel port sync failed" messages. If firmware accepted
+the update, hw->tnl.tbl[].port would report the ports as offloaded while
+the device is in safe mode.
+
+Before this patch, the rebuild path never touched the boost TCAM. A user
+adding a new VXLAN or GENEVE port could already reach ice_create_tunnel()
+in safe mode, though.
+
+Would adding !ice_is_safe_mode(pf) to the condition avoid this?
+
 > +	}
 
-[Severity: High]
-Should this also check netif_carrier_ok(netdev)?
-
-e1000_configure_tx() leaves E1000_TCTL_EN disabled until
-e1000_watchdog_task() brings the link up, and both e1000e_open() and
-e1000e_up() clear __E1000_DOWN while carrier is still off.  If redirected
-XDP traffic queues frames before link comes up (or after link drops),
-e1000_watchdog_task() sees !netif_carrier_ok(netdev) with descriptors on
-tx_ring, sets FLAG_RESTART_NOW, and schedules adapter->reset_task in a
-continuous reset loop, repeatedly holding rtnl_lock() and preventing link
-recovery.
-
-[Severity: Medium]
-Can weakly-ordered CPUs reorder loads of tx_ring fields ahead of
-test_bit(__E1000_DOWN, &adapter->state) when e1000_set_ringparam() resizes
-the ring?
-
-CPU0                                  CPU1
-e1000_set_ringparam()
-  e1000e_down()
-  e1000e_free_tx_resources()
-  memcpy(adapter->tx_ring, ...)
-  e1000e_up()
-    clear_bit(__E1000_DOWN, ...)
-                                      e1000_xdp_xmit()
-                                        __netif_tx_lock(nq, ...)
-                                        test_bit(__E1000_DOWN, ...)
-                                        e1000_xdp_xmit_frame()
-                                          read tx_ring->buffer_info
-                                            <-- stale NULL or freed pointer
-
-e1000_set_ringparam() replaces adapter->tx_ring while IFF_UP remains set
-and without taking nq->_xmit_lock, and e1000e_up() / e1000e_open() clear
-__E1000_DOWN with an unordered clear_bit().  Because a control dependency
-does not order loads, a weakly-ordered CPU can speculatively load a stale
-buffer_info, desc, or count before seeing __E1000_DOWN cleared.  Pairing
-clear_bit_unlock() in e1000e_up()/e1000e_open() with test_bit_acquire()
-here (or clearing __E1000_DOWN under nq->_xmit_lock) would close the race.
-
-> +
-> +	txq_trans_cond_update(nq);
-> +
-> +	while (nxmit < n && e1000_xdp_xmit_frame(tx_ring, frames[nxmit]))
-> +		nxmit++;
-
-[Severity: Medium]
-Does calling txq_trans_cond_update(nq) unconditionally mask Tx hangs?
-
-When a hardware Tx hang occurs, e1000_print_hw_hang() only stops the queue
-and relies on dev_watchdog() timing out nq->trans_start to trigger
-e1000_tx_timeout() -> reset_task.  If the Tx ring is hung and full,
-e1000_xdp_xmit_frame() returns false (nxmit =3D=3D 0), yet every incoming
-redirect still refreshes trans_start and prevents recovery.  Updating
-trans_start only when nxmit > 0 avoids suppressing dev_watchdog().
-
-[Severity: Medium]
-In this batching loop, can advancing tx_ring->next_to_use without paired
-acquire/release ordering cause e1000_clean_tx_irq() to clean across an
-intervening SKB and leak BQL inflight bytes?
-
-CPU0                                  CPU1
-e1000_xdp_xmit()
-  e1000_xdp_xmit_frame() [slot 10]
-    buffer_info[10].next_to_watch =3D 10
-    tx_ring->next_to_use =3D 11
-                                      e1000_clean_tx_irq()
-                                        if (i =3D=3D tx_ring->next_to_use)
-                                        eop =3D buffer_info[10].next_to_wat=
-ch
-                                          <-- sees stale eop =3D 12
-  [slot 11 SKB, slot 12 queued, TDT]
-                                        while (eop_desc->upper & DD)
-                                          cleans slots 10..12 as one frame
-                                          <-- SKB freed without BQL update
-
-e1000_put_txbuf() does not clear buffer_info->next_to_watch, and
-e1000_clean_tx_irq() checks tx_ring->next_to_use and loads
-buffer_info[i].next_to_watch without a paired smp_load_acquire() /
-smp_rmb().  If a stale next_to_watch spans across a subsequent SKB from
-e1000_xmit_frame(), e1000_clean_tx_irq() frees the SKB without accounting
-its bytes in netdev_completed_queue(), permanently leaking BQL inflight
-bytes.  Pairing smp_store_release() on tx_ring->next_to_use with
-smp_load_acquire() in e1000_clean_tx_irq() (or clearing next_to_watch on
-reclaim) would prevent cross-frame cleaning.
-
-> +
-> +	if (flags & XDP_XMIT_FLUSH)
-> +		e1000_xdp_ring_update_tail(tx_ring);
-> +
-> +	__netif_tx_unlock(nq);
-
-[Severity: High]
-Can skipping e1000_xdp_ring_update_tail() when XDP_XMIT_FLUSH is not set
-trigger BUG_ON(tdt !=3D tx_ring->next_to_use) in e1000_flush_tx_ring()?
-
-CPU0                                  CPU1
-bq_enqueue() [count =3D=3D 16]
-  e1000_xdp_xmit(..., flags=3D0)
-    next_to_use advances
-    [TDT(0) not updated]
-    __netif_tx_unlock(nq)
-                                      e1000e_down()
-                                        set_bit(__E1000_DOWN, ...)
-                                        netif_tx_disable(netdev)
-                                        ...
-                                        e1000_flush_tx_ring()
-                                          tdt =3D er32(TDT(0))
-                                          BUG_ON(tdt !=3D next_to_use)
-                                            <-- kernel panic
-
-bq_enqueue() calls .ndo_xdp_xmit with flags =3D=3D 0 at DEV_MAP_BULK_SIZE a=
-nd
-defers XDP_XMIT_FLUSH until __dev_flush() at the end of the ingress NAPI
-poll (and a devmap egress program can drop the trailing batch so the flush
-never arrives).  Once e1000e_down() sets __E1000_DOWN, any later
-XDP_XMIT_FLUSH returns -ENETDOWN without updating TDT(0), so PCH SPT and
-newer (I219+) devices panic in e1000_flush_tx_ring() during down, reset, or
-suspend.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204204400.8746=
-8-1-technoboy85@gmail.com?part=3D6
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207102028.1027184-1-poros%40redhat.com
