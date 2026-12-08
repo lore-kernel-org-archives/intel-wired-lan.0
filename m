@@ -1,73 +1,74 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663EB606A33A
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 12:10:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1D6606A339
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 12:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=zWzDeJol;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WjTIkDxr
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=osEI+5yr;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZGN/3EyF
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 41484405CD;
-	Tue,  8 Dec 2026 12:10:28 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9D4BE80D9D;
+	Tue,  8 Dec 2026 12:10:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zwU8-AAxqEOp; Tue,  8 Dec 2026 12:10:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7454F405B4
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796731826;
-	b=OWDbAc2wKUVbLiplflCVKsgb+t/YowJQDD9n2susTIwkDvZAAh90MrxBL+xbm3ObUAQ4
-	 B1EA8pkG8capZZHIWgt0sPFws33QVZCvVY7jc0aznj1UoclqRGY7bE02Q4Mut/rFkoPtg
-	 ET3BFknkBSgj6SpFeOyVYAIfqpRnY4jnTc70I+MFy8zEsVNl/BeB18ThaGH1KJupxW8zX
-	 Qz8qPMZLeikrctX5NgKu80JwxlDONxrCQf8GiZbSSQ+4016EAW7DcBIeZz3+FB4QBqfzy
-	 qtmqPNtdxDjedwu41/z0+7COH90PsiWJSeA2DDav5t6ESQu19npErrpK+scOGasqjvA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id SxJ0Bo_Y5Bbw; Tue,  8 Dec 2026 12:10:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 44D8480DA5
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796731829;
+	b=G54aGWE1D0QjA3UWrI8uLaEdm2rWtkvwgXGKdwFRliqP0848zaAFWOAVu5MDTOJQXkP9
+	 ImjUPBwz8JMgzMP/LJtjeG9XNd0sKpPRLxypW9Yz6la/Uiunnha8knCrYrQnEt0na6Ja1
+	 EeoL0NFQ9pWi2mb+Mlz39Ds9hTOaS+ojMvsBJ3ol9lNI2wkvN8I0GU+EEP3ZEx+BiWXRj
+	 Lt/iBkzmlVm6AvLIievBY4Om1/GAbP6Ebkq22SLVmGzc8IthwxgqxwqN/NP9m1/SAYlt7
+	 nOk/IOl2kVgkcRUUAar1mpjm1+tcwN4ENS/pWCE8Q/q/QzhFZZOjxC5oMazxd09mk1A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796731826;
+	c=relaxed/relaxed; t=1796731829;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
 	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
 	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=V2nI2XY1a/nU77xIiJe6Pd6GrLjcU0efxRyxhi4Sy2s=;
-	b=FBVB5td0PtWZBWBvFEItpHEOYKIEGVcJDKyBwqnNOz6AQCseOqKlSEr4wPjNfHMlh+do
-	 h5mrjY/zo0yvvTnPr+D9cA2j0SBrgB9jf8R4RxMfPCDzzZ75gFvVZHNFbpRg+z+wFwGdI
-	 AIeZevDEwOIYkQox57DdL6u6m955DPTcH+z98JYhUIYscc6lzZV2ioVNyrK+5Wxp4g/cw
-	 kC+r4ioXgJwAiBlybC+9l4hZjCWvByB4gD22BY5/PlQyz9lCihvyC8hfp4rNb7QPdrZpr
-	 WBYeXptz/8chIGYpN0Klzvso9aVf2D/Hotpw8ptJ7yzOYqKj/4TJQrkpAebFuNFp8IA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=JF67jIZv7jGUqMxi1VuMaLzsA9JAXN2PyFsBWMIndcw=;
+	b=rRkG1E8hBjG2Hsmz06qgNB74bcrO3MzCSqxnDWtXt7n2WgWPkCn+fDpnWUQmwmBhahUr
+	 Vpa6FgzZYl2/8u7nEFyYFwZgvEbH1DrygJSrA2ZQETmbLNihXaOSRGeyEHIiBB6DQ/2F+
+	 YyqCj4FPLOz5jF9Hh+maxjK7F/xXIG4/+2COEZN+xwSPwNxfKAxeFyOOVXlYqEnhb/C+H
+	 Z9UQq+R/2RlbH9yTCAjaHPpBPkW/MgSl/NsgyLjJY/+h8qZxS0x5MR/MZHNTlyiHZSow0
+	 UAAX8fxjptxhdDjpcuIuBOdIEeTG7H0JNTfFjSZX2Pp4vEkiA2fKCPINAeSDNnkuBpg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796731826;
-	bh=V2nI2XY1a/nU77xIiJe6Pd6GrLjcU0efxRyxhi4Sy2s=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=zWzDeJol6EKaokPVQqzoPHkmtua0THHIwAR/M3bkyWq1pn7pkyXNQX/aANavdg358
-	 aYdEQsWaAmYJpdo2My08132aQlTC0p9g4IxZTQjEJQja2YNG9FaxGrQvfxXAWPBvMz
-	 pl7lQ/QT8oNF1+1y7kLsmMVR5gs1Rsl2tjfI4+rlHQB4mVA7OBecdVZ2ZZPuPBVIl0
-	 lw/08K1FUfqo4pRQSB7ERsT8BgOyhLiMh2ih1/rCej9iRgybjUG1AJT2pMqmZ9YOuB
-	 lA1XugrN3xW9s3dia+2cZN+x5P7++CXrdycT3BQ8DAHbCcsc3FUuJXUYIgQreDkp6E
-	 g4lKOKxYK/z8g==
+	s=default; t=1796731829;
+	bh=JF67jIZv7jGUqMxi1VuMaLzsA9JAXN2PyFsBWMIndcw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=osEI+5yrr/JAWC5kFyZyG2S2AKvc5b1CsNu/3tDNH2sY3HKH6wkZtdHWX1LfbqpWY
+	 LPafYq88mbaDx2FXaTDD24IuIqMgTsR9fIkCSOTQcde+DIfPhNwwhOM1q6Ys0MIawt
+	 xJ5eAKoJqzIhlQ8+UwR4r+RpVCqTPTcVwNuHx/Iq7u3zik23qF4qc5upktV5fon5nY
+	 AaQ+SIIaFtpbsMI0g3K6QWaKkiIRchowdm80FFD43Ums0E+5LV8Ut/xZWdXSUK1DrH
+	 ksbSeKWvLDwQzxTAEgA7bsC9WkGMPP9enAHvfLQurjBN/UQNIAuKLJ8VGSFECOvoml
+	 Cl6dbMSGoNNFA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7454F405B4;
-	Tue,  8 Dec 2026 12:10:26 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 1E64E36A
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 12:10:25 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 44D8480DA5;
+	Tue,  8 Dec 2026 12:10:29 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2D17636A
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 12:10:28 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 10AE6400E5
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 12:10:25 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 1EC5B400E5
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 12:10:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1BczyeM9ig_7 for <intel-wired-lan@lists.osuosl.org>;
- Tue,  8 Dec 2026 12:10:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 98863400AD
+ id KbldQdokTesR for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  8 Dec 2026 12:10:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 5F4EE400AD
 Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=192.198.163.19
 Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.19;
@@ -75,39 +76,39 @@ Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.19;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=WjTIkDxr
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
+ header.a=rsa-sha256 header.s=Intel header.b=ZGN/3EyF
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 98863400AD
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 12:10:23 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 5F4EE400AD
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 12:10:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796731824; x=1828267824;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=V2nI2XY1a/nU77xIiJe6Pd6GrLjcU0efxRyxhi4Sy2s=;
- b=WjTIkDxrfXSQKWU7cKjuaQVOYFtRZznotRbDeMY8DQhTx4WVaIgh+MXj
- nnlW4E9i4k4/BbP3I+YN00uJufKvAtFXv9lrerWgdLVT9ztyn+BQPDV6w
- Km3JK54Os1+OcbFzJU5+obssU4xTpg6VQmb5diHJWZIETP3GodQyRqVqU
- 2+aOR08tVcoowjNBcc95tXcA2RGjXz4S+BJ04bVZuv9IPOVBOi9aJTcHW
- h0bf05XkLVeuJlpk7sdEAqOjElVdOKsoZgWSSROyPIhWLYkFLHJA80oWb
- foCqBojtNaPD9SVqBF8wR1DLBVdkmB/avbmd2Yd+Mvx85jfERuMBbe0BX A==;
-X-CSE-ConnectionGUID: WipHJIQgQouEfaAZ5YI9ag==
-X-CSE-MsgGUID: /lv6XeBnSo6HEmOMTqWNhQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5692939"
+ t=1796731827; x=1828267827;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=JF67jIZv7jGUqMxi1VuMaLzsA9JAXN2PyFsBWMIndcw=;
+ b=ZGN/3EyFbh/Hz4IPnFM/lUlR9vnaVhVnLeLZFo9k+BewCYwlnZFMSGJ+
+ N+SCN3V9rnCkqfw36FUQAkYNowZLZD9lXbWsx/ju/N67MRAqhrmYftynj
+ XyZ4nTxrDyK0/eEvx8KGeayWNdSGisKYhMydhxu4nUX8vlVjwNsw8cTfV
+ sTAgnRtVSlUO5rDckjdUph1IRxzoOfULTd5Rms96Unw126FAgh+gWZWr2
+ rT+EosEW3JfR3hGFj+JSGZ1OwKplO9A6jR3CPweR5vokaL7hRQvnI90xU
+ vOntvia71Kp2CiyKEpPFjI5NajRApEPMqFQrCowMcQMlTQ1Om0gqhkwug g==;
+X-CSE-ConnectionGUID: FJAv/JlHSfKo37TYbHsytw==
+X-CSE-MsgGUID: IkhTsijfRdi5QZf/W7pmOA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5692942"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5692939"
+   d="scan'208";a="5692942"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 04:10:22 -0800
-X-CSE-ConnectionGUID: efnolecZQAS2nksOJqZp8A==
-X-CSE-MsgGUID: 309+z9xcR7qsqPwg4Z3DhA==
+ 08 Dec 2026 04:10:26 -0800
+X-CSE-ConnectionGUID: e4hVgsR7QP2dxli/A2wKOg==
+X-CSE-MsgGUID: bZbNepdTQaagNCRXiCrtaw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14837366"
+   d="scan'208";a="14837384"
 Received: from boxer.igk.intel.com ([10.102.20.173])
- by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 04:10:18 -0800
+ by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 04:10:22 -0800
 From: Magnus Karlsson <magnus.karlsson@intel.com>
 To: netdev@vger.kernel.org, magnus.karlsson@intel.com,
  magnus.karlsson@gmail.com, maciej.fijalkowski@intel.com, sdf@fomichev.me,
@@ -116,13 +117,14 @@ To: netdev@vger.kernel.org, magnus.karlsson@intel.com,
  kerneljasonxing@gmail.com
 Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
  przemyslaw.kitszel@intel.com, jacob.e.keller@intel.com
-Subject: [PATCH net-next v2 00/11] xsk: ice: USO support for AF_XDP
-Date: Tue,  8 Dec 2026 13:09:48 +0100
-Message-Id: <20261208120959.1194255-1-magnus.karlsson@intel.com>
+Subject: [PATCH net-next v2 01/11] xsk: add USO support for skb path
+Date: Tue,  8 Dec 2026 13:09:49 +0100
+Message-Id: <20261208120959.1194255-2-magnus.karlsson@intel.com>
 X-Mailer: git-send-email 2.38.1
+In-Reply-To: <20261208120959.1194255-1-magnus.karlsson@intel.com>
+References: <20261208120959.1194255-1-magnus.karlsson@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -134,298 +136,750 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds UDP Segmentation Offload (USO) to AF_XDP. An
-application submits one Ethernet frame holding a single IP and UDP
-header followed by the aggregate UDP payload, and the device emits a
-train of MTU-sized UDP datagrams. Patch 1 implements it for copy mode
-(the skb path), and patch 2 adds the xsk core support for zero-copy
-drivers. Patch 3 is an ice preparation that adds Tx descriptor
-builders, and patch 4 implements USO for zero-copy mode in the ice
-driver. Patches 5-11 add USO test cases to the AF_XDP selftests in
-selftests/net/lib/xsk, run by drivers/net/xsk.py.
+Add UDP Segmentation Offload (USO) to the AF_XDP Tx metadata interface
+and implement it for copy mode. An application submits one Ethernet
+frame holding a single IP and UDP header followed by the aggregate UDP
+payload, and the device emits a train of MTU-sized UDP datagrams.
 
-AF_XDP never segments these packets itself: a request is rejected
-unless the device offers USO. For the ice zero-copy path, the
-segmentation is done in HW. In copy mode, the packet is passed
-unsegmented to the bound device's driver, and as with UDP_SEGMENT
-sockets, how the driver carries out the segmentation is up to it.
-Stacked devices (VLAN, bonding, macvlan) forward the packet to a lower
-device that may segment it in SW.
+The uAPI adds the XDP_TXMD_FLAGS_USO flag and splits the reserved u32 in
+the request part of struct xsk_tx_metadata into two u16 fields:
+segment_size, the L4 payload bytes per output segment, and
+network_offset, the L3 header offset. The fields are not specific to
+UDP, so that a later TCP segmentation offload can reuse them with a flag
+of its own. USO requires XDP_TXMD_FLAGS_CHECKSUM, with csum_start
+pointing at the UDP header, csum_offset at its checksum field and the
+checksum field seeded with the partial pseudoheader checksum of the
+aggregate packet. It cannot be combined with XDP_TXMD_FLAGS_TIMESTAMP or
+XDP_UMEM_TX_SW_CSUM. Launch time is supported and applies to the start
+of the segmented packet.
 
-The design extends the existing Tx metadata support in AF_XDP. One new
-flag, XDP_TXMD_FLAGS_USO, is added, and the reserved u32 in the
-request part of struct xsk_tx_metadata is split into two u16 fields
-called segment_size and network_offset. They are not specific to UDP,
-so a later addition such as TCP segmentation offload could reuse them
-with a flag of its own. Zero-copy support is advertised through the
-new tx-uso-zc netdev XSK feature.
+The request is turned into a GSO skb of type SKB_GSO_UDP_L4. Before
+transmission, the headers are validated. The link layer is not parsed:
+the IP header starts at network_offset and its version selects
+unfragmented IPv4 or IPv6 without extension headers, followed by UDP.
+The IP and UDP lengths must describe the aggregate packet, every output
+datagram must fit the MTU, and the number of segments is limited to
+UDP_MAX_SEGMENTS. As skb drivers find L3 through the EtherType, the skb
+path also requires the EtherType, after any VLAN tags, to lead to the
+same IP header. A request that fits in one datagram is sent as an
+ordinary checksum offload request.
 
 network_offset is part of the uAPI because csum_start only locates L4,
 while segmentation also needs the start of L3: the device rewrites the
 IP header of every datagram and needs the L2 and L3 lengths, and on
 the skb path it becomes the network header. With it, the kernel does
 not need to understand the link layer, and the fields can be reused
-later. Any future extension for tunnel segmentation would treat
-network_offset as the outer L3 offset and csum_start as the inner L4
-offset, adding only the outer L4 and inner L3 offsets.
+later. Any future tunnel segmentation extension to the uAPI could then
+treat network_offset as the outer L3 offset and csum_start as the
+inner L4 offset, adding only the outer L4 and inner L3 offsets.
 
-To request USO, bind the socket in XDP_COPY mode, or in XDP_ZEROCOPY
-mode on a driver advertising tx-uso-zc, and set XDP_TXMD_FLAGS_USO |
-XDP_TXMD_FLAGS_CHECKSUM in the Tx metadata. Reserve at least 16 bytes
-of metadata and set XDP_TX_METADATA on the first descriptor of the
-packet.
+AF_XDP never segments these packets itself. A request that produces more
+than one datagram is rejected unless the bound device advertises
+NETIF_F_GSO_UDP_L4, and the GSO skb is passed to its driver unsegmented.
+As with UDP_SEGMENT sockets, how the segmentation is carried out is up
+to the driver. Stacked devices such as VLAN or bonding forward the
+packet to a lower device that may segment it in software.
 
-Submit an Ethernet frame containing one IP header, one UDP header, and
-the aggregate UDP payload. Set network_offset to the IP header offset,
-csum_start to the UDP header offset, and csum_offset to the UDP
-checksum field offset (6 bytes). Header offsets are measured from the
-first descriptor's packet-data address, excluding metadata. Set
-segment_size to the number of UDP payload bytes per output datagram,
-excluding headers; the last datagram may of course be shorter.
+A new pool field, tx_uso_supported, records whether USO requests are
+accepted on a pool. It is set only for Ethernet devices (ARPHRD_ETHER)
+and a Tx metadata area large enough for a USO request, and is cleared
+when XDP_UMEM_TX_SW_CSUM is used.
 
-USO is only available on Ethernet devices. IPv4 headers may carry
-options but must not be fragmented. In IPv6, the UDP header must
-directly follow the fixed header; extension headers are not supported.
+The metadata is copied once before it is used, as user space can change
+it at any time. A USO request that fails validation is dropped: its
+buffers are completed and counted in tx_invalid_descs. Errors in other
+Tx metadata keep failing sendmsg() and leave the descriptor on the Tx
+ring, so the existing behaviour for non-USO requests is unchanged. A USO
+request that cannot be processed for lack of memory is also left on the
+Tx ring, and sendmsg() fails with -EAGAIN, unless part of it was already
+released to user space, either by an earlier call or while peeking
+further descriptors. That part may already have been reused, so the
+request is then dropped.
 
-The IP and UDP lengths must describe the aggregate packet. Initialize
-the UDP checksum field with the partial pseudoheader checksum seed for
-that packet. The device generates the per-datagram lengths and UDP
-checksums and, for IPv4 segmentation, the IP header checksums. You must
-supply a valid IPv4 header checksum as well, since a request that fits
-in one datagram uses ordinary checksum offload without segmentation.
-
-All headers through UDP must be in the first buffer. Multi-buffer
-packets use XDP_USE_SG and XDP_PKT_CONTD, with metadata only on the
-first descriptor. Each output IP packet must fit the device MTU, and
-requests remain subject to the device's segmentation limits. Query
-tx-udp-segmentation through ethtool to check whether skb UDP
-segmentation offload is enabled.
-
-USO cannot be combined with XDP_UMEM_TX_SW_CSUM or
-XDP_TXMD_FLAGS_TIMESTAMP. Launch time can be combined with USO in copy
-mode, but not in zero-copy mode as that has not been implemented on
-ice or tested on any other device for that matter.
-
-A USO request that is rejected is dropped: its buffers are completed
-and counted in tx_invalid_descs. This is the only indication of the
-failure, whatever its cause: invalid metadata or headers, the MTU,
-segmentation limits, or a device without the offload. Errors in other
-Tx metadata keep failing sendmsg() in copy mode, so the behaviour for
-existing non-USO users is unchanged. Zero-copy drivers without
-tx-uso-zc do not drop USO requests; they ignore the Tx metadata and
-send the frame unsegmented and without offloads. ice behaves the same
-way when it has fewer XDP Tx rings than CPUs, as queues then share XDP
-Tx rings. This can be supported in a follow up patch series as it
-would require quite some changes to the driver. Note that tx-uso-zc is
-still reported in this case, since it is a static driver capability.
-
-In both modes, requests that produce more than one datagram need
-tx-udp-segmentation to be enabled; tx-uso-zc only reports driver
-capability. In zero-copy mode, a packet may use at most
-xdp-zc-max-segs descriptors, and ice specifically allows at most eight
-buffers per output datagram, counting the copied header.
+Zero-copy mode is not supported yet. As for any invalid Tx metadata,
+zero-copy drivers ignore the metadata of a USO request and send the
+frame unsegmented.
 
 The header validator works on a raw header copy instead of an skb, so
-that it can be shared by the skb and zero-copy paths. It lives in
-net/xdp/xsk_tx_uso.c and include/net/xsk_tx_uso.h. In zero-copy mode,
-ice copies the headers into kernel-owned memory before validating them
-and handing them to the NIC, while the payload stays in the UMEM. I
-tried finding an existing packet header validator that works on raw
-buffers that could be reused, but I could not find one. Therefore this
-small validator was added.
+that the zero-copy path in a later patch can reuse it. It lives in
+the new files net/xdp/xsk_tx_uso.c and include/net/xsk_tx_uso.h.
 
-The USO tests are added to xskxceiver, which drivers/net/xsk.py runs
-between the NIC under test and a remote host. Patches 5-9 prepare
-xskxceiver. Patch 10 adds the USO and USO_MULTI_BUFF cases, which send
-single and multi-buffer requests and check each segment that they
-arrive as, and patch 11 adds USO_INV_REQUESTS, which checks that
-invalid requests are dropped and counted in tx_invalid_descs. On a
-NIC, each case runs with the local endpoint sending in zero-copy and
-in copy mode. Over veth, the cases are expected failures, as veth does
-not segment packets.
-
-The tables below show the UDP packet rate achieved by a single socket
-on my rather old 2.1 GHz Cascade Lake server with PCIe3, relative to
-no offloads at 1472 bytes. Each request carries a UDP payload that is
-segmented into 1472-byte datagrams, either in user space (no offloads,
-so UDP checksum is also performed in SW using the kernel's
-csum_partial() algorithm) or by the NIC (USO). The application and the
-queue's interrupt are pinned to the same core, and the socket is
-driven by preferred busy polling with napi_defer_hard_irqs=100 and
-gro_flush_timeout=2000000, so there are virtually no device
-interrupts. Each table's performance numbers are normalized to the
-performance for 1472 byte packets with no offloads in that table.
-
-SKB mode - write all packet data for each packet
-
-+---------------+-------------+---------------+
-| Payload bytes | No offloads | USO + HW csum |
-+---------------+-------------+---------------+
-|          1472 |       +0.0% |        +84.2% |
-|          4416 |       +1.0% |       +189.6% |
-|          7360 |       +1.8% |       +285.8% |
-|         10304 |       +1.5% |       +301.0% |
-|         13248 |       +1.9% |       +316.4% |
-|         16192 |       +2.1% |       +339.5% |
-+---------------+-------------+---------------+
-
-SKB mode - write only headers for each packet
-
-+---------------+-------------+---------------+
-| Payload bytes | No offloads | USO + HW csum |
-+---------------+-------------+---------------+
-|          1472 |       +0.0% |        +85.9% |
-|          4416 |       +1.7% |       +210.9% |
-|          7360 |       +1.6% |       +342.1% |
-|         10304 |       +1.6% |       +367.0% |
-|         13248 |       +2.6% |       +390.2% |
-|         16192 |       -1.5% |       +439.5% |
-+---------------+-------------+---------------+
-
-ZC mode - write all packet data for each packet
-
-+---------------+-------------+---------------+
-| Payload bytes | No offloads | USO + HW csum |
-+---------------+-------------+---------------+
-|          1472 |       +0.0% |       +184.6% |
-|          4416 |       +2.8% |       +274.7% |
-|          7360 |       +2.7% |       +326.7% |
-|         10304 |       +2.7% |       +319.7% |
-|         13248 |       +2.8% |       +328.8% |
-|         16192 |       +1.9% |       +338.2% |
-+---------------+-------------+---------------+
-
-ZC mode - write only headers for each packet
-
-+---------------+-------------+---------------+
-| Payload bytes | No offloads | USO + HW csum |
-+---------------+-------------+---------------+
-|          1472 |       +0.0% |       +160.2% |
-|          4416 |       +2.2% |       +253.9% |
-|          7360 |       +2.7% |       +290.8% |
-|         10304 |       +3.9% |       +303.5% |
-|         13248 |       +4.4% |       +307.9% |
-|         16192 |       +1.2% |       +314.2% |
-+---------------+-------------+---------------+
-
-At 1472 bytes the request fits in one datagram, so USO is not
-segmenting anything and the gain comes from the checksum offload
-alone. As soon as multiple UDP packets have to be produced on the
-wire, USO becomes really beneficial.
-
-For the zero-copy tests, my system seems to bottleneck at around 50
-Gbps (about 4 Mpps) with 7K payloads or above. The board only has x8
-lanes of PCIe3, though the slot is x16. In any case, there is a
-benefit to USO even on this system.
-
-Patch series:
-1: Implements USO for skb path
-2: Adds xsk core support for USO in zero-copy drivers
-3: Adds Tx descriptor builders and a header length check to ice
-4: Implements USO for ice zero-copy driver
-5: selftests: xsk: let a received packet start inside the sent payload
-6: selftests: xsk: pace the TX endpoint by received packets
-7: selftests: xsk: send packets with Tx metadata
-8: selftests: xsk: check the headers of received packets
-9: selftests: drv-net: let xsk cases also run with a copy-mode sender
-10: selftests: xsk: add USO cases
-11: selftests: xsk: add a case of invalid USO requests
-
-v1 -> v2:
-- v1: https://lore.kernel.org/netdev/20261119165340.1071525-1-magnus.karlsson@intel.com/
-- Return explicit errors in xsk_skb_metadata() instead of mapping them
-  to -EOVERFLOW at a common label (Maciej, Björn)
-- Copy the Tx metadata once in copy mode instead of reading each field
-  with READ_ONCE() (Björn)
-- Rename gso_size to segment_size and make the field comments protocol
-  neutral, so that a later TCP segmentation offload can reuse the
-  fields with a flag of its own (Stan)
-- Move the xsk core support for zero-copy drivers into its own patch
-  (Maciej, Björn)
-- Rename ice_xsk_uso_fits() to ice_xsk_uso_hw_limits_ok() so that it
-  is not confused with ice_xsk_uso_ring_fits() (Maciej)
-- Remove the draining of partial packets from ice, as the core now only
-  hands whole packets to the driver (Maciej)
-- Rename packets to pkts (Maciej)
-- Read the Tx ring consumer with READ_ONCE() in
-  xskq_cons_nb_unreleased() (Maciej)
-- Check the UDP lengths before the IP header in the validator (Maciej)
-- Dropped the KUnit tests
-- Reject zero-copy USO requests beyond the device GSO limits
-  (gso_max_segs, gso_max_size, gso_ipv4_max_size), as copy mode
-  already does (sashiko)
-- Document the calling context and the best-effort socket attribution of
-  xsk_tx_invalid_descs() (sashiko)
-- Only accept USO requests on pools whose Tx metadata area can carry
-  them, so that ice keeps the batched fast path for other pools
-  (sashiko)
-- Replace the selftests/net/xsk_uso test with USO cases in xskxceiver,
-  so that drivers/net/xsk.py runs them on hardware.
-- Do not reset the network header of a USO skb in copy mode, as
-  commit ef7bf0628915 ("xsk: set network header on skb at generic
-  transmit") does for all skbs after the USO request has set it
-- Keep the batched fast path in ice for batches without Tx metadata,
-  also on pools that can carry USO requests (sashiko)
-- Do not advertise tx-uso-zc on ice subfunctions, which have a single
-  XDP Tx ring, and check for XDP rings rather than an XDP program when
-  binding a socket in ice (sashiko)
-- Add Maciej's Reviewed-by to patches 1 and 3
-
-Magnus Karlsson (11):
-  xsk: add USO support for skb path
-  xsk: add USO support for zero-copy drivers
-  ice: add Tx descriptor builders and header length check
-  ice: add USO support for AF_XDP zero-copy
-  selftests: xsk: let a received packet start inside the sent payload
-  selftests: xsk: pace the TX endpoint by received packets
-  selftests: xsk: send packets with Tx metadata
-  selftests: xsk: check the headers of received packets
-  selftests: drv-net: let xsk cases also run with a copy-mode sender
-  selftests: xsk: add USO cases
-  selftests: xsk: add a case of invalid USO requests
-
- Documentation/netlink/specs/netdev.yaml       |   4 +
- Documentation/networking/xsk-tx-metadata.rst  | 135 ++++
- MAINTAINERS                                   |   1 +
- drivers/net/ethernet/intel/ice/ice.h          |  10 +-
- drivers/net/ethernet/intel/ice/ice_ethtool.c  |   2 +
- .../net/ethernet/intel/ice/ice_lan_tx_rx.h    |   1 +
- drivers/net/ethernet/intel/ice/ice_main.c     |  13 +-
- drivers/net/ethernet/intel/ice/ice_txrx.c     |  22 +-
- drivers/net/ethernet/intel/ice/ice_txrx.h     |  21 +-
- drivers/net/ethernet/intel/ice/ice_txrx_lib.h |  48 ++
- drivers/net/ethernet/intel/ice/ice_xsk.c      | 515 +++++++++++-
- drivers/net/ethernet/intel/ice/ice_xsk.h      |  13 +
- include/net/xdp_sock.h                        |   5 +
- include/net/xdp_sock_drv.h                    |  16 +
- include/net/xsk_buff_pool.h                   |   5 +
- include/net/xsk_tx_uso.h                      |  50 ++
- include/uapi/linux/if_xdp.h                   |  14 +-
- include/uapi/linux/netdev.h                   |   3 +
- net/core/netdev-genl.c                        |   2 +
- net/xdp/Makefile                              |   1 +
- net/xdp/xsk.c                                 | 166 +++-
- net/xdp/xsk_buff_pool.c                       |  17 +-
- net/xdp/xsk_queue.h                           |   6 +
- net/xdp/xsk_tx_uso.c                          | 191 +++++
- tools/include/uapi/linux/if_xdp.h             |  14 +-
- tools/include/uapi/linux/netdev.h             |   3 +
- tools/testing/selftests/drivers/net/xsk.py    | 101 ++-
- .../testing/selftests/net/lib/xsk/test_xsk.c  | 755 ++++++++++++++++--
- .../testing/selftests/net/lib/xsk/test_xsk.h  |  42 +-
- .../selftests/net/lib/xsk/xskxceiver.c        |   5 +-
- 30 files changed, 2025 insertions(+), 156 deletions(-)
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Signed-off-by: Magnus Karlsson <magnus.karlsson@intel.com>
+---
+ Documentation/networking/xsk-tx-metadata.rst |  99 ++++++++++++++
+ MAINTAINERS                                  |   1 +
+ include/net/xdp_sock_drv.h                   |  10 ++
+ include/net/xsk_buff_pool.h                  |   5 +
+ include/net/xsk_tx_uso.h                     |  30 +++++
+ include/uapi/linux/if_xdp.h                  |  13 +-
+ net/xdp/Makefile                             |   1 +
+ net/xdp/xsk.c                                | 135 ++++++++++++++++---
+ net/xdp/xsk_buff_pool.c                      |   7 +
+ net/xdp/xsk_queue.h                          |   6 +
+ net/xdp/xsk_tx_uso.c                         |  79 +++++++++++
+ tools/include/uapi/linux/if_xdp.h            |  13 +-
+ 12 files changed, 382 insertions(+), 17 deletions(-)
  create mode 100644 include/net/xsk_tx_uso.h
  create mode 100644 net/xdp/xsk_tx_uso.c
 
+diff --git a/Documentation/networking/xsk-tx-metadata.rst b/Documentation/networking/xsk-tx-metadata.rst
+index ac15e5fddc6b..5a002ddbb1af 100644
+--- a/Documentation/networking/xsk-tx-metadata.rst
++++ b/Documentation/networking/xsk-tx-metadata.rst
+@@ -55,6 +55,12 @@ The flags field enables the particular offload:
+   packet for transmission at a pre-determined time called launch time. The
+   value of launch time is indicated by ``request.launch_time`` field of
+   ``struct xsk_tx_metadata``.
++- ``XDP_TXMD_FLAGS_USO``: requests UDP segmentation offload.
++  ``request.segment_size`` specifies the L4 payload bytes per output segment,
++  which for USO is the UDP payload per datagram;
++  ``request.network_offset`` identifies the IP header. These two fields are
++  not specific to UDP, so that other segmentation offloads can reuse them
++  with flags of their own.
+ 
+ Besides the flags above, in order to trigger the offloads, the first
+ packet's ``struct xdp_desc`` descriptor should set ``XDP_TX_METADATA``
+@@ -70,6 +76,74 @@ In this case, when running in ``XDP_COPY`` mode, the TX checksum
+ is calculated on the CPU. Do not enable this option in production because
+ it will negatively affect performance.
+ 
++UDP Segmentation
++================
++
++To request UDP segmentation offload (USO), bind the socket in
++``XDP_COPY`` mode and set ``XDP_TXMD_FLAGS_USO | XDP_TXMD_FLAGS_CHECKSUM``
++in the Tx metadata. Reserve at least 16 bytes of metadata and set
++``XDP_TX_METADATA`` on the first descriptor of the packet.
++
++Submit an Ethernet frame containing one IP header, one UDP header, and the
++aggregate UDP payload. Set ``request.network_offset`` to the IP header
++offset, ``request.csum_start`` to the UDP header offset, and
++``request.csum_offset`` to the UDP checksum field offset (6 bytes).
++Header offsets are measured from the first descriptor's packet-data address,
++excluding metadata. Set ``request.segment_size`` to the number of UDP payload
++bytes per output datagram, excluding headers; the last datagram may be
++shorter.
++
++USO is only available on Ethernet devices. ``request.network_offset``
++locates the IP header, and its version selects IPv4 or IPv6. In copy mode,
++the EtherType, after up to six VLAN tags, must lead to the same IP header,
++since drivers rely on it. IPv4 headers may carry options but must not be
++fragmented. In IPv6, the UDP header must directly follow the fixed header;
++extension headers are not supported.
++
++The IP and UDP lengths must describe the aggregate packet. Initialize the
++UDP checksum field with the partial pseudoheader checksum seed for that
++packet. The device generates the per-datagram lengths and UDP checksums and,
++for IPv4 segmentation, the IP header checksums. Supply a valid IPv4 header
++checksum as well, since a request that fits in one datagram uses ordinary
++checksum offload without segmentation.
++
++All headers through UDP must be in the first buffer. Multi-buffer packets
++use ``XDP_USE_SG`` and ``XDP_PKT_CONTD``, with metadata only on the first
++descriptor. Each output IP packet must fit the device MTU, and requests
++remain subject to the device's segmentation limits. Query
++``tx-udp-segmentation`` through ethtool to check whether skb UDP segmentation
++offload is enabled.
++
++AF_XDP never segments the packet itself. In copy mode, a request that
++produces more than one datagram is rejected unless the bound device
++advertises UDP segmentation offload, and the packet is passed to its driver
++unsegmented. A request that fits in one datagram does not need the offload,
++so its success does not show that the device supports USO. As with
++``UDP_SEGMENT`` sockets, how the segmentation is carried out is up to the
++driver, which may build the per-datagram headers in software. Stacked
++devices such as VLAN, bonding, or macvlan advertise UDP segmentation
++regardless of the lower device and forward the packet through the lower
++device's qdisc, where it is segmented in software if the lower device lacks
++the offload.
++
++A USO request that is rejected is dropped: its buffers are returned
++through the completion ring and counted in the socket's ``tx_invalid_descs``
++statistic. This is the only indication of the failure, whatever its cause:
++invalid metadata or headers, the MTU, segmentation limits, or a device
++without the offload. A request that cannot be processed for lack of memory
++is instead left on the Tx ring, and ``sendmsg()`` fails with ``EAGAIN``,
++unless part of a multi-buffer request was already released to user space;
++it is then dropped. Errors in other Tx metadata also fail ``sendmsg()`` and
++leave the descriptor on the Tx ring.
++
++USO cannot be combined with ``XDP_UMEM_TX_SW_CSUM`` or
++``XDP_TXMD_FLAGS_TIMESTAMP``.
++
++USO is not supported in ``XDP_ZEROCOPY`` mode. Zero-copy drivers ignore the
++Tx metadata of a USO request, as they do for any invalid Tx metadata, and
++send the frame unsegmented and without offloads. The request is then not
++dropped or counted in ``tx_invalid_descs``.
++
+ Launch Time
+ ===========
+ 
+@@ -127,6 +201,31 @@ cycle time is set to 1 second, the horizon of the launch time ranges
+ from 1 second to 2 seconds, depending on where the Qbv cycle is currently
+ running.
+ 
++USO with launch time
++====================
++
++Add ``XDP_TXMD_FLAGS_LAUNCH_TIME`` to the USO and checksum flags and set
++``request.launch_time`` to schedule the segmented packet. This combination
++requires at least 24 bytes of Tx metadata.
++
++The launch time applies to the start of the segmented packet: the first
++output UDP datagram is scheduled, and subsequent datagrams follow according
++to the device's scheduling rules. This does not request per-datagram pacing
++or separate launch times.
++
++The skb path passes one unsegmented GSO skb and its launch time directly to
++the bound device's driver, bypassing that device's qdisc, including ETF.
++On stacked devices, the lower device's qdisc and software segmentation
++may still apply, as described above. The driver and selected queue
++must support UDP segmentation and launch time together. Separate support
++for either offload does not establish support for their combination.
++As with ordinary launch-time requests, drivers may ignore the time when
++scheduling is disabled or unsupported. Acceptance or Tx completion alone
++does not prove that a packet was transmitted at the requested time.
++
++The clock, queue configuration, and scheduling horizon requirements above
++also apply to USO launch-time requests.
++
+ Querying Device Capabilities
+ ============================
+ 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bfa5a7248973..283e7ab8c039 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -30581,6 +30581,7 @@ F:	Documentation/networking/af_xdp.rst
+ F:	include/net/netns/xdp.h
+ F:	include/net/xdp_sock*
+ F:	include/net/xsk_buff_pool.h
++F:	include/net/xsk_tx_uso.h
+ F:	include/uapi/linux/if_xdp.h
+ F:	include/uapi/linux/xdp_diag.h
+ F:	net/xdp/
+diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
+index a40ad3f90f13..3625903241e6 100644
+--- a/include/net/xdp_sock_drv.h
++++ b/include/net/xdp_sock_drv.h
+@@ -263,6 +263,7 @@ xsk_buff_raw_get_ctx(const struct xsk_buff_pool *pool, u64 addr, u32 options)
+ 		XDP_TXMD_FLAGS_TIMESTAMP | \
+ 		XDP_TXMD_FLAGS_CHECKSUM | \
+ 		XDP_TXMD_FLAGS_LAUNCH_TIME | \
++		XDP_TXMD_FLAGS_USO | \
+ 	0)
+ 
+ static inline bool
+@@ -270,6 +271,8 @@ xsk_buff_valid_tx_metadata(const struct xsk_buff_pool *pool,
+ 			   const struct xsk_tx_metadata *meta, u64 *flags)
+ {
+ 	*flags = READ_ONCE(meta->flags);
++	if ((*flags & XDP_TXMD_FLAGS_USO) && !pool->tx_uso_supported)
++		return false;
+ 	if (*flags & XDP_TXMD_FLAGS_LAUNCH_TIME)
+ 		if (pool->tx_metadata_len <
+ 		    offsetofend(struct xsk_tx_metadata, request.launch_time))
+@@ -277,6 +280,13 @@ xsk_buff_valid_tx_metadata(const struct xsk_buff_pool *pool,
+ 	return !(*flags & ~XDP_TXMD_FLAGS_VALID);
+ }
+ 
++/* USO requires checksum offload and cannot report a Tx timestamp. */
++static inline bool xsk_tx_uso_flags_valid(u64 flags)
++{
++	return (flags & XDP_TXMD_FLAGS_CHECKSUM) &&
++	       !(flags & XDP_TXMD_FLAGS_TIMESTAMP);
++}
++
+ /**
+  *  xsk_tx_metadata_request - Evaluate AF_XDP TX metadata at submission
+  *  and call appropriate xsk_tx_metadata_ops operation.
+diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
+index 02e89350faf9..5a80229a6954 100644
+--- a/include/net/xsk_buff_pool.h
++++ b/include/net/xsk_buff_pool.h
+@@ -89,6 +89,11 @@ struct xsk_buff_pool {
+ 	bool uses_need_wakeup;
+ 	bool unaligned;
+ 	bool tx_sw_csum;
++	/* USO requests accepted: Tx metadata large enough for a USO request,
++	 * Ethernet device without SW checksum, and copy mode. Set when the
++	 * pool is bound.
++	 */
++	bool tx_uso_supported;
+ 	void *addrs;
+ 	/* Mutual exclusion of the completion ring in the SKB mode.
+ 	 * Protect: NAPI TX thread and sendmsg error paths in the SKB
+diff --git a/include/net/xsk_tx_uso.h b/include/net/xsk_tx_uso.h
+new file mode 100644
+index 000000000000..f23384077712
+--- /dev/null
++++ b/include/net/xsk_tx_uso.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _NET_XSK_TX_USO_H
++#define _NET_XSK_TX_USO_H
++
++#include <linux/errno.h>
++#include <linux/types.h>
++#include <net/xsk_buff_pool.h>
++
++/* Header offsets are relative to the start of the supplied Ethernet frame. */
++struct xsk_tx_uso_info {
++	struct xsk_tx_metadata metadata;
++	u32 len;
++	u16 header_len;
++	u16 gso_segs;
++	__be16 protocol;
++	u8 l4_protocol;
++};
++
++#ifdef CONFIG_XDP_SOCKETS
++int xsk_tx_uso_validate(const void *header, struct xsk_tx_uso_info *uso,
++			u32 mtu);
++#else
++static inline int
++xsk_tx_uso_validate(const void *header, struct xsk_tx_uso_info *uso, u32 mtu)
++{
++	return -EOPNOTSUPP;
++}
++#endif
++
++#endif
+diff --git a/include/uapi/linux/if_xdp.h b/include/uapi/linux/if_xdp.h
+index 50d67df78911..cb0fbcff8d04 100644
+--- a/include/uapi/linux/if_xdp.h
++++ b/include/uapi/linux/if_xdp.h
+@@ -134,6 +134,12 @@ struct xdp_options {
+  */
+ #define XDP_TXMD_FLAGS_LAUNCH_TIME		(1 << 2)
+ 
++/* Request UDP segmentation offload in XDP_COPY mode. Requires CHECKSUM.
++ * Segment size and IP header offset are in request.
++ * With LAUNCH_TIME, scheduling applies to the start of the segmented packet.
++ */
++#define XDP_TXMD_FLAGS_USO			(1 << 3)
++
+ /* AF_XDP offloads request. 'request' union member is consumed by the driver
+  * when the packet is being transmitted. 'completion' union member is
+  * filled by the driver when the transmit completion arrives.
+@@ -149,7 +155,12 @@ struct xsk_tx_metadata {
+ 			__u16 csum_start;
+ 			/* Offset from csum_start where checksum should be stored. */
+ 			__u16 csum_offset;
+-			__u32 reserved;
++
++			/* Segmentation offload: XDP_TXMD_FLAGS_USO */
++			/* L4 payload bytes per output segment. */
++			__u16 segment_size;
++			/* L3 header offset from desc->addr. */
++			__u16 network_offset;
+ 
+ 			/* XDP_TXMD_FLAGS_LAUNCH_TIME */
+ 			/* Launch time in nanosecond against the PTP HW Clock */
+diff --git a/net/xdp/Makefile b/net/xdp/Makefile
+index 30cdc4315f42..b6109e0e5547 100644
+--- a/net/xdp/Makefile
++++ b/net/xdp/Makefile
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_XDP_SOCKETS) += xsk.o xdp_umem.o xsk_queue.o xskmap.o
+ obj-$(CONFIG_XDP_SOCKETS) += xsk_buff_pool.o
++obj-$(CONFIG_XDP_SOCKETS) += xsk_tx_uso.o
+ obj-$(CONFIG_XDP_SOCKETS_DIAG) += xsk_diag.o
+diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+index 48a835e53518..31658ab9d024 100644
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -11,6 +11,8 @@
+ 
+ #define pr_fmt(fmt) "AF_XDP: %s: " fmt, __func__
+ 
++#include <linux/if_arp.h>
++#include <linux/if_vlan.h>
+ #include <linux/if_xdp.h>
+ #include <linux/init.h>
+ #include <linux/sched/mm.h>
+@@ -22,6 +24,7 @@
+ #include <linux/net.h>
+ #include <linux/netdevice.h>
+ #include <linux/rculist.h>
++#include <linux/udp.h>
+ #include <linux/uio.h>
+ #include <linux/vmalloc.h>
+ 
+@@ -31,6 +34,7 @@
+ #include <net/netdev_lock.h>
+ #include <net/netdev_rx_queue.h>
+ #include <net/xdp.h>
++#include <net/xsk_tx_uso.h>
+ 
+ #include "../core/dev.h"
+ 
+@@ -931,7 +935,9 @@ static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
+ {
+ 	int err;
+ 
+-	skb_reset_network_header(skb);
++	/* A USO request has set the network header to its IP header. */
++	if (!skb_is_gso(skb))
++		skb_reset_network_header(skb);
+ 
+ 	err = xsk_skb_destructor_set_addr(skb, addr);
+ 	if (unlikely(err))
+@@ -971,28 +977,97 @@ static void xsk_drop_skb(struct sk_buff *skb)
+ 	xs->skb = NULL;
+ }
+ 
++static int xsk_skb_uso(struct sk_buff *skb)
++{
++	struct xsk_tx_uso_info uso = {
++		.metadata.request = {
++			.segment_size = skb_shinfo(skb)->gso_size,
++			.csum_start = skb_transport_offset(skb),
++			.network_offset = skb_network_offset(skb),
++		},
++		.header_len = skb_transport_offset(skb) + sizeof(struct udphdr),
++		.len = skb->len,
++	};
++	int depth, err;
++
++	/* Best effort: a bond or team device can change type while the pool
++	 * is bound, also after this check.
++	 */
++	if (READ_ONCE(skb->dev->type) != ARPHRD_ETHER)
++		return -EINVAL;
++	if (!pskb_may_pull(skb, uso.header_len))
++		return -ENOMEM;
++
++	err = xsk_tx_uso_validate(skb->data, &uso, READ_ONCE(skb->dev->mtu));
++	if (err)
++		return err;
++
++	skb_reset_mac_header(skb);
++	skb->protocol = eth_hdr(skb)->h_proto;
++	/* skb drivers find L3 through the EtherType and VLAN tags. Parse them
++	 * from the end of the Ethernet header, not from network_offset.
++	 */
++	skb->mac_len = ETH_HLEN;
++	if (__vlan_get_protocol(skb, skb->protocol, &depth) != uso.protocol ||
++	    depth != skb_network_offset(skb))
++		return -EINVAL;
++	skb_reset_mac_len(skb);
++	if (uso.gso_segs == 1) {
++		skb_gso_reset(skb);
++		return 0;
++	}
++
++	skb_shinfo(skb)->gso_segs = uso.gso_segs;
++	if (netif_needs_gso(skb, netif_skb_features(skb)))
++		return -EOPNOTSUPP;
++
++	return 0;
++}
++
++/* Return -EOVERFLOW for an invalid USO request, so that the packet is dropped,
++ * and -EINVAL for other invalid metadata, which is returned to user space.
++ */
+ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
+ 			    struct xdp_desc *desc, struct xsk_buff_pool *pool,
+ 			    u32 hr)
+ {
+-	struct xsk_tx_metadata *meta = NULL;
+-	u16 csum_start, csum_offset;
++	struct xsk_tx_metadata *umeta, meta = {};
+ 	u64 flags;
+ 
+ 	if (unlikely(pool->tx_metadata_len == 0))
+ 		return -EINVAL;
+ 
+-	meta = buffer - pool->tx_metadata_len;
+-	if (unlikely(!xsk_buff_valid_tx_metadata(pool, meta, &flags)))
+-		return -EINVAL;
++	/* Read the metadata once, as user space can change it at any time. */
++	umeta = buffer - pool->tx_metadata_len;
++	memcpy(&meta, umeta, min_t(u32, pool->tx_metadata_len, sizeof(meta)));
++	if (unlikely(!xsk_buff_valid_tx_metadata(pool, &meta, &flags)))
++		return flags & XDP_TXMD_FLAGS_USO ? -EOVERFLOW : -EINVAL;
++
++	if (flags & XDP_TXMD_FLAGS_USO) {
++		u16 size = meta.request.segment_size;
++		u16 nhoff = meta.request.network_offset;
++		u16 thoff = meta.request.csum_start;
++
++		if (!xsk_tx_uso_flags_valid(flags) ||
++		    !size || size == GSO_BY_FRAGS ||
++		    nhoff < ETH_HLEN || thoff <= nhoff ||
++		    thoff + sizeof(struct udphdr) > desc->len ||
++		    meta.request.csum_offset != offsetof(struct udphdr, check) ||
++		    hr + thoff >= U16_MAX)
++			return -EOVERFLOW;
++
++		skb_set_network_header(skb, nhoff);
++		skb_set_transport_header(skb, thoff);
++		skb_shinfo(skb)->gso_size = size;
++		skb_shinfo(skb)->gso_type = SKB_GSO_UDP_L4;
++	}
+ 
+ 	if (flags & XDP_TXMD_FLAGS_CHECKSUM) {
+-		csum_start = READ_ONCE(meta->request.csum_start);
+-		csum_offset = READ_ONCE(meta->request.csum_offset);
++		u16 csum_start = meta.request.csum_start;
++		u16 csum_offset = meta.request.csum_offset;
+ 
+-		if (unlikely(csum_start + csum_offset +
+-			     sizeof(__sum16) > desc->len ||
+-			     hr + csum_start >= U16_MAX))
++		if (unlikely(csum_start + csum_offset + sizeof(__sum16) >
++			     desc->len || hr + csum_start >= U16_MAX))
+ 			return -EINVAL;
+ 
+ 		skb->csum_start = hr + csum_start;
+@@ -1001,10 +1076,10 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
+ 	}
+ 
+ 	if (flags & XDP_TXMD_FLAGS_LAUNCH_TIME)
+-		skb->skb_mstamp_ns = READ_ONCE(meta->request.launch_time);
++		skb->skb_mstamp_ns = meta.request.launch_time;
+ 	if (!(flags & XDP_TXMD_FLAGS_TIMESTAMP))
+-		meta = NULL;
+-	xsk_tx_metadata_to_compl(meta, &skb_shinfo(skb)->xsk_meta);
++		umeta = NULL;
++	xsk_tx_metadata_to_compl(umeta, &skb_shinfo(skb)->xsk_meta);
+ 
+ 	return 0;
+ }
+@@ -1094,6 +1169,10 @@ static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
+ 	return skb;
+ }
+ 
++/* On -EOVERFLOW, the packet was dropped and its descriptors were consumed and
++ * completed as invalid. Other errors leave the descriptor on the Tx ring for
++ * the application to retry.
++ */
+ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
+ 				     struct xdp_desc *desc)
+ {
+@@ -1182,13 +1261,17 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
+ 	if (skb && !xs->skb)
+ 		kfree_skb(skb);
+ 
++	/* Too many descriptors and invalid USO requests drop the packet. Only
++	 * the latter can fail on the first descriptor, which is completed
++	 * here. Other errors are returned so that the application can retry.
++	 */
+ 	if (err == -EOVERFLOW) {
+ 		if (xs->skb) {
+ 			/* Drop the packet */
+ 			xsk_inc_num_desc(xs->skb);
+ 			xsk_drop_skb(xs->skb);
+ 		} else {
+-			xsk_cq_cancel_locked(xs->pool, 1);
++			xsk_cq_submit_addr_single_locked(xs->pool, desc);
+ 			xs->tx->invalid_descs++;
+ 		}
+ 		xskq_cons_release(xs->tx);
+@@ -1265,6 +1348,28 @@ static int __xsk_generic_xmit(struct sock *sk)
+ 			continue;
+ 		}
+ 
++		if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4) {
++			err = xsk_skb_uso(skb);
++			/* Descriptors already released to user space may be
++			 * reused, so the packet can only be put back if none
++			 * of them has been released. Otherwise it is dropped.
++			 */
++			if (err == -ENOMEM &&
++			    xskq_cons_nb_unreleased(xs->tx) >=
++			    xsk_get_num_desc(skb)) {
++				/* Tell user-space to retry the send */
++				xskq_cons_cancel_n(xs->tx, xsk_get_num_desc(skb));
++				xsk_consume_skb(skb);
++				err = -EAGAIN;
++				goto out;
++			}
++			if (err) {
++				xsk_drop_skb(skb);
++				err = 0;
++				continue;
++			}
++		}
++
+ 		err = xsk_skb_sw_csum(skb, xs->pool);
+ 		if (unlikely(err)) {
+ 			xsk_drop_skb(skb);
+diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
+index 5ec092f7cb6f..b0dd5a5cd19b 100644
+--- a/net/xdp/xsk_buff_pool.c
++++ b/net/xdp/xsk_buff_pool.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ 
++#include <linux/if_arp.h>
+ #include <linux/netdevice.h>
+ #include <net/netdev_lock.h>
+ #include <net/xsk_buff_pool.h>
+@@ -192,6 +193,11 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
+ 	err = xsk_reg_pool_at_qid(netdev, pool, queue_id);
+ 	if (err)
+ 		return err;
++	pool->tx_uso_supported = !pool->tx_sw_csum &&
++				 netdev->type == ARPHRD_ETHER &&
++				 pool->tx_metadata_len >=
++				 offsetofend(struct xsk_tx_metadata,
++					     request.network_offset);
+ 
+ 	if (mbuf)
+ 		pool->umem->flags |= XDP_UMEM_SG_FLAG;
+@@ -260,6 +266,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
+ 		goto err_unreg_xsk;
+ 	}
+ 	pool->umem->zc = true;
++	pool->tx_uso_supported = false;
+ 	pool->xdp_zc_max_segs = netdev->xdp_zc_max_segs;
+ 	return 0;
+ 
+diff --git a/net/xdp/xsk_queue.h b/net/xdp/xsk_queue.h
+index 1bc42c8902f4..9c7127810c7b 100644
+--- a/net/xdp/xsk_queue.h
++++ b/net/xdp/xsk_queue.h
+@@ -390,6 +390,12 @@ static inline void xskq_cons_release(struct xsk_queue *q)
+ 	q->cached_cons++;
+ }
+ 
++/* Entries consumed locally but not yet released to the producer. */
++static inline u32 xskq_cons_nb_unreleased(struct xsk_queue *q)
++{
++	return q->cached_cons - READ_ONCE(q->ring->consumer);
++}
++
+ static inline void xskq_cons_cancel_n(struct xsk_queue *q, u32 cnt)
+ {
+ 	q->cached_cons -= cnt;
+diff --git a/net/xdp/xsk_tx_uso.c b/net/xdp/xsk_tx_uso.c
+new file mode 100644
+index 000000000000..d64c40e93e53
+--- /dev/null
++++ b/net/xdp/xsk_tx_uso.c
+@@ -0,0 +1,79 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <net/ip.h>
++#include <net/ipv6.h>
++#include <net/udp.h>
++#include <net/xsk_tx_uso.h>
++
++/**
++ * xsk_tx_uso_validate - validate a kernel-owned plain UDP header
++ * @header: kernel-owned buffer containing at least uso->header_len bytes
++ * @uso: packet length and metadata offsets; receives protocol and segment count
++ * @mtu: maximum output IP packet length
++ *
++ * The link-layer header is not parsed. The IP header starts at network_offset
++ * and its version selects IPv4 or IPv6. The caller must provide a nonzero
++ * segment_size other than GSO_BY_FRAGS and header_len equal to transport_offset
++ * plus the UDP header size.
++ *
++ * Return: zero on success or a negative error code.
++ */
++int xsk_tx_uso_validate(const void *header, struct xsk_tx_uso_info *uso,
++			u32 mtu)
++{
++	const struct xsk_tx_metadata *meta = &uso->metadata;
++	u32 nhoff = meta->request.network_offset;
++	u32 thoff = meta->request.csum_start;
++	u32 udp_len, payload_len, network_len;
++	const struct udphdr *uh;
++	__be16 protocol;
++
++	if (nhoff < ETH_HLEN || thoff <= nhoff || uso->header_len < thoff ||
++	    uso->len < uso->header_len)
++		return -EINVAL;
++
++	/* The UDP lengths only depend on the offsets, so check them first. */
++	udp_len = uso->len - thoff;
++	uh = header + thoff;
++	if (udp_len > U16_MAX || ntohs(uh->len) != udp_len)
++		return -EINVAL;
++
++	network_len = uso->len - nhoff;
++	switch (((const struct iphdr *)(header + nhoff))->version) {
++	case 4: {
++		const struct iphdr *iph = header + nhoff;
++
++		if (thoff - nhoff < sizeof(*iph) ||
++		    iph->ihl < 5 || iph->ihl * 4 != thoff - nhoff ||
++		    ip_is_fragment(iph) ||
++		    ntohs(iph->tot_len) != network_len)
++			return -EINVAL;
++		protocol = htons(ETH_P_IP);
++		uso->l4_protocol = iph->protocol;
++		break;
++	}
++	case 6: {
++		const struct ipv6hdr *ip6h = header + nhoff;
++
++		if (thoff - nhoff != sizeof(*ip6h) ||
++		    ntohs(ip6h->payload_len) != network_len - sizeof(*ip6h))
++			return -EINVAL;
++		protocol = htons(ETH_P_IPV6);
++		uso->l4_protocol = ip6h->nexthdr;
++		break;
++	}
++	default:
++		return -EPROTONOSUPPORT;
++	}
++	uso->protocol = protocol;
++	if (uso->l4_protocol != IPPROTO_UDP)
++		return -EINVAL;
++	payload_len = udp_len - sizeof(*uh);
++	if (payload_len > meta->request.segment_size * UDP_MAX_SEGMENTS ||
++	    uso->header_len - nhoff +
++	    min_t(u32, payload_len, meta->request.segment_size) > mtu)
++		return -EINVAL;
++
++	uso->gso_segs = max_t(u32, 1, DIV_ROUND_UP(payload_len,
++						   meta->request.segment_size));
++	return 0;
++}
+diff --git a/tools/include/uapi/linux/if_xdp.h b/tools/include/uapi/linux/if_xdp.h
+index 50d67df78911..cb0fbcff8d04 100644
+--- a/tools/include/uapi/linux/if_xdp.h
++++ b/tools/include/uapi/linux/if_xdp.h
+@@ -134,6 +134,12 @@ struct xdp_options {
+  */
+ #define XDP_TXMD_FLAGS_LAUNCH_TIME		(1 << 2)
+ 
++/* Request UDP segmentation offload in XDP_COPY mode. Requires CHECKSUM.
++ * Segment size and IP header offset are in request.
++ * With LAUNCH_TIME, scheduling applies to the start of the segmented packet.
++ */
++#define XDP_TXMD_FLAGS_USO			(1 << 3)
++
+ /* AF_XDP offloads request. 'request' union member is consumed by the driver
+  * when the packet is being transmitted. 'completion' union member is
+  * filled by the driver when the transmit completion arrives.
+@@ -149,7 +155,12 @@ struct xsk_tx_metadata {
+ 			__u16 csum_start;
+ 			/* Offset from csum_start where checksum should be stored. */
+ 			__u16 csum_offset;
+-			__u32 reserved;
++
++			/* Segmentation offload: XDP_TXMD_FLAGS_USO */
++			/* L4 payload bytes per output segment. */
++			__u16 segment_size;
++			/* L3 header offset from desc->addr. */
++			__u16 network_offset;
+ 
+ 			/* XDP_TXMD_FLAGS_LAUNCH_TIME */
+ 			/* Launch time in nanosecond against the PTP HW Clock */
 -- 
 2.38.1
 
