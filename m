@@ -1,121 +1,122 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBABB606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2A9606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=42wdMd1B;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QZsWJPW6
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=HP54o1cH;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n5q/rOgk
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A0F97605B0;
-	Tue,  8 Dec 2026 23:08:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5BA1340580;
+	Tue,  8 Dec 2026 23:08:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gyfhbaLICheF; Tue,  8 Dec 2026 23:08:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BB9FC60ABF
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796771299;
-	b=cUUAHO4xDOP+hb5IWicmD+IShoMkrgqfa7m1qYCN3Ej2uHAgWUiYNgPB6bW+RuKmV1x4
-	 DP13J4hjZCUTTgoQxDAOc1CuyLf2k68oD9Cpap2vO1vKV2r+xJ4wj6qBrEjDS0IBPimtQ
-	 wBhV9y5IbRsVhno5+VPCmGLTlJ57doA7ssp+3ZefrO3VWL/6exUDKlQcwMuBYEKaDngTx
-	 ieDix042vXwgeqBSNs5+oj/cJVPFfu1SJU5E4kBr0ehAFCG4/CXFCKgpMDO/3OZ2fCv0I
-	 IIOBAEw0xY5kKTZsv6p8MURI/Q63YXpd4sUNbRQlgEdsyHkGTAJyyNmAQGyTyUiC7VQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3aFjOiUGsY6G; Tue,  8 Dec 2026 23:08:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A362040587
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796771302;
+	b=IMG4upEF01mu9QOEA4KZxPJ0/y9SO4RRsMKW+bBNl1dITbO5/U+9N8t0f5Emep0MvSV8
+	 6tFuUd7YTyGpPjppTO/m/imVknrCO2QBNhpk+SOU67IsHzrJdr28VgdhMSDTni4cwy5k8
+	 1vOnH+ZLpXIPP026TElZq3AtKW4aQnQk/zwlKG90vrbsbNYGgq7TmBgLwIzVv8haIhfFj
+	 Dp+4OmZm3H/KPNfdQGI8aPRzR4uGuBkuUZcTZvh6fFzaGwKxJkFxAJ1EMol5EmFN/mrd6
+	 bAqr9XnI16swKrefGF/D/MPd1hO2x9xvcM0g0gA7vbpEqE98xEIPOFPP80IYV2EdgTQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796771299;
+	c=relaxed/relaxed; t=1796771302;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
 	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
 	 X-IronPort-AV:Received:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=G5siJGlJrEdsTjGlHQkupsF3pTaA0ZTKDdgZ9D4hWDQ=;
-	b=d6T6XJunZOsO4m9LyOB8XG5rHiBHgdFP4W8YDkKEbaW+Dybcqt4+DTEYnVAta2FLdQYL
-	 34wP82flApeneAigDb5cVDLopuD+Y7gJy3KUd7DUB5ROlp9nxSPFO51yCVB6Ue4lutZHX
-	 E9id/tD68gNAJuIjlsljLl3wNJOtqcLPurgxKPNWyL/61meKMbH2PYFxHLswG4i8U7GeE
-	 9E1WpVvT1m9WB7EqgYXR6vN+lNWZtnGUbs7mFQR/QYOUcSN/pFt5Dixc+uJKm/e87LdgY
-	 TN7OR4H7GcFHBMsQ4VywlqxIt/HaXvdUpE/ardA4Rty8loYRg597H0R4Oi59lUF1ltw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QZsWJPW6;
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=NfmZDZt/eWkaBNMrpUI39n/AXQIob9nbDOxbeLGoMUs=;
+	b=nJXSredENFcFm43yezMVTCcwbcCgYha1cjoH5PfXhTWkD51NGR62Uc6TwevRKEXDAom5
+	 gM3ntlzk0xaU+RkgdRMfvbVdkSOLIRp8PyzckVh/q1cR6GB2uj9TwMpZ/teMi3gP0zCn/
+	 1AgFOzaZlKFg/9KNlsnt7n3HThktFfLKBCqbJdV6p2y0KWtkmV1EB8YGmeSp8Xza7M7mZ
+	 2nKCpUxB81qmuctXSuMpfBBdp12/pg5QNUx4fzVfuHJGO4EszbDRbkwkWENH1H6aGiTTH
+	 PLs4ZwyFlX0+6fqStQQjrSsL2Vtv1mTnKu4gsSNsy0JzYoRzmNkP+m5KB5540tb7pUw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796771299;
-	bh=G5siJGlJrEdsTjGlHQkupsF3pTaA0ZTKDdgZ9D4hWDQ=;
-	h=From:To:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=42wdMd1BogAWAwcspYjuAAr8gq8KZD4BioU+Z+gM18WLpGeBoELRFQSJYdUsvMmAN
-	 aHgAhbjZN13er4WwS3altgneyLf2wEaiVaLDhnwlypG3zRXOmBN29G+lbFsRWGlT8X
-	 u8teMI3WgAyyEd4PJesD1daAm6TT7/ouU8n0HOTTfwn71j9S10QRMx3+Nxc2ZSPhM4
-	 56hgxMN4pj9mNVMfCHC+hZQIroI0sBRlkSDm8FhSd4uV2fJ4B+W5ZNj/Wdyd+0o6Dx
-	 0lqt0VDfUfeMpmTnJqcldW5AQ1zfZJT4Pkuupxhwy475HdRoDoyxkcd++0ZeaD8mA6
-	 HCRpraGPMZgkg==
+	s=default; t=1796771302;
+	bh=NfmZDZt/eWkaBNMrpUI39n/AXQIob9nbDOxbeLGoMUs=;
+	h=From:To:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=HP54o1cHko0Qq3fQPEJT1W9IHMVWr73E/BrLn/SeA2qr2fWdfInH70lAlY6bWHLHG
+	 4bdAdxyHA6nTiEw1yk/1zXH/qdsT0xXGm7MXtECsm6B6LaIySZ2Uz/qiN4C3cTr27n
+	 /yWQZU2Uq4t8zPe/bm54fCS88KTLzJ2CYXlLnnJ7rx9zBD+yWp1ehcz2VXFCfqHEMA
+	 xfapvhHgOKXlB8nc/UvZRBGtuSpoOuGeytEgDq5fgK/stdggxuymc6n9Gs5tLb5kXz
+	 3gT0o0JncCLI0hGW8HLJcky43xnjK3rq/yuibJFZnLRET6iMf0sYeKn4wgOsG2HqIf
+	 78ypz+qfmexrA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BB9FC60ABF;
-	Tue,  8 Dec 2026 23:08:19 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A362040587;
+	Tue,  8 Dec 2026 23:08:22 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id F1B1F1BF
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:18 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 5E9F71BF
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E348560AC7
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:18 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 44452605B0
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 875fS98-lNLl for <intel-wired-lan@lists.osuosl.org>;
+ id VJnBp4oYor6L for <intel-wired-lan@lists.osuosl.org>;
  Tue,  8 Dec 2026 23:08:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B59B5605B0
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5C32060ABF
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=198.175.65.14
 Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.14;
  helo=mgamail.intel.com; envelope-from=joshua.a.hay@intel.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=QZsWJPW6
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
+ header.a=rsa-sha256 header.s=Intel header.b=n5q/rOgk
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by smtp3.osuosl.org (Postfix) with ESMTPS id B59B5605B0
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:17 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 5C32060ABF
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1796771298; x=1828307298;
- h=from:to:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=G5siJGlJrEdsTjGlHQkupsF3pTaA0ZTKDdgZ9D4hWDQ=;
- b=QZsWJPW67CiAXQMYM+XyTCbuEe43B0l8KnYsCXlJrJqNCHtiw4c3lksx
- xQ8PpBJXb1XvuJZzdoj8s7oI6Q1a+uxenv49S1jYrW1YGBifXiH3O4HqL
- bp/rkoPFnM3dmlKTjdxh4OKrbq4SSFz/JO5sh/FJecXi4VOt4Z3j9uuc2
- zatZpO+iEX4Zbjme8n4LBX8u/VpP0l9L2xCQNRiSllO/KjNaYwYncGdEL
- 3rBUSsXp9eRjDM9wHCLPzCMbSvTeuGJVtswMzvxwOUUsufO/Etk2mDRQN
- /JkPJr0LxYw60r7OgLQG+WMnucIBVRPA4ODwskBt6aq00JtQD3l0PnTRT A==;
-X-CSE-ConnectionGUID: DAPZ1+R8QAGJ3GCDRJvAdA==
-X-CSE-MsgGUID: O0gm0aFTQ+a+np1wf7/WrQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5655142"
+ h=from:to:subject:date:message-id:in-reply-to:references:
+ mime-version:content-transfer-encoding;
+ bh=NfmZDZt/eWkaBNMrpUI39n/AXQIob9nbDOxbeLGoMUs=;
+ b=n5q/rOgkx92Bk/I8gDASnXZLlR4xqF+L++56+xACH/p7DTjLRFDP1pG1
+ Uul+fCjkT30BqEcOZIcN+zecXkHtsRPbmFamPeml3siW9ucxfcTn/4Vmk
+ IgewlUUsMzchMYd6Pg/X0GOL91LgzlMHJleT/08YeW33aGGfHQXVJW1si
+ BYxhqY/kIXs2bQndPGdJLJu+snTc4QnMfjQfuXiwffgqJ5s7Y2QvFAwVO
+ 7h28wOWLuVFklVkje0a2WSnDeh9BxR0zewRT/HNhStcVpl+y5b9U9Ad02
+ u+yDrmZ9BJbHyCagmnMcJW5bi5MFm1EbWF1pN2Hd9ClbgG+P6cA5BKqLL A==;
+X-CSE-ConnectionGUID: uo4hQEVlReiPES6McVtaLw==
+X-CSE-MsgGUID: dVZsaGodSK+WJVyypztG+g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5655143"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5655142"
+   d="scan'208";a="5655143"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  08 Dec 2026 15:08:16 -0800
-X-CSE-ConnectionGUID: VosWWNrRQka2cFgYt/OZAQ==
-X-CSE-MsgGUID: qlqsSEJqQk6zkAdbsJEelw==
+X-CSE-ConnectionGUID: /7Tb8G+LTSqMND3pvOPetg==
+X-CSE-MsgGUID: 1qL/V1evQfacvoe+uLxn/Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15222514"
+   d="scan'208";a="15222515"
 Received: from dcskidmo-m40-v2.jf.intel.com ([10.166.80.33])
  by fmviesa008.fm.intel.com with ESMTP; 08 Dec 2026 15:08:16 -0800
 From: Joshua Hay <joshua.a.hay@intel.com>
 To: intel-wired-lan@lists.osuosl.org
-Subject: [PATCH iwl-net v2 0/2] idpf: fix vector exhaustion and hardcoded
- queue limits
-Date: Tue,  8 Dec 2026 15:06:30 -0800
-Message-ID: <20261208230632.335262-1-joshua.a.hay@intel.com>
+Subject: [PATCH iwl-net v2 1/2] idpf: bump req minimum vectors and fail
+ gracefully if not available
+Date: Tue,  8 Dec 2026 15:06:31 -0800
+Message-ID: <20261208230632.335262-2-joshua.a.hay@intel.com>
 X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261208230632.335262-1-joshua.a.hay@intel.com>
+References: <20261208230632.335262-1-joshua.a.hay@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -129,52 +130,141 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When idpf is loaded on a high core count system, interface bring up
-might fail either because of vector exhaustion or because the driver is 
-trying to manage more queues than it was hardcoded to handle.  This
-series increases the minimum vector requirement and gracefully fails if
-not enough vectors are available. It also removes hardcoded queue limits
-and uses the values provided by the firmware.
+With the addition of the of the NOIRQ reserved vector, each vport
+actually needs a minimum of 2 queue vectors. Otherwise, the
+IDPF_RESERVED_VECS can steal the one reserved vector, resulting in
+num_q_vectors = 0 and an eventual divide-by-zero during interrupt
+allocation. This is triggered when the vector pool is exhausted before
+the next interface is brought up, e.g. if the first vport requests N
+number of queues/vectors where N >= num_allocated_vectors provided by
+the control plane.
 
-The first patch addresses an issue where the first vport to come up can
-hog all of the vectors. Previously, one vector was left for the
-remaining default vports, but the NOIRQ vector was not accounted for.
-It would grab the last vector and leave none for the data queues,
-resulting in a divide by zero when the driver tried to calculate how
-many queues per vector.
+Fail the vector distribution if we cannot get a minimum of 2 vectors.
+Propagate that error to the callers so we fail gracefully, i.e. fail
+vport_init|alloc, and do not attempt to reopen after a Q_CHANGE soft
+reset failure.
 
-The second patch addresses an issue where either the
-netif_get_num_default_rss_queues returns more than or the user requests
-more than than hardcoded limit (assuming control plan also provided more
-vectors). The queue register and ID arrays were capped at 256, meaning
-the extra queues would not be configured with their registers and IDs
-properly, thus failing initialization.
+When RDMA is enabled, fall back to its minimum vector allocation if
+the original reservation would leave too few LAN vectors. This prevents
+the available vector count from underflowing and the vector stack from
+starting past its end.
 
-v2:
-- Patch 1: Preserve the LAN vector minimum when reserving RDMA vectors.
-- Patch 2: Add cacheline group macros to keep num_completions_pending on
-  separate cachelines.
+Fixes: a0c60b07904c2 ("idpf: add support for nointerrupt queues")
+Signed-off-by: Joshua Hay <joshua.a.hay@intel.com>
+Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
+Reviewed-by: Madhu Chittim <madhu.chittim@intel.com>
+---
+ drivers/net/ethernet/intel/idpf/idpf_lib.c      | 16 +++++++++++-----
+ drivers/net/ethernet/intel/idpf/idpf_txrx.h     |  2 +-
+ drivers/net/ethernet/intel/idpf/idpf_virtchnl.c | 16 ++++++++++++++--
+ 3 files changed, 26 insertions(+), 8 deletions(-)
 
-v1: https://lore.kernel.org/intel-wired-lan/20261207194411.262917-1-joshua.a.hay@intel.com/T/#t
-
-Joshua Hay (2):
-  idpf: bump req minimum vectors and fail gracefully if not available
-  idpf: remove hardcoded max queue limits
-
- drivers/net/ethernet/intel/idpf/idpf_lib.c    | 16 +++--
- drivers/net/ethernet/intel/idpf/idpf_txrx.c   | 26 ++++++++
- drivers/net/ethernet/intel/idpf/idpf_txrx.h   | 15 ++---
- .../net/ethernet/intel/idpf/idpf_virtchnl.c   | 60 +++++++++++++++----
- 4 files changed, 93 insertions(+), 24 deletions(-)
-
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+index f0ebc0f18620..a972c7f72f3a 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+@@ -276,7 +276,7 @@ int idpf_req_rel_vector_indexes(struct idpf_adapter *adapter,
+ 		 * default pool of the stack, use them for default vports
+ 		 */
+ 		j = vec_info->index * IDPF_MIN_Q_VEC + IDPF_MBX_Q_VEC;
+-		for (i = 0; i < IDPF_MIN_Q_VEC; i++) {
++		for (i = 0; i < IDPF_MIN_Q_VEC && num_req_vecs > 0; i++) {
+ 			q_vector_idxs[num_alloc_vecs++] = stack->vec_idx[j++];
+ 			num_req_vecs--;
+ 		}
+@@ -354,9 +354,10 @@ int idpf_intr_req(struct idpf_adapter *adapter)
+ 	}
+ 
+ 	if (idpf_is_rdma_cap_ena(adapter)) {
+-		if (actual_vecs < total_vecs) {
++		if (actual_vecs < total_vecs ||
++		    actual_vecs - num_rdma_vecs < min_lan_vecs) {
+ 			dev_warn(&adapter->pdev->dev,
+-				 "Warning: %d vectors requested, only %d available. Defaulting to minimum (%d) for RDMA and remaining for LAN.\n",
++				 "%d vectors requested, %d available; defaulting to minimum (%d) for RDMA and remaining for LAN.\n",
+ 				 total_vecs, actual_vecs, IDPF_MIN_RDMA_VEC);
+ 			num_rdma_vecs = IDPF_MIN_RDMA_VEC;
+ 		}
+@@ -2120,8 +2121,13 @@ int idpf_initiate_soft_reset(struct idpf_vport *vport,
+ 	 */
+ 	memcpy(vport, new_vport, offsetof(struct idpf_vport, link_up));
+ 
+-	if (reset_cause == IDPF_SR_Q_CHANGE)
+-		idpf_vport_alloc_vec_indexes(vport, &vport->dflt_qv_rsrc);
++	if (reset_cause == IDPF_SR_Q_CHANGE) {
++		err = idpf_vport_alloc_vec_indexes(vport,
++						   &vport->dflt_qv_rsrc);
++		if (err)
++			/* Do not attempt to reopen */
++			goto free_vport;
++	}
+ 
+ 	err = idpf_set_real_num_queues(vport);
+ 	if (err)
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.h b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
+index fe0c913f9bb9..ac243a62d8d8 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
+@@ -58,7 +58,7 @@
+ 
+ /* Default vector sharing */
+ #define IDPF_MBX_Q_VEC		1
+-#define IDPF_MIN_Q_VEC		1
++#define IDPF_MIN_Q_VEC		2
+ #define IDPF_MIN_RDMA_VEC	2
+ /* Data vector for NOIRQ queues */
+ #define IDPF_RESERVED_VECS			1
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+index 7b230d41e3d3..d78dd78c4797 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+@@ -3359,9 +3359,14 @@ int idpf_vport_alloc_vec_indexes(struct idpf_vport *vport,
+ 	num_alloc_vecs = idpf_req_rel_vector_indexes(vport->adapter,
+ 						     rsrc->q_vector_idxs,
+ 						     &vec_info);
+-	if (num_alloc_vecs <= 0) {
++	if (num_alloc_vecs <= IDPF_RESERVED_VECS) {
+ 		dev_err(&vport->adapter->pdev->dev, "Vector distribution failed: %d\n",
+ 			num_alloc_vecs);
++		vec_info.num_req_vecs = 0;
++		vec_info.num_curr_vecs = num_alloc_vecs;
++		idpf_req_rel_vector_indexes(vport->adapter, rsrc->q_vector_idxs,
++					    &vec_info);
++		rsrc->num_q_vectors = 0;
+ 		return -EINVAL;
+ 	}
+ 
+@@ -3424,7 +3429,9 @@ int idpf_vport_init(struct idpf_vport *vport, struct idpf_vport_max_q *max_q)
+ 	idpf_vport_init_num_qs(vport, vport_msg, rsrc);
+ 	idpf_vport_calc_num_q_desc(vport, rsrc);
+ 	idpf_vport_calc_num_q_groups(rsrc);
+-	idpf_vport_alloc_vec_indexes(vport, rsrc);
++	err = idpf_vport_alloc_vec_indexes(vport, rsrc);
++	if (err)
++		goto free_qreg_chunks;
+ 
+ 	vport->crc_enable = adapter->crc_enable;
+ 
+@@ -3442,6 +3449,11 @@ int idpf_vport_init(struct idpf_vport *vport, struct idpf_vport_max_q *max_q)
+ 	INIT_WORK(&vport->tstamp_task, idpf_tstamp_task);
+ 
+ 	return 0;
++
++free_qreg_chunks:
++	idpf_vport_deinit_queue_reg_chunks(vport_config);
++
++	return err;
+ }
+ 
+ /**
 -- 
 2.49.0
 
