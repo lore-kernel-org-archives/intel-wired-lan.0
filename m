@@ -1,28 +1,28 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32EBB606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87C7606A336
 	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 00:23:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=b6GHxWuC
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Gub2Bi5G
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0A98260A5C;
+	by smtp4.osuosl.org (Postfix) with ESMTP id 994B140663;
 	Tue,  8 Dec 2026 00:23:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4WazpKJHv1nn; Tue,  8 Dec 2026 00:23:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2A3E960A7F
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796689418;
-	b=dHuvBiev9GpOIwh2pde14EOguToEIHFUBmP/RnaRn9Zg7IEJdEOeuzRK3G1ivK4h+PUv
-	 x+s7j4SYAgxBZZbstGuaHPhX/uPu4u2KMhjHH69lyVXPH7o6pFBWAp8H8+SPp8u7Hw8Td
-	 1Neqd5uxztpX/gzZ2mEJTWLGQwLH6iVPUHRYisCg9UJv3oE7yQetCSrtHDiBd57PYQtU/
-	 MxvbAJHoqWmGrVkZgfhF9zmgZ4vI5wnEzYpCqlRDV4E2Cgf1/XQqiSIS/0Py2e95DJSC6
-	 kbAujWyymS7cFu6/MYhvcfqAMvbNryLd6ZK9zB3w2HE/5LjFn5A0721/Fh6DEN3GzNA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id TQY6Gcos7K_u; Tue,  8 Dec 2026 00:23:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 00C3540667
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796689420;
+	b=gjJBpf2ho9nInqNnHZp/fDVPleGZvJ+1I3pcM3SP8XoJ6dbK/Up8RbV3lrUpwQYZm3Q6
+	 GenMHBJoBNfnGxjcV3tln1BlPFTRtN3y8ZX3Ag4KbosM00N8j1i0OJd9afdY7/LO+VxtP
+	 6FnwDX7pd4AOAHWNsn/WRursdUQjfOl4RaSUT+okZDLAecPOqJ6IFzmPaS441BOdy6eLP
+	 NZrX7SRJ26n+i5gb/gDkPZREz/YBAGBNhz3xaKBMln7ubxOpQQPVHJK71xZ26gqvdQCfZ
+	 1zirY1oA/H6ZY7k4fNQtBdZD4peFexbVJzPmLDwcvV4FQSqQ1MxZe22u01+fp5VwJ0g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796689418;
+	c=relaxed/relaxed; t=1796689420;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,100 +32,100 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=TGgXFweXZHyabCBnAcKfygRvnbBNpn4l4A0plaAQzoI=;
-	b=NJC7+y/TUHREy8RJPKmdF0bEhyxOGGfW0155Jl7D3C7xSt+v06O82j4Ar2Ddj2bZ0AIK
-	 YTgivIiRcVnBb1IS6qaRnnHhx6MTgJj+w3p4WTYJdj9BASjvfULpwEeTl5oHd0tcWmB2Y
-	 63mXLkr3uLYWLiwKVwz6OawaUbqk5Y10CNsBPr8rwfGfSamHueVqooJ4sFo6JwIyphVpG
-	 JzW69W98DJzu/tmbL34sGV4D2PFqwgOi8sBTS8xL5uknDAleKmQG+sPi41C4OZWtp32CC
-	 my0bawhcH0c5bHmPdtDxd9UIdxlUdy0GyDxlGdW8YLrezNYJyWp5Al7rQtdAJsFDhIw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=none header.from=telaak.dev;
+	bh=bhnlXi91bBU1C4AjhOhN9Mt0gIivyaJH6qMKVBB6EJc=;
+	b=quXx4ZGitFXMc0Mgk4WQ161YqkTIBQQrBiuM5INkFZopJjnq3V18bd8qhdMkHjSYb6vV
+	 OHZKcircGa17s+snK0P1HVAUU8AVpX4G5Xg1rAjNSUoSC+ctrImdun+EJjEajibBXLick
+	 1NemXZyVIFvgHCQq7zyi4Mf96mRRl7YSlgtHuQJdiwXfN063uAXJwT2HgDOt2cMPxc84N
+	 4myoiOSTWoito5iuYtDLfAYG1/MpF1Uo/u1ivmZTzjLfdeoalc0cLpEDi0nW3bVENxGLk
+	 57RKBPrjgrIxoTRfXYd4hdHEMy3+iMdEz1AhtWgEREW1cglDKXDHNcm60KyjplkvB3g==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796689418;
-	bh=TGgXFweXZHyabCBnAcKfygRvnbBNpn4l4A0plaAQzoI=;
+	s=default; t=1796689420;
+	bh=bhnlXi91bBU1C4AjhOhN9Mt0gIivyaJH6qMKVBB6EJc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=b6GHxWuCqUxgt4/OqY3ByB+KCSvyRsWIp7w9wYrSEtJlwXeo39cr5Sccn2/0hbZlx
-	 /qNwBweNVAQHu9TSoP6yJk1v+CAIgqTyizmuEC6WQHT1Aijpv4KDoPc0/6xVvtBVwE
-	 sn8SekpViT40Qr9pbhhezUsM1+iIML/qX5uLjWXYuyNewoxe6JnnDd3i190iz5/8By
-	 LiXuQaBs+kFm4FdQh6fNYZ17gbBS5ALTICNOnk8/QsSPNj0Ge3X2nbgr0WWg0p55ld
-	 TFX1y4/vxpLhPBZM6+U2Wl67IH1nPR3yhNkWTjKLMP8+Eep6urTG28dafxTVU3m7r6
-	 ih9lmCBbZjhSQ==
+	b=Gub2Bi5GY5KbplCtdXZAQAkaKOPCrh50E5BrlD29SmlY7DFhmAPVD+5KRFVrsNryZ
+	 3Xg/Bb2WqUT19HL9c1LIuLn8BNKRdTn14bAoNQPiyOTIo/Ie0su6tkQl/SkNQYMKN9
+	 eWgAtLE3bUKW3DSK3j22J5MWMu0Eav++Br2qgeyncKQEOj7JT9p57AGun2Lh4JCYXu
+	 3vCo+eoAhTICz1H4039iNJT4u60HGVTs0R5kK94TEWy4FIRhnxpJBbWd9WdEZKOFSz
+	 COdZD/u/f0BtN/VYq5m/T8jDLbLEntTgU8MzPHKjSo9hWo96Y3vArAxsLagWqbSk42
+	 Gf+Aj2gDtQunA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2A3E960A7F;
-	Tue,  8 Dec 2026 00:23:38 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 1276649E
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 00:23:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 00C3540667;
+	Tue,  8 Dec 2026 00:23:39 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 65D6A1C6
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 00:23:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 04DFE607A0
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 00:23:37 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 4C972401A3
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 00:23:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KjKsUJe1dVRX for <intel-wired-lan@lists.osuosl.org>;
- Tue,  8 Dec 2026 00:23:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EDA9B6060E
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=209.85.222.169
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.85.222.169;
- helo=mail-qk1-f169.google.com; envelope-from=jttelaak04@gmail.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id NEv0fSI3bOZQ for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  8 Dec 2026 00:23:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A2065400AE
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=209.85.222.180
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.85.222.180;
+ helo=mail-qk1-f180.google.com; envelope-from=jttelaak04@gmail.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=none (p=none dis=none) header.from=telaak.dev
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com
- [209.85.222.169])
- by smtp3.osuosl.org (Postfix) with ESMTPS id EDA9B6060E
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 00:23:35 +0000 (UTC)
-Received: by mail-qk1-f169.google.com with SMTP id
- af79cd13be357-94a08e4f95eso328828185a.1
- for <intel-wired-lan@lists.osuosl.org>; Mon, 07 Dec 2026 16:23:35 -0800 (PST)
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com
+ [209.85.222.180])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A2065400AE
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 00:23:37 +0000 (UTC)
+Received: by mail-qk1-f180.google.com with SMTP id
+ af79cd13be357-9495d543c42so357319485a.3
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 07 Dec 2026 16:23:37 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796689414; x=1797294214;
+ d=1e100.net; s=20260707; t=1796689416; x=1797294216;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=TGgXFweXZHyabCBnAcKfygRvnbBNpn4l4A0plaAQzoI=;
- b=XcB5vp/TiW3bzyMYP42VfcopAMtUcgYG11bbMRLD6FnVDD+s4NWp27FSj79CXdvyLl
- T8zIQNzHXf4sYPqfFaHBxLJZl+zjIsj3/PWtveUet+GgaFNybasqDsWJQeQQ/ISglpTC
- 57QQYN2T3j3SYxJEXNb185b37dSx0jdu9dW9zHsGqTzPdT2P8MUasuThloHg77EFT7uV
- 1+0+qRUVOMC9qoEU6Dlc5avPOy9PF8CLPPYKNaKw3Ty3dS1xEfBbyShk54XNDoV621qL
- pvwZwenIU6spS1p88Jdj+ZyKhQ5RXT+TJkePH6G4B9XfJEUr/dhAERxA8+hzn0hgZcGU
- Tofg==
-X-Gm-Message-State: APuU4Z9VtPL5nCfN45FfjN6HQRwCrfhB7UFRFNmzKeqlcYMpuw55BEhs
- pOs2D+ox3rqYu0qmy4YSux92sGxVuoM8jAUtOaoJpGQOH1CM7IiThFxu
-X-Gm-Gg: AZFdTZctxeWK5fB4huit4fFDCZPNL/zOS7mbVtAFzc9jglEr8smvzbXZBZgynzhdIW/
- 0esnqQJ3ed+HDCgjujp1vzfY7P7hf6XwALaU/Oz4f3lM058ICOhgyTRc0l9AmjYcl3HzTmyOKCu
- UDAsqfADB0VHTtFw9iXD/Dw3GZhPSZ7k8VUDVwuGqLlkuCFYYyZwDLvhcdp13xqjm6OmCl6AXBc
- Vf+VRQoGzw9DuOxfR6xiD7fvUPhaKdNZ6X8K/vU42Odix9OVxKWNrs9fsdvpiOKKKbttFetAaEW
- FNfNS9KAy1v3D7v9sXaDRrYg1KeyZwLIyYoz0wdIO5v1P843GYH8yyucjGFMO5frzXYgSBSLBDb
- NDCYcFbGtlx6aUcQBTVIWQo4aj/0gHHJm4JK5GbvWMh6UbwEtIrG/0a5KmCsCOlGoaTZkZBg4hc
- jxPCIUmXO6umoeYnllkPf0m4lq3wiIy2xbNnp95BgWAjGCfWhRTyqID1+E1b5ysFYwKErElzzLY
- Ik+gbM3it6Fc4Rm5PEFoxgT5Al39Of6Rt/MW+uoB1pOhJta1WlN8kZka6Fi+zsztraj5iFjSjhp
- XSQPBBPvr5xGWsdCM7KH7XvoEcXb765Zd7PMDT/0qpafw4KOr/I8xpLJeIFkTBe/2fwMetDySEu
- 46wuJrhy/YpdE1pQGMKrJK0Ge0cE9Smbf2Znrt7Tfkc7dVPIMVhpDY2HhlGaJAbNs6+tfmlFNFD
- U/vj2DNgarUD8OSmpzAeNtQCc=
-X-Received: by 2002:a05:620a:2941:b0:949:6027:7580 with SMTP id
- af79cd13be357-94a82f6b5b5mr1789199385a.83.1796689414377; 
- Mon, 07 Dec 2026 16:23:34 -0800 (PST)
+ bh=bhnlXi91bBU1C4AjhOhN9Mt0gIivyaJH6qMKVBB6EJc=;
+ b=rtk7ETVyIJ3kORKaqypfKsTfGeB0cbwz9k82Q2hq/S/F7oeZ/wMliHd9ujySkFSRkl
+ gXaZY8ypxd8cSZapbg3bqiVfziR5Omis7siUPUXche/dhjVbbrb8tCwW/OaYbIzH3bR0
+ vY5+o+/UvesLMG0KtteDvjnCvW2yc1NM0jPT5MFK7lXR9DjB5DTMJ+XATM9YO6HXSiI7
+ M1etZbPP4LUKbNsyTQM05Qb1OBrIs7ePJgmOPWW/OUPNIHKYRWOf4YNKH8m70YoUh9is
+ suVtroDbqb63lBmeGLnMrbojp9gLD1Ktb0eXQ3lkTaKcy3JElyEXcDWeAttqLyauqDfP
+ DObA==
+X-Gm-Message-State: APuU4Z8A7S/HWObTR8p8DY0KP8PNIRgoDNOWyHJ19hF+db762blbd/5c
+ BXWU1h1KHWo3EDD9sCPp6sVExltUrmHy6IqaoBzOzOXMZeIDbAI99SdE
+X-Gm-Gg: AZFdTZezbLuCpK4ygL/dLJYonu60gWtAUsCi5G8PooWKngXkhtI1cRUiXnThog/pq0F
+ qmDpNmO5gCFDcKsSnp27a++PtM+cAQbUeVr2hM7rQe/bDz548wlPuEEM4vghQAokocOgOG+VeQb
+ FusVODxIs8yO+Gp3cYhysVQqriaVI7O2ZXQhZYnKZ6p732blCTChFT2AJL8qzEAD1dTD3ol77p9
+ TFO4lNTHJpqpNZ4NxNKfExBA+geV6TE8XQV9Ljkbq4ksmECTWhWLHe0QP4cSGeHwUDAFYXHWJh/
+ AwOr9+YhSiM2EplWLzG0VZEd1297VF/TN1PGa+Fv3l3pl4zKBCc85E5BzQ0Qm4hoe+0rXsNYKud
+ E0igsKSrOquL6wZ3fabIVZouCAUEWJYKh29WY8uWyLZVB5RQ/UxioOvksUzc0XsP39KlnbrN4mT
+ CMHrKq+Yxqeb3vIpEyiUES6bbDdII5Gviq++uvpJO04z4RkOahiSdkVe8eZ+jmI7Xl+DvvLcUct
+ uoVCkLTUGdjT/vHQwO3WaJyhl4UkgkQyd67oYYjYO33xTffkF5p+Erq5OJRmQa/pTserVjs3+Hx
+ dev8plnAaP+VOeNTVGCu9Hjt+yXt5f+7FiapPuVRIEOhKxkNqolCUm7caHPps/4c4+ZxAoBRLbl
+ BD72wPNdY4e07qhGtpsrCM3jWdqxDpDUmHo5TSfERqPYZ8dIPsQiruQ/u6SO6qi5VxX7WOjfgW4
+ UcIIp7XbSI68U8atuqkzgpjOFShndNod+UJd9pTaKgI5fx
+X-Received: by 2002:a05:620a:46a1:b0:94a:70bf:23a4 with SMTP id
+ af79cd13be357-94a82807145mr1801123485a.50.1796689416216; 
+ Mon, 07 Dec 2026 16:23:36 -0800 (PST)
 Received: from
  1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa
  ([71.68.170.161]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94a7f4b93efsm1046287685a.20.2026.12.07.16.23.32
+ af79cd13be357-94a7f4b93efsm1046287685a.20.2026.12.07.16.23.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 16:23:33 -0800 (PST)
+ Mon, 07 Dec 2026 16:23:35 -0800 (PST)
 From: Joseph Telaak <joseph@telaak.dev>
-Date: Mon, 07 Dec 2026 19:23:22 -0500
-Subject: [PATCH iwl-next v3 3/4] e1000: attach a CE4100 PHY through phylink
+Date: Mon, 07 Dec 2026 19:23:23 -0500
+Subject: [PATCH iwl-next v3 4/4] e1000: disable EEE on a CE4100 PHY under
+ phylink
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-e1000-phylink-v3-3-c9976c2047b7@telaak.dev>
+Message-Id: <20261207-e1000-phylink-v3-4-c9976c2047b7@telaak.dev>
 References: <20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev>
 In-Reply-To: <20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
@@ -152,333 +152,59 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If the device's OF node has a phy-handle, let phylink connect the PHY
-when the interface is opened; the PHY can be on any bus. The MAC adds no
-RGMII delays: phy-mode goes to the PHY as is, and the RTL8211E test
-board runs 1G with rgmii-id.
+The MAC has no LPI support. phylink only disables EEE in a PHY when the
+MAC implements the LPI operations, so the PHY keeps its default EEE
+advertisement. With EEE negotiated, an RTL8211E blinks its link LED about
+once a second while the link idles, and a link LED offloaded to the PHY
+no longer shows the link state.
 
-If the node has an "mdio" child, register the MAC's MDIO bus with the
-devices it describes, with a fixed-link as well as a phy-handle. phylink
-is set up first: the bus is only registered with phylink, and a deferred
-probe then doesn't register the bus and bind its devices on every retry.
-An mdio child with neither property is refused: e1000's own PHY code,
-which scans the bus for a PHY, would drive the bus too. With phylink,
-e1000's own PHY accesses are refused, so the bus lock alone serializes
-MDIO accesses and they can sleep while they wait. The bus is
-unregistered before the MDIO registers are unmapped.
+Implement the LPI operations with no LPI capabilities, so that phylink
+disables EEE in the PHY. With them, phylink also tells the PHY when it
+attaches to keep its receive clock running in LPI, as
+eee_rx_clk_stop_enable stays false.
 
-With Wake-on-LAN enabled through ethtool, phy_suspend() leaves the PHY
-up when phylink stops, so it keeps its link for the MAC's wake filters.
-As the MAC manages the PHY's power, resume initializes the PHY again
-before phylink resumes, since the PHY may have lost power and with it
-its setup.
-
-Without an "mdio" child or a phy-handle, nothing changes.
-
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- drivers/net/ethernet/intel/e1000/e1000.h      |   1 +
- drivers/net/ethernet/intel/e1000/e1000_hw.c   |  62 +++++++++++++++
- drivers/net/ethernet/intel/e1000/e1000_hw.h   |   2 +
- drivers/net/ethernet/intel/e1000/e1000_main.c | 109 ++++++++++++++++++++++++--
- 4 files changed, 168 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/intel/e1000/e1000_main.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/e1000/e1000.h b/drivers/net/ethernet/intel/e1000/e1000.h
-index d01944eda1a1..9d98051a80a6 100644
---- a/drivers/net/ethernet/intel/e1000/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000/e1000.h
-@@ -273,6 +273,7 @@ struct e1000_adapter {
- 
- 	/* structs defined in e1000_hw.h */
- 	struct e1000_hw hw;
-+	struct mii_bus *mii_bus;
- 	struct phylink *phylink;
- 	struct phylink_config phylink_config;
- 	/* phylink's link state vs. MAC resets and TX enable */
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.c b/drivers/net/ethernet/intel/e1000/e1000_hw.c
-index f367b87938f1..58a28a20391d 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_hw.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_hw.c
-@@ -6,6 +6,7 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/iopoll.h>
- #include "e1000.h"
- 
- static s32 e1000_check_downshift(struct e1000_hw *hw);
-@@ -2837,6 +2838,67 @@ static u16 e1000_shift_in_mdi_bits(struct e1000_hw *hw)
- 	return data;
- }
- 
-+/* The CE4100 MDIO bus is only registered along with phylink, and e1000's
-+ * own PHY accesses are refused then: the bus lock serializes these.
-+ */
-+static int e1000_ce4100_mdio_cmd(struct e1000_hw *hw, u32 cmd)
-+{
-+	u32 val;
-+
-+	writel(cmd | INTEL_CE_GBE_MDIC_GO, E1000_MDIO_CMD);
-+
-+	return readl_poll_timeout(E1000_MDIO_CMD, val,
-+				  !(val & INTEL_CE_GBE_MDIC_GO), 50, 3200);
-+}
-+
-+/**
-+ * e1000_ce4100_mdio_read - read a register of a PHY on the CE4100 MDIO bus
-+ * @hw: Struct containing variables accessed by shared code
-+ * @addr: PHY address
-+ * @reg: register number
-+ *
-+ * Return: the register value, or a negative error code.
-+ */
-+int e1000_ce4100_mdio_read(struct e1000_hw *hw, int addr, int reg)
-+{
-+	int ret;
-+	u32 sts;
-+
-+	if (reg > MAX_PHY_REG_ADDRESS)
-+		return -EINVAL;
-+
-+	ret = e1000_ce4100_mdio_cmd(hw, (reg << E1000_MDIC_REG_SHIFT) |
-+				    (addr << E1000_MDIC_PHY_SHIFT) |
-+				    INTEL_CE_GBE_MDIC_OP_READ);
-+	if (ret)
-+		return ret;
-+
-+	sts = readl(E1000_MDIO_STS);
-+	if (sts & INTEL_CE_GBE_MDIC_READ_ERROR)
-+		return -EIO;
-+
-+	return sts & 0xffff;
-+}
-+
-+/**
-+ * e1000_ce4100_mdio_write - write a register of a PHY on the CE4100 MDIO bus
-+ * @hw: Struct containing variables accessed by shared code
-+ * @addr: PHY address
-+ * @reg: register number
-+ * @val: value to write
-+ *
-+ * Return: 0, or a negative error code.
-+ */
-+int e1000_ce4100_mdio_write(struct e1000_hw *hw, int addr, int reg, u16 val)
-+{
-+	if (reg > MAX_PHY_REG_ADDRESS)
-+		return -EINVAL;
-+
-+	return e1000_ce4100_mdio_cmd(hw, val | (reg << E1000_MDIC_REG_SHIFT) |
-+				     (addr << E1000_MDIC_PHY_SHIFT) |
-+				     INTEL_CE_GBE_MDIC_OP_WRITE);
-+}
-+
- /**
-  * e1000_read_phy_reg - read a phy register
-  * @hw: Struct containing variables accessed by shared code
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.h b/drivers/net/ethernet/intel/e1000/e1000_hw.h
-index 31a916be4ec0..74fec6518818 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_hw.h
-+++ b/drivers/net/ethernet/intel/e1000/e1000_hw.h
-@@ -273,6 +273,8 @@ void e1000_set_media_type(struct e1000_hw *hw);
- s32 e1000_setup_link(struct e1000_hw *hw);
- s32 e1000_setup_forced_link(struct e1000_hw *hw);
- void e1000_set_fc_watermarks(struct e1000_hw *hw);
-+int e1000_ce4100_mdio_read(struct e1000_hw *hw, int addr, int reg);
-+int e1000_ce4100_mdio_write(struct e1000_hw *hw, int addr, int reg, u16 val);
- s32 e1000_phy_setup_autoneg(struct e1000_hw *hw);
- void e1000_config_collision_dist(struct e1000_hw *hw);
- s32 e1000_check_for_link(struct e1000_hw *hw);
 diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index fed2c0738a93..7a23cc77e230 100644
+index 7a23cc77e230..6c8b47f04a32 100644
 --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
 +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -943,6 +943,80 @@ static int e1000_init_hw_struct(struct e1000_adapter *adapter,
- 	return 0;
+@@ -1076,10 +1076,26 @@ static void e1000_mac_link_up(struct phylink_config *config,
+ 	mutex_unlock(&adapter->phylink_lock);
  }
  
-+static int e1000_mdio_read(struct mii_bus *bus, int addr, int reg)
-+{
-+	return e1000_ce4100_mdio_read(bus->priv, addr, reg);
-+}
-+
-+static int e1000_mdio_write(struct mii_bus *bus, int addr, int reg, u16 val)
-+{
-+	return e1000_ce4100_mdio_write(bus->priv, addr, reg, val);
-+}
-+
-+/**
-+ * e1000_mdio_register - register the CE4100 MDIO bus from the device tree
-+ * @adapter: board private structure
-+ *
-+ * If the device's OF node has an "mdio" child, register the MAC's MDIO
-+ * bus with the devices it describes, so that their drivers probe. That
-+ * takes phylink, set up first: e1000's own PHY code stays off the bus
-+ * then. The bus goes before the MAC's registers are unmapped, so it is not
-+ * device-managed.
-+ *
-+ * Return: 0 if there is no bus to register or it is registered, else an
-+ * error.
++/* The MAC has no LPI. LPI operations with no LPI capabilities tell
++ * phylink so, and it disables EEE in the PHY.
 + */
-+static int e1000_mdio_register(struct e1000_adapter *adapter)
++static void e1000_mac_disable_tx_lpi(struct phylink_config *config)
 +{
-+	struct device *dev = &adapter->pdev->dev;
-+	struct device_node *np;
-+	struct mii_bus *bus;
-+	int err;
-+
-+	np = of_get_available_child_by_name(dev->of_node, "mdio");
-+	if (!np)
-+		return 0;
-+
-+	/* Without phylink, e1000's own PHY code would drive the bus too */
-+	if (!adapter->phylink) {
-+		e_dev_err("an mdio node needs a phy-handle or a fixed-link\n");
-+		err = -EINVAL;
-+		goto out;
-+	}
-+
-+	bus = mdiobus_alloc();
-+	if (!bus) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+
-+	bus->name = "e1000 CE4100 MDIO";
-+	strscpy(bus->id, pci_name(adapter->pdev), MII_BUS_ID_SIZE);
-+	bus->priv = &adapter->hw;
-+	bus->parent = dev;
-+	bus->read = e1000_mdio_read;
-+	bus->write = e1000_mdio_write;
-+
-+	err = of_mdiobus_register(bus, np);
-+	if (err)
-+		mdiobus_free(bus);
-+	else
-+		adapter->mii_bus = bus;
-+out:
-+	of_node_put(np);
-+	return err;
 +}
 +
-+static void e1000_mdio_unregister(struct e1000_adapter *adapter)
++static int e1000_mac_enable_tx_lpi(struct phylink_config *config, u32 timer,
++				   bool tx_clk_stop)
 +{
-+	if (!adapter->mii_bus)
-+		return;
-+
-+	mdiobus_unregister(adapter->mii_bus);
-+	mdiobus_free(adapter->mii_bus);
-+	adapter->mii_bus = NULL;
++	/* Never called: no LPI capabilities */
++	return 0;
 +}
 +
- static struct e1000_adapter *e1000_from_phylink(struct phylink_config *config)
- {
- 	return netdev_priv(to_net_dev(config->dev));
-@@ -1012,9 +1086,10 @@ static const struct phylink_mac_ops e1000_phylink_mac_ops = {
-  * e1000_phylink_init - hand the link of a CE4100 to phylink
-  * @adapter: board private structure
-  *
-- * If the device's OF node has a fixed-link, let phylink manage the link
-- * and force the MAC to whatever it resolves. Without one, the MAC
-- * manages its PHY itself as before.
-+ * If the device's OF node has a fixed-link or a phy-handle, let phylink
-+ * manage the link and force the MAC to whatever it resolves. The
-+ * phy-handle may point to a PHY on any MDIO bus. Without either property,
-+ * the MAC manages its PHY itself as before.
-  *
-  * Return: 0 if phylink is not used or is set up, else an error.
-  */
-@@ -1026,7 +1101,8 @@ static int e1000_phylink_init(struct e1000_adapter *adapter)
- 	phy_interface_t interface;
- 	struct phylink *phylink;
+ static const struct phylink_mac_ops e1000_phylink_mac_ops = {
+ 	.mac_config = e1000_mac_config,
+ 	.mac_link_down = e1000_mac_link_down,
+ 	.mac_link_up = e1000_mac_link_up,
++	.mac_disable_tx_lpi = e1000_mac_disable_tx_lpi,
++	.mac_enable_tx_lpi = e1000_mac_enable_tx_lpi,
+ };
  
--	if (!np || !of_phy_is_fixed_link(np))
-+	if (!np || (!of_phy_is_fixed_link(np) &&
-+		    !of_property_present(np, "phy-handle")))
- 		return 0;
- 
- 	if (of_get_phy_mode(np, &interface) ||
-@@ -1352,6 +1428,10 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 		err = e1000_phylink_init(adapter);
- 		if (err)
- 			goto err_phylink;
-+
-+		err = e1000_mdio_register(adapter);
-+		if (err)
-+			goto err_phylink;
- 	}
- 
- 	/* Auto detect PHY address */
-@@ -1405,6 +1485,7 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	e1000_phy_hw_reset(hw);
- err_phylink:
- 	e1000_phylink_destroy(adapter);
-+	e1000_mdio_unregister(adapter);
- 
- 	if (hw->flash_address)
- 		iounmap(hw->flash_address);
-@@ -1454,6 +1535,7 @@ static void e1000_remove(struct pci_dev *pdev)
- 
- 	e1000_phy_hw_reset(hw);
- 	e1000_phylink_destroy(adapter);
-+	e1000_mdio_unregister(adapter);
- 
- 	kfree(adapter->tx_ring);
- 	kfree(adapter->rx_ring);
-@@ -1552,6 +1634,13 @@ int e1000_open(struct net_device *netdev)
- 	if (!adapter->phylink)
- 		netif_carrier_off(netdev);
- 
-+	if (adapter->phylink) {
-+		err = phylink_of_phy_connect(adapter->phylink,
-+					     adapter->pdev->dev.of_node, 0);
-+		if (err)
-+			return err;
-+	}
-+
- 	/* allocate transmit descriptors */
- 	err = e1000_setup_all_tx_resources(adapter);
- 	if (err)
-@@ -1612,6 +1701,8 @@ int e1000_open(struct net_device *netdev)
- 	e1000_free_all_tx_resources(adapter);
- err_setup_tx:
- 	e1000_reset(adapter);
-+	if (adapter->phylink)
-+		phylink_disconnect_phy(adapter->phylink);
- 
- 	return err;
- }
-@@ -1642,8 +1733,10 @@ int e1000_close(struct net_device *netdev)
- 	set_bit(__E1000_DOWN, &adapter->flags);
- 	clear_bit(__E1000_RESETTING, &adapter->flags);
- 
--	if (adapter->phylink)
-+	if (adapter->phylink) {
- 		phylink_stop(adapter->phylink);
-+		phylink_disconnect_phy(adapter->phylink);
-+	}
- 
- 	e1000_down(adapter);
- 	e1000_power_down_phy(adapter);
-@@ -5416,8 +5509,12 @@ static int e1000_resume(struct device *dev)
- 
- 	if (netif_running(netdev)) {
- 		e1000_up(adapter);
--		if (adapter->phylink)
-+		if (adapter->phylink) {
-+			/* phylib leaves the PHY's setup to us on resume */
-+			if (netdev->phydev)
-+				phy_init_hw(netdev->phydev);
- 			phylink_resume(adapter->phylink);
-+		}
- 	}
- 	rtnl_unlock();
- 
+ /**
 
 -- 
 Git-155)
