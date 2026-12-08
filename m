@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2A9606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B67606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=HP54o1cH;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n5q/rOgk
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=YFaARKTS;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PxPOewH6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5BA1340580;
-	Tue,  8 Dec 2026 23:08:23 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7ED8760AD6;
+	Tue,  8 Dec 2026 23:08:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3aFjOiUGsY6G; Tue,  8 Dec 2026 23:08:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A362040587
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796771302;
-	b=IMG4upEF01mu9QOEA4KZxPJ0/y9SO4RRsMKW+bBNl1dITbO5/U+9N8t0f5Emep0MvSV8
-	 6tFuUd7YTyGpPjppTO/m/imVknrCO2QBNhpk+SOU67IsHzrJdr28VgdhMSDTni4cwy5k8
-	 1vOnH+ZLpXIPP026TElZq3AtKW4aQnQk/zwlKG90vrbsbNYGgq7TmBgLwIzVv8haIhfFj
-	 Dp+4OmZm3H/KPNfdQGI8aPRzR4uGuBkuUZcTZvh6fFzaGwKxJkFxAJ1EMol5EmFN/mrd6
-	 bAqr9XnI16swKrefGF/D/MPd1hO2x9xvcM0g0gA7vbpEqE98xEIPOFPP80IYV2EdgTQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id eLgN_8jHIvQy; Tue,  8 Dec 2026 23:08:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7A12F60AE3
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796771305;
+	b=lA3sekNM3V7D4SO4T8nO85n3QsQ/oyF+IAx+zGIiWDpuDNMNf67Pw4JgqifgKKy1i6s3
+	 cL/pOQkqgrlqPjyOWqH5oKAwt+m2hr7OjC2EXR7wLrs52okd1lA3t1f/92DARj3nPNoNM
+	 mgnDotHwq0Go33S3BCCE/18RO29TIB7hM9765SGqtBIPFjqBqjtz1JJj2MlzweH1Tz66X
+	 D+RYC0MJCLkGr66fw1WRx+LLyd/ZShbi+yIjds3xbQZAmFGkOlWBqMbC1QEz7R2NfxwjG
+	 md4eavSv3whTvAuO0zmGC2azp6cgS5gKyzPJXK6sfgu8EVbbwN9XoySXTl23TE0LSgA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796771302;
+	c=relaxed/relaxed; t=1796771305;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -33,87 +33,86 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=NfmZDZt/eWkaBNMrpUI39n/AXQIob9nbDOxbeLGoMUs=;
-	b=nJXSredENFcFm43yezMVTCcwbcCgYha1cjoH5PfXhTWkD51NGR62Uc6TwevRKEXDAom5
-	 gM3ntlzk0xaU+RkgdRMfvbVdkSOLIRp8PyzckVh/q1cR6GB2uj9TwMpZ/teMi3gP0zCn/
-	 1AgFOzaZlKFg/9KNlsnt7n3HThktFfLKBCqbJdV6p2y0KWtkmV1EB8YGmeSp8Xza7M7mZ
-	 2nKCpUxB81qmuctXSuMpfBBdp12/pg5QNUx4fzVfuHJGO4EszbDRbkwkWENH1H6aGiTTH
-	 PLs4ZwyFlX0+6fqStQQjrSsL2Vtv1mTnKu4gsSNsy0JzYoRzmNkP+m5KB5540tb7pUw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=NqTCSPAv+vsgBAalf6k8sWRP1R0J2S/A6H97BeXDiTo=;
+	b=dSik+TogOKmYht32oGaz6LUxFfiZIVAwxDcYqVWOO13JyAUq5koU/JOqqnuHttZPWEBN
+	 zde3Crx9ZTBlfmlZkGtvo/NcXdhsZjebeVQcz3HtBB7XBvSWZojndnsDb1Yqz1Vjly4ay
+	 2590KmN45eQ+eb2T1F7ZodksKu6l7sSs+s89JECtkF76WoLzV16hcn+a3nEbIjeKfsV2r
+	 rHBE1bm1lKhmwtWSq4AMdY+34Mr/f7fTEhSfnIYRi3vdm+gThBcop9UlSHEfzf/bNmrVf
+	 siqMNTVl/g2e1vbcK2Z/6Ho3gp6dbPHJIOD6CX140ZBRfuXTcXjGtfVuBulUBaOL0JA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796771302;
-	bh=NfmZDZt/eWkaBNMrpUI39n/AXQIob9nbDOxbeLGoMUs=;
+	s=default; t=1796771305;
+	bh=NqTCSPAv+vsgBAalf6k8sWRP1R0J2S/A6H97BeXDiTo=;
 	h=From:To:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=HP54o1cHko0Qq3fQPEJT1W9IHMVWr73E/BrLn/SeA2qr2fWdfInH70lAlY6bWHLHG
-	 4bdAdxyHA6nTiEw1yk/1zXH/qdsT0xXGm7MXtECsm6B6LaIySZ2Uz/qiN4C3cTr27n
-	 /yWQZU2Uq4t8zPe/bm54fCS88KTLzJ2CYXlLnnJ7rx9zBD+yWp1ehcz2VXFCfqHEMA
-	 xfapvhHgOKXlB8nc/UvZRBGtuSpoOuGeytEgDq5fgK/stdggxuymc6n9Gs5tLb5kXz
-	 3gT0o0JncCLI0hGW8HLJcky43xnjK3rq/yuibJFZnLRET6iMf0sYeKn4wgOsG2HqIf
-	 78ypz+qfmexrA==
+	b=YFaARKTSoNNboGVRppwN5gynAHwe2Lm4T3qLcmNYfS/UyQeEcRqE7ztuibmKQYpGk
+	 TtLJkNnliqZGCrxlWH2zNL8Ksod26d0KZGWjSHpeDuTZpxyH+DJRTsM/dhBUh9cR4h
+	 ois59IAggxKqYCyYXblccP6qvct2Qd/vaIzHylBF2MqaMFexmtn6ECHLAQDk23ZXiJ
+	 qZkwQUtf7OdRNVyuVPWq72xAoY/4Zeo2JtomFyId80HEnyL7DfcLq2vyQPfYxqfidW
+	 +5/gbDTd7j2Po24KOcJrZCvFKaq078/W3XfnD7yaXRvf2fxfftm0tPKAbkhh9voL+i
+	 I1AjhZYE6tvgA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A362040587;
-	Tue,  8 Dec 2026 23:08:22 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5E9F71BF
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7A12F60AE3;
+	Tue,  8 Dec 2026 23:08:25 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7B3381BF
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 44452605B0
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:19 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6DAF440587
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VJnBp4oYor6L for <intel-wired-lan@lists.osuosl.org>;
- Tue,  8 Dec 2026 23:08:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5C32060ABF
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=198.175.65.14
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sMupXHfL1db1 for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  8 Dec 2026 23:08:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org ED4CD40580
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=198.175.65.14
 Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.14;
  helo=mgamail.intel.com; envelope-from=joshua.a.hay@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=n5q/rOgk
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=PxPOewH6
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 5C32060ABF
+ by smtp4.osuosl.org (Postfix) with ESMTPS id ED4CD40580
  for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 23:08:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796771298; x=1828307298;
+ t=1796771299; x=1828307299;
  h=from:to:subject:date:message-id:in-reply-to:references:
  mime-version:content-transfer-encoding;
- bh=NfmZDZt/eWkaBNMrpUI39n/AXQIob9nbDOxbeLGoMUs=;
- b=n5q/rOgkx92Bk/I8gDASnXZLlR4xqF+L++56+xACH/p7DTjLRFDP1pG1
- Uul+fCjkT30BqEcOZIcN+zecXkHtsRPbmFamPeml3siW9ucxfcTn/4Vmk
- IgewlUUsMzchMYd6Pg/X0GOL91LgzlMHJleT/08YeW33aGGfHQXVJW1si
- BYxhqY/kIXs2bQndPGdJLJu+snTc4QnMfjQfuXiwffgqJ5s7Y2QvFAwVO
- 7h28wOWLuVFklVkje0a2WSnDeh9BxR0zewRT/HNhStcVpl+y5b9U9Ad02
- u+yDrmZ9BJbHyCagmnMcJW5bi5MFm1EbWF1pN2Hd9ClbgG+P6cA5BKqLL A==;
-X-CSE-ConnectionGUID: uo4hQEVlReiPES6McVtaLw==
-X-CSE-MsgGUID: dVZsaGodSK+WJVyypztG+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5655143"
+ bh=NqTCSPAv+vsgBAalf6k8sWRP1R0J2S/A6H97BeXDiTo=;
+ b=PxPOewH6bJZKQl6T33xz9Rh2MxoLJt1lerB1q0XW/mdfvCeu74/BSqcj
+ A5meDmR6pjqhD9fjoNkQzGbLaaAxhKakbkZP0mkimv7CR6jqMzQhvpcEn
+ Wid4/QDoXW/cBSQGC3jLxjad4EPzdcsFG2ERZFjBmlf8SiLV+bWcIN5Qs
+ PNhwi3+hNgw7k/CW9/qDmExR/WsLmuUfCBxwnqf+ZTCWgpxDZ0hceO7Si
+ LOp1eS9iTOdEO3APnuYwERt5mqlZfeYrvAeXQJc/aHp9B0c3NvxkCCtBk
+ fnmedAFRWhypAL6CAqRrKr52HXhaNVx0BhqESPbxe8wD1TPPrxGLiD63+ w==;
+X-CSE-ConnectionGUID: sFC+YMEKSZKDG33UzhbaBQ==
+X-CSE-MsgGUID: Oph5sFoJSqqAjdhGWGLAaw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5655144"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5655143"
+   d="scan'208";a="5655144"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  08 Dec 2026 15:08:16 -0800
-X-CSE-ConnectionGUID: /7Tb8G+LTSqMND3pvOPetg==
-X-CSE-MsgGUID: 1qL/V1evQfacvoe+uLxn/Q==
+X-CSE-ConnectionGUID: LK2pfeagQReGPZn0FHvhkw==
+X-CSE-MsgGUID: /rgINbccQxubYzVjhDJ4dw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15222515"
+   d="scan'208";a="15222517"
 Received: from dcskidmo-m40-v2.jf.intel.com ([10.166.80.33])
  by fmviesa008.fm.intel.com with ESMTP; 08 Dec 2026 15:08:16 -0800
 From: Joshua Hay <joshua.a.hay@intel.com>
 To: intel-wired-lan@lists.osuosl.org
-Subject: [PATCH iwl-net v2 1/2] idpf: bump req minimum vectors and fail
- gracefully if not available
-Date: Tue,  8 Dec 2026 15:06:31 -0800
-Message-ID: <20261208230632.335262-2-joshua.a.hay@intel.com>
+Subject: [PATCH iwl-net v2 2/2] idpf: remove hardcoded max queue limits
+Date: Tue,  8 Dec 2026 15:06:32 -0800
+Message-ID: <20261208230632.335262-3-joshua.a.hay@intel.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20261208230632.335262-1-joshua.a.hay@intel.com>
 References: <20261208230632.335262-1-joshua.a.hay@intel.com>
@@ -133,138 +132,288 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With the addition of the of the NOIRQ reserved vector, each vport
-actually needs a minimum of 2 queue vectors. Otherwise, the
-IDPF_RESERVED_VECS can steal the one reserved vector, resulting in
-num_q_vectors = 0 and an eventual divide-by-zero during interrupt
-allocation. This is triggered when the vector pool is exhausted before
-the next interface is brought up, e.g. if the first vport requests N
-number of queues/vectors where N >= num_allocated_vectors provided by
-the control plane.
+Previously, the IDPF was hardcoded to support a maximum of 256
+QIDs/queues. Bringing any interface up on a high core count system fails
+because the logic allows the IDPF to request > 256 queues, depending on
+the max queues from the control plane. num_regs returned by
+idpf_vport_get_q_reg will not match num_txq resulting in a "Failed to
+initialize queue registers for vport N" message.
 
-Fail the vector distribution if we cannot get a minimum of 2 vectors.
-Propagate that error to the callers so we fail gracefully, i.e. fail
-vport_init|alloc, and do not attempt to reopen after a Q_CHANGE soft
-reset failure.
+Use the maximum queue counts learned from the control plane instead.
+Since QIDs and register offset lists are never larger than the maximum
+number of queues of a particular type, we need to allocate said lists to
+be max(txq, rxq, complq, bufq).
 
-When RDMA is enabled, fall back to its minimum vector allocation if
-the original reservation would leave too few LAN vectors. This prevents
-the available vector count from underflowing and the vector stack from
-starting past its end.
+Also remove the statically sized queue pointer arrays in the queue group
+structs and unused max queue define. This reduces the size of the TxQ
+group struct down to 40 bytes, and because the groups are allocated
+contiguously, the num_completions_pending field of different groups
+might end up on the same cache line. Add cacheline group macros to
+ensure they remain separate and prevent cross-CPU cacheline bouncing
+(the struct size before this patch was large enough to keep them
+separate).
 
-Fixes: a0c60b07904c2 ("idpf: add support for nointerrupt queues")
+Fixes: 1c325aac10a8 ("idpf: configure resources for TX queues")
 Signed-off-by: Joshua Hay <joshua.a.hay@intel.com>
 Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
 Reviewed-by: Madhu Chittim <madhu.chittim@intel.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_lib.c      | 16 +++++++++++-----
- drivers/net/ethernet/intel/idpf/idpf_txrx.h     |  2 +-
- drivers/net/ethernet/intel/idpf/idpf_virtchnl.c | 16 ++++++++++++++--
- 3 files changed, 26 insertions(+), 8 deletions(-)
+ drivers/net/ethernet/intel/idpf/idpf_txrx.c   | 26 +++++++++++
+ drivers/net/ethernet/intel/idpf/idpf_txrx.h   | 13 +++---
+ .../net/ethernet/intel/idpf/idpf_virtchnl.c   | 44 ++++++++++++++-----
+ 3 files changed, 67 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index f0ebc0f18620..a972c7f72f3a 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -276,7 +276,7 @@ int idpf_req_rel_vector_indexes(struct idpf_adapter *adapter,
- 		 * default pool of the stack, use them for default vports
- 		 */
- 		j = vec_info->index * IDPF_MIN_Q_VEC + IDPF_MBX_Q_VEC;
--		for (i = 0; i < IDPF_MIN_Q_VEC; i++) {
-+		for (i = 0; i < IDPF_MIN_Q_VEC && num_req_vecs > 0; i++) {
- 			q_vector_idxs[num_alloc_vecs++] = stack->vec_idx[j++];
- 			num_req_vecs--;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index e3a68b4e97d5..5993a8a9b364 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -1325,6 +1325,9 @@ static void idpf_txq_group_rel(struct idpf_q_vec_rsrc *rsrc)
+ 			txq_grp->txqs[j] = NULL;
  		}
-@@ -354,9 +354,10 @@ int idpf_intr_req(struct idpf_adapter *adapter)
+ 
++		kfree(txq_grp->txqs);
++		txq_grp->txqs = NULL;
++
+ 		if (!split)
+ 			continue;
+ 
+@@ -1374,6 +1377,8 @@ static void idpf_rxq_grps_free(struct idpf_q_vec_rsrc *rsrc,
+ 				kfree(rx_qgrp->splitq.rxq_sets[j]);
+ 				rx_qgrp->splitq.rxq_sets[j] = NULL;
+ 			}
++			kfree(rx_qgrp->splitq.rxq_sets);
++			rx_qgrp->splitq.rxq_sets = NULL;
+ 
+ 			idpf_rxq_sw_queue_rel(rx_qgrp);
+ 			kfree(rx_qgrp->splitq.bufq_sets);
+@@ -1384,6 +1389,8 @@ static void idpf_rxq_grps_free(struct idpf_q_vec_rsrc *rsrc,
+ 				kfree(rx_qgrp->singleq.rxqs[j]);
+ 				rx_qgrp->singleq.rxqs[j] = NULL;
+ 			}
++			kfree(rx_qgrp->singleq.rxqs);
++			rx_qgrp->singleq.rxqs = NULL;
+ 		}
  	}
+ 	kfree(rxq_grps);
+@@ -1745,6 +1752,10 @@ static int idpf_txq_group_alloc(struct idpf_vport *vport,
+ 		struct idpf_txq_group *tx_qgrp = &rsrc->txq_grps[i];
+ 		struct idpf_adapter *adapter = vport->adapter;
  
- 	if (idpf_is_rdma_cap_ena(adapter)) {
--		if (actual_vecs < total_vecs) {
-+		if (actual_vecs < total_vecs ||
-+		    actual_vecs - num_rdma_vecs < min_lan_vecs) {
- 			dev_warn(&adapter->pdev->dev,
--				 "Warning: %d vectors requested, only %d available. Defaulting to minimum (%d) for RDMA and remaining for LAN.\n",
-+				 "%d vectors requested, %d available; defaulting to minimum (%d) for RDMA and remaining for LAN.\n",
- 				 total_vecs, actual_vecs, IDPF_MIN_RDMA_VEC);
- 			num_rdma_vecs = IDPF_MIN_RDMA_VEC;
++		tx_qgrp->txqs = kzalloc_objs(*tx_qgrp->txqs, num_txq);
++		if (!tx_qgrp->txqs)
++			goto err_alloc;
++
+ 		tx_qgrp->vport = vport;
+ 		tx_qgrp->num_txq = num_txq;
+ 
+@@ -1839,6 +1850,13 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
+ 
+ 		rx_qgrp->vport = vport;
+ 		if (!idpf_is_queue_model_split(rsrc->rxq_model)) {
++			rx_qgrp->singleq.rxqs =
++				kzalloc_objs(*rx_qgrp->singleq.rxqs, num_rxq);
++			if (!rx_qgrp->singleq.rxqs) {
++				err = -ENOMEM;
++				goto err_alloc;
++			}
++
+ 			rx_qgrp->singleq.num_rxq = num_rxq;
+ 			for (unsigned int j = 0; j < num_rxq; j++) {
+ 				rx_qgrp->singleq.rxqs[j] = kzalloc_obj(*rx_qgrp->singleq.rxqs[j]);
+@@ -1849,6 +1867,14 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
+ 			}
+ 			goto skip_splitq_rx_init;
  		}
-@@ -2120,8 +2121,13 @@ int idpf_initiate_soft_reset(struct idpf_vport *vport,
- 	 */
- 	memcpy(vport, new_vport, offsetof(struct idpf_vport, link_up));
++
++		rx_qgrp->splitq.rxq_sets =
++			kzalloc_objs(*rx_qgrp->splitq.rxq_sets, num_rxq);
++		if (!rx_qgrp->splitq.rxq_sets) {
++			err = -ENOMEM;
++			goto err_alloc;
++		}
++
+ 		rx_qgrp->splitq.num_rxq_sets = num_rxq;
  
--	if (reset_cause == IDPF_SR_Q_CHANGE)
--		idpf_vport_alloc_vec_indexes(vport, &vport->dflt_qv_rsrc);
-+	if (reset_cause == IDPF_SR_Q_CHANGE) {
-+		err = idpf_vport_alloc_vec_indexes(vport,
-+						   &vport->dflt_qv_rsrc);
-+		if (err)
-+			/* Do not attempt to reopen */
-+			goto free_vport;
-+	}
- 
- 	err = idpf_set_real_num_queues(vport);
- 	if (err)
+ 		for (unsigned int j = 0; j < num_rxq; j++) {
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.h b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
-index fe0c913f9bb9..ac243a62d8d8 100644
+index ac243a62d8d8..e9be1343ba98 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.h
 +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
-@@ -58,7 +58,7 @@
+@@ -15,8 +15,6 @@
  
- /* Default vector sharing */
- #define IDPF_MBX_Q_VEC		1
--#define IDPF_MIN_Q_VEC		1
-+#define IDPF_MIN_Q_VEC		2
- #define IDPF_MIN_RDMA_VEC	2
- /* Data vector for NOIRQ queues */
- #define IDPF_RESERVED_VECS			1
+ #include "idpf_lan_txrx.h"
+ 
+-#define IDPF_LARGE_MAX_Q			256
+-#define IDPF_MAX_Q				16
+ #define IDPF_MIN_Q				2
+ /* Mailbox Queue */
+ #define IDPF_MAX_MBXQ				1
+@@ -24,7 +22,6 @@
+ #define IDPF_MIN_TXQ_DESC			128
+ #define IDPF_MIN_RXQ_DESC			64
+ #define IDPF_MIN_TXQ_COMPLQ_DESC		256
+-#define IDPF_MAX_QIDS				256
+ 
+ /* Number of descriptors in a queue should be a multiple of 32. RX queue
+  * descriptors alone should be a multiple of IDPF_REQ_RXQ_DESC_MULTIPLE
+@@ -947,12 +944,12 @@ struct idpf_rxq_group {
+ 	union {
+ 		struct {
+ 			u16 num_rxq;
+-			struct idpf_rx_queue *rxqs[IDPF_LARGE_MAX_Q];
++			struct idpf_rx_queue **rxqs;
+ 		} singleq;
+ 		struct {
+ 			u16 num_rxq_sets;
+ 			u16 num_bufq_sets;
+-			struct idpf_rxq_set *rxq_sets[IDPF_LARGE_MAX_Q];
++			struct idpf_rxq_set **rxq_sets;
+ 			struct idpf_bufq_set *bufq_sets;
+ 		} splitq;
+ 	};
+@@ -973,14 +970,18 @@ struct idpf_rxq_group {
+  * for some number of txqs associated in this txq_group.
+  */
+ struct idpf_txq_group {
++	__cacheline_group_begin_aligned(read_mostly);
+ 	struct idpf_vport *vport;
+ 
+ 	u16 num_txq;
+-	struct idpf_tx_queue *txqs[IDPF_LARGE_MAX_Q];
++	struct idpf_tx_queue **txqs;
+ 
+ 	struct idpf_compl_queue *complq;
++	__cacheline_group_end_aligned(read_mostly);
+ 
++	__cacheline_group_begin_aligned(read_write);
+ 	aligned_u64 num_completions_pending;
++	__cacheline_group_end_aligned(read_write);
+ };
+ 
+ static inline int idpf_q_vector_to_mem(const struct idpf_q_vector *q_vector)
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index 7b230d41e3d3..d78dd78c4797 100644
+index d78dd78c4797..94291202c1bc 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -3359,9 +3359,14 @@ int idpf_vport_alloc_vec_indexes(struct idpf_vport *vport,
- 	num_alloc_vecs = idpf_req_rel_vector_indexes(vport->adapter,
- 						     rsrc->q_vector_idxs,
- 						     &vec_info);
--	if (num_alloc_vecs <= 0) {
-+	if (num_alloc_vecs <= IDPF_RESERVED_VECS) {
- 		dev_err(&vport->adapter->pdev->dev, "Vector distribution failed: %d\n",
- 			num_alloc_vecs);
-+		vec_info.num_req_vecs = 0;
-+		vec_info.num_curr_vecs = num_alloc_vecs;
-+		idpf_req_rel_vector_indexes(vport->adapter, rsrc->q_vector_idxs,
-+					    &vec_info);
-+		rsrc->num_q_vectors = 0;
- 		return -EINVAL;
- 	}
- 
-@@ -3424,7 +3429,9 @@ int idpf_vport_init(struct idpf_vport *vport, struct idpf_vport_max_q *max_q)
- 	idpf_vport_init_num_qs(vport, vport_msg, rsrc);
- 	idpf_vport_calc_num_q_desc(vport, rsrc);
- 	idpf_vport_calc_num_q_groups(rsrc);
--	idpf_vport_alloc_vec_indexes(vport, rsrc);
-+	err = idpf_vport_alloc_vec_indexes(vport, rsrc);
-+	if (err)
-+		goto free_qreg_chunks;
- 
- 	vport->crc_enable = adapter->crc_enable;
- 
-@@ -3442,6 +3449,11 @@ int idpf_vport_init(struct idpf_vport *vport, struct idpf_vport_max_q *max_q)
- 	INIT_WORK(&vport->tstamp_task, idpf_tstamp_task);
- 
- 	return 0;
-+
-+free_qreg_chunks:
-+	idpf_vport_deinit_queue_reg_chunks(vport_config);
-+
-+	return err;
+@@ -1122,6 +1122,22 @@ static int __idpf_queue_reg_init(struct idpf_vport *vport,
+ 	return k;
  }
  
++/**
++ * idpf_get_max_qset - max(txq, complq, rxq, bufq)
++ * @max_q: vport max queue info
++ *
++ * Return the largest possible number of QIDs.
++ */
++static int idpf_get_max_qset(struct idpf_vport_max_q *max_q)
++{
++	int max_tx_qtypes, max_rx_qtypes;
++
++	max_tx_qtypes = max(max_q->max_txq, max_q->max_complq);
++	max_rx_qtypes = max(max_q->max_rxq, max_q->max_bufq);
++
++	return max(max_tx_qtypes, max_rx_qtypes);
++}
++
  /**
+  * idpf_queue_reg_init - initialize queue registers
+  * @vport: virtual port structure
+@@ -1134,16 +1150,20 @@ int idpf_queue_reg_init(struct idpf_vport *vport,
+ 			struct idpf_q_vec_rsrc *rsrc,
+ 			struct idpf_queue_id_reg_info *chunks)
+ {
++	struct idpf_vport_config *vport_config;
+ 	int num_regs, ret = 0;
+ 	u32 *reg_vals;
++	int max_qset;
++
++	vport_config = vport->adapter->vport_config[vport->idx];
++	max_qset = idpf_get_max_qset(&vport_config->max_q);
+ 
+-	/* We may never deal with more than 256 same type of queues */
+-	reg_vals = kzalloc(sizeof(void *) * IDPF_LARGE_MAX_Q, GFP_KERNEL);
++	reg_vals = kzalloc_objs(u32, max_qset);
+ 	if (!reg_vals)
+ 		return -ENOMEM;
+ 
+ 	/* Initialize Tx queue tail register address */
+-	num_regs = idpf_vport_get_q_reg(reg_vals, IDPF_LARGE_MAX_Q,
++	num_regs = idpf_vport_get_q_reg(reg_vals, max_qset,
+ 					VIRTCHNL2_QUEUE_TYPE_TX,
+ 					chunks);
+ 	if (num_regs < rsrc->num_txq) {
+@@ -1162,7 +1182,7 @@ int idpf_queue_reg_init(struct idpf_vport *vport,
+ 	 * model
+ 	 */
+ 	if (idpf_is_queue_model_split(rsrc->rxq_model)) {
+-		num_regs = idpf_vport_get_q_reg(reg_vals, IDPF_LARGE_MAX_Q,
++		num_regs = idpf_vport_get_q_reg(reg_vals, max_qset,
+ 						VIRTCHNL2_QUEUE_TYPE_RX_BUFFER,
+ 						chunks);
+ 		if (num_regs < rsrc->num_bufq) {
+@@ -1177,7 +1197,7 @@ int idpf_queue_reg_init(struct idpf_vport *vport,
+ 			goto free_reg_vals;
+ 		}
+ 	} else {
+-		num_regs = idpf_vport_get_q_reg(reg_vals, IDPF_LARGE_MAX_Q,
++		num_regs = idpf_vport_get_q_reg(reg_vals, max_qset,
+ 						VIRTCHNL2_QUEUE_TYPE_RX,
+ 						chunks);
+ 		if (num_regs < rsrc->num_rxq) {
+@@ -3632,15 +3652,17 @@ int idpf_vport_queue_ids_init(struct idpf_vport *vport,
+ 			      struct idpf_q_vec_rsrc *rsrc,
+ 			      struct idpf_queue_id_reg_info *chunks)
+ {
++	struct idpf_vport_config *vport_config;
+ 	int num_ids, err = 0;
+ 	u16 q_type;
+ 	u32 *qids;
+ 
+-	qids = kzalloc_objs(u32, IDPF_MAX_QIDS);
++	vport_config = vport->adapter->vport_config[vport->idx];
++	qids = kzalloc_objs(u32, idpf_get_max_qset(&vport_config->max_q));
+ 	if (!qids)
+ 		return -ENOMEM;
+ 
+-	num_ids = idpf_vport_get_queue_ids(qids, IDPF_MAX_QIDS,
++	num_ids = idpf_vport_get_queue_ids(qids, vport_config->max_q.max_txq,
+ 					   VIRTCHNL2_QUEUE_TYPE_TX,
+ 					   chunks);
+ 	if (num_ids < rsrc->num_txq) {
+@@ -3654,7 +3676,7 @@ int idpf_vport_queue_ids_init(struct idpf_vport *vport,
+ 		goto mem_rel;
+ 	}
+ 
+-	num_ids = idpf_vport_get_queue_ids(qids, IDPF_MAX_QIDS,
++	num_ids = idpf_vport_get_queue_ids(qids, vport_config->max_q.max_rxq,
+ 					   VIRTCHNL2_QUEUE_TYPE_RX,
+ 					   chunks);
+ 	if (num_ids < rsrc->num_rxq) {
+@@ -3672,7 +3694,8 @@ int idpf_vport_queue_ids_init(struct idpf_vport *vport,
+ 		goto check_rxq;
+ 
+ 	q_type = VIRTCHNL2_QUEUE_TYPE_TX_COMPLETION;
+-	num_ids = idpf_vport_get_queue_ids(qids, IDPF_MAX_QIDS, q_type, chunks);
++	num_ids = idpf_vport_get_queue_ids(qids, vport_config->max_q.max_complq,
++					   q_type, chunks);
+ 	if (num_ids < rsrc->num_complq) {
+ 		err = -EINVAL;
+ 		goto mem_rel;
+@@ -3689,7 +3712,8 @@ int idpf_vport_queue_ids_init(struct idpf_vport *vport,
+ 		goto mem_rel;
+ 
+ 	q_type = VIRTCHNL2_QUEUE_TYPE_RX_BUFFER;
+-	num_ids = idpf_vport_get_queue_ids(qids, IDPF_MAX_QIDS, q_type, chunks);
++	num_ids = idpf_vport_get_queue_ids(qids, vport_config->max_q.max_bufq,
++					   q_type, chunks);
+ 	if (num_ids < rsrc->num_bufq) {
+ 		err = -EINVAL;
+ 		goto mem_rel;
 -- 
 2.49.0
 
