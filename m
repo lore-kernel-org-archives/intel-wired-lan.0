@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8877D606A330
-	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 21:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E30606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Tue,  8 Dec 2026 21:50:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=gRhLkYP5;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtaVGYcN
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=mfq+s/sb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nrzsnOAJ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 68DE660AC7;
-	Tue,  8 Dec 2026 21:50:24 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 358774058B;
+	Tue,  8 Dec 2026 21:50:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CL9gkW86CMD6; Tue,  8 Dec 2026 21:50:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2C82760ACF
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796766623;
-	b=B/rg48vUN7OVq7/e57BbUYqRM/VWH5qMHQQU1LzFr6tyrx/azgTfwDh+B7dddOpS2dy0
-	 eV0GxvTbaXR/6iKVqbp3aWXsTb5GGvXVy0UFGyOs97MrHxgIFaayYqAfcWHrR6DsybE95
-	 y6fx1ONlY9UejglvpKU1ifR2P2zf2MdOgcBM5IvcdL8724iqSVx1rftASWgts8rIJi65A
-	 j76SuxYNd0U5ZIGcxXOxCDsJRuXmMW7dLVe8uLYoPwjAgDe/yFvXYr5yr3LJYOsh1dWFO
-	 MNFtf6IHX1zuflTjZEN7T7AQ4AkrEKq8giaDAdCSsO7AY3xP5e3g/IlqOB+OMV5QamA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1rHQdw-w7h0e; Tue,  8 Dec 2026 21:50:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E6B0740598
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796766624;
+	b=imTVQZkaoYbvulH5jZ/9tPopZTtS/3nmxi/LY6pxKJjZVWYIRnXiUeC06ux16v7nBASG
+	 Sp09XF9w1PvfwmiwkmHUfpGNuCrs5iIgB+qmYtR6s7cLn4WFrm8QArw4ozH48wrAPNQf5
+	 N89mVlJT9sG8klc0rUz6cA0/zXYCux/JgT+kxNQjlVRsjAAm/ceEktRWU6ODwy/yKXq87
+	 RSOsCXyy2R8NGB5AVC9izLAD9VEqvjFpIUYljjDSRZdlhLljnUuzHP3BWzYiiXPO2h31Y
+	 Rc99/EI2S2uA55IXBuk1IqnZ5aWB7xYwU6bIfLJ1JFJSdDy5gW0XIF8QfLGd5mM+3oA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796766623;
+	c=relaxed/relaxed; t=1796766624;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,85 +31,83 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=/xo8WXZV2HFjkva2N3m593hl+BXI5HNe5Y3udGJKnAQ=;
-	b=Ug7bQzp2dqXTyux1M5kQwdjXv3IE/KGR8C0KQfhDbz6siUetLoekrk70mT74iGny6jQB
-	 0sXhL2tv6aHvFNUDI7/RYM32/8btUfMz71+lQnbyWr/Kpl8hn12+QzT7Tbqn1A58+wlQW
-	 2RmShtE6yNP1B9WxpaAMxecCdu8ey0RT4g2AoZ21yzfhB9XLa9GNn1EfspCjMSkiH7tia
-	 rU3heMHP0q1p3vnvBjQv2ahun+GS2uWCrWOd/7QEh3EQbIPbmSdpWzYXRuzWIm94CWIIV
-	 Ut/RTrVzNvL54X+4md42QCLaAdGgdXtvTDt+9aynUhEdY6NL/9dA2a5OlViSqqG10tw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=sXfHZizq2ed8hU6+jMRYaq8LYHG2NiQg/+PVc0H1XCs=;
+	b=TM7gZruwpZ2qfhDEdN29xd9XcL899ad+P2fBy/AfKADaLjgrfz9D0C00uA7hGQaeXNtl
+	 mu7KPWqOZcpazfFw7yC3gI1L0tqg6g6GoT6op3MaH0vprX/jiHa0ipD/4VXEUGnsInJt6
+	 T+lijkSsdkMzMCBzZjPpcuZun4+nPmEbBo31GpkYeXlKCTaH1UVwjNJm8h9c3LAkZK8hx
+	 8H2iIbpQLaS1NQwSzXn8YkMR03tEMFPnTihuLxNyfezxt2jX9PPwK0Tvt/RfMeKRuw2Zr
+	 iNt2wSyiVym+sspyIqF0VD+we3rYIisxqV/UDDjE2BSPd93fERCymiMEfqCVWy1TSyA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796766623;
-	bh=/xo8WXZV2HFjkva2N3m593hl+BXI5HNe5Y3udGJKnAQ=;
+	s=default; t=1796766624;
+	bh=sXfHZizq2ed8hU6+jMRYaq8LYHG2NiQg/+PVc0H1XCs=;
 	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=gRhLkYP5NkgF5hVqLpjYVs64t5Oq7yPaRI31sWAEvO9EphJX4i5H2eSDQq2ZvwRfv
-	 jOGtokpTsU/HnDSbuNSI9Rz57gvKPWtcgJa70GSO78v+fcTVh7KVYeVDq0S1AREMH1
-	 yUoSD+Hxu2tSkjCAR3/sE2SVldni0Tu7EO8k0/pHmG0eK07z/5LLrjVXdbP59BFEmS
-	 CUUwse7kVFd5OpQgTudOi0mJOKWZCN0dR7VVWUKRZEFXtuK6Wzb/Cb0gvThWooMB5c
-	 0ReHs3FVw6K+Gncu156um40fDAgIUrxRrupRlRna6QkCcrJMkLEHk6sEzPvkPh4KZk
-	 LIztNVleVxr2w==
+	b=mfq+s/sbG56s56mQVKYAq5+P7bHrFrsLraCTpyDEfgSF9BJr64WDYu0V81OsoBwhq
+	 ZZfr4w/B1mlnxwANMm65WcgmKvyq1yss0QhG8M4za55VwN0w1XVHTHYOCpSINdtUEA
+	 SzcpLfFRrjXJBOKJAYru21GRTUWo4m7wv9ZlCR7BB//bCygywjyzavUtIp2HG12hwJ
+	 gmIrjVvbJC5Khs8Z8upYuMOwiH85yL7l9dpFLQAFPD7Wg5ZNq/JiqVFjhjwd4NWcEi
+	 QMi0ica+yg/QSt1e1mzmAzLM4EN9EIJcpY7pvKWjZ7ITvAfSDDIYaiMT+XdAmSt+V5
+	 Sfkjg6FOrEI6g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2C82760ACF;
+	by smtp4.osuosl.org (Postfix) with ESMTP id E6B0740598;
 	Tue,  8 Dec 2026 21:50:23 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 0130825C
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id A06F025C
  for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 21:50:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id E7419400DB
- for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 21:50:18 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 86C9F4005E
+ for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 21:50:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id L57Xj_6IcSQy for <intel-wired-lan@lists.osuosl.org>;
- Tue,  8 Dec 2026 21:50:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 82F154005E
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
+ id RQ6LXYARpLo9 for <intel-wired-lan@lists.osuosl.org>;
+ Tue,  8 Dec 2026 21:50:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 35699400E7
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DtaVGYcN
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 82F154005E
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=nrzsnOAJ
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 35699400E7
  for <intel-wired-lan@lists.osuosl.org>; Tue,  8 Dec 2026 21:50:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 78B8561302;
+ by sea.source.kernel.org (Postfix) with ESMTP id E059043CB7;
  Tue,  8 Dec 2026 21:50:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030A01F00936;
- Tue,  8 Dec 2026 21:50:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E97C1F00936;
+ Tue,  8 Dec 2026 21:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796766616;
- bh=/xo8WXZV2HFjkva2N3m593hl+BXI5HNe5Y3udGJKnAQ=;
+ bh=sXfHZizq2ed8hU6+jMRYaq8LYHG2NiQg/+PVc0H1XCs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=DtaVGYcNdwoUdun0av543nReD97NrQTWZw1L0dbg44CWjX03ZCs2c5uMQ6JokQyIl
- IHdHWxrdY8bovlTWJg94RQZ/OsWcB3aET6VqyObRkoeLIOZ4UCo4mX7Fg2c5AuUqIZ
- f/SdCHDO09MmenqbYSqerMU2AFZ6JmLwBf0qRlLy5gjqzkrtg2yU95t/Io10g0K4OT
- OvQB0DIoMmmakOuc3w18gVPEsue4+QY7mGdPxHs0Z9VEh9vq/w1xq6zIOhKLUjKBqS
- WmpOjfpDccocstGhxoTy/pF8z5tJmw6q8fPbBxjRuzd7cQrAq0CthrhaRccQ02Acm5
- 0967pXvbgqa/A==
-Message-ID: <sashiko-outbox-257559@kernel.org>
+ b=nrzsnOAJvKTYWZJSffaLdxQAMO2XHiOjlzrt4gq+W2QcKjGT4S0q87CuItOsxCn2d
+ 7lwuyS+e63LUMQ0VDdTLl3iercMN6fYBRitQJY2+cfC9yrQRsqVK+vfohzb5Mgs1mV
+ yN0nvZFGVPgkJzMxG6Pj7CMM24YmtfS0xQCtupxeLVHms0+HrFmx6T6fNi8cI+prOH
+ mSviGKEqIFoNJzOrn7iA5NL9p9kGCa/wIaX160NYAgclgkruXChHLJMnHFqQggeaz1
+ CshMP2aXVcAFsk7Y60U4Zc47P0lKwDJ5PCAq/bc+8Q+8tvycPweHLBeyp7RtHIldUO
+ 6k9eSInFa3FIQ==
+Message-ID: <sashiko-outbox-257560@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 4/6] e1000e: use libeth for Rx buffer
- management
+Subject: Re: [PATCH net-next v5 5/6] e1000e: add XDP support
 To: "Matteo Croce" <technoboy85@gmail.com>
 Cc: bpf@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261204204400.87468-5-technoboy85@gmail.com>
+In-Reply-To: <20261204204400.87468-6-technoboy85@gmail.com>
 References: <20261204204400.87468-1-technoboy85@gmail.com>
- <20261204204400.87468-5-technoboy85@gmail.com>
+ <20261204204400.87468-6-technoboy85@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:50:15 +0000
+Date: Tue, 08 Dec 2026 21:50:16 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,378 +122,342 @@ Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] e1000e: DMA buffer overflow in e1000_rx_fq_create() with
-  NETIF_F_RXALL
-- [High] e1000e: unbounded NAPI loop in e1000_clean_rx_irq() on error
-  frames
-- [High] e1000e: double e1000e_up() leaks page_pool and crashes
-  e1000_clean_rx_ring()
-- [High] e1000e: e1000e_poll() enters page_pool alloc under netpoll with
-  budget 0
-- [Medium] e1000e: e1000e_up() ignores e1000_configure() failure and
-  kills Rx
-- [Medium] e1000e: use-after-free of rx_fqes in e1000e_dump() during
-  e1000e_down()
-- [Low] e1000e: raw kernel pointer logged via %016lX in e1000e_dump()
-- [Low] e1000e: obsolete rx_dma_failed counter never incremented
+- [High] e1000e: e1000_xdp_tx_buff() fails to enforce 17-byte minimum Tx
+  packet size
+- [High] e1000e: e1000e_poll() calls e1000_clean_rx_irq() and page_pool
+  in netpoll
+- [High] e1000e: Rx DMA buffer overflow with NETIF_F_RXALL at MTU <=3D
+  1500 without XDP
+- [High] e1000e: e1000_xdp_setup() deadlocks in napi_disable() on
+  detached device
+- [Medium] e1000e: non-frags XDP program receives multi-buffer frames
+  with NETIF_F_RXALL
+- [Medium] e1000e: e1000_xdp_setup() inverts __E1000_RESETTING and
+  pm_runtime_get_sync()
+- [Medium] e1000e: unconditional txq_trans_cond_update() in
+  e1000_xdp_xmit_back()
+- [Medium] e1000e: e1000_clean_rx_irq() leaves RXSTMPH latched on
+  non-XDP_PASS frames
+- [Medium] e1000e: e1000_xdp_tx_buff() lacks descriptor gap for
+  e1000_flush_tx_ring()
+- [Medium] e1000e: e1000_put_txbuf() hardcodes allow_direct=3Dfalse for
+  XDP_TX recycling
 --
 
-commit f7c546e4fc046444a26718e8acc0c76f80263db6
+commit 873b0682375cac5e53163f4aa0316b1d0cc65d48
 Author: Matteo Croce <technoboy85@gmail.com>
 
-e1000e: use libeth for Rx buffer management
+e1000e: add XDP support
 
-This patch replaces the standard and jumbo Rx paths in e1000e with a
-single libeth-based Rx routine backed by a page_pool, removes the
-copybreak module parameter, and programs the hardware for 2 KB Rx
-buffers unconditionally.
+This commit adds XDP support (XDP_PASS, XDP_DROP, XDP_ABORTED, XDP_TX,
+and XDP_REDIRECT, including multi-buffer frames) to e1000e.
 
 > diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/eth=
 ernet/intel/e1000e/netdev.c
-> index 391ff8f91ab58..155dc8d323489 100644
+> index 155dc8d323489..9926cd84ce21f 100644
 > --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 > +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+> @@ -664,6 +664,211 @@ static bool e1000_rx_populate_skb(struct sk_buff *s=
+kb,
 
 [ ... ]
 
-> @@ -348,12 +349,14 @@ static void e1000e_dump(struct e1000_adapter *adapt=
-er)
->  	 *   +------------------------------------------------------+
->  	 *   63       48 47    32 31            20 19               0
->  	 */
-> -	pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] [bi->skb] <--=
- Ext (Write-Back) format\n");
-> +	pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] <-- Ext (Writ=
-e-Back) format\n");
-> =20
->  	for (i =3D 0; i < rx_ring->count; i++) {
-> +		unsigned long netmem =3D 0;
->  		const char *next_desc;
-> =20
-> -		buffer_info =3D &rx_ring->buffer_info[i];
-> +		if (rx_ring->rx_fqes)
-> +			netmem =3D (__force unsigned long)rx_ring->rx_fqes[i].netmem;
->  		rx_desc =3D E1000_RX_DESC_EXT(*rx_ring, i);
->  		u1 =3D (struct my_u1 *)rx_desc;
->  		staterr =3D le32_to_cpu(rx_desc->wb.upper.status_error);
-> @@ -367,27 +370,17 @@ static void e1000e_dump(struct e1000_adapter *adapt=
-er)
-> =20
->  		if (staterr & E1000_RXD_STAT_DD) {
->  			/* Descriptor Done */
-> -			pr_info("%s[0x%03X]     %016llX %016llX ---------------- %p%s\n",
-> +			pr_info("%s[0x%03X]     %016llX %016llX%s\n",
->  				"RWB", i,
->  				(unsigned long long)le64_to_cpu(u1->a),
->  				(unsigned long long)le64_to_cpu(u1->b),
-> -				buffer_info->skb, next_desc);
-> +				next_desc);
->  		} else {
-> -			pr_info("%s[0x%03X]     %016llX %016llX %016llX %p%s\n",
-> +			pr_info("%s[0x%03X]     %016llX %016llX %016lX%s\n",
->  				"R  ", i,
->  				(unsigned long long)le64_to_cpu(u1->a),
->  				(unsigned long long)le64_to_cpu(u1->b),
-> -				(unsigned long long)buffer_info->dma,
-> -				buffer_info->skb, next_desc);
-> +				netmem, next_desc);
-
-[Severity: Low]
-Does printing netmem with %016lX leak raw kernel pointers into dmesg?
-For host-page page_pool buffers, netmem_ref is a raw struct page pointer,
-so casting it to unsigned long bypasses %p pointer hashing.  Printing it
-with %p or logging the DMA address instead avoids exposing raw kernel
-addresses.
-
-[ ... ]
-
-> +		addr =3D libeth_rx_alloc(&fq, ntu);
-> +		if (addr =3D=3D DMA_MAPPING_ERROR) {
->  			/* Better luck next round */
->  			adapter->alloc_rx_buff_failed++;
->  			break;
->  		}
-
-[Severity: Low]
-Is adapter->rx_dma_failed now dead code?  With libeth_rx_alloc(), both
-allocation and DMA mapping failures increment alloc_rx_buff_failed, so
-rx_dma_failed in struct e1000_adapter and ethtool -S
-(e1000_gstrings_stats) is never incremented anymore and can be removed.
-
-[ ... ]
-
-> +	while (likely(rs.packets < budget)) {
-> +		union e1000_rx_desc_extended *rx_desc;
-> +		u32 staterr, len;
-> =20
-> -		e1000_rx_hash(netdev, rx_desc->wb.lower.hi_dword.rss, skb);
-> +		rx_desc =3D E1000_RX_DESC_EXT(*rx_ring, ntc);
-> +		staterr =3D le32_to_cpu(rx_desc->wb.upper.status_error);
-> +		if (!(staterr & E1000_RXD_STAT_DD))
-> +			break;
-> =20
-> -		e1000_receive_skb(adapter, netdev, skb, staterr,
-> -				  rx_desc->wb.upper.vlan);
-> +		/* read descriptor and rx buffer after status DD */
-> +		dma_rmb();
+> +static bool e1000_xdp_tx_buff(struct e1000_ring *tx_ring,
+> +			      const struct xdp_buff *xdp)
+> +{
+> +	struct device *dev =3D &tx_ring->adapter->pdev->dev;
+> +	const struct skb_shared_info *sinfo =3D NULL;
+> +	u32 i, first, last, nr_frags =3D 0, bytes =3D 0;
+> +	struct e1000_buffer *buffer_info;
 > +
-> +		len =3D le16_to_cpu(rx_desc->wb.upper.length);
-> +		if (unlikely(strip_fcs) && (staterr & E1000_RXD_STAT_EOP))
-> +			len =3D e1000_rx_strip_fcs(xdp, len);
+> +	if (unlikely(xdp_buff_has_frags(xdp))) {
+> +		sinfo =3D xdp_get_shared_info_from_buff(xdp);
+> +		nr_frags =3D sinfo->nr_frags;
+> +	}
 > +
-> +		libeth_xdp_process_buff(xdp, &rx_ring->rx_fqes[ntc], len);
-> +
-> +		if (unlikely(++ntc =3D=3D rx_ring->count))
-> +			ntc =3D 0;
-> +		cleaned_count++;
-> +
-> +		/* errors are only valid for DD + EOP descriptors */
-> +		if ((staterr & E1000_RXD_STAT_EOP) && likely(xdp->data)) {
-> +			if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
-> +				     !(netdev->features & NETIF_F_RXALL)))
-> +				libeth_xdp_return_buff_slow(xdp);
-> +			else
-> +				libeth_xdp_run_pass(xdp, NULL, &adapter->napi,
-> +						    &rs, rx_desc, NULL,
-> +						    e1000_rx_populate_skb);
-> +		}
-> =20
-> -next_desc:
->  		rx_desc->wb.upper.status_error &=3D cpu_to_le32(~0xFF);
-> =20
->  		/* return some buffers to hardware, one at a time is too slow */
->  		if (cleaned_count >=3D E1000_RX_BUFFER_WRITE) {
-> -			adapter->alloc_rx_buf(rx_ring, cleaned_count,
-> -					      GFP_ATOMIC);
-> +			e1000_alloc_rx_buffers(rx_ring, cleaned_count);
->  			cleaned_count =3D 0;
->  		}
-> -
-> -		/* use prefetched values */
-> -		rx_desc =3D next_rxd;
-> -		buffer_info =3D next_buffer;
-> -
-> -		staterr =3D le32_to_cpu(rx_desc->wb.upper.status_error);
->  	}
-
-[Severity: High]
-Can e1000_clean_rx_irq() spin indefinitely in NAPI softirq on a stream of
-errored frames?
-
-The loop only terminates when rs.packets reaches budget or a descriptor
-lacks E1000_RXD_STAT_DD, and rs.packets is only incremented inside
-libeth_xdp_run_pass().  Frames dropped for E1000_RXDEXT_ERR_FRAME_ERR_MASK
-(or empty descriptors after e1000_rx_strip_fcs()) do not advance
-rs.packets, while e1000_alloc_rx_buffers() refills hardware descriptors
-inside the loop every E1000_RX_BUFFER_WRITE descriptors.  Under a steady
-stream of bad frames from the network or a faulty link, hardware keeps
-writing back DD descriptors and the CPU never leaves NAPI, causing RCU
-stalls and soft lockups.  Accounting dropped descriptors against the
-budget or deferring refill until after the loop would bound each poll.
-
-[ ... ]
-
-> +static int e1000_rx_fq_create(struct e1000_ring *rx_ring)
->  {
->  	struct e1000_adapter *adapter =3D rx_ring->adapter;
->  	struct net_device *netdev =3D adapter->netdev;
-> +	struct libeth_fq fq =3D {
-> +		.count		=3D rx_ring->count,
-> +		.type		=3D LIBETH_FQE_SHORT,
-> +		.truesize	=3D PAGE_SIZE,
-> +		.nid		=3D NUMA_NO_NODE,
-> +	};
-> +	u32 len;
-> +	int err;
-> =20
-> -		e1000_rx_hash(netdev, rx_desc->wb.lower.hi_dword.rss, skb);
-> +	if (netdev->mtu > ETH_DATA_LEN)
-> +		len =3D E1000_RX_BUFFER_LEN;
-> +	else
-> +		len =3D VLAN_ETH_FRAME_LEN + ETH_FCS_LEN;
-> =20
-> -		/* probably a little skewed due to removing CRC */
-> -		total_rx_bytes +=3D skb->len;
-> -		total_rx_packets++;
-> +	/* the smallest buffer able to hold len bytes, up to a page */
-> +	fq.buf_len =3D ALIGN(len, LIBETH_RX_BUF_STRIDE);
-
-[Severity: High]
-Can hardware DMA overflow the Rx buffer when NETIF_F_RXALL is enabled at
-standard MTU?
-
-e1000_setup_rctl() unconditionally programs 2048-byte Rx descriptors
-(E1000_RCTL_SZ_2048) and sets E1000_RCTL_SBP when NETIF_F_RXALL is active,
-which lets the MAC DMA up to 2048 bytes per descriptor even when
-E1000_RCTL_LPE is clear.  Because e1000_rx_fq_create() only checks
-netdev->mtu > ETH_DATA_LEN, it picks fq.buf_len =3D 1536 and
-libeth_rx_page_pool_params() packs two 2048-byte slots per 4 KB page.
-
-With pp->offset headroom (64 or 66 bytes) and skb_shared_info at the end
-of each slot, a 2048-byte DMA write from an oversized Ethernet frame
-overwrites skb_shared_info and spills up to 66 bytes into the neighboring
-slot or past the end of the 4 KB page.  Selecting E1000_RX_BUFFER_LEN when
-netdev->features & NETIF_F_RXALL is set avoids the overflow.
-
-[ ... ]
-
-> +	err =3D __xdp_rxq_info_reg(&rx_ring->xdp_rxq, netdev, 0,
-> +				 adapter->napi.napi_id, fq.truesize);
-> +	if (err)
-> +		goto err_destroy;
-> =20
-> -		/* return some buffers to hardware, one at a time is too slow */
-> -		if (unlikely(cleaned_count >=3D E1000_RX_BUFFER_WRITE)) {
-> -			adapter->alloc_rx_buf(rx_ring, cleaned_count,
-> -					      GFP_ATOMIC);
-> -			cleaned_count =3D 0;
-> -		}
-> +	xdp_rxq_info_attach_page_pool(&rx_ring->xdp_rxq, fq.pp);
-> =20
-> -		/* use prefetched values */
-> -		rx_desc =3D next_rxd;
-> -		buffer_info =3D next_buffer;
-> +	rx_ring->pp =3D fq.pp;
-> +	rx_ring->rx_fqes =3D fq.fqes;
-> +	rx_ring->truesize =3D fq.truesize;
-
-[Severity: High]
-Can a second e1000e_up() without an intervening e1000e_down() leak the
-existing page_pool and trigger a NULL pointer dereference in
-e1000_clean_rx_ring()?
-
-When an open interface has no link, e1000e_pm_runtime_suspend() calls
-e1000e_down() while IFF_UP remains set.  Calling e1000_set_features() (or
-other ethtool callbacks that do not call pm_runtime_get_sync()) while
-RPM_SUSPENDED invokes e1000e_reinit_locked() -> e1000e_up(), creating
-rx_ring->pp and rx_ring->rx_fqes and filling count - 1 descriptors.
-
-When the device later runtime-resumes, e1000e_pm_runtime_resume() sees
-IFF_UP and calls e1000e_up() again: e1000_rx_fq_create() overwrites
-rx_ring->pp and rx_ring->rx_fqes with a fresh zeroed array (leaking the
-old pool, fqes, and mapped pages, and triggering the WARN in
-__xdp_rxq_info_reg()).  Because next_to_use is still count - 1 and
-next_to_clean is 0, e1000_desc_unused() returns 0, leaving the new rx_fqes
-entries zeroed so the next e1000_clean_rx_ring() passes netmem =3D=3D 0 to
-libeth_rx_recycle_slow() -> netmem_get_pp(0) and crashes.
-
-[ ... ]
-
-> +		xdp_rxq_info_detach_mem_model(&rx_ring->xdp_rxq);
-> +		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
-> +
-> +		libeth_rx_fq_destroy(&fq);
-> +		rx_ring->rx_fqes =3D NULL;
-> +		rx_ring->pp =3D NULL;
->  	}
+> +	if (unlikely(e1000_desc_unused(tx_ring) < nr_frags + 1))
+> +		return false;
 
 [Severity: Medium]
-Can e1000_clean_rx_ring() free rx_ring->rx_fqes while e1000e_dump() is
-reading it from print_hang_task?
+Does this descriptor check leave enough room for e1000_flush_tx_ring() on
+i219 and newer PCH adapters?
 
-e1000_print_hw_hang() runs on system_wq without rtnl_lock() and
-e1000e_down() does not call cancel_work_sync(&adapter->print_hang_task).
-Previously e1000_clean_rx_ring() kept rx_ring->buffer_info allocated, but
-libeth_rx_fq_destroy() now kvfrees rx_ring->rx_fqes on every e1000e_down()
-before clearing the pointer:
+e1000_desc_unused() subtracts 1, so checking < nr_frags + 1 lets XDP_TX
+fill the ring to zero unused descriptors, leaving only a single sentinel
+slot before next_to_clean (unlike e1000_xmit_frame(), which keeps a +2
+descriptor gap).  If the ring stalls and e1000e_down() or e1000e_reset()
+runs e1000_flush_tx_ring(), appending the dummy flush descriptor advances
+TDT(0) onto TDH(0), so hardware sees an empty ring and ignores the flush.
 
-CPU0                              CPU1
-e1000_print_hw_hang()             e1000e_down()
-  ...                               ...
-  e1000e_dump()                     e1000_clean_rx_ring()
-    if (rx_ring->rx_fqes)             libeth_rx_fq_destroy(&fq)
-                                        kvfree(fq->fqes)
-      rx_ring->rx_fqes[i].netmem  <-- use-after-free
-                                      rx_ring->rx_fqes =3D NULL
+> +	first =3D tx_ring->next_to_use;
+> +	i =3D first;
+> +
+> +	for (u32 f =3D 0; f <=3D nr_frags; f++) {
+> +		netmem_ref netmem;
+> +		dma_addr_t dma;
+> +		u32 off, len;
+> +
+> +		if (!f) {
+> +			netmem =3D virt_to_netmem(xdp->data);
+> +			off =3D offset_in_page(xdp->data);
+> +			len =3D xdp->data_end - xdp->data;
+> +		} else {
+> +			const skb_frag_t *frag =3D &sinfo->frags[f - 1];
+> +
+> +			netmem =3D skb_frag_netmem(frag);
+> +			off =3D skb_frag_off(frag);
+> +			len =3D skb_frag_size(frag);
+> +		}
 
-With NETIF_MSG_HW and NETIF_MSG_RX_STATUS enabled, a Tx hang racing with
-reset_task or interface reconfiguration can read freed memory in
-e1000e_dump().  Cancelling print_hang_task in e1000e_down() before
-e1000_clean_rx_ring() would prevent the race.
+[Severity: High]
+Can e1000_xdp_tx_buff() submit frames shorter than the 17-byte hardware
+minimum?
+
+e1000_configure_tx() sets E1000_TCTL_PSP, which requires at least 17 bytes
+before hardware padding and CRC insertion (enforced by skb_put_padto(skb,
+17) in e1000_xmit_frame()).  An XDP program can shrink a frame down to
+ETH_HLEN (14 bytes) with bpf_xdp_adjust_tail() or bpf_xdp_adjust_head()
+before returning XDP_TX, risking malformed transmissions or a Tx unit
+hang.
 
 [ ... ]
 
-> @@ -2264,13 +1982,13 @@ static int e1000e_poll(struct napi_struct *napi, =
-int budget)
->  						     napi);
->  	struct e1000_hw *hw =3D &adapter->hw;
->  	struct net_device *poll_dev =3D adapter->netdev;
-> -	int tx_cleaned, work_done =3D 0;
-> +	int tx_cleaned, work_done;
+> +static bool e1000_xdp_xmit_back(struct e1000_adapter *adapter,
+> +				const struct xdp_buff *xdp)
+> +{
+> +	struct netdev_queue *nq =3D netdev_get_tx_queue(adapter->netdev, 0);
+> +	bool ret;
+> +
+> +	/* The Tx ring is shared with the regular transmit path */
+> +	__netif_tx_lock(nq, smp_processor_id());
+> +	txq_trans_cond_update(nq);
+> +	ret =3D e1000_xdp_tx_buff(adapter->tx_ring, xdp);
+> +	__netif_tx_unlock(nq);
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can calling txq_trans_cond_update(nq) unconditionally mask a hardware Tx
+hang?
+
+On a Tx hang, e1000_print_hw_hang() stops the queue and relies on
+dev_watchdog() to trigger e1000_tx_timeout() and schedule reset_task.
+Because txq_trans_cond_update(nq) runs even when e1000_xdp_tx_buff()
+returns false on a full ring, incoming XDP_TX traffic keeps refreshing
+nq->trans_start and prevents the interface from recovering.  Calling
+txq_trans_cond_update(nq) only when ret is true avoids this.
+
+[ ... ]
+
+> @@ -710,10 +918,23 @@ static int e1000_clean_rx_irq(struct e1000_ring *rx=
+_ring, int budget)
+> =20
+>  		/* errors are only valid for DD + EOP descriptors */
+>  		if ((staterr & E1000_RXD_STAT_EOP) && likely(xdp->data)) {
+> +			u32 act =3D LIBETH_XDP_PASS;
+> +
+>  			if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
+> -				     !(netdev->features & NETIF_F_RXALL)))
+> +				     !(netdev->features & NETIF_F_RXALL))) {
+>  				libeth_xdp_return_buff_slow(xdp);
+> -			else
+> +				act =3D LIBETH_XDP_DROP;
+> +			} else if (xdp_prog) {
+> +				len =3D xdp_get_buff_len(&xdp->base);
+> +				act =3D e1000_run_xdp(adapter, xdp, xdp_prog);
+> +				if (act !=3D LIBETH_XDP_PASS) {
+> +					rs.packets++;
+> +					rs.bytes +=3D len;
+> +					xdp_act |=3D act;
+> +				}
+> +			}
+> +
+> +			if (act =3D=3D LIBETH_XDP_PASS)
+>  				libeth_xdp_run_pass(xdp, NULL, &adapter->napi,
+>  						    &rs, rx_desc, NULL,
+>  						    e1000_rx_populate_skb);
+
+[Severity: Medium]
+Does skipping e1000_rx_populate_skb() on non-XDP_PASS frames leave the
+hardware Rx timestamp register latched?
+
+e1000e hardware only timestamps one Rx packet at a time until RXSTMPH is
+read.  When hardware Rx timestamping is active (for example with
+HWTSTAMP_FILTER_ALL), any timestamped frame dropped, transmitted, or
+redirected by XDP leaves RXSTMPH latched until e1000_watchdog_task()
+clears it 2 to 4 seconds later, starving timestamps for XDP_PASS frames as
+well.
+
+[ ... ]
+
+> @@ -763,6 +987,13 @@ static void e1000_put_txbuf(struct e1000_ring *tx_ri=
+ng,
+>  			dev_consume_skb_any(buffer_info->skb);
+>  		buffer_info->skb =3D NULL;
+>  	}
+> +	if (buffer_info->type =3D=3D E1000_TX_BUF_XDP_TX) {
+> +		netmem_ref netmem =3D buffer_info->netmem;
+> +
+> +		page_pool_put_full_netmem(netmem_get_pp(netmem), netmem, false);
+> +		buffer_info->netmem =3D 0;
+> +		buffer_info->type =3D E1000_TX_BUF_SKB;
+> +	}
+>  	buffer_info->time_stamp =3D 0;
+>  }
+
+[Severity: Medium]
+Should e1000_put_txbuf() allow direct page_pool recycling when called from
+e1000_clean_tx_irq()?
+
+e1000e_poll() runs e1000_clean_tx_irq() and e1000_clean_rx_irq() in the
+single NAPI context that owns rx_ring->pp, and already skips non-SKB
+entries when budget =3D=3D 0.  Hardcoding allow_direct =3D false falls back=
+ to
+page_pool_napi_local(), which returns false under threaded NAPI,
+SO_BUSY_POLL, and CONFIG_PREEMPT_RT, forcing every completed XDP_TX
+descriptor onto pool->ring.producer_lock instead of the lockless
+pool->alloc.cache.  Passing an allow_direct flag (true from
+e1000_clean_tx_irq(), false from e1000_clean_tx_ring()) avoids this.
+
+[ ... ]
+
+> @@ -1000,6 +1238,7 @@ static int e1000_rx_fq_create(struct e1000_ring *rx=
+_ring)
+>  		.count		=3D rx_ring->count,
+>  		.type		=3D LIBETH_FQE_SHORT,
+>  		.truesize	=3D PAGE_SIZE,
+> +		.xdp		=3D !!READ_ONCE(adapter->xdp_prog),
+>  		.nid		=3D NUMA_NO_NODE,
+>  	};
+>  	u32 len;
+
+[Severity: High]
+Can e1000_rx_fq_create() overflow the Rx DMA buffer when NETIF_F_RXALL is
+enabled at MTU <=3D 1500 without an XDP program?
+
+With fq.xdp false and netdev->mtu <=3D ETH_DATA_LEN, e1000_rx_fq_create()
+sets fq.buf_len to 1536, so libeth_rx_page_pool_params() computes
+fq.truesize =3D 2048 and packs two buffers per 4 KB page with
+LIBETH_SKB_HEADROOM at the start of each half.  Because e1000_setup_rctl()
+always programs 2 KB descriptors (E1000_RCTL_SZ_2048) and sets
+E1000_RCTL_SBP for NETIF_F_RXALL, an oversized frame (> 1662 bytes) can
+DMA up to 2048 bytes into a slot, overwriting skb_shared_info and spilling
+64-66 bytes into the next buffer or past the end of the page.  Using
+E1000_RX_BUFFER_LEN when NETIF_F_RXALL is set prevents this.
+
+[ ... ]
+
+> @@ -1986,7 +2225,7 @@ static int e1000e_poll(struct napi_struct *napi, in=
+t budget)
 > =20
 >  	adapter =3D netdev_priv(poll_dev);
 > =20
->  	tx_cleaned =3D e1000_clean_tx_irq(adapter->tx_ring);
+> -	tx_cleaned =3D e1000_clean_tx_irq(adapter->tx_ring);
+> +	tx_cleaned =3D e1000_clean_tx_irq(adapter->tx_ring, budget);
 > =20
-> -	adapter->clean_rx(adapter->rx_ring, &work_done, budget);
-> +	work_done =3D e1000_clean_rx_irq(adapter->rx_ring, budget);
-> =20
->  	if (!tx_cleaned || work_done =3D=3D budget)
->  		return budget;
+>  	work_done =3D e1000_clean_rx_irq(adapter->rx_ring, budget);
 
 [Severity: High]
-Can e1000e_poll() enter page_pool allocation with IRQs disabled when
-netpoll calls it with budget =3D=3D 0?
+Can e1000e_poll() still invoke page_pool allocation from netpoll when
+budget =3D=3D 0?
 
-netpoll_send_skb() disables local IRQs and calls napi->poll(napi, 0) to
-clean Tx only.  e1000e_poll() still calls e1000_clean_rx_irq(rx_ring, 0),
-which skips the descriptor loop but still calls e1000_alloc_rx_buffers()
-when e1000_desc_unused(rx_ring) is non-zero.
-
-Because libeth_rx_fq_create() enables PP_FLAG_DMA_MAP, slow-path
-allocation in libeth_rx_alloc() reaches page_pool_register_dma_index(),
-which uses BH-only locking (xa_alloc_bh() / xa_alloc()) on
-pool->dma_mapped.xa_lock.  From process context with IRQs disabled this
-triggers WARN_ON_ONCE(in_irq() || irqs_disabled()) in
-__local_bh_enable_ip(), and from hardirq netconsole it can self-deadlock:
-
-__page_pool_unmap_netmem_dma()
-  xa_cmpxchg_bh(&pool->dma_mapped, ...)
-  <hardirq>
-    netpoll_send_skb()
-      ...
-        e1000e_poll(napi, 0)
-          e1000_clean_rx_irq(rx_ring, 0)
-            e1000_alloc_rx_buffers()
-              ...
-                page_pool_register_dma_index()
-                  xa_alloc_bh(&pool->dma_mapped, ...)  <-- deadlock
-
-Skipping e1000_clean_rx_irq() when budget =3D=3D 0 avoids touching page_pool
-under netpoll.
+Even though the Rx loop does not execute when budget =3D=3D 0,
+e1000_clean_rx_irq() still calls e1000_alloc_rx_buffers() whenever any Rx
+descriptors are unused (for instance after a prior allocation failure),
+which reaches page_pool_register_dma_index().  Because netpoll_send_skb()
+polls NAPI with hardirqs disabled and potentially outside softirq, that
+calls xa_alloc_bh() with IRQs off, triggering WARN_ON_ONCE(irqs_disabled())
+or deadlocking on pool->dma_mapped.xa_lock.  Returning 0 right after
+e1000_clean_tx_irq() when !budget avoids this.
 
 [ ... ]
 
-> @@ -3783,7 +3485,8 @@ static void e1000e_trigger_lsc(struct e1000_adapter=
- *adapter)
->  void e1000e_up(struct e1000_adapter *adapter)
->  {
->  	/* hardware has been reset, we need to reload some things */
-> -	e1000_configure(adapter);
-> +	if (e1000_configure(adapter))
-> +		e_err("Unable to allocate the Rx buffers\n");
-> =20
->  	clear_bit(__E1000_DOWN, &adapter->state);
+> @@ -6575,6 +6821,60 @@ static int e1000_set_features(struct net_device *n=
+etdev,
+
+[ ... ]
+
+> +static int e1000_xdp_setup(struct net_device *netdev, struct netdev_bpf =
+*bpf)
+> +{
+> +	struct e1000_adapter *adapter =3D netdev_priv(netdev);
+> +	struct bpf_prog *prog =3D bpf->prog, *old_prog;
+> +	bool running =3D netif_running(netdev);
+> +	bool need_reset;
+
+[Severity: High]
+Can e1000_xdp_setup() deadlock in napi_disable() when the device is
+detached?
+
+After a PCI error, e1000e_pm_freeze() detaches the device, brings it down
+with e1000e_down(adapter, false) (which calls napi_disable()), frees IRQs,
+and releases rtnl_lock() while netif_running(netdev) remains true.
+Attaching or detaching an XDP program without checking
+netif_device_present(netdev) calls e1000e_down(adapter, true) ->
+napi_disable() a second time, spinning forever in napi_disable_locked()
+under rtnl_lock().
+
+> +	/* with jumbo frames enabled, a frame can span multiple buffers */
+> +	if (prog && !prog->aux->xdp_has_frags && netdev->mtu > ETH_DATA_LEN) {
+> +		NL_SET_ERR_MSG_MOD(bpf->extack,
+> +				   "MTU too large for an XDP program without frags support");
+> +		return -EOPNOTSUPP;
+> +	}
 
 [Severity: Medium]
-If e1000_configure() fails in e1000e_up(), does the interface stay up
-with Rx permanently broken?
+Can a non-frags XDP program receive multi-buffer frames when NETIF_F_RXALL
+is enabled at MTU <=3D 1500?
 
-e1000_configure() now allocates the page_pool, rx_fqes, and xdp_rxq
-after enabling hardware Rx.  When e1000_rx_fq_create() fails (for
-example on -ENOMEM during e1000_change_mtu() or e1000_set_ringparam()),
-e1000e_up() logs the error but still clears __E1000_DOWN, enables NAPI
-and IRQs, and callers return 0 to userspace.  Because rx_ring->rx_fqes
-remains NULL, e1000_alloc_rx_buffers() returns early on every poll and
-nothing ever retries e1000_rx_fq_create(), leaving Rx wedged until an
-administrative down/up cycle.
+e1000_setup_rctl() sets E1000_RCTL_SBP with 2 KB descriptors when
+NETIF_F_RXALL is enabled, so hardware can store oversized frames (> 2048
+bytes) across multiple descriptors even with MTU <=3D 1500.  Because
+e1000_clean_rx_irq() does not drop frame errors under NETIF_F_RXALL and
+e1000_set_features() allows toggling NETIF_F_RXALL on with an XDP program
+attached, those fragmented frames reach a non-frags XDP program that
+expects a linear packet.
+
+> +	/* the Rx buffers need to be reallocated with the XDP headroom */
+> +	need_reset =3D !!prog !=3D !!adapter->xdp_prog;
+> +
+> +	if (need_reset && running) {
+> +		while (test_and_set_bit(__E1000_RESETTING, &adapter->state))
+> +			usleep_range(1000, 1100);
+> +		pm_runtime_get_sync(netdev->dev.parent);
+> +		e1000e_down(adapter, true);
+> +	}
+
+[Severity: Medium]
+Does setting __E1000_RESETTING before pm_runtime_get_sync() invert the
+wait order with e1000e_pm_runtime_suspend()?
+
+e1000e_pm_runtime_suspend() can run without rtnl_lock() while IFF_UP (when
+there is no link) and waits for __E1000_RESETTING to clear while
+pm_runtime_get_sync() waits for RPM_SUSPENDING to finish:
+
+CPU0                                CPU1
+e1000_xdp_setup()                   e1000e_pm_runtime_suspend()
+  set __E1000_RESETTING               /* status =3D=3D RPM_SUSPENDING */
+  pm_runtime_get_sync()               while (test_bit(__E1000_RESETTING))
+    rpm_resume()                        usleep_range(...)  /* times out */
+      /* waits on RPM_SUSPENDING */   WARN_ON(__E1000_RESETTING)
+                                      e1000e_down(adapter, false)
+
+After ~250ms, runtime suspend times out with a WARN_ON() splat and downs
+the interface while __E1000_RESETTING is held.  Because
+pm_runtime_get_sync()'s return value is also ignored, a subsequent runtime
+resume failure leaves e1000_xdp_setup() calling e1000e_down(adapter, true)
+on an already-downed device and deadlocking in napi_disable().  Calling
+pm_runtime_get_sync() (and checking its return value) before setting
+__E1000_RESETTING, and pm_runtime_put_sync() after clearing it, avoids
+this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204204400.8746=
-8-1-technoboy85@gmail.com?part=3D4
+8-1-technoboy85@gmail.com?part=3D5
