@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50776606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E235606A32D
 	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 16:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=qomd95OI;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dC+eWGfV
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ReP+jEsZ;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nD0dzgeI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2A03581114;
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6E71C4057A;
 	Wed,  9 Dec 2026 16:21:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JN8yEdgjO8Cb; Wed,  9 Dec 2026 16:21:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2B0538110A
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796833302;
-	b=R23YupLYBbHLaXegg7vtcDFGnO7W3Scb3XzZDL7aS7zEphY/OqtrBtdtwmCbJwy7PgVh
-	 EcIL7S0rL41NRmrW549JKC1oDuM8FvcP2Yvj/qaNQUiAY93SP/346592ZKwXuQdy7p054
-	 ZzWUWVQmvmRMZSgn+TkSF+du3eAAzG3bjG2xPGRO0HEA/T1ezddLsSt19ub4jzbEN+MtZ
-	 SS6LfXo/JQr2vKGY54kQYqcNisCL6q+vpsXe3/VEg17iEe9ZYhtlSk2d0dZ4XoXVm78Gp
-	 kDA4yNuF3Wcc7ntKGTkyfWswK5aJnUieZ8O9VBtxXlP8yeqwodfGdRETPtoMbU8IpOA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Pa_4dCqD_ieW; Wed,  9 Dec 2026 16:21:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BAFF44057C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796833303;
+	b=p1Fq/mZ1TzSTaf+H6217JbD0TwwnAJ//8R6fYo2SG8vv/nRmQl7WtObc7a8NUTIKNx+Q
+	 LI0D3nai1iEglzpAHh56aWPvEPlj+Yay4guvDe7ffHZEDWmn8u6STwubAj+NuEmkh0rak
+	 8eU1fAujURFSPPTDujITJHe1k0Pin1Cjd+VFsYEF2ItGsrMW16WbhzkM+hsCJKKGk7dEk
+	 yiQDMHujoRL6fAYz43GLk8QXFeEoT9Ozszxvqjnmc7/LYws+aZQ4oDIWWQEqNpvkYUrRY
+	 NYL7MAuLdWs01aDOclV+H9A16GYTeZ3mWDtFz2Uf2UdAQvus6OsfkLp703OrqFIMjyw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796833302;
+	c=relaxed/relaxed; t=1796833303;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,101 +32,102 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 From:To:Cc:Content-Type:X-Mailman-Approved-At:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=CIbHd1eOLjBky8PBztT1h1K4fAyNo2mJV6fB/T2vhJI=;
-	b=eoEfM73OG2sTZrBtWkHortVP/CvuMbE1UGrOllJ5feH94+GuqYgVPwvWSWbvwbmEFcrP
-	 1ZOCWm20We5sNJVCI/lvoOOqh7owvcOTxOGLuvEOvp4+NCmSJxWy99lYMwWxqeyDnnL2R
-	 j12XljqwGQW1Xf6mXDG9Tx8/e2dnbEfvVJLnuKudiVoD225QOUTkS5FynRq6m3HiF9Vt4
-	 UmdzGJyhZqss8SPTGtnnVjZaUZLnJYtDn0Ph4AoaNU/Ex3pmtUkrUra48qFq5l/a23k29
-	 NH5hmkJT/W1gqjCcw9i9jcPEzL1MhHYOhL2Pxd89QeB4JxLc6rK01PguS8Fz15QydFw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
+	b=E8IkmS194Hxr0exhQWs5NU2ts5Zs0mK960CJTb2nDtmhJXXHKnXMdz4ZRmmS9Z3YelE5
+	 N48f/6CuCC7MW3d9v68f5AYhVu7of23qjYImJ7EY6VeLAeV+EoQEVEyfSnFtfEqzaBs8K
+	 nxD556SfuVNfpVKmPbenfJwm8ls3DWW/krAPyU7/7LZDjzV8/MuJNPv6pjN/KOqr2YSAk
+	 7UGZWguvRD+CIFEPtNOwKCJgfhH54qtewJp6Coa2E9C1y9/cu6xEooKr0d1xCW9jlYIoQ
+	 L6hxyBwS+gwGwNF92NYlUHw21vSW4w3oQzmWxcnuTr2WCPLVVzEDRc5homKl62qXkOw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796833302;
-	bh=CIbHd1eOLjBky8PBztT1h1K4fAyNo2mJV6fB/T2vhJI=;
+	s=default; t=1796833303;
+	bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
 	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=qomd95OIyuKj520A2QB7JZEXEgEq9noWam7Vd73tLoUApORLu0qu/+lGAnmKteNZX
-	 flDEg9iPp4v9o4n7FL+QMkQufPCA6DVtjFkVLSYYzFWYyavDnG4CGiH7JUoJrPOkI3
-	 Ex/zAhhrMsZKS1Q1aVRaBiEHV+YmU3wnJR+JmPkM87PXHcxp5zyM/C50fSPN7jy+nL
-	 PgihnyaDPIAsXc2I9W3QxMA7P6D1Xdv2h3f8bYTLznzrHxWvMGx2mfITGDCnQ12oWh
-	 wIQiDBkfKHF0NInGqSWPMZEptOr/2Xdyz6LrozdxwbLPgM+RAmuIEvP4IAhz20jMmF
-	 0o5PwVc9bdjQg==
+	b=ReP+jEsZSDCPPonj88t5xiQ9/c0lb8GQK8QDwqL7fedf52c64GZWtofwbi0oW2gFv
+	 tqpPPg4Sm8P1b7Y11Lf7ah25sJPkK1mbl6SxIBK4gCYIJ+f5QGuNXZ16bz6wW0Ftsb
+	 tnWkSMjmRUtfj28JmsIA1G1uDm+5bTqlys/4JX1X/FJX0H4QkGx3gQCpmrk1Fb2X/k
+	 Z7cKZIbehYuF8AYMjBeRrOXwwKwHSLFuJRTVkjNq9CfQZYR4V9wAI5n2MZyURYAAj9
+	 uPfVcFMMqiQNQ0bP1zz7/cS01QsJ1NC9nJ5m3irdtLBTG3tXt4pKBI894rCq5juAYB
+	 a9mbto9cH21lg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2B0538110A;
-	Wed,  9 Dec 2026 16:21:42 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 35D4818CE
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 03:05:34 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id BAFF44057C;
+	Wed,  9 Dec 2026 16:21:43 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5FE9E7AA
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 03:05:39 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 30C4960A9B
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 03:05:34 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 45E4F60A98
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 03:05:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8kMVXZWe9PPt for <intel-wired-lan@lists.osuosl.org>;
- Wed,  9 Dec 2026 03:05:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3BCB260A98
+ id 74f1UqMGw6Nd for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  9 Dec 2026 03:05:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 58DF960A9B
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1145"
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::f46"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1145; helo=mail-yw1-x1145.google.com;
- envelope-from=3e8uyawckd8gx02521wu22uzs.q20w17sz-aw5sr-zo1zw676.26826z.25u@flex--jmoroni.bounces.google.com;
+ client-ip=2607:f8b0:4864:20::f46; helo=mail-qv1-xf46.google.com;
+ envelope-from=3gmuyawckd80257a761z77z4x.v7516cx4-f1axw-4t641bcb.7bd7b4.7az@flex--jmoroni.bounces.google.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256
- header.s=20260707 header.b=dC+eWGfV
-Received: from mail-yw1-x1145.google.com (mail-yw1-x1145.google.com
- [IPv6:2607:f8b0:4864:20::1145])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 3BCB260A98
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 03:05:32 +0000 (UTC)
-Received: by mail-yw1-x1145.google.com with SMTP id
- 00721157ae682-8b155f4eb8eso9200147b3.1
- for <intel-wired-lan@lists.osuosl.org>; Tue, 08 Dec 2026 19:05:32 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
+ header.a=rsa-sha256 header.s=20260707 header.b=nD0dzgeI
+Received: from mail-qv1-xf46.google.com (mail-qv1-xf46.google.com
+ [IPv6:2607:f8b0:4864:20::f46])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 58DF960A9B
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 03:05:37 +0000 (UTC)
+Received: by mail-qv1-xf46.google.com with SMTP id
+ 6a1803df08f44-921db6a9009so9309536d6.3
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 08 Dec 2026 19:05:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796785531; x=1797390331; darn=lists.osuosl.org;
+ d=google.com; s=20260707; t=1796785537; x=1797390337; darn=lists.osuosl.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=CIbHd1eOLjBky8PBztT1h1K4fAyNo2mJV6fB/T2vhJI=;
- b=dC+eWGfVHv+J88cHsj6bU6+tMLp0NDg7meR1sanCEmcuh4d0lO3beGo/KolbvKd9jU
- 18F+ABLGRhlzwySfbApIiRhZWIRa8aBfG0TqObJvppBy2IfgdE0foxdh+vq4LrCHmkKz
- fhf0Xt2fbX6Y0SN376P7QHlyorM9srVyVGdSol8WVdSBx8tSuuCk7FhTn9Bk8/F1A0qC
- p1OTf/zw1fR2i9r1wbqxBPtFuqgDpYzAJ80pnLtb3NCcrjJbEhKh++6HGe24xd2O/JL7
- qnAvx4KdTY7I8oNiIPhMdPVaq/ABRtuswSpu36xcYDffUU+VrW2++6WHkCudrm57UXFU
- G6nA==
+ :content-type; bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
+ b=nD0dzgeI6gnqY71T9LQWKTfdSF6RwfMMKvJQ58dHhekx0s/Q6pjFgU2xh7U9sVxztp
+ CvbVGbaIhsVbmBkXOL0z2Nc9ynjzlwz5ZCUNyMlrCGNncTmriL9339u9OYFsSFM4AkhT
+ YQddd8KktqvKiaVtUlPwA3ReY/7sqYJWcyrDFC+W9QbpotTmZ55hVf/9tIMKvdG3Wfqi
+ azbjcehKobxLbZkgCzJKU865VLmzpVH7TVRAkeZTIYUi4ryWxOHQtruBKAa9shTS5Pc6
+ a41HgKVV2V9TLOCp1lcqZBimUYx5TiE1nEy66bsK/NfTJy2M00Yf2aNb0dBBPURfvfAY
+ ZNSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796785531; x=1797390331;
+ d=1e100.net; s=20260707; t=1796785537; x=1797390337;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=CIbHd1eOLjBky8PBztT1h1K4fAyNo2mJV6fB/T2vhJI=;
- b=YDfO0IehgsTm5laA2nWKjRMk8tThXDylAR9Sth4VxEXAGZ75O6QpwM+fdL/06DHyzh
- wprOlUpCwQGUbvuR0d9zEUomzvmbvQyyPuA81FCC4qunyT5uCE6bC9VAqSiRK2wZ04fX
- 6ZKlgREhR5G3P2ypqY06qfj1b5A42thax+XVBQOKMmhQP6cOQHqJZxwuoCXZRGXzfTI6
- YfhkIOmq6EQ6FaGsGR+wodff4MX62ihqENmevPVlAjNo90TnaN//qkhJbdy7xwkCatEQ
- 2BFCd7wChfxenDU6tY3V9Xy5pPPhPZbeiZZFjUjExHvd3F7CddEsKcGwdYwnI/DKrTvp
- h9zA==
-X-Gm-Message-State: AB4q+uHuPuNJyZXl5MsGmiSiscIY+k5bAQrcO1Zj+HLaMfd1lRRyi6/S
- ro6Q2BPVJOwxAjQYb1L/33yyZZ4zEzlHTeavUocEiJpUR0/22H2MPTdTZc124Y1qKXkDEONDoWU
- zbvI2Rb3sTXMccnoMeKDS9iXRu7lGcyTBFrzVR3V8/UB7akwscd75ynnkfjAzyMURMOddFEhtM5
- NIXrSE4yLRRLr3IxoAI3MK/XGpdc7DQyhRRzZJvWdt4Gw207BerSlCnuQ=
-X-Received: from ywtt20.prod.google.com ([2002:a05:690c:a594:b0:8b4:d8f1:cc81])
+ bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
+ b=XJynuYt1OwksT5b5m3NeMFWv7Rej1LSE97vAuAq80uF6Ph/p+tI+n9NkMQ+s8PwVhf
+ VvaPetop5HSwaCBZZnaI59lRJ7QAAWNqEcZw27H2GVkjcXpo42qm8KiZu2XwdpD44RUB
+ XKYy26Th8OFa4oXdGVFNq/7lEwd3NtPEWKz8nwuuXdCqQs4HDuRL10T33jK+sptIdjQH
+ Cf0terBuPXGdwQFpAf78oBuB9h3Er9ujc0wq8UfAMg4f/xt/57ai+qpWuw4zFzGNrWp3
+ fXQ4cpyACy/JlGv8dJXgD91bADj/MhgSUGgiOoUCZUGnixrhC87cNyk2fOnDm+CsqKjj
+ qMyw==
+X-Gm-Message-State: APuU4Z8uxCUgdBXdhVidYpjkrJQwAppr+KbZ5ivABB6xQ8QaeJRAkuMS
+ P7KPLEXNg+1K9hAAcQKrDWT1hgnegEDHKJunxAMSCjt/+aRU1XR8pNWrgsDEenOhX74PoyA8n6e
+ 4fWtVUWXzxxHXsICTU36XbgNSSA6eTdGI5zj9MR4bWOob5s9OJcOJ5pLKM7LkpU0aYHcV0s0KbZ
+ 9stAS6x523xOAyiXAJm0qWFGN6nc9Pi+0KvaBcr1wuYFJYwA4gTWiIbbo=
+X-Received: from qknpi39.prod.google.com
+ ([2002:a05:620a:37a7:b0:93c:2c1a:736d])
  (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:690c:60c6:b0:8b4:da4e:ef2f
- with SMTP id 00721157ae682-8b735aa1493mr4253677b3.30.1796785531081; Tue, 08
- Dec 2026 19:05:31 -0800 (PST)
-Date: Wed,  9 Dec 2026 03:05:20 +0000
+ 2002:a05:620a:19a6:b0:94a:86a:4977
+ with SMTP id af79cd13be357-94ac2f44668mr273702785a.41.1796785536417; Tue, 08
+ Dec 2026 19:05:36 -0800 (PST)
+Date: Wed,  9 Dec 2026 03:05:22 +0000
 In-Reply-To: <20261209030522.1257086-1-jmoroni@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261209030522.1257086-1-jmoroni@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209030522.1257086-2-jmoroni@google.com>
-Subject: [PATCH iwl-net 1/3] idpf: reset the device before removing the RDMA
- aux devices
+Message-ID: <20261209030522.1257086-4-jmoroni@google.com>
+Subject: [PATCH iwl-net 3/3] RDMA/irdma: Wait for the reset when a dma-buf
+ revoke fails
 From: Jacob Moroni <jmoroni@google.com>
 To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com, 
  przemyslaw.kitszel@intel.com
@@ -151,132 +152,71 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-26.8 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a driver-initiated reset (for example, an IRDMA CQP timeout),
-the IDPF driver removes the RDMA aux device before it actually
-triggers the HW reset. However, by this point, the IRDMA driver's
-reset state has already been latched, which causes all CQP commands
-to be dropped. As a result, the destroy calls made during RDMA device
-removal free their memory without telling the hardware, which is still
-running. This can lead to DMA-after-free.
+If the deregistration issued by irdma_umem_dmabuf_revoke() fails, the
+key may still be valid in hardware. The callback therefore requests a
+reset since it's the only option, but it returns without waiting for
+the device to actually enter reset. The exporter then releases the
+pages while the hardware can still access them.
 
-Fix this by triggering the reset and waiting for it to complete, then
-notifying IRDMA with a new "AFTER_RESET" event before the core is
-deinitialized, which is where the RDMA aux devices are removed.
+Fix this by waiting for the reset to actually complete before returning.
 
-If the device never reports a completed reset, the reset task now gives
-up before the core is deinitialized, so the core and the RDMA aux
-devices are left in place and no AFTER_RESET event is sent. They are
-intentionally left in place since the HW has not been confirmed to
-be in reset, so removing them would potentially release memory that
-may still be in use. IDPF_HR_FUNC_RESET stays set in that case, so
-the driver keeps treating a reset as in progress.
+The wait only applies for idpf. ice and i40e do not yet send the event.
 
-Tested on an idpf VF (GEN3 HW) together with the irdma change that
-waits for the event. In 3/3 test cases, the new event was emitted
-about 3 seconds after the reset was requested. Prior to this change,
-the aux device was removed ~2 seconds _before_ the reset was even
-requested.
+Tested on an idpf VF (GEN3 HW) with a test exporter and a debug hook
+that fails the deregistration, while a peer writes into the MR. Before
+this change the revoke returned at once and writes continued for ~27 ms
+in 2/2 runs. With it the revoke returns after ~3 seconds and nothing is
+written afterwards in 5/5 runs.
 
-Fixes: bf86a012e676 ("idpf: implement remaining IDC RDMA core callbacks and handlers")
+Fixes: 4707bf5f6c86 ("RDMA/irdma: Add support for revocable pinned dmabuf import")
 Signed-off-by: Jacob Moroni <jmoroni@google.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf.h     |  3 ++-
- drivers/net/ethernet/intel/idpf/idpf_idc.c |  5 +++--
- drivers/net/ethernet/intel/idpf/idpf_lib.c | 22 +++++++++++++++-------
- include/linux/net/intel/iidc_rdma.h        |  1 +
- 4 files changed, 21 insertions(+), 10 deletions(-)
+ drivers/infiniband/hw/irdma/main.h  | 1 +
+ drivers/infiniband/hw/irdma/utils.c | 2 +-
+ drivers/infiniband/hw/irdma/verbs.c | 1 +
+ 3 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf.h b/drivers/net/ethernet/intel/idpf/idpf.h
-index 98adaed4d3a2..311393e7a993 100644
---- a/drivers/net/ethernet/intel/idpf/idpf.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf.h
-@@ -1027,7 +1027,8 @@ int idpf_idc_init_aux_core_dev(struct idpf_adapter *adapter,
- 			       enum iidc_function_type ftype);
- void idpf_idc_deinit_core_aux_device(struct idpf_adapter *adapter);
- void idpf_idc_deinit_vport_aux_device(struct iidc_rdma_vport_dev_info *vdev_info);
--void idpf_idc_issue_reset_event(struct iidc_rdma_core_dev_info *cdev_info);
-+void idpf_idc_issue_reset_event(struct iidc_rdma_core_dev_info *cdev_info,
-+				enum iidc_rdma_event_type event_type);
- void idpf_idc_vdev_mtu_event(struct iidc_rdma_vport_dev_info *vdev_info,
- 			     enum iidc_rdma_event_type event_type);
+diff --git a/drivers/infiniband/hw/irdma/main.h b/drivers/infiniband/hw/irdma/main.h
+index 45cc2eda58d0..e94cef5a14d6 100644
+--- a/drivers/infiniband/hw/irdma/main.h
++++ b/drivers/infiniband/hw/irdma/main.h
+@@ -522,6 +522,7 @@ bool irdma_cqp_crit_err(struct irdma_sc_dev *dev, u8 cqp_cmd,
+ int irdma_handle_cqp_op(struct irdma_pci_f *rf,
+ 			struct irdma_cqp_request *cqp_request);
+ void irdma_hw_reset_done(struct irdma_pci_f *rf);
++bool irdma_wait_hw_reset(struct irdma_pci_f *rf);
  
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_idc.c b/drivers/net/ethernet/intel/idpf/idpf_idc.c
-index 9d3c55854477..7016b6548784 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_idc.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_idc.c
-@@ -261,10 +261,11 @@ static void idpf_unplug_aux_dev(struct auxiliary_device *adev)
- /**
-  * idpf_idc_issue_reset_event - Function to handle reset IDC event
-  * @cdev_info: IDC core device info pointer
-+ * @event_type: Reset event type.
+ int irdma_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr, int attr_mask,
+ 		    struct ib_udata *udata);
+diff --git a/drivers/infiniband/hw/irdma/utils.c b/drivers/infiniband/hw/irdma/utils.c
+index 5c5a03950a41..c3bd30f5fa3b 100644
+--- a/drivers/infiniband/hw/irdma/utils.c
++++ b/drivers/infiniband/hw/irdma/utils.c
+@@ -760,7 +760,7 @@ void irdma_hw_reset_done(struct irdma_pci_f *rf)
+  *
+  * Return: true if the hardware was reset, false if it is not known.
   */
--void idpf_idc_issue_reset_event(struct iidc_rdma_core_dev_info *cdev_info)
-+void idpf_idc_issue_reset_event(struct iidc_rdma_core_dev_info *cdev_info,
-+				enum iidc_rdma_event_type event_type)
+-static bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
++bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
  {
--	enum iidc_rdma_event_type event_type = IIDC_RDMA_EVENT_WARN_RESET;
- 	struct iidc_rdma_core_auxiliary_drv *iadrv;
- 	struct iidc_rdma_event event = { };
- 	struct auxiliary_device *adev;
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index f0ebc0f18620..795e1f15cfa5 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -1939,15 +1939,16 @@ static void idpf_init_hard_reset(struct idpf_adapter *adapter)
- 	/* Prepare for reset */
- 	if (test_bit(IDPF_HR_DRV_LOAD, adapter->flags)) {
- 		reg_ops->trigger_reset(adapter, IDPF_HR_DRV_LOAD);
--	} else if (test_and_clear_bit(IDPF_HR_FUNC_RESET, adapter->flags)) {
--		bool is_reset = idpf_is_reset_detected(adapter);
--
--		idpf_idc_issue_reset_event(adapter->cdev_info);
-+	} else if (test_bit(IDPF_HR_FUNC_RESET, adapter->flags)) {
-+		/* Notify the RDMA driver that a reset is pending. It will be
-+		 * notified again after the reset completes before the aux devs
-+		 * are removed.
-+		 */
-+		idpf_idc_issue_reset_event(adapter->cdev_info,
-+					   IIDC_RDMA_EVENT_WARN_RESET);
+ 	unsigned long timeout = msecs_to_jiffies(IRDMA_HW_RESET_WAIT_MS);
  
--		idpf_vc_core_deinit(adapter);
--		if (!is_reset)
-+		if (!idpf_is_reset_detected(adapter))
- 			reg_ops->trigger_reset(adapter, IDPF_HR_FUNC_RESET);
--		idpf_deinit_dflt_mbx(adapter);
- 	} else {
- 		dev_err(dev, "Unhandled hard reset cause\n");
- 		err = -EBADRQC;
-@@ -1962,6 +1963,13 @@ static void idpf_init_hard_reset(struct idpf_adapter *adapter)
- 		goto unlock_mutex;
+diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
+index 9cc1b65eea26..7fd56a12a051 100644
+--- a/drivers/infiniband/hw/irdma/verbs.c
++++ b/drivers/infiniband/hw/irdma/verbs.c
+@@ -3723,6 +3723,7 @@ static void irdma_umem_dmabuf_revoke(void *priv)
+ 			iwdev->rf->reset = true;
+ 			iwdev->rf->gen_ops.request_reset(iwdev->rf);
+ 		}
++		irdma_wait_hw_reset(iwdev->rf);
  	}
- 
-+	if (test_and_clear_bit(IDPF_HR_FUNC_RESET, adapter->flags)) {
-+		idpf_idc_issue_reset_event(adapter->cdev_info,
-+					   IIDC_RDMA_EVENT_AFTER_RESET);
-+		idpf_vc_core_deinit(adapter);
-+		idpf_deinit_dflt_mbx(adapter);
-+	}
-+
- 	/* Reset is complete and so start building the driver resources again */
- 	err = idpf_init_dflt_mbx(adapter);
- 	if (err) {
-diff --git a/include/linux/net/intel/iidc_rdma.h b/include/linux/net/intel/iidc_rdma.h
-index 8baad1082042..3a85005c3af4 100644
---- a/include/linux/net/intel/iidc_rdma.h
-+++ b/include/linux/net/intel/iidc_rdma.h
-@@ -18,6 +18,7 @@ enum iidc_rdma_event_type {
- 	IIDC_RDMA_EVENT_AFTER_TC_CHANGE,
- 	IIDC_RDMA_EVENT_WARN_RESET,
- 	IIDC_RDMA_EVENT_CRIT_ERR,
-+	IIDC_RDMA_EVENT_AFTER_RESET,
- 	IIDC_RDMA_EVENT_NBITS		/* must be last */
- };
+ }
  
 -- 
 2.56.1.987.g2ec0ab4260-goog
