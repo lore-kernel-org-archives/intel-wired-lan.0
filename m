@@ -2,144 +2,173 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E57B606A33A
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 11:03:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EDD606A680
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 11:03:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=EJRtpRAD;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gi2JPh28
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=UD2cTLZR;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z7e4AU4d
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5D0C38087E;
-	Wed,  9 Dec 2026 11:03:08 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3643880A47;
+	Wed,  9 Dec 2026 11:03:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hf7V8Y0f1lB1; Wed,  9 Dec 2026 11:03:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BC0648096E
+ id 9TrJwsvYZRac; Wed,  9 Dec 2026 11:03:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 96A8A809B3
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796814187;
-	b=Q8mMSz8PPxxgig/KnIm23CEoOmD0GIn3nZjKLZEdQNy2PPpZpvUKzPbZFieu32wPUn35
-	 Z3bJHHpJ33W4ft8WE8ih92I0anxJPDABYNer/jPI8+MMte1kv9JuHutzyKbrGroVAmEHe
-	 44sij6pxwjcll/dewYNxwaRA6Wt7wHSy5EVaXv3IpjdDoVA2h8QYc4nEoGwojSd+4TrIM
-	 VZfpTQJPqfhCRqT4IGUq2HOm6M43GMpCJnbewUTmhLlcpjQr7MLIITHMMcoJxLFOLJbkr
-	 6CV4VVQGiLVX3DTkguJSoLN3EEIIR4Dfw2XYVcDFOxV/dumsCQXHu4krJ3mMwGYPT2w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796814194;
+	b=fCOMUNS9WIUn+8r80+RH/hnb4kotpIK4mUktiiGOT2CzAsT6ZQBqWfJ/Kpq3K+eYJXNX
+	 uQHjzH0kn3K0bcxrK4Kypil7PN9qNt5tE5siz11einOv018bcGY5pwYiYB4BOHh57wA7O
+	 9kitosOE/VyuL8kxr907X39Zzy82CAi+MNwFU/aI1mBhCmvNpXofRFPHUVhpQgdS7R0jw
+	 v4MKbiMnb6g36c9fRvJPvsv+45cBkjws/MnkZuAr5Xw0mKV1BuJeazabGGMjJu5kF/ME1
+	 5kz5pbCuqj2A5Dn1qVbJyA2+15HIKocGl79MT3EA5MCuMyFtXU75NX1ZRNmUCU9EUqQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796814187;
+	c=relaxed/relaxed; t=1796814194;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=yr48t7MYguN5+mB4a1G1sOltXGqooNn/iV4sGx+6PWo=;
-	b=dEnc6QpdrhZlcU8UMTor2x1sruPwIoTCBhvAU+gTf6ztXiiJNvz9wZkqTzK7C4lTfd5d
-	 D/p9qjkUOKAJb7vcLknPTdxTlsQWJojTyKo6Mgzc4WnpBGFxb1AEpS4NIsuRBmx1XY9Cn
-	 KDel3B0fZB8U18/X6bb3Ky9QvTqvpKalPpyHFuom2CtdN5NhQPQ5doeR9rC7Dl556eBlu
-	 3plrXV7Xy5Lb+UCwviz0K4quEQmFk7tTCvhW+30AQem1y7fXhEdcNPl8xQh4CQuLQB4Dj
-	 IP1z58yIz2+Aa57yqw2TOVKoChBZGizhIUAmVBJ4dTjmihLg6tp1/bTY7klbm2YJ1XQ==
+	 Received:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Language:Content-Type:Content-Transfer-Encoding:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=zpqBEgubClFF5NEZ+i4Os0SsafQjuYNuWIQGMlvXMA0=;
+	b=K0iZsVWyMWYbPVMhCtWRyNKejnhkEp9tstJyn41hvMEQhYpAeCd1xrM3lGnYYs+kAtSd
+	 phsJAR+IQ7gS6yq/u522QduEE8dfn/edjhjocHiFqTsm6AbP02Jev61n5yaD07DuTaY8h
+	 hgWdba55x/HSua5DZhcu0oGyqdTl0em40sB71Q7uJtt8PRHtYLf19FxgDVx6gSTFawRBE
+	 NWFqbQO3LoPHgazlyZZMV8n2r39RD7+FtWUpWq+LtTMAZ51gHWKrjLEjMESZ4S8AXdLNQ
+	 LYnMc1wnqFgRUZyyqKwiSSn8IQvP6U9K3Io7ghMJVn+JVzO1NpWiiTzFGSgbRADpZcw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796814187;
-	bh=yr48t7MYguN5+mB4a1G1sOltXGqooNn/iV4sGx+6PWo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	s=default; t=1796814194;
+	bh=zpqBEgubClFF5NEZ+i4Os0SsafQjuYNuWIQGMlvXMA0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=EJRtpRADcGf4tAnPEC3PLq3lTaAcV45TWE9tWKQAKMwh4iGvoSFOmTz0zdD7zbfxa
-	 IoMFwtHuHpLGDSHDLCHDRQJOqTcEQBe4/Sa27x4eqlLVrOnUNLjN0mye4B4pi7V85W
-	 Tov5T5E+GD17xk/HyLBNfGHkiNkq3nvohI7ZyDQtUaCVmX6K7/Ap1TkrI1wZ6sVBk/
-	 h+aSL/5Apz5s6lXixLrAscMjYyRnTfId8uvxAJQbhQBS3kS4zW+v6YZS5tiyDLoopE
-	 /vBkd6n4iJKmWEbMKBFNw11RVKgxy7ENJPU7mA6PgefcCY7c6KH1T5Uw9K3TuLDS13
-	 e2LnFVrUuBoFA==
+	b=UD2cTLZRE/llU3h3ngL5qFViR6NvQgwmBsoBg094S+c1Llr9jzVQX6s6w1nqUQMX9
+	 j16uCwy0cunBDM7AHfWuTgxkKWMefiSfi9rvNS2UUn7JawgymYt3pdRgeaq3UB+z2k
+	 kSB5PwruunuYarknPeN/UcrTKv6Zspl59WLrT7m/ksjfqvmefnKxgUNBaaPsc1d0m2
+	 C/gqqKQ46ynMI2rx7pfOrfiPReYG1JVUymMltc1RRp/gr/mD43LVyvDxf/i8liu483
+	 fUkM8KGuNBmYCTzvZ+XpPFHbFwtijAEX+Qu3PNtafZMdMegWD3s4/IAIizraGEfLm3
+	 ZHVg45MtN9ZyA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BC0648096E;
-	Wed,  9 Dec 2026 11:03:07 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id E0BE09E2
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 11:03:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 96A8A809B3;
+	Wed,  9 Dec 2026 11:03:14 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id CCE6D9E2
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 11:03:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C6F45606CF
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 11:03:05 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id BEDEA40543
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 11:03:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 01ElgvJcd7CM for <intel-wired-lan@lists.osuosl.org>;
- Wed,  9 Dec 2026 11:03:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 32FAC60668
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=170.10.133.124
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.133.124;
- helo=us-smtp-delivery-124.mimecast.com; envelope-from=poros@redhat.com;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6SEu0h1jxJh9 for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  9 Dec 2026 11:03:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C86A640478
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=170.10.129.124
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.129.124;
+ helo=us-smtp-delivery-124.mimecast.com; envelope-from=pabeni@redhat.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=redhat.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com
- header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gi2JPh28
+ header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z7e4AU4d
 Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 32FAC60668
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 11:03:02 +0000 (UTC)
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C86A640478
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 11:03:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796814184;
+ s=mimecast20190719; t=1796814190;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=yr48t7MYguN5+mB4a1G1sOltXGqooNn/iV4sGx+6PWo=;
- b=Gi2JPh28nhDnkquP+2OaCBcOm91PidlOs2IVvSI8nW7Ztm4A5+ik5GSG48VBUze2xLscmX
- gcnMynEK3NRgBtWj+54LKQz2SHGIl6A6LfmybnkVrvjOaWSLnfdE2bftbZK/p8W4vQqWT7
- jBzTc2qU1SU/obPZlvwC1vViM0M9lWM=
+ bh=zpqBEgubClFF5NEZ+i4Os0SsafQjuYNuWIQGMlvXMA0=;
+ b=Z7e4AU4dXkvwvdNjmHi1FQ3hgu0jyWlqUgT8OE+Oa1q9v68RyNKFsA9zmcKkt08OLkg+Jl
+ dsAxSD06soE9GtSXh0peNUjis67NR8qnqXGw9KCMsnfqj3Rg34Flplq/hn2l8nZLMIy+iH
+ JvuP+ViI0AXiiY2qtWjI5Qgu1tdcWwY=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-518-SANqUpQ6OQK5rJHfBrzG2w-1; Wed,
- 9 Dec 2026 11:03:00 +0000
-X-MC-Unique: SANqUpQ6OQK5rJHfBrzG2w-1
-X-Mimecast-MFC-AGG-ID: SANqUpQ6OQK5rJHfBrzG2w_1796814177
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 4A5391800BC3; Wed,  9 Dec 2026 11:02:56 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp
- (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id D31DB19560AB; Wed,  9 Dec 2026 11:02:48 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- henry.w.tieman@intel.com, anirudh.venkataramanan@intel.com,
- michal.swiatkowski@linux.intel.com, jbrandeb@kernel.org,
- preethi.banala@intel.com, kiran.patil@intel.com, dan.nowlin@intel.com,
- stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
- alexander.nowlin@intel.com, aleksandr.loktionov@intel.com,
- ivecera@redhat.com
-Subject: Re: [PATCH net v2 01/10] ice: replay UDP tunnel ports after a core or
- global reset
-Date: Wed,  9 Dec 2026 12:02:39 +0100
-Message-ID: <20261209110246.1130521-1-poros@redhat.com>
-In-Reply-To: <179676855713.3148.7556078167147902437@kernel.org>
-References: <20261207102028.1027184-2-poros@redhat.com>
- <179676855713.3148.7556078167147902437@kernel.org>
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-195-VYl0PiZhNh6oDKMBqUgDNA-1; Wed, 9 Dec 2026 11:03:08 +0000
+X-MC-Unique: VYl0PiZhNh6oDKMBqUgDNA-1
+X-Mimecast-MFC-AGG-ID: VYl0PiZhNh6oDKMBqUgDNA_1796814187
+Received: by mail-wm1-f70.google.com with SMTP id
+ 5b1f17b1804b1-4bc0743d26bso6272295e9.3
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 09 Dec 2026 03:03:08 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796814187; x=1797418987;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=zpqBEgubClFF5NEZ+i4Os0SsafQjuYNuWIQGMlvXMA0=;
+ b=AGnEigu0T+ntgTtWX+Ymw/gqSspnG4pE7ZoLcuOdXl77cM/T171eLNJldJFwZCrrz0
+ NmhUt2KA6z3/T96rNPMJF+GBjq/nGJIShrVktTF6yCU6QIi2DaTBHrwE9a/5Awi2/nO7
+ dljrxpxjlmKqTlxjDU/eLbF/2Wd2FZaa28o44BpA0B/VfGUa7cMMtIulWGY/YFO+gh+0
+ 2b7PnoU7ub0MteRZpLx2HSbxQDMP1bamYEwK4+bZiKbs4yZeDK5RUPPsfublNE7XDvb5
+ 94vAUhv3TBmD3kBv7li6umtjPN6GtTv0TnyU+Bm9mKyjW2NuLSisuqWJr56QvYm6E9Xb
+ TG6A==
+X-Gm-Message-State: APuU4Z8XDQqr1/+cYubFFRzHZu6gZBjS8f6nWqtekoWKO7/6Jvf8tIxD
+ pJR+ne2vXiVLUgnh4QBaJfrggETn0rFZVUdND3/1VsQIy6rHEYUbZNPi7Hz8jYQrVIqQG+RwzcH
+ 2v+8lUDOiEHi2h3FSsyYubKsWr2zyztGza0uRzQ1wwqR8lwF8okw2VzVWa0ZUNxRFy2Rca74=
+X-Gm-Gg: AZFdTZdZRIcrJSObGYwdIAl4JZ08c2iHGboF0jQIuoMwk/4BDRXHPt5in+C2lAnaAET
+ zg0l8GzmS2TD2HSjf6YVwL4oJgTfefUEEmAAGTG9m2o6h4SRR8C5SUTT6cYWBaUWiKieQ52so/Y
+ u+aVVqp5/hwAHNGOPHKIoswdMeRRkvUiFJ3p3Hflov4gDD5lw7cxukQGj3rriNvHO/VZrPXCOUW
+ /5uD3Cy4IiyBmLnB8jR2NRItBxxAtl3Xg++TXzyPmTjtry1xkWCE9VxfFO6rSmDy+EkDJjVVGK8
+ 597Pca7oqZl75T2mBAJKnT3vLJIyo3sE9AER6j4vhBbtG5AmWrKNH4xgbowxsIjLL6soJ5GyxUN
+ MLAzjYBsexXBRle+ji3x1+gpRwnEDA7HiFpumhZCLDEWOwyuJY8BGz8oK4ZhWARiBoyTvOw7Mmm
+ ZCceMneZZDcak9suIZ4bFaoDaQfD6alkAgEzXs0ZMIjUU=
+X-Received: by 2002:a05:600c:19c8:b0:4bb:5dbf:af06 with SMTP id
+ 5b1f17b1804b1-4bc0ed2802emr46170575e9.9.1796814186853; 
+ Wed, 09 Dec 2026 03:03:06 -0800 (PST)
+X-Received: by 2002:a05:600c:19c8:b0:4bb:5dbf:af06 with SMTP id
+ 5b1f17b1804b1-4bc0ed2802emr46170125e9.9.1796814186448; 
+ Wed, 09 Dec 2026 03:03:06 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it.
+ [82.192.128.231]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e05c5fdeabsm4744692f8f.0.2026.12.09.03.03.05
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 09 Dec 2026 03:03:06 -0800 (PST)
+Message-ID: <595c7b2b-ddf7-4ef4-8e90-ecb878dbf19d@redhat.com>
+Date: Wed, 9 Dec 2026 12:03:04 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: EbRBYsopbGu1_gYxo7Rxmue8GTTAKe14eSvVQrrJBBc_1796814177
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] ice: Fix page fault on XDP_PASS skb allocation failure
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Michal Kubiak <michal.kubiak@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, kernel-team@cloudflare.com,
+ Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, Alexei Starovoitov
+ <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Frederick Lawler <fred@cloudflare.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>
+References: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: abQfpJ-QfGqLs3aGgWUFOEPNLpAtTOjfg4u0D4gxVuw_1796814187
 X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -150,52 +179,63 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS
-	autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 22:22:37 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
-> Does this call come too late in ice_rebuild()?
+On 12/3/26 00:01, Frederick Lawler wrote:
+> In the XDP_PASS receive path, xdp_build_skb_from_buff() can return
+> NULL when it cannot allocate an skb head. ICE currently clears
+> xdp->data before checking for that failure, then passes the buffer to
+> libeth_xdp_return_buff_slow(). The return helper needs xdp->data to
+> find and recycle the page-pool buffer, so the NULL pointer can cause
+> a page fault instead.
+> 
+> Leave xdp->data intact on the failure path so the helper can recycle
+> the buffer; it clears the pointer afterward. On success, clear the
+> pointer only after the skb has taken ownership of the buffer.
+> 
+> Observed on a real machine. Patch not yet tested on a real machine.
+> 
+> BUG: unable to handle page fault for address: ffc0e085fa000010
+> PGD 0
+> Oops: Oops: 0000 [#1] SMP NOPTI
+> RIP: 0010:libeth_xdp_return_buff_slow+0x33/0x50 [libeth_xdp]
+> Code: 53 48 89 fb f6 47 34 01 74 16 8b 47 30 48 8b 57 18 31 f6 48 8d bc 02 c0 fe ff ff e8 d7 fd ff ff 48 8b 3b e8 bf ed ff ff 31 d2 <48> 8b 78 10 48 89 c6 e8 61 fd ff ff 31 c0 48 89 03 5b e9 a1 3e 5b
+> RSP: 0018:ff80ef514ccb7ba0 EFLAGS: 00010246
+> RAX: ffc0e085fa000000 RBX: ff80ef514ccb7c20 RCX: 0000000000000000
+> RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000080000000
+> RBP: ff80ef514ccb7ca0 R08: 0000000000000246 R09: 0000000000000000
+> R10: ffbe1c5fb6497e01 R11: 0000000000000003 R12: ff4ef6240d34a6a0
+> R13: 0000000000000000 R14: ff4ef62bd9abe400 R15: 0000000000000536
+> FS:  0000000000000000(0000) GS:ff4ef629f203f000(0000) knlGS:0000000000000000
+> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+> CR2: ffc0e085fa000010 CR3: 00000034082dd004 CR4: 0000000000771ef0
+> PKRU: 55555554
+> Call Trace:
+>   <TASK>
+>   ice_napi_poll+0xd6f/0xf10 [ice]
+>   __napi_poll+0xbf/0x200
+>   bpf_trampoline_6442499332+0x79/0x123
+>   __napi_poll+0x5/0x200
+>   net_rx_action+0x325/0x7c0
+>   handle_softirqs+0xd3/0x270
+>   run_ksoftirqd+0x25/0x30
+>   smpboot_thread_fn+0xf3/0x220
+>   kthread+0xfd/0x240
+>   ret_from_fork+0x12e/0x190
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+> 
+> Fixes: 93f53db9f9dc ("ice: switch to Page Pool")
+> Cc: stable@vger.kernel.org # 6.18+
+> Signed-off-by: Frederick Lawler <fred@cloudflare.com>
+As per recent process discussion, I'm taking this one directly
+into the 'net' tree.
 
-[...]
-
-> The same thing happened before this patch, because the ports were never
-> restored at all. But the patch is meant to make tunnel offloads survive
-> these resets. With the call placed here, the configuration that uses
-> tunnel rules still breaks.
-
-Agreed that this is not new. On E810 with a tc flower drop rule on a
-VXLAN device, a CORER ends in "replay VSI failed, error -5" and "Rebuild
-failed" on the parent kernel and with the series alike. The patch does
-not touch the filter replay. It restores the ports for the parser, which
-is the case from the commit message. Replaying the ports ahead of the
-VSI rebuild reorders the rebuild and needs testing with offloaded tunnel
-filters, so I will send it as a follow-up.
-
-> [Severity: High]
-> Can this race with udp_tunnel_nic_unregister() and access a freed
-> struct udp_tunnel_nic?
-
-[...]
-
-> Is that accurate? Commit 1ead7501094c replaced RTNL with utn->lock for
-> serializing table operations. It does not seem to protect the lifetime of
-> utn when the caller does not hold RTNL.
-
-Correct, and kernels before v6.17 still have the ASSERT_RTNL() in
-__udp_tunnel_nic_reset_ntf(). v3 takes rtnl_lock around the call, the
-way i40e_rebuild() does, and its commit message no longer has that
-sentence.
-
-> [Severity: Low]
-> Should this replay be skipped if the PF fell into safe mode earlier in the
-> same rebuild?
-
-v3 adds the check.
-
-pw-bot: cr
+/P
 
