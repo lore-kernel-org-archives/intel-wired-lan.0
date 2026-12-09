@@ -1,118 +1,140 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE07606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 13:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26CFA606A32F
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 14:03:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=1BpbG5/e;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6rLJH+Q
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=lvBCOe8e;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sMJA6y79
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C7B3C40505;
-	Wed,  9 Dec 2026 13:41:42 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id thIr2cSncSlh; Wed,  9 Dec 2026 13:41:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1502D40525
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796823702;
-	b=k8/+YGxHr0/AL3kAtAnyO4bsNMvUZslXhRVFjWvFDAbzOgnBusib69uE4iXU9Rqm9gUy
-	 xendMSx7d9h8U9miKr9zAtWVRNTkKxAMhhQ+Rtqvl0bkzNQRFNzt5L5aHLXsXPbwifwoP
-	 SyRBAd/O+tW5Er+0Sjq4VNkahZosBVzB8BgH8lDlM+zBDnQ6ioIv2c6hqdXTVn/BBqr5G
-	 Jiwp5m5ppFb1FYW579cDiXzGDcYxx2BZDDgFIUlJ1Qu8MAKYth1qyjKiG+DqZVKT7otBN
-	 G6z86Ok5P2gencqK6/xWZBjQlZOUOZIWE9MtesbrqNfnNPZ+eGtRpC3LlZp/2Zmm4Eg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796823702;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=qUVCNzd6BoqH5QacUT2uxNXyfAHVYTpZIQujkzIBmLQ=;
-	b=PTwo7W7WLktP9AZWxol/6z2Pth7XNktKqPiiRRMcPacK6rk7nzRpIiUW/zgwhQ/49EUd
-	 3J3R6KpGj5RtMqb8KgwIlSDhCEkt7J1nXI2zBC0TV2iMxVLInKUNU+klJ9tMKFoxxkv9s
-	 MsSndQ+n0A9neK7tH75PxFxMT0ZYUi9Fl5CvsouzCybwaK10DFy0pCsFC7SSXsxXAKuBW
-	 TbRU4gjJbo/dYz63ucFBlIpddqV+2miN1p3XPrHGYJtgOGyX1bRLz7THC6ao4d/z9aj1N
-	 ojCObkHDwBQBevJQz+RcSt+5zJS7CwKSQXmsr/VporYcxcc10+ztui9sszIHxR2W2BA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796823702;
-	bh=qUVCNzd6BoqH5QacUT2uxNXyfAHVYTpZIQujkzIBmLQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=1BpbG5/eWs8i5EFA7/MN2tWf9EJzkVK1OqJ0tC8mA9yurXclPA8kN5ZSkDxShrlST
-	 F4WXjNx3oS6UhOBKuQyJpB5yBdGRijN9AmOo2ClQof3mey9U946GqSqfsSa8TLEXGC
-	 cPueb+oJUp64bOixmAntSKS3yuPt9D2DuJvHePERR8fNkS95guRccmMzdsOo/ba031
-	 L16P4iGx08DBkL1GdYazi1DzPwHwY/iMaZcAUnbonaYdk1ZKsY6/VKUs8zLnOd9fq/
-	 uGid2z1DGz53LA2E3JrpZ2gS7+w/nF7Qpdm/B60FNDYjcNUDBP6dcze6OYM98k3kqM
-	 mG8n1BmP8Sc/g==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1502D40525;
-	Wed,  9 Dec 2026 13:41:42 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 785AD1C6
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 13:41:40 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 5EB2981046
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 13:41:40 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0491280E12;
+	Wed,  9 Dec 2026 14:03:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id leLvJYYEyEzi for <intel-wired-lan@lists.osuosl.org>;
- Wed,  9 Dec 2026 13:41:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 977798103B
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=bjorn@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=O6rLJH+Q
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 977798103B
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 13:41:38 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5C73C4116E;
- Wed,  9 Dec 2026 13:41:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B80221F0092B;
- Wed,  9 Dec 2026 13:41:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796823698;
- bh=qUVCNzd6BoqH5QacUT2uxNXyfAHVYTpZIQujkzIBmLQ=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=O6rLJH+Q+gDt4OFaZrIFrDmyim6HVxvDB2TeLbn7ahcn7ETE8vtIVxXuTK2JsZf24
- Byr/HgrNA2tL9YBy2SAjMAWHhOLRtm+f3snuIPsfNIV1o4SkK2CyIAflQVQ7LfEQ3C
- xEaGsZEdmb7fhPtPMwGncWrC+sQMigYwsGWcvzAMM84twuUMBLeNsF9fc/Sm9FwtYz
- pBnjHybTOaMX+4FII7PE/JFPD2Hz6QYz0mhRWcomdpmTa5jw03osgo3UcHBtCTemwR
- JRNYJ0iFOwDgsG5vddvcmVVdtjDush/S9MaV1NGOKpx7JFwE3VrYsdUt7ViHfztoWY
- 8OmB6/mPkLOQA==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>, netdev@vger.kernel.org,
- magnus.karlsson@intel.com, magnus.karlsson@gmail.com,
- maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- kerneljasonxing@gmail.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, jacob.e.keller@intel.com
-Subject: Re: [PATCH net-next v2 01/11] xsk: add USO support for skb path
-In-Reply-To: <20261208120959.1194255-2-magnus.karlsson@intel.com>
-References: <20261208120959.1194255-1-magnus.karlsson@intel.com>
- <20261208120959.1194255-2-magnus.karlsson@intel.com>
-Date: Wed, 09 Dec 2026 14:41:35 +0100
-Message-ID: <87wlpiwoz4.fsf@all.your.base.are.belong.to.us>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ id Idy8Yl431ntx; Wed,  9 Dec 2026 14:03:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6C18280E14
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796824994;
+	b=fBD+T+nsIFxDOrwLu4Mm9bxQSfBSouAdsJlPhkgGoTtyCiu6nOjiMqH67JW7zoIzSVr1
+	 UPFitup0LJJKUSW6TTYaL8Y8qOIVq4l4YeXcMScVMP4rd9Dl23qCcgobR35iO9BPNIfbD
+	 ROMAR2/zE/t0OUn60nMAq4O3hjv2rBKRohRslXLNamL5QXTrRp3Fb69MEPF+wj+Qk5Lxq
+	 zP4ea+AfcD94wU9WgOUKc/1MUhlhfEbTJZTwYXRNQu9Sz1ogJqAJBzHbYcJ+F/PMBPuP0
+	 jM872wmKaU5wjVM4Pt24tZT/a6riZQOHg3+zM549/WJ9mI/OiSTkzZsvZtUkCHKibAg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796824994;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:Subject:From:To:Cc:Date:Message-ID:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=2AarsYVFICkUbXajHrrufWQrnLcO8BtGc5fsl0PM+FE=;
+	b=BKnlxwknH+5XRiFiCiIG17YGmisbpXFNLZeoDbfs0SX5Jo5nhIBZPLoxzFXWLmPxNtOV
+	 mo8M7Qen6DhFHuOVfga0+TTVd1L5J3pu9Bi9Lipln27Q9PhmsExSvXNGVBhRLfO8slfxZ
+	 03J1ZelNzcg+V3Dw7sc6XshgP3QQWwdHpCty4Clp335E7QDhfsVhc5gBGECmN7+NRRCkV
+	 fiIfI8Rb8PGUu3/nFDyp1wx/r0zsP+W+GavH15g8q8zjwwCpwN/yHv7UPRMkjWrJvSu23
+	 PhTLgv8Hro+m2hu638a5WZ6m2NpIFObzl78FIJvQucWliztE/2iZW4B0aW0eYHCBI6g==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1796824994;
+	bh=2AarsYVFICkUbXajHrrufWQrnLcO8BtGc5fsl0PM+FE=;
+	h=Subject:From:To:Cc:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=lvBCOe8ehcgaONwJQAgXBQf6usUUpicHNDuGcoYYl6m3ItV2R4Ho54oB2Hf/QmRdO
+	 I6B5/3+UBZqOdPrPf6QvfkOWxGQ1UqwS0CmnVg6MR8ZZ3ZkmGC7PqwNBTXENx372XU
+	 bRJRytI0p5i5lvNBwF6qGDOJ6BStjIag0snRSCxMVaKyqCENdCGzvTwXQfilkeb67y
+	 wamzhyBDg84OX2Pf2e4Kv5WuX4H4LnaRjlGebZizoc8Rs2eAJvhMr4lzgm1+CykeNl
+	 d3VHX4Of3CMoz27EYI3SRg62LMtI5eeRwDw4aQAcpZTCE7wsOU459562fDpCZi7CB2
+	 gEEdJ1i5xrnwA==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6C18280E14;
+	Wed,  9 Dec 2026 14:03:14 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 861012BD
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 14:03:12 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 6C50140103
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 14:03:12 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YOBF4VgmoM1t for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  9 Dec 2026 14:03:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org C77AA40076
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1029"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::1029; helo=mail-pj1-x1029.google.com;
+ envelope-from=alexguo1023@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=sMJA6y79
+Received: from mail-pj1-x1029.google.com (mail-pj1-x1029.google.com
+ [IPv6:2607:f8b0:4864:20::1029])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id C77AA40076
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 14:03:10 +0000 (UTC)
+Received: by mail-pj1-x1029.google.com with SMTP id
+ 98e67ed59e1d1-3b413997581so673036a91.2
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 09 Dec 2026 06:03:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796824990; x=1797429790; darn=lists.osuosl.org;
+ h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=2AarsYVFICkUbXajHrrufWQrnLcO8BtGc5fsl0PM+FE=;
+ b=sMJA6y794DCrC9eLhf7q/ZJkaG7/DkZ83UthGHGDj363m28W+uJc522BZ4vsnnt0vr
+ a40rlWCzXOBZZ3AIR3MF8caw2pzDY0YoKpF+RvVv4ezqYMthV70lBn18EKGIfYvVxDN3
+ MsnRj8fHik78Vr8yVgrpIziJ0tvowZrfxuCWkxaPUUfcAoApGRXSPsj3Z19iUeWS2Vzd
+ vT6EeVAb8ndXs3usGWellAr1OXaJ/CyxL9L43kDifEJcqhEHAN6g3h8H5bza8vq2jlkm
+ wNjr/7IsXA2Yw+5QKYT6MSfHuXwUjqTyfLCDSaj2OQWSDbzzY5+ZgUc21idncn9AVZF7
+ bFWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796824990; x=1797429790;
+ h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=2AarsYVFICkUbXajHrrufWQrnLcO8BtGc5fsl0PM+FE=;
+ b=veLOAjmW/PU8Dg1ZBEzK3PzC2AjjyhQF9nzmmf5PNmA6MWIA1PNmzvaDzxq9LCzsvf
+ 1WtANjGiJ9rg9qKPKEXPiGBPywm8n/73qkV3F7BVCserfuzwH/whd+0EZNXassDMqXQn
+ NZv9bdhD+TdRQo2eXLkoP9NvUUQIP4QjIskr4Z+yi+rDvWnkGjH5INKCauGYCyTqz7w+
+ sRmT89ZqPvcDq7FNdmubN9h15YyodR04LPNKUuQOlGOrqTP776ImISDbJywwX7UBdQy7
+ F4yr+P8NG2AxjLeR9MZ/mnwgyLY8X7S2T91Da4tIKKWrWiPATKa3NFh9PZRzo5QtWUhM
+ fwVw==
+X-Gm-Message-State: AB4q+uHv/R590Nn/7lwZNWWhIWbZQeWYbDSysSjx+z6srwlNyKk0/4cb
+ u+1k0laN9wOIz6ove5cSoXbaZkGF1CC4oF7iM3E5mMsdNn64uN0GJwZ3
+X-Gm-Gg: AZFdTZc8ULulAQjQVBi6k608qowjQguhsGfh4upqe9lDRjGDwTYeuDK3njrkX3Pwycn
+ wZwC5geaA7ype2GNyyxUxmpjkBgKTBz9abc4FBPLwwconqmu6XRr3KaTZixM2ODzfLTsxFbMx9S
+ IKleJwnGcwkyx6A1/9z2A7BttI1+K6POEQ4GaMeaRKmubgfvWF6uYGo7rqACvRVvrOvK8xp1TAv
+ 83BJtxnxOMF4wf3FvukpsFVQaInGc5XNZcVdLJ9EiOPN9IWsygxCHmokAV+mTEyN1oeLBR20K44
+ QZMe2i3CdYPy/YZH6ZQ4cHQQnWRwNsZtalqwKcjdY5S89XrILAuQX9DWHPYx3LaB+Nfn0Cix23O
+ qWGdMnLF2jx2Nm7/V7gpA3OMkkqku3vphA/8QpxB50GdFkeyjypfodfg9ljYFbEv108QHqLUsDP
+ n5KEl6/jXTobEobelhUhqeZun9J0beQgFerj1Xf86rDVE+Vy78h1xUEM7WQe0a72hwQMkX8kP6B
+ x8BuxfoUNEXp+FZuY6Wm8VjdiMjoRnlMHjIlz9AL1b9Pe0kZSTAV6aep8U46rE1tCUZL0J8JXLp
+ 7zzDJjfpHJOPKYj8mZNCQAOq37uLLGraWK2EV2CA1A==
+X-Received: by 2002:a17:90b:3891:b0:3b3:b632:7f2b with SMTP id
+ 98e67ed59e1d1-3b86f526485mr2798433a91.51.1796824989726; 
+ Wed, 09 Dec 2026 06:03:09 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b884ccde03sm2267741a91.15.2026.12.09.06.03.07
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 06:03:09 -0800 (PST)
+Subject: [PATCH iwl-net] ice: fix 200G ethtool speed to AQ link speed mapping
+From: Alex Guo <alexguo1023@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 14:03:02 +0000
+Message-ID: <179682498295.1750510.6111917676203606469@gmail.com>
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -123,84 +145,68 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Magnus Karlsson <magnus.karlsson@intel.com> writes:
+ice_ksettings_find_adv_link_speed() walks ice_adv_lnk_speed_maps[],
+which contains a 200000 entry since 200G support was added, and
+translates each advertised speed with ice_speed_to_aq_link(). That
+function has no case for SPEED_200000, so 200G is translated to
+ICE_AQ_LINK_SPEED_UNKNOWN instead of ICE_AQ_LINK_SPEED_200GB.
 
-> Add UDP Segmentation Offload (USO) to the AF_XDP Tx metadata interface
-> and implement it for copy mode. An application submits one Ethernet
-> frame holding a single IP and UDP header followed by the aggregate UDP
-> payload, and the device emits a train of MTU-sized UDP datagrams.
->
-> The uAPI adds the XDP_TXMD_FLAGS_USO flag and splits the reserved u32 in
-> the request part of struct xsk_tx_metadata into two u16 fields:
-> segment_size, the L4 payload bytes per output segment, and
-> network_offset, the L3 header offset. The fields are not specific to
-> UDP, so that a later TCP segmentation offload can reuse them with a flag
-> of its own. USO requires XDP_TXMD_FLAGS_CHECKSUM, with csum_start
-> pointing at the UDP header, csum_offset at its checksum field and the
-> checksum field seeded with the partial pseudoheader checksum of the
-> aggregate packet. It cannot be combined with XDP_TXMD_FLAGS_TIMESTAMP or
-> XDP_UMEM_TX_SW_CSUM. Launch time is supported and applies to the start
-> of the segmented packet.
->
-> The request is turned into a GSO skb of type SKB_GSO_UDP_L4. Before
-> transmission, the headers are validated. The link layer is not parsed:
-> the IP header starts at network_offset and its version selects
-> unfragmented IPv4 or IPv6 without extension headers, followed by UDP.
-> The IP and UDP lengths must describe the aggregate packet, every output
-> datagram must fit the MTU, and the number of segments is limited to
-> UDP_MAX_SEGMENTS. As skb drivers find L3 through the EtherType, the skb
-> path also requires the EtherType, after any VLAN tags, to lead to the
-> same IP header. A request that fits in one datagram is sent as an
-> ordinary checksum offload request.
->
-> network_offset is part of the uAPI because csum_start only locates L4,
-> while segmentation also needs the start of L3: the device rewrites the
-> IP header of every datagram and needs the L2 and L3 lengths, and on
-> the skb path it becomes the network header. With it, the kernel does
-> not need to understand the link layer, and the fields can be reused
-> later. Any future tunnel segmentation extension to the uAPI could then
-> treat network_offset as the outer L3 offset and csum_start as the
-> inner L4 offset, adding only the outer L4 and inner L3 offsets.
->
-> AF_XDP never segments these packets itself. A request that produces more
-> than one datagram is rejected unless the bound device advertises
-> NETIF_F_GSO_UDP_L4, and the GSO skb is passed to its driver unsegmented.
-> As with UDP_SEGMENT sockets, how the segmentation is carried out is up
-> to the driver. Stacked devices such as VLAN or bonding forward the
-> packet to a lower device that may segment it in software.
->
-> A new pool field, tx_uso_supported, records whether USO requests are
-> accepted on a pool. It is set only for Ethernet devices (ARPHRD_ETHER)
-> and a Tx metadata area large enough for a USO request, and is cleared
-> when XDP_UMEM_TX_SW_CSUM is used.
->
-> The metadata is copied once before it is used, as user space can change
-> it at any time. A USO request that fails validation is dropped: its
-> buffers are completed and counted in tx_invalid_descs. Errors in other
-> Tx metadata keep failing sendmsg() and leave the descriptor on the Tx
-> ring, so the existing behaviour for non-USO requests is unchanged. A USO
-> request that cannot be processed for lack of memory is also left on the
-> Tx ring, and sendmsg() fails with -EAGAIN, unless part of it was already
-> released to user space, either by an earlier call or while peeking
-> further descriptors. That part may already have been reused, so the
-> request is then dropped.
->
-> Zero-copy mode is not supported yet. As for any invalid Tx metadata,
-> zero-copy drivers ignore the metadata of a USO request and send the
-> frame unsegmented.
->
-> The header validator works on a raw header copy instead of an skb, so
-> that the zero-copy path in a later patch can reuse it. It lives in
-> the new files net/xdp/xsk_tx_uso.c and include/net/xsk_tx_uso.h.
->
-> Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-> Signed-off-by: Magnus Karlsson <magnus.karlsson@intel.com>
+When a user advertises a 200000base* link mode with "ethtool -s",
+ice_set_link_ksettings() then finds no matching 200G PHY type and
+fails with "The selected speed is not supported by the current media",
+and the bogus UNKNOWN bit is stored in req_speeds.
 
-Reviewed-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+Add the missing SPEED_200000 case. This completes the 200G mapping in
+the same way as commit 2a6d8f2de222 ("ice: fix 200G PHY types to link
+speed mapping") did for the PHY type to link speed direction.
+
+Fixes: 24407a01e57c ("ice: Add 200G speed/phy type use")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
+
+Evidence that the bug can trigger:
+- ethtool SLINKSETTINGS -> ice_set_link_ksettings()
+  (drivers/net/ethernet/intel/ice/ice_ethtool.c:2600)
+  -> ice_ksettings_find_adv_link_speed() (ice_ethtool.c:2487-2498)
+  -> ice_speed_to_aq_link() (ice_ethtool.c:2436-2479), no SPEED_200000 case.
+- ice_adv_lnk_speed_maps[] has ETHTOOL_FORCED_SPEED_MAP(ice_adv_lnk_speed,
+  200000) (ice_ethtool.c:421), so advertising any 200000base* mode hits the
+  default branch and ORs ICE_AQ_LINK_SPEED_UNKNOWN (BIT(15)) into
+  adv_link_speed; ice_set_phy_type_from_speed() then finds no 200G PHY type
+  and the request fails with -EOPNOTSUPP (ice_ethtool.c:2741-2745).
+- ICE_AQ_LINK_SPEED_200GB exists (ice_adminq_cmd.h:1269) and is handled by
+  the reverse translations (ice_ethtool.c, ice_main.c, ice_common.c).
+
+Similar fixes:
+- 2a6d8f2de222 ("ice: fix 200G PHY types to link speed mapping"): same
+  omission from 24407a01e57c in the other translation direction.
+
+ drivers/net/ethernet/intel/ice/ice_ethtool.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+index dffa213734f1..869477d27b31 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
++++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+@@ -2471,6 +2471,9 @@ static u16 ice_speed_to_aq_link(int speed)
+ 	case SPEED_100000:
+ 		aq_speed = ICE_AQ_LINK_SPEED_100GB;
+ 		break;
++	case SPEED_200000:
++		aq_speed = ICE_AQ_LINK_SPEED_200GB;
++		break;
+ 	default:
+ 		aq_speed = ICE_AQ_LINK_SPEED_UNKNOWN;
+ 		break;
+-- 
+2.43.0
+
