@@ -2,153 +2,172 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8F7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7980E606A32D
 	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 16:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=X2b0nyGl;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oreGwCOd
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=vxYEpWPY;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3DA5881110;
+	by smtp1.osuosl.org (Postfix) with ESMTP id 54A2081134;
 	Wed,  9 Dec 2026 16:21:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vVJhiRf1uQwz; Wed,  9 Dec 2026 16:21:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 94F618113E
+ id z8s-fnMgNtZg; Wed,  9 Dec 2026 16:21:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A50918112A
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796833305;
-	b=MO2gefxjZLZKf8694YW4NewmmNmXfyeCZGIiFAxIhWLvHNveKJhO1j+5umbSZTDkdO4r
-	 ORMVkw/Ml43PFMZtiQ8oO61iaWV+OG77wh8+R86Pk5XkaW9SxJm4Lzpw7jn4yeK8EtzWQ
-	 G32lX1R81MTydgqPNV2uxLTO+iJVnZMfSuECCaHcfCcejwh09KZAEKRxnOCGc+TzF+2eY
-	 3RnExiV7+eYmhrf6pIl1hbCKio96AbWsSxXv2x3HEeHz/0n1wSPV0dVITahfKOfgjEa3U
-	 el2IU5GxbNcpu5BE8sLR4zHqQjXj4Umnlmw8Jko+ClZs0LH+6NnV8jC7F7RubI1GAuw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796833304;
+	b=cgVFm2rFvyf0fQjGPkVy7CJy9e60OaHBDGf/pCP+8CgITQ6lzX2H6LOmBdukkf2w5S2F
+	 +e+fvjcvNk1Chx/iccQ1cp8BcnQcxKjSaG0rMqLxK5qU4X4jj9JYau7CLQqYrtzA2hKIH
+	 41xDOySNmry2ZmVxJ+nuhguNkjUPOeBzUT9ZlecVdZW8WVq81C/cbwQoiaUD/9CtBjDw4
+	 yfW+mAe3V5HuJJ4Smr2lDhmYpBf4baqw2cAu809YPa1J4XR4SOmtdp41uENthF/yJnsyO
+	 iU3kYjF84TnMUf8YlUyRuBcOW+Dp055fHEE90UgODISv9Zqtof5yvcINnZuwkZfVNuQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796833305;
+	c=relaxed/relaxed; t=1796833304;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
-	b=ZA8tOZRPdrE1XWopJb4Y/VRi2wZ/W9shYumx+/GwyUOogW/4AUzoB+M8Y9+WcaQ02p7J
-	 7kyatVJJdtoSqJ0nC876ZS2S3JXPjVhaAr4kZshZoCekyojmqh4zlTk3r7Kw1yo/RMzJb
-	 4U0eUjniLNLmFMwBRTvK/IR5Khf+xO8/91RA8WXSdrdXJjotDJoDmpDAr23Bhgxn2KO8r
-	 Vm0nxi13Nsi5LU0wIZgS9IJdMtGqxtMhk6DcbbVbf1BT9S55GTI+nDZaaXsaxHkSo+I/L
-	 8D9ytBgi8aWVP2dwkvTghFRjEcHXIElTKdtycuWHPX+NmXw00+v1ateIc3YtZcwd1+w==
+	 DKIM-Signature:Received:Received:Received:Received:Received:Received:
+	 Received:Message-ID:Subject:From:To:Cc:Date:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2mCq0lXnKiOjSVm8=;
+	b=ZTS6Xt89w20wf2JPoYt4elWYNXjkKqfwMKf3npUbi7WOyRY/HNDPEM3VAe22uEv6Lf3o
+	 PY6U55d557AUb0nYHsSlg5wYIKoC1tvSU43kqWdmjuHbDWfQQmodjujTReTkQVuHAv//o
+	 qXWgVyup/IpMox6OqSTLhPiX4dsN2aMUPrqTUJtX5GuFzYC1+FwK6kHTixUYXi3rj1nqp
+	 0G5bvZmZjU1UgF5mIh8vYlsR2PRz9xHYwlUDtFOD7nLbpcmbloFfHuzmloyvbZXzNpfRt
+	 lZjowxYcKTyYUJ6bjuH7hESB44PeVmlOleA4PphwkjbRsja/2ayY3ZCv6kuD9UaAZXQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oreGwCOd;
+	dmarc=pass header.from=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796833305;
-	bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	s=default; t=1796833304;
+	bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2mCq0lXnKiOjSVm8=;
+	h=Subject:From:To:Cc:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=X2b0nyGlQDCkp8EHkWoACDltt6NGOcpMM8uiqSXC16wf9Lu6mEdPp2wRY6dH0QxWd
-	 Dsvwh/kxMdqwnZh/NHYCgJH2WvSgNlZ4L3rH6gI3Jj+ZpLTQQ4ot+rfXfJXlY+95/5
-	 Ziss1vIJ7TDlYKlr4jF1rvTXokOpRmxmBo9e9msoMsviGLa2W9O1+lPA8DUzTA5TXb
-	 lCcTQqr1p6K6JZhWTYn4ranDqG1h+SmEluc3lQnSaZbA70USZM9nv6rTFBWTMGZHlk
-	 Qc63rmvQJdzkfOFw4euFGkU0yHVGyda6Cl+1L3h1+leYYn4zYms5S7yLiQuS5ydGcy
-	 yCLnD720EQ8CA==
+	b=vxYEpWPY9Lr510yJabTtiQNmMHBhKnYhmyNqE2zNG6ZUsDtkwziyU5oa/IVDq7yWA
+	 JyDCE/tINf76uyFFRn9sll7yjjmhMe8mqkikhPDhmjHgJOn0IHfTBtIAThLv02JVwx
+	 SfMMJcYs933WbgliAArRXolIwd5XtxUpHOjZIuK9T1oBS8phVztUruXIsLd7zXpLMX
+	 FULmayjTgkfV/Ebz66glo9m0/pMgy8BDrl6eWBijdjQyI//kT14eB7akcrX6S4+KyJ
+	 TeS0CjHxZkd4RK1Hiev2SEdX8d6/eiWa4jdvNB8v3cO+W0kRH1KcUPMlYygSNEl1xY
+	 a/rgrROWqi4Gw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 94F618113E;
-	Wed,  9 Dec 2026 16:21:45 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 811DA4DD
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 09:08:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A50918112A;
+	Wed,  9 Dec 2026 16:21:44 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 75BFB36A
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 08:53:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 7292180C38
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 09:08:15 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 67510807F5
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 08:53:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YLGOKHRwjT6S for <intel-wired-lan@lists.osuosl.org>;
- Wed,  9 Dec 2026 09:08:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AE91080BD1
+ id Ho-TmMl9AxSg for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  9 Dec 2026 08:53:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9698F807E0
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=148.163.156.1
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=148.163.156.1;
+ helo=mx0a-001b2d01.pphosted.com; envelope-from=shivangu@linux.ibm.com;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1334"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1334; helo=mail-dy1-x1334.google.com;
- envelope-from=reat.xyz@gmail.com; receiver=<UNKNOWN> 
+ dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=oreGwCOd
-Received: from mail-dy1-x1334.google.com (mail-dy1-x1334.google.com
- [IPv6:2607:f8b0:4864:20::1334])
- by smtp1.osuosl.org (Postfix) with ESMTPS id AE91080BD1
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 09:08:14 +0000 (UTC)
-Received: by mail-dy1-x1334.google.com with SMTP id
- 5a478bee46e88-385d8a00598so868500eec.1
- for <intel-wired-lan@lists.osuosl.org>; Wed, 09 Dec 2026 01:08:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796807293; x=1797412093; darn=lists.osuosl.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
- b=oreGwCOd4Y+iH+lbA1KcvpHsBZPUMigaCvIe0va7im3mNvDj97ylmiLSRjH/jY5Yhd
- Ns04xtJ1a9Rowi87aQIUEbkCsLxQwrNhqQGraBk6yIDde1Px57VCNikh5XULUPExEwHA
- EJcfyjPJzdyLERl1QrduCfXCPguBnJXvcgBVvWZyJ+w1xh17uQrFBgmn+WiVXeOt5r+2
- l9E7YsizBCGIyB3LMfmAa1Cue9nW48YR0L+xh4XqGN9iPzM7DvDp9/CgWgjwbIDO7Hn2
- AwqKZB3aYeWG2OGcBJU3oasbvHg8UcNb8IOIHlAc1qbp3iTHZlrNLgP0LB3S2hJx3PJq
- 0Q7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796807293; x=1797412093;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
- b=py4NXMdkkMKwwCd7SkI1+7dphRpleu9/6eFW5JcEvHqLjFBLY25K9hoxZfGaP/qjLk
- v0y8nnkeW9iy/Gu3zXQ/gD/mXA8F/N9MxWMQsbx6VylNrv8oH8RuQ/Gv26+WAk/7AhLT
- SYwhfscO8YlpeAHusmMR4uJLEaMHbA8+P3JBTZcHDTb7PkUaak/0xRSMv16yhS812jQm
- adllqh4RTg1qwPpwj2rtOpMStzwlUxPv5WvtpssV2w5diWdxvn96SlU7MyZPJKNkgd3Q
- BTyEJEez596pBj4FbI3haPOUr13RGroHGnjzHFOmhRUqtq543keBDuJ5zaRbTXoNqft+
- F3PA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFzZEia/U/D6ucvKZQOeGJVs5YBBWgxIJrQkhIDQA2szFh+ClwboGws2s4WblHmsHnS24cn9IJI3YbolE6oig0=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uEujDA17uS33pFDM0f4BL2ephcjZg/zilpAtzVxjLPxu4Ak31i5
- Lcw+Y83lvWDAz1nIUrS2qQXDPpvpmYMxctXhhINrnG6v/HUNAfWoM8vU
-X-Gm-Gg: AZFdTZdVEcFBV6n17wfF9FQv3CXrWCXzXmRbZor5q4N62RT6Tuc5wU/DelzrdFq4qAm
- XnMEJ7Pf8TqosD839rgL9SYEnG4aQWUquavvv6GpbTlz/MuKNeRNxg/3Ju+FiimZsPknGsbyT3K
- AVgIJszJ1XvC1jil7ycZcVFxtlMAHJ2XNgknC9NCyWH0eaLk4kzZqxuwXa6m1k7pTYv7FpaoVzf
- zPeZFJ69i5hA0SWBgUz0SnMuKN9wzzxZOrLBFuube50McJbJY3+5bnKezWLaCUt1tMhPRXHXFaT
- A58YX7sEGl3S9d6arHlJ/JYH4l/x8NVQTAmuC+RT85gzQAy7MXqElLxIVLH62KguISjrz2ftkSE
- +urci50t5ILAsOUQWJ2pKqbkePBtAP1Cr+7QZyWgogu46jSbet8NHIDKxQSXbPpvY4rvPsIqTfR
- M6zyLGnVH7IPsHw05/qKiXmr+c/Sep7YoXtApym1UyuxJdf5g5hqEdQCqgIZr3258kqCoPWbWBr
- tINOIgCq/rtkllmJPpavptkxBMP3nJaEDMLRBXaAJYUwZVUlxa4HSyJpOBQYosagTDK4tJD3jpQ
- ZUfayEiltk4bJpL2+gZzG8qgRAEfqxCQ3INKnAtXtCHoDrvQnq9TvtMl2jBsUf3V9UkxS7OLGbp
- tjLNSM3dhY0AlUBpvYbu0vo8nDWyMH+WB3az/RlGwgA==
-X-Received: by 2002:a05:7300:ea90:b0:386:ad86:21a9 with SMTP id
- 5a478bee46e88-389bc32a593mr1914026eec.13.1796807293185; 
- Wed, 09 Dec 2026 01:08:13 -0800 (PST)
-Received: from localhost.localdomain (67.230.180.120.16clouds.com.
- [67.230.180.120]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389bef6af15sm6357507eec.11.2026.12.09.01.08.10
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 09 Dec 2026 01:08:12 -0800 (PST)
-From: Reat <reat.xyz@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Wei Liu <liuwei_sj@live.com>
-Subject: [PATCH iwl-net] i40e: hold RTNL lock and detach netdev in
- i40e_shutdown()
-Date: Wed,  9 Dec 2026 17:08:03 +0800
-Message-ID: <20261209090803.13115-1-reat.xyz@gmail.com>
-X-Mailer: git-send-email 2.54.0
+ dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com
+ header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com
+ [148.163.156.1])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 9698F807E0
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 08:53:17 +0000 (UTC)
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B980Ass3192444; Wed, 9 Dec 2026 08:53:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=pp1; bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2
+ mCq0lXnKiOjSVm8=; b=kNxQQu4dsawbSE3DlyNzlEivwm2ygzjwT4q6a1u/oOKP
+ 0iU2ji3plwd6/bkkWO9rjZmpJmEXsK4Hp3WFOexhlI909JVAOA0QSkC/g+lNDaxj
+ 76j1baZxa8FZkpqUQA9nMLaQ0Oh7pRQolvijo5bOU4dgmMUGIWfFjSjZUuzgW2Sy
+ w0vJRUhO7r2hfFYKQfzxX2DiK4nBlisOfyThdJQ3huRE0EyjyJEt5Z7U0Jx30llj
+ HYfImlkYcCW7EPS07KcO56cg7GuITmJ03Qt1qK6lqHHxVIuyAwdtFH7Er+9dox5/
+ RoySonMnsfPUjY84WRtKXeKBxdfPRk0IJAAm2rSk9g==
+Received: from ppma12.dal12v.mail.ibm.com
+ (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab42pvs-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Wed, 09 Dec 2026 08:53:16 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B97YgGY1084958; Wed, 9 Dec 2026 08:53:15 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+ by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjm5t3-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 09 Dec 2026 08:53:15 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
+ [10.241.53.100])
+ by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6B98rDjR31720150
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 9 Dec 2026 08:53:14 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id A0D6458061;
+ Wed,  9 Dec 2026 08:53:13 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 7559658058;
+ Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
+Received: from shivang.upadyay (unknown [9.123.11.24])
+ by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
+Message-ID: <6dadf5573f837c6c8fd5d90d65c0dc68c5989a0d.camel@linux.ibm.com>
+Subject: [BUG] i40e: i40e_remove() hangs forever after EEH permanent failure
+From: Shivang Upadhyay <shivangu@linux.ibm.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, Sourabh Jain <sourabhjain@linux.ibm.com>,
+ "Oliver O'Halloran" <oohall@gmail.com>,
+ Narayana Murty N <nnmlinux@linux.ibm.com>, Tasmiya <tasmiya@linux.ibm.com>
+Date: Wed, 09 Dec 2026 14:23:09 +0530
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX2YEuEfT41NKT
+ BEbrfipgEESqSPEQXcj2tNY64rELIhVvTexPfkX+2JTXUJwi1xzv7wE3/EBNOYLJx+WpgMn8n9c
+ QlMzpF6kt0vBDHMIjwd2nRpQizzdwuOGhPIwKB9lrsszc7sBnbmRLFJp76ldcwnhAed9uCXJOkZ
+ s9QupA2rkzHzELHOX+cdTMwdF8f8SyKtKQbwMF3CwcJZHC4Akdk9c+YDa+gZKnT/R/sTgt+NU4/
+ Iz/4GiUwC0m//KNobPCMRcC6Yu27yGNT1Y0VJC9H5/o78B9RzM44IFzAb7YWx9SRkjeZoulde3T
+ lenthOuXOfRXGcSqkftyDb84j2QPwqN5+3mWX/qevGfFXmPt5b/iZuduIeesR0wp0kAWAoDwMVf
+ zOwX91fiEh/9UUqvMoid3oMvSBx4Yv1Bd9w5c8ROgI9CjxuWGhm04ueyG221TbzV57cMsBcpa5y
+ 34jo3mq42qOHbIDrb8w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX9Z7lX+7eDOBq
+ CnkTRoWd5zGWANPzkz0+nMpJok4rR/W5pnSz5ThLfsxTCUnLmpnxmsWLKhIoE+kffFbmrm+onWt
+ WvK1Ev7ts8NvcI+2DvQaaOK2RQ8+e9A=
+X-Proofpoint-GUID: UB2YC9iMWG3hbdTgiAgdHZME5eIRbX6U
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1916fc cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=lfrbxbBNlMuemeIUDmMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: YE2LiF8PBSzsN9LgAJfsx2vGdDH-txyM
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090030
 X-Mailman-Approved-At: Wed, 09 Dec 2026 16:21:40 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -160,115 +179,103 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wei Liu <liuwei_sj@live.com>
+Reported-by: Tasmiya <tasmiya@linux.ibm.com>
 
-Commit dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
-removed rtnl_lock() around i40e_prep_for_reset() in i40e_shutdown().
-Although commit 5cba17b14182 ("i40e: hold the rtnl lock on clearing
-interrupt scheme") later added rtnl_lock() around
-i40e_clear_interrupt_scheme(), i40e_prep_for_reset() remained unprotected.
+On powerpc (pseries), when an i40e adapter exceeds
+eeh_max_freezes, EEH never finishes removing the device. eehd hangs in
+i40e_remove() while holding pci_rescan_remove_lock.
 
-During a forced reboot (e.g. "reboot -f"), userspace daemons such as
-netplugd or concurrent "ip link set down" commands can still invoke
-ndo_stop (i40e_close()) while i40e_shutdown() calls i40e_prep_for_reset()
--> i40e_pf_quiesce_all_vsi() -> i40e_quiesce_vsi() -> i40e_close().
+Kernel: 7.4.0-rc5+  Arch: ppc64le   Driver: i40e
 
-Because i40e_vsi_close() only guards i40e_down() with
-test_and_set_bit(__I40E_VSI_DOWN, vsi->state) and then unconditionally
-proceeds to i40e_vsi_free_rx_resources(), both threads can concurrently
-clean and free the same rx_ring->rx_bi:
+Reproduce:
+  for i in $(seq 6); do
+      # 0041:01:00.0 being the bdf of card
+      echo 0041:01:00.0 > /sys/kernel/debug/powerpc/eeh_dev_break
+      sleep 5
+  done
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000020
-  RIP: 0010:i40e_clean_rx_ring+0x6e/0x160 [i40e]
-  Call Trace:
-   i40e_free_rx_resources+0x12/0x80 [i40e]
-   i40e_vsi_free_rx_resources+0x35/0x60 [i40e]
-   i40e_vsi_close+0x4f/0x90 [i40e]
-   i40e_close+0x15/0x20 [i40e]
-   __dev_close_many+0xa2/0x120
-   dev_change_flags+0x26/0x70
+Events 1-5 recover normally. On event 6 EEH logs
+"permanently disabled" and tries to remove the device. eehd then
+sleeps forever:
 
-Or in the reverse race order, the reboot thread itself hits a double DMA
-unmap warning in iommu_dma_unmap_page() followed by a NULL pointer
-dereference in __page_frag_cache_drain() from i40e_clean_rx_ring(),
-leaving the system hung during shutdown:
+  # cat /proc/114/stack
+  i40e_remove+0xc8/0x790 [i40e]
+  pci_device_remove+0x6c/0x100
+  device_release_driver_internal+0x290/0x330
+  pci_stop_and_remove_bus_device+0x88/0xa0
+  pci_hp_remove_devices+0xa4/0x170
+  eeh_handle_normal_event
+  kthread+0x194/0x1b0
 
-  RIP: 0010:__page_frag_cache_drain+0x5/0x50
-  Call Trace:
-   i40e_clean_rx_ring+0xc8/0x160 [i40e]
-   i40e_down+0x1be/0x1f0 [i40e]
-   i40e_vsi_close+0x88/0x90 [i40e]
-   i40e_close+0x15/0x20 [i40e]
-   i40e_quiesce_vsi+0x34/0x50 [i40e]
-   i40e_pf_quiesce_all_vsi+0x39/0x60 [i40e]
-   i40e_prep_for_reset+0x57/0x150 [i40e]
-   i40e_shutdown+0x9c/0x180 [i40e]
+bpftrace shows pci_hp_remove_devices() entered and never returning,
+and pci_unlock_rescan_remove() never reached.
 
-Fix this by acquiring rtnl_lock() before detaching and closing all
-associated netdevs and calling i40e_prep_for_reset(), holding it through
-i40e_clear_interrupt_scheme(). Calling netif_device_detach() and
-dev_close() under rtnl_lock() also ensures IFF_UP is cleared and
-netif_device_present() is false so subsequent userspace up/down requests
-cannot re-enter i40e_open()/i40e_close() after rtnl_unlock().
+Cause:
+Each normal EEH recovery calls the driver twice:
 
-Fixes: dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
-Signed-off-by: Wei Liu <liuwei_sj@live.com>
----
- drivers/net/ethernet/intel/i40e/i40e_main.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+  ->error_detected(frozen)   i40e_io_suspend() sets
+                             __I40E_RESET_RECOVERY_PENDING
+  ... slot reset ...
+  ->resume()                 i40e_io_resume() rebuilds and clears
+                             __I40E_RESET_RECOVERY_PENDING
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index abbc71e..56aa069 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -16581,6 +16581,8 @@ static void i40e_shutdown(struct pci_dev *pdev)
- {
- 	struct i40e_pf *pf = pci_get_drvdata(pdev);
- 	struct i40e_hw *hw = &pf->hw;
-+	struct i40e_vsi *vsi;
-+	int v;
- 
- 	set_bit(__I40E_SUSPENDED, pf->state);
- 	set_bit(__I40E_DOWN, pf->state);
-@@ -16599,6 +16601,18 @@ static void i40e_shutdown(struct pci_dev *pdev)
- 	    pf->wol_en)
- 		i40e_enable_mc_magic_wake(pf);
- 
-+	/* Hold RTNL lock across netdev detach/close, reset preparation, and
-+	 * interrupt scheme teardown to prevent racing with concurrent
-+	 * ndo_stop/ndo_open calls (e.g. during reboot -f).
-+	 */
-+	rtnl_lock();
-+	i40e_pf_for_each_vsi(pf, v, vsi) {
-+		if (vsi->netdev) {
-+			netif_device_detach(vsi->netdev);
-+			dev_close(vsi->netdev);
-+		}
-+	}
-+
- 	i40e_prep_for_reset(pf);
- 
- 	wr32(hw, I40E_PFPM_APM,
-@@ -16611,11 +16625,6 @@ static void i40e_shutdown(struct pci_dev *pdev)
- 	    !test_bit(I40E_FLAG_MSIX_ENA, pf->flags))
- 		free_irq(pf->pdev->irq, pf);
- 
--	/* Since we're going to destroy queues during the
--	 * i40e_clear_interrupt_scheme() we should hold the RTNL lock for this
--	 * whole section
--	 */
--	rtnl_lock();
- 	i40e_clear_interrupt_scheme(pf);
- 	rtnl_unlock();
- 
--- 
-2.54.0 (Apple Git-157)
+So after each successful recovery the bit is clear again. That is why
+events 1-5 are fine.
 
+The eeh_max_freezes check runs before the "frozen" callback
+(eeh_handle_normal_event(), freeze_count > eeh_max_freezes). On the 6th
+error EEH skips the normal sequence and goes straight to
+->error_detected(pci_channel_io_perm_failure), then removes the device.
+There is no slot reset and no ->resume().
+
+i40e_pci_error_detected() ignores its "error" argument. It treats the
+permanent-failure call like a normal "frozen" one. Because the previous
+recovery finished cleanly (__I40E_SUSPENDED is clear), it runs
+i40e_io_suspend() -> i40e_prep_for_reset() and sets
+__I40E_RESET_RECOVERY_PENDING. Nothing ever clears it, because the
+->resume() that would do so is never called.
+
+i40e_remove() then waits for that bit:
+
+  while (test_and_set_bit(__I40E_RESET_RECOVERY_PENDING, pf->state))
+          usleep_range(1000, 2000);
+
+and spins forever. eehd holds pci_rescan_remove_lock throughout, so
+all PCI rescan/remove is blocked.
+
+Suggested Fix:=20
+Return early for permanent failure in i40e_pci_error_detected():
+
+  +	if (error =3D=3D pci_channel_io_perm_failure)
+  +		return PCI_ERS_RESULT_DISCONNECT;
+
+Result with this change:
+The device is removed correctly and no task stays stuck. However,
+removal takes about 40 seconds. During that time the console is
+flooded with errors from i40e_remove() accessing the failed device, for
+each of the four functions, e.g.:
+
+  i40e 0041:01:00.0: ARQ: Unknown event 0x0000 ignored
+  i40e 0041:01:00.3: VSI seid 403 Tx ring 383 disable timeout
+  i40e 0041:01:00.3: Error LIBIE_AQ_RC_OK, forcing overflow promiscuous
+on PF
+  i40e 0041:01:00.3: ignoring delete macvlan error on PF, err -EIO,
+aq_err LIBIE_AQ_RC_OK
+  i40e 0041:01:00.3: set unicast promisc failed, err -EIO, aq_err
+LIBIE_AQ_RC_OK
+  i40e 0041:01:00.3: set multicast promisc failed, err -EIO, aq_err
+LIBIE_AQ_RC_OK
+  i40e 0041:01:00.3: Setting promiscuous on failed on PF, err -EIO
+aq_err LIBIE_AQ_RC_OK
+
+I can send this as a patch if acceptable.
+
+Regards.
+~Shivang
