@@ -2,144 +2,122 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23D2606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 14:07:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBDF606A335
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 14:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=di8uLaaq;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=njaPDGnp
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=rbGmARHQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaDwyxtV
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id CCAD080742;
-	Wed,  9 Dec 2026 14:07:21 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7D9C080AA2;
+	Wed,  9 Dec 2026 14:07:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y7nS-99dOV36; Wed,  9 Dec 2026 14:07:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 32FD480790
+ id i_BdSGJ-hzZa; Wed,  9 Dec 2026 14:07:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 036A280C35
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796825241;
-	b=BmwJP2QcX3yXI8EGPxcvGNxBuVSVNw56CAICXIcLpFgjoWGEiDl1Lqd0nlqm05oULR8x
-	 O4AC9DwyW1THnfbmigOKBJonsB1/WGKC1Zjk8UkhBvvtrmgpvDdXws7WRWhspREo1qH/B
-	 ph9ODpPg82fmkSY4UjadjRZrwOpnWpIzGYlCuLKax0AoM1HbvD1w9oPcP7FcY7Xn9cWbi
-	 5qWsvT4dazu5/G5PwmBRiHqNQh918ZtH3c0dTMYbDxNkZbJuUBLtL8thVW61hGIxG7VWw
-	 HHrj0Dy0bOo7M6FAlvXtIaO4ln/jJUakGI/RwuVGkVIba6GuVX9TxKc83TV6ksGAR8w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796825246;
+	b=fNyOyLY1IvsTRD1cE9PG3QsVukKP0fT0HrrK7CfZ8OKvslM0/7zKVn1KAO44eA1KcZ34
+	 R7b6MCAy1yhsOfMo3NZpnWhq2DR5T7g5tfgPk0EdY+KyPyp5MOnplnM5VcIQ21wmV08K3
+	 NfyTfbzTcMT8PJ02DXmZebS2OzJ/15MtFCarm/tbWCciQ9UJ1hwfgcYL0qkUaPL/6gdNo
+	 mRspiDaBKrvq8/4NiTytZi5CTCXBdBREWPjdafLaRD4AGPEG0VTI7xbp8CYHXyb//PlF9
+	 su37ff87qlaCYpPkWNX5OC6L5Zy88PsbFclrJ0CUEHDK89DB7DeyjFVv4heNhhvGdbA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796825241;
+	c=relaxed/relaxed; t=1796825246;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=KvQiR3QTPDCUS2kc4UQBTlk4H0HSp4H6a4aa6kD2rLk=;
-	b=iAMvBOAybe9Mua3QHPbFmBHPozBuOYbTYs9s+i2EXrXCPc/SOUIJ1Db5qnOa1nTki3yE
-	 0lhQVOXQevJgK++sKtdMXQQO7bGaL/PG6QRH46FDKptkT8h2EJAt2BMFQmOLcj5frrIUV
-	 nPhveBKgiXKJT1BQLgr/1VLLIRF5cwwAYoDbhb0G1onkkpmbDehXbwem+nuXe6Wju27tK
-	 sa5vJtxyx1muzJVuBOXuCfDNql7wji2mhzOMPzqRDKcxF8kEY38bPfqQXpqUNzC+uq/Tf
-	 /eXf9J8hbJzpt3/ssSw+bxJuQUttCZ2bP5AUvtKyhIl5BpkIhj3komWbL/kfLnXiVHA==
+	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=DJR9BN+EsbG0zikIphPqFxrP4PFyV/WKAovi+lE89fv7CiYOux0KZVQ6fKCwXxRjgLZR
+	 XKbrOHWwuTkj2FzETLCZz7rsiocZnIFKyVW4vQVdeiarzJUf/JILETtKPbIwyLrpzKqhJ
+	 eTyQtQQVpPbrN8c36DtzGyp5F+znrrggjz3jHGii5fp19H2D9cvxSC+y8BLaKHZiP5bff
+	 u0b1X1GYaTchl8bJ86J/2yaXxLsQPVCruJM+QIjEcyfu9ZTXFSegGndsqFPzq73DNsS7o
+	 7nNiuAEc3c/ziD+mZRpHNPygVqwLjHr3ObnzAhYmq9jkVOHMsbl0Dh0s4EnmKM4PJtQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaDwyxtV;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796825241;
-	bh=KvQiR3QTPDCUS2kc4UQBTlk4H0HSp4H6a4aa6kD2rLk=;
-	h=Subject:From:To:Cc:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=di8uLaaqB37EBaSbb0vhLG6+klvnHGSD2TVnHmN3jOLFwm+HEjuc5y+FaHzKvTUJh
-	 DVc7xTtGnPOvQsoEbXeXCZNJ4LumEx49qz5FCiKKL7nnVnpAkXZRIuwVD5lAoGGrMo
-	 gNYCV+shfNAggnsxwv813hUesDZ6fOEqYerdkfkZ+GdaIxgewV3r5ZaiNfUaJPAu1I
-	 Odo3t1+esYoURqBlhEveC3aIJiNCuexgAU5O/grPCEq/6PpCvn+1Cf/1kszHc/5bSg
-	 xmaoFMh6h0It/c1i4/QpVPIYj+Qb1SdpSYcIKNUUFR6OB9u2DVpD5ns6OMqNK8cdzt
-	 jicyl6SjwhzKw==
+	s=default; t=1796825246;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=rbGmARHQqlptb8hCP4+87wC5HVKeUFDfe3vlrbhW94BEz0zKzyczFnKaowy0Egkn9
+	 rBNnjDzqdUw5Rm0oq08yD/mN0oiJ2HLDFKbjKEm+84tyiN9TNzG9J7iDPdfYqLa+fC
+	 sxPbMiQE/EVDghu0o9pPipSuXj1ucG2DL27PJ+v+fS0Xj7G+uAMKXPCbgEMkXYq36x
+	 1iPlrcuUlkSLXksETbW2ykfDYocXAaON+ksaX35YYq50sB1W7p8fvYnNlhxpJjipVy
+	 hbheYz9lMWOT6UrHhg70HUWIGl/U93bdjV2d4VjcUb1qgkYtl6z8DyvkAai235rPZo
+	 y0LKOcvOR6F9g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 32FD480790;
-	Wed,  9 Dec 2026 14:07:21 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id CE1552BD
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 14:07:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 036A280C35;
+	Wed,  9 Dec 2026 14:07:26 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7B3122BD
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 14:07:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id CBC63605E7
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 14:07:19 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 5E60C80C6F
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 14:07:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jpHHRLhC4sAG for <intel-wired-lan@lists.osuosl.org>;
- Wed,  9 Dec 2026 14:07:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 22B0A605DF
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::629"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ghhDagb1CW03 for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  9 Dec 2026 14:07:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AC07480C35
+Authentication-Results: smtp1.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::629; helo=mail-pl1-x629.google.com;
- envelope-from=alexguo1023@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=njaPDGnp
-Received: from mail-pl1-x629.google.com (mail-pl1-x629.google.com
- [IPv6:2607:f8b0:4864:20::629])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 22B0A605DF
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 14:07:18 +0000 (UTC)
-Received: by mail-pl1-x629.google.com with SMTP id
- d9443c01a7336-2f052ae3c86so5068995ad.1
- for <intel-wired-lan@lists.osuosl.org>; Wed, 09 Dec 2026 06:07:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796825238; x=1797430038; darn=lists.osuosl.org;
- h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=KvQiR3QTPDCUS2kc4UQBTlk4H0HSp4H6a4aa6kD2rLk=;
- b=njaPDGnpxUglrEeA5GpucJHC6nrDCATbYgNVj01winphqtMMLzHwuoGgLGmkU1GvVr
- voNJx8gaJIRvy35h68YRa1dXfsJTVOxFKU0LNUQymOGl/52IPyoIFClgtlNAEh3ixjnJ
- R5KeBBWXGUdQ6Ght+N+ElR/blvxGJ+rSDPMnRlW7O67HPq7DMZ70SORUUvSCdph/WxA0
- twE1cvi1POKSAikTa8nIHECcwehGZnUKNORbGTrAF5YMS+J4z0Wf/tcOcKW97Gfn8lGM
- Cpoc44xIBb2vEtDhftTDfWgZuKE5THAvIm30tw7+X8Rdt71rnJ4HHgCYwDOmb9QKaRcg
- UTgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796825238; x=1797430038;
- h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=KvQiR3QTPDCUS2kc4UQBTlk4H0HSp4H6a4aa6kD2rLk=;
- b=ycV3vDxaZqpA+htj2ND1e9AYKTKESIu3DdqAWzPowpXjkUXnDgs9OZ3uO8GiZXhNRo
- pBl0jdEOWE+KwdgsoIzhiWczduKYrSm2EKE8l9QS2V0CQewvGtw0dvO7/+SA74ci8DHi
- prgFGWOsz4uxUo9oX2YaJ7cMwM0ypOttOlVb+yG5CnmpVez8Fo8Pm3IS12c8X1Y6Pltp
- k/133CfGp4lzfo7riZjg+p41jbzvtkszQsQp4yejD6Lhz2tRzWYQx5KXErGJfvL4owsF
- Kb0mjqKn7xxw+++pp8njPaWnVnKU1Dn5r6DwULPjl4ukjJSXidPF9iWO/+ugl5kgDIUt
- ezhw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGtfgtbz0TspN7XX49Hc7ypH0dFPBXOeDNhqPJdYll6nT1YRZRG6vy3EtfFgtP20KaWM6KlLZuEqdQ7VH4GCzQ=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uGXLVz/n9gZ2ngcv798KS0LAmGocSEnFFKbJ7QFEF4sn7I4qdqY
- u+GLDy8RoK4hPPX4lSLyzAeIFIGahNiZiJCPpHSMgrCTg8Vnin301DrP
-X-Gm-Gg: AZFdTZf+tFLZlU9saxsiQNCE+9qPsuhsrEtP6gMWk3WUY5Nd0PfOjOtHMDfuvXier2X
- APpiZKjR4T7HXC3KjbIFTv/Gnq4Y4FsHTcN11U7JbXuWLleaJvGyKq2ZP0XRb/O03Qx7jUJKPnO
- UYBgvZcZOF1tasfCXEkXk7tImFy2UbJhbOkgyVKd2AT1Sl9a0lGu9mF87jSCq8HzrqnNwFuF7Q0
- S4Ra/1FR3gzv2sxUynC7NyPnAk9X1Plb+3UG+JHC5rvKMW0Ow3BiHa9sP2Jq1IqXGs1pFIQCO09
- 8iaiiJciaekfwfMbv01dNVnjjqxXHc0wnLA0HmvbvLu3G7+iCas9kSxt4Co0iW/DF5Nfrpb8wCF
- +StAF8JUpIsZohuLaqj7+M9nyINQgoTeZEuiNtKIWt2zg0YJWuTXafuCQRhb4hDwSGlyFVElEb+
- WP0+YfCzi+447zLEQu2+hWq3bk6HpWK600qZ1jb7fGpVtg1MvItxiz8BNSHcYvNdlbpeV9g7U94
- KVj/bg8xenwqGpujd1U0DNqy7mbjYzxFNOjEnO5jMowdXyLADcGBknhyF+4V+7vwPZ/INB2YKXZ
- 8v0eOKJQvMxX86tDJISsfduOaZ9zsVTTxrGcRPUW
-X-Received: by 2002:a17:903:144b:b0:2e9:5ed2:c394 with SMTP id
- d9443c01a7336-2f42c596233mr26775405ad.44.1796825237700; 
- Wed, 09 Dec 2026 06:07:17 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3b5a44sm17240645ad.20.2026.12.09.06.07.14
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 06:07:16 -0800 (PST)
-Subject: [PATCH iwl-net] ixgbe: report active DA cables as direct attach in
- ethtool
-From: Alex Guo <alexguo1023@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=netdev-bot+sinfo@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=ZaDwyxtV
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id AC07480C35
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 14:07:24 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id BE18960DF3;
+ Wed,  9 Dec 2026 14:07:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D37521F00A04;
+ Wed,  9 Dec 2026 14:07:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796825242;
+ bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=ZaDwyxtVN0Evdaba7D1SKXddp4c4Sm+qlKPGr528WlbMEw1CB9EG2FJIwZFq73xpd
+ bT6ydJ+cHLMop8MLwZTj4YPo0SjonMn/KwLN9a9W2HQW5gGL6szITxgvu6xptv6464
+ gyD2imiXo387o/yMYlTJmyMrDaErFwtvMQ8ePoei5popiSGlVFE4JFn04qtxPD5J+f
+ 4qdfsuqmewikIeXNSKK6vo3Fep3EquQc2CMSl2o49F112rcAw4ocgo4YEJvpuchDhZ
+ Dgx8T+MG7UCMBhU2Swo/TJ+IfcW02igJLsYctb7BwLori7z8ELZkJNeY/dIBpF3yo0
+ O8q1d2clE9phw==
+From: netdev-bot+sinfo@kernel.org
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
  Przemek Kitszel <przemyslaw.kitszel@intel.com>,
  Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: Don Skidmore <donald.c.skidmore@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 14:07:11 +0000
-Message-ID: <179682523132.1752600.56310336593378823@gmail.com>
+ Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH iwl-net] ice: fix 200G ethtool speed to AQ link speed
+ mapping
+Date: Wed, 09 Dec 2026 14:07:21 +0000
+Message-ID: <179682524135.3307.16053977307174046577@kernel.org>
+In-Reply-To: <179682498295.1750510.6111917676203606469@gmail.com>
+References: <179682498295.1750510.6111917676203606469@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -150,70 +128,36 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-ixgbe_get_link_ksettings() translates hw->phy.sfp_type into an ethtool
-port type. The passive direct attach types (da_cu, da_cu_core0/1) are
-reported as PORT_DA, but ixgbe_sfp_type_da_act_lmt_core0/1 are not
-listed and reach the default branch, which reports PORT_OTHER.
+Hi!
 
-ixgbe_identify_sfp_module_generic() and
-ixgbe_identify_qsfp_module_generic() set these types whenever an active
-limiting direct attach cable is plugged in, so "ethtool <dev>" shows
-"Port: Other" instead of "Port: Direct Attach Copper" for such cables.
-The link itself works.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Add the two active DA types next to the passive ones, as the 10G-BX
-types were added to the same switch in commit 483dd5f36f89 ("ixgbe: Add
-10G-BX support").
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: ea0a04dfc1c6 ("ixgbe: add support for active DA cables")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Evidence that the bug can trigger:
-- ethtool ETHTOOL_MSG_LINKMODES_GET -> ixgbe_get_link_ksettings()
-  (drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c), phy.type switch
-  :323-335 (SFP+/QSFP+ types) -> inner sfp_type switch -> default branch
-  :378-385 sets PORT_OTHER.
-- hw->phy.sfp_type = ixgbe_sfp_type_da_act_lmt_core0/1 is set from the
-  module EEPROM for active limiting DA cables in
-  ixgbe_identify_sfp_module_generic() (ixgbe_phy.c:1625-1636) and
-  ixgbe_identify_qsfp_module_generic() (ixgbe_phy.c:1940-1947).
-- Effect is informational only: wrong port type in ethtool output; the
-  FIBRE supported/advertising bits were already set and are unchanged.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-Similar fixes:
-- 483dd5f36f89 ("ixgbe: Add 10G-BX support"): added the new 10g_bx sfp
-  types to this same switch.
-- 2a6d8f2de222 ("ice: fix 200G PHY types to link speed mapping"): same
-  shape, new enum members missing from a translation switch.
-- In the same driver, ixgbe_supported_sfp_modules_X550em() and the
-  82599 SFP init code already handle da_act_lmt_core0/1.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
- drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
-index c98c440ccb20..3454a27fdee1 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
-@@ -336,6 +336,8 @@ static int ixgbe_get_link_ksettings(struct net_device *netdev,
- 		case ixgbe_sfp_type_da_cu:
- 		case ixgbe_sfp_type_da_cu_core0:
- 		case ixgbe_sfp_type_da_cu_core1:
-+		case ixgbe_sfp_type_da_act_lmt_core0:
-+		case ixgbe_sfp_type_da_act_lmt_core1:
- 			ethtool_link_ksettings_add_link_mode(cmd, supported,
- 							     FIBRE);
- 			ethtool_link_ksettings_add_link_mode(cmd, advertising,
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
