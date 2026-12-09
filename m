@@ -1,122 +1,143 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07606606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 09:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5F6606A684
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 10:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=MVe5lXZK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQPAEZMI
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=4RuZw1FR;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NHTQgoI9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D7A56608A9;
-	Wed,  9 Dec 2026 09:00:16 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9C684810FF;
+	Wed,  9 Dec 2026 10:18:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kPV_AsDlsIE5; Wed,  9 Dec 2026 09:00:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 07D6E60879
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796806816;
-	b=cb1uRy+faASUBI92hAoACPdaph1u/5Mf1jkf61sA76/TG6i/B6XQ2gAp6Q73g8NsGgjH
-	 7N+4qQy69IJUjPqryEYOXemFONoWdZe6oV+Oy8gNim6eFuWYPArxTwDhQjFxm2/07bStu
-	 gNjDy7u9mKQeiJnFB7LY6xbkTxAraFUny92g/u6OIF9Q4VW4nS52l3tnXitKZUkfVdqKR
-	 +8/cm8HqjCk3d454q9xGExIgThcOtd+q6F6K6hKuL2AmB0oxb4HGaDLFfNJNMKiYQ4wwv
-	 DSTR3/7xlB/NXTJtdiGC+dvWj5e0QgpJuoxwQCpYTCqk5pc8GPfMbRDjhF9+K2LSyHA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YNLkns0hbecF; Wed,  9 Dec 2026 10:18:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CC61081E4B
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796811535;
+	b=ANcqMqXLIfELFfBxZf+TX1RZ0YygnDJ6m95l8J5CdrIac/fndsGOVuLmeZHZLDdMfnAG
+	 SRNCdFZyze2HeJHCQgNHuvqvVX0wp74aHz178rE8mB8GlUuRzESsP9fCRO8tjbvqkxwjv
+	 T4cq3zKGTO/tP6vc9id7v1JwHul+HGJAnFDEim4z778RfLOSr7LLmR2RosiUyscHj7+qv
+	 iNU9e5/ouYxIFr96fJW2i2OGz1g3+DQZzd7hfwV092AqZZu4tJFNR44FJMhLpGzwiNrBG
+	 Z2KXc/6Wk1RhJMGNXSM6Ssilr1PTJuAIUrw/wvzIXKFf42qmGqPwzOACjyRUGZQlofw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796806816;
+	c=relaxed/relaxed; t=1796811535;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=XwfXdB/rAVY3jJCTD7B378OEY1nl9w0bx8tNrGCcuc4=;
-	b=HCfSk1SvyUcbK8wgvunvfgVCp7iyAcoHkd5OdKwu72mH5qcfSR2vX8Hmh0oJEu9cZxGi
-	 RNwH9wfO3qYoXm1KvKlhreM22lO8ruhMWy1hRWSKUf8TSaP/dSKcj4VIWB5+A2phlWgKC
-	 ge0QfZPb5GFh5d/Njvw+8H2xxGETlV78q3ZKa2BwiLvSSEf3DZPvmJ3N6RnfXA+NYUBle
-	 A75sejD+d6zHXIdR+zFW21y8Y5lJtijhy5LJARC0oIkMYuIQA1nTK6RpKHdp2QrFvqJ8k
-	 PRCDNmhHlg2upXVD80pWiSqFd3MbN4yr/M1dFCNZYY+8Awn6Y70mKUMTWm1L6wOp8FA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQPAEZMI;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=aqYPXCoO1yJehrQhUaZEwL1sHSYQG7sw6I4wvuCYYo8=;
+	b=E0VEIBvtAA4O/hAMrviAAjiqvFAvYQEFcgQZZDdAUHIMTOl+qw7610q4yPFxvwqxKr3Y
+	 sMAto/eJ7Zm0oUatqjKpknQSSLB0ReblriqpBwRrVRwXUyvsKD/6GO2760fAaABapvDIB
+	 MK4brMexe2tytwNfkwHS3ty4pBZzyi5vNyXhGWcXD25tuApHiH9wdd+mi23bk6Q571Mec
+	 G/5axQVj7By5u6+JSh4+sbVRhynjywv1ASVzhyovNyCEP6uPJ0sEbujrr8gBKYWkhJasU
+	 QfPA6aKkv+B0SCY6TsVstDSsUveVYOMUOnr2ZK55fC7cjFnrtrg8Rflxx7LePRd59eQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NHTQgoI9;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796806816;
-	bh=XwfXdB/rAVY3jJCTD7B378OEY1nl9w0bx8tNrGCcuc4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc:List-Id:
+	s=default; t=1796811535;
+	bh=aqYPXCoO1yJehrQhUaZEwL1sHSYQG7sw6I4wvuCYYo8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=MVe5lXZKCghSc0OWUHEsAf0R5KyjL+nmityEcH2l7AuMiViPhqEKJx96GMsC6NI0S
-	 tQBPN90ALDfL9NQI5j/r5k46O1l0wkglha6/1dIz8oJG7/aIxMy+iZI407OTIAJ99u
-	 Ay7qRDr2q1+mh5QnABOktFosks7vJAWEDuRoOJKmb06VZ5kFGSSwzp15nxB7SRzl3p
-	 iHv5oDeZrOtvjb09g1Qvr9S0iHe1m54P3OrNfBx0F8DVhDNpWkvCal+7seTEwayKoC
-	 D9HsspcLdSKxjXF8g7l8IKutd94ZJHlZEkf4zNl4DXNeYf+cwWfBn61jkk4JBKtE66
-	 +KP6v/syeB8rw==
+	b=4RuZw1FRVqcsfwi8NBpU4/dUvWF1aIUlouj8HorsXxXULx9WtmI+D8zSxYpfJryie
+	 nHxCRjTVxhzDhxxK6tk7h2p4lnGBCIPhEi9PaoiJxEdfBe6kjn3l47dbwYIYsXmV+w
+	 /n1QBMxkVNTY9TQHF2SxLrTp46/tE/cPy1/SWL+g+jAkGbmU7dB33OhA+PFJDHS31o
+	 /h7tsZhCRlndMDMx1D4Yf10SZnCvVyFI9hrHSvKfgUysWt2JNN4KYyIHFHqCG3vlXM
+	 JeCiYxr4Nh1Ja7uIHdz6/dCQR7oQv+gBkYFjGDND48t8tk1XHTR3kGnAOK3Y7hach/
+	 f2vf/4OoKoExQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 07D6E60879;
-	Wed,  9 Dec 2026 09:00:16 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id EA9FEA14
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 09:00:14 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id CC61081E4B;
+	Wed,  9 Dec 2026 10:18:55 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 85A8D9E2
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 10:18:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id D129760883
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 09:00:14 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 773D081E4B
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 10:18:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id s0iXqohrwseD for <intel-wired-lan@lists.osuosl.org>;
- Wed,  9 Dec 2026 09:00:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EDDE660860
-Authentication-Results: smtp3.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=patchwork-bot+netdevbpf@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=QQPAEZMI
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id EDDE660860
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 09:00:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7110E62046;
- Wed,  9 Dec 2026 09:00:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2709D1F00A18;
- Wed,  9 Dec 2026 09:00:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796806810;
- bh=XwfXdB/rAVY3jJCTD7B378OEY1nl9w0bx8tNrGCcuc4=;
- h=Subject:From:Date:References:In-Reply-To:To:Cc;
- b=QQPAEZMIpo5ebS3cwIPxxs4DE5sFn/QDVllNZTdRMgtEE1henE51squ0cWXqYKVhp
- 7o9tAvouCZqDOrAWe3K8NX87HfERtR/8zi7VuZt1kVM1xjEnHlbjf/z7zIATw2eKlP
- 5lYkS+VFCZxwa0K6XvMcaP33oJkt7Yn7KqP/IjVyLvIIHhJUiGzwy2FUd3Kq0M355/
- 0xTIMOejzj8xo6E1EKnPvCzvJuCcqd3kTRMGPTBJ/6M1znpFLajFbUF2ZAATdTbydE
- DBZpGhPUDcSTafH49nbVaaRT4raNZYuSVb2L7hDvrLJj5GtFuJrCCul+8vyTx8yppO
- JXw/iy1jjpDeg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
- by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
- 1C8D83808236; Wed,  9 Dec 2026 09:00:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id CwnRlPGDmniU for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  9 Dec 2026 10:18:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 74ADB810FF
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=170.10.133.124
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.133.124;
+ helo=us-smtp-delivery-124.mimecast.com; envelope-from=poros@redhat.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=redhat.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256
+ header.s=mimecast20190719 header.b=NHTQgoI9
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 74ADB810FF
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 10:18:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796811533;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=aqYPXCoO1yJehrQhUaZEwL1sHSYQG7sw6I4wvuCYYo8=;
+ b=NHTQgoI9uQ2+Rg6W64hxW5+cx3W+rCG08FXtNYczpmPK6X+VChDDtZxA7sibYDgdmHBS13
+ aNqZi9Ts/evkxvJBXB7tanEI1ct6pohwZYPYEulsLhMWXXi8swchzakk6bvMqX8/Gqid9Q
+ VBEPlGTZko/hfczN3fbfvDdg9xPJ/zw=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-300-Tm9Nb2vWMGeKfUsjh72FzQ-1; Wed,
+ 9 Dec 2026 10:18:44 +0000
+X-MC-Unique: Tm9Nb2vWMGeKfUsjh72FzQ-1
+X-Mimecast-MFC-AGG-ID: Tm9Nb2vWMGeKfUsjh72FzQ_1796811522
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id A08D9180A22C; Wed,  9 Dec 2026 10:18:41 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp
+ (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+ by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 53C4336A3C; Wed,  9 Dec 2026 10:18:37 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>
+Cc: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+ Alexander Nowlin <alexander.nowlin@intel.com>,
+ intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org,
+ Ivan Vecera <ivecera@redhat.com>
+Subject: Re: [PATCH net v2 0/2] ice: DPLL init fixes for E810 timing boards
+Date: Wed,  9 Dec 2026 11:18:28 +0100
+Message-ID: <20261209101832.1108578-1-poros@redhat.com>
+In-Reply-To: <20261202211046.3007751-1-poros@redhat.com>
+References: <20261202211046.3007751-1-poros@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: rOYQU6nyTcY1QemfdNbpgRAgvvJjmDrDnlIh_PP2nlc_1796811522
+X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/3] ice, devlink: fixes needed for XLVF
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179680680864.1730333.9117882736445152358.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 09:00:08 +0000
-References: <20261202124956.18277-1-przemyslaw.kitszel@intel.com>
-In-Reply-To: <20261202124956.18277-1-przemyslaw.kitszel@intel.com>
-To: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: netdev@vger.kernel.org, pabeni@redhat.com, willemb@google.com,
- donald.hunter@gmail.com, jiri@resnulli.us, intel-wired-lan@lists.osuosl.org,
- anthony.l.nguyen@intel.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, horms@kernel.org, andrew+netdev@lunn.ch, poros@redhat.com
+content-type: text/plain; charset="US-ASCII"; x-default=true
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -127,42 +148,29 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+Hi Przemek, Tony,
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+this series is marked Awaiting Upstream in the netdev patchwork and so
+is v7 of "ice: fix DFLT Rx rule handling for promisc and switchdev"
+[1], so neither is in the netdev queue any more.
 
-On Wed,  2 Dec 2026 13:48:00 +0100 you wrote:
-> These are fixes for problems that are already there upstream, found
-> while working on the XLVF series for ice and iavf (more than 16 queue
-> pairs for a VF) [1]. XLVF builds on top of them, so I'm sending them
-> for net first.
-> 
-> Patch 1 fixes the queue count passed to the FW when ice moves VF queues
-> between ports of a bond: only the queues with a valid TEID are filled
-> in, but the command got the number of all of them. Reported by Sashiko
-> on XLVF v7.
-> 
-> [...]
+Arkadiusz reviewed v1 of this one and Alexander tested it on
+intel-wired-lan, and v2 only extends a kernel-doc comment. Ivan
+reviewed all four patches of [1].
 
-Here is the summary with links:
-  - [net,1/3] ice: move only the valid VF queues on LAG reclaim and reset rebuild
-    https://git.kernel.org/netdev/net-next/c/af03803be2c2
-  - [net,2/3] ice: lock VF config while changing its MSI-X vector count
-    (no matching commit)
-  - [net,3/3] devlink: make room for many nested instances in a dev message
-    https://git.kernel.org/netdev/net-next/c/ea4eddff6490
+Could one of you ack them so they can go to net directly? If you are
+fine with a series, please add a "pw-bot: under-review" line to the
+ack in its thread, I cannot move the series back myself.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Thanks,
+Petr
 
+[1] https://lore.kernel.org/all/20261202071642.2527605-1-poros@redhat.com/
 
