@@ -2,173 +2,130 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7980E606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 16:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1AE606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 16:29:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=vxYEpWPY;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=q4mpBaQS;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cfY/kba3
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 54A2081134;
-	Wed,  9 Dec 2026 16:21:46 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9B2B180C8A;
+	Wed,  9 Dec 2026 16:29:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id z8s-fnMgNtZg; Wed,  9 Dec 2026 16:21:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A50918112A
+ id vxJbStIb2msV; Wed,  9 Dec 2026 16:29:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C5CC580CA9
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796833304;
-	b=cgVFm2rFvyf0fQjGPkVy7CJy9e60OaHBDGf/pCP+8CgITQ6lzX2H6LOmBdukkf2w5S2F
-	 +e+fvjcvNk1Chx/iccQ1cp8BcnQcxKjSaG0rMqLxK5qU4X4jj9JYau7CLQqYrtzA2hKIH
-	 41xDOySNmry2ZmVxJ+nuhguNkjUPOeBzUT9ZlecVdZW8WVq81C/cbwQoiaUD/9CtBjDw4
-	 yfW+mAe3V5HuJJ4Smr2lDhmYpBf4baqw2cAu809YPa1J4XR4SOmtdp41uENthF/yJnsyO
-	 iU3kYjF84TnMUf8YlUyRuBcOW+Dp055fHEE90UgODISv9Zqtof5yvcINnZuwkZfVNuQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796833741;
+	b=qfOfMZMjebLf2U0zn4r0kwaUWtb6Nyqe1s9E5x6CXgQWjAvFHzPjnFCR8HIrAo4cr8mT
+	 Enx8VAK+y+eSVI1qdiK+RNOAYkzF1QQuXQyJ/22mNxayrzWCx4ga+tp8BWr+8faLM5hUR
+	 6graEaMJN2RxSQLZK6l6RzLY5IIgHcABlqw+dFBrIozM+HrFpvKCqCIDAQX/NWHnaAgw1
+	 aAtw9V7GurwoU7wsy6rXk/drlXV0NKO2QGPH2u86m+vJJD0MBuVhCBFEj/E6BDhuXUQKY
+	 1NvIrPFYra1rEPU2LF5kHFwX9uMOB8u/xzQ3nT/te4MDzTLiCT8C5sCQwfgQG0Quf9w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796833304;
+	c=relaxed/relaxed; t=1796833741;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Received:Received:Received:Received:Received:
-	 Received:Message-ID:Subject:From:To:Cc:Date:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2mCq0lXnKiOjSVm8=;
-	b=ZTS6Xt89w20wf2JPoYt4elWYNXjkKqfwMKf3npUbi7WOyRY/HNDPEM3VAe22uEv6Lf3o
-	 PY6U55d557AUb0nYHsSlg5wYIKoC1tvSU43kqWdmjuHbDWfQQmodjujTReTkQVuHAv//o
-	 qXWgVyup/IpMox6OqSTLhPiX4dsN2aMUPrqTUJtX5GuFzYC1+FwK6kHTixUYXi3rj1nqp
-	 0G5bvZmZjU1UgF5mIh8vYlsR2PRz9xHYwlUDtFOD7nLbpcmbloFfHuzmloyvbZXzNpfRt
-	 lZjowxYcKTyYUJ6bjuH7hESB44PeVmlOleA4PphwkjbRsja/2ayY3ZCv6kuD9UaAZXQ==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 X-Scanned-By:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:content-type:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=QOVGHBsq7HlQr8niLlxnfeVQgphSp3Se3NYUeHpRLs0=;
+	b=qdwxd5h3T9z9wwjRlAMbk0BMTT5Elmyz+bqXcgy29Q/7tc3tysKEWHnv7ZsxZZFp0MWW
+	 Wb6cA1MWkOKuh7lPmSmsdEs5/v0Ax0Izh8ws80kCz9IK0+QwoFNwkuDRjY/WS9j45oX+l
+	 sepfSHiyTCkHBVJ3+261qH02YX7W6dGNWS7fv5cBNz4+1EQZcSCnzSjXLGMPKDOVOzQXi
+	 355BuIJy1S39iWxCv6OEjJu5tr4EwyKkqO7YO13jN2QUexFse5WDF/DSk6+G8hYnCdKWH
+	 2HIjLRBXS0ZbPoU16EADBW8sNhVaqcoO3iixGzyckUGqrDkEIqvNorX4Se6E2t3GMSg==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796833304;
-	bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2mCq0lXnKiOjSVm8=;
-	h=Subject:From:To:Cc:Date:List-Id:List-Unsubscribe:List-Archive:
+	s=default; t=1796833741;
+	bh=QOVGHBsq7HlQr8niLlxnfeVQgphSp3Se3NYUeHpRLs0=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=vxYEpWPY9Lr510yJabTtiQNmMHBhKnYhmyNqE2zNG6ZUsDtkwziyU5oa/IVDq7yWA
-	 JyDCE/tINf76uyFFRn9sll7yjjmhMe8mqkikhPDhmjHgJOn0IHfTBtIAThLv02JVwx
-	 SfMMJcYs933WbgliAArRXolIwd5XtxUpHOjZIuK9T1oBS8phVztUruXIsLd7zXpLMX
-	 FULmayjTgkfV/Ebz66glo9m0/pMgy8BDrl6eWBijdjQyI//kT14eB7akcrX6S4+KyJ
-	 TeS0CjHxZkd4RK1Hiev2SEdX8d6/eiWa4jdvNB8v3cO+W0kRH1KcUPMlYygSNEl1xY
-	 a/rgrROWqi4Gw==
+	b=q4mpBaQSLokPejsQzT3367zr/pxrQog6rl40noUH0SF7PGtNXNYmBtWZmGrsLsgJm
+	 4HPn85ejviNFndmOSc0+tR+OkUaZWwMhtT4ysxHsTHRSA8EOUd437gGT/OtomG5dMo
+	 lknXgj+/BH7uoiq5PfF6318CbYO4gA7/5+6yFkuVD2n96RWtuXe/xw3V6v5AQSq7PI
+	 19APSfO7D3NaUdIHckikXvXcpF1+F5RPSdOezOG5YqbKwtqmj7bPmjzpV0P+wcOxaj
+	 vJPoOR9BCFSj1Rg8U8IMqUL2RRdCk5ssmSRJD+b1q0MaHU8PInAMWLSI1ayH9kdgf6
+	 AmqIr46jgxe6Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A50918112A;
-	Wed,  9 Dec 2026 16:21:44 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 75BFB36A
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 08:53:18 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C5CC580CA9;
+	Wed,  9 Dec 2026 16:29:01 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5BC8A4DD
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 16:29:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 67510807F5
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 08:53:18 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 409916084E
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 16:29:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ho-TmMl9AxSg for <intel-wired-lan@lists.osuosl.org>;
- Wed,  9 Dec 2026 08:53:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9698F807E0
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=148.163.156.1
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=148.163.156.1;
- helo=mx0a-001b2d01.pphosted.com; envelope-from=shivangu@linux.ibm.com;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id csZkGBsE8ZBE for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  9 Dec 2026 16:28:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 562A760685
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=170.10.133.124
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.133.124;
+ helo=us-smtp-delivery-124.mimecast.com; envelope-from=jramaseu@redhat.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com
- header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com
- [148.163.156.1])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9698F807E0
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 08:53:17 +0000 (UTC)
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B980Ass3192444; Wed, 9 Dec 2026 08:53:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=pp1; bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2
- mCq0lXnKiOjSVm8=; b=kNxQQu4dsawbSE3DlyNzlEivwm2ygzjwT4q6a1u/oOKP
- 0iU2ji3plwd6/bkkWO9rjZmpJmEXsK4Hp3WFOexhlI909JVAOA0QSkC/g+lNDaxj
- 76j1baZxa8FZkpqUQA9nMLaQ0Oh7pRQolvijo5bOU4dgmMUGIWfFjSjZUuzgW2Sy
- w0vJRUhO7r2hfFYKQfzxX2DiK4nBlisOfyThdJQ3huRE0EyjyJEt5Z7U0Jx30llj
- HYfImlkYcCW7EPS07KcO56cg7GuITmJ03Qt1qK6lqHHxVIuyAwdtFH7Er+9dox5/
- RoySonMnsfPUjY84WRtKXeKBxdfPRk0IJAAm2rSk9g==
-Received: from ppma12.dal12v.mail.ibm.com
- (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab42pvs-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 09 Dec 2026 08:53:16 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
- by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B97YgGY1084958; Wed, 9 Dec 2026 08:53:15 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
- by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjm5t3-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 09 Dec 2026 08:53:15 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
- [10.241.53.100])
- by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6B98rDjR31720150
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 9 Dec 2026 08:53:14 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id A0D6458061;
- Wed,  9 Dec 2026 08:53:13 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 7559658058;
- Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
-Received: from shivang.upadyay (unknown [9.123.11.24])
- by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
-Message-ID: <6dadf5573f837c6c8fd5d90d65c0dc68c5989a0d.camel@linux.ibm.com>
-Subject: [BUG] i40e: i40e_remove() hangs forever after EEH permanent failure
-From: Shivang Upadhyay <shivangu@linux.ibm.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, Sourabh Jain <sourabhjain@linux.ibm.com>,
- "Oliver O'Halloran" <oohall@gmail.com>,
- Narayana Murty N <nnmlinux@linux.ibm.com>, Tasmiya <tasmiya@linux.ibm.com>
-Date: Wed, 09 Dec 2026 14:23:09 +0530
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=redhat.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com
+ header.a=rsa-sha256 header.s=mimecast20190719 header.b=cfY/kba3
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 562A760685
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 16:28:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796833739;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=QOVGHBsq7HlQr8niLlxnfeVQgphSp3Se3NYUeHpRLs0=;
+ b=cfY/kba3TROUOPrzhhZyjNRMKnTfEuSvMmq55VTbeFEfCR9FMYIQHoegPsvTDwoBECz36c
+ 8WUNyRcX4cZqJ+S3zTXx91PmrEGL2/Re0VtD9HaM7noojtai/YMeY6u+bFYmjgFfhTfKK3
+ dazEa/UsQtICzvna9GP/FUNqezPA4Ls=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-480-hsKAyRq-NJ-07mc5Cb-o-g-1; Wed,
+ 9 Dec 2026 16:28:51 +0000
+X-MC-Unique: hsKAyRq-NJ-07mc5Cb-o-g-1
+X-Mimecast-MFC-AGG-ID: hsKAyRq-NJ-07mc5Cb-o-g_1796833729
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 8DE7818D91C0; Wed,  9 Dec 2026 16:28:49 +0000 (UTC)
+Received: from jramaseu-thinkpadt14gen5.redhat.corp
+ (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 97CFB195606E; Wed,  9 Dec 2026 16:28:46 +0000 (UTC)
+From: Jakub Ramaseuski <jramaseu@redhat.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: poros@redhat.com, anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ Jakub Ramaseuski <jramaseu@redhat.com>
+Subject: [PATCH iwl-next v3 0/2] ice: share RSS hash profile IDs between PFs
+Date: Wed,  9 Dec 2026 17:28:31 +0100
+Message-ID: <20261209162833.2006828-1-jramaseu@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX2YEuEfT41NKT
- BEbrfipgEESqSPEQXcj2tNY64rELIhVvTexPfkX+2JTXUJwi1xzv7wE3/EBNOYLJx+WpgMn8n9c
- QlMzpF6kt0vBDHMIjwd2nRpQizzdwuOGhPIwKB9lrsszc7sBnbmRLFJp76ldcwnhAed9uCXJOkZ
- s9QupA2rkzHzELHOX+cdTMwdF8f8SyKtKQbwMF3CwcJZHC4Akdk9c+YDa+gZKnT/R/sTgt+NU4/
- Iz/4GiUwC0m//KNobPCMRcC6Yu27yGNT1Y0VJC9H5/o78B9RzM44IFzAb7YWx9SRkjeZoulde3T
- lenthOuXOfRXGcSqkftyDb84j2QPwqN5+3mWX/qevGfFXmPt5b/iZuduIeesR0wp0kAWAoDwMVf
- zOwX91fiEh/9UUqvMoid3oMvSBx4Yv1Bd9w5c8ROgI9CjxuWGhm04ueyG221TbzV57cMsBcpa5y
- 34jo3mq42qOHbIDrb8w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX9Z7lX+7eDOBq
- CnkTRoWd5zGWANPzkz0+nMpJok4rR/W5pnSz5ThLfsxTCUnLmpnxmsWLKhIoE+kffFbmrm+onWt
- WvK1Ev7ts8NvcI+2DvQaaOK2RQ8+e9A=
-X-Proofpoint-GUID: UB2YC9iMWG3hbdTgiAgdHZME5eIRbX6U
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1916fc cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=lfrbxbBNlMuemeIUDmMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: YE2LiF8PBSzsN9LgAJfsx2vGdDH-txyM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090030
-X-Mailman-Approved-At: Wed, 09 Dec 2026 16:21:40 +0000
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Mimecast-MFC-PROC-ID: rLZrGFeSm8LA7Ef41jW1_a2pWTBp2Ve-ESQVrmIO3nE_1796833729
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -179,103 +136,101 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reported-by: Tasmiya <tasmiya@linux.ibm.com>
+The DDP package gives all PFs of a device 126 RSS hash profile IDs, and
+since commit a6d63bbf2c52 ("ice: Implement RSS settings for GTP using ethtool")
+the default RSS configuration of each PF takes 19 of them. On devices
+with 8 PFs, like the E830-XXVDA8F, the PFs probed last lose part or all
+of their default RSS, and RSS configurations requested later fail,
+for example for VFs:
 
-On powerpc (pseries), when an i40e adapter exceeds
-eeh_max_freezes, EEH never finishes removing the device. eehd hangs in
-i40e_remove() while holding pci_rescan_remove_lock.
+  ice 0000:6c:00.0: ice_add_rss_cfg failed for VF 0, VSI 2, error:-5
 
-Kernel: 7.4.0-rc5+  Arch: ppc64le   Driver: i40e
+The PFs configure the same profiles, and firmware already lets them
+share an ID - what is missing is a way for a PF to find the ID another PF
+uses for an extraction sequence. This series keeps a list of the shared
+IDs in struct ice_adapter.
 
-Reproduce:
-  for i in $(seq 6); do
-      # 0041:01:00.0 being the bdf of card
-      echo 0041:01:00.0 > /sys/kernel/debug/powerpc/eeh_dev_break
-      sleep 5
-  done
+Dropping part of the default RSS configuration, for example the 12 GTP
+entries added by a6d63bbf2c52, would also make it fit, but it would take
+the default GTP hashing away from users, which feels more like
+a step back, and it only moves the limit: without sharing, the IDs
+grow with the number of PFs times the configurations of each,
+so VFs and ethtool settings can exhaust them again. With sharing,
+they grow with the number of distinct configurations.
 
-Events 1-5 recover normally. On event 6 EEH logs
-"permanently disabled" and tries to remove the device. eehd then
-sleeps forever:
+Patch 1 fixes a profile ID leak on the error paths of ice_add_prof(). It
+is independent of the rest and comes first, so that it can be backported
+on its own.
+Patch 2 shares the IDs of the default RSS configuration, which fixes the
+exhaustion.
+Patch 3 shares the IDs of all RSS profiles added through the flow API
+(ethtool, VFs, replay).
 
-  # cat /proc/114/stack
-  i40e_remove+0xc8/0x790 [i40e]
-  pci_device_remove+0x6c/0x100
-  device_release_driver_internal+0x290/0x330
-  pci_stop_and_remove_bus_device+0x88/0xa0
-  pci_hp_remove_devices+0xa4/0x170
-  eeh_handle_normal_event
-  kthread+0x194/0x1b0
+On an E810-CQDA2 split to 8 PFs, with a VF on each PF and the same
+"rx-flow-hash" settings on every VF, the PFs hold 126 IDs and fail 70
+allocations before the series, and hold 37 IDs with no failures after
+it.
 
-bpftrace shows pci_hp_remove_devices() entered and never returning,
-and pci_unlock_rescan_remove() never reached.
+Patch 2 and 3 were also checked on an E830-XXVDA8F with
+one VF per PF and "rx-flow-hash {tcp,udp}{4,6} fn" on each,
+all 32 changes succeed with no ice errors.
 
-Cause:
-Each normal EEH recovery calls the driver twice:
+The series is for iwl-next although patches 1 and 2 carry Fixes tags:
+sharing profile IDs between PFs is a new feature rather than a plain
+fix, and patch 2 builds on the shared devlink instance holding struct
+ice_adapter, added by
+commit 6381ef1b1338 ("ice: use shared devlink to store ice_adapters instead of custom xarray")
+which is not in net, and it is too large for net.
 
-  ->error_detected(frozen)   i40e_io_suspend() sets
-                             __I40E_RESET_RECOVERY_PENDING
-  ... slot reset ...
-  ->resume()                 i40e_io_resume() rebuilds and clears
-                             __I40E_RESET_RECOVERY_PENDING
+Notes for reviewers:
+- CORER, GLOBR and EMPR clear the IDs of all PFs, and every PF empties
+  the list while preparing for such a reset, before it can allocate
+  again. A PF that prepares late can drop entries made by a PF that has
+  already rebuilt; that only costs sharing, the IDs stay valid and are
+  freed as private ones. Skipping the flush on some PFs would instead
+  let a PF join an ID the reset freed, which firmware may meanwhile have
+  given to a PF the list does not track (DPDK, a PF assigned to a VM).
+- Sharing relies on the device serial number identifying one device,
+  like the rest of struct ice_adapter; E825C and devices without a
+  serial number don't share.
 
-So after each successful recovery the bit is clear again. That is why
-events 1-5 are fine.
+Changes in v3:
+- Rebase on current dev-queue.
+Changes in v2:
+- Squash patches 2 and 3, so the series no longer adds the shared flag
+  and __ice_flow_add_prof() only to remove them again (Przemek)
+- Use scoped_guard() instead of guard() (Przemek)
+- Name the error variables in new code err, declare the loop counter
+  in the loop header (Przemek)
+- Drop the special case for devices without a serial number (Przemek)
+- Drop the comments that repeat the code, reword the one on stale
+  entries (Przemek)
+- Drop the zero initialization of struct ice_rss_hash_cfg, which only
+  the shared flag needed
+- Link to v1: https://lore.kernel.org/all/20261126123114.893916-1-jramaseu@redhat.com/
 
-The eeh_max_freezes check runs before the "frozen" callback
-(eeh_handle_normal_event(), freeze_count > eeh_max_freezes). On the 6th
-error EEH skips the normal sequence and goes straight to
-->error_detected(pci_channel_io_perm_failure), then removes the device.
-There is no slot reset and no ->resume().
+Jakub Ramaseuski (2):
+  ice: release the profile ID on ice_add_prof() error paths
+  ice: share RSS hash profile IDs between PFs
 
-i40e_pci_error_detected() ignores its "error" argument. It treats the
-permanent-failure call like a normal "frozen" one. Because the previous
-recovery finished cleanly (__I40E_SUSPENDED is clear), it runs
-i40e_io_suspend() -> i40e_prep_for_reset() and sets
-__I40E_RESET_RECOVERY_PENDING. Nothing ever clears it, because the
-->resume() that would do so is never called.
+ .../net/ethernet/intel/ice/devlink/devlink.c  |   2 +
+ drivers/net/ethernet/intel/ice/ice_adapter.c  |  12 +
+ drivers/net/ethernet/intel/ice/ice_adapter.h  |   7 +
+ .../net/ethernet/intel/ice/ice_flex_pipe.c    | 355 +++++++++++++++++-
+ .../net/ethernet/intel/ice/ice_flex_pipe.h    |   9 +-
+ .../net/ethernet/intel/ice/ice_flex_type.h    |   1 +
+ drivers/net/ethernet/intel/ice/ice_flow.c     |   5 +-
+ drivers/net/ethernet/intel/ice/ice_main.c     |   5 +
+ 8 files changed, 384 insertions(+), 12 deletions(-)
 
-i40e_remove() then waits for that bit:
+-- 
+2.56.0
 
-  while (test_and_set_bit(__I40E_RESET_RECOVERY_PENDING, pf->state))
-          usleep_range(1000, 2000);
-
-and spins forever. eehd holds pci_rescan_remove_lock throughout, so
-all PCI rescan/remove is blocked.
-
-Suggested Fix:=20
-Return early for permanent failure in i40e_pci_error_detected():
-
-  +	if (error =3D=3D pci_channel_io_perm_failure)
-  +		return PCI_ERS_RESULT_DISCONNECT;
-
-Result with this change:
-The device is removed correctly and no task stays stuck. However,
-removal takes about 40 seconds. During that time the console is
-flooded with errors from i40e_remove() accessing the failed device, for
-each of the four functions, e.g.:
-
-  i40e 0041:01:00.0: ARQ: Unknown event 0x0000 ignored
-  i40e 0041:01:00.3: VSI seid 403 Tx ring 383 disable timeout
-  i40e 0041:01:00.3: Error LIBIE_AQ_RC_OK, forcing overflow promiscuous
-on PF
-  i40e 0041:01:00.3: ignoring delete macvlan error on PF, err -EIO,
-aq_err LIBIE_AQ_RC_OK
-  i40e 0041:01:00.3: set unicast promisc failed, err -EIO, aq_err
-LIBIE_AQ_RC_OK
-  i40e 0041:01:00.3: set multicast promisc failed, err -EIO, aq_err
-LIBIE_AQ_RC_OK
-  i40e 0041:01:00.3: Setting promiscuous on failed on PF, err -EIO
-aq_err LIBIE_AQ_RC_OK
-
-I can send this as a patch if acceptable.
-
-Regards.
-~Shivang
