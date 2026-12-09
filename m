@@ -1,143 +1,154 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E235606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 16:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8F7606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Wed,  9 Dec 2026 16:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ReP+jEsZ;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nD0dzgeI
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=X2b0nyGl;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oreGwCOd
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6E71C4057A;
-	Wed,  9 Dec 2026 16:21:44 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3DA5881110;
+	Wed,  9 Dec 2026 16:21:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Pa_4dCqD_ieW; Wed,  9 Dec 2026 16:21:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BAFF44057C
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796833303;
-	b=p1Fq/mZ1TzSTaf+H6217JbD0TwwnAJ//8R6fYo2SG8vv/nRmQl7WtObc7a8NUTIKNx+Q
-	 LI0D3nai1iEglzpAHh56aWPvEPlj+Yay4guvDe7ffHZEDWmn8u6STwubAj+NuEmkh0rak
-	 8eU1fAujURFSPPTDujITJHe1k0Pin1Cjd+VFsYEF2ItGsrMW16WbhzkM+hsCJKKGk7dEk
-	 yiQDMHujoRL6fAYz43GLk8QXFeEoT9Ozszxvqjnmc7/LYws+aZQ4oDIWWQEqNpvkYUrRY
-	 NYL7MAuLdWs01aDOclV+H9A16GYTeZ3mWDtFz2Uf2UdAQvus6OsfkLp703OrqFIMjyw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id vVJhiRf1uQwz; Wed,  9 Dec 2026 16:21:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 94F618113E
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796833305;
+	b=MO2gefxjZLZKf8694YW4NewmmNmXfyeCZGIiFAxIhWLvHNveKJhO1j+5umbSZTDkdO4r
+	 ORMVkw/Ml43PFMZtiQ8oO61iaWV+OG77wh8+R86Pk5XkaW9SxJm4Lzpw7jn4yeK8EtzWQ
+	 G32lX1R81MTydgqPNV2uxLTO+iJVnZMfSuECCaHcfCcejwh09KZAEKRxnOCGc+TzF+2eY
+	 3RnExiV7+eYmhrf6pIl1hbCKio96AbWsSxXv2x3HEeHz/0n1wSPV0dVITahfKOfgjEa3U
+	 el2IU5GxbNcpu5BE8sLR4zHqQjXj4Umnlmw8Jko+ClZs0LH+6NnV8jC7F7RubI1GAuw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796833303;
+	c=relaxed/relaxed; t=1796833305;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Received:
-	 Date:In-Reply-To:Mime-Version:References:X-Mailer:Message-ID:Subject:
-	 From:To:Cc:Content-Type:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
-	b=E8IkmS194Hxr0exhQWs5NU2ts5Zs0mK960CJTb2nDtmhJXXHKnXMdz4ZRmmS9Z3YelE5
-	 N48f/6CuCC7MW3d9v68f5AYhVu7of23qjYImJ7EY6VeLAeV+EoQEVEyfSnFtfEqzaBs8K
-	 nxD556SfuVNfpVKmPbenfJwm8ls3DWW/krAPyU7/7LZDjzV8/MuJNPv6pjN/KOqr2YSAk
-	 7UGZWguvRD+CIFEPtNOwKCJgfhH54qtewJp6Coa2E9C1y9/cu6xEooKr0d1xCW9jlYIoQ
-	 L6hxyBwS+gwGwNF92NYlUHw21vSW4w3oQzmWxcnuTr2WCPLVVzEDRc5homKl62qXkOw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
+	b=ZA8tOZRPdrE1XWopJb4Y/VRi2wZ/W9shYumx+/GwyUOogW/4AUzoB+M8Y9+WcaQ02p7J
+	 7kyatVJJdtoSqJ0nC876ZS2S3JXPjVhaAr4kZshZoCekyojmqh4zlTk3r7Kw1yo/RMzJb
+	 4U0eUjniLNLmFMwBRTvK/IR5Khf+xO8/91RA8WXSdrdXJjotDJoDmpDAr23Bhgxn2KO8r
+	 Vm0nxi13Nsi5LU0wIZgS9IJdMtGqxtMhk6DcbbVbf1BT9S55GTI+nDZaaXsaxHkSo+I/L
+	 8D9ytBgi8aWVP2dwkvTghFRjEcHXIElTKdtycuWHPX+NmXw00+v1ateIc3YtZcwd1+w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oreGwCOd;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796833303;
-	bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
-	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=ReP+jEsZSDCPPonj88t5xiQ9/c0lb8GQK8QDwqL7fedf52c64GZWtofwbi0oW2gFv
-	 tqpPPg4Sm8P1b7Y11Lf7ah25sJPkK1mbl6SxIBK4gCYIJ+f5QGuNXZ16bz6wW0Ftsb
-	 tnWkSMjmRUtfj28JmsIA1G1uDm+5bTqlys/4JX1X/FJX0H4QkGx3gQCpmrk1Fb2X/k
-	 Z7cKZIbehYuF8AYMjBeRrOXwwKwHSLFuJRTVkjNq9CfQZYR4V9wAI5n2MZyURYAAj9
-	 uPfVcFMMqiQNQ0bP1zz7/cS01QsJ1NC9nJ5m3irdtLBTG3tXt4pKBI894rCq5juAYB
-	 a9mbto9cH21lg==
+	s=default; t=1796833305;
+	bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=X2b0nyGlQDCkp8EHkWoACDltt6NGOcpMM8uiqSXC16wf9Lu6mEdPp2wRY6dH0QxWd
+	 Dsvwh/kxMdqwnZh/NHYCgJH2WvSgNlZ4L3rH6gI3Jj+ZpLTQQ4ot+rfXfJXlY+95/5
+	 Ziss1vIJ7TDlYKlr4jF1rvTXokOpRmxmBo9e9msoMsviGLa2W9O1+lPA8DUzTA5TXb
+	 lCcTQqr1p6K6JZhWTYn4ranDqG1h+SmEluc3lQnSaZbA70USZM9nv6rTFBWTMGZHlk
+	 Qc63rmvQJdzkfOFw4euFGkU0yHVGyda6Cl+1L3h1+leYYn4zYms5S7yLiQuS5ydGcy
+	 yCLnD720EQ8CA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BAFF44057C;
-	Wed,  9 Dec 2026 16:21:43 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5FE9E7AA
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 03:05:39 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 94F618113E;
+	Wed,  9 Dec 2026 16:21:45 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 811DA4DD
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 09:08:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 45E4F60A98
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 03:05:39 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 7292180C38
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 09:08:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 74f1UqMGw6Nd for <intel-wired-lan@lists.osuosl.org>;
- Wed,  9 Dec 2026 03:05:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 58DF960A9B
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::f46"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YLGOKHRwjT6S for <intel-wired-lan@lists.osuosl.org>;
+ Wed,  9 Dec 2026 09:08:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AE91080BD1
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1334"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::f46; helo=mail-qv1-xf46.google.com;
- envelope-from=3gmuyawckd80257a761z77z4x.v7516cx4-f1axw-4t641bcb.7bd7b4.7az@flex--jmoroni.bounces.google.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
- header.a=rsa-sha256 header.s=20260707 header.b=nD0dzgeI
-Received: from mail-qv1-xf46.google.com (mail-qv1-xf46.google.com
- [IPv6:2607:f8b0:4864:20::f46])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 58DF960A9B
- for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 03:05:37 +0000 (UTC)
-Received: by mail-qv1-xf46.google.com with SMTP id
- 6a1803df08f44-921db6a9009so9309536d6.3
- for <intel-wired-lan@lists.osuosl.org>; Tue, 08 Dec 2026 19:05:37 -0800 (PST)
+ client-ip=2607:f8b0:4864:20::1334; helo=mail-dy1-x1334.google.com;
+ envelope-from=reat.xyz@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=oreGwCOd
+Received: from mail-dy1-x1334.google.com (mail-dy1-x1334.google.com
+ [IPv6:2607:f8b0:4864:20::1334])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id AE91080BD1
+ for <intel-wired-lan@lists.osuosl.org>; Wed,  9 Dec 2026 09:08:14 +0000 (UTC)
+Received: by mail-dy1-x1334.google.com with SMTP id
+ 5a478bee46e88-385d8a00598so868500eec.1
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 09 Dec 2026 01:08:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796785537; x=1797390337; darn=lists.osuosl.org;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
- b=nD0dzgeI6gnqY71T9LQWKTfdSF6RwfMMKvJQ58dHhekx0s/Q6pjFgU2xh7U9sVxztp
- CvbVGbaIhsVbmBkXOL0z2Nc9ynjzlwz5ZCUNyMlrCGNncTmriL9339u9OYFsSFM4AkhT
- YQddd8KktqvKiaVtUlPwA3ReY/7sqYJWcyrDFC+W9QbpotTmZ55hVf/9tIMKvdG3Wfqi
- azbjcehKobxLbZkgCzJKU865VLmzpVH7TVRAkeZTIYUi4ryWxOHQtruBKAa9shTS5Pc6
- a41HgKVV2V9TLOCp1lcqZBimUYx5TiE1nEy66bsK/NfTJy2M00Yf2aNb0dBBPURfvfAY
- ZNSQ==
+ d=gmail.com; s=20260707; t=1796807293; x=1797412093; darn=lists.osuosl.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
+ b=oreGwCOd4Y+iH+lbA1KcvpHsBZPUMigaCvIe0va7im3mNvDj97ylmiLSRjH/jY5Yhd
+ Ns04xtJ1a9Rowi87aQIUEbkCsLxQwrNhqQGraBk6yIDde1Px57VCNikh5XULUPExEwHA
+ EJcfyjPJzdyLERl1QrduCfXCPguBnJXvcgBVvWZyJ+w1xh17uQrFBgmn+WiVXeOt5r+2
+ l9E7YsizBCGIyB3LMfmAa1Cue9nW48YR0L+xh4XqGN9iPzM7DvDp9/CgWgjwbIDO7Hn2
+ AwqKZB3aYeWG2OGcBJU3oasbvHg8UcNb8IOIHlAc1qbp3iTHZlrNLgP0LB3S2hJx3PJq
+ 0Q7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796785537; x=1797390337;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1796807293; x=1797412093;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
- b=XJynuYt1OwksT5b5m3NeMFWv7Rej1LSE97vAuAq80uF6Ph/p+tI+n9NkMQ+s8PwVhf
- VvaPetop5HSwaCBZZnaI59lRJ7QAAWNqEcZw27H2GVkjcXpo42qm8KiZu2XwdpD44RUB
- XKYy26Th8OFa4oXdGVFNq/7lEwd3NtPEWKz8nwuuXdCqQs4HDuRL10T33jK+sptIdjQH
- Cf0terBuPXGdwQFpAf78oBuB9h3Er9ujc0wq8UfAMg4f/xt/57ai+qpWuw4zFzGNrWp3
- fXQ4cpyACy/JlGv8dJXgD91bADj/MhgSUGgiOoUCZUGnixrhC87cNyk2fOnDm+CsqKjj
- qMyw==
-X-Gm-Message-State: APuU4Z8uxCUgdBXdhVidYpjkrJQwAppr+KbZ5ivABB6xQ8QaeJRAkuMS
- P7KPLEXNg+1K9hAAcQKrDWT1hgnegEDHKJunxAMSCjt/+aRU1XR8pNWrgsDEenOhX74PoyA8n6e
- 4fWtVUWXzxxHXsICTU36XbgNSSA6eTdGI5zj9MR4bWOob5s9OJcOJ5pLKM7LkpU0aYHcV0s0KbZ
- 9stAS6x523xOAyiXAJm0qWFGN6nc9Pi+0KvaBcr1wuYFJYwA4gTWiIbbo=
-X-Received: from qknpi39.prod.google.com
- ([2002:a05:620a:37a7:b0:93c:2c1a:736d])
- (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:19a6:b0:94a:86a:4977
- with SMTP id af79cd13be357-94ac2f44668mr273702785a.41.1796785536417; Tue, 08
- Dec 2026 19:05:36 -0800 (PST)
-Date: Wed,  9 Dec 2026 03:05:22 +0000
-In-Reply-To: <20261209030522.1257086-1-jmoroni@google.com>
+ bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
+ b=py4NXMdkkMKwwCd7SkI1+7dphRpleu9/6eFW5JcEvHqLjFBLY25K9hoxZfGaP/qjLk
+ v0y8nnkeW9iy/Gu3zXQ/gD/mXA8F/N9MxWMQsbx6VylNrv8oH8RuQ/Gv26+WAk/7AhLT
+ SYwhfscO8YlpeAHusmMR4uJLEaMHbA8+P3JBTZcHDTb7PkUaak/0xRSMv16yhS812jQm
+ adllqh4RTg1qwPpwj2rtOpMStzwlUxPv5WvtpssV2w5diWdxvn96SlU7MyZPJKNkgd3Q
+ BTyEJEez596pBj4FbI3haPOUr13RGroHGnjzHFOmhRUqtq543keBDuJ5zaRbTXoNqft+
+ F3PA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFzZEia/U/D6ucvKZQOeGJVs5YBBWgxIJrQkhIDQA2szFh+ClwboGws2s4WblHmsHnS24cn9IJI3YbolE6oig0=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uEujDA17uS33pFDM0f4BL2ephcjZg/zilpAtzVxjLPxu4Ak31i5
+ Lcw+Y83lvWDAz1nIUrS2qQXDPpvpmYMxctXhhINrnG6v/HUNAfWoM8vU
+X-Gm-Gg: AZFdTZdVEcFBV6n17wfF9FQv3CXrWCXzXmRbZor5q4N62RT6Tuc5wU/DelzrdFq4qAm
+ XnMEJ7Pf8TqosD839rgL9SYEnG4aQWUquavvv6GpbTlz/MuKNeRNxg/3Ju+FiimZsPknGsbyT3K
+ AVgIJszJ1XvC1jil7ycZcVFxtlMAHJ2XNgknC9NCyWH0eaLk4kzZqxuwXa6m1k7pTYv7FpaoVzf
+ zPeZFJ69i5hA0SWBgUz0SnMuKN9wzzxZOrLBFuube50McJbJY3+5bnKezWLaCUt1tMhPRXHXFaT
+ A58YX7sEGl3S9d6arHlJ/JYH4l/x8NVQTAmuC+RT85gzQAy7MXqElLxIVLH62KguISjrz2ftkSE
+ +urci50t5ILAsOUQWJ2pKqbkePBtAP1Cr+7QZyWgogu46jSbet8NHIDKxQSXbPpvY4rvPsIqTfR
+ M6zyLGnVH7IPsHw05/qKiXmr+c/Sep7YoXtApym1UyuxJdf5g5hqEdQCqgIZr3258kqCoPWbWBr
+ tINOIgCq/rtkllmJPpavptkxBMP3nJaEDMLRBXaAJYUwZVUlxa4HSyJpOBQYosagTDK4tJD3jpQ
+ ZUfayEiltk4bJpL2+gZzG8qgRAEfqxCQ3INKnAtXtCHoDrvQnq9TvtMl2jBsUf3V9UkxS7OLGbp
+ tjLNSM3dhY0AlUBpvYbu0vo8nDWyMH+WB3az/RlGwgA==
+X-Received: by 2002:a05:7300:ea90:b0:386:ad86:21a9 with SMTP id
+ 5a478bee46e88-389bc32a593mr1914026eec.13.1796807293185; 
+ Wed, 09 Dec 2026 01:08:13 -0800 (PST)
+Received: from localhost.localdomain (67.230.180.120.16clouds.com.
+ [67.230.180.120]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389bef6af15sm6357507eec.11.2026.12.09.01.08.10
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Wed, 09 Dec 2026 01:08:12 -0800 (PST)
+From: Reat <reat.xyz@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Wei Liu <liuwei_sj@live.com>
+Subject: [PATCH iwl-net] i40e: hold RTNL lock and detach netdev in
+ i40e_shutdown()
+Date: Wed,  9 Dec 2026 17:08:03 +0800
+Message-ID: <20261209090803.13115-1-reat.xyz@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261209030522.1257086-1-jmoroni@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209030522.1257086-4-jmoroni@google.com>
-Subject: [PATCH iwl-net 3/3] RDMA/irdma: Wait for the reset when a dma-buf
- revoke fails
-From: Jacob Moroni <jmoroni@google.com>
-To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com, 
- przemyslaw.kitszel@intel.com
-Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch, 
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, jgg@ziepe.ca, leon@kernel.org, 
- tatyana.e.nikolova@intel.com, emil.s.tantilov@intel.com, jay.bhat@intel.com, 
- joshua.a.hay@intel.com, madhu.chittim@intel.com, mustafa.ismail@intel.com, 
- Jacob Moroni <jmoroni@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 09 Dec 2026 16:21:40 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -149,75 +160,115 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-26.8 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If the deregistration issued by irdma_umem_dmabuf_revoke() fails, the
-key may still be valid in hardware. The callback therefore requests a
-reset since it's the only option, but it returns without waiting for
-the device to actually enter reset. The exporter then releases the
-pages while the hardware can still access them.
+From: Wei Liu <liuwei_sj@live.com>
 
-Fix this by waiting for the reset to actually complete before returning.
+Commit dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
+removed rtnl_lock() around i40e_prep_for_reset() in i40e_shutdown().
+Although commit 5cba17b14182 ("i40e: hold the rtnl lock on clearing
+interrupt scheme") later added rtnl_lock() around
+i40e_clear_interrupt_scheme(), i40e_prep_for_reset() remained unprotected.
 
-The wait only applies for idpf. ice and i40e do not yet send the event.
+During a forced reboot (e.g. "reboot -f"), userspace daemons such as
+netplugd or concurrent "ip link set down" commands can still invoke
+ndo_stop (i40e_close()) while i40e_shutdown() calls i40e_prep_for_reset()
+-> i40e_pf_quiesce_all_vsi() -> i40e_quiesce_vsi() -> i40e_close().
 
-Tested on an idpf VF (GEN3 HW) with a test exporter and a debug hook
-that fails the deregistration, while a peer writes into the MR. Before
-this change the revoke returned at once and writes continued for ~27 ms
-in 2/2 runs. With it the revoke returns after ~3 seconds and nothing is
-written afterwards in 5/5 runs.
+Because i40e_vsi_close() only guards i40e_down() with
+test_and_set_bit(__I40E_VSI_DOWN, vsi->state) and then unconditionally
+proceeds to i40e_vsi_free_rx_resources(), both threads can concurrently
+clean and free the same rx_ring->rx_bi:
 
-Fixes: 4707bf5f6c86 ("RDMA/irdma: Add support for revocable pinned dmabuf import")
-Signed-off-by: Jacob Moroni <jmoroni@google.com>
+  BUG: kernel NULL pointer dereference, address: 0000000000000020
+  RIP: 0010:i40e_clean_rx_ring+0x6e/0x160 [i40e]
+  Call Trace:
+   i40e_free_rx_resources+0x12/0x80 [i40e]
+   i40e_vsi_free_rx_resources+0x35/0x60 [i40e]
+   i40e_vsi_close+0x4f/0x90 [i40e]
+   i40e_close+0x15/0x20 [i40e]
+   __dev_close_many+0xa2/0x120
+   dev_change_flags+0x26/0x70
+
+Or in the reverse race order, the reboot thread itself hits a double DMA
+unmap warning in iommu_dma_unmap_page() followed by a NULL pointer
+dereference in __page_frag_cache_drain() from i40e_clean_rx_ring(),
+leaving the system hung during shutdown:
+
+  RIP: 0010:__page_frag_cache_drain+0x5/0x50
+  Call Trace:
+   i40e_clean_rx_ring+0xc8/0x160 [i40e]
+   i40e_down+0x1be/0x1f0 [i40e]
+   i40e_vsi_close+0x88/0x90 [i40e]
+   i40e_close+0x15/0x20 [i40e]
+   i40e_quiesce_vsi+0x34/0x50 [i40e]
+   i40e_pf_quiesce_all_vsi+0x39/0x60 [i40e]
+   i40e_prep_for_reset+0x57/0x150 [i40e]
+   i40e_shutdown+0x9c/0x180 [i40e]
+
+Fix this by acquiring rtnl_lock() before detaching and closing all
+associated netdevs and calling i40e_prep_for_reset(), holding it through
+i40e_clear_interrupt_scheme(). Calling netif_device_detach() and
+dev_close() under rtnl_lock() also ensures IFF_UP is cleared and
+netif_device_present() is false so subsequent userspace up/down requests
+cannot re-enter i40e_open()/i40e_close() after rtnl_unlock().
+
+Fixes: dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
+Signed-off-by: Wei Liu <liuwei_sj@live.com>
 ---
- drivers/infiniband/hw/irdma/main.h  | 1 +
- drivers/infiniband/hw/irdma/utils.c | 2 +-
- drivers/infiniband/hw/irdma/verbs.c | 1 +
- 3 files changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/i40e/i40e_main.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/infiniband/hw/irdma/main.h b/drivers/infiniband/hw/irdma/main.h
-index 45cc2eda58d0..e94cef5a14d6 100644
---- a/drivers/infiniband/hw/irdma/main.h
-+++ b/drivers/infiniband/hw/irdma/main.h
-@@ -522,6 +522,7 @@ bool irdma_cqp_crit_err(struct irdma_sc_dev *dev, u8 cqp_cmd,
- int irdma_handle_cqp_op(struct irdma_pci_f *rf,
- 			struct irdma_cqp_request *cqp_request);
- void irdma_hw_reset_done(struct irdma_pci_f *rf);
-+bool irdma_wait_hw_reset(struct irdma_pci_f *rf);
- 
- int irdma_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr, int attr_mask,
- 		    struct ib_udata *udata);
-diff --git a/drivers/infiniband/hw/irdma/utils.c b/drivers/infiniband/hw/irdma/utils.c
-index 5c5a03950a41..c3bd30f5fa3b 100644
---- a/drivers/infiniband/hw/irdma/utils.c
-+++ b/drivers/infiniband/hw/irdma/utils.c
-@@ -760,7 +760,7 @@ void irdma_hw_reset_done(struct irdma_pci_f *rf)
-  *
-  * Return: true if the hardware was reset, false if it is not known.
-  */
--static bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
-+bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+index abbc71e..56aa069 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_main.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+@@ -16581,6 +16581,8 @@ static void i40e_shutdown(struct pci_dev *pdev)
  {
- 	unsigned long timeout = msecs_to_jiffies(IRDMA_HW_RESET_WAIT_MS);
+ 	struct i40e_pf *pf = pci_get_drvdata(pdev);
+ 	struct i40e_hw *hw = &pf->hw;
++	struct i40e_vsi *vsi;
++	int v;
  
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index 9cc1b65eea26..7fd56a12a051 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -3723,6 +3723,7 @@ static void irdma_umem_dmabuf_revoke(void *priv)
- 			iwdev->rf->reset = true;
- 			iwdev->rf->gen_ops.request_reset(iwdev->rf);
- 		}
-+		irdma_wait_hw_reset(iwdev->rf);
- 	}
- }
+ 	set_bit(__I40E_SUSPENDED, pf->state);
+ 	set_bit(__I40E_DOWN, pf->state);
+@@ -16599,6 +16601,18 @@ static void i40e_shutdown(struct pci_dev *pdev)
+ 	    pf->wol_en)
+ 		i40e_enable_mc_magic_wake(pf);
+ 
++	/* Hold RTNL lock across netdev detach/close, reset preparation, and
++	 * interrupt scheme teardown to prevent racing with concurrent
++	 * ndo_stop/ndo_open calls (e.g. during reboot -f).
++	 */
++	rtnl_lock();
++	i40e_pf_for_each_vsi(pf, v, vsi) {
++		if (vsi->netdev) {
++			netif_device_detach(vsi->netdev);
++			dev_close(vsi->netdev);
++		}
++	}
++
+ 	i40e_prep_for_reset(pf);
+ 
+ 	wr32(hw, I40E_PFPM_APM,
+@@ -16611,11 +16625,6 @@ static void i40e_shutdown(struct pci_dev *pdev)
+ 	    !test_bit(I40E_FLAG_MSIX_ENA, pf->flags))
+ 		free_irq(pf->pdev->irq, pf);
+ 
+-	/* Since we're going to destroy queues during the
+-	 * i40e_clear_interrupt_scheme() we should hold the RTNL lock for this
+-	 * whole section
+-	 */
+-	rtnl_lock();
+ 	i40e_clear_interrupt_scheme(pf);
+ 	rtnl_unlock();
  
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.54.0 (Apple Git-157)
 
