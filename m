@@ -1,145 +1,238 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31ED8606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 01:25:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587FA606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 01:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=LfA7O391;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I+Zh4x1e
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=PYjvodzn;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dydYbPvh
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0DE724051C;
-	Thu, 10 Dec 2026 01:25:01 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 35EAF82209;
+	Thu, 10 Dec 2026 01:30:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kqiP_b_tFVmD; Thu, 10 Dec 2026 01:25:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F13324053C
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796865900;
-	b=m12m7XWwSjrPdf2gI5c7iXIBspdz4dIYCtJ/cJnTzSxmX8XOWPquLZ9PAtq8aQ2YXbrY
-	 K4JnjsNdmyHaI9VYKF56nMRucKbV61bvO2AA9Rh5Vl1FMeoMSBVXb3VIFdldBDnCsZVqi
-	 m69cw+RXAi7XL+hRUtKKtVmOOr2sk/dhwNgF6gJDTZ1XIfQDI9Fb1vSfrMJfigjQLmgmZ
-	 jCMWVmwWAqisSB6ntc0luA+zY418opx6c05JzbdQ/RyzbbVLgc7tjxbNqOffRnZWW1jwo
-	 i05Llp02SGqB5JEJ5/HurzrREw1FqmDNg0PuhlEizMUEetXuhTMKFOQCMIx3Ji5VDaQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id p60nRDYKqaB9; Thu, 10 Dec 2026 01:30:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6A25081154
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796866221;
+	b=f779BqB4BqUPVfZu2PZNSoainMPkujf4h8tEd1e1rOPVOIwPmb4copqpca+bIiCVcuXL
+	 vygfta8rcRWal8OIiUIWayxwz48hZ1rSoy4Zro4QaH506K4u/TD36eWzB/dsVm1UCvxJz
+	 hIY2fpASqBzTdnH15zreL+mg+mbk/ZS9oAKJHxhq+xldjmiFI4e8aMzr/ol6UZdLcSRX2
+	 nXnGpN29UrtJkWKAuntBlKNienLun8IJrTVnRnsgmlFFdDTsVoxS4R7HAQ5CJyDjUHpwE
+	 mf3GDiYC8s/Y91kecii5n3HS4fVRvTYk/t/jZKXxxOIoqq8jxeHXJ2UCaZyHUE0xD7w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796865900;
+	c=relaxed/relaxed; t=1796866221;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=2joPOqrZ3ufIhyvEBw+Gto+lR+NZvN7rQtws95Er44U=;
-	b=Z7L4Dp13MpnlSarLydP+vaaGV1JoTWgMdB/Yjggv7cRzdedfR6fNa65WzYJL8lMKCDds
-	 MYDcTB7g3jhP+RY2P+KfZ41b6EMkUBG62APz3UFfOhg3eLnu6SbTl5vNX+/FnYy8E1i0r
-	 uObBNxQatiXfgxJjjH/zHhLLtepKNFb+g/YC0RNjGiFtaVimHuEf02vbKqaVqzVtbqsdt
-	 XgQ9P8X+eJ9OCTd0fuEHEPh7Ie1W/NV4KIBil/MN1009NWVlCqD2YzZZQ8mf1rFP7CZsX
-	 lrjnpBFIYwoeO6HBGEj2XBe6PgEQsU/v52V8Ec0z3ILhLTIT+o4+4niVW7ZSpAGKZ7A==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I+Zh4x1e;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
+	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=GZn/0aT9dTuJgRzsKXSg4CeJREZI0FoGEP8Ch00AeAs=;
+	b=j2Rr1Enfi2QnKWCLbRkYks3/M4CA/KoKOhOvZc/Y253Iap4XY6jF+GhxB8J6onnyPGGK
+	 ds1/UbzRXJ2g3S6pyFmxDWFhonG+OM0zmlwgtty35zCb40cnC1iB7CI9esGtPzAwn0Bq6
+	 X/XbPr6eK/fS4h8oLA4iPN2dmJFNPhG8/DJqRoPqYKxsFsD0p8jxRa6XVIa/xakEhK4/n
+	 ZqeFB75RuUlhvqDTbkvmI1rK2NIZ8jFwJrSDScnraL/YTl/DWHNmo3a+UEGvP0AsVjrHU
+	 4YaFWQVQSi5XEqz2WE0QROW2/hMWGyB7aYhPL7LYNso+krneuoXNVdsZJCY7NyZ2gcw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dydYbPvh;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796865900;
-	bh=2joPOqrZ3ufIhyvEBw+Gto+lR+NZvN7rQtws95Er44U=;
-	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
+	s=default; t=1796866221;
+	bh=GZn/0aT9dTuJgRzsKXSg4CeJREZI0FoGEP8Ch00AeAs=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=LfA7O391usdPihijJBIuJj5YvvWrgY2LW7USHdnInhCX6xFCpFVFIQHVuOH+mbUrT
-	 UtsiTcMS/8vk3mET59tobGf3tK2D5lvtJiSXQGjPSbLmw1S426NdWXZj29U7EcSAvD
-	 7/N9T800vP2yiySHZqEg4pDcS2DmMdLvL82juHn531kgeTPMap+r6ZujmxpT73howf
-	 YoHtWQRs85EIj6m6O73ejebmOjqAjkSZRXb2xvNY+LKsFylXz6fhN4zIu9chfXbgi8
-	 h0kXlwT9Pbnr0B+wvCUZ4q1a/9uuWTbwLZkZEB8r1jzEBLAZlDzaXAgZCD/ql6oXf2
-	 SPvApZOiiU+oA==
+	b=PYjvodzn6BJiUbMz+YDnp8nASdikobHsG9PLmL/eGm0TCfW6bvm6nrGvtNsHsi2X2
+	 niOckM4p7Q78DdYFF+DFR4hgx4tGI71gFUVK3Hh0CAJpCG/2+6fE+ZdSR88koVPldU
+	 Cb22G2fILnMZKylp8AuzrapOOuttzajX3GcXdwrynE8udnvbCQC+x7Uk6DW3AhhYih
+	 Nsmvd5TFiFtDKlIklqbUJdMd0Y3cutoXnYaQit+9lhD6Eg/V93evniW1RYftCV4syI
+	 uBCbVhk0v++S+ixmVp9SpnWHqQcmZUiPAH7sVp+nSzW+ilgg8Ff4e6oQVkz4LJtfEQ
+	 IyI4tlxSeZmgQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F13324053C;
-	Thu, 10 Dec 2026 01:24:59 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 7AE2925E
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:24:58 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6A25081154;
+	Thu, 10 Dec 2026 01:30:21 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id CBD15426
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:30:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 7817D4053C
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:24:58 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id BD68681226
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:30:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YWrNKF34p7CK for <intel-wired-lan@lists.osuosl.org>;
- Thu, 10 Dec 2026 01:24:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 53AE44051C
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::545"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::545; helo=mail-pg1-x545.google.com;
- envelope-from=3ap8zawykdy8vfytjfrzzrwp.nzxtyepw-htcpo-wlywtded.zdfzdw.zcr@flex--kuniyu.bounces.google.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id oepquDHl0qrQ for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 10 Dec 2026 01:30:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D7CD380C3B
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=192.198.163.10
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.10;
+ helo=mgamail.intel.com; envelope-from=samuel.salin@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256
- header.s=20260707 header.b=I+Zh4x1e
-Received: from mail-pg1-x545.google.com (mail-pg1-x545.google.com
- [IPv6:2607:f8b0:4864:20::545])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 53AE44051C
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:24:56 +0000 (UTC)
-Received: by mail-pg1-x545.google.com with SMTP id
- 41be03b00d2f7-cdb45b4ed6bso141589a12.3
- for <intel-wired-lan@lists.osuosl.org>; Wed, 09 Dec 2026 17:24:56 -0800 (PST)
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=dydYbPvh
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id D7CD380C3B
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796865896; x=1797470696; darn=lists.osuosl.org;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=2joPOqrZ3ufIhyvEBw+Gto+lR+NZvN7rQtws95Er44U=;
- b=I+Zh4x1e9/WNVaCzfStbgQG0sQe57KEoVeZzJrWoMUd6RtScwYIpV562qYL+MTpH8U
- 2g1JEMjBypC/x+lzqqICYPuynXuiCuB8L5a4pSGnNXTFWNWNgM62MPZTJqtQQWxDFll7
- Bu9aBXbBZHNh7IZC7f6ImrF6EGK5Mm+vNsb5ACghEivyCNcqT+5fjvd706WrjsyCpCDL
- 8RAL1voSJT71HdjK6aBEHHMQ11BMAUnrn4wiGQVDoDLesJP9i6GN7ACdDC1nFIv6+tyi
- pWCqhQrHYSA/Ykw3Pbp5s5jFhLYgjY+INLXtuVNw3dWIotadNWXna0ZAk/FY/aoaVYDz
- /fiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796865896; x=1797470696;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=2joPOqrZ3ufIhyvEBw+Gto+lR+NZvN7rQtws95Er44U=;
- b=v/THs7eweCkT3JW9NndB+DtNjWCdO4LucEifM6FxGji+/WTbtGinVt9k8Lro2oTJ/7
- VOhm3moRALIouVWcf0zF1LLXh2o8kxZxGbjyCZET28J3yFzkK1IDO+z5lVnGD4072WWh
- LxybEvDRKcU7ef7cMMCadnfUfRZMiT8XdEdgkdNqnzrLlABGxYmA3vWqfNnAs2tOtdLs
- 0Oe4tCZAW/AKZnqSK7OVaS6JetUl4GDIE+Cv6JqcVg/eNro344shb8jRPTm/RhWv8z0J
- 15sslAm0T4VN36vpHl+lxoLRtYApF8n/P5YwfNCr+7zrKLMGYCveQzDZErbU0C/xLBRS
- CebA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHNo0eQ85KU58u1ktamL0wEp1Tr5vpfbGetUkKmAmZKyKj0/jBQGCZe3RxjrF3yYv0736g2gmA/9TGc6xTyVM4=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uEMycQs4JhIKL4AvJiUHqKJv/zZYbEWcciLWcskSA0H6zxk+KNR
- b65PsSQnzqVI1h4x3TBFGf138ZGu39Q33gD3J3GNCVo5MRTukqOW6cIufi0u7tQqzmSHK9swa9B
- tUjb+og==
-X-Received: from pjee8.prod.google.com ([2002:a17:90b:5788:b0:3b3:f122:a04])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2d4f:b0:3ad:ce24:acfa
- with SMTP id 98e67ed59e1d1-3b86f361d9dmr4884920a91.20.1796865896001; Wed, 09
- Dec 2026 17:24:56 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:24:55 +0900
-In-Reply-To: <95c1890b-51f1-435e-a373-e81c5d080f1f@intel.com>
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261207090747.2862150-1-kuniyu@google.com>
- <95c1890b-51f1-435e-a373-e81c5d080f1f@intel.com>
-Message-ID: <axn9Y40ME6zUAApg@google.com>
-Subject: Re: [PATCH v3 iwl-next 0/5] idpf: Avoid IOVA exhaustion under DMA-FQ
- IOMMU.
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Alexander Lobakin <aleksander.lobakin@intel.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Brian Vazquez <brianvv@google.com>, 
- David Decotigny <decot@google.com>, Li Li <boolli@google.com>, 
- Kuniyuki Iwashima <kuni1840@gmail.com>, intel-wired-lan@lists.osuosl.org
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796866219; x=1828402219;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=GZn/0aT9dTuJgRzsKXSg4CeJREZI0FoGEP8Ch00AeAs=;
+ b=dydYbPvh9O4K2Z8IJAzfJDc5wf/N630ewPSKqWFjOJ4FrPJPMOjIZz1d
+ RzvyyDWL+jMBViFaxWlsPJoxU78iZjK8POMnDzNE9408XQuJdWv3eBYsS
+ +5IWwYZhIuSlTR6ENjarvMvbZ403u0pHXL/ZGPgujafyW7nxkNhZb/NKX
+ /eTjk7Bj81pzTMVXMrDa2/qHsju5uMM9smJ77pfwvBaFXCPM6j2JSu57y
+ Ux6q7bYqyB7n9XvuUDP+U675w2hMCpo/cgp8aCvxQ5Q9IzdThhSUMQ3RG
+ M5YoACEXfl81p7oeaIMyQ8e64/1vlPRqEea4W2HfH1CpNb/AYyevTV37e g==;
+X-CSE-ConnectionGUID: 2mOdrjdQR8SVOUh9ug2hfQ==
+X-CSE-MsgGUID: YHtSV/mdSZO4NzBbNTSO3w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5750985"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5750985"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 17:30:12 -0800
+X-CSE-ConnectionGUID: bIsIJOAIRCC+H9WUPb73+g==
+X-CSE-MsgGUID: StEXgmJ3QO62yvekuZonTA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15486017"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 17:30:12 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 17:30:11 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 17:30:11 -0800
+Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.9) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 17:30:11 -0800
+Received: from IA3PR11MB824491.namprd11.prod.outlook.com
+ (2603:10b6:208:626::16) by DS0PR11MB7411.namprd11.prod.outlook.com
+ (2603:10b6:8:150::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 01:29:52 +0000
+Received: from IA3PR11MB824491.namprd11.prod.outlook.com
+ ([fe80::c2b7:5964:96e1:8ffd]) by IA3PR11MB824491.namprd11.prod.outlook.com
+ ([fe80::c2b7:5964:96e1:8ffd%7]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 01:29:45 +0000
+From: "Salin, Samuel" <samuel.salin@intel.com>
+To: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>, "Tantilov, Emil S"
+ <emil.s.tantilov@intel.com>, "intel-wired-lan@lists.osuosl.org"
+ <intel-wired-lan@lists.osuosl.org>
+CC: "Burra, Phani R" <phani.r.burra@intel.com>, "Zaremba, Larysa"
+ <larysa.zaremba@intel.com>, "Hay, Joshua A" <joshua.a.hay@intel.com>,
+ "horms@kernel.org" <horms@kernel.org>, "brianvv@google.com"
+ <brianvv@google.com>, "decot@google.com" <decot@google.com>
+Subject: RE: [PATCH iwl-net v3 1/2] idpf: fix possible race on remove during a
+ reset
+Thread-Topic: [PATCH iwl-net v3 1/2] idpf: fix possible race on remove during
+ a reset
+Thread-Index: AQHda/Ewo//58cjQ90St/nD5X60Ey7cePYKAgDdy1GA=
+Date: Thu, 10 Dec 2026 01:29:45 +0000
+Message-ID: <IA3PR11MB824491E3EB7F74707BE0CD2F1E9B542@IA3PR11MB824491.namprd11.prod.outlook.com>
+References: <20261103235354.1063721-1-emil.s.tantilov@intel.com>
+ <20261103235354.1063721-2-emil.s.tantilov@intel.com>
+ <CH3PR11MB566895F5A5F05574B7DE1C879CE5682@CH3PR11MB566895.namprd11.prod.outlook.com>
+In-Reply-To: <CH3PR11MB566895F5A5F05574B7DE1C879CE5682@CH3PR11MB566895.namprd11.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA3PR11MB824491:EE_|DS0PR11MB7411:EE_
+x-ms-office365-filtering-correlation-id: 87483e3b-492c-4959-f2fb-08df565d12cb
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|1800799024|23010399003|366016|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261028144727099003|261021121427099003|261026121527099003|261021123027099003|261022075727099003|261022105027099003|261026140227099003|261102123227099003|261009223327099003|261009221727099003|261009223027099003|261009220027099003|261009221227099003|11063799006|4143699003;
+x-microsoft-antispam-message-info: 2RehwPSLv7bzo8+ZfU6YXwYM7/ibY7lbLEU4bxmCJXIB/eERORBATDw+WR2osgdWtd2aIIy4YdxXtBZgwkew9QHLvwLopXcUH2hKbBR3gX+PoAerKCZaU6+4IOf2n+w8edqJn4xYBNuH8828tYfuylK+pA9ZbllGvdkkP3MqAY8XdOMddyp7Bmb3aKQ8c6mGU+6rNfXBj2kebegN9MSpzugygr7aiYd3XsqgLue+uOnQ7fxFw1LP+MhM5Ea0ZY8D33awPcquP7usIh9QK/a8YAQ1BqjYbukdhPCZtRnK9rlTOlJI4zEmbzKrt/Iqv7yOz99iHasYy9nnm/989uH0co+cXnNmfGXMlLF8Pw+ZVJsFqb/lWEn+balnzl0uJsm4V5QJYD9wd501HmokfFd30dwL1IIMD/cF0b5Do/IlkxcLPxs+UeliqVlUz7jyxFV0UnrswOZaujpopsaPt9XCpNh/a6bWy9teibws+Qlsil/euuApeVFuczIVPEUqWhD0rQoPqFO1399InN1WBUyV5ICa7h8y4lpb8oAzD1JDfltyoLhXt8tzueLoM+hTxKVYLrMcr4VQ0sNxglI6v/SrKqZapAQeWacBvh1SWSHJ15dCSjGF2VQiSG6OarWEFq2RY+ujjOoKkdv/c+qltLk9ZZog0wRVU8aath6yEC3ekw8E+AJs2KbJRIiDq9UmPEudlcrq9Pv6FuYgz4Xmbu6wN5aGxG9TeCcBevPrOcnsndk=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA3PR11MB824491.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261021121427099003)(261026121527099003)(261021123027099003)(261022075727099003)(261022105027099003)(261026140227099003)(261102123227099003)(261009223327099003)(261009221727099003)(261009223027099003)(261009220027099003)(261009221227099003)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?9XQohAjAlfKm6uSSq/xh1w3SQliPvwemAp2DIPIhDdukcIGzdPGVtA7aJfxF?=
+ =?us-ascii?Q?mwaiO5yLinm9g60w/WJvt0LbFuX/ftEzYD+WlucEqh4343QEkATWq2h0Pvt3?=
+ =?us-ascii?Q?GB6aapcG1ZkPNC+GPBcD2FSGTe1fYXuDvT2+nlZDg76imWbwqGSxHhnVSIue?=
+ =?us-ascii?Q?yUoCy3DvpRS6DlOKIM+mRtmKD0n8b3pQgFP8ODN/Ozxk4jeNO3raOzwUm+zf?=
+ =?us-ascii?Q?pLFLNBK8eFSAurAXkL5jHC5LAU2tMtes4sV8vwFT1eKirrTanhbkhzdPfV2E?=
+ =?us-ascii?Q?GzRDFg3xCP5IcetUMgXmlGC1VFHh06VWAhf88f2o3TlRuJvWrngU9ypNu2VJ?=
+ =?us-ascii?Q?Z8moHfrPqrNDTgkQU5lynFAXFwnkmoK2Jl3bojPPLONz+l1/l2u2e4auVESS?=
+ =?us-ascii?Q?2Ctl7lI487TfhNIXFM5qssicJQTFjCZLLrL+eFn3YkUKC4MRnHCevTgVoS68?=
+ =?us-ascii?Q?0KbCSmnyybhOB5PAQQj1L6WlXlwacljDeVtkX4rt1SuT76HXLr9d6H9U/CdW?=
+ =?us-ascii?Q?7rpOYnfpzY6a7Gq7Gx8fKqzT1oo1dWfRdyRAUIsvo/1kQ+y/+Zp3J/5CZN6M?=
+ =?us-ascii?Q?e9XR8C/42Evy/oHtWgHptDN0V1JkMxGvFlQRbyubtTWoi76ksGbo++jtALdA?=
+ =?us-ascii?Q?xJk4asyMBzr6w+otohReKpi15CqAWSO/LuW1Ln+7Ys9341qBzl0RY2cAHwvz?=
+ =?us-ascii?Q?q4AJT+U9HK6w0wU9lEWK/MqZaMleuQwBBusH09MyOa+tpvEUFJRERO98blWb?=
+ =?us-ascii?Q?jgbw75ExxJ9RXYAoDO/q9TsjbkW6pIwADSYcjjNIj4e4ueFPxOLpAD+GjrmB?=
+ =?us-ascii?Q?csCueOTxoHcYGvn6xSsmBaF1MZxv+bPGI4jkR/KuzVz356H2JR/kDUyRPmlT?=
+ =?us-ascii?Q?6KvJSZd1p38sMph34cbdpLs7dUC9XYcVKPddGiBrS1p9VEpE2rn2RxQa4Rcu?=
+ =?us-ascii?Q?AUQVaGInDIh2jpuzdVApX8NpPaX480nsukdGV+eTYbG9eINpqoJcOrTMZTo+?=
+ =?us-ascii?Q?YXqJ3+Qtms8blzrQAtd8Ly08CA/3M9Qh1q1wvPjYgipDqiMcrdhsGcj/kFO4?=
+ =?us-ascii?Q?XQ+3O3Ao0j/uSvoqlWiAlLCg/NiHpL1T0Jox/xGeGDkR3qEBF/+1vPiZn8W/?=
+ =?us-ascii?Q?oTEPo62NaJDxnpfnbOUdqYQMc15aNDIoIjqvAdaj0Y/IbIPyHoymX9Y0yxpp?=
+ =?us-ascii?Q?GzhaFcCRp6x/g506ej8UbrKYKjDrY1iFxXarabeGz0EN+8/QLFF7zr1HJ22n?=
+ =?us-ascii?Q?EPm71Gz0u3jpthl6CPnMZBSl3CEBL5ASed2wLsk3S6ESfBf8yj5y8WPcf2a6?=
+ =?us-ascii?Q?YjNbPDSwJPI2169eGxS0KLoVX/kz9eTiEeATwlo06Y2Jf6qjxZFSiis2X1Ks?=
+ =?us-ascii?Q?tMNbDkBAKQ4O+vcTIhAwViSTuCZRP6QTiXAwinDZ7SxVRZ+sbFLGzIPkaVY6?=
+ =?us-ascii?Q?ulC8f1+lzn+8H1/u62v6d92d/LSXZamwiyoVlC7sah7lpcDQA0KtMpbcJ4Mz?=
+ =?us-ascii?Q?ZROWVzv8mWdTRELDvkA9ffszTng31FsQHnG9Qjs+rwZ3Sj00MVzkvya0NHrZ?=
+ =?us-ascii?Q?BFI8nqUBHoLQkhqaCqASjCWGa9qicIGwvCCimbrFJoApk+rENVt2QDBKt/MR?=
+ =?us-ascii?Q?4V6L8tjhk1SEGP9lywterlwsEoKiAHanxbQeePlICE7z0iPNxhSkQBCeeoVI?=
+ =?us-ascii?Q?0Mu+S5AbUbqT5+VJF1FtnLYxmA8UOnvsagTYE7ONXM9IFdLTNT5eT2hPKcsB?=
+ =?us-ascii?Q?3MS69mdi+A=3D=3D?=
 Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: ZrmFgmv2R4BZ6ejPjE+dwFdUr26wMIgZcin6zIRSk8cp7gruF1+9CCc2yBqXrwnR3W0D7lpn3oatqO2urnEtjlvWb+PlD7kkkaI+nBBc3X5F+lFEXlJjbhMxxt177kAFVv2xfW67+i5RUfwCofaEAEdWFosk1iw+DSRKgFm74ubIQ5GypRg59ebCWLEoGqELr2VWXXbE0u6Sr08FVgS+sM1YEbRbdO27VSc5XGFmitYA2JBoFT2hBNODGGeY3a9TykYr8YQf5ztGQCMXxXVHrUAU/pj24Ri3VpWIYLLsks73HZ4RGJoYRSw++vjovt5ijqT5R+eShmbrjp3cO7XTPw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB824491.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 87483e3b-492c-4959-f2fb-08df565d12cb
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 01:29:45.7158 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: oVqc38sgVhPan+Ycu3xQ4tBO3iOumc4xfXtWsstLYozLCPoMbZyeDQ+wDcs9luoeLB1Cx/o9WixYF5CYyfuSLA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB7411
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -150,236 +243,130 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026 17:38:43 +0100, Alexander Lobakin wrote:
-> From: Kuniyuki Iwashima <kuniyu@google.com>
-> Date: Mon,  7 Dec 2026 18:07:13 +0900
-> 
-> > Under an IOMMU DMA-FQ domain, page_pool keeps Rx pages DMA-mapped
-> > until they are returned to the pool.
-> > 
-> > With many concurrent TCP flows, packets waiting in receive and
-> > out-of-order queues during retransmissions pin thousands to
-> > millions of payload pages in sockets, exhausting the 32-bit IOVA
-> > space and causing alloc_iova() contention and Rx drops.
-> > 
-> > When running tcp_stream with 100000 flows,
-> > 
-> >   # tcp_stream -6 --suicide-length=2000 --min-rto=5 --num-threads=256 \
-> >     --test-length=30 --num-flows=100000 --num-ports=20 -B 65536
-> > 
-> > on the server side, Rx payload pages pinned in socket queues saturate
-> > the 32-bit IOVA window, causing every subsequent DMA mapping (including
-> > Tx in idpf_tx_splitq_frame()) to contend on alloc_iova(), and perf
-> > shows heavy contention with 13.8M dropped packets:
-> > 
-> >     21.62%  switchto-defaul  [kernel.kallsyms]   [k] queued_spin_lock_slowpath
-> >             |
-> >             ---queued_spin_lock_slowpath
-> >                _raw_spin_lock_irqsave
-> >                alloc_iova
-> >                alloc_iova_fast
-> >                iommu_dma_alloc_iova
-> >                __iommu_dma_map
-> >                __iommu_dma_map_phys
-> >                iommu_dma_map_phys
-> >                dma_map_phys
-> >                idpf_tx_splitq_frame
-> >                dev_hard_start_xmit
-> >                sch_direct_xmit
-> >                __qdisc_run
-> > 
-> >   # ethtool -S eth1 | grep -E 'ingress_drop3|rx-hsplit'
-> >      rx-hsplit: 92006
-> >      rx-hsplit_hbo: 393
-> >      ingress_drop3.packets: 488310980   # before neper
-> >      ingress_drop3.bytes: 1989178010650
-> > 
-> >      rx-hsplit: 27779097
-> >      rx-hsplit_hbo: 611
-> >      ingress_drop3.packets: 502138587   # after neper
-> >      ingress_drop3.bytes: 2046991419840
-> > 
-> >   # dmesg
-> >   [ 1291.279869] idpf 0000:01:00.0: Using 56-bit DMA addresses
-> > 
-> > On the client side, we can see many retransmissions, and the
-> > throughput is 161 Gbps w/ 200G NIC.
-> > 
-> >   remote_throughput=161031856462
-> > 
-> >   TcpInSegs                       19235891           0.0
-> >   TcpOutSegs                      225122216          0.0
-> >   TcpRetransSegs                  20767366           0.0
-> > 
-> > This series fixes the issue by using a coherent DMA buffer for
-> > fixed-size Rx headers and allowing page_pool pages to be unmapped
-> > early in idpf once active DMA mappings exceed a per-queue threshold:
-> > 
-> > Patch 1 refactors idpf_rx_post_buf_desc() to reuse
-> > idpf_rx_update_bufq_desc() ahead of the DMA changes.
-> > 
-> > Patch 2 allocates a coherent DMA buffer array per buffer queue
-> > for Rx header split when an IOMMU DMA domain is active on a
-> > DMA-coherent device without XDP, copying headers into napi_alloc_skb()
-> > to avoid header page pinning and per-packet IOMMU mapping churn.
-> 
-> I wanted to introduce a coherent buffer array in libeth. The problem
-> is that this actually doesn't play with XDP and as you can see, this
-> involves a lot of branches.
-> I wouldn't really limit this to one driver as ice also has header split
-> and uses libeth, also mlx5 uses the same approach with a coherent array
-> for headers.
-> 
-> I can't currently say right away how to make this work with XDP as it
-> relies on mem_type which must be the same for the entire
-> xdp_buff/xdp_frame, both the header and the frags. Maybe we could
-> introduce a new flag which would indicate the header of this
-> buff/frame is from a coherent pool and should not be freed?
-> 
-> OR
-> 
-> you can make a new Page Pool "memory provider" which will allocate
-> a coherent array right away, presplit it, and use PP cache all the
-> time without allocating/freeing/mapping/unmapping anything. Drivers
-> could opt-in using a page_pool_params flag or so. This would be even
-> more universal as you wouldn't have to mess with anything else --
-> xdp_buff/xdp_frame can mix buffers from different pools (not sure
-> about providers stuff) and libeth would also work right away (and
-> it has a separate function to create a page_pool for headers, so you
-> could opt-in there).
-> 
-> I don't currently have much time to play with this unfortunately,
-> but if you'd like to, that would be nice.
+> -----Original Message-----
+> From: Loktionov, Aleksandr <aleksandr.loktionov@intel.com>
+> Sent: Wednesday, November 4, 2026 10:31 AM
+> To: Tantilov, Emil S <emil.s.tantilov@intel.com>; intel-wired-
+> lan@lists.osuosl.org
+> Cc: Burra, Phani R <phani.r.burra@intel.com>; Zaremba, Larysa
+> <larysa.zaremba@intel.com>; Hay, Joshua A <joshua.a.hay@intel.com>;
+> horms@kernel.org; brianvv@google.com; decot@google.com
+> Subject: RE: [PATCH iwl-net v3 1/2] idpf: fix possible race on remove dur=
+ing a
+> reset
+>=20
+>=20
+>=20
+> > -----Original Message-----
+> > From: Emil Tantilov <emil.s.tantilov@intel.com>
+> > Sent: Wednesday, November 4, 2026 12:54 AM
+> > To: intel-wired-lan@lists.osuosl.org
+> > Cc: Burra, Phani R <phani.r.burra@intel.com>; Zaremba, Larysa
+> > <larysa.zaremba@intel.com>; Hay, Joshua A <joshua.a.hay@intel.com>;
+> > horms@kernel.org; brianvv@google.com; decot@google.com
+> > Subject: [PATCH iwl-net v3 1/2] idpf: fix possible race on remove
+> > during a reset
+> >
+> > Reset and remove can race, leaving NAPI registered and enabled:
+> >
+> > modprobe idpf& sleep 1; ip link set eth0 up& rmmod idpf
+> >
+> >   WARNING: net/core/dev.c:7699 at __netif_napi_del_locked+0x11a/0x130,
+> > CPU#30: rmmod/22393
+> >   ...
+> >   RIP: 0010:__netif_napi_del_locked+0x11a/0x130
+> >   ...
+> >   Call Trace:
+> >   <TASK>
+> >   free_netdev+0x110/0x2a0
+> >   idpf_vport_dealloc+0x452/0x460 [idpf]
+> >   idpf_deinit_task+0x51/0x70 [idpf]
+> >   idpf_vc_core_deinit+0x32/0x170 [idpf]
+> >   idpf_remove+0x40/0x200 [idpf]
+> >   pci_device_remove+0x40/0xa0
+> >   device_release_driver_internal+0x1a9/0x210
+> >   driver_detach+0x4b/0x90
+> >   bus_remove_driver+0x70/0x100
+> >   pci_unregister_driver+0x2e/0xb0
+> >   __do_sys_delete_module.constprop.0+0x190/0x2e0
+> >   do_syscall_64+0xc8/0x6b0
+> >   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+> >   RIP: 0033:0x7fe628130beb
+> >
+> > Make sure to call idpf_vport_stop() in idpf_stop(), irrespective of
+> > the IDPF_REMOVE_IN_PROG state, to allow a reset racing with remove to
+> > tear down NAPI in idpf_detach_and_close(), which runs under RTNL lock.
+> >
+> > IDPF_VPORT_UP is modified under RTNL as idpf_vport_stop() and
+> > idpf_up_complete() either take the lock themselves or are reached from
+> > callbacks that do. Move the test inside the RTNL section so the test
+> > and the teardown are atomic with respect to a racing close, and assert
+> > the lock is held to keep the invariant documented and enforced.
+> >
+> > Fixes: 2e281e1155fc ("idpf: detach and close netdevs while handling a
+> > reset")
+> > Signed-off-by: Emil Tantilov <emil.s.tantilov@intel.com>
+> > ---
+> >  drivers/net/ethernet/intel/idpf/idpf_lib.c | 13 ++++++-------
+> >  1 file changed, 6 insertions(+), 7 deletions(-)
+> >
+> > diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> > b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> > index 2130bbef0c17..791ebff98507 100644
+> > --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> > +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> > @@ -1005,12 +1005,14 @@ static void idpf_vport_stop(struct idpf_vport
+> > *vport, bool rtnl)
+> >  	struct idpf_queue_id_reg_info *chunks;
+> >  	u32 vport_id =3D vport->vport_id;
+> >
+> > -	if (!test_bit(IDPF_VPORT_UP, np->state))
+> > -		return;
+> > -
+> >  	if (rtnl)
+> >  		rtnl_lock();
+> >
+> > +	/* IDPF_VPORT_UP should only be changed under RTNL */
+> > +	ASSERT_RTNL();
+> > +	if (!test_bit(IDPF_VPORT_UP, np->state))
+> > +		goto unlock;
+> > +
+> >  	netif_carrier_off(vport->netdev);
+> >  	netif_tx_disable(vport->netdev);
+> >
+> > @@ -1036,6 +1038,7 @@ static void idpf_vport_stop(struct idpf_vport
+> > *vport, bool rtnl)
+> >  	idpf_vport_intr_rel(rsrc);
+> >  	clear_bit(IDPF_VPORT_UP, np->state);
+> >
+> > +unlock:
+> >  	if (rtnl)
+> >  		rtnl_unlock();
+> >  }
+> > @@ -1052,12 +1055,8 @@ static void idpf_vport_stop(struct idpf_vport
+> > *vport, bool rtnl)
+> >   */
+> >  static int idpf_stop(struct net_device *netdev)  {
+> > -	struct idpf_netdev_priv *np =3D netdev_priv(netdev);
+> >  	struct idpf_vport *vport;
+> >
+> > -	if (test_bit(IDPF_REMOVE_IN_PROG, np->adapter->flags))
+> > -		return 0;
+> > -
+> >  	idpf_vport_ctrl_lock(netdev);
+> >  	vport =3D idpf_netdev_to_vport(netdev);
+> >
+> > --
+> > 2.37.3
+>=20
+> Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 
-Both ideas sound interesting!  I'll give it a shot after this
-series :)
-
-One concern with a fixed-size coherent pool passed directly to
-napi_build_skb() is that 100k sockets pinning skbs would still
-exhaust the pool unless we copy headers and recycle slots
-immediately (like mlx5 does).
-
-> 
-> Does this particular issue (head page pinning) play sufficient role
-> in the overall picture or this could be postponed for now?
-> 
-> If it's critical, another quick fix would be to use napi_alloc_skb() +
-> memcpy() in case of no XDP program, then you could recycle the header
-> buffer right after building an skb and it wouldn't be anyhow related
-> to it -- basically what your patch does, but without a separate array.
->
-
-Yes, it is critical.  With 100k flows sharing 4 header slots (1024B
-truesize each) per 4 KiB page in hdr_pp, a single stalled flow pins the
-entire 4 KiB page and its IOVA, and header pages alone can still exhaust
-the 32-bit IOVA window.
-
-Since this is urgent for us, I considered the quick fix too and picked
-the coherent array first to keep header ring IOVA smaller and avoid
-hdr_pp alloc/recycle.
-
-Still, I'm happy to switch to napi_alloc_skb() + memcpy() + immediate
-recycle in libeth (which also cuts skb head truesize from 1024B to
-512B and avoids duplicating the Rx path in idpf).
-
-
-> > 
-> > Patches 3-4 annotate concurrent accesses around pp_magic and add
-> > opt-in page_pool early DMA unmapping (page_pool_enable_dma_unmap(),
-> > page_pool_dma_mapped_pages(), and page_pool_dma_unmap_netmem()).
-> > 
-> > Patch 5 enables early DMA unmapping for idpf Rx payload queues
-> > without XDP on DMA-coherent devices under IOMMU_DOMAIN_DMA_FQ.
-> > Normal page_pool DMA caching is kept while active mappings remain
-> > at or below a per-queue threshold (splitting a 2G IOVA budget
-> > across all vports), and pages above the threshold are unmapped once
-> > their descriptors complete.
-> 
-> This also looks like any driver can suffer from this? Is there any way
-> maybe to make this more generic?
-
-Our internal NIC driver also migrated to page_pool around the same
-time and hit the exact same issue under DMA-FQ IOMMU.
-
-Patches 3-4 are already generic in page_pool.  Doing the unmap tracking
-inside page_pool itself is tricky when pages are shared across multiple
-descriptors via page_pool_alloc_frag(), unless we stop splitting pages
-and inflate truesize.
-
-I can move Patch 5's tracking/unmapping into libeth so both idpf and
-ice share it.  Does that sound good for v4?
-
-Thanks !
-
-
-> 
-> > 
-> > With this series on the same 100k-flow workload, server-side Rx
-> > drops fall from 13.8M to ~460K (steady state), client retransmissions
-> > drop by ~8x (from 20.8M to ~2.5M), throughput recovers from 161 Gbps
-> > to 177 Gbps mean with zero 56-bit DMA fallback, and single-flow
-> > same-CPU tcp_stream (1 queue) shows no regression (97.35 Gbps vs
-> > 97.35 Gbps baseline, compared to 68.49 Gbps / -29.6% with v1).
-> > 
-> > Note: Two pre-existing Rx header split overflow fixes (in
-> > idpf_rx_hsplit_wa() and idpf_rx_rsc()) are sent separately to
-> > iwl-net:
-> > 
-> >   https://lore.kernel.org/intel-wired-lan/20261207025251.1774574-1-kuniyu@google.com/
-> > 
-> > 
-> > Changes:
-> >   v3:
-> >     * Patch 2
-> >       * Clear HSPLIT_COHERENT on bufq and rxq when releasing queues
-> >     * Patch 4
-> >       * Add ____cacheline_aligned_in_smp to dma_unmap_cnt
-> >       * Order dma_unmap_cnt before pool teardown with smp_mb__after_atomic()
-> >         and atomic_read_acquire()
-> >       * Return an error code from page_pool_enable_dma_unmap()
-> >     * Patch 5
-> >       * Estimate num_bufqs from the current vport and num_alloc_vports
-> >         instead of iterating adapter->vports
-> >       * Skip early DMA unmapping on untrusted PCI devices
-> >       * Check return value of page_pool_enable_dma_unmap()
-> > 
-> >   v2: https://lore.kernel.org/intel-wired-lan/20261205125237.2290932-1-kuniyu@google.com/
-> >     * Replace v1's unconditional DMA unmapping (page_pool
-> >       dma_sync_for_cpu and libeth fq.no_dma_map patches, which
-> >       regressed single-flow throughput by ~30%) with opt-in
-> >       page_pool early DMA unmapping (patches 3-4) and
-> >       threshold-based unmapping in idpf (patch 5)
-> >     * Coalesce contiguous payload frags and count dropped EOP
-> >       frames against NAPI budget in idpf_rx_splitq_clean_skb()
-> >       (patch 2)
-> > 
-> >   v1: https://lore.kernel.org/intel-wired-lan/20261202065737.207610-1-kuniyu@google.com/
-> > 
-> > 
-> > Kuniyuki Iwashima (5):
-> >   idpf: Reuse idpf_rx_update_bufq_desc() in idpf_rx_post_buf_desc().
-> >   idpf: Use coherent DMA buffer for Rx header split without XDP.
-> >   netmem: Annotate data-races around pp_magic.
-> >   page_pool: Allow drivers to unmap DMA before returning pages.
-> >   idpf: Unmap Rx payload pages above mapped threshold under DMA-FQ
-> >     IOMMU.
-> > 
-> >  drivers/net/ethernet/intel/idpf/idpf_txrx.c | 579 +++++++++++++++++---
-> >  drivers/net/ethernet/intel/idpf/idpf_txrx.h |  29 +-
-> >  include/linux/mm.h                          |   4 +-
-> >  include/net/page_pool/helpers.h             |  26 +
-> >  include/net/page_pool/types.h               |  16 +
-> >  net/core/netmem_priv.h                      |   8 +-
-> >  net/core/page_pool.c                        | 124 ++++-
-> >  7 files changed, 676 insertions(+), 110 deletions(-)
-> 
-> Thanks,
-> Olek
+Tested-by: Samuel Salin <Samuel.salin@intel.com>
