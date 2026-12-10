@@ -1,112 +1,145 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD4B606A329
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 01:19:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31ED8606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 01:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=icohWDga;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN9M2hZa
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=LfA7O391;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I+Zh4x1e
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1898D83673;
-	Thu, 10 Dec 2026 01:19:14 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0DE724051C;
+	Thu, 10 Dec 2026 01:25:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id s6sK5ECijSsK; Thu, 10 Dec 2026 01:19:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3858483684
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796865553;
-	b=BTlBPQdeHG04C2m+4Pk7qKH01ro4qgnlweMwo5HCymqBCf/4smJYBFvvnCR0pGqlL5pl
-	 PG2WnqkHLFPCoHgqaUQZ9QvCIInsKG2Spd3Wjr+wCQL4/qTTrsyjp0UU334QoNQlHvGLr
-	 66WnDx3AwKOhn7dSUAKHTHzsB4od9gmep2ZiPgnMcLMbE8uBl08FAvHIuB/6DgHRgVWF0
-	 g68By85pl5HjrCUvMKYXLbw1x9uRCgauXR2oufvqxWC88AAIPfycEk7BDUcoHKhhbEDEf
-	 beipkvV3HHRKzAQTvIbCe2coN5D+850jsbF5znEDMjOPbhghUAsw0znou1EYuAyVIpg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kqiP_b_tFVmD; Thu, 10 Dec 2026 01:25:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F13324053C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796865900;
+	b=m12m7XWwSjrPdf2gI5c7iXIBspdz4dIYCtJ/cJnTzSxmX8XOWPquLZ9PAtq8aQ2YXbrY
+	 K4JnjsNdmyHaI9VYKF56nMRucKbV61bvO2AA9Rh5Vl1FMeoMSBVXb3VIFdldBDnCsZVqi
+	 m69cw+RXAi7XL+hRUtKKtVmOOr2sk/dhwNgF6gJDTZ1XIfQDI9Fb1vSfrMJfigjQLmgmZ
+	 jCMWVmwWAqisSB6ntc0luA+zY418opx6c05JzbdQ/RyzbbVLgc7tjxbNqOffRnZWW1jwo
+	 i05Llp02SGqB5JEJ5/HurzrREw1FqmDNg0PuhlEizMUEetXuhTMKFOQCMIx3Ji5VDaQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796865553;
+	c=relaxed/relaxed; t=1796865900;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=Up0/pN2imPga9tOlaXGd1XvtiL4QhuHjAmvMLBBpZ2Q=;
-	b=Mmvftr3YygY4L/64xamIPGM6LzJhS6thN8O46prHD+dfchK2Sk9ZA3YBKIby6+Ka2iQd
-	 DSIR2CNByQGNOJOeejY8NjVt1WK2GKoGqCNoOqq6Ni5W6wnW8RiXX6K/Gj6iByteAXFb9
-	 /shOtCd9QItOejY+/zlswDwj0IYa6ugJe7m/Wp1C/LF/XLMIMA0KKyMScWUw0SQOVVfzD
-	 YVwxOUSt85GnBMVWInGMNR3TL5b4ZSQTJNrNOCnVq3KjL+RWp0ySAljSlEJeHubYY22p8
-	 I8fJSZFAnbEBFeUdxYAH7Y0xN0CPnYb8KohMTXb2JuWk37qYVJaHLdwN3sNlmfE48+g==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=2joPOqrZ3ufIhyvEBw+Gto+lR+NZvN7rQtws95Er44U=;
+	b=Z7L4Dp13MpnlSarLydP+vaaGV1JoTWgMdB/Yjggv7cRzdedfR6fNa65WzYJL8lMKCDds
+	 MYDcTB7g3jhP+RY2P+KfZ41b6EMkUBG62APz3UFfOhg3eLnu6SbTl5vNX+/FnYy8E1i0r
+	 uObBNxQatiXfgxJjjH/zHhLLtepKNFb+g/YC0RNjGiFtaVimHuEf02vbKqaVqzVtbqsdt
+	 XgQ9P8X+eJ9OCTd0fuEHEPh7Ie1W/NV4KIBil/MN1009NWVlCqD2YzZZQ8mf1rFP7CZsX
+	 lrjnpBFIYwoeO6HBGEj2XBe6PgEQsU/v52V8Ec0z3ILhLTIT+o4+4niVW7ZSpAGKZ7A==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I+Zh4x1e;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796865553;
-	bh=Up0/pN2imPga9tOlaXGd1XvtiL4QhuHjAmvMLBBpZ2Q=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
+	s=default; t=1796865900;
+	bh=2joPOqrZ3ufIhyvEBw+Gto+lR+NZvN7rQtws95Er44U=;
+	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=icohWDga3a+B2G5v0bPU0VzpobkDV0OXeP6Tqi366kXv376DqVpyBjS1Q6zXZW47v
-	 QgXEOHES9+Ux/pxeOc7x+b1870fnesQoRLA7U4/0NKzBekNWa8ewZtaVrO5wakPbV8
-	 HlcdZVeDy8XXdbqdqVaneKD4pu+kmXqSNFPHoIyle+kbfQBV1zWkHmNDzM2/EdRbCd
-	 hWFTDvBALV6oHNxK9RAdxblkXcIZ2APH0QrKAjRDmaYyU3b6CD3GTcZPijOcrh15Gt
-	 DN1Nr81Vj2Xqh59Q1g2ewySARzfTvmWvU15SVby6ohoWKGs/l6YbZHe+8rsO9yLPZD
-	 ClU3yeqsljYnQ==
+	 From;
+	b=LfA7O391usdPihijJBIuJj5YvvWrgY2LW7USHdnInhCX6xFCpFVFIQHVuOH+mbUrT
+	 UtsiTcMS/8vk3mET59tobGf3tK2D5lvtJiSXQGjPSbLmw1S426NdWXZj29U7EcSAvD
+	 7/N9T800vP2yiySHZqEg4pDcS2DmMdLvL82juHn531kgeTPMap+r6ZujmxpT73howf
+	 YoHtWQRs85EIj6m6O73ejebmOjqAjkSZRXb2xvNY+LKsFylXz6fhN4zIu9chfXbgi8
+	 h0kXlwT9Pbnr0B+wvCUZ4q1a/9uuWTbwLZkZEB8r1jzEBLAZlDzaXAgZCD/ql6oXf2
+	 SPvApZOiiU+oA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3858483684;
-	Thu, 10 Dec 2026 01:19:13 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id D7DC625E
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:19:11 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id F13324053C;
+	Thu, 10 Dec 2026 01:24:59 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7AE2925E
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:24:58 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id D544D4015A
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:19:11 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 7817D4053C
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:24:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tKrkJf9bEdjK for <intel-wired-lan@lists.osuosl.org>;
- Thu, 10 Dec 2026 01:19:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A6C4C400B4
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YWrNKF34p7CK for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 10 Dec 2026 01:24:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 53AE44051C
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::545"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::545; helo=mail-pg1-x545.google.com;
+ envelope-from=3ap8zawykdy8vfytjfrzzrwp.nzxtyepw-htcpo-wlywtded.zdfzdw.zcr@flex--kuniyu.bounces.google.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=XN9M2hZa
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp2.osuosl.org (Postfix) with ESMTPS id A6C4C400B4
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:19:10 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7C66760606;
- Thu, 10 Dec 2026 01:19:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241F41F0092B;
- Thu, 10 Dec 2026 01:19:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796865548;
- bh=Up0/pN2imPga9tOlaXGd1XvtiL4QhuHjAmvMLBBpZ2Q=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=XN9M2hZaMPM1qYpP+jYItbDk1wUWa3V8ceprx+yWjMq26u34BeeC0nGQjkVNlCSbL
- 1jm6cfw0A1SrvyANehjJCy6LT1bc/qbGFmDZ3Axsh5ovkxuUlokrRML2EX5au825GA
- gRB07Qbr37UyAiDkpdMbANOPnAWjzu7+AIF5Ct8kSVCsKpFKMp32q04ByJ1Sa9Picz
- BiczH/aIZiB8tXLoUKlmx4CBO6bJU/tVrg+Dbi+b1aIv9m7OYZ9uDeUrpFZ950pX1i
- Tt8D/2x2cC38r3mZgJeqg0DFRZRBspUgXD3Ga3DAXLJwaY+u625SDY7P2I6rOmig6y
- OXChO7iLYrPQg==
-Message-ID: <sashiko-outbox-259961@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-net v2] e1000e: add Dell Pro 14 systems to disable
- K1 list
-To: "ChunAn Wu" <an.wu@canonical.com>
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261209011831.445883-1-an.wu@canonical.com>
-References: <20261209011831.445883-1-an.wu@canonical.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256
+ header.s=20260707 header.b=I+Zh4x1e
+Received: from mail-pg1-x545.google.com (mail-pg1-x545.google.com
+ [IPv6:2607:f8b0:4864:20::545])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 53AE44051C
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 01:24:56 +0000 (UTC)
+Received: by mail-pg1-x545.google.com with SMTP id
+ 41be03b00d2f7-cdb45b4ed6bso141589a12.3
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 09 Dec 2026 17:24:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796865896; x=1797470696; darn=lists.osuosl.org;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=2joPOqrZ3ufIhyvEBw+Gto+lR+NZvN7rQtws95Er44U=;
+ b=I+Zh4x1e9/WNVaCzfStbgQG0sQe57KEoVeZzJrWoMUd6RtScwYIpV562qYL+MTpH8U
+ 2g1JEMjBypC/x+lzqqICYPuynXuiCuB8L5a4pSGnNXTFWNWNgM62MPZTJqtQQWxDFll7
+ Bu9aBXbBZHNh7IZC7f6ImrF6EGK5Mm+vNsb5ACghEivyCNcqT+5fjvd706WrjsyCpCDL
+ 8RAL1voSJT71HdjK6aBEHHMQ11BMAUnrn4wiGQVDoDLesJP9i6GN7ACdDC1nFIv6+tyi
+ pWCqhQrHYSA/Ykw3Pbp5s5jFhLYgjY+INLXtuVNw3dWIotadNWXna0ZAk/FY/aoaVYDz
+ /fiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796865896; x=1797470696;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=2joPOqrZ3ufIhyvEBw+Gto+lR+NZvN7rQtws95Er44U=;
+ b=v/THs7eweCkT3JW9NndB+DtNjWCdO4LucEifM6FxGji+/WTbtGinVt9k8Lro2oTJ/7
+ VOhm3moRALIouVWcf0zF1LLXh2o8kxZxGbjyCZET28J3yFzkK1IDO+z5lVnGD4072WWh
+ LxybEvDRKcU7ef7cMMCadnfUfRZMiT8XdEdgkdNqnzrLlABGxYmA3vWqfNnAs2tOtdLs
+ 0Oe4tCZAW/AKZnqSK7OVaS6JetUl4GDIE+Cv6JqcVg/eNro344shb8jRPTm/RhWv8z0J
+ 15sslAm0T4VN36vpHl+lxoLRtYApF8n/P5YwfNCr+7zrKLMGYCveQzDZErbU0C/xLBRS
+ CebA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHNo0eQ85KU58u1ktamL0wEp1Tr5vpfbGetUkKmAmZKyKj0/jBQGCZe3RxjrF3yYv0736g2gmA/9TGc6xTyVM4=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uEMycQs4JhIKL4AvJiUHqKJv/zZYbEWcciLWcskSA0H6zxk+KNR
+ b65PsSQnzqVI1h4x3TBFGf138ZGu39Q33gD3J3GNCVo5MRTukqOW6cIufi0u7tQqzmSHK9swa9B
+ tUjb+og==
+X-Received: from pjee8.prod.google.com ([2002:a17:90b:5788:b0:3b3:f122:a04])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:2d4f:b0:3ad:ce24:acfa
+ with SMTP id 98e67ed59e1d1-3b86f361d9dmr4884920a91.20.1796865896001; Wed, 09
+ Dec 2026 17:24:56 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:24:55 +0900
+In-Reply-To: <95c1890b-51f1-435e-a373-e81c5d080f1f@intel.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 01:19:07 +0000
+Mime-Version: 1.0
+References: <20261207090747.2862150-1-kuniyu@google.com>
+ <95c1890b-51f1-435e-a373-e81c5d080f1f@intel.com>
+Message-ID: <axn9Y40ME6zUAApg@google.com>
+Subject: Re: [PATCH v3 iwl-next 0/5] idpf: Avoid IOVA exhaustion under DMA-FQ
+ IOMMU.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Alexander Lobakin <aleksander.lobakin@intel.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Brian Vazquez <brianvv@google.com>, 
+ David Decotigny <decot@google.com>, Li Li <boolli@google.com>, 
+ Kuniyuki Iwashima <kuni1840@gmail.com>, intel-wired-lan@lists.osuosl.org
+Content-Type: text/plain; charset="us-ascii"
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -117,85 +150,236 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] e1000e: Nova Lake K1 disable quirks untested after recent
-  Nova Lake K1 fixes
---
+On Wed, 09 Dec 2026 17:38:43 +0100, Alexander Lobakin wrote:
+> From: Kuniyuki Iwashima <kuniyu@google.com>
+> Date: Mon,  7 Dec 2026 18:07:13 +0900
+> 
+> > Under an IOMMU DMA-FQ domain, page_pool keeps Rx pages DMA-mapped
+> > until they are returned to the pool.
+> > 
+> > With many concurrent TCP flows, packets waiting in receive and
+> > out-of-order queues during retransmissions pin thousands to
+> > millions of payload pages in sockets, exhausting the 32-bit IOVA
+> > space and causing alloc_iova() contention and Rx drops.
+> > 
+> > When running tcp_stream with 100000 flows,
+> > 
+> >   # tcp_stream -6 --suicide-length=2000 --min-rto=5 --num-threads=256 \
+> >     --test-length=30 --num-flows=100000 --num-ports=20 -B 65536
+> > 
+> > on the server side, Rx payload pages pinned in socket queues saturate
+> > the 32-bit IOVA window, causing every subsequent DMA mapping (including
+> > Tx in idpf_tx_splitq_frame()) to contend on alloc_iova(), and perf
+> > shows heavy contention with 13.8M dropped packets:
+> > 
+> >     21.62%  switchto-defaul  [kernel.kallsyms]   [k] queued_spin_lock_slowpath
+> >             |
+> >             ---queued_spin_lock_slowpath
+> >                _raw_spin_lock_irqsave
+> >                alloc_iova
+> >                alloc_iova_fast
+> >                iommu_dma_alloc_iova
+> >                __iommu_dma_map
+> >                __iommu_dma_map_phys
+> >                iommu_dma_map_phys
+> >                dma_map_phys
+> >                idpf_tx_splitq_frame
+> >                dev_hard_start_xmit
+> >                sch_direct_xmit
+> >                __qdisc_run
+> > 
+> >   # ethtool -S eth1 | grep -E 'ingress_drop3|rx-hsplit'
+> >      rx-hsplit: 92006
+> >      rx-hsplit_hbo: 393
+> >      ingress_drop3.packets: 488310980   # before neper
+> >      ingress_drop3.bytes: 1989178010650
+> > 
+> >      rx-hsplit: 27779097
+> >      rx-hsplit_hbo: 611
+> >      ingress_drop3.packets: 502138587   # after neper
+> >      ingress_drop3.bytes: 2046991419840
+> > 
+> >   # dmesg
+> >   [ 1291.279869] idpf 0000:01:00.0: Using 56-bit DMA addresses
+> > 
+> > On the client side, we can see many retransmissions, and the
+> > throughput is 161 Gbps w/ 200G NIC.
+> > 
+> >   remote_throughput=161031856462
+> > 
+> >   TcpInSegs                       19235891           0.0
+> >   TcpOutSegs                      225122216          0.0
+> >   TcpRetransSegs                  20767366           0.0
+> > 
+> > This series fixes the issue by using a coherent DMA buffer for
+> > fixed-size Rx headers and allowing page_pool pages to be unmapped
+> > early in idpf once active DMA mappings exceed a per-queue threshold:
+> > 
+> > Patch 1 refactors idpf_rx_post_buf_desc() to reuse
+> > idpf_rx_update_bufq_desc() ahead of the DMA changes.
+> > 
+> > Patch 2 allocates a coherent DMA buffer array per buffer queue
+> > for Rx header split when an IOMMU DMA domain is active on a
+> > DMA-coherent device without XDP, copying headers into napi_alloc_skb()
+> > to avoid header page pinning and per-packet IOMMU mapping churn.
+> 
+> I wanted to introduce a coherent buffer array in libeth. The problem
+> is that this actually doesn't play with XDP and as you can see, this
+> involves a lot of branches.
+> I wouldn't really limit this to one driver as ice also has header split
+> and uses libeth, also mlx5 uses the same approach with a coherent array
+> for headers.
+> 
+> I can't currently say right away how to make this work with XDP as it
+> relies on mem_type which must be the same for the entire
+> xdp_buff/xdp_frame, both the header and the frags. Maybe we could
+> introduce a new flag which would indicate the header of this
+> buff/frame is from a coherent pool and should not be freed?
+> 
+> OR
+> 
+> you can make a new Page Pool "memory provider" which will allocate
+> a coherent array right away, presplit it, and use PP cache all the
+> time without allocating/freeing/mapping/unmapping anything. Drivers
+> could opt-in using a page_pool_params flag or so. This would be even
+> more universal as you wouldn't have to mess with anything else --
+> xdp_buff/xdp_frame can mix buffers from different pools (not sure
+> about providers stuff) and libeth would also work right away (and
+> it has a separate function to create a page_pool for headers, so you
+> could opt-in there).
+> 
+> I don't currently have much time to play with this unfortunately,
+> but if you'd like to, that would be nice.
 
-commit 36d438435b860dac7427185471c89fd68f41d545
-Author: ChunAn Wu <an.wu@canonical.com>
+Both ideas sound interesting!  I'll give it a shot after this
+series :)
 
-e1000e: add Dell Pro 14 systems to disable K1 list
+One concern with a fixed-size coherent pool passed directly to
+napi_build_skb() is that 100k sockets pinning skbs would still
+exhaust the pool unless we copy headers and recycle slots
+immediately (like mlx5 does).
 
-This commit adds three Nova Lake Dell Pro 14 models to the e1000e
-disable_k1_list DMI table so that the K1 low-power link state is disabled
-by default on those systems.
+> 
+> Does this particular issue (head page pinning) play sufficient role
+> in the overall picture or this could be postponed for now?
+> 
+> If it's critical, another quick fix would be to use napi_alloc_skb() +
+> memcpy() in case of no XDP program, then you could recycle the header
+> buffer right after building an skb and it wouldn't be anyhow related
+> to it -- basically what your patch does, but without a separate array.
+>
 
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/eth=
-ernet/intel/e1000e/netdev.c
-> index 64138bf4e8983..6d315b6c51635 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-> @@ -68,6 +68,27 @@ static const struct dmi_system_id disable_k1_list[] =
-=3D {
->  			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 16 Plus PB16250"),
->  		},
->  	},
-> +	{
-> +		.ident =3D "Dell Pro 5 14 P514270",
-> +		.matches =3D {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 14 P514270"),
-> +		},
-> +	},
-> +	{
-> +		.ident =3D "Dell Pro 7 14 2-in-1 P704270",
-> +		.matches =3D {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 14 2-in-1 P704270"),
-> +		},
-> +	},
-> +	{
-> +		.ident =3D "Dell Pro Precision 5 14S PW514270",
-> +		.matches =3D {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 14S PW514270"),
-> +		},
-> +	},
->  	{
->  		.ident =3D "Lenovo ThinkPad P14s Gen 5",
->  		.matches =3D {
+Yes, it is critical.  With 100k flows sharing 4 header slots (1024B
+truesize each) per 4 KiB page in hdr_pp, a single stalled flow pins the
+entire 4 KiB page and its IOVA, and header pages alone can still exhaust
+the 32-bit IOVA window.
 
-[Severity: Medium]
-Does the hot-plug DHCP failure on these Nova Lake systems still reproduce
-with commits 935ce38252fd ("e1000e: introduce new board type for Nova Lake
-PCH") and 0177dcc143e0 ("e1000e: remove K1 workaround from Nova Lake")
-applied?
+Since this is urgent for us, I considered the quick fix too and picked
+the coherent array first to keep header ring IOVA smaller and avoid
+hdr_pp alloc/recycle.
 
-Only the Dell Pro 5 14 P514270 (8086:57b9) was tested, on kernel
-7.3.0-9004-oem where 8086:57b9 still mapped to board_pch_ptp.  The new
-Nova Lake board type remaps it to board_pch_nvp, excluding it from the
-0x1D5 PLL clock gate timeout in e1000_check_for_copper_link_ich8lan().
+Still, I'm happy to switch to napi_alloc_skb() + memcpy() + immediate
+recycle in libeth (which also cuts skb head truesize from 1024B to
+512B and avoids duplicating the Rx path in idpf).
 
-The follow-up K1 fix skips the MTP/PTP workaround in
-e1000_reconfigure_k1_params() that caused packet loss on Nova Lake.
-Since e1000_probe() matches hw->mac.type >=3D e1000_pch_mtp, these entries
-still disable K1 and incur the ~5.8% long-idle power regression.
 
-The commit message statement that 578294b8b60d ("e1000e: Reconfigure PLL
-clock gate timeout and re-enable K1 on Meteor Lake") applies to 8086:57b9
-is also outdated once 8086:57b9 uses board_pch_nvp.  Re-testing with both
-Nova Lake commits would confirm whether these entries are still needed.
+> > 
+> > Patches 3-4 annotate concurrent accesses around pp_magic and add
+> > opt-in page_pool early DMA unmapping (page_pool_enable_dma_unmap(),
+> > page_pool_dma_mapped_pages(), and page_pool_dma_unmap_netmem()).
+> > 
+> > Patch 5 enables early DMA unmapping for idpf Rx payload queues
+> > without XDP on DMA-coherent devices under IOMMU_DOMAIN_DMA_FQ.
+> > Normal page_pool DMA caching is kept while active mappings remain
+> > at or below a per-queue threshold (splitting a 2G IOVA budget
+> > across all vports), and pages above the threshold are unmapped once
+> > their descriptors complete.
+> 
+> This also looks like any driver can suffer from this? Is there any way
+> maybe to make this more generic?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209011831.4458=
-83-1-an.wu@canonical.com?part=3D1
+Our internal NIC driver also migrated to page_pool around the same
+time and hit the exact same issue under DMA-FQ IOMMU.
+
+Patches 3-4 are already generic in page_pool.  Doing the unmap tracking
+inside page_pool itself is tricky when pages are shared across multiple
+descriptors via page_pool_alloc_frag(), unless we stop splitting pages
+and inflate truesize.
+
+I can move Patch 5's tracking/unmapping into libeth so both idpf and
+ice share it.  Does that sound good for v4?
+
+Thanks !
+
+
+> 
+> > 
+> > With this series on the same 100k-flow workload, server-side Rx
+> > drops fall from 13.8M to ~460K (steady state), client retransmissions
+> > drop by ~8x (from 20.8M to ~2.5M), throughput recovers from 161 Gbps
+> > to 177 Gbps mean with zero 56-bit DMA fallback, and single-flow
+> > same-CPU tcp_stream (1 queue) shows no regression (97.35 Gbps vs
+> > 97.35 Gbps baseline, compared to 68.49 Gbps / -29.6% with v1).
+> > 
+> > Note: Two pre-existing Rx header split overflow fixes (in
+> > idpf_rx_hsplit_wa() and idpf_rx_rsc()) are sent separately to
+> > iwl-net:
+> > 
+> >   https://lore.kernel.org/intel-wired-lan/20261207025251.1774574-1-kuniyu@google.com/
+> > 
+> > 
+> > Changes:
+> >   v3:
+> >     * Patch 2
+> >       * Clear HSPLIT_COHERENT on bufq and rxq when releasing queues
+> >     * Patch 4
+> >       * Add ____cacheline_aligned_in_smp to dma_unmap_cnt
+> >       * Order dma_unmap_cnt before pool teardown with smp_mb__after_atomic()
+> >         and atomic_read_acquire()
+> >       * Return an error code from page_pool_enable_dma_unmap()
+> >     * Patch 5
+> >       * Estimate num_bufqs from the current vport and num_alloc_vports
+> >         instead of iterating adapter->vports
+> >       * Skip early DMA unmapping on untrusted PCI devices
+> >       * Check return value of page_pool_enable_dma_unmap()
+> > 
+> >   v2: https://lore.kernel.org/intel-wired-lan/20261205125237.2290932-1-kuniyu@google.com/
+> >     * Replace v1's unconditional DMA unmapping (page_pool
+> >       dma_sync_for_cpu and libeth fq.no_dma_map patches, which
+> >       regressed single-flow throughput by ~30%) with opt-in
+> >       page_pool early DMA unmapping (patches 3-4) and
+> >       threshold-based unmapping in idpf (patch 5)
+> >     * Coalesce contiguous payload frags and count dropped EOP
+> >       frames against NAPI budget in idpf_rx_splitq_clean_skb()
+> >       (patch 2)
+> > 
+> >   v1: https://lore.kernel.org/intel-wired-lan/20261202065737.207610-1-kuniyu@google.com/
+> > 
+> > 
+> > Kuniyuki Iwashima (5):
+> >   idpf: Reuse idpf_rx_update_bufq_desc() in idpf_rx_post_buf_desc().
+> >   idpf: Use coherent DMA buffer for Rx header split without XDP.
+> >   netmem: Annotate data-races around pp_magic.
+> >   page_pool: Allow drivers to unmap DMA before returning pages.
+> >   idpf: Unmap Rx payload pages above mapped threshold under DMA-FQ
+> >     IOMMU.
+> > 
+> >  drivers/net/ethernet/intel/idpf/idpf_txrx.c | 579 +++++++++++++++++---
+> >  drivers/net/ethernet/intel/idpf/idpf_txrx.h |  29 +-
+> >  include/linux/mm.h                          |   4 +-
+> >  include/net/page_pool/helpers.h             |  26 +
+> >  include/net/page_pool/types.h               |  16 +
+> >  net/core/netmem_priv.h                      |   8 +-
+> >  net/core/page_pool.c                        | 124 ++++-
+> >  7 files changed, 676 insertions(+), 110 deletions(-)
+> 
+> Thanks,
+> Olek
