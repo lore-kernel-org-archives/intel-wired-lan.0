@@ -1,237 +1,175 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E58606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 11:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6695606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 11:20:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=9WZ0+p0Z;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ARWetrOz
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=D3t42aQH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fr+86302
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D82C3813C5;
-	Thu, 10 Dec 2026 11:20:40 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8E42140C2F;
+	Thu, 10 Dec 2026 11:20:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qHHSV2wQ7yoY; Thu, 10 Dec 2026 11:20:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2D99E81F84
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796901640;
-	b=qF9aB5zo+8KHGDwKepIf04fZK89aj2tr5Jl6UPpnOcLSpnIB9xKrmDY75HTnc9e4rFbB
-	 uJLtCvvKtHeSlQxAf+bC7YC42uA3YkP7VBuAhV0BQhKTgIAAIVRtUCO2Eh+6ONuhkvqw+
-	 j41wj6LJsEZ9Sz6sKEYBsy9GzfT6mSx6ERJjx9rUgmN7kqcF7bPNtvJKT2Piqaevz05nt
-	 NKTtzYXJNszRd6sfTj0Cy8u6iHpWjX5j2ZBJsaTiaTx7yNQgp589AD9FwoQ13wyw7PSVz
-	 +81E6U7NeyNtijYmwUfOiB8eZPTuTUwgKkmd7Ev4M6tze20Otly7AzDYj2iYh8R+pHg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Hy0Fw5HCkane; Thu, 10 Dec 2026 11:20:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7C82140C2B
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796901655;
+	b=ckgHAKaQ6buMyoETHJBsRAPvMZbSkKBnnW4bUarKJY5kk3pqUWRimOMOn2ZBzzqw3iTn
+	 +jSwxemRiDDFZMJe8e3vp+ZbVmxZ9bis/LomIeyx4f0gUi6HjRzZyv9jAi9/g+qi00cYM
+	 u2LX0zelI0D8wlt9tlUWiAy5w9MGBoNsslTrrkTD9BFu5045+KW2A3+CZGPB7H7iVRrVN
+	 u7Rc5hwQnuu/GgDXosUuxwQf5KmKcPRxED8dtz+X2hdrF8OnPn3OwSPP9zl4qc/9mWFf/
+	 8D4kcMdoiQQFJej8HYMAFO/9T8iAiaN6kEMC2/XFS06+/lsHeExfyHzOowQprEiu9Og==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796901640;
+	c=relaxed/relaxed; t=1796901655;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
-	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=IreBQ1fVlckrpXu0jhDZ/TvS0mzrRbmxwKunmbRzPnU=;
-	b=KVL3B5g+tjphaEOOaj1DrXU56T24QIq7Gr3IzrBJkuquYmwQ96AHEvjvw6svOwEjwVhI
-	 02A31iYE1D0LWPVM7lU0ohsciEgmb8uVIR2oN5a0zREIhdHeem3r+KIWnd1e5GVZ//nM/
-	 VS+Dt269+JtqMrna6xFIal0XSVE0sLjXjNFoCZpck+wzinT9/7EdWVHuI7CesxXwxrbpX
-	 AiOchC5EoauI4kP2hwHrexwmBQpdqCxWa8so4rMSHczOwOZ706dXA697fpfIoT6t+GuwK
-	 Ze+DxeyZ7+PSa8MV6WAh3A3FP6MP5DSDh3VSnWdV8Vh5jyI3QWq7GUNW84rbVF58mOA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:From:To:CC:
+	 Subject:Thread-Topic:Thread-Index:
+	 X-MS-Exchange-MessageSentRepresentingType:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-Exchange-Organization-SCL:X-MS-TNEF-Correlator:
+	 X-MS-Exchange-Organization-RecordReviewCfmType:x-ms-reactions:
+	 Content-Type:MIME-Version:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=CcUUh5edg8QxAMSU5mnBJ+jH15HoijxA+dmyMx6SGA0=;
+	b=rQquLq08n2soQaN7CCgBfgH7Nn1lvfpIj68k4nYSndGPDnogqCsU9VuH0SUe4suBpXwM
+	 FqzCGTdYXZapZh8k+JMqdmNXrMocY/9czgYYKHuKLAUHlQ8MPigDg4YLEn+HupIIpD8Rp
+	 MtOPWnRnGadLaFmLdXsbFDHNbu6U6b7nxSwPDguWNjJhrjxwTscmk5mdM3EzzbEvrP/5M
+	 EPNRrpCYXtVANHyXgs/Z5FDS1f9cpMlVucPtlW3ZcqoWZdaPW3WpiRwcLh6chTJGaPag6
+	 clo1FxhWHfF/6wxmm5ajI3qEDTl2oA1I44gM7yxDIwkOAxPBgoDsRQgfrY1wKTyVdGg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796901640;
-	bh=IreBQ1fVlckrpXu0jhDZ/TvS0mzrRbmxwKunmbRzPnU=;
+	s=default; t=1796901655;
+	bh=CcUUh5edg8QxAMSU5mnBJ+jH15HoijxA+dmyMx6SGA0=;
 	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=9WZ0+p0Z0R1r2nddRNWv4BOGaNBrVQZh1aUFOPec26q+rpp7LRzogX4hJMLiJ+W9R
-	 EmAzftMmAFLE1JAjOO9ZR3XsqjJyHz5XOJEz1Nj6usE9amFGtDssC5YJ1wWaV7TQMj
-	 L4jhZgYUAhtdmo6hC+S7SSf3i+jtZLfwVX1Jt0RWC/VmUWSX+kNK8FDajdJNdu2jqm
-	 5jmp2gkQ/g8MzKPAP5LAuqKn+SyY4flWoq6VW1RdBiFy0Va0KOgQUosHG3gKg5pInv
-	 XeoHI0m5thGUAhcMCo00hySuMi/muuCruYV+CzsaUDu5enlpHATm2tUdXtU4hIoVBG
-	 A6zHXvbhurNwg==
+	b=D3t42aQHC+7KU5ugUONBc1nKe/dfWvxqdnWOb23d6lETrHzmHK6MQuKt3Mn9vj6Ij
+	 TbARVPLo9sKl7mhM3qOWsB0LVFuojEJHiWF6owxk+qO90Wwaq72VF550wov2EiY5oc
+	 5B8iUxQQjtHqGcn0yz/0TDWK98p1SY3t/IYOYxhTrRfqsqxXA/DZ9hYsDaEBggabYx
+	 RsY/K1lX71o7FHp13kTEzi0Bh1uoMNNFTk5HkDs3uezIjPzfGpbIGsQXmfi4unecNJ
+	 4KhnYvVT7PIgiQFZIjpJV3BRCONrES2tHOQJlVhEc7cRRuL2UVqWfaZ8IDp22LXL8W
+	 R3+S9WDj1xJmw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2D99E81F84;
-	Thu, 10 Dec 2026 11:20:40 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7C82140C2B;
+	Thu, 10 Dec 2026 11:20:55 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 6E9D6372
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 11:20:39 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id B8624372
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 11:20:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 4621640607
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 11:20:39 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id AA029405D0
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 11:20:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yksXV66zZSud for <intel-wired-lan@lists.osuosl.org>;
- Thu, 10 Dec 2026 11:20:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 531EF405D0
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=198.175.65.11
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.11;
- helo=mgamail.intel.com; envelope-from=ayush1x.singh@intel.com;
- receiver=<UNKNOWN> 
+ id HjmqWR19a4Ap for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 10 Dec 2026 11:20:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org CC8EE40071
 Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1135"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::1135; helo=mail-yw1-x1135.google.com;
+ envelope-from=alexguo1023@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=ARWetrOz
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 531EF405D0
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 11:20:37 +0000 (UTC)
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=Fr+86302
+Received: from mail-yw1-x1135.google.com (mail-yw1-x1135.google.com
+ [IPv6:2607:f8b0:4864:20::1135])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id CC8EE40071
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 11:20:49 +0000 (UTC)
+Received: by mail-yw1-x1135.google.com with SMTP id
+ 00721157ae682-8b5e346b658so21326737b3.3
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 03:20:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796901638; x=1828437638;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=IreBQ1fVlckrpXu0jhDZ/TvS0mzrRbmxwKunmbRzPnU=;
- b=ARWetrOz5OZ6e8zhL12maZTAePP1UFiNfPhOj702+oFa/79GlNQDDYFJ
- +E03lQ1Xp7Fe8ctsE/7OdjUK225zNC3uBskRd5qOGqXzZBUvqsjk5FJR0
- etNOumpPJjpZXQzxfuPBjACg/T4XSoWxjhSMvmgvyoT3QAR6XjP9h4hs7
- 2elfe2SK1ySlFv1rlMfOdMUCAUYQ+pzsNWP48Rojtxx2Y0dNPruMmVaf+
- fGBiqOm6DJ38Sf3AaJnQQgyY6KDYG+RF36qBMZ5JFEdl6ERB3TFsfbTze
- qVRXG1KD6p/z3LdkwbVysqZ9vLkpWlMKpbE4jr2KWMznNAHXqVKDIGeJH A==;
-X-CSE-ConnectionGUID: NvwCKakrR2GDtZuxZPpPOQ==
-X-CSE-MsgGUID: aXplI7SmQI6exrzwuv440w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5799379"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5799379"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 03:20:36 -0800
-X-CSE-ConnectionGUID: cXLIy9D7RrCmBV3pum+Eaw==
-X-CSE-MsgGUID: 9UrHPqASQUKNMiiS8qZf5Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15517140"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 03:20:36 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 03:20:36 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 03:20:36 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.31) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 03:20:35 -0800
-Received: from DM6PR11MB3978.namprd11.prod.outlook.com (2603:10b6:5:19a::14)
- by IA1PR11MB6345.namprd11.prod.outlook.com (2603:10b6:208:38b::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 11:20:28 +0000
-Received: from DM6PR11MB3978.namprd11.prod.outlook.com
- ([fe80::f43b:8079:e31e:73ca]) by DM6PR11MB3978.namprd11.prod.outlook.com
- ([fe80::f43b:8079:e31e:73ca%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 11:20:28 +0000
-From: "Singh, Ayush1X" <ayush1x.singh@intel.com>
-To: "mheib@redhat.com" <mheib@redhat.com>, "intel-wired-lan@lists.osuosl.org"
- <intel-wired-lan@lists.osuosl.org>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "jiri@resnulli.us"
- <jiri@resnulli.us>, "davem@davemloft.net" <davem@davemloft.net>,
- "edumazet@google.com" <edumazet@google.com>, "kuba@kernel.org"
- <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "Nguyen, Anthony
- L" <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
- <przemyslaw.kitszel@intel.com>, "andrew+netdev@lunn.ch"
- <andrew+netdev@lunn.ch>, "horms@kernel.org" <horms@kernel.org>
-Subject: RE: [PATCH iwl-next v6 1/2] i40e: move ATR sample rate from ring to
- PF level
-Thread-Topic: [PATCH iwl-next v6 1/2] i40e: move ATR sample rate from ring to
- PF level
-Thread-Index: AQHdWYeCKaPaspHbUkiLiOxTAIOYf7dWfMGA
-Date: Thu, 10 Dec 2026 11:20:27 +0000
-Message-ID: <DM6PR11MB3978B2D30A7EB629B135923FA5542@DM6PR11MB3978.namprd11.prod.outlook.com>
-References: <20261011134952.54887-1-mheib@redhat.com>
- <20261011134952.54887-2-mheib@redhat.com>
-In-Reply-To: <20261011134952.54887-2-mheib@redhat.com>
+ d=gmail.com; s=20260707; t=1796901648; x=1797506448; darn=lists.osuosl.org;
+ h=mime-version:content-type:content-language:accept-language
+ :in-reply-to:references:message-id:date:thread-index:thread-topic
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=CcUUh5edg8QxAMSU5mnBJ+jH15HoijxA+dmyMx6SGA0=;
+ b=Fr+86302N2khZGnntHQvuKEKiEv+tHFI+OZ9VoV+U8HCNvZ+zshrJ9NNtqo7xzYYR7
+ LZ3jX0zn+GfKlGoi9PeLx/UF5L5p2sK3GQTzuOccHbbt6Ig6o7tbUte9uJw8lb9tiS4C
+ PNewlkE9mo5I/8n/8rPHxlRBiULXxVl69Fjbxi7v4aBxPEjVboEVV7bZvbynvzBYBEf0
+ cE55y8jCZpQti6W1itfIFxzRPA1mCyeRM3R2idcx/Tl1Lb4G2qlnfO77MiLZKYYYw7Kr
+ qis2k262bmO7QMGrSKKZYKttO3Qs4bPEi4rA6YZJ41Fky6FZ835gFU7w6V4+9ezkkBNZ
+ Joag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796901648; x=1797506448;
+ h=mime-version:content-type:content-language:accept-language
+ :in-reply-to:references:message-id:date:thread-index:thread-topic
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=CcUUh5edg8QxAMSU5mnBJ+jH15HoijxA+dmyMx6SGA0=;
+ b=EnOvNcZlQf+RkeWsMtQnnFOaR2xSrdhIv/hz8gR3Hh8pplSq9cXtSGFuaA2xNYRht1
+ WMh5yg9paeQPC8J8+IhQDrw3xKB3afnFS1VHI3ydzVFxnsibajHI+Ig2ucTw4gPC+JYF
+ /mffu0PnYJHzMP1LPQUDoH+A4kSVZ2YJZFljRHkBs7BTFKesAzPa9zVkec/+yVu9SPec
+ HJqmSMNNWM56BOhxWeDUMmqu/TaRh5yfSyOeAthQvueZws2VCa/zM0cYWZk5kEO3LFBb
+ qBf35wJxk55zZh0hNjSHum3Dfws344b42GdJ2Ig0bs+o6XipYAsYo+1UmkPmqEbvVb8v
+ d2eQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHGEOVqdWeiggwmLlASCNH5plJ2xcScgifEKcGV+ZzCIC5C1seOMb6U5EtZaxCkkLAqfNSQjFMsO1bcnv2V6ss=@lists.osuosl.org
+X-Gm-Message-State: APuU4Z/PjldRfX56tMP2XovTpcld/7Z4hjE4zEVWp6bZR1doYrGgGQh5
+ kbQ0fz9PiGpkQSlm5xjPuP0HC5690qr6qz7dXNYOt/oHXKg/QU1WmPK6
+X-Gm-Gg: AZFdTZfOFA/iiHZ4SSNmg0+NnecTz0QbU2j09/xz+z2IR+bB2I5/fiI4t3VXOlORsP2
+ P0E6vkUxINmn/nZgXFbScMKkslzOMnudCr4aP+DFY3Bf722JF73v2xgIL/woDjOnpZFwvfltJsz
+ 9n9ikzuuCyeCYzkMMGBmlSFpgyfHiatrskPOJFXewb3uxE+9ACh6N9HXrN6+GmHO0gc3pdJzTbc
+ C7vNMS2gu0XOMor4QeosW98vcZh/NkHEXy539t3gOV5Ji1GqhUrVtS+iEh2CRcDCWaRIkrNSyvi
+ x/jq7FFl35pDkQ6BMlucn9Ae4MFzHwDYi9bc7quaxLaViwjjXpEMkVaxo/F2kkINDBFq9y7I6Sp
+ N2uLb3bb/+d8NeMOwi9xaWRNtheRYESZcnW+qJ6nLHADbToepYuAlzoaS3bbhCDMWk2QxRCJqUO
+ TcEZfKmOB15M5MJ8NHQI+3g+dtoplSktIR1I/8fPSW1m4WlzOE9QfIN1YwEi3iavJ/c/OGSPuOl
+ XliRNE5NcdOXfoMgJhyb448KswEvyKTcS6oOafI40Q3atDGzM8cVQksrMRkbAJB/OesrKhXvdOZ
+ oKpF1Jj/pY2FOHMXHbbsEnwPDGJTio8JV8N67lnL0OSe+mYLu7zGc7utXY7p/VRG0hmSSo3ADhj
+ wjHmNlFbxpBxoOEWyzEi65LD0sUWaMve2eIm1rFxs5ojXjynqWoU=
+X-Received: by 2002:a05:690c:c6cb:b0:8b5:6339:20d9 with SMTP id
+ 00721157ae682-8b735a964d8mr18056717b3.40.1796901648076; 
+ Thu, 10 Dec 2026 03:20:48 -0800 (PST)
+Received: from TYZPR06MB7654.apcprd06.prod.outlook.com
+ ([2603:1046:c09:1b05::5]) by smtp.gmail.com with ESMTPSA id
+ 00721157ae682-8b736675752sm22961777b3.16.2026.12.10.03.20.45
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 03:20:47 -0800 (PST)
+Received: from 101988054943 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 10 Dec 2026 03:10:03 -0800
+From: Alex Guo <alexguo1023@gmail.com>
+To: "anthony.l.nguyen@intel.com" <anthony.l.nguyen@intel.com>,
+ "przemyslaw.kitszel@intel.com" <przemyslaw.kitszel@intel.com>,
+ "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+ <davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
+ "kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>
+CC: "mateusz.palczewski@intel.com" <mateusz.palczewski@intel.com>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH iwl-net] i40e: use 5000baseT in the 5G entry of
+ i40e_speed_lut
+Thread-Topic: [PATCH iwl-net] i40e: use 5000baseT in the 5G entry of
+ i40e_speed_lut
+Thread-Index: ATU4NzUx4UlGIqdHbsb2hFQaXtmItzQ4NDcyzv799YA=
+X-MS-Exchange-MessageSentRepresentingType: 1
+Date: Thu, 10 Dec 2026 11:20:42 +0000
+Message-ID: <CAAi4Z-fit=0GFbPMEmtQn=6eu1Eqqy=Qt1PJURuAGPZrjtyvhA@mail.gmail.com>
+References: <179682560275.3307.11856473352484139374@kernel.org>
+In-Reply-To: <179682560275.3307.11856473352484139374@kernel.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
+X-MS-Exchange-Organization-SCL: -1
 X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM6PR11MB3978:EE_|IA1PR11MB6345:EE_
-x-ms-office365-filtering-correlation-id: 5c2169a0-ce7b-47b3-4677-08df56af980c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|376014|7416014|1800799024|22082099003|18002099003|38070700021|10067099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261026121527099003|261022075727099003|261026140227099003|261022105027099003|261028144727099003|4143699003|11063799006|56012099006|6133799003;
-x-microsoft-antispam-message-info: BM0cmeDzYfCi+5VxY8qoLAKNxp57VjJTMvX2e89x9Ln6Qfynok9KROu7NuqafTwKEeMr33K3tP3udJHktFj2dnSQLqzVwfbn1aI99uHbWSpwMfUmOoUxikUhqjs1YSXnPi3RMCtYv11W0bNhePdUlCtBnmLw+MDRd8q4lKQsv8oBSjwM4l0hPQDMyBu99rToibFmbd8KQi5ZrIbOis2kAQXjSdqatB9b1aPz/cl9pd6R6vW5C7aR+z22aw8jJPxb6iVfvxIbxrvRUaaaiDxCnaCKmJzjBJYoZSOjxDv1ixtbR8vx73A2xN+wP4lb8bpcglHVJHN8LLRXL/UUsITM6iFXJ4lcqqAIFmL70KSp7O/VyCF0oDe/xTOmYEgTJ7l7ccI6Iu6wJL+GrBfEPCERL48sBziAj5uHBHb5snwvi2WBK0wRSqf+sNiAmUWLc4DAlOwjUBngDAU2FvL5HCBMDDHJpu6tcyFN7WQyu4+86MtlJNzMlfWXW3RdcJwJmi/buL0OiHXIVZmI0rhE6XsdYvp/TJ3kOTq/dRINtBPly//77x7yHL70dq8R8U697TnM/den7mhFv1iiPp7JKjph6cYPquz+kj7hIvMwbsP+Gyw7tfX3tBkxTE7zQEF8h2q7F6cWtlTWePe6mwM5U/L1YkgfrGqkuWzxnaErMambQqTLFi6BoVM2tqA6C+icFg9C4S68V5jIXM9B6QZ8BlDeXGPlJpkKwy5UPNBzH1CVzqI=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DM6PR11MB3978.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(22082099003)(18002099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(261028144727099003)(4143699003)(11063799006)(56012099006)(6133799003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?45gdXfPmNmFXsZQdt/iiWxYTY5vL+05gCFFldG/Sz8k147tMJ4twZsJB7WAW?=
- =?us-ascii?Q?aSpCyid2eR2ZOAKModDsNUwHlSGmcYYh/iaL6p4BR2FqoSO/M4ft7sBveYqP?=
- =?us-ascii?Q?4uZxONnSqj69LEoP60FW24UHsYdyEmPIg72z0AeNdy+l/MSzLdkliJwex+tK?=
- =?us-ascii?Q?hDNlsjtXnGdTeY2oWHacKoFAGuw2iIo8SiPqrNeMMFugWbub47y7g2227v+v?=
- =?us-ascii?Q?eiz03mIXUOsUx0nFV7felON9IxbcsS/yVhmCaMN14qKT7DbvcTY7825GGb0U?=
- =?us-ascii?Q?jBmuE8Yk/DhYBzvSxbTes72yXnjB77KeuQXtxN+WdTfIxzfqBoa2ox+iDIqw?=
- =?us-ascii?Q?iCXgnyyt0sTomun8t1NUVcHOUTlkmEhqII/GHTFhW9vbgctAZeVlxmbZEQw5?=
- =?us-ascii?Q?oM3eEqov4f2QuMEfb5ksqv5ihcEe9vdHON8DT6eHucj7MBPEjwl50cdHm4zR?=
- =?us-ascii?Q?hkzg9Ps7qQ+hDb8dbVMJDxpztuamwxy85ZSjsez1o2ce5YqbRwl/SXnsChj1?=
- =?us-ascii?Q?zRHLCrdpBcqGIkYK/A80TdiGfeldu5StWByd/Tv+6fFD6LJ6RipSG+7hWHm+?=
- =?us-ascii?Q?DSnRuexuXkI/+nfPGO+LHMpvbUMrtDkwKUiBd1rmyozcxP4fLyyJ2DYYNtOr?=
- =?us-ascii?Q?NAcKMloqwtxPVLnqntB3VVmo5XuYgPUgXNZ30xtHCVO6p+r2nm6T/d3CeAPn?=
- =?us-ascii?Q?pqeWCWtCPvQKXuxelMfXB4cPFEJ3n+GZYVrnBypb/vkivrOMYcMrNz4QCEz+?=
- =?us-ascii?Q?v7MLoVRqq0KCOzUc+dKjmMmhTNnFG4OaQiItTJgcD4IdMP/TZE5LTex9IqVn?=
- =?us-ascii?Q?pnZzbhzHw8MQNCv87fgeHMgsQPfnPCJPc0lv1fhVZhwJ2hM4yCCXUyg39rix?=
- =?us-ascii?Q?H1wpzKw344f3g3LUZkCfa2qFeFLquMXnKHstHAIKyIH6jF6bMy59J634foqE?=
- =?us-ascii?Q?/L1O9LjexUv0VjufUX6MDEwrMh3MI8uNeEc3wzbr0MTwpDtF1edXoXbeh2RN?=
- =?us-ascii?Q?EvNgbSW6Vx7nA/85Jarh5Y2P3SPVy0F0zGdV3htu6vg46MXfikNRcHI+gASt?=
- =?us-ascii?Q?sDvIIv2Mb85RB5EeoGtXzyR2pqigsQFoFk5ekV+UoqFtOcYZOGVioZZ6D1xa?=
- =?us-ascii?Q?yaJbzk1V3m4OqqQC3h2RgQdYlPAcpFv4VJSEfBc++pGDT4XDbPcIOiJyB/Xe?=
- =?us-ascii?Q?RNe+lxld9yfMq5sBGZpTfYRSnwcGRy67Zkqsl3pc6xAZS0qU0WnVX3dtOzSK?=
- =?us-ascii?Q?lattmbnz4mKbdkXaJVPuNbS0bVSttRVioN7+Wzc7ca3BEJm7S5XwBkUAQsCo?=
- =?us-ascii?Q?z5+xBh6HxF5SUXqWKG//BLg6gxceHTuBHy+sWLsRI6mYZullA6V1TeZhwziC?=
- =?us-ascii?Q?6FXPPCBxJGTknArom8cwAol0mh0EwgC3dzueAGerRgrPvJ+q+XX9HgLmjrsw?=
- =?us-ascii?Q?+TQXxI1MpIp9O51qVOuGmrvEqBtSuynT495VBVVIJy0BNVkdpy3vwgI20B1R?=
- =?us-ascii?Q?szSmq0+J3Mz4tpE4NAYLaqqW8VCF7S0foa7k5PHRTQERp9lR6R6RINX2WrWO?=
- =?us-ascii?Q?RcZUg5pDuWUTR0uERb27VKK/v/JhzMGsCXXBkPzdozfCcMoAyhvHoqQBkxim?=
- =?us-ascii?Q?pirQomLxy655VjPIwv/m/kzeluv0RSIMDRvzVULodWiuNvh1FrpVGCQhP+O0?=
- =?us-ascii?Q?zolJcRcQNWDL901rHFbRr61PVfcGFrM/MscAf7xrVgAQASpjdjIz5zUZZq9b?=
- =?us-ascii?Q?v5LmE41xgg=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-Organization-RecordReviewCfmType: 0
+x-ms-reactions: allow
+Content-Type: multipart/alternative;
+ boundary="_000_CAAi4Zfit0GFbPMEmtQn6eu1EqqyQt1PJURuAGPZrjtyvhAmailgmai_"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: PuHCFMIZIIWQa8xsTwiXJTMYD55PyzJgdSwA3OmUiMWemKzObl1D2IPzqJYRfOGJTVnAde1lqwcByAjuYSWuZpGLjnNm9klwraRlspergrpevQhOLgV3LjYwNS/OUnu411g4V1KGJ+sWpRfyCN69JCsEz0xWu6Npc+pvQ0FNnbNne/qmw/dT3jqsq8G0uMR2YO9DL/w5ogdXbWC1WMin1N86s7tmEMdx4p0BcrTjpwdDCcVfon1h0Q8bPGnSkHbX7Ja0oQAgUtmN+uq8KsLPF/3vY+8t4V9H84LelrGteG4AwOlxAXP3CW9R2ZVuKZDRnf4KFBD2+V5uEe1nzVbO7Q==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM6PR11MB3978.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5c2169a0-ce7b-47b3-4677-08df56af980c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 11:20:27.9629 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 3jyO8VVWQjriVStfp1DcI+iPIyTJhHMugZHNfEQ2l1e42x0qnCKftYBKZ3U1kReU6JN7+MmOka3UXfiPMWyWsw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB6345
-X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -242,54 +180,124 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE autolearn=unavailable
+X-Spam-Status: No, score=-0.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--_000_CAAi4Zfit0GFbPMEmtQn6eu1EqqyQt1PJURuAGPZrjtyvhAmailgmai_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-> -----Original Message-----
-> From: mheib@redhat.com <mheib@redhat.com>=20
-> Sent: 11 October 2026 19:20
-> To: intel-wired-lan@lists.osuosl.org
-> Cc: netdev@vger.kernel.org; jiri@resnulli.us; davem@davemloft.net; edumaz=
-et@google.com; kuba@kernel.org; pabeni@redhat.com; Nguyen, Anthony L <antho=
-ny.l.nguyen@intel.com>; Kitszel, Przemyslaw <przemyslaw.kitszel@intel.com>;=
- andrew+netdev@lunn.ch; horms@kernel.org; Mohammad Heib <mheib@redhat.com>
-> Subject: [PATCH iwl-next v6 1/2] i40e: move ATR sample rate from ring to =
-PF level
->
-> From: Mohammad Heib <mheib@redhat.com>
->
-> The ATR sample rate is currently stored per-ring and initialized when eac=
-h TX ring is configured. Since the sample rate is a global policy that appl=
-ies uniformly across all rings, it makes more sense to store it at the PF l=
-evel.
->=20
-> Move atr_sample_rate from struct i40e_ring to struct i40e_pf and initiali=
-ze it once during i40e_sw_init(). Update i40e_atr() to reference the PF-lev=
-el field. Change atr_count from u8 to u32 to match the sample rate type.
->
-> This also changes a user-visible behavior: previously, re-enabling ATR vi=
-a "ethtool --set-priv-flags ethX flow-director-atr on" did not resume sampl=
-ing until an ifdown/ifup or PF reset, because the per-ring sample rate was =
-latched at ring configuration time. With the PF-level rate always initializ=
-ed, the flag takes effect immediately.
->
-> Trigger a PF reset when re-enabling ATR so that fd_ena is re-evaluated in=
- the TX queue HW context.
->
-> Signed-off-by: Mohammad Heib <mheib@redhat.com>
-> ---
-> drivers/net/ethernet/intel/i40e/i40e.h         |  1 +
-> drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 12 +++++++++++-
-> drivers/net/ethernet/intel/i40e/i40e_main.c    |  9 +++------
-> drivers/net/ethernet/intel/i40e/i40e_txrx.c    |  6 ++++--
-> drivers/net/ethernet/intel/i40e/i40e_txrx.h    |  3 +--
-> 5 files changed, 20 insertions(+), 11 deletions(-)
+Hi,
 
-Tested-by: Singh, Ayush1X < ayush1x.singh@intel.com > (A Contingent worker =
-at Intel)
+Some missing information for reviewers:
+
+- How it was found: by an LLM-based static analysis tool that starts
+from existing bug fixes and looks for other code with a similar bug
+pattern. The report was then confirmed by manually checking the code:
+the SPEED_5000 row of i40e_speed_lut in i40e_speed_to_link_speed()
+tests the 2500baseT_Full bit, while the rest of i40e_ethtool.c uses
+5000baseT_Full for the 5G link modes.
+
+- Whether it was triggered: no, it has not been reproduced at runtime.
+The report is based on code inspection only.
+
+- Testing: compile-tested only. It was not tested on real hardware.
+
+Thanks,
+Alex
+
+On Wed, Dec 09, 2026 10:13 PM, netdev-bot+sinfo@kernel.org wrote:
+Hi!
+
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
+
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+--
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
+
+--_000_CAAi4Zfit0GFbPMEmtQn6eu1EqqyQt1PJURuAGPZrjtyvhAmailgmai_
+Content-Type: text/html; charset="us-ascii"
+Content-ID: <5FC7BAE95127084B97C244F7876DAE14@1>
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+</head>
+<body>
+<div dir=3D"auto">Hi,<br>
+<br>
+Some missing information for reviewers:<br>
+<br>
+- How it was found: by an LLM-based static analysis tool that starts<br>
+from existing bug fixes and looks for other code with a similar bug<br>
+pattern. The report was then confirmed by manually checking the code:<br>
+the SPEED_5000 row of i40e_speed_lut in i40e_speed_to_link_speed()<br>
+tests the 2500baseT_Full bit, while the rest of i40e_ethtool.c uses<br>
+5000baseT_Full for the 5G link modes.<br>
+<br>
+- Whether it was triggered: no, it has not been reproduced at runtime.<br>
+The report is based on code inspection only.<br>
+<br>
+- Testing: compile-tested only. It was not tested on real hardware.<br>
+<br>
+Thanks,<br>
+Alex</div>
+<br>
+<div class=3D"gmail_extra">On Wed, Dec 09, 2026 10:13 PM, netdev-bot+sinfo@=
+kernel.org wrote:</div>
+<blockquote style=3D"margin: 0px 0px 0px 0.8ex; padding-left: 1ex; border-l=
+eft: 1px solid rgb(204, 204, 204);">
+<div class=3D"gmail_quote">Hi!<br>
+<br>
+This is an automated message. This series looks like a fix, but its<br>
+commit messages seem to be missing some information:<br>
+<br>
+&nbsp;- How the issue was discovered, e.g. hit in production, hit during<br=
+>
+&nbsp; &nbsp;development, syzbot report, manual code inspection, LLM or sta=
+tic<br>
+&nbsp; &nbsp;analysis tool scan.<br>
+<br>
+&nbsp;- What hardware the change was tested on. For driver fixes please<br>
+&nbsp; &nbsp;mention the device (and if relevant firmware version) used for=
+<br>
+&nbsp; &nbsp;testing, or say that the change was not tested on real hardwar=
+e.<br>
+<br>
+Please do not repost the series just to address the above. Instead,<br>
+reply to this email with the missing information, so that reviewers<br>
+can take it into account.<br>
+<br>
+*IMPORTANT*: If you do repost (for other reasons) - please include<br>
+the relevant info in the cover letter or commit messages.<br>
+--<br>
+The evaluation is done by an LLM so it may be wrong, if you think<br>
+that is the case please reply and explain.<br>
+</div>
+</blockquote>
+</body>
+</html>
+
+--_000_CAAi4Zfit0GFbPMEmtQn6eu1EqqyQt1PJURuAGPZrjtyvhAmailgmai_--
