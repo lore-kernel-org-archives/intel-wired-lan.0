@@ -1,116 +1,127 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4659E606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 09:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07521606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 10:15:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=NGOVGp0W;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSMFws7i
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=n3k8/jk1;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NTu2WLuN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 23234807A8;
-	Thu, 10 Dec 2026 09:08:35 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D571040411;
+	Thu, 10 Dec 2026 10:15:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YvO7sHhCf83q; Thu, 10 Dec 2026 09:08:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 276C080D52
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796893714;
-	b=WgCuHzZyC74NNVW5ggQThuejmkJZY7sT37yj+7IljLP9/tfh0F2stX/V0jGdtg+lrC96
-	 lXFs6F9oqrV2iZpb7z+H0wu4nmeTe6s7vNiVWlbxtbbxOUsJEpbSFBhWDDaonaV+TvEZN
-	 kxl/fzpCvPb9zt8x6QBcqMVz7g615f1CEEa2mjMN22Yj9/H7m8Z2jvnzG0ETtXK/iDbXx
-	 eSYJe/HEY24L80ysrJ1vpqRHgByfvDWG6eqxd0L9wBba6Tuk8VW5HyNLXjSHF+WOmNoc0
-	 PpGoKJCJ/iB48fRXbU1oqrVzNxAZzWXi1ntDLMl0i9nAAqdSrqdDRfpT4CyXmuqRcng==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Mc6WMrif0orT; Thu, 10 Dec 2026 10:15:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2199A40B0E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796897713;
+	b=nAz81DUHxQuHvrKfarzVOVuDE04NSBwqhYUyyUphx54uaIVGh0773qOPMnNN32F/fdBk
+	 a7sRHWZTQEi/Gd+rNwiVyOQXeiFtmhBaqkRsEGfYwDJUQn6LwVGEUGUY4RpQ8Uso8t9Ex
+	 UMbzL3FGsMtiqGnaLdr3EiTSK9DusVPw2+iNTPlrQK2C1UVYQt1SLOd2IukxSz9xAcvxf
+	 pc59q+L8NVajiIvRpsoNBSAfaOVXHyhdm7H8xoTwJRvDxqF1OYohHTa8RkGCdfLDtXf62
+	 /47CrVButcwOt9hD94mDvrCDIODbbFDNmMj9vAoE/7UyjjR5/ErTovNLqJJqjJGkm2g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796893714;
+	c=relaxed/relaxed; t=1796897713;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=QdflJplWx3a5+rM7/UPHgyXSdlJ+fyOtLKUK5LodmG4=;
-	b=pmSoTcqfB9UK0IyjOTArtvWx5ShtECnShxK4wfhxvomJOWNEpfLVLyexHLbpMqtp/e1B
-	 AH2cls93EkT5LTN/QXmHHhbYdGoFyj0TjgUssZLVnckkVq0eb5N1JZZPgLUQb+909DuLn
-	 gqNanmk9/4M8IRq8hvxoKGhARQAjQPsXhlqIK5fYrJknsXAzD1kUhW1ttTSDcr0WgTF/j
-	 xJ4P7wBK9aMiRxPCBzXkYpk2elTEUFN6sZkQSMd9+fcQuzIuHTGJbbVZ7LG83OeL3BdPL
-	 0l99DYHxhN84Y0w5ti/JMqk95EPtUhVwQeh1LjaYRNKMFXFkaKKpKuo419YkQWH3kjQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSMFws7i;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=9RTUeBa5KgaJzKiOULP00pRJsMa0vWBCt1LOPUWLjsk=;
+	b=O6m36I/Y8nunrdhV82kTYjeVMycsGw9IcpyuzntcWEUZH1eBxCIOpEtpitBcmuEU0JHu
+	 FfhQXrx0uIokmYOBqwLU+wXmX8AJVyzzE8jOJLcKzAZoMHv8buMTOruVzUgJX+byYdQD6
+	 DNWsA5UDIW8/zT8npf6c5tNb224O9C3GXDaXyyW0x5NjiC0U3Jn/PfaEOm6bqMCa46az+
+	 RiW3xb8m81BarfGqjNUWWaxH5O7+IckCTizgvE1Yo6WPZw20B9JVJzJgXnzS8WHdpOSzI
+	 OUudueeVsh3RMwWj04QP9sGseTcRtXhZAgWO3Y/6MCoyALKlbIQfeHgn3vv6C4UVbYw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NTu2WLuN;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796893714;
-	bh=QdflJplWx3a5+rM7/UPHgyXSdlJ+fyOtLKUK5LodmG4=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=NGOVGp0WUbK5t5vl3HtE0EVYuEKVPOHR2KwGjjWsHwWzCSoJ0TIuXZXGFViFRMgyy
-	 Y+mUwhe9jdkgRpb5qW0TrKIklaU9j5FOIeR2nTQ4OArna3AWgeuQ1lCJHTw8KXWb5W
-	 llXAKtZlw7qaF3z6Xjc+irSBewGX/NkltxcHuq7KEhqLqqEja5ohG1R7bCXG4cBXvv
-	 QKLlyD0+8fkwfE/5uEo5oiTiukbVwBA4ZPef2oMcKLZ+67WNy+MCcLgnT1jgMEGzXA
-	 2QzsIMF5hsA9lD+xcynEyzzVU+eMzMGkm6pfxP5qtc0hY4/oEId/Gfo8KxjLJ52oP/
-	 bFH/V1DhH3+TA==
+	s=default; t=1796897713;
+	bh=9RTUeBa5KgaJzKiOULP00pRJsMa0vWBCt1LOPUWLjsk=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=n3k8/jk1o5+mSCRUI9ooQJv+0PppdT0Nbyv7Zt6BkMlZ3URxa9r+y5cY/kWVpZPd3
+	 598ez5vRmnRiqzTSaQcMMpm4CtRn3OPo+Zsw5KrwdHCy7PUC1HsL6XJZuQ4gLPpeyw
+	 HGCyWCVgTDC/y58x1CuNsMV3AWd2f16cIAbxkp6kRNkwIkEgaVni5aH6dph3ksAl8B
+	 HiNNMu4+ll56AtVe64B1OPd31zOpwbkfl6m7dYwt+z9a4akylkIOh6fReo0tWFbvXb
+	 T4Id+ircuxUmTzubgxQVY1762NG8LpzEN+a4Www+RwsChDyOewzV+m66fn9MTWCQxB
+	 Jx6a9gg7G4e4A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 276C080D52;
-	Thu, 10 Dec 2026 09:08:34 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 436A3111
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 09:08:33 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2199A40B0E;
+	Thu, 10 Dec 2026 10:15:13 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9FED036A
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 10:15:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id CB90780D52
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 09:08:30 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 91EAB40411
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 10:15:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xfWwSFCHS66L for <intel-wired-lan@lists.osuosl.org>;
- Thu, 10 Dec 2026 09:08:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A3A8580D13
-Authentication-Results: smtp1.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=oSMFws7i
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id A3A8580D13
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 09:08:29 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E891D6138A;
- Thu, 10 Dec 2026 09:08:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BE9E1F0092B;
- Thu, 10 Dec 2026 09:08:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796893707;
- bh=QdflJplWx3a5+rM7/UPHgyXSdlJ+fyOtLKUK5LodmG4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=oSMFws7iTnQXwtX0UUsm9KLY+GM/dfBTVogk8gQbMCfycKSCTjKzfWXe1LUNwM3QW
- 2PJiJWTJLDHV7aSbq9unq2zbnE/3+NVvjMzjEs27eyPe/L2zhHd8ag/jrSgTDOON01
- izp4tQyCHdG8eIhnhxcJBHfmEIspPUPpwnj1dKUqAPRejgqmRhHN7e3ac/Xsgv14D7
- mHFFXFbAJ5Ik8HhkkvXb/iPJFjNoQKIbNUHZhwpNI+LNPnJQ0pC74vYy/W+dPBbzh3
- JpUOmcqV2Nsm6eHZyymEZFw/h/QD3spb6DrG+W+WGe/N1msy79loRR8BYTx5/mHaho
- JNt5ybcmdezBw==
-Message-ID: <sashiko-outbox-260620@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-net] i40e: hold RTNL lock and detach netdev in
- i40e_shutdown()
-To: Reat <reat.xyz@gmail.com>
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261209090803.13115-1-reat.xyz@gmail.com>
-References: <20261209090803.13115-1-reat.xyz@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id EfGsCgBU8Yd4 for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 10 Dec 2026 10:15:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C71AE40BAE
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=192.198.163.11
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.11;
+ helo=mgamail.intel.com; envelope-from=karen.ostrowska@intel.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
+ header.a=rsa-sha256 header.s=Intel header.b=NTu2WLuN
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C71AE40BAE
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 10:15:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796897711; x=1828433711;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=9RTUeBa5KgaJzKiOULP00pRJsMa0vWBCt1LOPUWLjsk=;
+ b=NTu2WLuN2PbIE7C/8Q4Gn3MJYhEsVYCzCtnSa1t3555rbgUtEgC4mbaY
+ uaTarHDk8q961RJTEk4JJSZC5LqmaKhqi44z6TaKOvkhLVw0qQIiPr27c
+ HOZEivQGLVHvdJ4CevDJZjwU3Gl2AalUcSZb53ZRqn4dsK7QfgPMiIghU
+ K6EIa8pi6Jr8h8eGKFIA8COnddQoK2736s6MYjQpyRMOwDcj5JiOUPzKn
+ yoTl9gp1b0wpM1BQ0Cu4J8ely85gdcsVJXOE6xkaZ2xMuP+lV/pTh8q4f
+ xTkzvn7HjY8oJKpPqFEH6980kyjajII4FPcUwUPEQdQYeZ7qrbUOFCLpx Q==;
+X-CSE-ConnectionGUID: J+t42Ug4S7SNTAjG0U7QFw==
+X-CSE-MsgGUID: TvZkcPFwQLiqbKcIoLEX+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5799490"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5799490"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 02:15:10 -0800
+X-CSE-ConnectionGUID: 3zdU8QspRYi2XUbQ6ISHMQ==
+X-CSE-MsgGUID: EEVWW9JnQ1uwdyOFbyg0CA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15571658"
+Received: from os-delivery.igk.intel.com ([10.123.220.24])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 02:15:08 -0800
+From: Karen Ostrowska <karen.ostrowska@intel.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com
+Subject: [PATCH iwl-net] ice: restore AQ-based Rx LLDP rule after reset
+Date: Thu, 10 Dec 2026 11:15:00 +0100
+Message-ID: <20261210101501.1314320-1-karen.ostrowska@intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:08:26 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -121,171 +132,152 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] i40e: dev_close() in i40e_shutdown() triggers invalid
-  free_irq() and OOB MMIO
-- [Medium] i40e: double free_irq() in i40e_shutdown() via unconditional
-  dev_close()
-- [Medium] i40e: dev_close() in i40e_shutdown() double-frees IRQ on
-  quiesced VSI
-- [Low] i40e: Fixes trailer and commit log misattribute bug to
-  dfc4ff644674
---
+The Rx LLDP rule added via the LLDP filter control AQ command (used when
+the generic filter cannot be added) is not part of the switch filter
+replay, so it is lost on any reset handled by ice_rebuild(). Until the
+driver is reloaded, LLDP frames are no longer delivered to the host (SW
+DCBX, host LLDP agents), and removing the rule on driver unload or when
+the FW LLDP agent is enabled fails:
 
-commit 5fadffb9dc6c9cf019796d6c89950e789aca5864
-Author: Wei Liu <liuwei_sj@live.com>
+  ice 0000:b1:00.0: Failed to remove Rx LLDP rule on VSI 12 error: -5
 
-> i40e: hold RTNL lock and detach netdev in i40e_shutdown()
->
-> Commit dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
-> removed rtnl_lock() around i40e_prep_for_reset() in i40e_shutdown().
-> Although commit 5cba17b14182 ("i40e: hold the rtnl lock on clearing
-> interrupt scheme") later added rtnl_lock() around
-> i40e_clear_interrupt_scheme(), i40e_prep_for_reset() remained unprotected.
->
-> During a forced reboot (e.g. "reboot -f"), userspace daemons such as
-> netplugd or concurrent "ip link set down" commands can still invoke
-> ndo_stop (i40e_close()) while i40e_shutdown() calls i40e_prep_for_reset()
-> -> i40e_pf_quiesce_all_vsi() -> i40e_quiesce_vsi() -> i40e_close().
->
-> Because i40e_vsi_close() only guards i40e_down() with
-> test_and_set_bit(__I40E_VSI_DOWN, vsi->state) and then unconditionally
-> proceeds to i40e_vsi_free_rx_resources(), both threads can concurrently
-> clean and free the same rx_ring->rx_bi:
->
->   BUG: kernel NULL pointer dereference, address: 0000000000000020
->   RIP: 0010:i40e_clean_rx_ring+0x6e/0x160 [i40e]
->   Call Trace:
->    i40e_free_rx_resources+0x12/0x80 [i40e]
->    i40e_vsi_free_rx_resources+0x35/0x60 [i40e]
->    i40e_vsi_close+0x4f/0x90 [i40e]
->    i40e_close+0x15/0x20 [i40e]
->    __dev_close_many+0xa2/0x120
->    dev_change_flags+0x26/0x70
->
-> Or in the reverse race order, the reboot thread itself hits a double DMA
-> unmap warning in iommu_dma_unmap_page() followed by a NULL pointer
-> dereference in __page_frag_cache_drain() from i40e_clean_rx_ring(),
-> leaving the system hung during shutdown:
->
->   RIP: 0010:__page_frag_cache_drain+0x5/0x50
->   Call Trace:
->    i40e_clean_rx_ring+0xc8/0x160 [i40e]
->    i40e_down+0x1be/0x1f0 [i40e]
->    i40e_vsi_close+0x88/0x90 [i40e]
->    i40e_close+0x15/0x20 [i40e]
->    i40e_quiesce_vsi+0x34/0x50 [i40e]
->    i40e_pf_quiesce_all_vsi+0x39/0x60 [i40e]
->    i40e_prep_for_reset+0x57/0x150 [i40e]
->    i40e_shutdown+0x9c/0x180 [i40e]
->
-> Fix this by acquiring rtnl_lock() before detaching and closing all
-> associated netdevs and calling i40e_prep_for_reset(), holding it through
-> i40e_clear_interrupt_scheme(). Calling netif_device_detach() and
-> dev_close() under rtnl_lock() also ensures IFF_UP is cleared and
-> netif_device_present() is false so subsequent userspace up/down requests
-> cannot re-enter i40e_open()/i40e_close() after rtnl_unlock().
->
-> Fixes: dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
-> Signed-off-by: Wei Liu <liuwei_sj@live.com>
+ICE_FLAG_LLDP_AQ_FLTR cannot tell whether a VSI has such a rule, as it
+is PF-wide and may be set by a VF VSI. Track it per VSI instead, use it
+to pick the removal method, and re-add the rule on the PF VSI after it
+is rebuilt, under RTNL as the DCB rebuild does. VF VSIs need no restore
+after a PF reset: their rule follows the VF's LLDP MAC filters, which are
+re-added by the VF, so only clear their bit. A single VF reset keeps the
+HW VSI and the rule, so remove the rule there before the VF re-adds it.
 
-[Severity: Low]
-In commit dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset"),
-i40e_prep_for_reset(pf, false) still acquired rtnl_lock() internally around
-i40e_pf_quiesce_all_vsi(pf), so i40e_shutdown() remained protected.  The
-internal rtnl_lock() was removed later without adding one in
-i40e_shutdown().
+The bit is only changed when the AQ command succeeds, so a failed delete
+on a VF VSI is retried on the next VF reset. On the PF VSI the bit is
+cleared after a reset, which drops the rule, and set again only if the
+rule is re-added; this is skipped while the FW LLDP agent is running.
+The bit is also cleared after the PF reset done on devlink reinit. On
+VF VSIs it is only changed under the VF's cfg_lock.
 
-Should the commit message and Fixes tag instead reference:
+Fixes: 34295a3696fb ("ice: implement new LLDP filter command")
+Fixes: 4d5a1c4e6d49 ("ice: do not add LLDP-specific filter if not necessary")
+Signed-off-by: Karen Ostrowska <karen.ostrowska@intel.com>
+---
+ drivers/net/ethernet/intel/ice/devlink/devlink.c |  2 ++
+ drivers/net/ethernet/intel/ice/ice.h             |  1 +
+ drivers/net/ethernet/intel/ice/ice_lib.c         | 14 +++++++++++---
+ drivers/net/ethernet/intel/ice/ice_main.c        |  7 +++++++
+ drivers/net/ethernet/intel/ice/ice_vf_lib.c      |  7 +++++++
+ 5 files changed, 28 insertions(+), 3 deletions(-)
 
-  Fixes: 4b208eaa8078 ("i40e: Add init and default config of software based=
- DCB")
+diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+index 72d8d1e5ed09..bbf8acb47a41 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
++++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+@@ -462,6 +462,8 @@ static void ice_devlink_reinit_down(struct ice_pf *pf)
+ 	ice_deinit_pf(pf);
+ 	ice_deinit_hw(&pf->hw);
+ 	ice_deinit_dev(pf);
++	/* The PFR in ice_deinit_dev() dropped the AQ-based Rx LLDP rule */
++	clear_bit(ICE_VSI_RX_LLDP_AQ, ice_get_main_vsi(pf)->state);
+ }
+ 
+ /**
+diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
+index ac52437dd55e..cc5c52e7a744 100644
+--- a/drivers/net/ethernet/intel/ice/ice.h
++++ b/drivers/net/ethernet/intel/ice/ice.h
+@@ -322,6 +322,7 @@ enum ice_vsi_state {
+ 	ICE_VSI_MMAC_FLTR_CHANGED,
+ 	ICE_VSI_PROMISC_CHANGED,
+ 	ICE_VSI_REBUILD_PENDING,
++	ICE_VSI_RX_LLDP_AQ,		/* Rx LLDP rule installed via AQ */
+ 	ICE_VSI_STATE_NBITS		/* must be last */
+ };
+ 
+diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
+index 024d93c64aa9..1240f3af40bd 100644
+--- a/drivers/net/ethernet/intel/ice/ice_lib.c
++++ b/drivers/net/ethernet/intel/ice/ice_lib.c
+@@ -2176,7 +2176,14 @@ void ice_vsi_cfg_sw_lldp(struct ice_vsi *vsi, bool tx, bool create)
+ 		status = eth_fltr(vsi, ETH_P_LLDP, ICE_FLTR_TX,
+ 				  ICE_DROP_PACKET);
+ 	} else {
+-		if (!test_bit(ICE_FLAG_LLDP_AQ_FLTR, pf->flags)) {
++		bool use_aq;
++
++		if (create)
++			use_aq = test_bit(ICE_FLAG_LLDP_AQ_FLTR, pf->flags);
++		else
++			use_aq = test_bit(ICE_VSI_RX_LLDP_AQ, vsi->state);
++
++		if (!use_aq) {
+ 			status = eth_fltr(vsi, ETH_P_LLDP, ICE_FLTR_RX,
+ 					  ICE_FWD_TO_VSI);
+ 			if (!status || !create)
+@@ -2188,9 +2195,10 @@ void ice_vsi_cfg_sw_lldp(struct ice_vsi *vsi, bool tx, bool create)
+ 		}
+ 
+ 		status = ice_lldp_fltr_add_remove(&pf->hw, vsi, create);
+-		if (!status)
++		if (!status) {
+ 			set_bit(ICE_FLAG_LLDP_AQ_FLTR, pf->flags);
+-
++			assign_bit(ICE_VSI_RX_LLDP_AQ, vsi->state, create);
++		}
+ 	}
+ 
+ report:
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+index 154d24bbf850..73f2cc912505 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -7789,6 +7789,13 @@ static void ice_rebuild(struct ice_pf *pf, enum ice_reset_req reset_type)
+ 		goto err_vsi_rebuild;
+ 	}
+ 
++	/* The AQ-based Rx LLDP rule is not covered by switch filter replay */
++	rtnl_lock();
++	if (vsi && test_and_clear_bit(ICE_VSI_RX_LLDP_AQ, vsi->state) &&
++	    !test_bit(ICE_FLAG_FW_LLDP_AGENT, pf->flags))
++		ice_vsi_cfg_sw_lldp(vsi, false, true);
++	rtnl_unlock();
++
+ 	if (reset_type == ICE_RESET_PFR) {
+ 		err = ice_rebuild_channels(pf);
+ 		if (err) {
+diff --git a/drivers/net/ethernet/intel/ice/ice_vf_lib.c b/drivers/net/ethernet/intel/ice/ice_vf_lib.c
+index b91eec0adf51..2be3a38d89fb 100644
+--- a/drivers/net/ethernet/intel/ice/ice_vf_lib.c
++++ b/drivers/net/ethernet/intel/ice/ice_vf_lib.c
+@@ -268,6 +268,10 @@ static int ice_vf_reconfig_vsi(struct ice_vf *vf)
+ 
+ 	vsi->flags = ICE_VSI_FLAG_NO_INIT;
+ 
++	/* The HW VSI is kept, and with it the AQ-based Rx LLDP rule */
++	if (test_bit(ICE_VSI_RX_LLDP_AQ, vsi->state))
++		ice_vsi_cfg_sw_lldp(vsi, false, false);
++
+ 	ice_vsi_decfg(vsi);
+ 	ice_fltr_remove_all(vsi);
+ 
+@@ -299,6 +303,9 @@ static int ice_vf_rebuild_vsi(struct ice_vf *vf)
+ 	if (WARN_ON(!vsi))
+ 		return -EINVAL;
+ 
++	/* The PF reset dropped the AQ-based Rx LLDP rule */
++	clear_bit(ICE_VSI_RX_LLDP_AQ, vsi->state);
++
+ 	if (ice_vsi_rebuild(vsi, ICE_VSI_FLAG_INIT)) {
+ 		dev_err(ice_pf_to_dev(pf), "failed to rebuild VF %d VSI\n",
+ 			vf->vf_id);
 
-> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/et=
-hernet/intel/i40e/i40e_main.c
-> index ccf0df80165fe..9bd6e09acd0a0 100644
-> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+base-commit: 7ad4176ddca210b59bed4534a05e3b6aff6728ce
+-- 
+2.50.1
 
-[ ... ]
-
-> @@ -16611,6 +16613,18 @@ static void i40e_shutdown(struct pci_dev *pdev)
->  	    pf->wol_en)
->  		i40e_enable_mc_magic_wake(pf);
-> =20
-> +	/* Hold RTNL lock across netdev detach/close, reset preparation, and
-> +	 * interrupt scheme teardown to prevent racing with concurrent
-> +	 * ndo_stop/ndo_open calls (e.g. during reboot -f).
-> +	 */
-> +	rtnl_lock();
-> +	i40e_pf_for_each_vsi(pf, v, vsi) {
-> +		if (vsi->netdev) {
-> +			netif_device_detach(vsi->netdev);
-> +			dev_close(vsi->netdev);
-> +		}
-> +	}
-> +
-
-[Severity: Medium]
-Can calling dev_close(vsi->netdev) unconditionally here trigger an invalid
-free_irq() and out-of-range MMIO accesses when the VSI was already quiesced
-by an unrecovered PCIe error?
-
-i40e_pci_error_detected() -> i40e_io_suspend() quiesces VSIs by calling
-ndo_stop() directly, which sets __I40E_VSI_DOWN and frees IRQs while leaving
-IFF_UP set, and then clears I40E_FLAG_MSIX_ENA via
-i40e_reset_interrupt_capability().
-
-If recovery fails and i40e_shutdown() later runs, dev_close() re-enters
-i40e_vsi_close(), which skips i40e_down() but still calls
-i40e_vsi_free_irq().  With I40E_FLAG_MSIX_ENA clear, i40e_vsi_free_irq()
-takes its unguarded else branch, calls free_irq(pf->pdev->irq, pf) on an
-unrequested IRQ (triggering a warning in __free_irq()), and reads/writes
-I40E_QINT_RQCTL(2047) and I40E_QINT_TQCTL(2047) past the 0..1535 queue
-register range.
-
-Guarding i40e_vsi_free_irq() (or skipping dev_close() when
-__I40E_VSI_DOWN is already set) would avoid re-entering the IRQ teardown.
-
-[Severity: Medium]
-Can this dev_close(vsi->netdev) also double-free pf->pdev->irq in MSI or
-legacy interrupt mode after a failed i40e_reset_and_rebuild()?
-
-When i40e_reset() or i40e_rebuild() fails before i40e_pf_unquiesce_all_vsi(=
-),
-i40e_quiesce_vsi() has already freed pf->pdev->irq and set __I40E_VSI_DOWN
-while leaving IFF_UP set.  On a subsequent shutdown, dev_close() invokes
-i40e_vsi_close() -> i40e_vsi_free_irq(), which unconditionally calls
-free_irq(pf->pdev->irq, pf) a second time and hits the warning in
-__free_irq().
-
-[ ... ]
-
-> @@ -16623,11 +16637,6 @@ static void i40e_shutdown(struct pci_dev *pdev)
->  	    !test_bit(I40E_FLAG_MSIX_ENA, pf->flags))
->  		free_irq(pf->pdev->irq, pf);
-
-[Severity: Medium]
-Will this recovery-mode free_irq(pf->pdev->irq, pf) now double-free the IRQ
-when an MSI or legacy-mode adapter transitioned into firmware recovery mode
-while an interface was up?
-
-In that case, i40e_rebuild() re-requests pf->pdev->irq via
-i40e_setup_misc_vector_for_recovery_mode() and returns without unquiescing
-VSIs or clearing IFF_UP.  The newly added dev_close(vsi->netdev) above
-already frees pf->pdev->irq through i40e_vsi_free_irq(), so this call frees
-it a second time and triggers a warning in __free_irq().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209090803.1311=
-5-1-reat.xyz@gmail.com?part=3D1
