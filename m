@@ -2,141 +2,111 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0B7606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 07:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26128606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 10 Dec 2026 08:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=R9T7Wt49;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2L478ZE
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=BurwDRgI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L08Mvrbc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7D33C40385;
-	Thu, 10 Dec 2026 07:53:10 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id F290A40B45;
+	Thu, 10 Dec 2026 08:13:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tpsNHqT3hz8h; Thu, 10 Dec 2026 07:53:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B446F40396
+ id yo8vRNKcsg9o; Thu, 10 Dec 2026 08:13:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 39B8B40A93
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796889189;
-	b=cRzB+3E4Z9kT2+xltq860NPIdsX82u9QZIytkPDxataUPHVNN4IWGKgvUxLCm4n/c7AQ
-	 i5tXD+Sjd6qrifqaq1B43SDZeFAHt41lrjw/JKYc878DigLF77ybqqob2pAVoBGsRdun7
-	 /EAW4sspvo2WgynbuHknhTd3W6et92RVZ9du1GWf9NtuM0qXx9uqohdO4aRZcWEIez/Vj
-	 if/3ML6IsGrB0NfX76+t8VNRn29H9jVOBGGNQJLJvCJcDBNI4A0GSLInCqEBzyo1qjoBI
-	 xrfHDmOuZ3En1iVJPNYBU8JGhGiVsGiyFrD2BZj/LhH4SrqyeqhxyitPdwG67WSILrg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796890386;
+	b=cfx7j5L0ST8tHkEEyaXznyDTvsHjxDsjDtoDBsxXWxFHDCoq4VsSvOyhUSmj18RinG0x
+	 s2ZCiQBkii0SYHgFa5TbIRlByWrZU3vlTgYZqIvEl5DtB1kNFpIKTzoXMHFuBHj13QFJ6
+	 4QmYpRcjvxslXoLsNYrXGV1iEdUld+wQ/3r4gJIwHyucGxipd1p1FBqXLV5h8p/OM8dR1
+	 WMnPCF4iDlRFWghQmBi7OgSNXay/YbH4POut+NTTKSKVOh5FgxaZzV1s3CjnWsioU3sE2
+	 z77Of7mszDPTjrYB0Q+J2DeyP4wOZUxcwS7YVm7Jcc3lXspiW1reviPSlx8NKJaFSbQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796889189;
+	c=relaxed/relaxed; t=1796890386;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=zb7hTvuNjIoxoZBwUEv7KCO+E/fr+BFHomYnDXiM1g4=;
-	b=MF4f92h7DtHMXIHMIDZpKctUS3r4tWpqCQOq5Vz1omdha8/G7ZZ/umhTmSDQpp7WrUl6
-	 JwtFr92q3YZV2cmDXdbJHi/ahE8xGDgB/q6evjKuMydkbkCk8StIwfgrN4mJ2nTQZQFl/
-	 yPYsakRn6qpD3XADTQ7tYDvOyN6ukRB0Bm7/PwmSRoOn3NuJBcKn2ICKYvdqBTHyx4ZPF
-	 6hPJ2cqSnsDoe3SsQ/7cW3MUBTmn4v1VoF63cwPqKNvI13dXnF2+sqMqIeIyGOAnh7Ief
-	 fxtm/5Ac05LzFWAMfBfnGjIsC+2HD3QC3LtGGKGIQ8s1x3zFQwfSKGR04ff1nZcy7wg==
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=Z1fZ1gKYuyLVD+qTlLd4n6IY5utRJajtc+zCi9alevQ=;
+	b=X0fWuRv02byhfKzLDvaGh4AGHDUFEaA8MXR2MZv4VIF+0TS9mU1IV/Bf8fN/1BW/CfGG
+	 7va9pcxE7WBwBguXjOSTxVciRAORa/Vj2QPK76Mhq1gsO7gq8ftUwBSFHwEn8ywlTsMB0
+	 eON3YYuwi58aA4kr0tP5mccisT0BWC5Igpz7nVlsO/ogayPWUCsAEjd7AnFhn6pFSzJCy
+	 KybxTZLNQrbnncFZNviUtjfIFBO4HBOMp5sB3mtR6lhuGtAriA/LyqyVIoHOUD7oFkdmR
+	 59qv5AdGbqGjB8vqQJCRWoF1wnKf9cg+ZPASuFTvWdi77ZwFYXDKkEwROUaZj3vO9uw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796889189;
-	bh=zb7hTvuNjIoxoZBwUEv7KCO+E/fr+BFHomYnDXiM1g4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	s=default; t=1796890386;
+	bh=Z1fZ1gKYuyLVD+qTlLd4n6IY5utRJajtc+zCi9alevQ=;
+	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=R9T7Wt49UZSSH8t1I1G35wG3sFy3JVh1f0Y2+rnfgWwTekhifRNSr5VuEm7cTt6+w
-	 xZ6akyA5eCsoXq4YmRFP/Dm99mJXtrruRFfljsvBzRojZlc/82hs6qBHw3W2y9be9+
-	 QuG+U5sLH86k9iH2IpEPaR4QbPhWiqxNUqjwJxMW9nbmbU5kukuX+7bGk2dZTbdJqO
-	 xoSKIVxHtHLj2j5rx73uWr2LSdMi629FQMg354/ZARoUtaAgd5odOgCBrxdDunEPhW
-	 2oHG5O3MTGtsxhxp2m2xvcCJ0bevqCfYEjNHCOrrKO2AEH79uqmghPW5gUD3ljw6xb
-	 z/MKzKhzcoupQ==
+	 Reply-To:From;
+	b=BurwDRgILlIsgsGXZXmc5JYlYIrb6Q+sn6hwrhJTctoEL99VHEaSByDChOTuIbNp+
+	 NXAPRo3yPHkR6XSDnan1fCcZ+pGk3jEa/5J++5CYuYhtbvCBIQK9mUJmrQjWEG/bAF
+	 3dtoj40yOrMF1g5LvjFfKusDfROyp/3BeZrJ+1PU2TM+ZmDnfuraEtMlm9ngyHkYfr
+	 vIcgkOk0SWU+wvUGj0Lo/XQ9pMoLn2IUoXyO+mfOmLxdQaIVzka2YGqEiHbMBTMbcB
+	 pAE+FPw2Od79ASjHp0Ee4G5tqMIdy7iP6yJhjpCFwja4/D4/82iJhi3PFCjZTOA8xF
+	 MhOXhxFVcOWkg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B446F40396;
-	Thu, 10 Dec 2026 07:53:09 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 08D89426
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 07:53:09 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 39B8B40A93;
+	Thu, 10 Dec 2026 08:13:06 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4DB1225E
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 08:13:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id EE80A40384
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 07:53:08 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 3F69C40384
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 08:13:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xX99tWvcyUyk for <intel-wired-lan@lists.osuosl.org>;
- Thu, 10 Dec 2026 07:53:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 25E2E400FF
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=bjorn@kernel.org;
+ id eouG5s7SImBU for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 10 Dec 2026 08:13:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 227A740071
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=V2L478ZE
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 25E2E400FF
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 07:53:07 +0000 (UTC)
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=L08Mvrbc
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 227A740071
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 08:13:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 771A5409A1;
- Thu, 10 Dec 2026 07:53:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97251F0092B;
- Thu, 10 Dec 2026 07:53:00 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id B98D061184;
+ Thu, 10 Dec 2026 08:13:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FFBA1F00A06;
+ Thu, 10 Dec 2026 08:13:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796889187;
- bh=zb7hTvuNjIoxoZBwUEv7KCO+E/fr+BFHomYnDXiM1g4=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=V2L478ZEpOWfVgx8YRteZKoiKM990BnziuxFB9hac9ZBXVIGvz8PoBp03z0bx3m4C
- DqfoAxYeFLNS/BZj3Y2kMil7thn/PVa/dqD2+femXLhVRV7o80NAlfYtYG0vbi6Q6t
- fn3Y8Mgly3/Ubz7z3xD5Ibze94/WemuQd+hVFuFsJEdnQNk2rMJd95toQBYgrgCTvh
- 6xqgTMEUr0EO+5N8CGxXqISjhZbhDavqewX3uvfVjEIdSazIYR2xPn/7wJ0Sa0+6Ag
- jO63Bhl7902QbDxFMsAdz+MuHnrilPikaCCZQyZ4oLdJgnYXqyNyVLlUzfSaTnKJSx
- dXEsmzt54f7fw==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, netdev@vger.kernel.org,
- bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
- Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, intel-wired-lan@lists.osuosl.org,
- =?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>,
- Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
- Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
- Kurt Kanzenbach <kurt@linutronix.de>,
- Michal Kubiak <michal.kubiak@intel.com>,
- Dragos Tatulea <dtatulea@nvidia.com>,
- Jason Xing <kerneljasonxing@gmail.com>
-Subject: [PATCH net v7 4/4] xsk: Keep the shared info of zero-copy buffers in
- kernel memory
-Date: Thu, 10 Dec 2026 08:52:26 +0100
-Message-ID: <20261210075229.2611142-5-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210075229.2611142-1-bjorn@kernel.org>
-References: <20261210075229.2611142-1-bjorn@kernel.org>
+ s=k20260515; t=1796890382;
+ bh=Z1fZ1gKYuyLVD+qTlLd4n6IY5utRJajtc+zCi9alevQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=L08MvrbcasE3KMCrfVyH7gKZSErvqvLWQhrhrLByUc55HQ4kJkibIc05RsRJq8OGn
+ kGzM056nCOBMNkI5AFdRUjz0tKzNY+LYtdSRFhqWpxwLYr1HDH1PlK9fHLhpxU8Tif
+ 1mJtO3hrf4KUpKh5ecsrS5RjN1v7YOZnnESpLutJ+WT8QC1f9hQWi/QkAJR9PfOM6J
+ Cd57hM0vplzxVkbr1ytZHQALFL9msU3aYhIPsqOubVB7toF8efi5OIQBWNMbi8qEI1
+ ppjsrwM0y6GOeJPMDHDAVnD9/xMs8Q3KMWB6YGnsUgChiVr9yjdd8Oj5hcdWP//8Au
+ E5y8Xt8XuWo6w==
+Message-ID: <sashiko-outbox-260497@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH iwl-next v2] igb: report the EEE LPI counters in the
+ ethtool statistics
+To: "Maxime Chevallier" <maxime.chevallier@bootlin.com>
+Cc: intel-wired-lan@lists.osuosl.org
+In-Reply-To: <20261209081232.54935-1-maxime.chevallier@bootlin.com>
+References: <20261209081232.54935-1-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 08:13:02 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -147,168 +117,71 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A multi-buffer packet received in zero copy keeps its shared info, the
-fragment list and its count, in the tailroom of the UMEM chunk of its
-head. Userspace may write the UMEM at any time. A forged page, offset
-and length of a fragment make xdp_copy_frags_from_zc() copy kernel
-memory at an address userspace picks into an skb, and
-bpf_xdp_frags_increase_tail() clear memory there. A forged count makes
-the next fragment land up to 4 KB past the chunk. This needs
-CAP_NET_RAW in the user namespace of the netns, a zero-copy device and
-a socket bound with XDP_USE_SG.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] igb: E1000_TLPIC and E1000_RLPIC not cleared in
+  igb_clear_hw_cntrs_82575()
+--
 
-Keep the shared info in the buffer pool, which outlives its buffers and
-the queues that point to it. One shared info per pool is enough, as a
-pool builds one multi-buffer packet at a time. Buffers carry a flag for
-this, set again on every reuse, as drivers may clear it. A free no
-longer resets the fragment count, as the pool may be building another
-packet by then. The first fragment of a packet sets it.
+commit 505a54dd1e0772009c8583f8d8cdb7a05a636ce8
+Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-Multi-buffer pools keep the tailroom they reserved. Handing it to the
-device changes buffer sizes, which is left for net-next.
+igb: report the EEE LPI counters in the ethtool statistics
 
-A backport needs the first patch of this series.
+This commit adds the clear-on-read EEE Tx and Rx LPI counter registers
+(E1000_TLPIC and E1000_RLPIC) for i350, i210, and i211 devices,
+accumulates them in igb_update_stats(), and exposes them via ethtool
+statistics as tx_lpi_count and rx_lpi_count.
 
-Found by an AI code review agent, in its review of another series. Not
-triggered at runtime.
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethe=
+rnet/intel/igb/igb_main.c
+> index 140013b96a833..32a5a532d5c2f 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+> @@ -7076,6 +7076,17 @@ void igb_update_stats(struct igb_adapter *adapter)
+>  		adapter->stats.b2ospc +=3D rd32(E1000_B2OSPC);
+>  		adapter->stats.b2ogprc +=3D rd32(E1000_B2OGPRC);
+>  	}
+> +
+> +	switch (hw->mac.type) {
+> +	case e1000_i350:
+> +	case e1000_i210:
+> +	case e1000_i211:
+> +		adapter->stats.tlpic +=3D rd32(E1000_TLPIC);
+> +		adapter->stats.rlpic +=3D rd32(E1000_RLPIC);
+> +		break;
+> +	default:
+> +		break;
+> +	}
+>  }
 
-Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Fixes: 24ea50127ecf ("xsk: support mbuf on ZC RX")
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Acked-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
- include/net/xdp.h           | 13 +++++++++++++
- include/net/xdp_sock_drv.h  |  8 +++++---
- include/net/xsk_buff_pool.h |  2 ++
- net/xdp/xsk_buff_pool.c     | 13 +++++++++++--
- 4 files changed, 31 insertions(+), 5 deletions(-)
+[Severity: Medium]
+Should E1000_TLPIC and E1000_RLPIC also be cleared in
+igb_clear_hw_cntrs_82575() for e1000_i350, e1000_i210, and e1000_i211?
 
-diff --git a/include/net/xdp.h b/include/net/xdp.h
-index 07231adfb5f8..d0269a995b16 100644
---- a/include/net/xdp.h
-+++ b/include/net/xdp.h
-@@ -65,6 +65,10 @@ struct xdp_rxq_info {
- 	u32 reg_state;
- 	struct xdp_mem_info mem;
- 	u32 frag_size;
-+	/* Shared info of buffers with %XDP_FLAGS_SINFO_EXT, in the XSk buffer
-+	 * pool, set by xsk_pool_set_rxq_info().
-+	 */
-+	struct skb_shared_info *ext_sinfo;
- } ____cacheline_aligned; /* perf critical, avoid false-sharing */
- 
- struct xdp_txq_info {
-@@ -81,6 +85,12 @@ enum xdp_buff_flags {
- 	 * XDP program is not attached.
- 	 */
- 	XDP_FLAGS_FRAGS_UNREADABLE	= BIT(2),
-+	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
-+	 * the frame, as userspace may write the frame. The pool builds one
-+	 * such buffer at a time, so a consumer that uses the shared info
-+	 * later must copy what it needs.
-+	 */
-+	XDP_FLAGS_SINFO_EXT		= BIT(3),
- };
- 
- struct xdp_buff {
-@@ -189,6 +199,9 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
- static inline struct skb_shared_info *
- xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
- {
-+	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
-+		return READ_ONCE(xdp->rxq)->ext_sinfo;
-+
- 	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
- }
- 
-diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-index a40ad3f90f13..4026d6eaa72f 100644
---- a/include/net/xdp_sock_drv.h
-+++ b/include/net/xdp_sock_drv.h
-@@ -152,7 +152,6 @@ static inline void xsk_buff_free(struct xdp_buff *xdp)
- 		xp_free(pos);
- 	}
- 
--	xdp_get_shared_info_from_buff(xdp)->nr_frags = 0;
- 	xdp_buff_clear_frags_flag(xdp);
- out:
- 	xp_free(xskb);
-@@ -226,8 +225,11 @@ static inline void xsk_buff_set_size(struct xdp_buff *xdp, u32 size)
- 	xdp->data = xdp->data_hard_start + XDP_PACKET_HEADROOM;
- 	xdp->data_meta = xdp->data;
- 	xdp->data_end = xdp->data + size;
--	/* Frags flag is cleared when the frags of a head are released */
--	xdp->flags &= XDP_FLAGS_HAS_FRAGS;
-+	/* Frags flag is cleared when the frags of a head are released. The
-+	 * shared info stays in the pool, see xp_set_rxq_info(), also for a
-+	 * buffer whose flags a driver cleared.
-+	 */
-+	xdp->flags = (xdp->flags & XDP_FLAGS_HAS_FRAGS) | XDP_FLAGS_SINFO_EXT;
- }
- 
- static inline dma_addr_t xsk_buff_raw_get_dma(struct xsk_buff_pool *pool,
-diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-index 02e89350faf9..ef4bbf7f66b9 100644
---- a/include/net/xsk_buff_pool.h
-+++ b/include/net/xsk_buff_pool.h
-@@ -95,6 +95,8 @@ struct xsk_buff_pool {
- 	 * destructor callback.
- 	 */
- 	spinlock_t cq_prod_lock;
-+	/* Own cache lines, as zero-copy multi-buffer Rx writes it per packet */
-+	struct skb_shared_info sinfo ____cacheline_aligned_in_smp;
- 	struct xdp_buff_xsk *free_heads[];
- };
- 
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index ac2a188b2839..dd9c9b7470dc 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -107,6 +107,7 @@ struct xsk_buff_pool *xp_create_and_assign_umem(struct xdp_sock *xs,
- 		xskb = &pool->heads[i];
- 		xskb->pool = pool;
- 		xskb->xdp.frame_sz = umem->chunk_size - umem->headroom;
-+		xskb->xdp.flags = XDP_FLAGS_SINFO_EXT;
- 		INIT_LIST_HEAD(&xskb->list_node);
- 		if (pool->unaligned)
- 			pool->free_heads[i] = xskb;
-@@ -125,8 +126,15 @@ void xp_set_rxq_info(struct xsk_buff_pool *pool, struct xdp_rxq_info *rxq)
- {
- 	u32 i;
- 
-+	/* Userspace may write the UMEM, so keep the shared info in the
-+	 * pool. A NAPI may still run on the buffers, so publish the shared
-+	 * info first.
-+	 */
-+	rxq->ext_sinfo = &pool->sinfo;
-+	/* Pairs with READ_ONCE(xdp->rxq) in xdp_get_shared_info_from_buff() */
-+	smp_wmb();
- 	for (i = 0; i < pool->heads_cnt; i++)
--		pool->heads[i].xdp.rxq = rxq;
-+		WRITE_ONCE(pool->heads[i].xdp.rxq, rxq);
- }
- EXPORT_SYMBOL(xp_set_rxq_info);
- 
-@@ -629,7 +637,8 @@ struct xdp_buff *xp_alloc(struct xsk_buff_pool *pool)
- 
- 	xskb->xdp.data = xskb->xdp.data_hard_start + XDP_PACKET_HEADROOM;
- 	xskb->xdp.data_meta = xskb->xdp.data;
--	xskb->xdp.flags &= XDP_FLAGS_HAS_FRAGS;
-+	xskb->xdp.flags = (xskb->xdp.flags & XDP_FLAGS_HAS_FRAGS) |
-+			  XDP_FLAGS_SINFO_EXT;
- 
- 	if (pool->dev)
- 		xp_dma_sync_for_device(pool, xskb->dma, pool->frame_len);
--- 
-2.56.1
+Because MAC software reset does not zero statistics registers,
+igb_init_hw_82575() calls igb_clear_hw_cntrs_82575() on probe, resume,
+and reset to flush all clear-on-read counters, including the
+device-specific registers through E1000_LENERRS and E1000_SCVPC.
 
+Without clearing E1000_TLPIC and E1000_RLPIC there, stale LPI counts
+latched before probe (for example across a module reload or kexec) are
+folded into adapter->stats.tlpic and adapter->stats.rlpic on the first
+igb_update_stats() call, giving inaccurate ethtool LPI statistics.
+
+Since igb_down() calls igb_update_stats() before igb_reset(), flushing
+both registers in igb_clear_hw_cntrs_82575() under the same MAC type
+check avoids losing active-link counts and matches
+igc_clear_hw_cntrs_base().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209081232.5493=
+5-1-maxime.chevallier@bootlin.com?part=3D1
