@@ -1,144 +1,119 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA43606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 11 Dec 2026 04:54:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7324C606A33E
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 11 Dec 2026 05:24:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=JfYbTusV;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UTCqL1Ir
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=3V1f45a6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFmYc0lm
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4D26A60672;
-	Fri, 11 Dec 2026 04:54:24 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4B21480AA0;
+	Fri, 11 Dec 2026 05:24:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jJ2z1WF95HNT; Fri, 11 Dec 2026 04:54:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 022B160650
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796964863;
-	b=Fc/76laT12YZPQjJCM+lniOtOoV6wNo9dgURvG+VxMUFLhQnz3RhDIx7RQYBqGz8/lU5
-	 Dx7Zj27lIEiWuyGZt7ff+SISu52RFU96Cuup/Tg/GP3okvU2BFF0Ey4gRRS5N94CrGX4I
-	 +fLmI02z0xkAuWBSzWmhqQ2PIVHL+ozUjwb4rKiV5g3lTbmBeIIoC3BMHc+b9szl3UGpb
-	 ASBDjjKArJfO8nCriuxMIZp9PeWIBNhkxq/amFJKbNjCrIWDPLJCxZEvKv13lKl1vV3Ys
-	 kWCu5nfsp5viLz9mlVzjK2I1TumFXeNLmY9N+XJLn1+gnCxAYO+vEiWucLqmA1j+kxA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id OqzerpYb5GW4; Fri, 11 Dec 2026 05:24:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 4DAD9810F7
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796966659;
+	b=shWajJ5nYYqcAIl5miZhrgrguSj/IuMzrpAblE2DqMVPNvwsbavyuvwZHS46Cv6Sxn/8
+	 uY3175ybYov12LtrlB/+UQSfinuPJWIetD+YQvjhHiAqznhdiSPi5D4SBNpiUJr+qSAXJ
+	 Q29hPJQVRTyh8g6jg44jWKH0Ch5I3H6jAxPXi6+tK2xd1WTPGYJranCICMChWuo2C+IV/
+	 LvvmGpXQlxpd1yW2KM7L9Ln4Yl75N28nt59EIqY/hbd+b4tEhq8DLP8wVvInYtXshpRRM
+	 MNdCr0S74Zx7JYIYZcnTi16teY4PyRPA/77wH90uTDkCTaedLnc6uSxmEMaL/n1w2HQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796964863;
+	c=relaxed/relaxed; t=1796966659;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=TJQL5IFnAjyJfYH4ATBFubHbwDxI2jmm8Gm3H+XsjOw=;
-	b=XS9PladWPmIk3GAkHLZhO9vheF6ku4GI5G2yGXPTk7HSM5K8eyO61LV3xQx3vlYgcv1D
-	 1THt0wPyPuZ107YD9cgWIptM9v618xygX/0Nm0+SItL2HoqF7GDOFzCaTpEK3r7h9pmjB
-	 H1x31Heoxfv0NVB7xgnHD3aZXEMAvBTL18W1YNvte2FVDBuqNUxZ+jLv1mamqUKfdNOTJ
-	 uyU/IXqJ1NEQs/ozqti3snsB4i/3kp99rdCm3DQk7qhpjEK/BHVR8MTodCk52E3PBYxbB
-	 oYRBgo1UWctMXc+7jng2/ThYRXkx5adYBkPrkBYSyVBzHazid1Gxq133AZz1k5ebwWA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=TiVe6ftZ3Yks+AZm9uamW3L380WTD2OccsySGCziRyE=;
+	b=iii8DKDgh70RqjTj42XM7gzWDDtbABzE3TSu9xpkbz/KYif2Vt79V6bJKshFcF/RHNKu
+	 plPLlM9Pot5ffvuhRmkdNHko18MTFXLQpGSxRTJEv8pmlQubiUCGmY2yS2rtGjGPVDwnw
+	 tSUetP7yDrFbPbuUlr1PqXGLzLOFfIFtDilJFNmWhvCi/Q+OT4QpLh5LLA+C33pAQOtIr
+	 0ZdFspe65PlzPs3Wv+WPr3rRuqMr5HTs7nc6Im7PI6dHDB9NBrNVZCM7g77tuDG8vpaEe
+	 5cPI/AGge78VbSa5MxYjUMGXGzLbiL4b92QpT/qv6UusSPvEkzyzgQavxavysdI4vpg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796964863;
-	bh=TJQL5IFnAjyJfYH4ATBFubHbwDxI2jmm8Gm3H+XsjOw=;
-	h=Subject:From:To:Cc:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=JfYbTusVQw5+FJ5KkgBTMNz5D4JrPas9uqcnUEZOaop3gTwsd2pWae3eX/4bZo82k
-	 09woseDI2lKDpVyRoIA8e/LxT4UwZX9jcc+fGO14yZps31LU4Ts5zp4jsavCg4x4x1
-	 j8Zji6uwoXhp32HdxdlpKomFhYdxAcDWisGjmhhy44+4g5J28VTWdEtlK3Z3TowDHx
-	 iNRE+a5VFgQ8bhPnAu/F3C1QoQ4xPlBuPgtdSYSZbGiSIX36z8nQmhlgIf84FjI5YK
-	 MLD+72YBhaIwn7ygaN3SP08Qc8qMSGv9Yr9dN60Bx1mAhb9u1CUAToJ4LQLMinAEpD
-	 JWmF8V4iI7jkA==
+	s=default; t=1796966659;
+	bh=TiVe6ftZ3Yks+AZm9uamW3L380WTD2OccsySGCziRyE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=3V1f45a6akk2+d1ujelIiBI6+J5EWTFj1VI5n3kA94Fn+9IfitrgnaZi7JeJ4FYW4
+	 8pO0hIYY9uRJZq33voZjK7IRnLj1MkGU3VdPBq4DQ9DJ7XJR/FFfKxK7uXzazyJWeR
+	 8nDIr34RZbF0kNGoINrZ0PY/1fY/qTPU4THEYGM18sgv9Lbu22WieSPn6LyqoHfApP
+	 spmnTbauzovCrAUbC/sQjguusDvR29u0dIswhmNrLbeOOQBRH/a7cNDBfU93zm6ViM
+	 O+7/cEPFu8D0RKhvus2EXKOJ35lpsqHdatQbaYtzTFRYdkqkur++NEl27HGUAo6Sr5
+	 WGg3ORtPGJMmQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 022B160650;
-	Fri, 11 Dec 2026 04:54:23 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id EEE0B426
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 04:54:21 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4DAD9810F7;
+	Fri, 11 Dec 2026 05:24:19 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id E68F9426
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 05:24:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id ECBDB40719
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 04:54:21 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id E482560642
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 05:24:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id M7FgVzjNSSBF for <intel-wired-lan@lists.osuosl.org>;
- Fri, 11 Dec 2026 04:54:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 14ED4406F2
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1031"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Y3n6yJtL-N9g for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 11 Dec 2026 05:24:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C0E61605D1
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1031; helo=mail-pj1-x1031.google.com;
- envelope-from=alexguo1023@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=UTCqL1Ir
-Received: from mail-pj1-x1031.google.com (mail-pj1-x1031.google.com
- [IPv6:2607:f8b0:4864:20::1031])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 14ED4406F2
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 04:54:20 +0000 (UTC)
-Received: by mail-pj1-x1031.google.com with SMTP id
- 98e67ed59e1d1-3b4a93d0814so156513a91.1
- for <intel-wired-lan@lists.osuosl.org>; Thu, 10 Dec 2026 20:54:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796964860; x=1797569660; darn=lists.osuosl.org;
- h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=TJQL5IFnAjyJfYH4ATBFubHbwDxI2jmm8Gm3H+XsjOw=;
- b=UTCqL1Ir0wLVWFaWp3zgnpoaPLLnCtFgJ/gCjanagPbxz/uLZ1hsidecw8EHtXAHw7
- zujysg+MEUrq/Vb8Xf8yYvJ0PIzDVPsytHkoiC+FKRiqlzXiV3ToomrhvYbjGLGoc2nP
- yUC0DBjm/yjyoRbNG9WptSjIvAYXVm9bP6LcJq/Sl05wAr9luD1ngN+MtNj6Ca9fzmv5
- vLbr/C86dayMYJcHdDUuIXbsmMCLf0q4jv1TGaZUWDrXSMTlLdCi59vyOJcalSnE+eoq
- GdqZWNMjHtZx0nKYU263DLrPTx4fFwvamjDew/Hp88ogVNa4G07yEDgYacqJ1sElL18u
- sKsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796964860; x=1797569660;
- h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=TJQL5IFnAjyJfYH4ATBFubHbwDxI2jmm8Gm3H+XsjOw=;
- b=BFeHGXar1WqgoWt/Pz+GOGJqI300IAfxk09a7TBvb287BdcHX8jO3oCaV5xfCSmlwA
- 3TSFyhQFkKthMh+uUmF93iiw1g21BkBoaZCN3Ug1BQIrZcjvRCts1A4fjVSMtJwNH45d
- 5Ezf36XCgN5DeR7yczR0TTrFRs2pyR25riW/D4H+tBMS9+sSv7X0cF/EfRmmtuNcPnOq
- Dtx3poTfmq6bcGd5Oxd82U75UFuACHeJqg7AfDU6j3d/2yhQhplbrLnsk3upEqJkXofj
- UjtBBifF7WqjjOXxmbw9JGBwT7UMqiw/nXtRsl6EAi3+uTqwrXxvxUnAie5GRkYZmt5N
- kBRg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHAZkLKgA69VmwMSqgAT5zOBF/nvsFBccggCJbDK8Z/57/1llueZvVMkVL8B3vC5RCZ71GM1cqo8AFJNWT5Vmo=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uEtSe3cTLHKU8oQK3u3Y0N9ryAhwQgkeD1HUui5U+GZY9oZviZp
- hNtQ9fRiyxp70Kp/UFJQ6mKnNXWqehvEG/KvKmjkRWj0w4IUGg7eS7Bf
-X-Gm-Gg: AZFdTZfCyqHtk+OuHrJVSFA+8M09i6ng5vipWH52ZpoRRaSiDZGtBh0mnz6KOljFdqz
- gQbLUE89+wTBZaMS47UaPPe5eMHgxwDqsV1skxjNVCK1/dxKYyVJB5GrYSZ06TL06hXfqfO/wZb
- zQe40Jry9s4rZtR2l4xwv03eQ6liFvGN/GPN+sQQ4WHAnxMdtPp0Xpu7hAbH1cq1rNo4PkzktfR
- wrCX93YtVbkFkrcxWU3FvdZPy7korPYYM6Wt8JMjKodcy7/V2I5a3LGmdlh8fWxstsilcsr/dmc
- a1i9VgJe6va7cNCfWPVTDEUhl3yl6SM909IRxjGVDJLZEU8hIzn8IPILb/p30ghdT3YmNf2JnS5
- DL6hRHITB6kcG1tfQJIBAmkInqN28m6OyjFzKR6sdUCaZEWxnGHJGfzCCvr4z8yWlhb/8GUQUM3
- CZA7i6kkSfsrHgKBTItbw/Kl5tZ70xXvpihcOOY/vr3+09cF5SYPe6uT2P0GXHnZWPDL9gwsJ/J
- dGJXvY6JTUoyn1bUtsh2sP0OsGrt7DbVYEjufMXeJJWmtyeiiTRtJmxwSB8vw5l4pKLCEVUPeCC
- r+o/R7b5jLiWK4Hy1hi6KYVLj6JxgNpOrmkw9N/j
-X-Received: by 2002:a17:90b:584b:b0:3b7:e593:8b10 with SMTP id
- 98e67ed59e1d1-3b8ba6ccd33mr1056340a91.9.1796964859914; 
- Thu, 10 Dec 2026 20:54:19 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf3440b4sm1317727a91.2.2026.12.10.20.54.16
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 20:54:19 -0800 (PST)
-Subject: [PATCH iwl-net v2] i40e: report media type BASET for
- 1000BASE_T_OPTICAL PHYs
-From: Alex Guo <alexguo1023@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: Jesse Brandeburg <jbrandeb@kernel.org>, intel-wired-lan@lists.osuosl.org, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 04:54:13 +0000
-Message-ID: <179696485370.2234001.6506571797373415653@gmail.com>
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=VFmYc0lm
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id C0E61605D1
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 05:24:16 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id C8BD544021;
+ Fri, 11 Dec 2026 05:24:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1CF1F0093B;
+ Fri, 11 Dec 2026 05:24:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796966655;
+ bh=TiVe6ftZ3Yks+AZm9uamW3L380WTD2OccsySGCziRyE=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=VFmYc0lmZrKlhhtgsosnne5LbNNgdLKnd6lLXDttnKr8rfnVGqOfbTOuxOOQaqaXr
+ CCxXlaTesz0ORWOg6Oih5Br2/kvWupPysfRWtbBDoiejhDTVoKhPqFgqHCGMGQ+TlB
+ wiZQpVIcKLzluGacx3UA/7Gb6ZMrol4tY4GLLFERUsVcCAOCye+EXOHAXHgrC+yrsd
+ mjZYVlOElHp0NQIkW7UD9m6GNrnlZQH+rl1wBzlTptgIp0pCgoU5hidtlLMubKSEVE
+ zZ5zc5xbsIPELaDwLvQs63YROkjJQdToqMvC7HUbH0R34ccY9wm9weJAPiPnkN15hT
+ ctFbHy+JVi+aQ==
+Subject: Re: [PATCH net v3] iavf: restore queues after failed VF reset
+From: netdev-bot+sashiko@kernel.org
+To: cldlss@gmail.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, marcin.szycik@linux.intel.com,
+ mateusz.palczewski@intel.com
+Date: Fri, 11 Dec 2026 05:24:14 +0000
+Message-ID: <179696665454.3148.7507484044997613001@kernel.org>
+In-Reply-To: <179673965847.30703.2970703696432316538.iavf-v3@gmail.com>
+References: <179673965847.30703.2970703696432316538.iavf-v3@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -149,65 +124,210 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-i40e_get_media_type() maps PHY types to a media type but has no case for
-I40E_PHY_TYPE_1000BASE_T_OPTICAL, so it falls to the default and returns
-I40E_MEDIA_TYPE_UNKNOWN. When the link is up, i40e_get_settings_link_up()
-reports this PHY type as 1000baseT_Full, but with an unknown media type
-the port is reported as PORT_OTHER without the TP mode, and
-i40e_set_link_ksettings() refuses changes with -EOPNOTSUPP while the
-link is up.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Treat I40E_PHY_TYPE_1000BASE_T_OPTICAL like I40E_PHY_TYPE_1000BASE_T and
-report I40E_MEDIA_TYPE_BASET, which matches the link-up reporting added
-by the commit below.
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
-Fixes: 48becae60f7e ("i40e: Recognize 1000Base_T_Optical phy type when link is up")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-    Changes in v2:
-    - Fixes: point to 48becae60f7e, which added the link-up handling of this
-      PHY type; be405eb0e47f predates the PHY type (Sashiko review).
-    - Commit message: only the link-up path reports this PHY type as
-      1000baseT; the PHY capability path lists it under 1000baseX_Full
-      (Sashiko review). No code change.
-    - v1: https://lore.kernel.org/r/179682504540.1751088.2207882516178221625@gmail.com
-    
-    Similar fixes:
-    - 48becae60f7e i40e: Recognize 1000Base_T_Optical phy type when link is
-      up (added the ethtool half for this PHY type; the media type half was
-      missed)
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+- [Medium] The commit says the IRQ request helper now owns partial-
+  request unwind, and it removes the second free from the…
+- [Medium] When a non-split ADD batch fails to send,
+  iavf_add_ether_addrs() sets f->add = true again on the filters…
+- [Medium] iavf_add_ether_addrs() now treats any non-zero result from
+  iavf_send_pf_msg() as "unsent".
 
- drivers/net/ethernet/intel/i40e/i40e_common.c | 1 +
- 1 file changed, 1 insertion(+)
+--
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_common.c b/drivers/net/ethernet/intel/i40e/i40e_common.c
-index 026b35e5a000..4182f1ece870 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_common.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_common.c
-@@ -592,6 +592,7 @@ static enum i40e_media_type i40e_get_media_type(struct i40e_hw *hw)
- 		break;
- 	case I40E_PHY_TYPE_100BASE_TX:
- 	case I40E_PHY_TYPE_1000BASE_T:
-+	case I40E_PHY_TYPE_1000BASE_T_OPTICAL:
- 	case I40E_PHY_TYPE_2_5GBASE_T_LINK_STATUS:
- 	case I40E_PHY_TYPE_5GBASE_T_LINK_STATUS:
- 	case I40E_PHY_TYPE_10GBASE_T:
+iavf: restore queues after failed VF reset
+
+This patch moves the queue-start sequence out of iavf_open() into
+iavf_start_queues(). It runs that sequence from iavf_finish_config() when
+a registered VF with IFF_UP is left in __IAVF_DOWN after a failed reset.
+It also reconciles MAC filters before the restart, re-marks unsent ADD
+batches in iavf_add_ether_addrs(), and makes iavf_request_traffic_irqs()
+own the unwind of a partial IRQ request.
+
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
+> index 4de3ea8525b3f..7ecb1c6d0ba9d 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
+
+[ ... ]
+
+> @@ -558,6 +560,10 @@ iavf_request_traffic_irqs(struct iavf_adapter *adapter, char *basename)
+>  free_queue_irqs:
+>  	while (vector) {
+>  		vector--;
+> +		if (!adapter->q_vectors[vector].tx.ring &&
+> +		    !adapter->q_vectors[vector].rx.ring)
+> +			continue;
+> +		netif_napi_set_irq_locked(&adapter->q_vectors[vector].napi, -1);
+>  		irq_num = adapter->msix_entries[vector + NONQ_VECS].vector;
+>  		free_irq(irq_num, &adapter->q_vectors[vector]);
+>  	}
+
+[Severity: Medium]
+The commit message says "Let the IRQ request helper own partial-request
+unwind ... avoid freeing the same IRQs again in the shared queue-start
+caller". iavf_start_queues() was updated for this. Does the other caller
+of this helper, iavf_reset_step(), still free the same IRQs a second time?
+
+Here is the path when IAVF_FLAG_REINIT_MSIX_NEEDED or
+IAVF_FLAG_REINIT_ITR_NEEDED is set and running is true:
+
+iavf_reset_step()
+    iavf_reinit_interrupt_scheme(adapter, running)
+        if (running)
+            iavf_free_traffic_irqs(adapter);
+    ...
+    err = iavf_request_traffic_irqs(adapter, netdev->name);
+    if (err)
+        goto reset_err;
+    ...
+reset_err:
+    if (running) {
+        set_bit(__IAVF_VSI_DOWN, adapter->vsi.state);
+        iavf_free_traffic_irqs(adapter);
+    }
+
+Suppose request_irq() fails at vector k. The unwind loop above frees
+vectors 0..k-1. reset_err then calls free_irq() on every queue vector
+again, including vector k and the vectors after it that were never
+requested.
+
+The same second free can happen in two other cases:
+
+- iavf_setup_all_tx_resources() or iavf_setup_all_rx_resources() fails
+  after iavf_reinit_interrupt_scheme() has already freed the IRQs.
+- iavf_reinit_interrupt_scheme() itself fails in iavf_request_misc_irq().
+  msix_entries is still non-NULL at that point.
+
+Would each of these free_irq() calls hit the "Trying to free already-free
+IRQ" warning in __free_irq()?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> index e6b7e8f82c7c1..d55c00b38fe9d 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+
+[ ... ]
+
+> @@ -621,12 +621,28 @@ int iavf_add_ether_addrs(struct iavf_adapter *adapter)
+>  	spin_unlock_bh(&adapter->mac_vlan_list_lock);
+>  
+>  	ret = iavf_send_pf_msg(adapter, VIRTCHNL_OP_ADD_ETH_ADDR, (u8 *)veal, len);
+> -	kfree(veal);
+>  	if (ret) {
+> -		dev_err(&adapter->pdev->dev,
+> -			"Unable to send ADD_ETH_ADDR message to PF, error %d\n", ret);
+> +		/* Preserve the unsent batch for recovery retries. */
+
+[Severity: Medium]
+Does this treat a write-back timeout as "unsent"? Any non-zero return from
+iavf_send_pf_msg() re-marks the whole batch, and that includes
+IAVF_ERR_ADMIN_QUEUE_TIMEOUT.
+
+iavf_asq_send_command() hands the descriptor to firmware before it waits
+for completion:
+
+	if (!details->postpone)
+		wr32(hw, IAVF_VF_ATQT1, hw->aq.asq.next_to_use);
+	...
+		iavf_debug(hw, IAVF_DEBUG_AQ_MESSAGE,
+			   "AQTX: Writeback timeout.\n");
+		status = IAVF_ERR_ADMIN_QUEUE_TIMEOUT;
+
+So the PF may already have received and applied the ADD. If its success
+reply arrives later, iavf_mac_add_ok() skips the entries that were
+re-marked:
+
+	f->is_new_mac = false;
+	if (!f->add && !f->add_handled)
+		f->add_handled = true;
+
+Those entries stay pending, so the next ADD batch sends them again. For
+split batches that is after the 2000 ms retry_add delay. Otherwise it is
+on the next address change.
+
+The commit message says this "avoids resending acknowledged filters
+against the ICE PF's pre-deduplication quota check". Could this duplicate
+push take an untrusted VF over its MAC quota? The PF would then reject the
+whole message, and iavf_mac_add_reject() would delete every is_new_mac
+filter.
+
+Before this patch, a send failure never caused a resend.
+
+> +		spin_lock_bh(&adapter->mac_vlan_list_lock);
+> +		list_for_each_entry(f, &adapter->mac_filter_list, list) {
+> +			/* Failed primary changes are rolled back by ndo_set_mac. */
+> +			if (f->is_primary &&
+> +			    !ether_addr_equal(f->macaddr, adapter->netdev->dev_addr))
+> +				continue;
+> +			for (i = 0; i < count; i++) {
+> +				if (ether_addr_equal(f->macaddr, veal->list[i].addr)) {
+> +					f->add = true;
+> +					break;
+> +				}
+> +			}
+> +		}
+> +		spin_unlock_bh(&adapter->mac_vlan_list_lock);
+
+[Severity: Medium]
+When a non-split batch fails to send, the filters get f->add = true again.
+Is IAVF_FLAG_AQ_ADD_MAC_FILTER ever set again? iavf_add_ether_addrs()
+clears it before the send:
+
+	if (!more)
+		adapter->aq_required &= ~IAVF_FLAG_AQ_ADD_MAC_FILTER;
+
+iavf_process_aq_command() and the new retry_add check in
+iavf_watchdog_step() both depend on that flag. In __IAVF_RUNNING, nothing
+appears to send the re-marked filters again.
+
+The new recovery path seems to run into this directly:
+
+iavf_finish_config()
+  iavf_start_queues(adapter, true)
+    iavf_reinit_mac_filters()   <- sets IAVF_FLAG_AQ_ADD_MAC_FILTER
+    ...
+    iavf_up_complete()          <- state becomes __IAVF_RUNNING
+
+So the watchdog sends the replayed ADD for the first time in RUNNING. If
+that send fails, for example with IAVF_ERR_ADMIN_QUEUE_FULL or
+IAVF_ERR_ADMIN_QUEUE_ERROR, the DOWN-state retry added to
+iavf_watchdog_step() no longer applies.
+
+A manual down/up does not help either. iavf_add_filter() on an existing
+filter only clears f->remove and does not set the flag.
+
+Could the VF then stay RUNNING with carrier while its UC/MC or primary
+filters are not programmed on the PF? Split batches keep the flag set and
+are retried. Should this path also set IAVF_FLAG_AQ_ADD_MAC_FILTER again?
+
+> +		dev_err_ratelimited(&adapter->pdev->dev,
+> +				    "Unable to send ADD_ETH_ADDR message to PF, error %d\n",
+> +				    ret);
+>  		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
+>  	}
+> +	kfree(veal);
+>  
+>  	return ret;
+>  }
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179673965847.30703.2970703696432316538.iavf-v3%40gmail.com
