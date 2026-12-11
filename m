@@ -2,122 +2,151 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0DD9606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 11 Dec 2026 08:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C29606A335
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 11 Dec 2026 09:43:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Gldt4dEf;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jGvFWMLr
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=VH9QpXwn;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CHACQVja
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A3F7D80BD4;
-	Fri, 11 Dec 2026 08:32:06 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 15C6D80F27;
+	Fri, 11 Dec 2026 09:43:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jM4cTU-dxlYK; Fri, 11 Dec 2026 08:32:06 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0BBDC80F37
+ id wX1ZUrxbH5ap; Fri, 11 Dec 2026 09:43:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 917B280ECC
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796977926;
-	b=nKMfMVNLjuzt0R53Q0N0hpZya32GL4CIfRakYymB1j6QnT+gcfxGVAAmMfvSJOCBO6mj
-	 wVraIqbyrCMk5BlF/r/RGajMDzJGGMFnSD+Q0sfp648E9AU0y2zy+NiRb7BKI4zYR7UnQ
-	 G8hpfDX4OE+Sw/uFkjV/ywUz4uyeUGpe5x+0IH9Yi5PM0uqKkHvS5HPdva+plU4LuJGwx
-	 RMgBPG6KZzm6pUm/K5VuSCweUxsnHTeqplkeI/GkpntFzEPVg02v5bf6QHkmDqvVprBj7
-	 +tToW1txZ5k8NKUzZUQYRgfhW+YosqvgwwQa0n/GC9dinKSLsHgETU3UfR16VFKVQcQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796982231;
+	b=s/Bpe7ADVcdLdwXkamtjVoVh4TgskJBmLr6EjjeO3rmHdiC44VEa0bGxXouClU6PGv0p
+	 UqRAmfJVrtzUhoMqTMbbMZvelmuLigp0TDzF+Xez6SdRfbbLWy29JRjM8ekoVCHp3cGDw
+	 JGdRenzYM+DvQZ9KCp7T+fctZdzsxjw/YxG+0D4n6BTYIzfOg5XiErwLuM7Cw03ddz9LY
+	 tvQsTeRzfaJQ517c7asWiIVUilNE5Nx43n3lKmV8Cd/5YRHVqSCQK+PHwEmWtVRuhyhFK
+	 wWr8lGBGVM9Z4h8v3ttCfm3SzKng8Nuo1NuT24GcyoU3eG2g0rr0nIyn78Ukknop2Lw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796977926;
+	c=relaxed/relaxed; t=1796982231;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=n0PZdlkJE7nVwpgNEqhGNCgeO6yt+23VUDcBCVXwk1A=;
-	b=C37s9+RoteJUAuUTlJii13cF49zKx9cn24m/hISetewGNHabvPNesOltx6ZtIzph1CV8
-	 sDcZ/yipLKRGqFDyA0yhygBavy/tmixYV7QQJ4SAfiIE7f2pkPbBMyRzwcqDqCDX+XTPh
-	 DfcH+jZedraP9B8RHhWCw7Y/L2xGM2NsH6E8C35Jr1gfAMV1G2dzSfrZQ3HVsEXj6r9Mc
-	 3j3Jdk/Aixg7cvhQsNJowxuXI4rkCo+oUF+rl87XHPI+fb+496EnKEtl1A+KRu0A+nlzm
-	 s9OebsQzp0EwDXB7Yk+9v6NSGsGkCrKdaamGP52fGxpUDHItZn5p84c0yK8JTv3MMcw==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=AWUr7gEi1Nec2js6q1T30IMCpmZ4HCTukwgjJXkCBfg=;
+	b=EG4LN6Fd6bGn0tLEoJlzD3tMAcnrUpdxFv352bqTA5k6KgkoONwXihcfc2H1Ea3IydcT
+	 X4qMLTogW9JUCqZckNMDz4OITe66MsjxUDCqgqYzalkDYnRQwWyH1JsvALvjwqAgJvY/4
+	 EeRBy1eR9Zhy75WxKk9HeztMEGN4Ur/Dh6dR/zxcVrv+7pvopgr2QfGeQDG+unnYmISG5
+	 2rCJHZcQ5id5ygtVDTrnXd63Zs4n0s2nfDCcWoI0euiEk35edAYyLEHHq2rv2yiWqgrR9
+	 UgxAV5gOCpdcUh8bw1b5rVegUmw63fYkwvIR8VjTSTCduo+gfopKlu3YS7SFne6N2Rg==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796977926;
-	bh=n0PZdlkJE7nVwpgNEqhGNCgeO6yt+23VUDcBCVXwk1A=;
+	s=default; t=1796982231;
+	bh=AWUr7gEi1Nec2js6q1T30IMCpmZ4HCTukwgjJXkCBfg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Gldt4dEf3Pdd3yOeffmtjqavmFLCoKxIZP/lWWoJGVAlJsDOO5FjvnXBR6oG57kdR
-	 KFS8eH9EASxwQ8NkucX2HyWxbZXJTSaJFDHwlKE5ngz3V4wF8KWi2PoRpyk26C06zK
-	 DTl4uR1NuoQK1CfdTA/GFI+2kUfag5Cp+nZw1DpPiks6wPB1PJ/QxAPtWwtxeP3ega
-	 P+1j9WLwyWkcxZXgDPK9qTeO0j0Zccu1KutFei+0DOwEhD3tueJtiBXhV0J1WbsJIt
-	 zdGo7vJCpDV1JuywXHATp93OgU/ZRfUEt0gqS2OCP0xOUiS5mN3DKSXEyJ04t7lrIV
-	 sQTP0wdcBpLQw==
+	b=VH9QpXwnABFDtH+TLoM1kVP3v0pXTfnFBihHvAlf/nVja5ti0OeSre5onS0sbXUpD
+	 vaQ6r3F19v2nkyuPSyTLTfxOZdvNPwchrFRZpxBKZt94vYgOH169aoU/j8ed0sAaYs
+	 7BGIRJVSvkqPH4iFo4jHQPMwDY/bC1N1NQV+PGZjEQlFABNF+tFhFB/8sCMZYCy7nD
+	 rOKjdPX6fs9PKckVRqvDRgMyY9phaTl2cyqLtfI/fnR97SGDu0mkO49kV06fl0lvjS
+	 cb99LLorKsYAoz7YPYaGdzMY4LuXG91bbLkU1JnTlnWg2pg2sLSCaKa8UC0swdWCoo
+	 dFsjyPY6pAgYA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0BBDC80F37;
-	Fri, 11 Dec 2026 08:32:06 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 9ED0BD3
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 08:32:02 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 917B280ECC;
+	Fri, 11 Dec 2026 09:43:51 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id CFAE525E
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 09:43:49 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9062D401A1
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 08:32:02 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id B4C0C40180
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 09:43:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1VcQdIZU7Nbk for <intel-wired-lan@lists.osuosl.org>;
- Fri, 11 Dec 2026 08:32:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 43404401CB
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=185.246.85.4
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
- helo=smtpout-03.galae.net; envelope-from=maxime.chevallier@bootlin.com;
- receiver=<UNKNOWN> 
+ id xEZA1tBWZofp for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 11 Dec 2026 09:43:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 3DF73400BD
 Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256
- header.s=dkim header.b=jGvFWMLr
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 43404401CB
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 08:31:57 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 695C54E41953;
- Fri, 11 Dec 2026 08:31:55 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 350F760223;
- Fri, 11 Dec 2026 08:31:55 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 2278B11ED13A8; Fri, 11 Dec 2026 09:31:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796977913; h=from:subject:date:message-id:to:cc:mime-version:
- content-transfer-encoding:in-reply-to:references;
- bh=n0PZdlkJE7nVwpgNEqhGNCgeO6yt+23VUDcBCVXwk1A=;
- b=jGvFWMLrKGJeERMzC8BChyMxgh/H8qRjXjs5IuPrIcjYJBt3wb5B8maFZDe3P3WIjfa9J2
- h8gDx5n/Ce+U19G31aDsf7VOvwBVXOFmb/Xz3DZtaHEdL7vIcTIW0bep7nCnSck4+kCth8
- TYryrz15SiaXcCmhoSkILWvzYcfwPwPTvL7r/FZjk4h66y+1Skucjzc0s5gBtFGXI9rS3O
- FuqJHIE3b96r2gdHWNeLsxLQxNpsrL8papqsTh9ReK7dxlWYZdHfzph4diQ7D38lKcGc+l
- 0XZzCrUMkZaNWbB1lbsHVDK8aTnqCCFr7CB5CYD519ioPCKnEzr8NKlyfnEerw==
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ arc=none smtp.remote-ip=170.10.129.124
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.129.124;
+ helo=us-smtp-delivery-124.mimecast.com; envelope-from=poros@redhat.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=redhat.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com
+ header.a=rsa-sha256 header.s=mimecast20190719 header.b=CHACQVja
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 3DF73400BD
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 09:43:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796982228;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=AWUr7gEi1Nec2js6q1T30IMCpmZ4HCTukwgjJXkCBfg=;
+ b=CHACQVjaY9b0oJ0MLnWRjukYzLnnAlj9YMsKG3h0sgs5wyEHQUjQ9nGpEFqRndJ4TZJN9d
+ 5+r2MDAOM7y3rQ1sqELLyauTRyON+ErH9fbKxWKxZtraPlFR5tmsOIaW1eRBq+vpfBjbCT
+ N6X6AtWZ0JNO+aR4uVqO4A4fX3e78rw=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-627--d-Jvev6NcyPK84p6M0wJA-1; Fri,
+ 11 Dec 2026 09:43:40 +0000
+X-MC-Unique: -d-Jvev6NcyPK84p6M0wJA-1
+X-Mimecast-MFC-AGG-ID: -d-Jvev6NcyPK84p6M0wJA_1796982218
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 468A31800471; Fri, 11 Dec 2026 09:43:37 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.tpbc.com
+ (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id B3BD21800286; Fri, 11 Dec 2026 09:43:29 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>
+Cc: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org,
  Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>,
+ "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- matttbe@kernel.org, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, thomas.petazzoni@bootlin.com
-Subject: [PATCH iwl-next v2 3/5] ixgbe: x550em: advertise symmetric pause only
- for full flow control
-Date: Fri, 11 Dec 2026 09:31:39 +0100
-Message-ID: <20261211083142.186032-4-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211083142.186032-1-maxime.chevallier@bootlin.com>
-References: <20261211083142.186032-1-maxime.chevallier@bootlin.com>
+ Paolo Abeni <pabeni@redhat.com>,
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+ Simon Horman <horms@kernel.org>,
+ Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+ Grzegorz Nitka <grzegorz.nitka@intel.com>,
+ Paul Menzel <pmenzel@molgen.mpg.de>,
+ Wojciech Drewek <wojciech.drewek@intel.com>,
+ Marcin Szycik <marcin.szycik@linux.intel.com>,
+ Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
+ Ivan Vecera <ivecera@redhat.com>, Alice Michael <alice.michael@intel.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Jesse Brandeburg <jbrandeb@kernel.org>,
+ Patryk Holda <patryk.holda@intel.com>, Rinitha S <sx.rinitha@intel.com>,
+ Aaron Ma <aaron.ma@canonical.com>, intel-wired-lan@lists.osuosl.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v7 0/4] ice: fix DFLT Rx rule handling for promisc and
+ switchdev
+Date: Fri, 11 Dec 2026 10:43:05 +0100
+Message-ID: <20261211094307.2208035-1-poros@redhat.com>
+In-Reply-To: <20261202071642.2527605-1-poros@redhat.com>
+References: <20261202071642.2527605-1-poros@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Mimecast-MFC-PROC-ID: svSm2WIWcmS52owhoRQbjMkDeki55w2T1YtJQHqprt0_1796982218
+X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+content-type: text/plain; charset="US-ASCII"; x-default=true
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,73 +157,19 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When doing full flow control (i.e. rx + tx), we must advertise Pause and
-not Pause + Asym. This allows differentiating rx only (Pause + Asym)
-from rx+tx (Pause), following linkmode_set_pause() as in the more
-generic ixgbe path.
+Hi Przemek, Tony,
 
-This was compile-tested only due to lack of HW, it's not been
-encountered in real life, rather reported by LLM review.
+this series is marked Awaiting Upstream in the netdev patchwork. Could
+one of you ack it here with a "pw-bot: under-review" line, so it can go
+to net?
 
-Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
----
- drivers/net/ethernet/intel/ixgbe/ixgbe_x550.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_x550.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_x550.c
-index 4a0ccbf448a2..14996f827448 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_x550.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_x550.c
-@@ -2886,15 +2886,16 @@ static int ixgbe_setup_fc_x550em(struct ixgbe_hw *hw)
- 		 * disabled by software override. Since there really
- 		 * isn't a way to advertise that we are capable of RX
- 		 * Pause ONLY, we will advertise that we support both
--		 * symmetric and asymmetric Rx PAUSE, as such we fall
--		 * through to the fc_full statement.  Later, we will
-+		 * symmetric and asymmetric Rx PAUSE.  Later, we will
- 		 * disable the adapter's ability to send PAUSE frames.
- 		 */
--		fallthrough;
--	case ixgbe_fc_full:
- 		pause = true;
- 		asm_dir = true;
- 		break;
-+	case ixgbe_fc_full:
-+		pause = true;
-+		asm_dir = false;
-+		break;
- 	default:
- 		hw_err(hw, "Flow control param set incorrectly\n");
- 		return -EIO;
-@@ -3615,15 +3616,17 @@ static int ixgbe_setup_fc_backplane_x550em_a(struct ixgbe_hw *hw)
- 		 * disabled by software override. Since there really
- 		 * isn't a way to advertise that we are capable of RX
- 		 * Pause ONLY, we will advertise that we support both
--		 * symmetric and asymmetric Rx PAUSE, as such we fall
--		 * through to the fc_full statement.  Later, we will
-+		 * symmetric and asymmetric Rx PAUSE.  Later, we will
- 		 * disable the adapter's ability to send PAUSE frames.
- 		 */
--	case ixgbe_fc_full:
--		/* Flow control (both Rx and Tx) is enabled by SW override. */
- 		an_cntl |= IXGBE_KRM_AN_CNTL_1_SYM_PAUSE |
- 			   IXGBE_KRM_AN_CNTL_1_ASM_PAUSE;
- 		break;
-+	case ixgbe_fc_full:
-+		/* Flow control (both Rx and Tx) is enabled by SW override. */
-+		an_cntl |= IXGBE_KRM_AN_CNTL_1_SYM_PAUSE;
-+		an_cntl &= ~IXGBE_KRM_AN_CNTL_1_ASM_PAUSE;
-+		break;
- 	default:
- 		hw_err(hw, "Flow control param set incorrectly\n");
- 		return -EIO;
--- 
-2.56.1
+Thanks,
+Petr
 
