@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25779606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96DAF606A327
 	for <intel-wired-lan@archiver.kernel.org>; Fri, 11 Dec 2026 08:19:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=0JYQXGPs;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wYGbB15T
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=h9PNE8J/;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mRmDb8Fr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0A2AB80F88;
+	by smtp3.osuosl.org (Postfix) with ESMTP id 79A2E60651;
 	Fri, 11 Dec 2026 08:19:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rY0Oib1TrBpr; Fri, 11 Dec 2026 08:19:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BB74580D47
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796977140;
-	b=XvUU4CvMwek1JdmnrlbOFI/BFq/IXk7hnh/WEjOIe6x92grLOfLPFlI2OnSiUGbi5UQz
-	 VZuqE9EdRwGjXcRBqp3l/YVzQkFZyFMM3DWipDOxo/Z9kk5dR/KEGM9u+y89oxFnn2KVz
-	 ruZbZGzuSavbAnlXS4Z6uZ+rtNoGVRva1WkMd5UupKjE+K3OlOHoXMSXYoVwaxFDV2vGi
-	 o2YiN48BRywGrrWhWfqIvlXBDSS9YhBKx4jLnR5vkzFbLiQ/GXHlmPOYjUiE7wmEQSIa1
-	 sN6qtvh345JRrmh152w0ENmAUSnwCassVCbNwTMNV/ElbpSlzTwwijUqtbOkUSZAHjA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id l7Vcd_fbS4HA; Fri, 11 Dec 2026 08:19:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DA8BB6068C
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796977141;
+	b=B1grpnIHnA4AtwffGg6X6s0cN1CV1XUo6mEmuHxoEtmku2I8XWbu7q4Q4BgJHp95N9FQ
+	 u7v6Xu+kvkXSoY38crdC61QvOO9NW7N+PV0YDAX/aTpV0AGAZ5TB75cNyzzHmpg2RF6rn
+	 kA0/yQU0Ux3qI8JFRalsGsNVzw6ohngGzAXaxOU4ZtKjJ8xJLdr0bwnwZQ1sSsgVRn7TL
+	 TeLgW/mHgmmCD7dqF7Beiad6ESnTpQ1sRUQ3ZIpusLOIlte79ZInB37aYgailoun/DQJp
+	 HLa+ONiBlM5BVNidkB/Hft7n1nc6lXWvKVHW72prnIQ7V9bNWAK6uv7YNkLY54bf0Xg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796977140;
+	c=relaxed/relaxed; t=1796977141;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,73 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=AtEOnr0G852F+RXeroDK6eIfDTAIdoM4MUdmwG1+USc=;
-	b=GIHCxp6Necx3dkO77MWo6brfL9wraqcSl0QJGUhrfoDA9Fx7Ik4idPbAELirZly+qL2+
-	 qYnvUP30yluHhM7+o7z2MGo1aF7A4/ubbIY/8XetC1f4lRtLo2rZFTckU/YLTa5l9xBp+
-	 djGaDmfts0WSwlqKMaIpfWn3gXOOnnELu6xpDcRxfW+FNylNuc5Uj2qcMWMzRbAqexW97
-	 CLgTHnQF12lcKqiSBOQqQF41TPJk46AHaqyGttoVBew0OcolubWOpCD/aPARts3J8yr3L
-	 IGU1IrlXarBfW2EY92CwogRJL0QNy/Z975062Ck0/bl74cx254X1qMK+V/O/bfkTiHQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wYGbB15T;
+	bh=QKO4dRiXp7WDY93yThc4z+SunoRLeFOPQNbksyv/ptk=;
+	b=Xvd2YHkMlct6EVhuW23LCu7SAMria1osIesRbR3MkFmqkGh6GY/RNS4QPUOQSowFWKzP
+	 LE1X/UpRdSMNqoC1s0kEuRbr+Yh0fTTmk2bOokpFqGarLTQaYc/0voqkNFBQOCrEv5/B6
+	 CcXDFBX7g65mGtPQZVg6JZgqFiPDK7p1HtWy+ObD0u8SBSsFojJAOY92xfGRCgJUlbm7/
+	 7VRyujkTnqJ7ZFum1EJ46KZpfRCF5SZuVQ97h0ZBez00CzaMrSLQHZ/GsPOWF0aS3qIVS
+	 lkJCIs5kptTFvjVDS2BZP3yVfxddOP3g/g4V8KjVsbHkYcPDeknNwJIyQ2IQcDhqNAg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796977140;
-	bh=AtEOnr0G852F+RXeroDK6eIfDTAIdoM4MUdmwG1+USc=;
+	s=default; t=1796977141;
+	bh=QKO4dRiXp7WDY93yThc4z+SunoRLeFOPQNbksyv/ptk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=0JYQXGPs2H2uSvKiNAJXu/KH5abNDianPxDEgTs1z456z4CxglZW4D7M4QM7THDG3
-	 dIRG8sL4lO0UM1ITOWCg5EB8N6XJQl+jZi/2NSLwOvJOxTfLJG3kSYTBzKnrm+Ee6i
-	 K/ZHILGONGScXxjOJ42f+GGSOFywE4KCFrJQbDp7EbYn8/vjBqduBfd0uS64u8lesN
-	 VhUEmX4CdWFgI8nJLeJ0lYCLgM30jQ3BIigjmy7n5X5XDiPiGxkaUzrmPhjIErw31M
-	 NlpeKWpe1SO59fr9GWRhVDfmax+DQxquZtu5/sOtI3Q/O6DwtMUyDb/wmh3Yu74mdg
-	 z5Tlk0EEUp1fA==
+	b=h9PNE8J/ilFoKSgvdWli64HTLm1V5Ni3tfMRvUWwqNVMSl/ru3vNnj7Zp3IF10YYg
+	 Mp3LkVs7CzVLjWSrJF3jmG61k/vsOHPRNDvzKKN8LPUH3zHXHMSfa5J/C8jKbsjGHA
+	 p84iS9HTea6X+cxZk4HbuXhLylNNQFCM4zGB/oud3+8WuScPDVuYZH++xf8ZOYoMz+
+	 a6KAJeqkOW0yOGVEOq65j0Ci0FYWrsdl1bWivdb1/XnMTI7MUuKq/5hWah621o+RTG
+	 MY3lKfkvB0G6f0RTxrw2AzeiRak6pX1J2e6OYs4cxMquP2f0HxkMo16dKNHheTY9/J
+	 YyiTEh8LGL5iw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BB74580D47;
-	Fri, 11 Dec 2026 08:19:00 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id CFA82372
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 08:18:58 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DA8BB6068C;
+	Fri, 11 Dec 2026 08:19:01 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9E1CC778
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 08:18:59 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id CD7A680D47
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 08:18:58 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9040480D47
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 08:18:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ujzhQo5ST2Lt for <intel-wired-lan@lists.osuosl.org>;
- Fri, 11 Dec 2026 08:18:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7F38C80CE9
+ id NwfO_-a7vtUW for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 11 Dec 2026 08:18:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E003F80CE9
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=185.246.85.4
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
  helo=smtpout-03.galae.net; envelope-from=maxime.chevallier@bootlin.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256
- header.s=dkim header.b=wYGbB15T
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com
+ header.a=rsa-sha256 header.s=dkim header.b=mRmDb8Fr
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 7F38C80CE9
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 08:18:56 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id E003F80CE9
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 08:18:58 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 025EB4E41968;
- Fri, 11 Dec 2026 08:18:55 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 1B20E4E41953;
+ Fri, 11 Dec 2026 08:18:57 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id CB68560223;
- Fri, 11 Dec 2026 08:18:54 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id DC18F60223;
+ Fri, 11 Dec 2026 08:18:56 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 4A24711ED13C6; Fri, 11 Dec 2026 09:18:52 +0100 (CET)
+ with ESMTPSA id 5FFF811ED134A; Fri, 11 Dec 2026 09:18:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796977134; h=from:subject:date:message-id:to:cc:mime-version:
+ t=1796977135; h=from:subject:date:message-id:to:cc:mime-version:
  content-transfer-encoding:in-reply-to:references;
- bh=AtEOnr0G852F+RXeroDK6eIfDTAIdoM4MUdmwG1+USc=;
- b=wYGbB15T7glUU/ZUnkUYifXoQ2ZNl3iC9V0vtp6jIzLn+z8ODIIWf7XW+XCAmrFzQnLjSq
- +npFuMoSvj0QlF+TxH76gE6v/15wp0Q3bifYEbHikUyf0Cswd367gR8FsmtJw3HOL7+8d4
- tpPc6EnWhGWTEhSfnWGNffMGDw15Nvjj9jeK6YvjLM6TW/5zub2Fal0Mx0Hdv7bIWp0Khq
- NdUE6VBeJXttfX1wwCz1zOF96oySQA72NkTejygFK+zxdWVjvgPvZtWejwMqM2Dq86PNFz
- 5pde87pFxr/vfG+OKI/SPdUP8//tvgSRjveLEuyAFYnQM8GEKKWYs+XLuWnUGg==
+ bh=QKO4dRiXp7WDY93yThc4z+SunoRLeFOPQNbksyv/ptk=;
+ b=mRmDb8FraeRYikJmVBD5LbB04Ski09d4XOzNe5GLqTOFJsh270EGYcI3yctnvIv7vxpBt8
+ 7mGMc6yodXDPyYayLYsh99EoB/6NbDutGhQoRe480bGhuai+3D2Y8mbvw5yVLcxTQncFa8
+ PCGBXXZN5WV74a9ut3+v0bNiP8F/V5gpY/mXfQvkNMfCCH2fTkgRjJ5MGpdsynRaaHY9RH
+ I23po9YTfmy753KjiFpH2+BRTx84ptC2FjhyK4AbDAugCfJSwznCEXzgCBX1swHIUM4X0K
+ 5bwoBOStP/aUptxdTujfW6llLJapbsROD9U8gTLz7dEMkIEuDnS26/jSdGYN9Q==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>,
  Przemek Kitszel <przemyslaw.kitszel@intel.com>
@@ -109,9 +107,10 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
  matttbe@kernel.org, intel-wired-lan@lists.osuosl.org,
  netdev@vger.kernel.org, thomas.petazzoni@bootlin.com
-Subject: [PATCH iwl-next v2 1/2] igb: report asymmetric pause as supported
-Date: Fri, 11 Dec 2026 09:18:42 +0100
-Message-ID: <20261211081844.185011-2-maxime.chevallier@bootlin.com>
+Subject: [PATCH iwl-next v2 2/2] igb: report the requested pause settings when
+ pause autoneg is on
+Date: Fri, 11 Dec 2026 09:18:43 +0100
+Message-ID: <20261211081844.185011-3-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211081844.185011-1-maxime.chevallier@bootlin.com>
 References: <20261211081844.185011-1-maxime.chevallier@bootlin.com>
@@ -132,43 +131,71 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-igb currently advertises Asym pause, but doesn't set it as supported.
-Let's add it, the HW supports both Sym and Asym pause.
+When pause autoneg is on, drivers are expected to report the user
+intent, and not what the actual pause params are currently used by
+the HW.
+
+This is the behaviour phylink uses, and that the ethtool pause ops
+expect, failing to report that cause the pause reconfiguration to be
+skipped if the user asks for parameters that the driver is
+currently using.
+
+This may seem legit to report what the driver uses, but we have to keep
+in mind that Pause autoneg doesn't always resolve to the user intent.
+
+For example:
+
+ - locally, user asks pause RX on TX on, autoneg on
+ - We advertise Pause
+ - The peer advertises Asym
+ - We resolve to "rx on tx off"
+
+ - User changes pause settings to RX on TX off
+ -> this is what the HW already uses, we skip the reconfiguration, where
+    we should actually have reconfigured as we need to update our
+    advertisement to "Pause + Asym".
+
+This was found while using a i350-T4 as the link-partner for the Pause
+kselftest.
 
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- drivers/net/ethernet/intel/igb/igb_ethtool.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/intel/igb/igb_ethtool.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/igb/igb_ethtool.c b/drivers/net/ethernet/intel/igb/igb_ethtool.c
-index d959007bbc32..178807a89c36 100644
+index 178807a89c36..61919292ac11 100644
 --- a/drivers/net/ethernet/intel/igb/igb_ethtool.c
 +++ b/drivers/net/ethernet/intel/igb/igb_ethtool.c
-@@ -156,7 +156,8 @@ static int igb_get_link_ksettings(struct net_device *netdev,
- 			     SUPPORTED_1000baseT_Full|
- 			     SUPPORTED_Autoneg |
- 			     SUPPORTED_TP |
--			     SUPPORTED_Pause);
-+			     SUPPORTED_Pause |
-+			     SUPPORTED_Asym_Pause);
- 		advertising = ADVERTISED_TP;
+@@ -379,15 +379,21 @@ static void igb_get_pauseparam(struct net_device *netdev,
+ {
+ 	struct igb_adapter *adapter = netdev_priv(netdev);
+ 	struct e1000_hw *hw = &adapter->hw;
++	enum e1000_fc_mode mode;
  
- 		if (hw->mac.autoneg == 1) {
-@@ -171,7 +172,8 @@ static int igb_get_link_ksettings(struct net_device *netdev,
- 		supported = (SUPPORTED_FIBRE |
- 			     SUPPORTED_1000baseKX_Full |
- 			     SUPPORTED_Autoneg |
--			     SUPPORTED_Pause);
-+			     SUPPORTED_Pause |
-+			     SUPPORTED_Asym_Pause);
- 		advertising = (ADVERTISED_FIBRE |
- 			       ADVERTISED_1000baseKX_Full);
- 		if (hw->mac.type == e1000_i354) {
+ 	pause->autoneg =
+ 		(adapter->fc_autoneg ? AUTONEG_ENABLE : AUTONEG_DISABLE);
+ 
+-	if (hw->fc.current_mode == e1000_fc_rx_pause)
++	if (adapter->fc_autoneg)
++		mode = hw->fc.requested_mode;
++	else
++		mode = hw->fc.current_mode;
++
++	if (mode == e1000_fc_rx_pause)
+ 		pause->rx_pause = 1;
+-	else if (hw->fc.current_mode == e1000_fc_tx_pause)
++	else if (mode == e1000_fc_tx_pause)
+ 		pause->tx_pause = 1;
+-	else if (hw->fc.current_mode == e1000_fc_full) {
++	else if (mode == e1000_fc_full) {
+ 		pause->rx_pause = 1;
+ 		pause->tx_pause = 1;
+ 	}
 -- 
 2.56.1
 
