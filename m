@@ -1,120 +1,203 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1DE2606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 11 Dec 2026 11:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 690A0606A325
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 11 Dec 2026 11:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=rEAP3D5u;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W522Y3Ol
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=5lT5szAZ;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NHL0k/LQ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B084B6081B;
-	Fri, 11 Dec 2026 11:11:29 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4B58B80D6A;
+	Fri, 11 Dec 2026 11:32:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id g0joO1nkO4VC; Fri, 11 Dec 2026 11:11:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 611506083B
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796987488;
-	b=iML/zP0cf5ePyjt/fK3jcxbH5sKizq73Sj3uUheEc+0NdMoq5eArqXQZwG0y/9z3mNgf
-	 T402o9YhKxpfMDMklgzzz3SIq4EirFBMbHKs1OJ9R9drYksi7ot4j7DIId0wlEOfYCQdE
-	 UNtpi8QpaP3jvrY9xY14UfjYcxB7FCNYKjOyaJA/Hg1z5ecPQ7IrauS3dgFcoYUW3lsyD
-	 itEnyR2OMD64W4q35IhsMGnMFyGogeIxZq28lHojpHpANkwv4yVuE1pJ7rOcmpDFvohVI
-	 y8pSzt5PNJaEzDBnMAf4hlkgfpXL7j/g1ZVCrD0mhog6eWt7SPS4+a3Tv9D+MJILJ/Q==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id TSV7eHJ7siUQ; Fri, 11 Dec 2026 11:32:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 42D5A80FFB
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796988773;
+	b=rkMZnbsZiMvYV11dh1TibIXEWiShN2nyRJTig4MY9iwDDUltOdCVIyo84MH8FSgYNdhM
+	 5xWig+X9vYw3Xz3NYOco7LzPiB9SnOf8LmEl0HHuu3FJWSXtiHIlJgqOV4dhbwdwYICgR
+	 00Lq7JtLJPjJDTzNHH7YoPZjPZA4qjCXL+y8VDI9x3/bj1eb8XxoeNEmEA2mHSlDUV/MM
+	 hgcsdOVe4sB8UZ5ZYhYJg/jUQlZqtYXyd1Eb0Om0od4jZ+t3N8t12COkmoooV/GAXovZp
+	 kU32ksAn1EF/mlDHIJMD/5O8Zs7xeRxrawywMRcPTRUir4pydqSq6udkDLu4qXThrJg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796987488;
+	c=relaxed/relaxed; t=1796988773;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 Cc:References:From:Autocrypt:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=SjyBSobyiT8s/YDKPmlgYSbIH7lyd+cNsrM5O89ZI80=;
-	b=q8kg2/daKPzT1T8DQzR8NiAIVw07/DeRIHolZtsHPJSt87nVCm1muT77LqnCiwFmm7MW
-	 z22W9j2ZjE069DcmZyqKNCozVZ8ENzPATqEBqpqQWNkInNw3a7O6HpE10Sy5NN1Ajai/w
-	 w8YSn7o8ug1U34NHtQFAWHBA/HzfWIVR9sre/R70CyNdrSjefzFoN1LQXLfL2WL88tfr+
-	 aLBx2Qsd7TBCPfT7PYPPjUg/LUwSPirKMr/aNq9F3PgEc7nsIkrmxYHjXlI7GH3IgSwQp
-	 7aIQT45gbiYkyHXxhZFqLxwZ32hoVOLakE9hPUKf1+UupuKupJz6KHFPnvEJdZEgLZA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=LDkRVY7PMzrRmvyQQmO3XygXDw5KDqy4mUBZXQbbNYI=;
+	b=bcbSr8sFwTEj+UHShDb6zHCj6EAbPSsX2fcx9kNOtHFK5QtfVX7xFoye5Pbl5q5mwKSF
+	 aKR0COOgPX9hhKbU4uE89+DYZbq+MNQT0EEvmbUC9HXwRGJx2eWCCTiP5iAwcIohT1v6E
+	 H5S1XpvkVzifzuUAcNKrF4d0Rf1VhC++wa6yHwn3epClaXLcEB3oWV+6wmN6TUQLhf0qT
+	 hMFNzOcZ4+gCZ85vjjqvedbZW1HVmEMXUz+Dicjvu88AwSpX6WAGV4Ge4YIlrsNsHx1jI
+	 41T8bUzlFqrjQ/t6jIIPugEXvuWjRZYPc4h0W71x8vrt8KSY8OfR8zRe9LfXUnRMTjw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="NHL0k/LQ";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1796987488;
-	bh=SjyBSobyiT8s/YDKPmlgYSbIH7lyd+cNsrM5O89ZI80=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
+	s=default; t=1796988773;
+	bh=LDkRVY7PMzrRmvyQQmO3XygXDw5KDqy4mUBZXQbbNYI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=rEAP3D5ubAnVsnTs2jReDXtkk9n/qhAKbWzrqSIrledfUO9UNKu8iwr8mp173kS38
-	 0IfBphR/BENSgKOA6235RXEfHbSpH2txmybtjvsx1WWUiiq1PHdQjFgHXx3WDinNoZ
-	 qoEEqKIqBoUAfOBwAKT/wNL60eTmrvfSFsNcIm0XOHRhL42p0G4kn6/cQq2rC3WTEq
-	 h3nyKOmgq7hlzxHym3f5y88XGXWh/0f2diOGpwifeZmTfJSGMRVuuWyJmGAJyjKQGU
-	 yElodgd92edXAp/GqLkFBiP0pIQe7IHHekcFssJ5/4AkPIoJc99i0K7/lCQ0FntBIh
-	 cyq42xFkxA1Rw==
+	b=5lT5szAZIgZSKBsIrINGXq+Yg0jlIZNlFMCoc/SqjLmUiJRTqcPo8AVAVRywGtj55
+	 EplPBrujwauZBfwGEt4uWFWueJ0G/OxKCfAezCaJc7Z4qCc8uRoYNmap1vsrnrSYcw
+	 c/QUlsNo7kp7rheIeWX2KC5O9C31Klf1snpiF1KFFBrZVvAM13YgspjGkx0vxuOI5X
+	 QMmsF60aI7j8qTpoSukMSbBGBjvWvjy7m3m3gyLH8k7EBWVw/N+KkmbqU+GU4YNDB7
+	 Ml5U0ilqbxq/oPN+uusDtYQyMxHxwnyqYBiRRMozWTwB8pArOTFxxX3wbxHRE/7TwW
+	 dXlzQCGc6VNYw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 611506083B;
-	Fri, 11 Dec 2026 11:11:28 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id A075A2FF
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 11:11:26 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 42D5A80FFB;
+	Fri, 11 Dec 2026 11:32:53 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 13DF82FF
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 11:32:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 8684B40781
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 11:11:26 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 05BE380FFB
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 11:32:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id f4pNtq5UpYHM for <intel-wired-lan@lists.osuosl.org>;
- Fri, 11 Dec 2026 11:11:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 03D1D40904
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=W522Y3Ol
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 03D1D40904
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 11:11:24 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 856856126D;
- Fri, 11 Dec 2026 11:11:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 510A41F0092B;
- Fri, 11 Dec 2026 11:11:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796987482;
- bh=SjyBSobyiT8s/YDKPmlgYSbIH7lyd+cNsrM5O89ZI80=;
- h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=W522Y3Ols61K9onvHpn4vTgb85MVjio3NerTo2ZswqF/eXc19zxmPlN4QVWnj8ydY
- TP8VmII4pv7Tz3C6oBw+kkPEzNfjrNWIplCzYDBnl7B1cVRR4QLxobc+Pl13aoOw4M
- rlpsGA9suE9E42Q3Eo91k3jtoad6oViegpu+yts1u+3sN+dXHzgxfwcA9n73nZboeB
- Sit0uer3T5O3duZL4VXggLpZGAd3jczqhxMyaPsJ0ZsYJ9gMIJQMhVFHjuPtKuzxaw
- Hbw4SoLAXZFrR07Jma1OBeJs7DXN4HdMUE4GLdmPdy80YJbUm0JX7ush6v7Q4YBxkx
- /hIcetbfzvFOw==
-Subject: Re: [PATCH net v4 1/2] ice: restore DDP state during PFR recovery
-From: netdev-bot+sashiko@kernel.org
-To: aaron.ma@canonical.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- aleksandr.loktionov@intel.com, henry.w.tieman@intel.com, qi.z.zhang@intel.com, 
- beilei.xing@intel.com, yahui.cao@intel.com, jia.guo@intel.com,
- simei.su@intel.com, intel-wired-lan@lists.osuosl.org
-Date: Fri, 11 Dec 2026 11:11:20 +0000
-Message-ID: <179698748086.3148.1158174271706302869@kernel.org>
-In-Reply-To: <20261208080908.109246-1-aaron.ma@canonical.com>
-References: <20261208080908.109246-1-aaron.ma@canonical.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rWBfrWGKESis for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 11 Dec 2026 11:32:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 667FA80D6A
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=170.10.129.124
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.129.124;
+ helo=us-smtp-delivery-124.mimecast.com; envelope-from=ivecera@redhat.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=redhat.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com
+ header.a=rsa-sha256 header.s=mimecast20190719 header.b=NHL0k/LQ
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 667FA80D6A
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 11:32:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796988770;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=LDkRVY7PMzrRmvyQQmO3XygXDw5KDqy4mUBZXQbbNYI=;
+ b=NHL0k/LQ5NfuUZwwdmrlQLSJn80ym18dcTwIZtlLktSKQQCgsYDk9t0I6fVVoptgVL9s7d
+ KWd1VfCqU7N5xgGrF3YUtKcvMTmyE0SdGiS4diVeSPD730vX+2N4rZvTQRhpVb/S+vGAFM
+ y9KbAB/5kAVSn61XjhlJfcPaSdCvq1M=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-93-QDDRCn0YNwGsdZCPD-iz0Q-1; Fri,
+ 11 Dec 2026 11:32:40 +0000
+X-MC-Unique: QDDRCn0YNwGsdZCPD-iz0Q-1
+X-Mimecast-MFC-AGG-ID: QDDRCn0YNwGsdZCPD-iz0Q_1796988757
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 81EBB1956089; Fri, 11 Dec 2026 11:32:36 +0000 (UTC)
+Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com
+ [10.4.224.30])
+ by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 6413630002C9; Fri, 11 Dec 2026 11:32:28 +0000 (UTC)
+Message-ID: <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
+Date: Fri, 11 Dec 2026 12:32:27 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
+ as pin links
+To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko
+ <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
+ Karol Kolacinski <karol.kolacinski@intel.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ "Oros, Petr" <poros@redhat.com>
+References: <20261126203231.934632-1-ivecera@redhat.com>
+ <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
+ <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
+From: Ivan Vecera <ivecera@redhat.com>
+Autocrypt: addr=ivecera@redhat.com; keydata=
+ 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
+In-Reply-To: <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-MFC-PROC-ID: zsa8L974dCjiGSfsQWr_GiO3xPRePfY1K7eys3LFBxY_1796988757
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,389 +208,260 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 3 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] ice_remove() and the ice_probe() unroll_load path still let the
-  service task (and ice_rebuild()) run while ice_unload() unregisters…
-- [Medium] Incomplete DVM state restoration on a PFR where the package
-  stayed loaded.
-- [Medium] ice: udp_tunnel_nic_reset_ntf() on PFR drops pending tunnel
-  port deletions
-- [Medium] ice: setting ICE_DOWN before service task stop latches
-  ICE_NEEDS_RESTART
-- [Low] The patch bundles several independent fixes under the subject
-  "ice: restore DDP state during PFR recovery", with two unrelated…
-- [Low] The updated ice_init_pkg() kernel-doc says: "Next, if the package
-  segment has not been initialized yet, the function will cache any…
-
---
-
-ice: restore DDP state during PFR recovery
-
-On PF reset, this patch reloads the cached DDP package and restores the
-default DVM recipes. It serializes PF config clearing, package reload and
-UDP tunnel replay per adapter with a new adapter->rebuild_lock. It also
-moves vsi->netdev clearing under rtnl_lock(), adds netdev registration
-checks to the rebuild path, and adds ice_service_task_stop() calls to
-several teardown paths.
-
-> Fixes: 462acf6aca85 ("ice: Enable DDP package download")
-> Fixes: 8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit paths")
-
-[Severity: Low]
-This isn't a bug, but would it make sense to split this into separate
-patches?
-
-The two Fixes: targets cover unrelated problems. 462acf6aca85 is about the
-DDP/DVM reload on PFR. 8a37f9e2ff40 is about the service task teardown
-ordering, which is what the new ice_service_task_stop() calls address in
-ice_deinit(), the ice_probe() unwind and ice_devlink_reinit_up()/down().
-
-The same patch also does several other things:
-
-  - moves ice_clear_pf_cfg() before the package load for CORER/GLOBR
-  - adds a UDP tunnel replay for every reset type
-  - changes ice_update_recipe_lkup_idx() for all callers, including
-    probe-time ice_set_dvm()
-  - moves vsi->netdev clearing under rtnl and adds reg_state checks
-
-The commit message doesn't say which bug the netdev changes fix.
-
-As a single patch, the DDP fix can't be backported to kernels older than
-8a37f9e2ff40 without teardown hunks that don't apply there. The teardown
-fix also can't be taken without the larger PFR behaviour change.
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_ddp.c b/drivers/net/ethernet/intel/ice/ice_ddp.c
-> index d50c555851fbd..bf2c1eee8b332 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_ddp.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_ddp.c
-> @@ -2183,10 +2183,11 @@ static void ice_fill_hw_ptype(struct ice_hw *hw)
->   * required to do packet processing. First, the function extracts package
->   * information such as version. Then it finds the ice configuration segment
->   * within the package; this function then saves a copy of the segment pointer
-> - * within the supplied package buffer. Next, the function will cache any hints
-> - * from the package, followed by downloading the package itself. Note, that if
-> - * a previous PF driver has already downloaded the package successfully, then
-> - * the current driver will not have to download the package again.
-> + * within the supplied package buffer. Next, if the package segment has not
-> + * been initialized yet, the function will cache any hints from the package,
-> + * followed by downloading the package itself. Note, that if a previous PF
-> + * driver has already downloaded the package successfully, then the current
-> + * driver will not have to download the package again.
-
-[ ... ]
-
-> @@ -2233,8 +2234,9 @@ enum ice_ddp_state ice_init_pkg(struct ice_hw *hw, u8 *buf, u32 len)
->  	if (state)
->  		return state;
->  
-> -	/* initialize package hints and then download package */
-> -	ice_init_pkg_hints(hw, seg);
-> +	/* initialize package hints on first load and then download package */
-> +	if (hw->seg != seg)
-> +		ice_init_pkg_hints(hw, seg);
->  	state = ice_download_pkg(hw, pkg, seg);
-
-[Severity: Low]
-Does the updated kernel-doc match the code? It now says "if the package
-segment has not been initialized yet, the function will cache any hints
-from the package, followed by downloading the package itself". That reads
-as if the download is conditional as well.
-
-Only ice_init_pkg_hints() is guarded by the hw->seg != seg check.
-ice_download_pkg(), ice_init_pkg_regs() and ice_fill_blk_tbls() still run
-on every call.
-
-The doc also doesn't mention a side effect. Skipping ice_init_pkg_hints()
-means ice_init_pkg() no longer clears hw->tnl through the memset at the top
-of ice_init_pkg_hints(). Reload callers such as ice_load_pkg() after
-CORER/GLOBR relied on that. The tunnel port clearing in ice_rebuild() now
-only happens when vsi->netdev is NETREG_REGISTERED.
-
-Could the comment be reworded to describe what the code does?
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 9644b25e79355..14934e6a2d8bb 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-
-[ ... ]
-
-> @@ -4296,6 +4296,56 @@ ice_load_pkg(const struct firmware *firmware, struct ice_pf *pf)
->  	set_bit(ICE_FLAG_ADV_FEATURES, pf->flags);
->  }
->  
-> +static int ice_reload_pkg_pfr(struct ice_pf *pf)
-> +{
-
-[ ... ]
-
-> +	/* PFR can lose DVM recipes after system suspend when the
-> +	 * package itself remained loaded in firmware.
-> +	 */
-> +	if (state != ICE_DDP_PKG_SUCCESS && ice_is_dvm_ena(hw)) {
-> +		mutex_lock(&hw->tnl_lock);
-> +		err = ice_acquire_change_lock(hw, ICE_RES_WRITE);
-> +		if (err) {
-> +			mutex_unlock(&hw->tnl_lock);
-> +			dev_err(dev, "failed to acquire change lock for DVM recipes: %d\n",
-> +				err);
-> +			return err;
-> +		}
-> +		err = ice_dvm_update_dflt_recipes(hw);
-
-[Severity: Medium]
-Does this restore all of the DVM state that ice_set_dvm() sets up at
-probe? Besides Set VLAN Mode, the default recipes and the port params,
-ice_set_dvm() in ice_vlan_mode.c also programs the DVM boost TCAM entries:
-
-ice_vlan_mode.c:ice_set_dvm() {
-    ...
-	status = ice_set_dvm_boost_entries(hw);
-    ...
-}
-
-When the package is still loaded, ice_dwnld_cfg_bufs() returns early:
-
-	status = ice_acquire_global_cfg_lock(hw, ICE_RES_WRITE);
-	if (status) {
-		if (status == -EALREADY)
-			return ICE_DDP_PKG_ALREADY_LOADED;
-
-So ice_post_dwnld_pkg_actions()->ice_set_vlan_mode() is never reached,
-and on this path only the recipes are rewritten.
-
-The patch also replays the tunnel boost entries by clearing the hw->tnl
-ports and calling udp_tunnel_nic_reset_ntf(). That suggests the boost TCAM
-can be lost while the package stays loaded.
-
-If so, would the DVM boost entries in the same TCAM also be missing after
-a PFR that reports success? The dvm && !ice_is_dvm_ena(hw) check catches a
-lost VLAN mode, but nothing here detects or restores missing DVM boost
-entries.
-
-[ ... ]
-
-> @@ -4665,9 +4715,14 @@ static int ice_cfg_netdev(struct ice_vsi *vsi)
->  
->  static void ice_decfg_netdev(struct ice_vsi *vsi)
->  {
-> +	struct net_device *netdev;
-> +
-> +	rtnl_lock();
->  	clear_bit(ICE_VSI_NETDEV_ALLOCD, vsi->state);
-> -	free_netdev(vsi->netdev);
-> +	netdev = vsi->netdev;
->  	vsi->netdev = NULL;
-> +	rtnl_unlock();
-> +	free_netdev(netdev);
->  }
-
-[ ... ]
-
-> @@ -5024,6 +5079,7 @@ static void ice_deinit(struct ice_pf *pf)
->  {
->  	set_bit(ICE_SERVICE_DIS, pf->state);
->  	set_bit(ICE_DOWN, pf->state);
-> +	ice_service_task_stop(pf);
->  
->  	ice_deinit_pf_sw(pf);
->  	ice_dealloc_vsis(pf);
-
-[Severity: Medium]
-Can this ordering leave the PF permanently unusable after a devlink
-driver_reinit reload?
-
-ICE_DOWN is now set before ice_service_task_stop(). The service task
-may already be inside ice_reset_subtask() at that point, either on the
-ICE_RESET_OICR_RECV path or in ice_do_reset() after it passed its
-ICE_DOWN check. In that case cancel_work_sync() waits while the reset
-continues into ice_rebuild().
-
-ice_rebuild() then sees ICE_DOWN at the top, jumps to clear_recovery
-and sets ICE_NEEDS_RESTART.
-
-Unlike ice_remove(), driver_reinit keeps the same struct ice_pf across
-ice_devlink_reinit_down() and ice_devlink_reinit_up(). As far as I can
-see, nothing in the driver ever clears ICE_NEEDS_RESTART: not
-ice_devlink_reinit_up() and not ice_load().
-
-So even when ice_devlink_reinit_up() returns 0, two things stay broken
-until the module is reloaded:
-
-  - ice_service_task_schedule() refuses to queue pf->serv_task.
-  - ice_open_internal() returns -EIO on every open.
-
-This only needs a reset in flight while the admin runs devlink dev
-reload action driver_reinit.
-
-Would it work to stop the service task first and only then set
-ICE_DOWN, so an in-flight rebuild either completes or never starts?
-Or should the reinit_up path clear ICE_NEEDS_RESTART and
-ICE_RESET_FAILED, since the hardware is fully reinitialized there
-anyway?
-
-[Severity: High]
-Can the service task still be running ice_reset_subtask() or ice_rebuild()
-while ice_remove() frees the netdev? In ice_remove(), this stop only
-happens after ice_unload():
-
-ice_main.c:ice_remove() {
-    ...
-	ice_unload(pf);
-	devl_unlock(priv_to_devlink(pf));
-
-	ice_deinit(pf);
-    ...
-}
-
-ice_unload() reaches ice_decfg_netdev(), which now calls free_netdev()
-right after rtnl_unlock(). ICE_DOWN and ICE_SERVICE_DIS are not set until
-ice_deinit().
-
-The service task can therefore still run ice_reset_subtask() at the same
-time. This can happen with a CORER/GLOBR/EMPR OICR (for example one started
-by a sibling PF) or a TX timeout PFR request that arrives after the initial
-reset-wait loop in ice_remove().
-
-Several of those paths read vsi->netdev without rtnl and without the new
-reg_state checks:
-
-ice_prepare_for_reset():
-	if (vsi->netdev)
-		netif_device_detach(vsi->netdev);
-
-ice_dis_vsi():
-	if (vsi->netdev && (vsi->type == ICE_VSI_PF ||
-			    vsi->type == ICE_VSI_SF)) {
-		if (netif_running(vsi->netdev)) {
-
-ice_rebuild()->ice_vsi_rebuild()->ice_vsi_alloc_rings():
-		ring->netdev = vsi->netdev;
-
-Suppose the task loads vsi->netdev before ice_decfg_netdev() clears it,
-and then uses it after free_netdev(). Wouldn't that be a use-after-free of
-the net_device?
-
-The ice_probe() unroll_load path has the same ordering. ice_unload() runs
-before ice_deinit(), while the service task started by ice_init() is still
-active.
-
-8a37f9e2ff40, named in the Fixes: tag, removed the early
-ice_service_task_stop() and set_bit(ICE_DOWN) that used to run before
-ice_unload() in ice_remove(). In this patch, ice_devlink_reinit_down()
-does set ICE_DOWN and stop the service task before ice_unload().
-
-Would using the same ordering in ice_remove() and the ice_probe() unwind
-close this race? Checking reg_state under rtnl doesn't exclude the service
-task, so that ordering would replace the new reg_state checks rather than
-add to them.
-
-[ ... ]
-
-> @@ -7682,21 +7740,37 @@ static void ice_rebuild(struct ice_pf *pf, enum ice_reset_req reset_type)
->  		goto err_init_ctrlq;
->  	}
->  
-> +	mutex_lock(&pf->adapter->rebuild_lock);
-> +	err = ice_clear_pf_cfg(hw);
-> +	if (err)
-> +		dev_err(dev, "clear PF configuration failed %d\n", err);
-> +
->  	/* if DDP was previously loaded successfully */
-> -	if (!ice_is_safe_mode(pf)) {
-> -		/* reload the SW DB of filter tables */
-> +	if (!err && !ice_is_safe_mode(pf)) {
->  		if (reset_type == ICE_RESET_PFR)
-> -			ice_fill_blk_tbls(hw);
-> +			err = ice_reload_pkg_pfr(pf);
->  		else
->  			/* Reload DDP Package after CORER/GLOBR reset */
->  			ice_load_pkg(NULL, pf);
-> -	}
->  
-> -	err = ice_clear_pf_cfg(hw);
-> -	if (err) {
-> -		dev_err(dev, "clear PF configuration failed %d\n", err);
-> -		goto err_init_ctrlq;
-> +		if (!err && !ice_is_safe_mode(pf)) {
-> +			rtnl_lock();
-> +			if (vsi && vsi->netdev &&
-> +			    vsi->netdev->reg_state == NETREG_REGISTERED) {
-> +				u16 i;
-> +
-> +				mutex_lock(&hw->tnl_lock);
-> +				for (i = 0; i < hw->tnl.count; i++)
-> +					hw->tnl.tbl[i].port = 0;
-> +				mutex_unlock(&hw->tnl_lock);
-> +				udp_tunnel_nic_reset_ntf(vsi->netdev);
-> +			}
-> +			rtnl_unlock();
-> +		}
->  	}
-> +	mutex_unlock(&pf->adapter->rebuild_lock);
-> +	if (err)
-> +		goto err_init_ctrlq;
->  
->  	ice_clear_pxe_mode(hw);
->  
-
-[Severity: Medium]
-Is udp_tunnel_nic_reset_ntf() safe to call here when the package was
-not freshly downloaded? Its contract in include/net/udp_tunnel.h is
-that the device has already forgotten all of its tunnel ports.
-
-On a runtime PFR (ethtool reset, TX timeout recovery, RDMA function
-reset), ice_download_pkg() normally returns ICE_DDP_PKG_ALREADY_LOADED.
-ice_reload_pkg_pfr() then succeeds with
-ICE_DDP_PKG_SAME_VERSION_ALREADY_LOADED. Nothing on that path rewrites
-the Rx/Tx parser boost TCAM, so the tunnel entries programmed before
-the reset are still live in hardware.
-
-__udp_tunnel_nic_reset_ntf() clears UDP_TUNNEL_NIC_ENTRY_DEL and
-UDP_TUNNEL_NIC_ENTRY_OP_FAIL on every entry. It also skips entries with
-use_cnt == 0 without calling the unset_port callback.
-
-A deletion can be pending at this point in two ways:
-
-  - udp_tunnel_nic_device_sync_work() requeues itself whenever
-    rtnl_trylock() fails, for example while vxlan_stop() or
-    geneve_stop() hold rtnl.
-  - If the work runs after ice_prepare_for_reset() has shut down the
-    control queues, ice_udp_tunnel_unset_port()->ice_destroy_tunnel()
-    fails and the entry is left marked DEL | OP_FAIL.
-
-In either case ice_destroy_tunnel() is never called again to write the
-never-match boost entry back. Meanwhile hw->tnl.tbl[i].port is zeroed
-here and udp_tunnel_nic treats the slot as free.
-
-The deleted VXLAN or GENEVE port then stays programmed in the parser.
-UDP traffic to that port keeps being parsed as a tunnel until the slot
-is reused or a CORER/GLOBR reloads the package. The CORER/GLOBR reload
-path through ice_load_pkg() really does re-download the package, so
-this looks specific to the PFR case.
-
-Should the PF's active tunnel boost entries be restored to their
-default templates before the ports are zeroed and
-udp_tunnel_nic_reset_ntf() is called, when the package was already
-loaded? Or should pending deletions be flushed before the reset is
-signalled?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208080908.109246-1-aaron.ma%40canonical.com
+On 12/10/26 19:11, Kubalewski, Arkadiusz wrote:
+> Getting lost. The per PF txc dpll device is already there, it got
+> registered output pin from zl driver (shared with fwnode), new
+> approach needs to create additional synce pin within ice driver and
+> only link to the zl chip pin, correct?
+
+Correct. The TXC DPLL stays as it is, only its input changes: instead
+of the zl3073x output pin it is EXT_SYNCE, a pin of ice, and ice links
+it with the zl3073x output (OUT3 on the GNR-D). TIME_REF on the TSPLL
+works the same way.
+
+> And still need to wait for peer to appear before the link is created,
+> that complexity still in the driver. Need to perform async link
+> creation and do not stop init for such cases.
+
+No, nothing waits. The link names the other end by its firmware node,
+not by its dpll_pin. ice reads the node from its own "dpll-pins"
+property, as it does today, and the node is there from boot, whether
+zl3073x is loaded or not. Today ice then looks up the zl3073x pin by
+the node and waits on the notifier chain when the pin is not there
+yet. After the series it only adds the link to its own pin, before it
+registers the pin:
+
+   fwnode = fwnode_find_reference(dev_fwnode(dev), "dpll-pins", index);
+   dpll_pin_link_add(pin, fwnode);
+   dpll_pin_register(txc_dpll, pin, &txclk_ops, priv);
+
+and the init goes on. Whenever the zl3073x pin with that node gets
+registered, before or after ice, the core reports the link at both
+ends and notifies the pin that was there first. When zl3073x goes
+away, the link is no longer reported and the ice pin stays. So the
+notifier work, fwnode_dpll_pin_find() and the zl3073x pin references
+are gone from ice, and the probe order does not matter.
+
+> The other case where rclk pin is muxed to the zl input - as pointed
+> only registered pin is shown to the user, but as we want to introduce
+> the linked-pins, maybe this should be allowed? Such linked pin would
+> be visible - as long as the other is registered with a device ->
+> maybe increased complexity on dpll subsystem part but drivers/users
+> wouldn’t have to deal with extra dpll devices and their handling,
+> where being provided single deterministic approach on all such cases
+> further.
+
+I looked at that, but a pin needs more than being visible. 16 of the
+20 pin callbacks take a DPLL and its priv, and the state of a pin is
+always a state on a parent, a DPLL or a parent pin. A port pin that
+hangs only on a link has neither, so the core would need a second kind
+of pin without a DPLL: other callbacks, a state kept on the link, and
+rules which driver to call for it. That is the kind of complexity the
+series takes out of the core, and the link would stop being only a
+wire.
+
+There is also the lifetime. The routing lives in the NIC, but the port
+pins would come and go with the zl3073x pins, for example on every
+zl3073x devlink reload, which unregisters its DPLLs. User space would
+see all port pins deleted and created again, and could not read or set
+the routing meanwhile. With the mux device the ice objects depend only
+on ice, and only the linked pins get a notification.
+
+For a driver the device is nothing new: a DPLL device with input and
+output pins is how a driver shows its own clock selection today, so
+ice uses the API as it is. For a user the path from the netdev stays:
+the port pin and its parents, only the parent is now the mux device
+instead of the zl3073x input.
+
+> [...]
+>> That would give the link a meaning beyond the wire (I4) and tie the
+>> ice objects to zl3073x again: the mux pin and the routing of all ports
+>> would come and go with the zl3073x pin. With the device, the ice pins
+>> exist on their own, also without zl3073x loaded, and a request about
+>> them runs only ice callbacks.
+>>
+> 
+> Good point, but I am not sure if that matters, for the end-user both
+> are needed. The ice pins on their own are useless without the zl status.
+>
+
+Agreed that a user needs both ends, and the user gets both: the port
+pin, its mux, RCLK0 and the zl3073x input linked with it. The point is
+only that each end depends on its own driver, as above. The routing is
+not useless alone either: it can be read and set before zl3073x is
+loaded or while it reloads, and the NIC drives the recovered clock out
+whether zl3073x reports it or not.
+
+>> device-id-get cannot tell apart DPLLs that differ only in the index
+>> the driver gives them. That is already so for a zl3073x with more
+>> channels of one type, for example all channels are PPS when the
+>> firmware has no dpll-types. User space can find a mux through its
+>> pins: from the netdev, its port pin lists both muxes as parents, and
+>>from the zl3073x side, the input is linked with RCLK0 or RCLK1, whose
+>> parent is the mux. For a direct lookup, device-id-get would need
+>> another key, such as the device index or a label. Do you see a user
+>> that needs it, or is the lookup through the pins enough?
+>>
+> 
+> I don't think it is right to do so, even now for zl, how do they differ?
+> 
+> You mean 'mux' as a dpll device with this new approach, right now there
+> is no such issue on ice driver.
+> 
+> This seems a bit magic, to determine dpll device from rclk pins and
+> their connections, isn’t it?
+
+Fair enough. The zl3073x channels of one type differ only in the index
+the driver passes to dpll_device_get(), and netlink does not report
+it. And yes, I meant the mux devices. The series brings the same gap
+to ice, where TXC avoids it with a clock-id per PF. The muxes cannot
+simply get different clock-ids: a port pin is registered with both, so
+both must be of its owner.
+
+So I would rather close the gap in the core, for all drivers. Two
+options for discussion:
+
+1. Device index: report the index the driver passes to
+    dpll_device_get() as a new attribute, and accept it as a key in
+    device-id-get. It is simple and needs no driver change, but the
+    number means something else in each driver.
+
+2. Device label: an optional label set by the driver, like the board
+    label of a pin, reported by device-get and accepted as a key by
+    device-id-get. ice would name the muxes after their outputs (RCLK0,
+    RCLK1), zl3073x could read the names from a new property next to
+    dpll-types. It needs a small addition to the driver API, but the
+    name tells the user what the device is.
+
+Either would be a separate series, as it is not tied to the links.
+Any preference, or other ideas?
+
+> [...]
+>>
+>> Each end of a link stays a normal pin of its driver, so frequency ops
+>> can be added to it at any time. ice sets the divider of the recovered
+>> clock by the link speed, so if the frequency is to be reported, ice
+>> can do it on RCLK0 and RCLK1, its own pins, and user space reads both
+>> ends of the link. What the series rules out is one driver reading or
+>> setting the frequency of a pin of another driver through the link.
+>> Nothing passes the frequency between the two drivers today either:
+>> the recovered clock pin of ice has no frequency ops, and zl3073x does
+>> not listen to the notifier chain.
+>> The link is a nest, so a link attribute can be added later if one is
+>> needed - or a link attribute with path delay (in ps) between two pins
+>> could be useful for userspace to compute proper delay compensation.
+>>
+> 
+> Sure, that makes sense. My frequency question is exactly related to
+> the mentioned dividers. As pointed right now ice does keep RCLK output
+> frequency constant, so there is no need on updating input DPLL
+> frequency, but there are possible cases where such constant RCLK
+> output won't be possible for some HW designs (i.e. E825 and lower link
+> speeds) and in such case it would make sense to allow frequency
+> reconfiguration also through the pin links.
+> I am not saying we need it today, just to keep in mind this further
+> extensibility.
+
+That case is already here. On the GNR-D the RCLK pins give 78.125 MHz
+with a port at 25 Gb/s, but 62.5 MHz with a port at 1 Gb/s (125 MHz
+divided by 2 in ice_tspll_get_div_e825c()), and in my tests the
+zl3073x input had to be set to 62.5 MHz by hand. Neither the current
+code nor the series does anything about it. With the links, ice would
+report the frequency on RCLK0 and RCLK1 and send a change notification
+when the link speed changes it. The notification of RCLK0 carries its
+linked pin, so user space knows which zl3073x input to set to the new
+frequency. I would leave that to user space rather than let the
+drivers talk to each other over the link, which would make the whole
+subsystem more complex again.
+
+> And agree that such path delay seems pretty useful to be there.
+
+Good, I'll keep it in mind.
+
+>>>> 6. Should the locking series be rebased on top of this?
+>>>>
+>>>
+>>> Those needs to be serialized?
+>>
+>> Yes, this series first. With single-owner pins a request runs the
+>> callbacks of one driver only, so the locking series shrinks to the
+>> model from the other thread: dpll_lock protects only the objects and
+>> each driver serializes its own callbacks, as PTP drivers do. Without
+>> this series it needs one of the options A-E.
+>>
+> 
+> I would vote for the rebase on top of this, fixing locking issue
+> could possibly go to net, but TBH, this also seems kind of refactor.
+
+Agreed. The stall is real, but fixing it changes the locking model,
+so it is net-next material. I'll rebase the locking series on top of
+this one.
+
+Thanks,
+Ivan
+
+PS: The two cases from the GNR-D as pictures. Arrows show the signal,
+[..] is a DPLL device, the rest are pins, === is a link, and the
+vertical line separates the objects of ice and zl3073x.
+
+1. Recovered clock (RCLK0 and RCLK1)
+
+Before:
+
+                ice                    |    zl3073x
+                                       |
+    eno1np0 --+                        |
+    eno1np1 --+--------------------------> REF1P --+--> [EEC]
+    ...       |                        |           |
+    eno2np3 --+--------------------------> REF1N --+--> [PPS]
+
+    The port pins are child pins of REF1P and REF1N, so they are
+    registered with the zl3073x DPLLs, and a port is routed by its
+    state on REF1P or REF1N.
+
+After:
+
+                ice                    |    zl3073x
+                                       |
+    eno1np0 --+--> [mux 0] --> RCLK0 ===== REF1P --+--> [EEC]
+    eno1np1 --+                        |           |
+    ...       |                        |           |
+    eno2np3 --+--> [mux 1] --> RCLK1 ===== REF1N --+--> [PPS]
+
+    The port pins are inputs of both muxes, and a port is routed by its
+    state on mux 0 or mux 1. Only the links cross the line.
+
+2. TX reference (TXC) and time reference (TSPLL)
+
+Before:
+
+             zl3073x             |              ice
+                                 |
+    [EEC] --+--> OUT3 --+-------------------------> [TXC PF0]
+            |           +-------------------------> [TXC PF1]
+            |           +-------------------------> ... (8 PFs)
+            |                    |
+            +--> OUT4 ----------------------------> [TSPLL]
+
+    OUT3 and OUT4 are registered with the DPLLs of ice.
+
+After:
+
+             zl3073x             |              ice
+                                 |
+    [EEC] --+--> OUT3 ==+============ EXT_SYNCE --> [TXC PF0]
+            |           +============ EXT_SYNCE --> [TXC PF1]
+            |           +============ ... (8 PFs)
+            |                    |
+            +--> OUT4 =============== TIME_REF ---> [TSPLL]
+
+    EXT_SYNCE and TIME_REF are pins of ice. EXT_EREF0, the other input
+    of TXC, is the same in both and not shown.
+
