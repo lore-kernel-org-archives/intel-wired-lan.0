@@ -1,141 +1,117 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50816606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 11 Dec 2026 23:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96209606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Sat, 12 Dec 2026 01:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=0RA0ADvA;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g0LPb2fu
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ImVQ9/8V;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=je9Bq5oS
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5C0EE60B34;
-	Fri, 11 Dec 2026 23:50:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6E88280CDA;
+	Sat, 12 Dec 2026 01:08:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hWJ7j5ONqKG9; Fri, 11 Dec 2026 23:50:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BCB2460B71
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797033051;
-	b=FQLDBbJzwCMTl+QwLQcAGlbX88zGZTQ8ruW6Xf073rfMnANLCbYpc48RFiDFYU3P8OGQ
-	 azNKbxLHhesyBDPiYtsnkkUK/rRAO8pmrkBCjGoSzEEFU8cwmc1Lg1OC4DueVfwP4FpXj
-	 ClQIWhnh8xjlDMKLDQNSYFaainLGCEF/V64xYD+81IBz3hzj6PV0zWZnuV9kBSJyyq3xS
-	 fZwPla08dKLPhDlV7KUK+g1YToq9wtu+ZM3wf0W/EWnAqGHYkzJdX1w63n+fhBqf1WhLj
-	 FCU2UMCR7308M/oLrFS+YIA70yk2sqbPIRhYh+7xDXSTu0fBdzC4bkK08WPML9sMBtQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8hRNwgV5dkxC; Sat, 12 Dec 2026 01:08:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9B7B380F4D
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797037692;
+	b=NJhuHB2AuxFBd5bvZLLhVxjBsgeY3auOe3+X9JQKM6AASUvIfQ0XgvrNXMSmZUOH8WB0
+	 +AQpUP4gBeXqIazFWiRtjpRcp6VoDzu820nR3PvaBFkADV0SozGPBVQfQhyfcd4LcEyLq
+	 754CRNzAG6e3U0LqI4A5VxZcQoJAujFlSXl2pAvplsQwRYk+AwCGW2PFGrou/dx04Y+iQ
+	 7fx82CJbTG8X4MojyFuHnJz7nNVseZYwlnWQOuj3W+6Maoe3NQ1BT1macAcozk3A3E+ks
+	 XqDJjpLsgJJidJfNQTDqM7B1S3iUFZAtWjGxsn/xIxxG0XdtVozWK4qy9t78kZcsA5g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797033051;
+	c=relaxed/relaxed; t=1797037692;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=VgEkfL9qtbBfZW1fMj4JochhZ897WLyi/Bs2mNRyERA=;
-	b=MNt/qNP0VCPpReTjL6hE3nHoC2+6921B2MuGC07VJy/h2jdbXPzov2NI8M8vmxqr1zGX
-	 kuWb+iR5YpRw/9B1jHhsRvC9tr+R0NI9O5k6f9YXF0WisxeTChLU+mDzB7H1pgoL575cN
-	 nd2NSao+JIRFhbiTebRDpydlJvARAUMazDlpZFOwzHPDaw8qKO9zdU4el7/6mc2xN7L5l
-	 bbCNTeCdrmsRKsQVwHjp8FXtBESqCOf0No+60muQdS08qRfaO6X5XuKW3siaCm9U8b/Cf
-	 FE4C5GUJdNgMYhcxCZ8gmKAxhWLlQAv6Lm2a1pa+nz5mq/S9Chb4VodtP8MF7Xdvsig==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=fzWkFo98axkv6eowJkYc98z/WcNQG0Ge0iviqKkYDKY=;
+	b=YMUjrCttkAbh5OeKAqNrAfeKUnL3XcA6wZO49v9Cs50mXW4nSYb9etU6lqypMbccZm7d
+	 j4Hoe9zTPMBxS12XBVDiO8mURjmdCTAyJpK65riuiWh1sMFm70JGsnO1hPswGqKx5gN5E
+	 v2WwtlJjGZO5iAzeP/UbUVo0eqr251pWcazqOgu77L8ecD9CHZXWOHLcufpmIX/h7Rfmm
+	 uAUPNnwO0olZ4z6dHSO6fFwhAa0kVD8y+SeDCvTFwKQp+OjNril8aeNhAVhtn+pD2cMxy
+	 UaFAqqCzPXmFRqiSQDRxRaw0V4VIm7nyrPM8G6CO+DWQR5MWsovLzLITtegG9kp6gYA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=je9Bq5oS;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797033051;
-	bh=VgEkfL9qtbBfZW1fMj4JochhZ897WLyi/Bs2mNRyERA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	s=default; t=1797037692;
+	bh=fzWkFo98axkv6eowJkYc98z/WcNQG0Ge0iviqKkYDKY=;
+	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=0RA0ADvA7v8wGGa//EFo3Q0YYkX/SFeiSSWdzjwIQXhy+8dOQCkf8jlgZy2kTf46z
-	 NiohZUq3dbkhcLKUIXk9JWZu4aPjamtrd8n4rqYPbKJ6hYTiu9ZIh2SyJF7G3yq1vW
-	 AfsqV+FUQHHXVMSxf/+RbaVh2Nz5WSgVeSQy8na4sO1ZSm7Z9WOnVt32g2rOrInL3o
-	 2HvVE6xV9H78or7Aq7HbXtG/lKg6fzr/vr6C/hqGdiNzVo20PWbWwfraziMzwpd/SH
-	 u7nXxuXTrp7Vowiw84KculLogeUDaruEvch2YP52CJoAKs9m3PtyHyP++eggTpyha6
-	 it30OJvB5vsHA==
+	 Reply-To:From;
+	b=ImVQ9/8VYEFDmCmeQyVSSX/b7lx3K8Po3LkMTZgoXV4fATnaQ1/kbapS2jueOw2PD
+	 0A/3bicVUZZtQWkf91jelQKo2KvvPaZchiFEJ92QkMwXgLKWI/tw17PGvmfPQ7TXLt
+	 DCvN5+G5HKBUCx1/q9XBtjdnzZ+YXIc5742pGLDay9tWImqcHCdYpYFc5FUfTMms1B
+	 IE58NOepZHzEmxHVnm0oB/+tHTtKLymd7F0elvBtMBBWFR7ULgNjgBihUt4Pl+8v49
+	 AKTNSgxuimpBuVnuZRIIH40393U3nxRyM6SUSBdTD7Q0PUCIGfmWBNqAg7MyyqLz7b
+	 SUixC/mr7X6/g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BCB2460B71;
-	Fri, 11 Dec 2026 23:50:51 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id DF39A111
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 23:50:49 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9B7B380F4D;
+	Sat, 12 Dec 2026 01:08:12 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6EC7F111
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 01:08:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id D0F5D4007C
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 23:50:49 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 538DB80F4D
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 01:08:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kbY7K6d2r9Ux for <intel-wired-lan@lists.osuosl.org>;
- Fri, 11 Dec 2026 23:50:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 1816340149
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2001:4860:4864:20::33"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id f4igf2zow4ZN for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 12 Dec 2026 01:08:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 59D5A80CDA
+Authentication-Results: smtp1.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:4860:4864:20::33; helo=mail-oa1-x33.google.com;
- envelope-from=jmoroni@google.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256
- header.s=20260707 header.b=g0LPb2fu
-Received: from mail-oa1-x33.google.com (mail-oa1-x33.google.com
- [IPv6:2001:4860:4864:20::33])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 1816340149
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 23:50:48 +0000 (UTC)
-Received: by mail-oa1-x33.google.com with SMTP id
- 586e51a60fabf-4932b13c4ccso869185fac.3
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 15:50:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797033048; x=1797637848; darn=lists.osuosl.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=VgEkfL9qtbBfZW1fMj4JochhZ897WLyi/Bs2mNRyERA=;
- b=g0LPb2fuGcH5s5PypOKKpwHzeie8vX+TeCQLLxdnCA/vnpev92ed3d/WxMP4im7Vt9
- lrhzzxSyEDMiBi/VROSCkFE15A3wjdjgaBb4B0ezzzGB4SilDCq118Yhm+ZEwv1LCkWe
- zCNWMZVQYhoRB2YV/P6PWk2hmMFGooa0UvV0EsJGohNe1msnPNMXu7kYNwaRTvJp4NCL
- SmqOi4ZxyTvheifRwMA9RL7nipUsuKyjJyjBD68qByVgHiXkHxU/ELRBUaLE8j8QIHUX
- YZiy+fJLaYsb1k30MPW43UCOjtXZed6W0TqgwgK+FZVdo12+dWsBKFRSi9FPV9TIDIfN
- SHJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797033048; x=1797637848;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=VgEkfL9qtbBfZW1fMj4JochhZ897WLyi/Bs2mNRyERA=;
- b=2y5aL0KBJSmknqSy6p9WuCeVx9bdykACk3CmYEVFF1asXw73v0h1hD8PBMZZUkVL8b
- x4TOz6cZlha+A9BqJwedveZme46WVsFrj/AuVAu+3ESrYzjY34t/I7SMHW4A1v53p7Sn
- /sLVJio2RmP0PvBq83dhPfRx7za2BCVNHV4RW3JUdssBaMhZSwBKJYuNsbxBMvfEvHEM
- 7LzZVZ52Fqper0CXsX6a2rJSXiWZ/PnX2IhRfHtZzD0XyTRtoH7qR7Gs+OZJXJpaCZHx
- TlfsbthLTgShzoVwiekPYlw+9nIjD4RQphPSC4O2hTN1K7dgn9gspO5tu+8B1F6FlXdI
- wz0w==
-X-Gm-Message-State: AB4q+uFSknmLRwn8cl7djnkcSxTpKr48s4Ns8bsvQsDVCaadWeVNCH2t
- ViDPkDuUmyt7H3j9Pg0wnpI4EEKL9zdDGIRLwmaGUKmS1ZS5cHVkoK0fvnRBDCZjXf4NFAm7cA2
- oVTTejfYN2vcSnY/zId8vhs6Dpxl68Ta8wnC41Zdm
-X-Gm-Gg: AZFdTZez+OEqsq33nl5l+3sxisdneDlqwDXUkmC8q40XyF2nT1kiwo3UcYA7gvii57J
- WxSYXhNeq0xOzGY2v+6nseFxXeN7N55L3THcxjeqHY4FXL/6iOX8zYDPkJvtSNuUEn4FHrXxMnl
- wwl2WZC8KcC8q+3jPyvU/uiob1EVHFVejFJw0lG3uUnQaZQpVYEp/B+K8Y6doroK2N3UuHwQDH1
- zPFIeztqv2UPksh/JjDQIelfVnVLxP0scuBGA6A+ImgO549b3mbbZbKajXJSZoJOYkvI2pOrUdM
- YGiY6WVPgDHf80rvYC6/Af/RvoHI/PDEECu48naNd4dlgJcO+wFOeIeOvvwjBhaXtdWosff5uJw
- 7Uo6YQQl7tYMmPer+96UV7pzBCyQwD0WffGBzR0CscBljrednVA/fxH1mEENmYClqJqBkikwX+5
- xV1+Iixbt05JwampN839zQ1qbPWoM=
-X-Received: by 2002:a05:6870:8086:b0:491:8695:3323 with SMTP id
- 586e51a60fabf-4fac48356efmr3996960fac.24.1797033047272; Fri, 11 Dec 2026
- 15:50:47 -0800 (PST)
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=je9Bq5oS
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 59D5A80CDA
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 01:08:09 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id EDBA741943;
+ Sat, 12 Dec 2026 01:08:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0CC51F00936;
+ Sat, 12 Dec 2026 01:08:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797037688;
+ bh=fzWkFo98axkv6eowJkYc98z/WcNQG0Ge0iviqKkYDKY=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=je9Bq5oS+qBpDS15IS+h2gThgIgc+Ano6XrPlqP91C4Cgh6xnRS5g8QGIAxiMKhVD
+ 97MdttFkFHRppEmDmUpSTfhYHldKgBwLZQjxYA8+2KxQqC1YTk1JjXPZW9pHN66FYX
+ dKCuva4bYqjgmue/1/p6wHzcTA173lMh+iXxSTegJ7++1dDBae8xCDkCRKH5SlWwb5
+ 3V25irnh28CrVeZwUEJrCdUOjYAcxRF5Xtky2DKIumhIhTdzkWpihgbri/YvBz7100
+ wj1LAzZ2WGzl8/O+VaC0Vc+tnb2n5x8Zc0Lxz+ktUhSrbE+3V2D7c8//cjr/79FNvZ
+ conE48DCYC/WQ==
+Message-ID: <sashiko-outbox-264852@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH iwl-next v4 2/4] e1000: use phylink for a CE4100 fixed link
+To: "Joseph Telaak" <joseph@telaak.dev>
+Cc: intel-wired-lan@lists.osuosl.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-e1000-phylink-v4-2-849aa0a0bf52@telaak.dev>
+References: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
+ <20261210-e1000-phylink-v4-2-849aa0a0bf52@telaak.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209030522.1257086-1-jmoroni@google.com>
- <20261209030522.1257086-4-jmoroni@google.com>
- <sashiko-outbox-260022@kernel.org>
-In-Reply-To: <sashiko-outbox-260022@kernel.org>
-From: Jacob Moroni <jmoroni@google.com>
-Date: Fri, 11 Dec 2026 18:50:35 -0500
-X-Gm-Features: Aa3M54pHuZNjmXt_PrHY_2ZjtevCRtgWstWmH3OswFwObRHPb5e-SsL1i9-4_Fo
-Message-ID: <CAHYDg1TNre0COY1cGvyo5f0TN4U8ZUSfoCcEz+z=kmgiDd1rRw@mail.gmail.com>
-Subject: Re: [PATCH iwl-net 3/3] RDMA/irdma: Wait for the reset when a dma-buf
- revoke fails
-To: sashiko-reviews@lists.linux.dev
-Cc: intel-wired-lan@lists.osuosl.org, linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Sat, 12 Dec 2026 01:08:08 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -146,45 +122,92 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> [Severity: High]
-> Can irdma_wait_hw_reset() deadlock for the 30-second timeout during
-> idpf_remove() or idpf_shutdown()?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] e1000: unmarked NAPI reads of link_speed and tx_timeout_factor
+  under phylink
+--
 
-True, this is the same issue as the remove/shutdown finding on the previous
-patch, just reached through a revoke. It requires a dmabuf MR dereg to fail
-(e.g. device error) at the same time idpf is unloaded.
+commit 2d8ab3639c27f659816719cec110666f1bb3aa00
+Author: Joseph Telaak <joseph@telaak.dev>
 
-The WARN_REMOVE event in v2 will fix this as well. It will be sent before
-idpf_vc_core_deinit(), so a revoke that fails during the removal no longer
-waits, but the reset is still technically not confirmed so the pages are still
-released like before.
+e1000: use phylink for a CE4100 fixed link
 
-> [Severity: Medium]
-> Can ignoring the false return from irdma_wait_hw_reset() still allow
-> DMA-after-free when a reset is not confirmed?
+This commit adds phylink support for CE4100 devices with a fixed-link OF
+node, routing link state, ethtool link and pause settings, and MII ioctls
+through phylink instead of e1000's own PHY code.
 
-The revoke callback cannot fail and has to return in bounded time, so
-if the reset cannot be confirmed, the pages are released as they were
-before this patch. That needs a failed deregistration (e.g. device error)
-_and_ one of:
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/=
+ethernet/intel/e1000/e1000_main.c
+> index a52fff0259a17..9151f60e9f8d7 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
+> +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
 
-- The device never completes its reset. The timeout is intentionally longer
-  than idpf waits for a reset and it completes reset_comp so that each
-  subsequent destroy doesn't need to wait.
-- irdma is manually unloaded while a revoke is waiting. In v2, if idpf has
-  already started the reset, the revoke will keep waiting until the timeout (by
-  which time the reset has probably completed). If idpf has not started it, then
-  it cannot start until removal is done, so waiting would only add a delay and
-  ig3rdma_core_remove() still ends the wait.
+[ ... ]
 
-I will document in v2.
+> @@ -901,6 +943,130 @@ static int e1000_init_hw_struct(struct e1000_adapte=
+r *adapter,
 
-Thanks,
-Jake
+[ ... ]
+
+> +static void e1000_mac_link_down(struct phylink_config *config,
+> +				unsigned int mode, phy_interface_t interface)
+> +{
+> +	struct e1000_adapter *adapter =3D e1000_from_phylink(config);
+> +	struct e1000_hw *hw =3D &adapter->hw;
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	WRITE_ONCE(adapter->phylink_up, false);
+> +	WRITE_ONCE(adapter->link_speed, 0);
+> +	WRITE_ONCE(adapter->link_duplex, 0);
+> +	ew32(TCTL, er32(TCTL) & ~E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
+> +
+> +static void e1000_mac_link_up(struct phylink_config *config,
+> +			      struct phy_device *phy, unsigned int mode,
+> +			      phy_interface_t interface, int speed, int duplex,
+> +			      bool tx_pause, bool rx_pause)
+> +{
+
+[ ... ]
+
+> +	WRITE_ONCE(adapter->link_speed, speed);
+> +	WRITE_ONCE(adapter->link_duplex,
+> +		   duplex =3D=3D DUPLEX_FULL ? FULL_DUPLEX : HALF_DUPLEX);
+> +	WRITE_ONCE(adapter->tx_timeout_factor, speed =3D=3D SPEED_10 ? 16 : 1);
+> +	WRITE_ONCE(adapter->phylink_up, true);
+> +
+> +	if (adapter->phylink_tx)
+> +		ew32(TCTL, er32(TCTL) | E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
+
+[Severity: Low]
+Should e1000_set_itr() and e1000_clean_tx_irq() use READ_ONCE() for
+adapter->link_speed and adapter->tx_timeout_factor?
+
+e1000_open() enables NAPI and interrupts before calling phylink_start(),
+and e1000_close() calls phylink_stop() before e1000_down() disables NAPI,
+so e1000_clean() can run concurrently with e1000_mac_link_up() and
+e1000_mac_link_down().
+
+While e1000_update_stats() was updated to use READ_ONCE(), e1000_set_itr()
+still reads adapter->link_speed directly and e1000_clean_tx_irq() still
+reads adapter->tx_timeout_factor directly without adapter->phylink_lock.
+
+This causes a KCSAN data race against the WRITE_ONCE() stores here and
+leaves WRITE_ONCE(adapter->tx_timeout_factor, ...) with no paired
+READ_ONCE() reader.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-e1000-phyl=
+ink-v4-0-849aa0a0bf52@telaak.dev?part=3D2
