@@ -1,123 +1,120 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E9F606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Sat, 12 Dec 2026 11:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9BF4606A32E
+	for <intel-wired-lan@archiver.kernel.org>; Sat, 12 Dec 2026 15:11:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=4LkfOK77;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=in88n8Yx
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=YsKHBZ7K;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kd7H24Rn
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3929181E49;
-	Sat, 12 Dec 2026 11:42:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C3EA840C2A;
+	Sat, 12 Dec 2026 15:11:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mOcIR9e3lrhS; Sat, 12 Dec 2026 11:42:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7C16F81E4B
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797075760;
-	b=plAvizJJn3ZHZezbgBG1yg5K7S4s3TAZGEIfT2V/CtSdcmDgQTL+C+8DSgTLkgbkj7/5
-	 7EtRpwwI4+/RTQwKHGnvs5QoUROI95Y8tsPjOIkDxMNyBpMOFwFuYyoeV19ldrMLHYjbk
-	 5ZjHp1kInXQzhLKs/x5cNXvSZJlW5blGhopo/V5PO0GNckHVHkYfkOHFs/2UnEInyWheA
-	 0aMOYCy4jkkju/wSGFJ4AF29RSRcFNfwf/DrKw270cvGF9uAyRAhptMBnkwKjIutySmhU
-	 VsBOH1jx8a7z6SX6pyAWch5fHNbOfRXoTXPSkx6Xw2Zo2wAeX4V5A5gguoXdGHyxDmw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id NlxLbHRznK1x; Sat, 12 Dec 2026 15:11:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7EEF740C1D
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797088295;
+	b=oJq/kXPcrokos9K3BhkInEEQWayU2dtFD78PHwluiRIA1tXiyEycZ/oHsmudnvVYtvYU
+	 QtTeEptw9divMMvlVfZTZZURhh2OoDaEIHErXeU/KNDsNfwuHqnJcMByBl+FSPQTtpBeo
+	 2HKk/NZGtFG/IMPZUElfPYDbYe4bHaAMoo7VQWdY61Wicmjw49Amz40k0S1xtPSDvS/qB
+	 mZA0yg1L9ygZejVsmgpDJU2ue6jzULsBzX1l1sOUKAEgZkX3IGrVvox2Ryj7vO9Iy8Ulg
+	 avdsKSz2yMFraXNlMWgbPXASh3UMD3SjQ2e3X/htQcDZ+dGrXBP7xVIE1tHyGaDCmgQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797075760;
+	c=relaxed/relaxed; t=1797088295;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=E/uoxfqVJu+9zZZn5dtvbmv0vrsVyvRS+xI8keLDZ8s=;
-	b=DxuWO28W62jYCASFZcgObAFRKIfbJRMx+H1SuKPRp580Bf7IuUw/qUaUcbpvXROdnyMb
-	 E2zjoQ9sjwZfDOgJ3loq+5R/3HECnZaLOpm/KdXDBxNu0j+WwOROic3JITQesEn3mZvrL
-	 w4e2+0ODmMSH6bJDtz6Q1A7Wd3L6xR6lz5nnNl0iUszPikiMNdgqnSyTqfOduV9W7n2+q
-	 1WVa25HQ9bxk2NQX9XuuiubLp+oxJPhGbhwPMLI+x0ciSn+eVSXwr1QGjG0lzbARIcrAs
-	 DLLV+ll63mBKn+XfNj3NtQr2EAKR18IN4djPtJrXmJDzOe4Sy/SU5nPUqulndHEab1w==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=in88n8Yx;
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=BSw6K+tafwDf6Ri2qonXwkiQ7r79LC0EpX3yM2M8dbY=;
+	b=oIGQ7EvZQM/ofyYQ/2UGp48i5/wTYxk1TneInJD3/rKUZmnK49qPoTcxsQ6u874mZvqc
+	 PA4j+ednmLSlvYIs0hwfrWP0qt5RZdcPTRQteyAmzTexruDk7vYyoyQO/2O0DoNGJuBq+
+	 ZYwfs+bBfWBu1Jz17o05A9QeY145qQJKYWRmzOjnIzmClLPHeZV68xde/vCT/9+MBW5NA
+	 wesshIA1wV8/n3TH+PwV0foWiFXKEnLG2+52EN8guR7X9M13R/oWomyfIjEKlROg5W04f
+	 8stRAATdR3PiCaGwnNmgBhZNEGfPxU3LYoENY0DiQTNHCjTrZxlK/Mjdq9nGtsoTEgw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797075760;
-	bh=E/uoxfqVJu+9zZZn5dtvbmv0vrsVyvRS+xI8keLDZ8s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	s=default; t=1797088295;
+	bh=BSw6K+tafwDf6Ri2qonXwkiQ7r79LC0EpX3yM2M8dbY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=4LkfOK77JwJ3n+2DMgX4k6ZR4cHrgQW6/lAQo477MQzYdjRM4E8CG5XwMjq5QHkS6
-	 vcUGWlSDTGR83VRrVOIN9v6+FsbHgfedQ23t8qkTAXB2gON8d22bzNYwT8XU66XA0W
-	 WuzJVoUpNWqjUGRWWdZ8770duzg+JwOfU/jB3aBnfChazfvuHYHEncKnUJaaIrYwbO
-	 RTOi7bFo/khrNt4bCxh2XJvZGOnB02iLkcUAzvuXn5gYTPAWAZdIaJDC53sFWWn4kR
-	 7joM14QUwFTwSGpw1La4MCQF8rAO4pJvo7zxaOPhgeFJYNIbW53fpIhlG9APtaFpaf
-	 sdjxcad8tDOgA==
+	b=YsKHBZ7KW4yOwbc1RbV17PlTmVszkvKDc9QLppJJPd3g3hB5ppOctOYgRrp0LgcGA
+	 S0Gpnw+BDCJ4hG37iwVdZ5ywrbOcfY6+D9Qkm+IV/sW7ghllQ7ndbzuxpcnGvJV8R/
+	 T++piifap1oX6Q71DCKfziYU0e4IQ1fWRBPdGx6G/6QXlOsmpBFF804Rgtj+2a1QXd
+	 o1Q9WNeL207fKu2s1lbyslsk1FNTKMbv/cUQgKqVX5hbwXI0ekOLzhibmT7aOtdfpQ
+	 MMVObvPIcFf1DQ6AWNzM+JShZ+b1CugzVIhlf1Sj66GkOH4RkHMqcViC8gkfsFpaa+
+	 zykEIvQQ2l3Fg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7C16F81E4B;
-	Sat, 12 Dec 2026 11:42:40 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 4A49E36A
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 11:42:39 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7EEF740C1D;
+	Sat, 12 Dec 2026 15:11:35 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 34A5F25E
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 15:11:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 47A0C81E4B
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 11:42:39 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 263D9400C2
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 15:11:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tskDF72zvvPK for <intel-wired-lan@lists.osuosl.org>;
- Sat, 12 Dec 2026 11:42:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D6AD681E49
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=185.171.202.116
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
- helo=smtpout-04.galae.net; envelope-from=maxime.chevallier@bootlin.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256
- header.s=dkim header.b=in88n8Yx
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp1.osuosl.org (Postfix) with ESMTPS id D6AD681E49
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 11:42:36 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 0959FC0A296
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 11:42:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 905E960439;
- Sat, 12 Dec 2026 11:42:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 5777B11ED0055; Sat, 12 Dec 2026 12:42:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797075753; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:content-language:in-reply-to:references;
- bh=E/uoxfqVJu+9zZZn5dtvbmv0vrsVyvRS+xI8keLDZ8s=;
- b=in88n8Yx1fgRH4dJIwm0bO2ovXoLvFcctKNzIm2GD3bNdMyzf0eK9iSP7VmH90lqXLU1fB
- KuJgtvjoaSTFu24xBVFHaf/Dw2DjQrPhAvmnwN36V+z8++SvJ6DmxIu4N/TWi0YGzj2YVV
- jrM/yQY/bfX9LxyXihIe2diFOTHRv00mY0hnrSO3InZgGP1Jj1z5lpa1RijoLtsSUyp3rC
- uKGQ1bv6pE3z090l4yX1sYuUAk/MWPQwFLtdHIuEp/c9c2omHVT9yTs46AeXd+e6Px0KrO
- cRtXeKOBul8uOJRXDYDUHV2bdGuI2ZT7lp+XjcJzAYNmB5f/CXt5QDdg46bJrw==
-Message-ID: <b76cc85e-60aa-486b-85b4-0fbde6cff91a@bootlin.com>
-Date: Sat, 12 Dec 2026 12:42:31 +0100
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sXFKLQp_xX18 for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 12 Dec 2026 15:11:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org CBAA840098
+Authentication-Results: smtp2.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=Kd7H24Rn
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id CBAA840098
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 15:11:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id BB346448EE;
+ Sat, 12 Dec 2026 15:11:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65691F00936;
+ Sat, 12 Dec 2026 15:11:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797088291;
+ bh=BSw6K+tafwDf6Ri2qonXwkiQ7r79LC0EpX3yM2M8dbY=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=Kd7H24RnuxePX+13pL3XVSg2p3FlH15bxULGBgs2V6JMTWDGEOWofyZmgye9VIrc7
+ 4azaRH2nd4+UZ5y76kg7mvv5od5A7HQ5I9hOLQZM0DxATiEUvfJq3DnmnmhcNosRxM
+ /APeETnS4TgovoEIqIQ/HHuYcabjY+xLAyCKeXiOnL9nkYhD17vbWIrZ96AJtLcoOf
+ A5bVkG/jq5oO4QiqWtKnv1QO+YHhOOr6am1N5h9Dc/hRUPyyyRntdFv0J4elcCQgSe
+ hCnipLXDvAxDTMtukWQPiY2V7hqx9uwIgDKziT4KkUmvI3kjxj6jUD6frDYUXOhBb2
+ 42rUtMAdW0b9A==
+Subject: Re: [PATCH net-next v2 01/11] xsk: add USO support for skb path
+From: netdev-bot+sashiko@kernel.org
+To: magnus.karlsson@intel.com
+Cc: netdev@vger.kernel.org, magnus.karlsson@gmail.com,
+ maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ bjorn@kernel.org, kerneljasonxing@gmail.com, intel-wired-lan@lists.osuosl.org, 
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com
+Date: Sat, 12 Dec 2026 15:11:30 +0000
+Message-ID: <179708829034.3148.10293275460123731686@kernel.org>
+In-Reply-To: <20261208120959.1194255-2-magnus.karlsson@intel.com>
+References: <20261208120959.1194255-2-magnus.karlsson@intel.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next v2 2/2] igb: report the requested pause settings
- when pause autoneg is on
-To: sashiko-reviews@lists.linux.dev
-Cc: intel-wired-lan@lists.osuosl.org
-References: <20261211081844.185011-1-maxime.chevallier@bootlin.com>
- <20261211081844.185011-3-maxime.chevallier@bootlin.com>
- <sashiko-outbox-265205@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-265205@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,92 +125,328 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On 12/12/26 09:19, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] igb: igb_get_pauseparam() misreports unresolved
->   e1000_fc_default on SerDes
-> --
-> 
-> commit 6ec1feefadc4c2e1afc86192ecfa60ddfc8adb43
-> Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> 
-> igb: report the requested pause settings when pause autoneg is on
-> 
-> This commit changes igb_get_pauseparam() to report hw->fc.requested_mode
-> instead of hw->fc.current_mode when flow control autonegotiation is enabled.
-> 
->> diff --git a/drivers/net/ethernet/intel/igb/igb_ethtool.c b/drivers/net/ethernet/intel/igb/igb_ethtool.c
->> index b1d991f1d1020..8f8c5354919c4 100644
->> --- a/drivers/net/ethernet/intel/igb/igb_ethtool.c
->> +++ b/drivers/net/ethernet/intel/igb/igb_ethtool.c
->> @@ -377,15 +377,21 @@ static void igb_get_pauseparam(struct net_device *netdev,
->>  {
->>  	struct igb_adapter *adapter = netdev_priv(netdev);
->>  	struct e1000_hw *hw = &adapter->hw;
->> +	enum e1000_fc_mode mode;
->>  
->>  	pause->autoneg =
->>  		(adapter->fc_autoneg ? AUTONEG_ENABLE : AUTONEG_DISABLE);
->>  
->> -	if (hw->fc.current_mode == e1000_fc_rx_pause)
->> +	if (adapter->fc_autoneg)
->> +		mode = hw->fc.requested_mode;
->> +	else
->> +		mode = hw->fc.current_mode;
->> +
->> +	if (mode == e1000_fc_rx_pause)
->>  		pause->rx_pause = 1;
->> -	else if (hw->fc.current_mode == e1000_fc_tx_pause)
->> +	else if (mode == e1000_fc_tx_pause)
->>  		pause->tx_pause = 1;
->> -	else if (hw->fc.current_mode == e1000_fc_full) {
->> +	else if (mode == e1000_fc_full) {
->>  		pause->rx_pause = 1;
->>  		pause->tx_pause = 1;
->>  	}
-> 
-> [Severity: Medium]
-> Can this misreport pause settings when hw->fc.requested_mode is still
-> e1000_fc_default?
-> 
-> igb_probe() sets hw->fc.requested_mode to e1000_fc_default, and an early
-> return on igb_check_reset_block(hw) in igb_setup_link() leaves it there.
-> On internal SerDes adapters, igb_config_fc_after_link_up() still updates
-> hw->fc.current_mode from autonegotiation and applies it to the hardware.
-> 
-> Because none of the mode checks match e1000_fc_default, igb_get_pauseparam()
-> then reports rx_pause = 0 and tx_pause = 0 while pause is active.  A later
-> ethnl_set_pause() call to disable pause (rx off tx off with autoneg on) then
-> sees no change and skips igb_set_pauseparam().
-> 
-> Falling back to hw->fc.current_mode when hw->fc.requested_mode is
-> e1000_fc_default would avoid this regression.
+Critical: 0 · High: 0 (1) · Medium: 3 · Low: 0
 
-The problem seems real, but I am not sure this is the correct solution though.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Sahiko says :
+- [Medium] The new USO section of Documentation/networking/xsk-tx-
+  metadata.rst says: "Stacked devices such as VLAN, bonding, or macvlan…
+- [Medium] xsk: unaligned 16-bit header loads in xsk_tx_uso_validate()
+- [Medium] xsk: copy-mode USO drops packets on gso_partial_features
+  devices
 
-> igb_probe() sets hw->fc.requested_mode to e1000_fc_default, and an early
-> return on igb_check_reset_block(hw) in igb_setup_link() leaves it there.
-  
-Isn't this the actual problem ? I'm not familiar enough with these Intel chips
-and drivers, but couldn't we read the FC values from EEPROM even when the PHY
-reset is blocked ?
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  reaches it and adds the helper that would fix it.
 
-It would be cleaner than doing a :
+--
 
-  if (adapter->fc_autoneg && hw->fc.requested_mode != e1000_fc_default)
+xsk: add USO support for skb path
 
-I'll send a V3 with what I _think_ is better, let's see how this goes.
+This adds UDP segmentation offload to the AF_XDP Tx metadata interface
+for copy mode. A new XDP_TXMD_FLAGS_USO flag uses new segment_size and
+network_offset fields. The request is turned into an SKB_GSO_UDP_L4 skb
+that is validated and passed unsegmented to the bound device's driver.
 
-Maxime
+> diff --git a/Documentation/networking/xsk-tx-metadata.rst b/Documentation/networking/xsk-tx-metadata.rst
+> index ac15e5fddc6bf..5a002ddbb1af0 100644
+> --- a/Documentation/networking/xsk-tx-metadata.rst
+> +++ b/Documentation/networking/xsk-tx-metadata.rst
+
+[ ... ]
+
+> +AF_XDP never segments the packet itself. In copy mode, a request that
+> +produces more than one datagram is rejected unless the bound device
+> +advertises UDP segmentation offload, and the packet is passed to its driver
+> +unsegmented. A request that fits in one datagram does not need the offload,
+> +so its success does not show that the device supports USO. As with
+> +``UDP_SEGMENT`` sockets, how the segmentation is carried out is up to the
+> +driver, which may build the per-datagram headers in software. Stacked
+> +devices such as VLAN, bonding, or macvlan advertise UDP segmentation
+> +regardless of the lower device and forward the packet through the lower
+> +device's qdisc, where it is segmented in software if the lower device lacks
+> +the offload.
+
+[Severity: Medium]
+Multi-datagram requests are only accepted if NETIF_F_GSO_UDP_L4 is
+still set in netif_skb_features(). gso_features_check() in
+net/core/dev.c does:
+
+	if (!(skb_shinfo(skb)->gso_type & SKB_GSO_PARTIAL))
+		features &= ~dev->gso_partial_features;
+
+xsk_skb_metadata() sets gso_type to SKB_GSO_UDP_L4 alone. On devices
+that put NETIF_F_GSO_UDP_L4 in gso_partial_features, the bit is
+therefore always cleared here. mlx5e_build_nic_netdev() and
+aq_nic_ndev_init() do this for mlx5 and atlantic.
+
+netif_needs_gso() then returns true. Every multi-datagram request on
+those devices is dropped and counted in tx_invalid_descs.
+
+Those devices still report tx-udp-segmentation as on, which is what
+the new documentation tells users to check. ethtool does not show
+which features are only offloaded as GSO partial, so an application
+has no way to find out why its packets are counted as invalid.
+
+As far as I can tell, UDP_SEGMENT sockets work on these devices
+because __skb_gso_segment() falls back to GSO partial when the device
+supports it. __dev_direct_xmit() goes through the same
+validate_xmit_skb_list() path.
+
+Is rejecting these devices intended? If so, could the documentation
+and the commit message say that tx-udp-segmentation is not sufficient
+when the device implements USO only as GSO partial?
+
+[Severity: Medium]
+Is this accurate for bonding?
+
+bond_fix_features() starts from netdev_base_features(), which clears
+NETIF_F_ONE_FOR_ALL. That mask includes NETIF_F_GSO_SOFTWARE, so
+NETIF_F_GSO_UDP_L4 is cleared as well:
+
+drivers/net/bonding/bond_main.c:bond_fix_features() {
+    ...
+	features = netdev_base_features(features);
+
+	bond_for_each_slave(bond, slave, iter) {
+		features = netdev_increment_features(features,
+						     slave->dev->features,
+						     mask);
+	}
+	features = netdev_add_tso_features(features, mask);
+    ...
+}
+
+The bit only comes back if a slave has it in dev->features.
+netdev_add_tso_features() only restores NETIF_F_ALL_TSO.
+
+A bond over slaves without hardware USO would then not advertise
+GSO_UDP_L4. In that case this check in xsk_skb_uso() rejects every
+multi-datagram request:
+
+	if (netif_needs_gso(skb, netif_skb_features(skb)))
+		return -EOPNOTSUPP;
+
+The request is then dropped and only counted in tx_invalid_descs, rather
+than being segmented in software by the lower device as described here.
+
+The VLAN case looks fine, since vlan_dev_fix_features() keeps
+NETIF_F_GSO_SOFTWARE. Could bonding be dropped from this sentence, or the
+text say that a bond only advertises USO when one of its slaves does?
+
+[ ... ]
+
+> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+> index 48a835e535188..31658ab9d0240 100644
+> --- a/net/xdp/xsk.c
+> +++ b/net/xdp/xsk.c
+
+[ ... ]
+
+> @@ -1265,6 +1348,28 @@ static int __xsk_generic_xmit(struct sock *sk)
+>  			continue;
+>  		}
+>  
+> +		if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4) {
+> +			err = xsk_skb_uso(skb);
+> +			/* Descriptors already released to user space may be
+> +			 * reused, so the packet can only be put back if none
+> +			 * of them has been released. Otherwise it is dropped.
+> +			 */
+> +			if (err == -ENOMEM &&
+> +			    xskq_cons_nb_unreleased(xs->tx) >=
+> +			    xsk_get_num_desc(skb)) {
+> +				/* Tell user-space to retry the send */
+> +				xskq_cons_cancel_n(xs->tx, xsk_get_num_desc(skb));
+> +				xsk_consume_skb(skb);
+> +				err = -EAGAIN;
+> +				goto out;
+> +			}
+> +			if (err) {
+> +				xsk_drop_skb(skb);
+> +				err = 0;
+> +				continue;
+> +			}
+> +		}
+> +
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. This
+patch adds the xskq_cons_nb_unreleased() guard for the new -ENOMEM rewind.
+Shouldn't the same guard also cover the NETDEV_TX_BUSY rewind a few lines
+further down in __xsk_generic_xmit()?
+
+		err = __dev_direct_xmit(skb, xs->queue_id);
+		if  (err == NETDEV_TX_BUSY) {
+			/* Tell user-space to retry the send */
+			xskq_cons_cancel_n(xs->tx, xsk_get_num_desc(skb));
+			xsk_consume_skb(skb);
+			err = -EAGAIN;
+			goto out;
+		}
+
+For a multi-buffer packet D1..Dn, ring->consumer can already have moved
+past D1..Dk before the packet is complete. One way is that
+xskq_cons_peek_desc() refreshes the ring:
+
+	if (q->cached_prod == q->cached_cons)
+		xskq_cons_get_entries(q);
+
+and xskq_cons_get_entries()->__xskq_cons_release() publishes cached_cons
+to ring->consumer.
+
+The other way is that an earlier sendmsg() leaves with xs->skb pending.
+That happens when max_tx_budget runs out or the completion queue is full
+mid-packet, and the out: label then calls __xsk_tx_release().
+
+If the driver queue is stopped at that point, can the TX_BUSY branch move
+cached_cons below ring->consumer? At out:, cached_cons no longer matches
+the value saved on entry, so __xsk_tx_release() would store the smaller
+value into ring->consumer, and the consumer index would go backwards.
+
+The kernel would then re-read Tx slots that user space has already
+refilled. Could it send frames built from a mix of old and new
+descriptors, and never complete the original D1..Dk buffers?
+
+The new SKB_GSO_UDP_L4 skbs reach this branch right after xsk_skb_uso()
+succeeds. They are likely to be large multi-buffer requests. The branch
+is unchanged at the end of the series.
+
+[ ... ]
+
+> diff --git a/net/xdp/xsk_tx_uso.c b/net/xdp/xsk_tx_uso.c
+> --- /dev/null
+> +++ b/net/xdp/xsk_tx_uso.c
+> @@ -0,0 +1,79 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +#include <net/ip.h>
+> +#include <net/ipv6.h>
+> +#include <net/udp.h>
+> +#include <net/xsk_tx_uso.h>
+> +
+> +/**
+> + * xsk_tx_uso_validate - validate a kernel-owned plain UDP header
+> + * @header: kernel-owned buffer containing at least uso->header_len bytes
+> + * @uso: packet length and metadata offsets; receives protocol and segment count
+> + * @mtu: maximum output IP packet length
+> + *
+> + * The link-layer header is not parsed. The IP header starts at network_offset
+> + * and its version selects IPv4 or IPv6. The caller must provide a nonzero
+> + * segment_size other than GSO_BY_FRAGS and header_len equal to transport_offset
+> + * plus the UDP header size.
+> + *
+> + * Return: zero on success or a negative error code.
+> + */
+> +int xsk_tx_uso_validate(const void *header, struct xsk_tx_uso_info *uso,
+> +			u32 mtu)
+> +{
+> +	const struct xsk_tx_metadata *meta = &uso->metadata;
+> +	u32 nhoff = meta->request.network_offset;
+> +	u32 thoff = meta->request.csum_start;
+> +	u32 udp_len, payload_len, network_len;
+> +	const struct udphdr *uh;
+> +	__be16 protocol;
+> +
+> +	if (nhoff < ETH_HLEN || thoff <= nhoff || uso->header_len < thoff ||
+> +	    uso->len < uso->header_len)
+> +		return -EINVAL;
+> +
+> +	/* The UDP lengths only depend on the offsets, so check them first. */
+> +	udp_len = uso->len - thoff;
+> +	uh = header + thoff;
+> +	if (udp_len > U16_MAX || ntohs(uh->len) != udp_len)
+> +		return -EINVAL;
+> +
+> +	network_len = uso->len - nhoff;
+> +	switch (((const struct iphdr *)(header + nhoff))->version) {
+> +	case 4: {
+> +		const struct iphdr *iph = header + nhoff;
+> +
+> +		if (thoff - nhoff < sizeof(*iph) ||
+> +		    iph->ihl < 5 || iph->ihl * 4 != thoff - nhoff ||
+> +		    ip_is_fragment(iph) ||
+> +		    ntohs(iph->tot_len) != network_len)
+> +			return -EINVAL;
+> +		protocol = htons(ETH_P_IP);
+> +		uso->l4_protocol = iph->protocol;
+> +		break;
+> +	}
+> +	case 6: {
+> +		const struct ipv6hdr *ip6h = header + nhoff;
+> +
+> +		if (thoff - nhoff != sizeof(*ip6h) ||
+> +		    ntohs(ip6h->payload_len) != network_len - sizeof(*ip6h))
+> +			return -EINVAL;
+> +		protocol = htons(ETH_P_IPV6);
+> +		uso->l4_protocol = ip6h->nexthdr;
+> +		break;
+> +	}
+> +	default:
+> +		return -EPROTONOSUPPORT;
+> +	}
+> +	uso->protocol = protocol;
+> +	if (uso->l4_protocol != IPPROTO_UDP)
+> +		return -EINVAL;
+> +	payload_len = udp_len - sizeof(*uh);
+> +	if (payload_len > meta->request.segment_size * UDP_MAX_SEGMENTS ||
+> +	    uso->header_len - nhoff +
+> +	    min_t(u32, payload_len, meta->request.segment_size) > mtu)
+> +		return -EINVAL;
+> +
+> +	uso->gso_segs = max_t(u32, 1, DIV_ROUND_UP(payload_len,
+> +						   meta->request.segment_size));
+> +	return 0;
+> +}
+
+[Severity: Medium]
+xsk_skb_metadata() takes network_offset and csum_start straight from
+the Tx metadata. It only checks their order and that the UDP header
+fits in desc->len. Nothing requires either offset to be even.
+
+The header passed in here is skb->data, which is aligned. With
+network_offset = 15 and csum_start = 35, for example, ntohs(uh->len)
+is a 16-bit load from an odd address. The same goes for iph->frag_off
+in ip_is_fragment(), iph->tot_len and ip6h->payload_len further down.
+
+Architectures without hardware unaligned access behave in one of two
+ways:
+
+- Some trap and emulate the load with a warning.
+- Some do not fix up unaligned kernel loads at all: OpenRISC, Hexagon,
+  ARC without CONFIG_ARC_USE_UNALIGNED_MEM_ACCESS, and Nios II without
+  CONFIG_NIOS2_ALIGNMENT_TRAP. There the load oopses or loops in the
+  fault handler.
+
+CONFIG_UBSAN_ALIGNMENT warns as well. CAP_NET_RAW in a user namespace
+is enough to create a veth, bind a copy-mode socket with 16 bytes of
+Tx metadata and send such a descriptor.
+
+xsk_skb_uso() calls xsk_tx_uso_validate() before __vlan_get_protocol()
+compares depth with network_offset. The Ethernet and VLAN headers
+always end at an even offset, so an odd network_offset would fail that
+check anyway. But that only happens after the loads here have been
+done.
+
+Could xsk_skb_metadata() reject odd network_offset and csum_start
+values? Or should xsk_tx_uso_validate() use get_unaligned_be16() for
+these fields? The zero-copy patch later in the series reuses this
+function without the VLAN check. xsk_tx_uso_parse() and
+xsk_tx_uso_prepare_headers() access the same headers, so the answer
+probably needs to cover those too.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208120959.1194255-1-magnus.karlsson%40intel.com
