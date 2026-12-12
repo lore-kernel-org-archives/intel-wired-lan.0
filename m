@@ -1,129 +1,135 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B4C606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Sat, 12 Dec 2026 02:40:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C21B606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Sat, 12 Dec 2026 02:40:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=gzp9AsNk;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PEymAsT5
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=DNhJ7xUH;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g9pFF3Qw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8105A606EF;
-	Sat, 12 Dec 2026 02:40:50 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2F38C80F70;
+	Sat, 12 Dec 2026 02:40:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PCvaqrhLfdo6; Sat, 12 Dec 2026 02:40:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B470160709
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797043249;
-	b=EtTQxTai9pgFtfTgt5LuH3s4E5zakYjFEuhP7zI/xtJh89ybZpEmK0MdPjkRKtX3s7Q4
-	 l1ZUjHlNlMk4NyhoCZpb4qBMO6fo5aXY1Seig5u/bcoUEUlSaUDvrXGJDqJQrWsfsmmqi
-	 Wfw/0YAB+jgSOP+RtHhpz3x/wFUzgfDBvO5peQf+ZpF3V6mT0+wuSlEo46AJ6tWlD5yuy
-	 WVIWZlG+9ImPZV2CwrEyoULTYPJJPL0bE+pDmLo11cXK0sINchXzj4SXXyAeEnYaBU6NW
-	 zYb2i13Zg8DgFoNnvxiMkqHfoIkub8I0hKdN8oVOy5419Q6b4ia+5I9MJroKpV47F/w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id FL0czucwRi40; Sat, 12 Dec 2026 02:40:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 96C2A812C9
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797043251;
+	b=V02+cGl3jo0UQtMeiJk7Z9FJ3mGsPgDTDsurXTwSp1mqQtpjBMnzUrr+68f+THTvD+mE
+	 VjqY+QDaEwAmflUHnraHdP7NP4oK9pBixSmJH+qyDdEcRVlzi4zS5RmkpLw1kGdzmfiNk
+	 oijAag8LlkfIobcBYhrQHNk2dBMUUUdkUYELEGWVqr1K44tT5RkIPBDjfYSb5ZSyWhauk
+	 drPrOBn1xYjnnwAClQu6GilPhO3K7hW1G0lPJm9Z2lCBU0pvyDf5hSjTfdmnXn65QfpG3
+	 CLyhSaogAxDFT0C84dREEO5laFcE4njEZiqGtqL2gBQlwHD8VdhJsAa7VbgXB2ZuCLw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797043249;
+	c=relaxed/relaxed; t=1797043251;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=buKD3H4qQeBJdPk+OwaO3mjLW8Awg1toeYpnfLmIML0=;
-	b=R3brPPiaT1Mu/8jtT7LEiSAKcDzd92Szr8F+yuhIuRnsac13FHw2MJ/aB7bGuQxmsCXo
-	 qyowZrho4x6eA0950fZaWTDjrzC3q9ocHf1NCO8XtMjPZu1nVe/EkXNUu/TUA63QRvOUn
-	 H3yzuHuXW89gK6kubQrp8bCKEpRsiHTpItBycQN6oCwdRUGjSE9o28lnUdNpjUOUbeih5
-	 c2LvpSAww6TvSafoZ/cx+mgVU3wHYvvggACJpKSFeqyfG5/RIwXGnR2rTtITRoT9gLHci
-	 UCL9wpuzElhuF2bdON7t0oLebfoh/GA4vb8iK8ffx1Ajn75/POaEWk2QnvxrSXFYPZw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=iwGGXlO3yb06Ojj+Ow1RuI2NeC5HKkoOyfPyO+OrE1U=;
+	b=FfiKkDLpDgkbP7OYIiCtWdvJ/mGej+hVU/xub3g+LknYuKbD4Btq/wNipNqqVHmGTAbO
+	 kSuU7yX94icTVyTGEKPAr4M6Uo8k8EzXJZH0YPDrJsumHaakDnkQTbHKd8JSNUybfnqIE
+	 o56W7/yIjTvQ2Vu2AYrtZbTzS62aAognLPZzG5fSy3wtl/rugYrygtoIYlcWC0zyBaYP6
+	 JJVRDxAtMLrmCnV3ieMk8+uliEESyRd2qiGBCYtNeMvuSEvSurfx2/nwuWtKY0b7ynYTD
+	 DydyxGuV4ZbuSA+/RtE7iRbotAIMwj3HmZvgZmruttLJIkC7hoLFXuXr4I9zVkDp/4A==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g9pFF3Qw;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797043249;
-	bh=buKD3H4qQeBJdPk+OwaO3mjLW8Awg1toeYpnfLmIML0=;
-	h=Date:Subject:From:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=gzp9AsNk5bEAbjV3pQVWqONAPdQafc0aD4Nu/ch9XK4rXhbYLDm+Mdw5N2Huikxn9
-	 fSNqTrQKWd/ssW8KnyQc6S6mxlXj+MT0i013EvZswQWD9R2QH/KkwQrUvICUerThxw
-	 NjnowbHnkvTJNSkI/mf8sYXem/OUOREozNO2nzSf35jX53MD6LRsOCiefudSOqUhrj
-	 j0uYn1xq6C7W2Q+o7P5SE5Lu6BOjVFfYrSfF7PUxvTm5tOCrMRWIlRZKlQIHw2cYZV
-	 /jyY/C1yzvjiycPBrQv7NK0BxgX10pdc1Qugo80lIGutc+wDiaiLoEoGeVNXyXbwHb
-	 fvQp1ePaHH0Pg==
+	s=default; t=1797043251;
+	bh=iwGGXlO3yb06Ojj+Ow1RuI2NeC5HKkoOyfPyO+OrE1U=;
+	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=DNhJ7xUHGLOr4u+hqyKFugg5dYCoiagIy85e9MlDU/JAq3pTkhFM617wkg+62Dhez
+	 nDM96f1gaG2fhPcOh/sQg2Ao2Y7MvhNAerNzVFth5S9/1g2NlxX0ttM/RyaEnOf0f8
+	 2ULHEJ52jruznIHTVwi4mGPFML+sVtouBm6nDks+AkhGuY4XoR1aHtX43DptGD2H0p
+	 UIvXUz+fvFe6m95kub3qA3XG0+LMcyXikFGp/xEa2whqoyrhLe6299NfVg//hbTLmq
+	 42ylE3SvSQ91lJgwriuDfhICbl4X+7rPW1/vMoMnDo5B8RW2JjqT8e3/bQN8SMjOOC
+	 i+7Anmo/SsGFg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B470160709;
-	Sat, 12 Dec 2026 02:40:49 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id F35D6F3
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 02:40:47 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 96C2A812C9;
+	Sat, 12 Dec 2026 02:40:51 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id E34B636A
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 02:40:49 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id D8FF9400A0
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 02:40:47 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id D4787812C9
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 02:40:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id M9PcgvfeLIYg for <intel-wired-lan@lists.osuosl.org>;
- Sat, 12 Dec 2026 02:40:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 189AC4007C
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1045"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LjY-CVrWh2pP for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 12 Dec 2026 02:40:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 404F280F70
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1048"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1045; helo=mail-pj1-x1045.google.com;
- envelope-from=3lbqcawykd2gqatoeamuumrk.iusotzkr-coxkj-rgtroyzy.uyauyr.uxm@flex--kuniyu.bounces.google.com;
+ client-ip=2607:f8b0:4864:20::1048; helo=mail-pj1-x1048.google.com;
+ envelope-from=3l7qcawykd2oscvqgcowwotm.kwuqvbmt-eqzml-tivtqaba.wacwat.wzo@flex--kuniyu.bounces.google.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256
- header.s=20260707 header.b=PEymAsT5
-Received: from mail-pj1-x1045.google.com (mail-pj1-x1045.google.com
- [IPv6:2607:f8b0:4864:20::1045])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 189AC4007C
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 02:40:46 +0000 (UTC)
-Received: by mail-pj1-x1045.google.com with SMTP id
- 98e67ed59e1d1-3b456fee3b2so1386679a91.1
- for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 18:40:46 -0800 (PST)
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
+ header.a=rsa-sha256 header.s=20260707 header.b=g9pFF3Qw
+Received: from mail-pj1-x1048.google.com (mail-pj1-x1048.google.com
+ [IPv6:2607:f8b0:4864:20::1048])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 404F280F70
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 02:40:48 +0000 (UTC)
+Received: by mail-pj1-x1048.google.com with SMTP id
+ 98e67ed59e1d1-3b539019e1aso1449883a91.0
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 11 Dec 2026 18:40:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797043246; x=1797648046; darn=lists.osuosl.org;
- h=content-type:cc:to:from:subject:message-id:mime-version:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=buKD3H4qQeBJdPk+OwaO3mjLW8Awg1toeYpnfLmIML0=;
- b=PEymAsT59MNUY2kyvidvtDztqsrE8LZdNtuN1QgQ8sK4xna+dljnjSpqlOatfLeV4Y
- /ETZrtsvBORD11+lbu7H63M2l0Mvy9hKl1WQjP34BvpPI6iN3pmkxCUM/5ZF8uq9L2WA
- g88If9u8On2Yr1a6qGgkrJHg0rEZ+0rYMMIF7US3oPTMrIjXSgq5w/wTIPfXXD0EKfYw
- 7AV8SvEoPlLTBhgfyWN92FfDi5zXnw2m6FKDQ77K0y5EahCf9EaowRaWFmbbRKTBdSgq
- +D36bfEAXwDXeNCYffbYEGJ4lcabqbjHonVXOIZQ86BKTXycYCBX188dmT+2Kfs/204L
- bUMQ==
+ d=google.com; s=20260707; t=1797043247; x=1797648047; darn=lists.osuosl.org;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=iwGGXlO3yb06Ojj+Ow1RuI2NeC5HKkoOyfPyO+OrE1U=;
+ b=g9pFF3QwSn9KlQnSvMP1PMCOyjIZNzlQ2ZV1jzKhafhoxofYrDXaSka4wppWgCSXt4
+ zo2ezFjqYG8AiRJ4H4lBElVMuRUIvY8YPehKDWj+jNkuVtTaspPKStmLcUS+ZNhqJrQS
+ FK+C7LeVVxaFJiYGKgd9ntaJqL4TJl1bzpJ+rQ/Q+LwO02cN1s4mhskQTliRN0emuFoQ
+ YbvD6vCbziQzsO6edvmjNvPid/t6fBiQ32Q7mB5KpcYO4deAYRRHB6bvfTke8eOrFwkW
+ Fl/2EbOfOzq5YnuCcbXnBjDEazU0D+hQA4qtj1XMCW2/mSdQErcmfappYjgw4eBeDFvw
+ 5HTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797043246; x=1797648046;
- h=content-type:cc:to:from:subject:message-id:mime-version:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=buKD3H4qQeBJdPk+OwaO3mjLW8Awg1toeYpnfLmIML0=;
- b=m5H7FMzJ4qaxj7U+0gO3FdKo3SGsQPzhjF59vicCtYpN9bUBYiHuBUm1OdiA7js/gj
- IOQKEI4mSbipZCEUhZpc34HYdWSc9vFt2fYdTjJv8rMCiA4K3PfClt2SKGr9DYZOiXg8
- znrYjnPrEqJ/xJ95ERVBzOapjl0s8L4qvaLPEmkDL5XwZRoSa+MmywYLG8tOebmj1oRX
- Z54jcHfnsDX42yay35nfE+78QmZklkAT3onK3XjYmopRNg2gZwIZN+DIEmH7lc8ru/nT
- +l5wqtCrWma2eao7JaAOJ1J6ljLj/NftGsYt2eo9CiIFEuhfJHbZ/kmjZN8E8RmeylzU
- r7pQ==
+ d=1e100.net; s=20260707; t=1797043247; x=1797648047;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=iwGGXlO3yb06Ojj+Ow1RuI2NeC5HKkoOyfPyO+OrE1U=;
+ b=gQa4WtvyUIRA8AyfzMXJ7qmvWFjjU8jdKon0/1EdyPHtZduELGP1eZXWiU08UyecSN
+ pDN+j74TiX8wWttLFxVHCLUQVxN+zNEedshtAYmd+YKGQSWGybCCJhbn4aboM5Op2L41
+ ox16gUz9ZMVA91CJMpTaWwuZ94VabH7Jb+5UQXfMgWcumOw4iGlocn0KocDWpN8mzwP0
+ VZhBK2ecQKVfFsQi0l9Myms6898XFepNuic6TH96X30jSo6Kpmo0hkP5wzjBQgiTLUnj
+ GrcEhhxeY6oycbZdmUpeCVnueu6LRseBg6lWEFqRyRsMuZRKjJOIjkPidZnhpGH9Znk5
+ LNOg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGlCZopkt2e+JhjawQaNz9feiqu/hBo6+Q0KSr0+v5tgt0AKlnPhdToVZW6w1RHYakktEqa7SAWLUjQ86lIbsI=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uHyWJmuVzSKrU2GkQtPzjdPRfzmOjeQaz3uOyNsrtrKvxHUYaMQ
- a6BA2Ntr0y34n2g0x4+qLPtEH7eUoq9ljf1+E/zzKArP6cQw9yvgGhwGBdAk70QG3exYeuiiPN0
- OeS97xw==
-X-Received: from plbmt8.prod.google.com ([2002:a17:903:b08:b0:2ef:deb6:1cc5])
+ AL+hErH56khXkef7wp4EQTSwzivqk/5z24JI5CwvnO/Zi/OtNrHfyt+oVm+sKx8F11nYdEXINr3hOX0X9+dY+MB3nwU=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uHUN6J/F9DT8dwONMpRUAC2EKaskPcwSdrzloPl7N8CBTRAW3RY
+ 2Q6Vv2Is59xaAhpxgy4miy99OFW9NzP13oIIriywLA7/Z270mXLX4v5y7uy4p381Au/uQAnnfMw
+ d/bsOJw==
+X-Received: from pjje6.prod.google.com ([2002:a17:90a:6306:b0:3b4:119b:5835])
  (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1e41:b0:3ac:aa8d:19eb
- with SMTP id 98e67ed59e1d1-3b8e03f7839mr371703a91.3.1797043245853; Fri, 11
- Dec 2026 18:40:45 -0800 (PST)
-Date: Sat, 12 Dec 2026 11:40:29 +0900
+ 2002:a17:90b:4b8d:b0:3b5:29e:11a1
+ with SMTP id 98e67ed59e1d1-3b8ba803ab0mr4145440a91.53.1797043247258; Fri, 11
+ Dec 2026 18:40:47 -0800 (PST)
+Date: Sat, 12 Dec 2026 11:40:31 +0900
+In-Reply-To: <20261212024044.658783-1-kuniyu@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+References: <20261212024044.658783-1-kuniyu@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212024044.658783-1-kuniyu@google.com>
-Subject: [PATCH v3 iwl-net 0/2] idpf: Fix Rx header split overflow edge cases.
+Message-ID: <20261212024044.658783-3-kuniyu@google.com>
+Subject: [PATCH v3 iwl-net 2/2] idpf: Linearise headers and fix segments
+ calculation in idpf_rx_rsc().
 From: Kuniyuki Iwashima <kuniyu@google.com>
 To: Alexander Lobakin <aleksander.lobakin@intel.com>,
  Tony Nguyen <anthony.l.nguyen@intel.com>, 
@@ -146,43 +152,103 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-21.8 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-26.8 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes two bugs on the splitq Rx header split overflow
-(!hdr_len) path in idpf.
+idpf_rx_rsc() accesses ip_hdr(), ipv6_hdr(), and tcp_hdr() directly
+without ensuring the L3 and L4 headers are pulled into the linear data
+area, which can fail when idpf_rx_hsplit_wa() only copies ETH_HLEN.
 
-Patch 1 skips the header buffer overflow path when pkt_len is 0
-so an empty descriptor is not recycled twice.
+It also computes rsc_segments from skb->data_len instead of the TCP
+payload length, omitting bytes in the linear head and miscounting when
+TCP options are present.
 
-Patch 2 pulls the IP and TCP headers (including TCP options) in
-idpf_rx_rsc() before accessing ip_hdr(), ipv6_hdr(), and tcp_hdr(),
-and computes rsc_segments from the TCP payload length rather than
-skb->data_len.
+Let's pull the IP and TCP headers (including TCP options) in
+idpf_rx_rsc() and compute rsc_segments from the TCP payload length.
 
+Fixes: 3a8845af66ed ("idpf: add RX splitq napi poll support")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+---
+ drivers/net/ethernet/intel/idpf/idpf_txrx.c | 37 ++++++++++++---------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
-Changes:
-  v3:
-    * Patch 1: Check pkt_len after !xdp->data
-
-  v2: https://lore.kernel.org/intel-wired-lan/20261207025251.1774574-1-kuniyu@google.com/
-    * Patch 1: Avoid incrementing hsplit_buf_ovf when pkt_len is 0
-
-  v1: https://lore.kernel.org/intel-wired-lan/20261205124319.2264197-1-kuniyu@google.com/
-
-
-Kuniyuki Iwashima (2):
-  idpf: Avoid double recycle on empty packet in idpf_rx_hsplit_wa().
-  idpf: Linearise headers and fix segments calculation in idpf_rx_rsc().
-
- drivers/net/ethernet/intel/idpf/idpf_txrx.c | 39 ++++++++++++---------
- 1 file changed, 23 insertions(+), 16 deletions(-)
-
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index 4f4c7b488b6e..5e138926118d 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -3393,10 +3393,10 @@ static int idpf_rx_rsc(struct idpf_rx_queue *rxq, struct sk_buff *skb,
+ 		       const struct virtchnl2_rx_flex_desc_adv_nic_3 *rx_desc,
+ 		       struct libeth_rx_pt decoded)
+ {
++	u16 l3_start = 0, l4_start;
+ 	u16 rsc_segments, rsc_seg_len;
+-	u16 l3_start = 0;
+ 	bool ipv4, ipv6;
+-	int len;
++	u32 thlen, len;
+ 
+ 	if (unlikely(libeth_rx_pt_get_ip_ver(decoded) ==
+ 		     LIBETH_RX_PT_OUTER_L2))
+@@ -3412,34 +3412,41 @@ static int idpf_rx_rsc(struct idpf_rx_queue *rxq, struct sk_buff *skb,
+ 	if (unlikely(!(ipv4 ^ ipv6)))
+ 		return -EINVAL;
+ 
+-	rsc_segments = DIV_ROUND_UP(skb->data_len, rsc_seg_len);
+-
+-	NAPI_GRO_CB(skb)->count = rsc_segments;
+-	skb_shinfo(skb)->gso_size = rsc_seg_len;
+-
+ 	if (unlikely(eth_type_vlan(skb->protocol)))
+ 		l3_start = VLAN_HLEN;
+ 
++	l4_start = l3_start + (ipv4 ? sizeof(struct iphdr) :
++				      sizeof(struct ipv6hdr));
++	if (unlikely(!pskb_may_pull(skb, l4_start + sizeof(struct tcphdr))))
++		return -EINVAL;
++
+ 	skb_set_network_header(skb, l3_start);
++	skb_set_transport_header(skb, l4_start);
++
++	thlen = tcp_hdrlen(skb);
++	if (unlikely(thlen < sizeof(struct tcphdr) ||
++		     !pskb_may_pull(skb, l4_start + thlen)))
++		return -EINVAL;
++
++	len = skb->len - l4_start;
++	if (unlikely(len <= thlen))
++		return -EINVAL;
++
++	rsc_segments = DIV_ROUND_UP(len - thlen, rsc_seg_len);
++
++	NAPI_GRO_CB(skb)->count = rsc_segments;
++	skb_shinfo(skb)->gso_size = rsc_seg_len;
+ 
+ 	if (ipv4) {
+ 		struct iphdr *ipv4h = ip_hdr(skb);
+ 
+ 		skb_shinfo(skb)->gso_type = SKB_GSO_TCPV4;
+-
+-		/* Reset and set transport header offset in skb */
+-		skb_set_transport_header(skb, l3_start + sizeof(struct iphdr));
+-		len = skb->len - skb_transport_offset(skb);
+-
+-		/* Compute the TCP pseudo header checksum*/
+ 		tcp_hdr(skb)->check =
+ 			~tcp_v4_check(len, ipv4h->saddr, ipv4h->daddr, 0);
+ 	} else {
+ 		struct ipv6hdr *ipv6h = ipv6_hdr(skb);
+ 
+ 		skb_shinfo(skb)->gso_type = SKB_GSO_TCPV6;
+-		skb_set_transport_header(skb, l3_start + sizeof(struct ipv6hdr));
+-		len = skb->len - skb_transport_offset(skb);
+ 		tcp_hdr(skb)->check =
+ 			~tcp_v6_check(len, &ipv6h->saddr, &ipv6h->daddr, 0);
+ 	}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
