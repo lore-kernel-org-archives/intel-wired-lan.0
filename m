@@ -1,113 +1,151 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA85606A327
-	for <intel-wired-lan@archiver.kernel.org>; Sat, 12 Dec 2026 09:41:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B5F606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Sat, 12 Dec 2026 10:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=UlPVO2nj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvzftbiX
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=0NTDKhXj;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wbMEoCd7
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 43D3940C32;
-	Sat, 12 Dec 2026 09:41:06 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BC567811F5;
+	Sat, 12 Dec 2026 10:55:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HUQ9n9mSQtT2; Sat, 12 Dec 2026 09:41:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7A95840C38
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797068465;
-	b=bJViqIgK4G7SBeiEfrpx8BtbunCIPtaNTaLfd2j+fRkc9DkUpHITz5h89Uc0wwX5YhW2
-	 y40/dBCGmbYN8w5srNCnkeAOwf9sxbE5iK3Aya/DobeDF8iPnpBhtB1ZhTIPHM85lLSvP
-	 +iDWF1TMFaLfWOHDH3foY7BqZhV+XUslJMLtlCGJ/mTyOLJ61zsAXcsJ1Yh7wLQM8C2bh
-	 Tl8iDHuiulRvnmQwR/i5AmjFIOg6TbQ3W1SUYic+8F/gL2H3FbPR008G4u5OKgiL3tLtF
-	 lTvUhMqF+L2rkEBe77kxyTOGhFPur+RRXEns1AbzkGfCvdWHRwhudqtMrPgwI2wEkHA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nVJ4iTdaxJ7T; Sat, 12 Dec 2026 10:55:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 40C7A8120B
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797072919;
+	b=M5sGRjE+hWlpgX7El8X68yh8WHC+MfxqvnpnI7aQoG4HVxYYi1QwEVVhHTS/Oss4PCH7
+	 GF7Gpb5Fq32GV91BIsR5qdI5MvmkRtuNJ1mxHKDbuyrxsP5HsCN/2FjaBh+5uXMg8dFxV
+	 YoIn+84rZCajG2XtcPgccHFJq/tBvljmmwXK2N9uwZN+Jug46cB9W7HfTLt7JrlF9i3LM
+	 Vyh4jfJnOHB+yEZ+bQwtIdpknpn14ZLWWhJwvcIm56447wfwU+Iir5xV/uxWywFvVwNTo
+	 vTtvx9bs0Y7XOsamKl6Cw5wIj8d5/jNBKKrR83GL/vB6iDNSYXXq5vhJZpci5+aNyIQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797068465;
+	c=relaxed/relaxed; t=1797072919;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=oMY20m2T7RA+kUBWbPhFqMFu/72HJWrp1ReDDHQ6TrY=;
-	b=sutoL8DeCZgjEUHtb0pSFujzzt/PbEQ4dspmryu3qlmLDJ7xeMB9wWKNndv10ZqrSqnA
-	 DRx7B2XYatPAaKmeM20YBczTevIxWOEPxDx+CwSmLypZMFnk6TU+Fxzu0BN69U6POIIGV
-	 KcuWmFCXjzLZHwu43hQpe0u2i6FWVr+OoDnA6r019ZVpRW9QJ8eiqVaXtIeMqLBJIiAFN
-	 cuIC3M10G/F6WorS5bOozkRy5kdyu36q2uVPGxiu06ng5EAhdW69ePgXEB2emBe7x1mty
-	 0kWMdHuJWCQMSX5iVqC0o0ze84YrQbDYomLaIiVpHLXPTM8FX3vGsRnNg+v/bv2M/rA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=4xobPnVIguGxk56yvn2UmIY9ugUpkjBjOWTjdi1xeA8=;
+	b=CluT7XZzLoUQBRE0DPW3u9bkCPkTYfwzgIlis5QOvSq+BWdQSFuVlnnAs65XsvAOsiFq
+	 mL8KJSH/xC9p7TGkQpm5Axb0gL1TKUzNzjUn5lM17s2G6L6WBxqBI8Gwq4h39wdxmUAAb
+	 /VDNtIs2hoQHwOnSpMaXeW6rtki6fRCqLD4UlY2j+Ed4JHSoOpaK6Mza3c6rzEt+vtJ9M
+	 2QEECAvIp7Qu4edKj/kJo4OGNQc8vto1Bbqg0mhk9eqYUCkaIjZiA7AY8TrSJncvVDZp/
+	 m1iMN4gd8De4goZafHITGX35Lb5qFuGdZGcoG5thABLIGwlddO76H1jFjZQRct2sFjQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797068465;
-	bh=oMY20m2T7RA+kUBWbPhFqMFu/72HJWrp1ReDDHQ6TrY=;
-	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
+	s=default; t=1797072919;
+	bh=4xobPnVIguGxk56yvn2UmIY9ugUpkjBjOWTjdi1xeA8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=UlPVO2nj5SwdsEnfxQ/85+zZykpEiRevpUU4Bnc+1oDnfaz2n1BuOS53zJo3hJa/U
-	 T2raoWZwpM3dql4PQU3Ur7Q5l96x1ibx1VD+TusWZu9Ujc1LnqFslGASkfuFazLaep
-	 f9/Tvulvo8oicPS1LIdmV7Iqetm45aWvg8GOpUDBIh2L5scypul/rTAYHVCxG3/ktM
-	 Qw03nI9wYJkSPV7hx3dx1b9dNaCrx/x/XkYHuQjOqMS00fFeRDphhh6Ba4nlJwDKzx
-	 UhFI6IxK+rBvv/T9bItzgrg9n6LjuolHF+qHkTZbH3QmfHFyqXAaM7jn446x85rBIg
-	 HjIk7bgxp2mJw==
+	 From;
+	b=0NTDKhXj+b/Z5q9csH+NK9pPy/89SL6yPeUHwk655s2N6m0Z8lMIWXKMvPWmrYHXl
+	 1ckmIuw7NjpAefDDPM6yXuaMSSB7SKto+h7tIq06dUHf5EpzqMkGpvyqIiK7EQVGV8
+	 xbns68qIMGQrXY1i0A5VCBFqzBvZAezL8Tcw2HG23zjSeVrChLII8V1hwqsUKpa5NL
+	 sq7Lky0bVC4eLP/lsnzYPHOSYLkk++PPM4bT6yeppVx781Bl/5yLx4EEJvmN4Bs9ID
+	 2wY3uXIVsisb7MPae1CpqCwEJSk4hvDX0hGxOaBTKQAU672Iq46NdL5HeyU8YAXNyQ
+	 VqA79EiFpYBNg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7A95840C38;
-	Sat, 12 Dec 2026 09:41:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 40C7A8120B;
+	Sat, 12 Dec 2026 10:55:19 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 058E2372
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 09:41:04 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 3069536A
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 10:55:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id EB14F400CE
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 09:41:03 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 21B594007C
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 10:55:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CK_jpY2eaDpR for <intel-wired-lan@lists.osuosl.org>;
- Sat, 12 Dec 2026 09:41:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 1443A4007C
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
+ id wos-4QQA9n9f for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 12 Dec 2026 10:55:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7409D40070
 Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=bvzftbiX
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 1443A4007C
- for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 09:41:02 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 98A8E60E6A;
- Sat, 12 Dec 2026 09:41:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A5B51F00936;
- Sat, 12 Dec 2026 09:41:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797068461;
- bh=oMY20m2T7RA+kUBWbPhFqMFu/72HJWrp1ReDDHQ6TrY=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=bvzftbiXqG+3oXYhfNp6HjpkHLoUPVLTU3qZiOQSLDeiAFJnqcqvewXOPLrbtBpsv
- 02jpewGHYTNqgDb0rzk10s1fc/0fZcb2s4wbg9NyYiKZNQ7A371TL5CuMibIJCNJJp
- QsDURTH2GkhKrmZR7LtSlC//ffpcOtZmuQRaJ4gxmWXyBSFgFRIoJA1VOy/VbaL76t
- 3FdK6OsDIl669ub5byR/rgALkTphGU9y/jP3zsLyezjyboYE6G7ewTajIVBuaiBKD7
- /sZiGdDoEEtbeW59W1Qc3NN1Dfp/OU+WblolHdTxi5pNOUBAvHhchadSmoL/llLiXf
- CxWbITZNmyhZg==
-Message-ID: <sashiko-outbox-265287@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] e100: create the command block pool before
- register_netdev()
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261211093430.605277-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211093430.605277-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::52a"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::52a; helo=mail-pg1-x52a.google.com;
+ envelope-from=alexguo1023@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=wbMEoCd7
+Received: from mail-pg1-x52a.google.com (mail-pg1-x52a.google.com
+ [IPv6:2607:f8b0:4864:20::52a])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 7409D40070
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 10:55:16 +0000 (UTC)
+Received: by mail-pg1-x52a.google.com with SMTP id
+ 41be03b00d2f7-cd69954c755so1347742a12.3
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 12 Dec 2026 02:55:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797072915; x=1797677715; darn=lists.osuosl.org;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=4xobPnVIguGxk56yvn2UmIY9ugUpkjBjOWTjdi1xeA8=;
+ b=wbMEoCd7qXVogmqxguo07pIBfZAiBIhlvDD6JLWqOKKetm6uE/ULFJq9YZllsGfNBH
+ YiUnhRjYwtL+ZQshEOAKUQpWuAgqFd8NcFZveKpRVVlNdqbMsKRPoggszq43y1A/wYPY
+ kPcZurUi2c3lytKNa9HC0ejgX+3PPoPHTaXeTbk6l+bedsfcWqkj0rA7S9+SlS3BK1Eh
+ JKWhc9r36FUl1AVIOA7p4U5+Zvdw+kE53VMFh/haN2Zl0jsosxw6PYKBS+hQk+bvlnN8
+ 7DtDSzqWMauSW+N+83rOz1Tx4amzBRHfLDUS5Y3sC1e0HRBW6YgogGqHT0czUGpMH23Z
+ e6hA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797072915; x=1797677715;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=4xobPnVIguGxk56yvn2UmIY9ugUpkjBjOWTjdi1xeA8=;
+ b=2dyK26TGYOhcN0p5AmqlQfU3QXFebj0khtryx6dxdxbwchK+4rzq8TYKtkll0/68lk
+ TaGW74UIUnGwikNxpuLMGLPA9ZtBpJdo1L/SiuZDhYFuEosZNzIfwEIEb/150vZB13lN
+ HXflTpTomM1K2fOol6dreq4FwmESL2fJNq53UI5XRRnm8PM8mx/OzlN7JcMyNAXU+3on
+ /KznzDjj1aw6LWG0saGa2hokTDLIsF+46QEb7SXm/62Z5WHJXSL/vaI95c/V3srdcqhF
+ 8PW3EU3o7Pcm6kX7P7e/Kj68lrFazu0yfFQh3K+wZsTfCOME5gRs3J37MZKAJA/DBXv8
+ +cKA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFQgidP5vmOLVV06Ja/yBKSQWhBClNEunE0rXUWBRQwZyalc+/kt+wMQ0/owlyALUsvjD1OEv09GSsd8faa+es=@lists.osuosl.org
+X-Gm-Message-State: APuU4Z/36FakmA7P4kwbV1fXmCmwpun4q4KS9JrWEPMpoiGfP7n1vZgd
+ 0ZDnvKZRgn0uDYWVgWnhA55N2nmlwrgpRcxTWLO6g1V6M7hVG/nYTNqF
+X-Gm-Gg: AZFdTZdBxrfv8JWGfBPAWBR8XmUfflSJT+COu0L8sHYfZNysCCOJA0kNbPC+/ecBrw5
+ wcUZ4V21wDO64CVikgTLFmXSBkv5k+FPlJQD0rdamQ+ajrVHQEv+gqqVtkdtwUZGOegm+DGGjHm
+ IhIi29OSTk2GayGiVWoXkwG1zwrvBgu1AE44rpDxp0x0ZyVVU3/RVO91o4z/OV+kNZJA6tHXiPs
+ gAVx5rXyeLKWvlZCTNCWvJoEORDenU9pNkHkMxP4m3tkovbUl3UfFxxo24+g13zAXdlDTUr882R
+ 2Y9232tBXsjRoYbY4JVUjaupYrA17bA/hY7BvR9xKD+SOYJkEgvv9xEpsbX0MfW7mHJ7e8Lzkb/
+ FRr/WHW3BmWJU7D3pp1YaDDHcFuQS9uOeOTp5iC3euZml1VRGdo7bWkRSdqs/JnifGad8daR60i
+ MVJTsfP/JxC1sZR+9xzbt3Jn93EzsJleXYfS38kUqEPjZZ859EfaPFmkx8Lh1E6NfJ57zYE6Wzi
+ orIQvRb4OumryDXznx+7DMcaUcIyoilczfk65mnMBMd4Mi8G+0Saql0MpQ0H5S+dkqluk515vtT
+ kW9Yt2m29qoWcv1frgpBBDuuwsAOTHxC3NeKm1lBrRh6sj4P7Do+BjDEwOOOcg==
+X-Received: by 2002:a05:6a20:7f8e:b0:414:a197:5709 with SMTP id
+ adf61e73a8af0-4234190ad68mr515496637.45.1797072915457; 
+ Sat, 12 Dec 2026 02:55:15 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-ce195c708d7sm3136917a12.12.2026.12.12.02.55.13
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 02:55:15 -0800 (PST)
+From: Alex Guo <alexguo1023@gmail.com>
+To: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com
+Cc: netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH iwl-net v3] i40e: report 1000BASE_T_OPTICAL PHYs as
+ 1000baseT copper ports
+Date: Sat, 12 Dec 2026 10:55:10 +0000
+Message-ID: <179707291049.2574063.406508289232208682@gmail.com>
+In-Reply-To: <179706084372.2541082.1987419293392896213@gmail.com>
+References: <179706084372.2541082.1987419293392896213@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:41:00 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,77 +156,31 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] e100: pass unexpanded eth%d name to dma_pool_create() in
-  e100_probe()
---
+Hi,
 
-commit 209fa61a0ff8421033ff285e109567cff9e4b241
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Some missing information for reviewers:
 
-e100: create the command block pool before register_netdev()
+- How it was found: by an LLM-based static analysis tool that starts
+  from existing bug fixes and looks for other code with a similar bug
+  pattern. The report was then confirmed by reading the code:
+  i40e_get_settings_link_up() reports I40E_PHY_TYPE_1000BASE_T_OPTICAL
+  as 1000baseT_Full, but i40e_phy_type_to_ethtool() lists it under
+  1000baseX_Full, so the intersection drops the 1G mode, and
+  i40e_get_media_type() returns I40E_MEDIA_TYPE_UNKNOWN for it.
 
-This commit moves dma_pool_create() for nic->cbs_pool ahead of
-register_netdev() in e100_probe() so e100_open() cannot dereference a
-NULL pool if the interface is brought up before probe finishes.
+- Whether it was triggered: no, it has not been reproduced at runtime.
+  The report is based on code inspection only. Hitting it needs
+  firmware that reports the 1000BASE_T_OPTICAL PHY type.
 
-> diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/int=
-el/e100.c
-> index 29960762e64a8..27232358e65ea 100644
-> --- a/drivers/net/ethernet/intel/e100.c
-> +++ b/drivers/net/ethernet/intel/e100.c
-> @@ -2945,10 +2945,6 @@ static int e100_probe(struct pci_dev *pdev, const =
-struct pci_device_id *ent)
->  	pci_pme_active(pdev, false);
-> =20
->  	strcpy(netdev->name, "eth%d");
-> -	if ((err =3D register_netdev(netdev))) {
-> -		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborti=
-ng\n");
-> -		goto err_out_free;
-> -	}
->  	nic->cbs_pool =3D dma_pool_create(netdev->name,
->  			   &nic->pdev->dev,
->  			   nic->params.cbs.max * sizeof(struct cb),
-> @@ -2957,6 +2953,11 @@ static int e100_probe(struct pci_dev *pdev, const =
-struct pci_device_id *ent)
->  	if (!nic->cbs_pool) {
->  		netif_err(nic, probe, nic->netdev, "Cannot create DMA pool, aborting\n=
-");
->  		err =3D -ENOMEM;
-> +		goto err_out_free;
-> +	}
-> +	err =3D register_netdev(netdev);
-> +	if (err) {
-> +		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborti=
-ng\n");
->  		goto err_out_pool;
->  	}
+- Testing: compile-tested only (x86_64, W=1). It was not tested on
+  real hardware.
 
-[Severity: Low]
-Does this pass the unexpanded "eth%d" template to dma_pool_create()?
-
-Before this change, register_netdev() expanded netdev->name before
-dma_pool_create() ran.  Now dma_pool_create_node() copies netdev->name
-verbatim with strscpy(), so every probed device gets a pool named
-literally "eth%d" in /sys/devices/.../pools.
-
-If dma_pool_create() fails, netif_err() also calls netdev_name(), which
-sees '%' in netdev->name and logs "(unnamed net_device)" instead of the
-PCI name set earlier in e100_probe().
-
-Moving strcpy(netdev->name, "eth%d") down right before register_netdev()
-would keep pci_name(pdev) for both the DMA pool name and the failure log.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211093430.6052=
-77-1-yuanfuxie@stu.pku.edu.cn?part=3D1
+Thanks,
+Alex
