@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCF7606A32E
-	for <intel-wired-lan@archiver.kernel.org>; Sun, 13 Dec 2026 15:18:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215AA606A32E
+	for <intel-wired-lan@archiver.kernel.org>; Sun, 13 Dec 2026 15:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ES2bvbc/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hV+5Kyox
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Bh668B1C;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxlYJgC4
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8F24C80D2D;
-	Sun, 13 Dec 2026 15:18:08 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 04CC5605DA;
+	Sun, 13 Dec 2026 15:18:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jVXRZ0P0yG6E; Sun, 13 Dec 2026 15:18:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A1A1880D35
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797175087;
-	b=k9pBRqxWjYzHpLLFBLSHVCLf5GhldYP0cy1HBdjBWc3CEfOnpSKHy5PA19AQM9PWA0Cq
-	 S7vYypYomi0++L4FgdgwGiRRhtAoIMIbYq8/+K7BLgB//wC4Wy+Xv5Z3HnbNszgvbXUxF
-	 14GcmfsMkVUT01r9LPC2AAqk0DiyxMxmSB0GMG7P43UhC6UhcQSzhuBYfRi1vMlGkZrtm
-	 k2W/ABoBJMGi6R091cnyMzpM5Ns/cTqiFgdIYrzwJcRfjPWEUxZaiwcbRBNJ5jv8dx4o2
-	 Sf56jzE/OWFU+3CunqnEVta0jSm4yv0UFcoah/ndOVG/0IR0bC85qVmm/QwKKqORDIQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id DqIwu4owE-Wj; Sun, 13 Dec 2026 15:18:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E3A386064B
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797175089;
+	b=S+FNI4WcK4P6nnhX0CunepiVjiDA/2i2DmJjO3eTAmM/eGR2NX1FSCzyrV2SZliqIhpx
+	 2bRNt+s+oTAFOYP5ASC/Czgw9Doo6XK3cRuwlAh7iXuDiBmsPW4cSlndgeenshv6Wx4Yr
+	 Z+DHqI+KvaWpzALiDGqM4OOhy0qlcM2MbyliNqKEs7HyrntJuYquYh/iZa94sCgvZ1qAf
+	 4H7N/cepLohlJP2LAT9nQUtgbH8SLSka7jjIuvc0cQBa0pCGQ7f48OAF7pStb49KbPmFK
+	 daFVqo+BQ1VzcAK4rjBsf4dV+T7rnEzIwObxcS005vqX8HBhoere5thhw0nXWtmf/Lw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797175087;
+	c=relaxed/relaxed; t=1797175089;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,73 +32,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=nFHEHf6ZoO7yI68w2Mc5mokUZ482lugJbryWBS3W3xw=;
-	b=ILUB8FkW3XzBgkGMmSb48Fq4Q9nflHpDJF+uTLkwmI6B7x2ltJMy869vVVvmxPx7Onpe
-	 clUIzkGhLrjEhYPdCiHklQQzUk4zEv8jxRT0b2RVvoyNs3wfVkojeL+eHD2vHxSmTdXwS
-	 FKoGWPUsmkSesfJRbP+U48ld9KogmMk82KLkdjRX69McaixsXQ1gBOuHTC6tK4T0Gl2U1
-	 DFuUQQ6yMWoFJrDcK/Nr3pG+tnbG8zuBx1nzPgeUfVRfk04Vv9H8z35LVqkZTYzULeVDZ
-	 lTmupuPdQ+GOmvpRq4pjb6+mZfeXDXjHg33YF4MGQfR2gPIZBrZ1NLlnXJ5Xx6EVmKQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=C/ZzHLKTghBazyiNkHXUcpSKq5xx1OFTk7AnyZcihVw=;
+	b=n7ndu9kD7FQmWocVSwKemYIbrycp9mwbe2kZg6gk5i7Phg4MWuk2LyDy69RqMKMJnD2I
+	 FlkPq4jWfSxOEqbDFpgzBf0Cs0lctn41Fs6mLuiUb56MQrBb9H0q39J7tnavx8hu4BLic
+	 Kq2plVzBDOUr3FXA6Zci7o9FwkXZCVQtA2fuPhVrF8WPgszPP9z8NT8SSrdL8wJyOBTgl
+	 baDEt1iCjBexK33Y+9dcz0N4LuaMZsAAsjr3TgLGk1ODRIU2lzKdaN+DCyRU/H+MvfvIv
+	 u7xV/NsGizKaYqsfdUx655gJc/XdDszz3ZaMomLMyELSJ147KZ5DM+96amvc4SQTxPw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797175087;
-	bh=nFHEHf6ZoO7yI68w2Mc5mokUZ482lugJbryWBS3W3xw=;
+	s=default; t=1797175088;
+	bh=C/ZzHLKTghBazyiNkHXUcpSKq5xx1OFTk7AnyZcihVw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ES2bvbc/Row9xq2v5fLW9R7uKDpJL5YsQl4BgDr5c1EFWn9Y28On5SbFg8PGlC1u7
-	 hz2g+ekGMAbituDzYTzeb46IKgNiKY5j8qq5WOZw/ErK0JDk39T0Li2te/wNg6nhbT
-	 yoAEgLtoxOqVhfhqc5UGmoDnsCjlhKEsguEY7cydIBfEeLIACr1UnpQbTqwpdRIGaG
-	 ZTW5XutngG5zg3wRUTrb4SWppbrCUmMvH6yl9nmzNwTU/yqMYgGcv58MEYCr+jicmR
-	 FJDweMCbO9mYCQPom/sYg3LoyKH1VcpDX4H7tSTyOJ4Dl1hUpECDSino9WTyT1Ox5V
-	 rsPVFsiAzNVQQ==
+	b=Bh668B1CNE3RWvcFfRAChdzQKUhR1Ne0SE1DRl0pEuurd2yBdrvW0w99NqWgqLRvB
+	 2dFZDh0LcaNajt78YwA1cxS47n2z3IJZ87a++3g8yCy4LQE83DsUWZqCB9myazc+ab
+	 OYyAYnBrX0eg6wx8I4Z+c8fM4hI9IjBG0QUT0oF+Giv2uWch6Od/Z9I7ICwVCVcNna
+	 unrXNnoIVIH6FtqfOwPzw94MDpng5mK0KG6XMIDtqFUmKUS/SAYXUQ0HNyaJNmYG57
+	 3H0igFqJSzHM7Ka/DF4yvjfOvvoiXWK8hiWhJ+A1tZPjPov4HKMmzb1WyMR9TpNLf2
+	 GeqZnEwIUa1ag==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A1A1880D35;
-	Sun, 13 Dec 2026 15:18:07 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 62F2DD3
- for <intel-wired-lan@lists.osuosl.org>; Sun, 13 Dec 2026 15:18:05 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E3A386064B;
+	Sun, 13 Dec 2026 15:18:08 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5787725E
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 13 Dec 2026 15:18:07 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 54AB44066A
- for <intel-wired-lan@lists.osuosl.org>; Sun, 13 Dec 2026 15:18:05 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 49A6E40087
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 13 Dec 2026 15:18:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KzgPBPox6RtX for <intel-wired-lan@lists.osuosl.org>;
- Sun, 13 Dec 2026 15:18:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 37B44405F5
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id lrzLiD_SC7tc for <intel-wired-lan@lists.osuosl.org>;
+ Sun, 13 Dec 2026 15:18:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 60B9940070
+Authentication-Results: smtp2.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
  envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=hV+5Kyox
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 37B44405F5
- for <intel-wired-lan@lists.osuosl.org>; Sun, 13 Dec 2026 15:18:03 +0000 (UTC)
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=CxlYJgC4
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 60B9940070
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 13 Dec 2026 15:18:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0C61D613FB;
+ by sea.source.kernel.org (Postfix) with ESMTP id 10CD144F5F;
+ Sun, 13 Dec 2026 15:18:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EB901F01562;
  Sun, 13 Dec 2026 15:18:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23EC1F01567;
- Sun, 13 Dec 2026 15:18:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797175082;
- bh=nFHEHf6ZoO7yI68w2Mc5mokUZ482lugJbryWBS3W3xw=;
+ s=k20260515; t=1797175085;
+ bh=C/ZzHLKTghBazyiNkHXUcpSKq5xx1OFTk7AnyZcihVw=;
  h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=hV+5Kyox08uShpo7xxfnhUgACItqIER5yXC6NsRKliS/aWLPipdD64vtyilpgNlyX
- URZbVBiqitVfrznfndnUfqeVmO1n/iOLAwayNbAFbJMiH/DchO0vxENsnUzKaCqD2S
- fsS+m7fwGnTCd50rY/KRzJSFmme8L5kD7YKRCAsfrET5CNZ3vn+lwNT+pEHYR2rstQ
- +k0zRmRgO5OKNYxC5/2zkSCOtI9iF8DSvgI/qNI/hW9NwfkiVvvDucWZftcm0e5IvS
- 9CUqBGgGy+Wef7dCngHnuVr3dpbOg3wvlb0YAcOAZy6CiNaUrPchza2erQtVU4wrp/
- JbzQf3o4w7Vaw==
-Subject: Re: [PATCH net v3 07/10] ice: take the switch rule AQ error from the
- response descriptor
+ b=CxlYJgC4B1Q9LV7aLac+yaQPV535WeqM0T0QGR4l3gg9tIukFKyECLBPJ73ZiuPZN
+ Ob3aYY/2uqAAasbyoSvRyENWIjReysgc/WbdWPhnCJi/o4cvdvzKV3/0vt8IfU8ZD1
+ ge/R/Cyemc5kiXf/0hiQm5WqYnwAGqBxnx3dSiDj+YOpuip2oqPXN5QNJdAh+uVAjI
+ i65jSb1+VMEKBIX1qIbTIuqDJgUGX5nPCX+Gh4jPiW2Dx+tAOzrUyjCk1P/WmhdskJ
+ QlqETwcZTI2gE/4UXReaQ/ACDScxd6l9dmUgXcFc8AxFLilfb/J9TncoGszi5SeMv2
+ fwkmLkzOrMqcQ==
+Subject: Re: [PATCH net v3 09/10] ice: program multicast magic wake before
+ tearing down the main VSI
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
@@ -112,10 +112,10 @@ Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
  stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, alexander.nowlin@intel.com, 
  ivecera@redhat.com, aleksandr.loktionov@intel.com
-Date: Sun, 13 Dec 2026 15:18:00 +0000
-Message-ID: <179717508050.3136.6263041924391548719@kernel.org>
-In-Reply-To: <20261209143152.1367868-8-poros@redhat.com>
-References: <20261209143152.1367868-8-poros@redhat.com>
+Date: Sun, 13 Dec 2026 15:18:02 +0000
+Message-ID: <179717508293.3136.13109358955133917705@kernel.org>
+In-Reply-To: <20261209143152.1367868-10-poros@redhat.com>
+References: <20261209143152.1367868-10-poros@redhat.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -149,117 +149,105 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] ice_vsi_sync_fltr() now takes the MAC-filter-overflow (forced
-  promiscuous) branch only when err == -ENOSPC.
+- [Medium] On bonded or teamed ice ports, the WoL setup that this patch
+  now programs early in ice_remove() can be overwritten before the PF…
 
 --
 
-ice: take the switch rule AQ error from the response descriptor
+ice: program multicast magic wake before tearing down the main VSI
 
-This patch makes ice_aq_sw_rules() read the AQ error from the returned
-descriptor instead of the shared hw->adminq.sq_last_status, and only
-when the command failed. A firmware ENOSPC on add_sw_rules is now
-translated to -ENOSPC, and ice_vsi_sync_fltr() checks err == -ENOSPC
-instead of sq_last_status before it enters the MAC filter overflow
-handling.
+This patch moves the ice_setup_mc_magic_wake() call in ice_remove() so it
+runs before the devlink, netdev and VSI teardown. Before the patch it ran
+after ice_deinit() had freed pf->vsi, so the Manage MAC Write command was
+never sent on shutdown with WoL enabled.
 
 > diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 5a4afb2667020..ea2bac7df4ac7 100644
+> index ea2bac7df4ac7..c698d8bfa79f1 100644
 > --- a/drivers/net/ethernet/intel/ice/ice_main.c
 > +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-
-[ ... ]
-
-> @@ -383,7 +381,7 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
->  		 * should go into promiscuous mode. There should be some
->  		 * space reserved for promiscuous filters.
->  		 */
-> -		if (hw->adminq.sq_last_status == LIBIE_AQ_RC_ENOSPC &&
-> +		if (err == -ENOSPC &&
->  		    !test_and_set_bit(ICE_FLTR_OVERFLOW_PROMISC,
->  				      vsi->state)) {
->  			promisc_forced_on = true;
-> diff --git a/drivers/net/ethernet/intel/ice/ice_switch.c b/drivers/net/ethernet/intel/ice/ice_switch.c
-> index ecd021bbc98f8..1c96414ab87ed 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_switch.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_switch.c
-> @@ -1958,9 +1958,16 @@ ice_aq_sw_rules(struct ice_hw *hw, void *rule_list, u16 rule_list_sz,
->  	desc.flags |= cpu_to_le16(LIBIE_AQ_FLAG_RD);
->  	cmd->num_rules_fltr_entry_index = cpu_to_le16(num_rules);
->  	status = ice_aq_send_cmd(hw, &desc, rule_list, rule_list_sz, cd);
-> -	if (opc != ice_aqc_opc_add_sw_rules &&
-> -	    hw->adminq.sq_last_status == LIBIE_AQ_RC_ENOENT)
-> -		status = -ENOENT;
-> +	if (status) {
-> +		enum libie_aq_err aq_err = le16_to_cpu(desc.retval) & 0xff;
+> @@ -5394,6 +5394,8 @@ static void ice_remove(struct pci_dev *pdev)
+>  	if (!ice_is_safe_mode(pf))
+>  		ice_remove_arfs(pf);
+>  
+> +	ice_setup_mc_magic_wake(pf);
 > +
-> +		if (opc != ice_aqc_opc_add_sw_rules &&
-> +		    aq_err == LIBIE_AQ_RC_ENOENT)
-> +			status = -ENOENT;
-> +		else if (opc == ice_aqc_opc_add_sw_rules &&
-> +			 aq_err == LIBIE_AQ_RC_ENOSPC)
-> +			status = -ENOSPC;
-> +	}
 
 [Severity: Medium]
-Can ice_vsi_sync_fltr() still skip the forced promiscuous fallback when
-the ENOSPC comes from some other command on the MAC add path?
 
-Only add_sw_rules gets the -ENOSPC translation here. Suppose the MAC
-already has a rule on another VSI, for example a multicast address
-shared by the PF and its VFs. The add then goes through:
+On a bonded or teamed port, can the Manage MAC Write sent here be
+overwritten before the PF reset?
 
-ice_fltr_add_mac_list()->ice_add_mac()->ice_add_rule_internal()->
-    ice_add_update_vsi_list()
+At this point the netdev is still registered and ICE_DOWN is still
+clear. ICE_DOWN is only set later, in ice_deinit():
 
-ice_add_update_vsi_list() sends two other commands:
+ice_deinit() {
+	set_bit(ICE_SERVICE_DIS, pf->state);
+	set_bit(ICE_DOWN, pf->state);
+	...
+}
 
-    status = ice_create_vsi_list_rule(hw, &vsi_handle_arr[0], 2,
-                                      &vsi_list_id,
-                                      new_fltr->lkup_type);
-    if (status)
-        return status;
-    ...
-    status = ice_update_pkt_fwd_rule(hw, &tmp_fltr);
+If the ice netdev is a bond slave, the ice_unload() call that follows
+leads to a MAC restore:
 
-The path ice_create_vsi_list_rule()->ice_aq_alloc_free_vsi_list()->
-ice_aq_alloc_free_res() sends alloc_res and returns its status
-unchanged. ice_update_pkt_fwd_rule() and ice_update_vsi_list_rule() send
-ice_aqc_opc_update_sw_rules.
+ice_unload()
+  ice_unregister_netdev()
+    unregister_netdev()
+      NETDEV_UNREGISTER
+        bond_slave_netdev_event()
+          __bond_release_one(bond_dev, slave_dev, false, true)
+            dev_set_mac_address(slave_dev, &ss, NULL)
+              ice_set_mac_address()
 
-If firmware returns ENOSPC for either one, ice_sq_send_cmd() reports it
-as -EIO:
+__bond_release_one() restores the permanent MAC in every case except
+active-backup with fail_over_mac=active. netif_set_mac_address() calls
+the ndo whenever dev_addr differs from the permanent address. That is
+true for every slave except the one whose MAC the bond took, and for all
+slaves if the bond MAC was set by hand. The team driver restores the MAC
+the same way when a port is removed.
 
-    if (!status && retval != LIBIE_AQ_RC_OK)
-        status = -EIO;
+ice_set_mac_address() only refuses the change when ICE_DOWN is set or a
+reset is in progress:
 
-The old sq_last_status check also caught ENOSPC from these commands, as
-long as no other command overwrote the field first. With the
-err == -ENOSPC check, these failures now take the out label. That sets
-the FLTR_CHANGED bits again, and ice_sync_fltr_subtask() then sets
-ICE_FLAG_FLTR_SYNC again:
+	if (test_bit(ICE_DOWN, pf->state) ||
+	    ice_is_reset_in_progress(pf->state)) {
+		...
+		return -EBUSY;
+	}
 
-    if (pf->vsi[v] && ice_vsi_fltr_changed(pf->vsi[v]) &&
-        ice_vsi_sync_fltr(pf->vsi[v])) {
-        /* come back and try again later */
-        set_bit(ICE_FLAG_FLTR_SYNC, pf->flags);
-        break;
-    }
+Neither is true here, so it goes on to send a second 0x0108 command. That
+command carries the permanent MAC and only UPDATE_LAA_WOL:
 
-Would the same failing add, and its "Failed to add MAC filters" message,
-then repeat on every service task run? It also looks like
-ICE_FLTR_OVERFLOW_PROMISC would never be set, so the VSI would not
-receive traffic for that address.
+	flags = ICE_AQC_MAN_MAC_UPDATE_LAA_WOL;
+	err = ice_aq_manage_mac_write(hw, mac, flags, NULL);
 
-The driver source doesn't show whether firmware reports VSI list
-exhaustion or update_sw_rules failures as LIBIE_AQ_RC_ENOSPC. If it can,
-would it make sense to carry the descriptor's AQ error through the
-alloc_res and update_sw_rules paths as well? Another option is to report
-the failing command's AQ error back to ice_vsi_sync_fltr().
+This write comes after ice_setup_mc_magic_wake() and before
+ice_reset(&pf->hw, ICE_RESET_PFR) in ice_deinit_dev().
 
->  
->  	if (!status) {
->  		if (opc == ice_aqc_opc_add_sw_rules)
+The driver code doesn't show whether the firmware clears MC_MAG_EN and
+WOL_LAA_PFR_KEEP when a later write leaves them out. Either way, the WoL
+LAA ends up set back to the permanent MAC after the setup.
+
+The commit message says:
+
+  "Program it before the netdev and the VSIs are torn down, as it was
+  done before that commit, so the current netdev address is used again."
+
+Before 5b246e533d01, ice_remove() set ICE_DOWN before calling
+ice_setup_mc_magic_wake() and before unregistering the netdev. The MAC
+restore during unregister then failed with -EBUSY and could not overwrite
+the setup. This patch moves the call but not the ICE_DOWN ordering, and
+ice_main.c is not changed later in the series either.
+
+Should ICE_DOWN, or another flag that ice_set_mac_address() checks, be
+set before this call? Another option is to call ice_setup_mc_magic_wake()
+after ice_unregister_netdev() but before ice_decfg_netdev() and the VSI
+teardown.
+
+>  	devl_lock(priv_to_devlink(pf));
+>  	ice_dealloc_all_dynamic_ports(pf);
+>  	ice_deinit_devlink(pf);
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209143152.1367868-1-poros%40redhat.com
