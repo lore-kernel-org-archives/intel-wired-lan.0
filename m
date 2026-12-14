@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A775A606A696
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 14 Dec 2026 16:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9884606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 14 Dec 2026 16:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=lBPmqP4K;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkkOwvG+
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=eW8ROoLs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjSaC/5o
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8BB4980DC2;
-	Mon, 14 Dec 2026 16:15:30 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8AAA860867;
+	Mon, 14 Dec 2026 16:15:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aAhAWoOXNK55; Mon, 14 Dec 2026 16:15:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BFACA80DF6
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797264929;
-	b=fJhZQwkSNU0FHszPM9pGspi5Rp9UnACAN9MRePzJdNByUvDVv8Lrto9adM+MdAwl9nQK
-	 xUwqAJl0MvqUVk5AjBQrIxPA9T2cO/y5hKRaH/1CgOlaRjDsgintr31wSXF9OA8pvQAhN
-	 vPkB4OGABklraJVQ82qFwDFChYSiyUc9J/JT9pOys3eKp7bqZjttAGlYWvrRNeoh1sNym
-	 U7Eps94AZgWQCdtZUuWbP1Kp7awyJm2rFJah6fgMhkHFdXR8C+94SkzmCvJ0s92PwciG6
-	 xjXsQXW5gzh0SXzPyHNHT85btte5x4/UkOIh+iij4srakQrZXdLL+xEILMETbI1SMOA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LxumYdDmM4Oh; Mon, 14 Dec 2026 16:15:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7C92360879
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797264930;
+	b=qVQx/afqXeiZtontFCMwKXQAHbhcUb+J8Chkaglr9G7vWX5CsdC5dmii4YScH+ODs/Xj
+	 o5ak+1HVIaqYqnfqjglLejgWGDmuQLFdiabAXjUhHARsRUZnENnKfAcc41IyVBxRhvHr3
+	 tcgoSOY6HeLYW3GFiGZGT0s+VxMvf5llqiNU3TMgU+rOYdZoFdFkZXVzYiefZJ8hLEMQ4
+	 lmQUWqAjAKL1uWI2IRQ4UL5DXA6KG9MmuPwUnUUtJg/iKzqWGWSalkcNCfot77lBcRdHb
+	 edDt0bxrk/CNQZVOfsDCwA6S7qdIdnQh1eOTNXUDYSE6uDDuh7erg2swCMa/f5pbWZA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797264929;
+	c=relaxed/relaxed; t=1797264930;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,72 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=9MOt7twsElrgEeySyaxgTb7qvOGlqRuiRptDN+7eqBM=;
-	b=h38PrdFgUdBlg9Q86oLfvOcTnuTqrDsbdX31vms5QViuh1ezm4HrVULxBMNTozfMFC3f
-	 Nheb3QERb6HKa/RpGnrDUQvgArNWnWqz/2iCTPtGqy1EBxTpn708fX8+ygEsCzFKPesNc
-	 eOBJrcvrE82AMQjyxeY1oo7ZT/d38o6xP8f+PagQCCnC0BzwhRHluuWA4z2knqOTb7/HG
-	 p+84dR2mFY2hesHaUT6MWQXBVFqcz1MarLx4qBOdyHNOl5GcaH44HXn5K7m+kwoBUW4PO
-	 TD2fT6NcvOEhMTFApkfxRDM8vGXE80tAHl6TaNTv9rdWFlpY+ynDN8uImnHVzPkDmvw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=CjEPjQ5D2AAN/qYzklYq0h1Z3ynxC7V6RRhRGF+HJyg=;
+	b=InxMpYcGO/P7vaZHxu0iJbDk5oytqLm8nPXFc6z1nKQRh+PVwX30UIRk1upYgf/WQZnc
+	 z9R8Z7yi1rfT9ODyN72jwwSQR1CfQ1MIfLmoDGcYX2khRLdOlAE6lb9soxtQ5IUgxSag5
+	 byfV9muUskvzB9F7VEffq6tM7Tm4D1PogQM51JpZaPqI3L/9clpBQlr1eYCaBBQeREDzS
+	 5LHX+O90VBIie2ogB1XEoJ5tHdfppDE2Q/i7zIJF06TyeKgmEIWSavpH/J6o1HKL7cxIu
+	 QcAqN94lf7soLmswwGjDq6g/hK57NraMcqkXKePA5eGnuabvsY15sDqnruM1UqiIDlw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797264929;
-	bh=9MOt7twsElrgEeySyaxgTb7qvOGlqRuiRptDN+7eqBM=;
+	s=default; t=1797264930;
+	bh=CjEPjQ5D2AAN/qYzklYq0h1Z3ynxC7V6RRhRGF+HJyg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=lBPmqP4KEM0fNVd1FOsLPhMOhR6eNrLSPPi8RSNFlCGmWBaM5BsYsWxCYqE/avZ0I
-	 H1inUvUZBXlor91mmX5dED4eWFDK6Zt6y/6Vf25UQ34o8b7mccAyZyxryrEjVLTFtq
-	 zuiBHkJLz8unUUqEtZKNLxyeSSxIKfYZ51Pvn1753xc10iIlBHvrkuFZ324fhw123O
-	 7UcfBM2Kpu2gz7hkXghJF1oqD3bSUHY/94f0JFiZ+0nVuGCPX7rR3n9VOjYiyhQEDF
-	 Vc3fYJxLb5K49/Rx+1uoG+JlA/Sx2ytvrLvYh7FG3I2cVvCHYV0wZZzo3dONkfFBjd
-	 IJ0zcxouK5i8A==
+	b=eW8ROoLsYLQQpJmvYypjVW5PhmTMpMWlTvPLQZIStYIopiP1NnAj0lFNMtBbdHztB
+	 lwWLMbvJCmoox4yOSeDcW45o4FLkX5beP4LigB9sfimKqvMsq7yeyQ0OPId3HlR7LU
+	 1MSs9+8JbzHtG3kvwit//CrvQOMR28etcP/gjDOR8kOh56JLpOtZTrpgfwBBOTu2CQ
+	 yq01W0zXkJIhyg5+3+wvM49dtzJwuDVSHVc9PwaTVW3eybwZKgYzo/HhwxFZk2J3wk
+	 kAzbit++LAA1+iEZWxDGNGMRqZX7OdV0H0yRONBovNWoj3wlbBNi6U1I67QDMTaDno
+	 nFZ10PGoYNatQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BFACA80DF6;
-	Mon, 14 Dec 2026 16:15:29 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 651411BF
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7C92360879;
+	Mon, 14 Dec 2026 16:15:30 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6D592A35
  for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 16:15:28 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 4B6B540118
+ by smtp4.osuosl.org (Postfix) with ESMTP id 539164056B
  for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 16:15:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZSEF-__Au4q1 for <intel-wired-lan@lists.osuosl.org>;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id F0_-T3AY-LkS for <intel-wired-lan@lists.osuosl.org>;
  Mon, 14 Dec 2026 16:15:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 688B34008C
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1AE2840560
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=dkkOwvG+
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 688B34008C
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 16:15:27 +0000 (UTC)
+ header.a=rsa-sha256 header.s=k20260515 header.b=IjSaC/5o
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 1AE2840560
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 16:15:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DC710450D4;
- Mon, 14 Dec 2026 16:15:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 564511F01568;
- Mon, 14 Dec 2026 16:15:25 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E5435622C1;
+ Mon, 14 Dec 2026 16:15:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0381F01568;
+ Mon, 14 Dec 2026 16:15:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797264926;
- bh=9MOt7twsElrgEeySyaxgTb7qvOGlqRuiRptDN+7eqBM=;
+ s=k20260515; t=1797264924;
+ bh=CjEPjQ5D2AAN/qYzklYq0h1Z3ynxC7V6RRhRGF+HJyg=;
  h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=dkkOwvG+ttMd6fvciJlKZIu55cl2RMu/CDBchsFZfel30GVnxRbju0PvDp3dnvuwV
- U8EbIEb575pjE2/Dv9KCxbMY3hK/Yp/L6bPzg0LqN5xFLtSrBEKagFeB+CA+AhQ0wq
- ePiVZJqeP3PkhjRM36fSLGQ+r2uRQJmMu6jCKke7SiLaMie67SgLFKM1Qyyd8f0zhF
- NXGhG9OK/8AtFqGBxGG7FBKq7rCeMaD/OZoOk3E7XDcUrKJXIxr8Y1+cOV5o0qln2b
- b6trWSejF5x8ONMS56haQbn/BrtD6pYkfISvFS7eAz9Egti1H0LuGR4KaoS+XuJ8w2
- /gDoTmWkQ4lHg==
-Subject: Re: [PATCH net v8 6/6] igb: only allow runtime PM if the device can
- wake up
+ b=IjSaC/5om80VYNwexmJKMM7FgSMXD39/v3HcnA5VjgEn4mLc0KU8nC6lDl++y5uOy
+ UYqZnpg+ojta7IpfNVx35SriOntcQd3Qz18Ihm6HyceNFQ7lGHapf4cpSWwPV9pjwU
+ k7qd7xMCa4SVWs3XMHDrlGC0ltSIUojl7pnUDUkRF5XYTWh8kJDzNsd2keaoU2zkyU
+ fNJOPwt9TXcRq1Gh1/i4RCSUBQdRMGIOimOO3zW5i+mpxV2pVq0/jNaiIBdfRkkjXr
+ cSaFHJ5xwpHfy78Qlm4ObbnG4iXlpwDbAyJopWRINgnv/O21xeUdShFP4G21YhZEbd
+ A+DZNdyBpF8Wg==
+Subject: Re: [PATCH net v8 5/6] igb: resume the device before changing XDP or
+ XSK settings
 From: netdev-bot+sashiko@kernel.org
 To: antonio@mandelbit.com
 Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
@@ -109,10 +108,10 @@ Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
  joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
  netdev@vger.kernel.org, linux-pm@vger.kernel.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 16:15:24 +0000
-Message-ID: <179726492490.3136.13972234952777317949@kernel.org>
-In-Reply-To: <20261210153450.1913294-7-antonio@mandelbit.com>
-References: <20261210153450.1913294-7-antonio@mandelbit.com>
+Date: Mon, 14 Dec 2026 16:15:22 +0000
+Message-ID: <179726492279.3136.16286847411072227958@kernel.org>
+In-Reply-To: <20261210153450.1913294-6-antonio@mandelbit.com>
+References: <20261210153450.1913294-6-antonio@mandelbit.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -141,82 +140,209 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The comment this patch edited in __igb_shutdown()
-  (drivers/net/ethernet/intel/igb/igb_main.c) says that…
+- [Low] The commit message describes the pre-patch runtime-suspended XDP
+  case only as having "opened it twice".
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  igb_xdp_setup() ignores the return value of igb_open(dev) after a…
+- [High] This problem wasn't introduced by this patch, but it is the same
+  double-open and napi_disable()-hang class the patch fixes for failed…
 
 --
 
-igb: only allow runtime PM if the device can wake up
+igb: resume the device before changing XDP or XSK settings
 
-This patch adds igb_schedule_runtime_suspend(), which schedules a runtime
-suspend only when pci_dev_run_wake() is true. The watchdog task and
-igb_runtime_idle() now call it. Devices that can't signal a wake-up from
-D3 therefore stay active and still notice the link coming back.
+This patch holds a runtime PM reference for the duration of igb_xdp(), so
+XDP and XSK changes no longer race with __igb_resume() rebuilding the
+rings. After a failed resume, the XSK paths skip rings without resources,
+and igb_xdp_setup() only updates the software state. Rings without
+resources are also checked against the largest Rx buffer they can get
+when a program is added or the MTU is changed.
 
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+> Changing the XDP
+> program of a runtime suspended device also opened it twice.
+
+[ ... ]
+
+> suspended; the latter no longer warns in __netif_napi_del_locked()
+> because of the double open.
+
+[Severity: Low]
+Does "opened it twice" describe the whole pre-patch impact? This patch is
+Cc: stable, and the actual consequences look worse than that.
+
+Before this patch, on a runtime suspended device, igb_close() in
+igb_xdp_setup() returns 0 without closing anything, because
+netif_device_present() is false. Then:
+
+igb_open()
+  __igb_open(netdev, false, true)
+    pm_runtime_get_sync()
+      __igb_resume(dev, true)
+        __igb_open(netdev, true, ...)  <- first full open
+    igb_setup_all_tx_resources()       <- overwrites ring->desc, leaks it
+    igb_setup_all_rx_resources()
+    igb_request_irq()                  <- IRQs are already held
+
+With MSI-X, the first request fails with -EBUSY. The fallback then calls
+igb_clear_interrupt_scheme(), which deletes enabled NAPIs (this is the
+__netif_napi_del_locked() warning seen in testing). It also frees
+q_vectors whose MSI-X IRQ actions are still registered.
+
+With MSI or INTx, the fallback to shared INTx can succeed. napi_enable()
+then runs on NAPIs that are already enabled and hits the BUG_ON() in
+napi_enable_locked().
+
+igb_xdp_setup() also discards the return value of igb_open().
+
+Could the commit message mention the leaked rings, the IRQ and q_vector
+state, and the possible BUG? The code change looks fine for this case.
 
 > diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 2907a78b97c9b..8bd2f504be38d 100644
+> index 6800aea1a9beb..2907a78b97c9b 100644
 > --- a/drivers/net/ethernet/intel/igb/igb_main.c
 > +++ b/drivers/net/ethernet/intel/igb/igb_main.c
 
 [ ... ]
 
-> @@ -9612,7 +9620,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
->  	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
->  	 * waits for the suspend to end: waiting for RTNL here would deadlock.
->  	 * Only try to take it: -EBUSY keeps the device active, and
-> -	 * igb_rpm_retry_task() schedules a new suspend.
-> +	 * igb_rpm_retry_task() schedules a new suspend if it can still wake up.
+> @@ -2896,15 +2906,29 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+>  	bool running = netif_running(dev);
+>  	bool need_reset;
+>  
+> -	/* verify igb ring attributes are sufficient for XDP */
+> -	for (i = 0; i < adapter->num_rx_queues; i++) {
+> +	/* After a failed resume the device is detached and its rings have no
+> +	 * resources, and igb_close() wouldn't close it: only update the
+> +	 * software state
+> +	 */
+> +	if (running && !netif_device_present(dev) &&
+> +	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
+> +		running = false;
 
-[Severity: Low]
-This isn't a bug, but the comment gives only one of the two conditions
-for rescheduling the suspend. Should it also mention the link state?
+[Severity: High]
+This isn't a bug introduced by this patch, but what happens when the
+igb_open() at the end of igb_xdp_setup() fails?
 
-igb_rpm_retry_task() doesn't schedule anything itself. It calls
-pm_runtime_get_sync() and pm_runtime_put(), and the put runs
-igb_runtime_idle(), which only reschedules when the link is down:
-
-igb_runtime_idle() {
+drivers/net/ethernet/intel/igb/igb_main.c:igb_xdp_setup() {
     ...
-	if (!igb_has_link(adapter))
-		igb_schedule_runtime_suspend(adapter);
-    ...
+	if (running)
+		igb_open(dev);
+
+	return 0;
 }
 
-If the link comes back up during the retry, no new suspend is scheduled,
-even on a device that can wake up.
+When a program is added to or removed from a running interface,
+igb_close() fully closes the device: NAPIs are disabled and the IRQs and
+rings are freed.
 
-The comment above igb_rpm_retry_task(), which this patch also edits,
-gives both conditions ("if the link is still down and the device can
-wake up"), so the two comments now disagree.
+__igb_open() can then fail with -ENOMEM from igb_setup_all_tx_resources()
+or igb_setup_all_rx_resources(), or with an igb_request_irq() error. All
+of its error exits come before the napi_enable() loop. igb_xdp_setup()
+still returns 0.
 
-Perhaps something like "schedules a new suspend if the link is still
-down and it can still wake up", or just a reference to
-igb_runtime_idle()?
+That leaves the netdev running and present, with no ring resources and
+every NAPI still disabled. The new check above only covers a detached
+device, so it doesn't catch this state.
 
->  	 */
->  	if (!runtime) {
->  		rtnl_lock();
+A later "ip link set dev down", another XDP change that needs a reset, or
+an automatic runtime suspend from igb_runtime_idle() all reach:
+
+__igb_close()
+  igb_down()
+    napi_disable(&adapter->q_vector[i]->napi);
+
+NAPI_STATE_SCHED is still set from the earlier igb_down(). Can
+napi_disable_locked() then loop in usleep_range() forever with RTNL held?
+
+This goes back to 9cbc948b5a20 ("igb: add XDP support").
 
 [ ... ]
 
-> @@ -9782,13 +9790,13 @@ static int igb_runtime_idle(struct device *dev)
->  	struct igb_adapter *adapter = netdev_priv(netdev);
+> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+> index b6234e349ef20..e70f8184debe6 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+> @@ -120,6 +120,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
+>  	    qid >= netdev->real_num_tx_queues)
+>  		return -EINVAL;
 >  
->  	if (!igb_has_link(adapter))
-> -		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
-> +		igb_schedule_runtime_suspend(adapter);
->  
->  	return -EBUSY;
->  }
->  
->  /* Resuming and releasing the device runs igb_runtime_idle(), which schedules
-> - * a new suspend if the link is still down
-> + * a new suspend if the link is still down and the device can wake up
->   */
->  static void igb_rpm_retry_task(struct work_struct *work)
->  {
+> +	/* After a failed resume the rings have no resources */
+> +	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
+> +		return -ENODEV;
+> +
+
+[ ... ]
+
+> @@ -160,11 +164,11 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+>  	rx_ring = adapter->rx_ring[qid];
+>  	/* The stack can know more queues than the device has, e.g. while
+>  	 * runtime suspended, which frees the rings: skip the rings it
+> -	 * doesn't have.
+> +	 * doesn't have, or that have no resources after a failed resume.
+>  	 */
+>  	if_running = netif_running(adapter->netdev) &&
+>  		     igb_xdp_is_enabled(adapter) &&
+> -		     qid < adapter->num_rx_queues;
+> +		     qid < adapter->num_rx_queues && rx_ring->desc;
+>  	if (if_running)
+>  		igb_txrx_ring_disable(adapter, qid);
+
+[Severity: High]
+This is a pre-existing issue, but the commit message says PCI error
+recovery isn't changed, and the desc-based checks can't tell that state
+apart from a live device. Can the same napi_disable() hang still happen
+during recovery?
+
+igb_io_error_detected() detaches the device. For NEED_RESET it then calls
+igb_down(), which disables all NAPIs but keeps the descriptor rings:
+
+drivers/net/ethernet/intel/igb/igb_main.c:igb_io_error_detected() {
+    ...
+	netif_device_detach(netdev);
+
+	if (state == pci_channel_io_perm_failure)
+		return PCI_ERS_RESULT_DISCONNECT;
+
+	rtnl_lock();
+	if (netif_running(netdev))
+		igb_down(adapter);
+	rtnl_unlock();
+    ...
+}
+
+rx_ring->desc stays non-NULL until igb_free_rx_resources(). Suppose a
+zero-copy AF_XDP socket is closed or set up before igb_io_resume() runs.
+igb_xsk_pool_disable() sees if_running as true, and igb_xsk_pool_enable()
+passes the new desc check. Both reach:
+
+igb_txrx_ring_disable()
+  napi_disable(&rx_ring->q_vector->napi);
+
+on a NAPI that igb_down() has already disabled. Would this spin forever
+with RTNL held, which would also block the rtnl_lock() in
+igb_io_resume()?
+
+The XDP program path has a similar gap. In igb_xdp_setup(),
+rx_ring[0]->desc is non-NULL in both the NEED_RESET and the perm_failure
+states, so running stays true. igb_close() does nothing because the
+device isn't present, and igb_open() then opens the device a second time.
+
+That leaks the existing rings and requests IRQs that are still held. The
+outcomes are the same as in the runtime suspend case: q_vectors freed
+under registered MSI-X actions, or the napi_enable() BUG_ON().
+
+If that second open clears __IGB_DOWN, igb_io_resume() takes this path
+and never calls netif_device_attach():
+
+	if (netif_running(netdev)) {
+		if (!test_bit(__IGB_DOWN, &adapter->state)) {
+			dev_dbg(&pdev->dev, "Resuming from non-fatal error, do nothing.\n");
+			rtnl_unlock();
+			return;
+		}
+
+Does the device then stay detached for good?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210153450.1913294-1-antonio%40mandelbit.com
