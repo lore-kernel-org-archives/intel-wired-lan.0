@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A35E606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 14 Dec 2026 15:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0831F606A32E
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 14 Dec 2026 16:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=nfX02J8F;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoeRcMop
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=jZ5J36aP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNvybTrA
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 529D260656;
-	Mon, 14 Dec 2026 15:37:45 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D5A5880DC2;
+	Mon, 14 Dec 2026 16:15:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9cnNE67hyb4H; Mon, 14 Dec 2026 15:37:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4DF4360850
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797262664;
-	b=Ic5l87EfT7S3WSWIR4xG9Wzkoj0Z40wu//erMRBFODL7YJHFq7jbXaWm8GY6HF7ht1Bf
-	 oyDS22XkvP1m8NiLIboKHZGT2nQ/lrVrJvtWVTm5nP8FzkcsY6I99pcvuDahSEu6UXJv9
-	 vBUS6mPzoAFKq9/zwRN4vokkkTjQGAFyawG9N4PcPkpqr4nZbXTwKUPaWTDsn8acdEvmb
-	 awANUYmYh2+s5VdloaTyizZ7tcZdkkSvD1YMpM10+n8IbYypSgoKzMCC3btsPL485eEPp
-	 MirScCXq2Av1o1rM5TWRIgChQLGTWglI6kU353fThSQyiqVQX86cYBjmEZOpr83MqTQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JjzGcw5qMeM9; Mon, 14 Dec 2026 16:15:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E4D4E80DCE
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797264920;
+	b=cgflG+CZQ285qBTD7KEXEm4ZL+uAqzU3tku5TNhEwWi+8Ks+FeX8uGwGui3sYGvDatQW
+	 ArfR5olIcf7SZqLpLoXuUHjxSN8tMkL+83CWf9TrwwfewdtkdyIdsnGBDIQpVbOMX1GjC
+	 dZOMS0MkxNcUit8T3gfstz2ElTOsIIQ6feoM9oHD4F8id8nu8sLg502B0VYVU+HyOdEKX
+	 YC38pDv4pdjhWHHFmoMlj4yCt3KV6BDPsQhh1sn8+aGAQ0TR4gekYa493RPBeGqbigKUk
+	 JSIsOceTA/00mx9G/Kez9tX38aM185g28WV21fmgN79UqlDpFB864lD3tt/7OT4T3oQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797262664;
+	c=relaxed/relaxed; t=1797264920;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,87 +32,89 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=IM/hwWZSjYeZJSh7U9udB4KDe8aj8It8lz0tPPStjvQ=;
-	b=Qfi3nYGH/WxaiUznnh3/K9xSu/w09dzz5n5S5JaQtle9hDBODL8cZM0EekzM8QnC5qs8
-	 lfAOEjyVXS9/PTgY1txnoogZuP0F8YgwLEgH8vYU1L0CiB0KlwoccOUkZq4PuGjeUzEEO
-	 nyqxW9xNV0yXWzUNMShHpyWK6tBtYTe/Z7hE9WcPe3BMGtNVO7cxOEZVp7UrNrNg2QJEE
-	 UeO0JCZWQH+I0CPzUnnCQKHmOgUgzYyH8n6hKMnN/oYEpDg/75YpM9vXcBeQTFtiz+KDR
-	 tUskul16X97ryta77DjVYsUHCC79VjCUu3MxyKqtYl9nJhJ9uGurFTIvHBt2tCUcBcg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoeRcMop;
+	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
+	b=Efhw3NJ2neZurhSnLrqTSxbTE0Ksm+BKklTQpUCW+OsTnQ45+LGz/Gnx374Isseko+VG
+	 +Z/grJeQfKmF5c6Ec8c3dsVfuN5fvaFfEylP/5zySxnS7SQFvuXfAiAvrSNev6zSBvCdD
+	 9iZGYxQkANfCTk9bNOoQaDdUi/QBcip9oquyCE20hFmBN1pWJDYoP5BZibHQpicC1I7qP
+	 TXJb7pFWamZQBuVuEEbAPWpKEUcVGxWoxs7jRuww2oz1zEXkRAqbjwhJldQ/ig+xT9boS
+	 4zirDg44bTWNPeKVVZDUnMERHkj/VbSyS6akY3S+Mmfuleqf88tNucoiZoR24p1BwaA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797262664;
-	bh=IM/hwWZSjYeZJSh7U9udB4KDe8aj8It8lz0tPPStjvQ=;
+	s=default; t=1797264919;
+	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=nfX02J8FFFxz+hT8PcEJyM4GmRlwCA6E40uB1Uu9tIQ9H5jN3l2sZlahg9AvQ7KeR
-	 TI4FE8CYI/zzN5Mm98ShBfgIHnpfeyc+sCOR7J5fwZPqvV7ow/9IisIPt4njj0lTxL
-	 gvFCMCceR3h13vb2xFCzi2H9VXfvJFAHyL5HpIbFo4M+d2D94G9wLlrhZAlifsRmps
-	 +mbXGRe3MfDy2S42VvEHQ43mmo+k9ekmELtphf2HTOFhUjOUywiiJXZqZcxVDl14Yi
-	 +msbeRv0I1NjCM+nTahv4tyyN+n7WdNvF2Bj4dsk5d1q9CK+ZRK9ZJl6id/cQ8yUpZ
-	 Eyf6QEKpUIU6A==
+	b=jZ5J36aPdSRpK+2FZbgVYeps2lyLKVmSCcuQfKO/RTCLuDjvySIrbo/3WdHmitN/o
+	 Vtr/sRyvaY99eUk0vtqeOjKbcyDp0R+Ix53oXhBJ0lG4JcAbXMJ80w787sF6FpOR7X
+	 Xx1TCa56E/tg1HGLU8NqCvyWdMGJyAqzihtd0Wi9YMXun4O9AHcGtgnFD/NfL/hjRi
+	 8jV6yzv7bSS2zkwsa0g+Wh+tDM1YmkUnZQEpcBWICMbaFoUTHrvUeaTyCtgSJdfU7f
+	 6o3GntEm3AmtdcMEHaFmmfIIrZQpDFfFlG7iqo2nC0wZrG5Swas6wFrsQG9jrq2Y4J
+	 bRyEu0Kpm2uIg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4DF4360850;
-	Mon, 14 Dec 2026 15:37:44 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id D708592E
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 15:37:42 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E4D4E80DCE;
+	Mon, 14 Dec 2026 16:15:19 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id BE6361BF
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 16:15:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id BD31260850
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 15:37:42 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id AFD4E4056B
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 16:15:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RT31f0EfQJug for <intel-wired-lan@lists.osuosl.org>;
- Mon, 14 Dec 2026 15:37:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B0D64606EE
-Authentication-Results: smtp3.osuosl.org; arc=none
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Q3aepI_c04HQ for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 14 Dec 2026 16:15:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B4A5C40560
+Authentication-Results: smtp4.osuosl.org; arc=none
  smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
  envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ZoeRcMop
+ header.s=k20260515 header.b=gNvybTrA
 Received: from sea.source.kernel.org (sea.source.kernel.org
  [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id B0D64606EE
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 15:37:41 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id B4A5C40560
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 16:15:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BE53B4183F;
- Mon, 14 Dec 2026 15:37:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC52A1F01564;
- Mon, 14 Dec 2026 15:37:39 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B12B740BE2;
+ Mon, 14 Dec 2026 16:15:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28BF21F00936;
+ Mon, 14 Dec 2026 16:15:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797262660;
- bh=IM/hwWZSjYeZJSh7U9udB4KDe8aj8It8lz0tPPStjvQ=;
+ s=k20260515; t=1797264916;
+ bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
  h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=ZoeRcMopKOvPb5Pj6ucUf909Q5BrVrOlyq+gSz4UzKOhREqMr/2r3/Ipt27VRVfp7
- 3yLp72COwKIgZS8seKnyeW7MX4SWSQaYNleseNImgeNrylsdouI+gAxFPr/V4R9hHT
- /WPSIeY98NCIRSg5MZBV0+hv7AZ+zX6FlYJ9GKSoIuIFSzgngiJJFbGXFXexZTPZ0L
- qAJd/Kq3gVI7m4stZ/tQoGj82nZsCa5gEUcdB89jHRalNBy8trPuny2uBFOyY8jTrb
- XhcFtMIjJVp4i13u0tJPMIPJXkE96dOucQ5y+UeAzXtJBw+stRck20g32wDC+Fboqv
- YVO6BQUHCFYHg==
-Subject: Re: [PATCH net] i40e: Fix potential VSI array leak during recovery
- setup
+ b=gNvybTrAX01Ju9kPxZMwoA/DV+DrGM+bp2vgSn8xC8O0fJkXetOmI55YLPrwzuU9C
+ UStqzh/IN8V5/ykE5MZROFJACnADkPDRG9TmM1aOvyrDcz/4FBKI6L4SU+zd8zThFd
+ uS4YUb2GX8F5vtdnacnJYx0KJks4xLRUdptmhR809Ln2dd71iwyu+7ImxPkG/qrl0X
+ i+HCjR3rvNDWo1Tw2VHeHOoTAi62r0HZbvMLClCWL+MFXgOrKsIWq4/ktKmzsPSRrD
+ 8xThKcpCo+uYhIeYlA6Ye/ji+ohapsqvAJ2ZaOvjVDu8C8cuf6VFX9/XbVE8UlcTYl
+ /954Dt45OXnbA==
+Subject: Re: [PATCH net v8 1/6] igb: don't wait for RTNL when runtime
+ suspending
 From: netdev-bot+sashiko@kernel.org
-To: liguangshuo@mail.sdu.edu.cn
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, alice.michael@intel.com,
- piotr.marczak@intel.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 15:37:39 +0000
-Message-ID: <179726265948.3136.2281640349145339347@kernel.org>
-In-Reply-To: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
-X-sashiko-severity: High
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
+ john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
+ kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
+ joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
+ netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 16:15:14 +0000
+Message-ID: <179726491466.3136.1758559415457845252@kernel.org>
+In-Reply-To: <20261210153450.1913294-2-antonio@mandelbit.com>
+References: <20261210153450.1913294-2-antonio@mandelbit.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -134,148 +136,132 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix is incomplete: the recovery error path still leaks the
-  VSI.
-- [Medium] pf->qp_pile is also allocated separately from the PF, and the
-  recovery-mode error path leaks it in exactly the way the commit…
+- [Low] igb: igb_rpm_retry_task() can wake an already runtime-suspended
+  device
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is on the
-  same error label the patch edits.
+- [High] This problem wasn't introduced by this patch, but igc (the
+  driver derived from igb) has the same runtime-suspend/RTNL ABBA…
 
 --
 
-i40e: Fix potential VSI array leak during recovery setup
+igb: don't wait for RTNL when runtime suspending
 
-This patch adds kfree(pf->vsi) to the err_switch_setup unwind in
-i40e_init_recovery_mode(). The VSI pointer array allocated during
-recovery-mode setup is now freed before i40e_free_pf() releases the PF.
+When runtime suspending, __igb_shutdown() now uses rtnl_trylock() instead
+of rtnl_lock(). If RTNL is already held, it returns -EBUSY and schedules
+a work item that resumes and releases the device so a new suspend is
+attempted. This avoids a deadlock between an RTNL holder waiting for an
+in-progress suspend and the suspend waiting for RTNL.
 
-> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> index 0cd0e5597c909..7de97d747fd1d 100644
-> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> @@ -15493,6 +15493,7 @@ static int i40e_init_recovery_mode(struct i40e_pf *pf, struct i40e_hw *hw)
->  	iounmap(hw->hw_addr);
->  	pci_release_mem_regions(pf->pdev);
->  	pci_disable_device(pf->pdev);
-> +	kfree(pf->vsi);
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 131df3e09ba14..2fb9615d3bab3 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
 
-[Severity: High]
-Does this still leak the VSI itself?
+[ ... ]
 
-When i40e_vsi_mem_alloc(pf, I40E_VSI_MAIN) succeeds, it stores a new
-struct i40e_vsi in pf->vsi[v_idx]. It also allocates
-vsi->af_xdp_zc_qps with bitmap_zalloc() and the tx_rings/q_vectors
-arrays via i40e_vsi_alloc_arrays(). i40e_config_netdev() then allocates
-the netdev and adds MAC filter entries.
-
-Later failures still jump to the same label:
-
-i40e_init_recovery_mode()
-    v_idx = i40e_vsi_mem_alloc(pf, I40E_VSI_MAIN);
-    ...
-    err = register_netdev(vsi->netdev);
-    if (err)
-        goto err_switch_setup;
-    ...
-    err = i40e_setup_misc_vector_for_recovery_mode(pf);
-    if (err)
-        goto err_switch_setup;
-
-On these paths the unwind now frees pf->vsi, which was the only
-remaining reference to pf->vsi[pf->lan_vsi]. i40e_vsi_clear() is never
-called on that VSI. If register_netdev() itself fails, the net_device
-from alloc_etherdev_mq() in i40e_config_netdev() never reaches
-free_netdev() either.
-
-The recovery-mode branch of i40e_remove() does this teardown:
-
-    unregister_netdev(vsi->netdev);
-    free_netdev(vsi->netdev);
-    ...
-    i40e_vsi_clear(vsi);
-    pf->vsi[i] = NULL;
-    ...
-    kfree(pf->qp_pile);
-    kfree(pf->vsi);
-
-Should the error path call i40e_vsi_clear() (and free_netdev() where
-needed) before kfree(pf->vsi)?
-
-[Severity: Medium]
-Is pf->qp_pile leaked here as well?
-
-i40e_probe() calls i40e_sw_init(), which allocates it:
-
-i40e_sw_init()
-    pf->qp_pile = kzalloc(size, GFP_KERNEL);
-
-It then hands off to recovery mode:
-
-i40e_probe()
-    if (test_bit(__I40E_RECOVERY_MODE, pf->state))
-        return i40e_init_recovery_mode(pf, hw);
-
-Every failure in i40e_init_recovery_mode() reaches err_switch_setup,
-including the first one from i40e_init_interrupt_scheme(). That label
-calls i40e_free_pf() without kfree(pf->qp_pile). The normal probe unwind
-(err_init_lan_hmc) and i40e_remove() both free qp_pile alongside
-pf->vsi.
-
-This is the same kind of leak the commit message describes for pf->vsi.
-Could kfree(pf->qp_pile) be added here too?
-
->  	i40e_free_pf(pf);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but this unwind label looks
-like it can leave a registered netdev pointing at freed memory.
-
-In i40e_init_recovery_mode():
-
-    err = register_netdev(vsi->netdev);
-    if (err)
-        goto err_switch_setup;
-    vsi->netdev_registered = true;
-    i40e_dbg_pf_init(pf);
-
-    err = i40e_setup_misc_vector_for_recovery_mode(pf);
-    if (err)
-        goto err_switch_setup;
-
-i40e_setup_misc_vector_for_recovery_mode() can fail through
-i40e_setup_misc_vector() in MSI-X mode, or through request_irq() in
-MSI/legacy mode. In that case err_switch_setup does not call
-unregister_netdev() or i40e_dbg_pf_exit(). It then frees pf->vsi and
-the PF through i40e_free_pf()->devlink_free().
-
-After that, the netdev is still registered and np->vsi->back points at
-the freed pf. The debugfs "command" and "netdev_ops" files still hold pf
-as their private data.
-
-Can a later ndo or ethtool call on that interface, or a read of those
-debugfs files, then use the freed pf?
-
-The unwind is also missing the cancel_work_sync(&pf->service_task) that
-i40e_remove() does before it tears down the PF.
-
-This has been there since commit 4ff0ee1af016 ("i40e: Introduce
-recovery mode support").
-
+> @@ -9500,7 +9503,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+>  	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+>  	bool wake;
 >  
->  	return err;
+> -	rtnl_lock();
+> +	/* The PM core marks the device as suspending before a runtime
+> +	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
+> +	 * waits for the suspend to end: waiting for RTNL here would deadlock.
+> +	 * Only try to take it: -EBUSY keeps the device active, and
+> +	 * igb_rpm_retry_task() schedules a new suspend.
+> +	 */
+> +	if (!runtime) {
+> +		rtnl_lock();
+> +	} else if (!rtnl_trylock()) {
+> +		schedule_work(&adapter->rpm_retry_task);
+> +		return -EBUSY;
+> +	}
+
+[Severity: Low]
+Can igb_rpm_retry_task() end up waking a device that has already been
+runtime suspended again?
+
+When rtnl_trylock() fails, __igb_shutdown() queues rpm_retry_task with
+schedule_work() and returns -EBUSY, and rpm_suspend() puts the device
+back to RPM_ACTIVE. If the RTNL holder is one of the paths that took a
+runtime PM reference (ethtool, igb_open(), igb_close()), its
+pm_runtime_put() runs igb_runtime_idle(). That arms a new suspend
+via pm_schedule_suspend() 5 seconds later. The new suspend runs from
+pm_wq, independently of the system workqueue the retry was queued on.
+
+If the retry work is delayed past that point, the second suspend can
+already be in RPM_SUSPENDING or RPM_SUSPENDED by the time
+igb_rpm_retry_task() runs. pm_runtime_get_sync() then waits for the
+suspend to complete and calls igb_runtime_resume() ->
+__igb_resume(dev, true). That brings the PCI device back to D0,
+reallocates the interrupt scheme and rings and resets the hardware,
+only for pm_runtime_put() to schedule yet another suspend. The resume
+also runs without RTNL, so it reopens the existing RTNL-less
+__igb_resume() window for no reason.
+
+The timing is unlikely, and the end result is only a spurious
+wake/suspend cycle. Still, the retry seems to only need to kick the
+idle check while the device is still active. Would something like
+pm_runtime_barrier() followed by pm_request_idle() work here?
+pm_request_idle() only queues an idle request when the device is
+RPM_ACTIVE, so it would never resume an already suspended device.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does igc have the same
+runtime suspend vs RTNL deadlock? Nothing in this series touches
+drivers/net/ethernet/intel/igc/.
+
+igc_runtime_suspend() calls __igc_shutdown(pdev, NULL, 1), which takes
+RTNL unconditionally while the PM core has the device marked
+RPM_SUSPENDING:
+
+drivers/net/ethernet/intel/igc/igc_main.c:__igc_shutdown() {
+    ...
+	rtnl_lock();
+	netif_device_detach(netdev);
+    ...
+}
+
+Meanwhile, RTNL holders can resume the device synchronously. One example
+is dev_ethtool()->__dev_ethtool():
+
+	if (dev->dev.parent)
+		pm_runtime_get_sync(dev->dev.parent);
+
+Another is __igc_open() with resuming == false:
+
+	if (!resuming)
+		pm_runtime_get_sync(&pdev->dev);
+
+__igc_close() does the same when suspending is false, and
+ethnl_ops_begin() follows the same pattern for ethtool netlink.
+
+Because the status is RPM_SUSPENDING, rpm_resume() waits for the suspend
+to finish, and igc_runtime_suspend() waits for RTNL. Wouldn't both
+threads hang with RTNL held, as in igb before this patch?
+
+The suspend is scheduled via pm_schedule_suspend() from
+igc_runtime_idle() and from the watchdog when the link is down and
+runtime PM is enabled. Local users can issue the ethtool queries.
+
+igc already has the matching resume-side handling, since __igc_resume()
+only takes RTNL when !rpm. That suggests igc shares this history with igb.
+
+Should igc get the same rtnl_trylock() handling? If not, could the commit
+message say whether igc is affected?
+
+>  	netif_device_detach(netdev);
+>  
+>  	if (netif_running(netdev))
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210151730.429354-1-liguangshuo%40mail.sdu.edu.cn
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210153450.1913294-1-antonio%40mandelbit.com
