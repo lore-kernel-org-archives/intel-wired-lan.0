@@ -1,114 +1,114 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FD1606A330
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 14 Dec 2026 08:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152D1606A327
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 14 Dec 2026 08:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=63s4Jwrd;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=er8tAXWy
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ZdBgkcE7;
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=V38xDq+h
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9D03860649;
-	Mon, 14 Dec 2026 08:29:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E284080DFF;
+	Mon, 14 Dec 2026 08:34:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VjXzlmhIAY9E; Mon, 14 Dec 2026 08:29:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6987C60640
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797236943;
-	b=eNkogIDidThtshNckW68K5X3wudpLFlYe0FQoPfgiQjtnom/QK2+l6wOC3wBtVYjk6Vm
-	 nId2WMvcjkvnA4YMtxVN7Phj60V8kL7jbWiPnwQr/KGsGqBk5vkjsqAHABDo1FTY3donI
-	 Xr7nRzWGWA9NQBhJC6NIvUaAPqQtl04aPVHtJ1RGVEgwDf3bFauagH2EEZ/t5fQNOXOUj
-	 LeRBaGo8NIEQxp1JXcOuBx45Y+Dy1x/mlgzxuoEgYaSr628VbmY1JtTRmdYyRkrLCgbni
-	 lNYmQ1dY1OHWOTd8P9RRHy4QmYHRWnn8tvfGSAEvOsHPu69Ln6XQierv9KNqR5NxIQA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZBBjWLoYwH-J; Mon, 14 Dec 2026 08:34:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B212580DF7
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797237291;
+	b=DfVA7psD7Fs38GR9rzlsHx57lB59CVVlji84mCTgYz8T4TcdjhwnKs7GcxH2JTANVFN2
+	 0bX0Us/VHo9PBDgbjprcRyZouMuJXZzCMr4FW1mQ79t1SqPZ7ZUzRkpB/XdUhfXryA0qH
+	 jhGLJDl+Pqqw544ag+iK1j4CUH1GOMk5iGQlKdFGKo8oELuPkPUunD+RihpEP2Lg4mTVw
+	 9DuA8KRQg62XjmYy/vs9pbPSFFLQyrZKBmP/cP52MVdSGWcipDrX3y1XKb7rV33iiapzW
+	 83ndPNi0t+JnoF4qxtPIv4Ce0Nk4c/yg21ud62oSm8N7YrzV0V9OelfsVl+hlZ7WUzQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797236943;
+	c=relaxed/relaxed; t=1797237291;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
 	 DKIM-Signature:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=yqxGxxwQZsbUcOgqb/NEy2B8Ld5uylR09XHBpEEUvsc=;
-	b=aIxilRoxuX0oa+W2SmDPNL/K3JJQ/Kt4pj9FDXViUnCifaBRckt7quLjedUabkrT5Bj1
-	 9100e2yF+PliKYFweex7ewkwPZdj2K80ALSgod2GQ5Y/zKmdQuU7AZ6AL/XGkpspFyE1t
-	 86Wff35Zcj2GNggfVFIVN7mSGGUyfqhkSYkLYCIBbtc2jhGDk7ThkjTzHUCjVqHVMUptx
-	 GK+Z0EVTxvA9OMxS46bc2UG6sdIGN5qDgRVXNWdMUQXwS1xbzgxAzM6STgvGuDQU53/Iz
-	 /N294Iz3O3Yo+xH25qYfKM5diYhDiV3jyyERzWllMgudVukHgcPJvx9kx9AyKp1b3fg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=o51yB0vZg18ee2HT1GJngFB87COHdT2ObyxKp5pOIQk=;
+	b=Ku1HAsWTQuU/KmiKR3pn1oWwfsG1LfB1sqo6M04d3cuaO8zaAi66QlZ3I+JIde40Sjov
+	 TVgHau1S0KyCV84MnAJyQ5nfzTt4qYOd4zyIULcrfaZltVxpG5bgHtxw4V4OL/WSr/wr1
+	 Z13SkoOYuR5Ql1r3Cwa4Vs4LneFFz1UYCKJZe+iI4Mk89sX0LcqYvHPdQIbxFYfLtcdBy
+	 Arn8q2VdqSsyAKyVIGJ0LdR9GShJat0WjxCs0W9Jynt0tT+UtYBjaS43XOOdFw9CkbQXh
+	 RBu6xrfRQiJ4aUYR0nAbxpdtAJk/jCB+LJFqB5M0vfxKcl2+PJ/9kLywE5fIK+IpIJA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797236943;
-	bh=yqxGxxwQZsbUcOgqb/NEy2B8Ld5uylR09XHBpEEUvsc=;
+	s=default; t=1797237291;
+	bh=o51yB0vZg18ee2HT1GJngFB87COHdT2ObyxKp5pOIQk=;
 	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=63s4JwrdTvawoCHVyAmpjayYUgbGf/yas8GdQcvaq69cJ5+WRlSTwW+VRcnaY3wZS
-	 z7nYg9FufBaCSxaU8CDCWkbdYGI702HXN334KovoMZ+n3DXgdukxpATpUqhawTVTRP
-	 USyKAxz3YdMQD56p1o3GMCEVivHUwZjjE0DNJO2WY0IM5iEeIZD8tkcrbEFebc3WWN
-	 azN+oACyyFPQc7bqtbYeSDryPi1LOavxCWBpi6LplpnBA5tXEYoseTpgoTIQbEJP9b
-	 Xucx1txWiOw1G2PGgpigi85RjhUHP3Z1D53LqS2d5mRsL8A56zZlxf+CBNyzbcFlGW
-	 y18HdmlxsQCNA==
+	b=ZdBgkcE79NCYV6UbqXlSXhquJlxduU8OrYBpfEJYAuLPbEjuXTIxozd+YvW+ZzgEI
+	 owR+dWLJ9KPcGi0LyyihhRjer0BL854e4+oE5EcRpdroszdIqOCCiwDiutg6P7fctj
+	 J5PLHB+08UvUy1gXRbXuyp+6birKkJdkDOsFquvQsxyrIxbUEZcm0RIvF1P9SuJUdX
+	 2kFD3TqX89fGbf4kDc5uWUXwx66Lrs0s2NZMgypUz/HcNwHHNXMTwvKk1JHewuIwh3
+	 Vj3v/u1xtb1IFm51+oi/Qb4Gydyfvx3qpVJlmn3jm829Z2DwZvy6hXyskiPFndKAve
+	 g/7ebtyHRvONw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6987C60640;
-	Mon, 14 Dec 2026 08:29:03 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id D77BA105
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 08:29:01 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B212580DF7;
+	Mon, 14 Dec 2026 08:34:51 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3D8EAD3
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 08:34:51 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C846180DEA
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 08:29:01 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 267B940121
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 08:34:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hLU8Aor62q07 for <intel-wired-lan@lists.osuosl.org>;
- Mon, 14 Dec 2026 08:29:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 99FCE80DE5
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=45.254.49.197
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=45.254.49.197;
- helo=mail-m49197.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id M5TX5rla0MKK for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 14 Dec 2026 08:34:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org EA22A40108
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=101.71.155.101
+X-Greylist: delayed 304 seconds by postgrey-1.37 at util1.osuosl.org;
+ Mon, 14 Dec 2026 08:34:47 UTC
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=stu.pku.edu.cn
-Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
  unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn
- header.a=rsa-sha256 header.s=default header.b=er8tAXWy
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com
- [45.254.49.197])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 99FCE80DE5
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 08:28:54 +0000 (UTC)
+ header.a=rsa-sha256 header.s=default header.b=V38xDq+h
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=101.71.155.101;
+ helo=mail-m155101.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn;
+ receiver=<UNKNOWN> 
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com
+ [101.71.155.101])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id EA22A40108
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 08:34:45 +0000 (UTC)
 Received: from AAStation.lan (unknown [58.206.232.49])
- by smtp.qiye.163.com (Hmail) with ESMTP id 70d380219;
- Mon, 14 Dec 2026 16:28:50 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70d389484;
+ Mon, 14 Dec 2026 16:29:39 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>,
  Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
  intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] ice: add the NAPI instances before registering the netdev
-Date: Mon, 14 Dec 2026 16:28:49 +0800
-Message-ID: <20261214082849.2496810-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Richard Cochran <richardcochran@gmail.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH net] ixgbe: ptp: init timecounter before registering the clock
+Date: Mon, 14 Dec 2026 16:29:39 +0800
+Message-ID: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab367a03a1kunmd9f0a0ff1901d3
+X-HM-Tid: 0aa273abf7ae03a1kunmadddab6b1902ed
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTk9JVk8aSkJOQxpKH0pJT1YeHw
- 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
- NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTE5IVkofH0JCQ0hMHhhNH1YeHw
+ 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+ ++
 DKIM-Signature: a=rsa-sha256;
- b=er8tAXWy7/5jRXbaYTTgwChkpDtQvyK2ccYZpgytdI83eZNSeafuPcQ3Sh1A1r04ru+vcmmf4TjuF48P0mtTtn2Q3djSQVUNgUFzVYJGXw6totNQNsPmJOMHbRvLH6+5xd3BGFjfeCo9dOu3MuFfPT14mqITlxjI3RuI6aKNNtM=;
+ b=V38xDq+hsZTsiwrxDCzOZrR6LolQP0pxYUOATm6I1cqvvnKjfx+N1RFGx+DHBB75oCqmZUhtBVXhO/7w722+YYwaVF4Axw17nTps2fctdmCuwI0zED3+Zab3VcEiR5qlPBXHRhoJLPFiaAHXqoFGtwRLgpEeuYdqk1sQSv0g4jI=;
  s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1; 
- bh=yqxGxxwQZsbUcOgqb/NEy2B8Ld5uylR09XHBpEEUvsc=;
+ bh=o51yB0vZg18ee2HT1GJngFB87COHdT2ObyxKp5pOIQk=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -127,79 +127,72 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ice_load() registers the netdev and only then calls ice_napi_add();
-ice_sf_cfg_netdev() does the same for subfunction netdevs.  Once
-register_netdev() returns, user space can open the device: ice_open()
-then consumes q_vector->napi while napi->config, napi->dev and
-NAPI_STATE_SCHED are still unset, which ends in a NULL dereference in
-the XPS path, then in libeth, then in the napi_enable() BUG_ON.
-
-Move ice_napi_add() ahead of register_netdev() in both paths;
-free_netdev() on the failure paths releases the NAPIs again.
+ixgbe_ptp_init() registers the PTP clock, and thus exposes /dev/ptpN,
+before ixgbe_ptp_reset() initializes adapter->hw_cc and adapter->hw_tc.
+A process with access to the clock device that reads it in that window
+reaches timecounter_cyc2time() with tc->cc == NULL, and clock_settime()
+calls through the zero cc->read pointer.  Initialize the timecounter and
+ptp_tx_work before ptp_clock_register().
 
 Found by static analysis; compile-tested only (no runtime test on
 hardware).
 
-Fixes: 5b246e533d01 ("ice: split probe into smaller functions")
-Fixes: 8f9b681adb44 ("ice: implement netdev for subfunction")
+Fixes: 1a71ab24914b ("ixgbe: (PTP) refactor init, cyclecounter and reset")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+Compile-tested on v7.3 (c03c1a14507d) at the object level with the
+default and W=1 configurations: no new warnings.  The patch applies
+cleanly to v7.4-rc6 (292ac9b693fa).  Not runtime-tested: the PTP clock
+is only registered on 82599/X540/X550 hardware, which is not available
+here.
 
-Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
-W=1, before and after the change: no new compile warnings; the modpost
-unresolved-symbol warnings from the missing LIBETH/LIBIE/PACKING/PLDMFW/
-DPLL libraries are identical before and after.  The patch applies cleanly
-to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.  No runtime
-test was possible.
+ drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
- drivers/net/ethernet/intel/ice/ice_main.c   | 4 ++--
- drivers/net/ethernet/intel/ice/ice_sf_eth.c | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 9644b25..d005700 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -5065,6 +5065,8 @@ int ice_load(struct ice_pf *pf)
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+index 6885d2343c48..43f2ced4031d 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+@@ -1375,8 +1375,10 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
+ 	long err;
  
- 	SET_NETDEV_DEVLINK_PORT(vsi->netdev, &pf->devlink_port);
+ 	/* do nothing if we already have a clock device */
+-	if (!IS_ERR_OR_NULL(adapter->ptp_clock))
++	if (!IS_ERR_OR_NULL(adapter->ptp_clock)) {
++		ixgbe_ptp_reset(adapter);
+ 		return 0;
++	}
  
-+	ice_napi_add(vsi);
-+
- 	err = ice_register_netdev(vsi);
- 	if (err)
- 		goto err_register_netdev;
-@@ -5073,8 +5075,6 @@ int ice_load(struct ice_pf *pf)
- 	if (err)
- 		goto err_tc_indir_block_register;
- 
--	ice_napi_add(vsi);
--
- 	ice_init_features(pf);
- 
- 	err = ice_init_rdma(pf);
-diff --git a/drivers/net/ethernet/intel/ice/ice_sf_eth.c b/drivers/net/ethernet/intel/ice/ice_sf_eth.c
-index a730aa3..3b39a53 100644
---- a/drivers/net/ethernet/intel/ice/ice_sf_eth.c
-+++ b/drivers/net/ethernet/intel/ice/ice_sf_eth.c
-@@ -60,6 +60,8 @@ static int ice_sf_cfg_netdev(struct ice_dynamic_port *dyn_port,
- 	netdev->netdev_ops = &ice_sf_netdev_ops;
- 	SET_NETDEV_DEVLINK_PORT(netdev, devlink_port);
- 
-+	ice_napi_add(vsi);
-+
- 	err = register_netdev(netdev);
- 	if (err) {
- 		free_netdev(netdev);
-@@ -146,8 +148,6 @@ static int ice_sf_dev_probe(struct auxiliary_device *adev,
- 		goto err_netdev_decfg;
+ 	switch (adapter->hw.mac.type) {
+ 	case ixgbe_mac_X540:
+@@ -1436,6 +1438,8 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
+ 		return -EOPNOTSUPP;
  	}
  
--	ice_napi_add(vsi);
++	ixgbe_ptp_reset(adapter);
++
+ 	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_caps,
+ 						&adapter->pdev->dev);
+ 	if (IS_ERR(adapter->ptp_clock)) {
+@@ -1472,16 +1476,12 @@ void ixgbe_ptp_init(struct ixgbe_adapter *adapter)
+ 	 */
+ 	spin_lock_init(&adapter->tmreg_lock);
+ 
++	INIT_WORK(&adapter->ptp_tx_work, ixgbe_ptp_tx_hwtstamp_work);
++
+ 	/* obtain a PTP device, or re-use an existing device */
+ 	if (ixgbe_ptp_create_clock(adapter))
+ 		return;
+ 
+-	/* we have a clock so we can initialize work now */
+-	INIT_WORK(&adapter->ptp_tx_work, ixgbe_ptp_tx_hwtstamp_work);
 -
- 	devl_register(devlink);
- 	devl_unlock(devlink);
+-	/* reset the PTP related hardware bits */
+-	ixgbe_ptp_reset(adapter);
+-
+ 	/* enter the IXGBE_PTP_RUNNING state */
+ 	set_bit(__IXGBE_PTP_RUNNING, &adapter->state);
  
 -- 
 2.43.0
