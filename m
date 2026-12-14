@@ -2,125 +2,123 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5EF606A32C
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 14 Dec 2026 14:35:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBD6606A6A3
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 14 Dec 2026 14:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ED5qzFwE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMF52WeH
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=D0sTrUEg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKAsBtal
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 852A280E6D;
-	Mon, 14 Dec 2026 14:35:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8728C80E7D;
+	Mon, 14 Dec 2026 14:39:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gLd2R9S129vj; Mon, 14 Dec 2026 14:35:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BB03780E6F
+ id RM3_gPgkZG92; Mon, 14 Dec 2026 14:39:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A43CF80E6F
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797258931;
-	b=gr8YdBz3iMJMZ/mzexSYxxpcsLAqmpRZx1FWtaBuBm12+ngm+RzBVDhuLiBYBQQwhx6J
-	 cquyWeWleGikS3yXWDvA85/YBrjj4+IE1UJVlIOb9reujzC/TGd80FryeJfxazgkvnQaj
-	 X0szBTFzkQn+nBFxXjcT9eiF4raSnNPp09e/fYnsOEndqB8UGMXuWBbHYkuG27qCN+kB/
-	 mxozbH4iL7u4cHTCueKzQskjoR+GWR888Zqlm/NhhOzbio2ktJyJt3UYJ7+z8Kh9/BDWN
-	 DeP13JFPq2TU7F9u9k5NewNWSThZ2gZ+Mx0RmmExtNC9WN3LBoTq3EaP2UFp9YqIGSw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797259198;
+	b=lb2S7zgV2pWcQCoTJTN86IM/LfRv+m6TqfqJaElTLeKo1umggTF6g3lTlu8u2Ma5H6O4
+	 VyM8rv+3+gGJcu08WICGM+XO66wF9kKYHihBHDp/5gB2otA8vbp2qASqlIpI3pRue9QXM
+	 OR2cEaH1D/z+RvO83RSInRdhhReoeWwoLqFmsL3c1oPAVWoRtg8smj2fWRSpoD8nIMCwJ
+	 +KTMwLAe045UUrGiHPQ4vAwIuB3eQmhS4cMPLYyWE1QatRfBlU2KPJeNp/OJ8nE+RegRA
+	 kZJ3cNIwmCTKVjHy2SshmfKk+zUk92qM3ehLYpAji26aFG7NnBW0MW1ojAGarpQkssQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797258931;
+	c=relaxed/relaxed; t=1797259198;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
+	 Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=/vOLkMjFRmBPg+2fKKXRWYsHpP+p4eG/2g+ppqM5AUU=;
-	b=QPc54ZCM/3GIFkfwo7iutooC6OJzQEYn3sj+oFx3I0iFPL9ruE0ZVDDSfD1COqFQhylk
-	 tXYfQZ2n4c9E6AjFa3lbNonmbybZOLAe9nCepPaLdK6OuOZOkSO0w3SbkUZDG20zS1vWd
-	 9cgZvl1/ZZAmn3ROALnebNfl59hDirFuSMBBdUP/S1xy3XtuqGxzDMOWYt2RbzdkI33vv
-	 Akxv7GNrFKcF/Jx0hJ95iAJxtKPve2vL1l/FjCX5dZ/7ZyarwXjIjzLbC0EnBEvYokBMd
-	 cbwvdIgIL0jWs4uxS4Ep4VyDHsHl+mgPGqjRyVG1V/hNJG0KSf20s+d//DDTR4X5kbA==
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=vzeXMx6K8itA2hnA78Btnf20QaUxJv8TrgsGmnVsLPA=;
+	b=gcHD3oO6PWJSXovU9RJJEMoH5uoE7uvlRbVmyhozK74BSSM/0PNOIJoa8v+F6N1eSex6
+	 oI4IEpQ5X2hBb1ee7meGG3gVDknU5XADT5G7B7iH9yi85NxIVogPFbotU9d24MRNVcaqO
+	 OStO7hD+IDExyKycRjoczw0k/IUkgzsExQfhNsmVRtj3jhQUVkLoPt2YXbjUao/j9/7d/
+	 Q82hBryBUoIorQPdsoTUtZhmD5em40ymAV2hL8hnDOfiwihs2O79C9CMOoVgXwYLSLUuC
+	 I3ufntL02KgGv4rae/GEal621gZ1htwEYRenqw65zGN10S46a2oZKFSRkxlA1E9uSKw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMF52WeH;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797258931;
-	bh=/vOLkMjFRmBPg+2fKKXRWYsHpP+p4eG/2g+ppqM5AUU=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
+	s=default; t=1797259198;
+	bh=vzeXMx6K8itA2hnA78Btnf20QaUxJv8TrgsGmnVsLPA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=ED5qzFwE+cPmPnRTMHte/6mJyyPCw46CB4NZTb1Dx6PUqtFL5XAFv0HZh9qgQkrrp
-	 e7WY4IHPWmbyl+egP4MeKF/jNSPmY5vRJVkcgnyZ3ONPH4uvoYZi/YBVBdpU5VGjvj
-	 bVzEg6zYCuEAWV6NWNx3edhtpnk2i8xVLcNMrHd/rMCvLjkySs1Lyobe5jUDyxAj3r
-	 Ky+ZSI/rBhv2h+dS1T6puoBPcpGUrCubVPkt1JTVnP25mHbySi5wq3alBe/DgQU/wa
-	 45JKVAf7Dis3k1XRbB8Q3LXbqhbPDOm+9na2K/kRLytoeAsUK7USAgtHKnupw+yEu7
-	 HiZTF7Dou1+dQ==
+	 From;
+	b=D0sTrUEg5Dp/scaHEDxswWqcBcJ9j1Nu/wY7dbtrgysTgL7IJAkCGImDN052G8CbG
+	 uRU3c7QJ63oIY55tDTWFTu9H6Ig+QU4epzFSBdBHV9HX0ua89/ifozySMS/HR4Tbiy
+	 yxTAWeiOl/dYRdhDxUE2JcdNqbvv+R4KeqvNampaSp9G30xHVeAn5dr7DKqoUShQh9
+	 c698apIei4vk+sqprBkJ8lecVWjMZQ6rJw6qK9tZv7xiBzLPpYFLl7K4KpLMWoKd/l
+	 k7oLKENoKVzT4F0x6pmLJXjl4mfkM1xz4eg379KxElorKOgsDyuTVubGes/LB9GK/g
+	 weO8qcSa0pLiQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BB03780E6F;
-	Mon, 14 Dec 2026 14:35:31 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 95D0C778
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 14:35:30 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A43CF80E6F;
+	Mon, 14 Dec 2026 14:39:58 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id D216A111
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 14:39:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 7B4CE80E6D
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 14:35:30 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id C445D40689
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 14:39:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5m1FEWN0z4IV for <intel-wired-lan@lists.osuosl.org>;
- Mon, 14 Dec 2026 14:35:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 707A480E6F
-Authentication-Results: smtp1.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Do2sS2ruZj8b for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 14 Dec 2026 14:39:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CE7B3405A2
+Authentication-Results: smtp4.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=bjorn@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=JMF52WeH
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 707A480E6F
- for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 14:35:28 +0000 (UTC)
+ header.s=k20260515 header.b=CKAsBtal
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id CE7B3405A2
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 14:39:55 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E4D0F621AE;
- Mon, 14 Dec 2026 14:35:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0F31F00936;
- Mon, 14 Dec 2026 14:35:25 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9B6D141ACD;
+ Mon, 14 Dec 2026 14:39:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056401F01564;
+ Mon, 14 Dec 2026 14:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797258926;
- bh=/vOLkMjFRmBPg+2fKKXRWYsHpP+p4eG/2g+ppqM5AUU=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JMF52WeHKmMTm3SdDCRC1vuwek/5lJFqMnfh3Z/DUUMAvQ7y4vtn7DkHwYUUW5dIa
- x53O+pEbKgXOkESB0OqU1iT9dUZgN/i+tjyP2E9LQJF+StEK6i+weNTk/tIx5a9trh
- TP2Obi/v/+UM7aYohXKxLjPCjnJHxI4cWAkkgEefTxmuZcvjGhVWr+evjujXO/aIxR
- 4aSPoiVzS6iXWL8wWXqsUf6mygcI+hdjx79b1YjBv2oQoAbWng9HbDxfX8S0jajL+s
- zlqWoscdikmSmsqCzJHmyFMtANNSPYYahcfVK0hjUd3PRDZCGvZZoRPBkhXmj41Yzx
- 0JNYnUzP13aYw==
-Message-ID: <sashiko-outbox-268707@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to
- decouple the IPv4 stack
-To: "Fernando Fernandez Mancera" <fmancera@suse.de>
-Cc: linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- mptcp@lists.linux.dev, linux-security-module@vger.kernel.org,
- marek.lindner@mailbox.org, sw@simonwunderlich.de, antonio@mandelbit.com,
- sven@narfation.org, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>,
- "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797259194;
+ bh=vzeXMx6K8itA2hnA78Btnf20QaUxJv8TrgsGmnVsLPA=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=CKAsBtal8Z92n3BW8WNhHRfT4ar1id290rOOgwMaE8jCmP4TizXrcQQMr+/jYRmQn
+ yYTvbtMlfB8Y6cMX2M3BNZuE6Wjbo+QNghgPlqKSpbW91ipMt4XxPGWdHxZCFHBFBc
+ frzZgrFzuhk1Ta/9c5bHoty02tKHLE3NS6MjzS8xmBoRSzxI8V2vb7cnBBJtcYszp1
+ Qp9sztjPuzNpAdl74dbgRV0QxrMIIaHqFtr0nrfcg+LZbUCHr2/7pHwJJCmz/b4UBt
+ Cs8N6Vc2EfKYrDejmldd+sx/fyWAMX0qrDkryUs7OFE46QKy2QvdlyW39kgFFIn4bn
+ Wo/OLINSAYU9Q==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@gmail.com>
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>, netdev@vger.kernel.org,
+ maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ kerneljasonxing@gmail.com, intel-wired-lan@lists.osuosl.org,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com
+Subject: Re: [PATCH net-next v2 02/11] xsk: add USO support for zero-copy
+ drivers
+In-Reply-To: <CAJ8uoz1-5g_32162dADFYSJyYyPfJXXXmjFRErMdSPT+Hvi8gg@mail.gmail.com>
+References: <20261208120959.1194255-1-magnus.karlsson@intel.com>
+ <20261208120959.1194255-3-magnus.karlsson@intel.com>
+ <87qzfpumxm.fsf@all.your.base.are.belong.to.us>
+ <CAJ8uoz2PqPUSH5AACY9rjV8ALwhaLYe9qNbdPwcsF=OeRoBxEQ@mail.gmail.com>
+ <878q1wt734.fsf@all.your.base.are.belong.to.us>
+ <CAJ8uoz1-5g_32162dADFYSJyYyPfJXXXmjFRErMdSPT+Hvi8gg@mail.gmail.com>
+Date: Mon, 14 Dec 2026 15:39:51 +0100
+Message-ID: <87o6aorknc.fsf@all.your.base.are.belong.to.us>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:35:25 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -131,7 +129,6 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
@@ -139,94 +136,172 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: quic: IP_QUIC selects NET_UDP_TUNNEL without depending
-  on IPV4
-- [Low] ipv6: unnecessary CONFIG_IPV4 dependency on IPV6_ILA and
-  IPV6_MROUTE
---
+Magnus Karlsson <magnus.karlsson@gmail.com> writes:
 
-commit 9646b458fe0f2f3102fc434e25acce388f9d036d
-Author: Fernando Fernandez Mancera <fmancera@suse.de>
+> On Fri, 11 Dec 2026 at 12:00, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wr=
+ote:
+>>
+>> Magnus Karlsson <magnus.karlsson@gmail.com> writes:
+>>
+>> > On Thu, 10 Dec 2026 at 17:20, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>=
+ wrote:
+>> >>
+>> >> Magnus Karlsson <magnus.karlsson@intel.com> writes:
+>> >>
+>> >> > Let zero-copy drivers offer the UDP Segmentation Offload (USO) that=
+ the
+>> >> > previous patch added for copy mode. Drivers advertise support with
+>> >> > tmo_supports_uso in their xsk_tx_metadata_ops, which is reported to
+>> >> > user space as the new tx-uso-zc netdev XSK feature. A pool bound in
+>> >> > zero-copy mode keeps tx_uso_supported only on such drivers. Drivers
+>> >> > without tmo_supports_uso keep handling a USO request as invalid
+>> >> > metadata, so xsk_tx_metadata_request() ignores the packet's metadat=
+a, as
+>> >> > before.
+>> >> >
+>> >> > The core exports xsk_tx_uso_validate() from the previous patch and =
+three
+>> >> > new helpers for drivers. xsk_tx_uso_parse() snapshots the Tx metada=
+ta of
+>> >> > a packet, copies its header into kernel-owned memory supplied by the
+>> >> > driver and validates it with the validator from the previous patch,=
+ so
+>> >> > that user space cannot change the header after it has been validate=
+d. As
+>> >> > in copy mode, requests that produce more than one datagram also need
+>> >> > NETIF_F_GSO_UDP_L4 on the device and must be within its GSO limits,
+>> >> > gso_max_segs and gso_max_size or gso_ipv4_max_size, or the request =
+is
+>> >> > dropped. Launch time is not supported
+>> >> > in zero-copy mode. xsk_tx_uso_prepare_headers() prepares the copied
+>> >> > header for hardware segmentation, by clearing the IP length and che=
+cksum
+>> >> > fields and removing the aggregate length from the UDP checksum seed.
+>> >> > xsk_tx_invalid_descs() lets a driver count dropped requests in
+>> >> > tx_invalid_descs. With a shared UMEM the owning socket is unknown, =
+so
+>> >> > they are then only counted when a single socket transmits on the po=
+ol.
+>> >>
+>> >> Sorry for the slow turnaround, Magnus! This patch had me thinking abo=
+ut
+>> >> userland discoverability/feature support, and default behavior. More
+>> >> later...
+>> >
+>> > No worries and thanks for the review.
+>> >
+>> >> [...]
+>> >>
+>> >> > diff --git a/Documentation/networking/xsk-tx-metadata.rst b/Documen=
+tation/networking/xsk-tx-metadata.rst
+>> >> > index 5a002ddbb1af..984618fe8b42 100644
+>> >> > --- a/Documentation/networking/xsk-tx-metadata.rst
+>> >> > +++ b/Documentation/networking/xsk-tx-metadata.rst
+>> >>
+>> >> > @@ -237,6 +259,13 @@ Query the ``xsk-features`` attribute in
+>> >> >  - ``tx-timestamp``: device supports ``XDP_TXMD_FLAGS_TIMESTAMP``
+>> >> >  - ``tx-checksum``: device supports ``XDP_TXMD_FLAGS_CHECKSUM``
+>> >> >  - ``tx-launch-time-fifo``: device supports ``XDP_TXMD_FLAGS_LAUNCH=
+_TIME``
+>> >> > +- ``tx-uso-zc``: driver supports ``XDP_TXMD_FLAGS_USO`` in zero-co=
+py mode
+>> >> > +
+>> >> > +``tx-uso-zc`` reports driver capability. In both modes, segmentati=
+on is
+>> >> > +also switched by the device's ``tx-udp-segmentation`` feature, sub=
+ject to
+>> >> > +the limits described in the UDP Segmentation section. A driver may=
+ also be
+>> >> > +unable to offer USO in some configurations and then ignores USO re=
+quests,
+>> >> > +as drivers without ``tx-uso-zc`` do.
+>> >>
+>> >> With timestamps we can lose the timestamp but still send a valid pack=
+et.
+>> >> With launch time, it can go out at the wrong time. And with checksums,
+>> >> we can send a packet with a bad checksum if the driver doesn't do the
+>> >> offload. So our TX metadata already has some loose semantics.
+>> >>
+>> >> For the sake of discussion: I wonder if we really want another footgu=
+n?
+>> >> With USO, ignoring the request changes the packet layout itself. I me=
+an,
+>> >> we can end up with unsegmented packet w/o checksum?
+>> >
+>> > Yes, and you are right we do not want this. We want the same semantics
+>> > as in copy-mode: a request is either segmented by the device or
+>> > dropped and counted. So strict semantics it is.
+>> >
+>> >> Could the feature bit reflect the actual configuration instead? Or wo=
+uld
+>> >> that need a per-queue configuration, which maybe hints for a need of a
+>> >> query/validate interface on the socket layer?
+>> >
+>> > I do not think a feature bit would be reliable as conditions can
+>> > change after binding. A per-queue bit could be stale by the time an
+>> > application reads it due to device changes.
+>>
+>> Right... maybe just keep it for discovery, and let bind check whether
+>> the queue can actually do what the app needs.
+>>
+>> >> Also, could we drop and count requests that can't be fulfilled? For m=
+e,
+>> >> if a user requests an offload, and gets something else. That's...
+>> >> run-time debugging no one wants. I'd rather have a fail, and the app =
+can
+>> >> do the splitting itself if bind fails.
+>> >
+>> > Agreed. How about something like this for a v3:
+>> >
+>> > * USO becomes opt-in with a new bind flag, e.g., XDP_USE_USO or just
+>> > XDP_USO. Reserving Tx metadata space no longer implies USO, which
+>> > should answer your question for patch 4.
+>> >
+>> > * A zero copy bind fails if the driver cannot offer USO on that queue.
+>> > The application then finds this out by bind time and can segment the
+>> > packet itself.
+>> >
+>> > * After bind, a USO request that cannot be segmented is dropped and
+>> > counted, never sent as is.
+>> >
+>> > With this, I think your table below should have no "silently ignored"
+>> > rows left and zero-copy behaves like copy mode.
+>>
+>> Instead of XDP_USE_USO, maybe have one pre-bind socket option with a
+>> mask of required TX offloads? USO can be the only bit we support for
+>> now. Then, reserving metadata space wouldn't opt in. The mask says what
+>> the bind must support; the TX metadata still says what to do for each
+>> packet.
+>
+> Sounds better. How about reusing the XDP_TXMD_* flags for this
+> setsockopt? Only USO will have an effect at the moment, but others
+> might want to have this "strict" feature in the future.
 
-ipv4: introduce CONFIG_IPV4 to decouple the IPv4 stack
+Exactly -- that was what I was thinking.
 
-This commit introduces the CONFIG_IPV4 Kconfig symbol (defaulting to y) to
-begin decoupling the IPv4 stack from core INET, moves IPv4-specific
-objects in net/ipv4/Makefile under obj-$(CONFIG_IPV4), and adds IPV4
-dependencies to networking features, drivers, and filesystems across the
-tree.
+>> If the queue can't provide USO, fail the bind so the app can split the
+>> packets itself. If support goes away after bind, drop the request and
+>> return its buffers. Don't send it unsplit...
+>>
+>> Makes sense?
+>
+> Another question is the tx_offload_dropped counter. Should it count
+> dropped descriptors or packets? The first is always well defined even
+> when packets are messed up and the other counters on the Tx side are
+> also per descriptor. Counting packets though makes more sense from an
+> application point of view. Both units are already used for counters,
+> for example rx_invalid_descs (descriptors) and rx_dropped (packets).
+> What do you think?
 
-[ ... ]
+Hmm... I'd count failed offload requests, i.e. packets before
+segmentation. If I change my UMEM chunk size, I'd rather not see a
+different number of offload failures for the same workload.
 
-> diff --git a/net/ipv4/Kconfig b/net/ipv4/Kconfig
-> index 3545fb0a045b3..f34e31f06c7fc 100644
-> --- a/net/ipv4/Kconfig
-> +++ b/net/ipv4/Kconfig
+For messed up descriptor chains we already have tx_invalid_descs. Once
+we've identified an offload request and can't fulfill it, I'd bump
+tx_offload_dropped by one. Wdyt?
 
-[ ... ]
+Still think pool-level accounting makes sense here!
 
-> @@ -315,11 +324,13 @@ config NET_IPVTI
-> =20
->  config NET_UDP_TUNNEL
->  	tristate
-> +	depends on IPV4
->  	select NET_IP_TUNNEL
->  	default n
 
-[Severity: Medium]
-Should IP_QUIC in net/quic/Kconfig also depend on IPV4?
-
-IP_QUIC selects NET_UDP_TUNNEL while only depending on INET and IPV6.
-Once CONFIG_IPV4 can be disabled, enabling IP_QUIC with IPV4=3Dn causes
-Kconfig unmet direct dependency warnings for NET_UDP_TUNNEL and
-NET_IP_TUNNEL.
-
-It also forces ip_tunnel.o and udp_tunnel.o into an IPv4-disabled build
-even though net/quic/family.c relies on IPv4 routing and tunnel xmit
-helpers such as ip_route_output_flow() and udp_tunnel_xmit_skb().
-
-[ ... ]
-
-> diff --git a/net/ipv6/Kconfig b/net/ipv6/Kconfig
-> index c3806c6ac96f9..f83efc1505cc4 100644
-> --- a/net/ipv6/Kconfig
-> +++ b/net/ipv6/Kconfig
-
-[ ... ]
-
-> @@ -119,6 +123,7 @@ config IPV6_MIP6
-> =20
->  config IPV6_ILA
->  	tristate "IPv6: Identifier Locator Addressing (ILA)"
-> +	depends on IPV4
->  	depends on NETFILTER
->  	select DST_CACHE
->  	select LWTUNNEL
-
-[ ... ]
-
-> @@ -256,7 +265,7 @@ config IPV6_SUBTREES
-> =20
->  config IPV6_MROUTE
->  	bool "IPv6: multicast routing"
-> -	depends on IPV6
-> +	depends on IPV4 && IPV6
->  	select IP_MROUTE_COMMON
->  	help
->  	  Support for IPv6 multicast forwarding.
-
-[Severity: Low]
-Do IPV6_ILA and IPV6_MROUTE need to depend on IPV4?
-
-Neither net/ipv6/ila/* nor net/ipv6/ip6mr.c (with IP_MROUTE_COMMON in
-net/ipv4/ipmr_base.c) uses symbols gated by obj-$(CONFIG_IPV4).
-
-Keeping these dependencies prevents IPv6-only (CONFIG_IPV4=3Dn) builds from
-enabling IPv6 ILA or IPv6 multicast routing (including
-IPV6_MROUTE_MULTIPLE_TABLES and IPV6_PIMSM_V2).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213142444.4623=
--1-fmancera@suse.de?part=3D1
+Bj=C3=B6rn
