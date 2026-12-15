@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A748606A322
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 19:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A712606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 19:45:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=VWXrXvdU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xv/3qUwh
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FvYvLZKv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1Ej5Hah
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1637360D65;
-	Tue, 15 Dec 2026 19:42:59 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4CB5760DA3;
+	Tue, 15 Dec 2026 19:45:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 08-juORgZ9rb; Tue, 15 Dec 2026 19:42:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A871B60D94
+ id yjs6lLG9IAEv; Tue, 15 Dec 2026 19:45:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E790A60D94
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797363777;
-	b=MBT+rbApiFBS8Q7wDBW8TTWAz24SnFVwyPTCf8LzoXOvR40MvIqNi2NxBnU3pXzvgSfB
-	 UyILzkMCAsUg6oVoRW3o1SuzQR3Eij1DxM3FJmItbcK1T+OM218uqdTezTvObuCe19RKX
-	 HUqN1wMRMtmFV4FY/uafNJu12bZWlDGn0oluJL3cisbxJDgw0DVKPHNUX0dkWXCff6PzT
-	 Sa6l7yMZjV88PE3jB7gJCtURO67VW7v9+0fqBdvQmLd0dYb5z9alEhuWTwrmEdpapJOQM
-	 xaq0heipPoKSDo2qhooYlHLw9lLrLnm3Jds5Xwq3coktAvPWkELBUGPPVQjJrt8XzOg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797363918;
+	b=o2irU1x/7jJpNa6n3Z2bl6AcIJTgMZfglf6lLouwOyT7Es7Zn9UPmyITXP6FM7M/f00T
+	 l+qnYPie0JS4O6Sg239X93eNm+gKApJNzY+V7CSc3CclTGlcb9Gi+HsFQI0qUjbbMTN2k
+	 fVVFywXp72jcAqBi5emJUgkfnYXAf2h1zV8FrHN5QNMoOgdPrMjMzP1jZAqwVE9twQHhS
+	 DG7i8OXoATipuNnjE90/Pi3SvnIP5XT3UhtUGBGZ3puZ9mAuovGFFHkjYwvzzBCKIqNRv
+	 uU2O7k9rk6OEUiHM+nu8eIqNXfQLIlu7bDT0zOyhiqesfFA4ec+myA+FnLJv7DSJYlA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797363777;
+	c=relaxed/relaxed; t=1797363918;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,85 +31,83 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=jb2bk296jYgu/UJCIBvDtsCMHxAGKCKc9uBy8hW/VPQ=;
-	b=VI+/1Lpxz/2HmqWtnYdUs0nWkiKrRn5Y4tSOqK7wBX4CJ4jdJouoKiIzkjPiIRSVBvzD
-	 yhwYa144aNxt+jzS6Gd/wYFEAVv3vLTpEMsUR5nJuaNx21vTPItuzTwP1w5wLp3wdqNvN
-	 9QI8xHpuK8RICgaoc25Rn7KISTGc7OkhwtJrKMWlAySOyDly2dg9c2FKv2m+GpnOj7ghG
-	 OiH/BQaBSiWLIVzq6eWXm6f+fVU5ZaKLqIVwhgHJHG4Lx9aQYy++ollDBbmC2dQuGDh0S
-	 E4B0QWTxlqSWynxUY9pjBMgQzjoZQ1nmZ/lEWtpSIfgnPVLhX6d6BtqzVPdM/UIvXCw==
+	bh=cm/tEMflvrIPCnzuvpZdXqFrCOxfMYWtr38qEj9O+YM=;
+	b=M7DsU4HzlgtVp47rObOf6iKmyen+w9V4gF3lezBXu9Fh5ehN6ldEUinUY8cEMWMZo3A7
+	 KZ5dmCISlMHT7sNwN6EFuf9TQlSzzonDbt/PXDdWyo5dX6MHH1t4pEg+n7md6Jce6kjZo
+	 B+11j6tXzasuR4BLVfnqV+cRfFwaSuOBLbQDD6/rMdeDDkIYyrv6LKlexXvIwp8oZeD2+
+	 6nh4Re+gqzH/OhvZEP5ef25jzZwNv2nuGkDZRr3SsSkfBJhP+MD/G4CKLdH42rM0FowsU
+	 UgOBufo9bXiwMUv//Rst/i9uihYLwb/7OdtjDCQS16YXgNoVvdw42IqoufALpgie7eA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797363777;
-	bh=jb2bk296jYgu/UJCIBvDtsCMHxAGKCKc9uBy8hW/VPQ=;
+	s=default; t=1797363918;
+	bh=cm/tEMflvrIPCnzuvpZdXqFrCOxfMYWtr38qEj9O+YM=;
 	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=VWXrXvdU9Oov2flMVKuxWNDdMxApRaSd7GUjPGrfH7oyLZog3vuwXdND0N5GYhvmO
-	 BLSK0n/D7VCRo69T4uj5KVQ5ahUov/II79uoRhIwUR4htGsQgj4ISywZP60x+9lMA8
-	 Q+y+88vtBD5ycv7Pw+BDrCPOwTEehkqFs5WPRnPlorgnP/IRKMe/LBxrY1ioj+nbhA
-	 tVOl+xMkJGjwsKCN52MA1e1SZ/B3+fI6I1aLVGjLWafFnSPLwey1iWkt/IBiDfUy9w
-	 tWquZYnfKwTPJQCj1TsWALzLGYd03u35u2HNb3/fj76xPJit5zmCIeGhSe7z01fs/5
-	 UQ/DpCcOI6iug==
+	b=FvYvLZKvgasCweTpskjOETM0oNmAWEHUwni6cVjmccWnajukZB0+7LfIN7+0ines1
+	 UzWzKD86MryNKx6GmMhwWeI7ZZhgzW7filwP3HZP4gxR/pKIh44Ne8XlNqlCQi2MFi
+	 SnAfE9y5GrsHJhjZA+z+h3vQjygAlLEC4eATHVBoyqPB/XiaoQ6CqMUkbZEmcsUCzU
+	 w7UkEiNjkhfoCZE0aJeQxpXvlQHetJjpqooX7Q7qpOeqbTAcqVAvDYI73EsjevZWnA
+	 z5DVdTbn2P4JxjJBuj4NNqdEffPvwtPEqfVrM9+EKHEFW2b5seYabwGOdwKD20woBc
+	 OWYUSG859sN1w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A871B60D94;
-	Tue, 15 Dec 2026 19:42:57 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 0D5871BF
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:42:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E790A60D94;
+	Tue, 15 Dec 2026 19:45:17 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 92D251BF
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:45:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id E808C81F45
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:42:55 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 7592E40E26
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:45:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 85I-Cs3x-JJQ for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 19:42:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 585F181F42
-Authentication-Results: smtp1.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YocwBKRJRr7P for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 19:45:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2590D40C1B
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=Xv/3qUwh
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 585F181F42
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:42:53 +0000 (UTC)
+ header.a=rsa-sha256 header.s=k20260515 header.b=n1Ej5Hah
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 2590D40C1B
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:45:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9C48540BA8;
- Tue, 15 Dec 2026 19:42:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62CC31F00936;
- Tue, 15 Dec 2026 19:42:53 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id D4ED5611C3;
+ Tue, 15 Dec 2026 19:45:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782E71F00936;
+ Tue, 15 Dec 2026 19:45:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797363773;
- bh=jb2bk296jYgu/UJCIBvDtsCMHxAGKCKc9uBy8hW/VPQ=;
+ s=k20260515; t=1797363913;
+ bh=cm/tEMflvrIPCnzuvpZdXqFrCOxfMYWtr38qEj9O+YM=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Xv/3qUwhyUOg75NF/nUjuIZ7T9/DrPIO3/E08VEoIqh42/CF7/mX6YPe0Vu0nJ0J+
- RMD3muds8ILg37tdP2ZMAKWOwd8d2WMjauSMrka7MYGZecU/CP01DRmwJNumwV56gg
- akNVCckyXRdVcGxd1kfeN6MvArpwzXfSmqQW8TDhxkEw1TzV+7K1XrrC6HFZ2Tjff/
- aS5i19Py4MW20boXgYuxUGSGgzuRh2WO7r67cSSWrzOxnC+L7ALHQk3b2Fk/3ejIH0
- bsKErTT8EIX+2WUWSoNJCXIPWQ+q6GcI4WzPr7e3y7+rQauV0F3/mDxQ3UXD7HEzQO
- 9zRwVWO1yf/+Q==
-Message-ID: <sashiko-outbox-271365@kernel.org>
+ b=n1Ej5HahR2eXf2hr5j8A1Z72P4XisFSofaVfkoRwX1vej1ZDHKYTksiUWLHdmjKun
+ Iqg+evr6mg9ep6a7MSunW7/C9JgaOc8/MQ5VH1oQpkVywdfOeYD5UJTT2j8RJwh8wy
+ zyrn1Lhp+LzQYbbGJzi18PhCgdsv7f91jq7OyYceui6f2Ei+gATmsNz82jfaEJgOM7
+ La4uT/B/QDbtFd72PJNDVVgQ/46AqVNsAwiSgmfVzpeYDS6tS0a6fLkt7TdehEPFDn
+ 4nP2jORQ9cFulXCHOmV5ULWZGNy9iWizDnpUTeBDV3gYzOHuZYIu0K1hga6GXw/wKP
+ gmi7kgkmvxQoQ==
+Message-ID: <sashiko-outbox-271369@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next v6 11/13] ice: add ACL reset recovery and
- NTUPLE feature toggle
+Subject: Re: [PATCH iwl-next v6 13/13] ice: use ACL for ntuple rules that
+ conflict with FDir
 To: "Marcin Szycik" <marcin.szycik@linux.intel.com>,
  intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261215191529.23032-12-marcin.szycik@linux.intel.com>
+In-Reply-To: <20261215191529.23032-14-marcin.szycik@linux.intel.com>
 References: <20261215191529.23032-1-marcin.szycik@linux.intel.com>
- <20261215191529.23032-12-marcin.szycik@linux.intel.com>
+ <20261215191529.23032-14-marcin.szycik@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 19:42:53 +0000
+Date: Tue, 15 Dec 2026 19:45:13 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,147 +126,133 @@ X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] ice: ice_set_channels() ignores active ACL filters when FD is
-  disabled
-- [Medium] ice: rtnl_lock() stalls on fdir_fltr_lock during ACL init and
-  rebuild
-- [Medium] ice: ACL-to-FDir error path omits FDir profile rollback
-- [Medium] ice: ACL-to-FDir replacement races ctrl VSI reset teardown
-- [Medium] ice: probe-time ACL profile scan takes write lock 128 times
-  without abort
-- [Medium] ice: hw->fdir_fltr_lock destroyed before service task stops
-  on teardown
-- [Medium] ice: ice_rebuild() unconditionally initializes ACL table
-  before netdev attach
-- [Medium] ice: ice_setup_tc_mqprio_qdisc() leaves clobbered ch_rss_size
-  on -EBUSY
-- [Low] ice: unlocked hw->ntuple_active_fltr_cnt read in ice_get_rxnfc()
-- [Low] ice: ice_acl_del_all_fltrs() does O(N^2) scan and redundant AQ
-  tear-down
+- [Medium] ice: aRFS active counter underflow and mismatch in
+  ice_arfs_del_flow_rules()
+- [Medium] ice: devm_kfree() inside arfs_lock in
+  ice_arfs_flush_fltrs_by_flow_type()
+- [Medium] ice: synchronous aRFS flush stalls rtnl_lock() and service
+  task
+- [Medium] ice: ice_set_channels() bypasses filter check when FDir is
+  off and ACL is on
+- [Medium] ice: orphaned ACL profile seg blocks new input sets after
+  failed ACL delete
+- [Medium] ice: TOCTOU race between ice_fdir_has_input_set_conflict()
+  and aRFS sync
 --
 
-commit c09f17657e3d7084215b7b76eb3b568589e68e35
-Author: Marcin Szycik <marcin.szycik@linux.intel.com>
+commit 6e0e046175f89ca1f8d29c015ae001125c59d35d
+Author: Lukasz Czapnik <lukasz.czapnik@intel.com>
 
-ice: add ACL reset recovery and NTUPLE feature toggle
+ice: use ACL for ntuple rules that conflict with FDir
 
-This commit wires ACL filter dispatch into ethtool ntuple, tracks ACL
-enablement via ICE_FLAG_ACL_ENA for the NTUPLE feature toggle, and adds
-reset recovery to recreate the ACL table and replay flow profiles and
-filters during PF resets.
+This commit offloads full-mask IPv4 ntuple rules to the ACL block when
+their input set conflicts with Flow Director or when Flow Director is
+disabled.  It also suspends aRFS for flow types with active ACL rules and
+flushes existing aRFS entries when the first ACL rule of a flow type is
+added.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/e=
-thernet/intel/ice/ice_ethtool.c
-> index eb9e39a4e6829..d9746849c51af 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-> @@ -3131,8 +3131,9 @@ ice_get_rxnfc(struct net_device *netdev, struct eth=
-tool_rxnfc *cmd,
->  	switch (cmd->cmd) {
->  	case ETHTOOL_GRXCLSRLCNT:
->  		cmd->rule_cnt =3D hw->ntuple_active_fltr_cnt;
-> -		/* report max rule count */
-> -		cmd->data =3D ice_ntuple_get_max_fltr_cnt(hw);
-> +		mutex_lock(&hw->fdir_fltr_lock);
-> +		cmd->data =3D ice_ntuple_get_tbl_size(hw);
-> +		mutex_unlock(&hw->fdir_fltr_lock);
->  		ret =3D 0;
->  		break;
->  	case ETHTOOL_GRXCLSRULE:
-
-[Severity: Low]
-Should cmd->rule_cnt =3D hw->ntuple_active_fltr_cnt move inside
-hw->fdir_fltr_lock?
-
-ice_rebuild() and ice_prepare_for_reset() -> ice_remove_q_channels() now
-decrement hw->ntuple_active_fltr_cnt under hw->fdir_fltr_lock without
-holding rtnl_lock. Reading it outside the lock here introduces a data race
-and can return a torn snapshot where cmd->rule_cnt and cmd->data disagree.
-
-[Severity: Medium]
-Can acquiring hw->fdir_fltr_lock here stall global rtnl_lock() across the
-system during probe and resets?
-
-ETHTOOL_GRXCLSRLCNT runs under rtnl_lock() with no reset-in-progress check.
-Because ice_load() registers the netdev before ice_init_acl() runs, and
-both ice_init_acl() and ice_rebuild() hold hw->fdir_fltr_lock across
-ice_acl_create_hw() (up to 128 profile-reset change-lock cycles plus up to
-3,072 table-initialization AdminQ commands and filter replay), any
-concurrent ethtool -n query will block unrelated netdev and routing
-operations until the entire AdminQ sequence completes.
+> diff --git a/drivers/net/ethernet/intel/ice/ice_arfs.c b/drivers/net/ethe=
+rnet/intel/ice/ice_arfs.c
+> index 2c7d211ab779b..d1aeb893a5ad6 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_arfs.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_arfs.c
 
 [ ... ]
 
+> @@ -118,17 +125,24 @@ ice_arfs_del_flow_rules(struct ice_vsi *vsi, struct=
+ hlist_head *del_list_head)
+> =20
+>  		result =3D ice_fdir_write_fltr(vsi->back, &e->fltr_info, false,
+>  					     false);
+> -		if (!result)
+> -			ice_arfs_update_active_fltr_cntrs(vsi, e, false);
+> -		else
+> +		if (!result) {
+> +			if (e->fltr_state !=3D ICE_ARFS_INACTIVE)
+> +				ice_arfs_update_active_fltr_cntrs(vsi, e,
+> +								  false);
+> +			e->in_hw =3D false;
+> +		} else {
+> +			failed++;
+>  			dev_dbg(dev, "Unable to delete aRFS entry, err %d fltr_state %d fltr_=
+id %d flow_id %d Q %d\n",
+>  				result, e->fltr_state, e->fltr_info.fltr_id,
+>  				e->flow_id, e->fltr_info.q_index);
+> +		}
+
+[Severity: Medium]
+Can using e->fltr_state !=3D ICE_ARFS_INACTIVE as a proxy for whether an
+entry is counted underflow vsi->arfs_fltr_cntrs?
+
+When ice_rx_flow_steer() re-steers an active entry, it decrements the
+active counter and sets fltr_state to ICE_ARFS_INACTIVE while in_hw stays
+true.  On the next sync, ice_arfs_update_flow_rules() sets fltr_state back
+to ICE_ARFS_ACTIVE before releasing arfs_lock; if ice_arfs_add_flow_rules()
+then fails in ice_fdir_write_fltr(), the counter stays at 0 while
+fltr_state is ICE_ARFS_ACTIVE and in_hw is still true.  A later successful
+delete on flush or expiration then decrements the counter a second time
+to -1, causing ice_is_arfs_using_perfect_flow() to return false while aRFS
+rules are still active in hardware.
+
+Similarly, if ice_arfs_flush_fltrs_by_flow_type() runs on a re-steered
+ICE_ARFS_INACTIVE entry before the sync and ice_fdir_write_fltr() fails,
+the entry is freed with the old rule still in hardware while its counter
+is already 0, so the Flow Director input set is not kept locked.
+
+[ ... ]
+
+> +	spin_lock_bh(&vsi->arfs_lock);
+> +	for (i =3D 0; i < ICE_MAX_ARFS_LIST; i++) {
+> +		struct ice_arfs_entry *e;
+> +		struct hlist_node *n;
+> +
+> +		hlist_for_each_entry_safe(e, n, &vsi->arfs_fltr_list[i],
+> +					  list_entry) {
+> +			if (e->fltr_info.flow_type !=3D flow_type)
+> +				continue;
+> +
+> +			hlist_del(&e->list_entry);
+> +			if (e->in_hw)
+> +				hlist_add_head(&e->list_entry, &tmp_del_list);
+> +			else
+> +				devm_kfree(ice_pf_to_dev(vsi->back), e);
+> +		}
+> +	}
+> +	spin_unlock_bh(&vsi->arfs_lock);
+
+[Severity: Medium]
+Should the !e->in_hw entries be collected on a local list and freed after
+releasing vsi->arfs_lock?
+
+Every ice_arfs_entry is allocated with devm_kzalloc_obj(), so each
+devm_kfree() takes dev->devres_lock and linearly scans dev->devres_head.
+Calling it inside a single spin_lock_bh(&vsi->arfs_lock) loop across all
+1024 buckets can stall softirq ice_rx_flow_steer() on all Rx CPUs and
+contend on dev->devres_lock with the hardirq control-ring completion path
+in ice_clean_ctrl_tx_irq().
+
 > diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/driver=
 s/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-> index 9dfff754588fd..e0e6085846255 100644
+> index e0e6085846255..103f633618054 100644
 > --- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
 > +++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
 
 [ ... ]
 
-> @@ -1826,6 +1922,28 @@ static int ice_del_acl_ethtool(struct ice_hw *hw, =
-struct ice_ntuple_fltr *fltr)
->  					  ICE_FLOW_ENTRY_HANDLE_INVAL);
->  }
-> =20
-> +/**
-> + * ice_acl_del_all_fltrs - Delete all ACL filters from the filter list
-> + * @vsi: the VSI being changed
-> + *
-> + * This function needs to be called while holding hw->fdir_fltr_lock
-> + */
-> +void ice_acl_del_all_fltrs(struct ice_vsi *vsi)
-> +{
-> +	struct ice_ntuple_fltr *f_rule, *tmp;
-> +	struct ice_hw *hw =3D &vsi->back->hw;
+> +	/* FDir teardown frees fdir_seg under fdir_fltr_lock */
+> +	mutex_lock(&hw->fdir_fltr_lock);
 > +
-> +	list_for_each_entry_safe(f_rule, tmp, &hw->fdir_list_head, fltr_node) {
-> +		if (!f_rule->acl_fltr)
-> +			continue;
-> +
-> +		ice_del_acl_ethtool(hw, f_rule);
-> +		ice_ntuple_update_cntrs(hw, f_rule, false);
-> +		list_del(&f_rule->fltr_node);
-> +		kfree(f_rule);
+> +	if (!test_bit(ICE_FLAG_FD_ENA, pf->flags)) {
+> +		*conflict =3D true;
+> +		goto unlock;
 > +	}
-> +}
-
-[Severity: Low]
-Does ice_acl_del_all_fltrs() do unnecessary O(N^2) entry-list scans and
-per-entry AdminQ teardown?
-
-For each ACL rule, ice_del_acl_ethtool() -> ice_flow_rem_entries_by_id()
-linearly scans every ACL profile's entries list and issues 6 synchronous
-AdminQ commands (3 action memories and 3 TCAM slices). In ice_deinit_acl()
-this runs immediately before ice_acl_destroy_tbl() deallocates the entire
-ACL table in firmware, and in ice_vsi_manage_acl() and
-ice_remove_q_channels() tearing down profiles via ice_acl_rem_flows() first
-would already drain prof->entries in O(N).
-
-[ ... ]
-
-> @@ -2235,7 +2435,9 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, str=
-uct ethtool_rxnfc *cmd)
->  	hw =3D &pf->hw;
->  	dev =3D ice_pf_to_dev(pf);
-> =20
-> -	if (!test_bit(ICE_FLAG_FD_ENA, pf->flags) && !pf->hw.acl_tbl)
-> +	if (!test_bit(ICE_FLAG_FD_ENA, pf->flags) &&
-> +	    !(test_bit(ICE_FLAG_ACL_ENA, pf->flags) &&
-> +	      READ_ONCE(hw->acl_max_fltr)))
->  		return -EOPNOTSUPP;
 
 [Severity: Medium]
-Does ice_set_channels() still miss active ACL filters when Flow Director is
-disabled?
-
-ice_set_pf_caps() now sets ICE_FLAG_ACL_ENA unconditionally and
-ice_add_ntuple_ethtool() allows programming ACL rules even when
-ICE_FLAG_FD_ENA is clear. However, ice_set_channels() still gates its
-active-filter guard on ICE_FLAG_FD_ENA:
+When ICE_FLAG_FD_ENA is clear and full-mask IPv4 rules are now routed to
+ACL, does ice_set_channels() still prevent shrinking Rx queues while those
+ACL rules are active?
 
 drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_channels() {
 	...
@@ -281,261 +265,140 @@ e\n");
 	...
 }
 
-When Flow Director is unavailable or disabled and ACL rules are active,
-ethtool -L can reduce Rx queues without rejecting or deleting those rules,
-leaving ACL entries (and ice_acl_replay_fltrs() after a reset) steering
-packets to disabled or non-existent queues.
+Because that check is gated on ICE_FLAG_FD_ENA, ethtool -L can proceed to
+ice_vsi_recfg_qs() with fewer Rx queues while live ACL TCAM entries still
+steer matching packets to disabled queue indices, dropping that traffic.
 
 [ ... ]
 
-> @@ -2317,6 +2537,23 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, st=
-ruct ethtool_rxnfc *cmd)
->  	input->fdid_prio =3D ICE_FXD_FLTR_QW1_FDID_PRI_THREE;
->  	input->comp_report =3D ICE_FXD_FLTR_QW0_COMP_REPORT_SW_FAIL;
-> =20
-> +	/* Program the FDir rule before removing the ACL rule it replaces,
-> +	 * so that a failure leaves the ACL rule in place.
+> +	/* A profile with no ethtool FDir filters (fdir_fltr_cnt =3D=3D 0) may
+> +	 * still be locked by aRFS perfect (4-tuple) filters, which keep their
+> +	 * own active counters separate from fdir_fltr_cnt.
 > +	 */
-> +	if (old_fltr && old_fltr->acl_fltr) {
-> +		ret =3D ice_fdir_write_all_fltr(pf, input, true);
-> +		if (ret) {
-> +			ice_fdir_write_all_fltr(pf, input, false);
-> +			goto release_lock;
-> +		}
+> +	if (!old_seg || (hw->fdir_fltr_cnt[flow] =3D=3D 0 &&
+> +			 !ice_is_arfs_using_perfect_flow(hw, flow)))
+> +		goto unlock;
 > +
-> +		ret =3D ice_ntuple_update_list_entry(pf, input, fsp->location);
-> +		if (ret)
-> +			ice_fdir_write_all_fltr(pf, input, false);
+> +	/* Compare the test segment with the existing segment */
+> +	if (memcmp(old_seg, test_seg, sizeof(*test_seg)) !=3D 0)
+> +		*conflict =3D true;
 > +
-> +		goto release_lock;
-> +	}
-
-[Severity: Medium]
-Does this error path leak the Flow Director hardware profile configured by
-ice_cfg_fdir_xtrct_seq()?
-
-When hw->fdir_fltr_cnt[flow] is zero and the replacement rule is
-non-perfect, ice_cfg_fdir_xtrct_seq() replaces the default 4-tuple profile
-in hardware and clears hw->fdir_perfect_fltr. If ice_fdir_write_all_fltr()
-or ice_ntuple_update_list_entry() then fails, jumping straight to
-release_lock without calling ice_fdir_do_rem_flow() leaves the unused
-non-perfect profile programmed and hw->fdir_perfect_fltr cleared, causing
-aRFS to return -EOPNOTSUPP for that flow type until reset or NTUPLE toggle.
-
-[Severity: Medium]
-Can this ACL-to-FDir replacement race with a reset tearing down the control
-VSI's Tx ring?
-
-ice_add_ntuple_ethtool() checks ice_is_reset_in_progress() before taking
-hw->fdir_fltr_lock and does not recheck it after acquiring the lock. Unlike
-the normal FDir path, which calls ice_ntuple_update_list_entry() (and its
-locked reset check) before programming hardware, this branch calls
-ice_fdir_write_all_fltr() first:
-
-CPU0                                 CPU1
-ice_add_ntuple_ethtool()
-  ice_is_reset_in_progress() =3D=3D false
-                                     ice_reset_subtask()
-                                       set reset-in-progress bit
-                                       ice_prepare_for_reset()
-                                         mutex_lock(&hw->fdir_fltr_lock)
-                                         ...
-                                         mutex_unlock(&hw->fdir_fltr_lock)
-                                         ice_pf_dis_all_vsi()
-                                           ice_dis_vsi(ctrl_vsi)
-                                             ice_vsi_close(ctrl_vsi)
-                                               ice_free_tx_ring()
-  mutex_lock(&hw->fdir_fltr_lock)
-  ice_fdir_write_all_fltr()
-    ice_prgm_fdir_fltr(ctrl_vsi, ...)  <-- use-after-free on tx_rings[0]
-
-For ICE_VSI_CTRL, ice_dis_vsi() closes the VSI and frees its Tx ring
-without holding rtnl_lock or hw->fdir_fltr_lock, so ice_prgm_fdir_fltr()
-can write to tx_ring->tx_buf and tx_ring->desc concurrently with their
-deallocation. In addition, if a reset begins between
-ice_fdir_write_all_fltr() and ice_ntuple_update_list_entry(), the -EBUSY
-return causes a rollback ice_fdir_write_all_fltr(..., false) during the
-reset instead of keeping SW in sync via __ice_ntuple_update_list_entry().
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_flow.c b/drivers/net/ethe=
-rnet/intel/ice/ice_flow.c
-> index dedfbbabbbe74..4071ecb30007a 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_flow.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_flow.c
-
-[ ... ]
-
-> @@ -1683,12 +1678,106 @@ static int ice_flow_acl_disassoc_scen(struct ice=
-_hw *hw,
->  	}
-> =20
->  	err =3D ice_aq_program_acl_prof_xtrct(hw, prof_id, &buf, NULL);
-> +	if (!err)
-> +		clear_bit(prof_id, hw->acl_hw_prof_assoc);
-> =20
->  out:
->  	ice_release_change_lock(hw);
->  	return err;
->  }
-
-[ ... ]
-
-> +void ice_flow_acl_reset_pf_profs(struct ice_hw *hw)
-> +{
-> +	for (u8 prof_id =3D 0; prof_id < ICE_ACL_MAX_PROF; prof_id++) {
-> +		if (hw->reset_ongoing)
-> +			break;
-> +		ice_flow_acl_reset_prof_id(hw, prof_id);
-> +	}
-> +}
-
-[Severity: Medium]
-Does ice_flow_acl_reset_pf_profs() need to take the device-wide write
-change lock 128 times on every probe without aborting on persistent errors?
-
-At probe, ice_acl_create_hw() runs this 128-profile scan before checking
-whether ACL table creation is even supported, and
-ice_flow_acl_reset_prof_assoc() unconditionally acquires
-ICE_CHANGE_LOCK_RES_ID for write before querying the profile. Because
-ice_acquire_res() busy-waits with mdelay(10) up to 1 second per lock
-attempt and ice_flow_acl_reset_prof_id() discards all errors, devices
-without ACL support still execute 128 lock-query-unlock cycles and a
-persistent change-lock or AdminQ timeout without hw->reset_ongoing set can
-stall probe for over two minutes while holding devl_lock and
-hw->fdir_fltr_lock. Querying unlocked first and breaking on persistent or
-unsupported-opcode errors would avoid the unnecessary write-lock traffic
-and timeouts.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
-rnet/intel/ice/ice_main.c
-> index 01ab68704f2bc..f3b9c12c77988 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-
-[ ... ]
-
-> @@ -8002,6 +8111,46 @@ static void ice_rebuild(struct ice_pf *pf, enum ic=
-e_reset_req reset_type)
->  		ice_rebuild_arfs(pf);
->  	}
-> =20
-> +	mutex_lock(&hw->fdir_fltr_lock);
-> +	if (hw->acl_prof) {
-> +		/* The stale HW table SW state left by the reset was already
-> +		 * dropped in ice_prepare_for_reset(); hold fdir_fltr_lock
-> +		 * across the hw->acl_prof check, recreating the HW
-> +		 * table/scenario and replaying flow profiles from preserved
-> +		 * SW state, so a concurrent ethtool ACL add cannot race the
-> +		 * check or see half-rebuilt state. Rebuild regardless of
-> +		 * ICE_FLAG_ACL_ENA, since replaying while ntuple is disabled
-> +		 * is already a no-op, and this keeps HW state consistent
-> +		 * with the preserved SW state for whenever it is
-> +		 * re-enabled.
-> +		 *
-> +		 * hw->acl_tbl is always NULL here: ice_prepare_for_reset()
-> +		 * for this reset already freed it, and ice_init_acl() does
-> +		 * not create a table while a reset is in progress.
-> +		 *
-> +		 * If the DDP package reload failed and the PF entered Safe
-> +		 * Mode, ACL cannot be used (probe skips ACL init in Safe
-> +		 * Mode too), so only drop the preserved SW state.
-> +		 */
-> +		if (ice_is_safe_mode(pf)) {
-> +			err =3D -EOPNOTSUPP;
-> +		} else if (!ice_acl_create_hw(pf, false)) {
-> +			err =3D ice_acl_replay_flows(hw);
-> +			if (!err)
-> +				err =3D ice_acl_replay_fltrs(pf);
-> +		} else {
-> +			err =3D -EIO;
-> +		}
-> +
-> +		if (err) {
-> +			dev_err(dev, "Failed to rebuild ACL\n");
-> +			if (vsi)
-> +				ice_acl_del_all_fltrs(vsi);
-> +			ice_acl_rem_flows(hw);
-> +		}
-> +	}
+> +unlock:
 > +	mutex_unlock(&hw->fdir_fltr_lock);
 
 [Severity: Medium]
-Can ice_rebuild() (or ice_prepare_for_reset()) lock hw->fdir_fltr_lock
-after ice_deinit_pf() has already destroyed it?
+Can a concurrent aRFS sync race with ice_fdir_has_input_set_conflict() and
+cause a rule that should fall back to ACL to fail with -EINVAL?
 
-During ice_remove() and ice_devlink_reinit_down(), ice_deinit_pf() destroys
-pf->hw.fdir_fltr_lock before ice_deinit_dev() calls
-ice_service_task_stop(pf) to cancel and fence pf->serv_task:
+ice_fdir_has_input_set_conflict() checks ice_is_arfs_using_perfect_flow()
+without pf->arfs_sync_lock and drops hw->fdir_fltr_lock before
+ice_add_ntuple_ethtool() commits to the Flow Director path, while
+ice_sync_arfs_fltrs() updates active counters under pf->arfs_sync_lock
+only:
 
-CPU0                                  CPU1
-ice_remove() / ice_devlink_reinit_down()
-  ice_unload()
-                                      ice_service_task()
-                                        ice_reset_subtask()
-  ice_deinit_pf()
-    mutex_destroy(&hw->fdir_fltr_lock)
-                                          ice_rebuild()
-                                            mutex_lock(&hw->fdir_fltr_lock)
-                                              <-- locks destroyed mutex
-  ice_deinit_dev()
-    ice_service_task_stop()
+CPU0 (ethtool)                     CPU1 (ice_service_task)
+ice_add_ntuple_ethtool()
+  ice_fdir_has_input_set_conflict()
+    lock(&hw->fdir_fltr_lock)
+    ice_is_arfs_using_perfect_flow() -> false
+    unlock(&hw->fdir_fltr_lock)
+                                   ice_sync_arfs_fltrs()
+                                     lock(&pf->arfs_sync_lock)
+                                     ice_arfs_add_flow_rules()
+                                       active_*_cnt: 0 -> 1
+                                     unlock(&pf->arfs_sync_lock)
+  lock(&hw->fdir_fltr_lock)
+  ice_cfg_fdir_xtrct_seq()
+    ice_fdir_set_hw_fltr_rule()
+      ice_is_arfs_using_perfect_flow() -> true  <-- returns -EINVAL
 
-Moving hw->fdir_fltr_lock init and destroy to ice_init_dev() and
-ice_deinit_dev() (after ice_service_task_stop()) would keep the mutex valid
-for the full lifetime of the service task.
-
-[Severity: Medium]
-Is it necessary to unconditionally recreate and zero the ACL table here
-before netif_device_attach(), even when no ACL filters are configured or
-NETIF_F_NTUPLE is disabled?
-
-ice_acl_create_hw() -> ice_acl_create_tbl() -> ice_acl_init_tbl() issues up
-to 3,072 synchronous AdminQ commands per PF (12,288 across a 4-PF or 8-PF
-NIC on device-wide resets), each spinning in ice_sq_done(). Running this
-before netif_device_attach(), link restoration, RDMA finalization, and LAG
-rebuild extends recovery downtime on every reset even when ACL is unused.
+Dropping hw->fdir_fltr_lock here also leaves a window for ice_unload() ->
+ice_deinit_fdir() to clear ICE_FLAG_FD_ENA before the FDir path re-acquires
+the lock, returning -EOPNOTSUPP instead of using ACL.
 
 [ ... ]
 
-> @@ -9394,6 +9545,17 @@ static int ice_setup_tc_mqprio_qdisc(struct net_de=
-vice *netdev, void *type_data)
->  				   ret);
->  			return ret;
->  		}
-> +
-> +		mutex_lock(&pf->hw.fdir_fltr_lock);
-> +		ret =3D ice_acl_has_fwd_fltr_beyond(&pf->hw,
-> +						  mqprio_qopt->qopt.offset[0] +
-> +						  mqprio_qopt->qopt.count[0]);
-> +		mutex_unlock(&pf->hw.fdir_fltr_lock);
-> +		if (ret) {
-> +			netdev_err(netdev, "ACL ntuple filters direct to queues outside TC0; =
-delete them before configuring ADQ\n");
-> +			return -EBUSY;
-> +		}
-> +
->  		memcpy(&vsi->mqprio_qopt, mqprio_qopt, sizeof(*mqprio_qopt));
->  		set_bit(ICE_FLAG_TC_MQPRIO, pf->flags);
->  		/* don't assume state of hw_tc_offload during driver load
+> @@ -2063,14 +2173,23 @@ __ice_ntuple_update_list_entry(struct ice_pf *pf,=
+ struct ice_ntuple_fltr *input,
+>  			if (!input || !input->acl_fltr) {
+>  				err =3D ice_del_acl_ethtool(hw, old_fltr);
+> -				if (err)
+> +				if (err && !input)
+>  					return err;
+> +				if (err && err !=3D -ENOENT) {
+> +					dev_warn(ice_pf_to_dev(pf),
+> +						 "Failed to remove replaced ACL entry for location %d\n",
+> +						 fltr_idx);
+> +					acl_del_failed =3D true;
+> +				}
+>  			}
+>  		} else {
+>  			/* FD filter */
+> @@ -2085,16 +2204,18 @@ __ice_ntuple_update_list_entry(struct ice_pf *pf,=
+ struct ice_ntuple_fltr *input,
+>  		if (!old_fltr->acl_fltr &&
+> -		    (!input || input->flow_type !=3D old_fltr->flow_type) &&
+> +		    (!input || input->acl_fltr ||
+> +		     input->flow_type !=3D old_fltr->flow_type) &&
+>  		    !hw->fdir_fltr_cnt[old_fltr->flow_type])
+>  			/* we just deleted the last filter of flow_type so we
+>  			 * should also delete the HW filter info.
+>  			 */
+>  			ice_fdir_do_rem_flow(pf, old_fltr->flow_type);
+> -		else if (old_fltr->acl_fltr &&
+> +		else if (old_fltr->acl_fltr && !acl_del_failed &&
+>  			 (!input || !input->acl_fltr) &&
+>  			 !hw->acl_fltr_cnt[old_fltr->flow_type])
+>  			ice_acl_rem_flow(hw, old_fltr->flow_type);
 
 [Severity: Medium]
-Does returning -EBUSY here leave vsi->ch_rss_size overwritten with the
-rejected configuration's value?
+If replacing the last ACL filter of a flow type with a Flow Director filter
+hits a non-ENOENT error in ice_del_acl_ethtool(), does skipping
+ice_acl_rem_flow() leave an orphaned hw->acl_prof[flow]->seg that blocks
+future input sets?
 
-When replacing an already-active mqprio ADQ qdisc, __tc_modify_qdisc()
-invokes ice_setup_tc_mqprio_qdisc() for the new qdisc before grafting out
-the existing one. ice_validate_mqprio_qopt() writes vsi->ch_rss_size in
-place before ice_acl_has_fwd_fltr_beyond() runs, so a rejected replacement
-leaves the active ADQ qdisc running with a corrupted vsi->ch_rss_size that
-will misconfigure the main VSI's RSS LUT on the next PF reset or VSI
-rebuild. Checking ice_acl_has_fwd_fltr_beyond() before mutating
-vsi->ch_rss_size (or saving and restoring it on error) would preserve the
-active ADQ state.
+Because hw->acl_fltr_cnt[flow] is still decremented to 0 and old_fltr is
+freed, hw_prof->seg remains non-NULL with the old input set.  When a later
+ACL filter of that flow type uses a different input set,
+ice_acl_prof_add_ethtool() rejects it with -EINVAL on memcmp(hw_prof->seg,
+seg, sizeof(*seg)) without checking hw->acl_fltr_cnt[flow] =3D=3D 0 to retry
+ice_acl_rem_flow(), so different-input-set ACL rules stay blocked until
+ntuple is toggled or the device resets.
+
+[ ... ]
+
+> +	/* Checked after old_fltr's counters were dropped above: an in-place
+> +	 * update of the only ACL rule of this flow type briefly published a
+> +	 * zero count, during which aRFS may have added an entry.
+> +	 */
+> +	first_acl =3D input->acl_fltr && !hw->acl_fltr_cnt[input->flow_type];
+> +	/* Publish the count before flushing: from now on
+> +	 * ice_arfs_is_perfect_flow_set() blocks this flow type, and the
+> +	 * flush taking arfs_lock below orders this update before aRFS's
+> +	 * locked re-check in ice_rx_flow_steer(). Entries added before that
+> +	 * would otherwise keep overriding this ACL rule's queue action, so
+> +	 * flush them.
+> +	 */
+>  	ice_ntuple_update_cntrs(hw, input, true);
+> +	if (first_acl)
+> +		ice_arfs_flush_fltrs_by_flow_type(pf, input->flow_type);
+
+[Severity: Medium]
+Does calling ice_arfs_flush_fltrs_by_flow_type() synchronously here stall
+rtnl_lock() and ice_service_task() when many aRFS rules are active?
+
+__dev_ethtool() holds global rtnl_lock() across this path while
+ice_arfs_flush_fltrs_by_flow_type() takes pf->arfs_sync_lock and deletes
+all in-hardware aRFS entries of flow_type (up to ICE_FDIR_MAX_FLTRS).
+With a 256-descriptor control VSI Tx ring, bulk deletion hits repeated
+msleep_interruptible(1) waits in ice_prgm_fdir_fltr() alongside O(N^2)
+devm_kfree() scans, stalling host-wide network configuration and blocking
+ice_service_task().  Updating the sole ACL rule of a flow type in place
+also hits this path because old_fltr decrements acl_fltr_cnt to 0 first.
+
+Detaching the entries under vsi->arfs_lock and deferring the hardware
+deletes out of rtnl_lock() would avoid the stall.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215191529.2303=
-2-1-marcin.szycik@linux.intel.com?part=3D11
+2-1-marcin.szycik@linux.intel.com?part=3D13
