@@ -2,172 +2,129 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB286606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 18:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0009E606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 19:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=jghfLzCe;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X2PiPDck
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FjEItjRk;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P92fgjm9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BF53760B10;
-	Tue, 15 Dec 2026 18:55:50 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CFC6260B10;
+	Tue, 15 Dec 2026 19:15:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zMquPaLW14Z4; Tue, 15 Dec 2026 18:55:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5903460D4B
+ id VR59MKigOFNv; Tue, 15 Dec 2026 19:15:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1D2B160DBB
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797360949;
-	b=hxqI3ZEhyZqYB60Bfy12yNzzdr1BAAuwYdi2BxE5dyys+EqANEuNkKq+Ze0vdZeg/rWO
-	 Tv3z7m8iD2LHk0t8LUan7bR3+ThgDqzDT12HlcVsJ01yu2vmL52z14UfOJzilWuX1tjAk
-	 duOuTP5q3Jqf06ONSEhqSZh8o8nbIMkuEArJ8u0aiLhV/GbtBTpQALr2/Atx+ilsE+b7B
-	 pCe61ktYFeykPhERFQF8ycixhlKEgIb6k/8FQec1eD8CC63HqJANQTO3NAcGXGNP9C+Pp
-	 cWhQlMR7+Ds31yinLSBucwOf7H9L5Q/04v+RNf4/iYQyB2m18WxIXqE1puvwfjs4Qlw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797362138;
+	b=k6K9pTRKWOCARX5XhGvGlQEwkqc6VSurg/bhl/gqCIN8QEaioSk/a+Hxr6gg/slgfO2p
+	 6JlplIXlXJh0voNkuKcK36+dK4MoukhsjMgPJz7nvo4rt1eqenp0gXNQ8bdCLrzDAWyyz
+	 DyqaQeR7RXpXa1vgBt2qYufiG3KPK9FQ21yLOlfajBj2cEmxHDNzxAFHCep9s/wGWCuVp
+	 uQ0Sh0Cl9Vav+0BGf1u42LxKRpeFhoUG8IW0Q4/OVQ0BasUtRKlrpaiTsgPhh4nhCxbeE
+	 Vn8P1Cgn+uj5i8WqVOO1ThfYLjhY34q+YV6IjA5uLYa2mhn7qR1BN8TMELni40hA54A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797360949;
+	c=relaxed/relaxed; t=1797362138;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:X-Mizu-Trace-ID:
-	 X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
-	b=X0MePyJVHzLkNNBXVhN3q/70NfZrPxyTtsa7ZvfAonG9ExvhRNtKCYlRrgp4PJkhkBoe
-	 nCRd/bhLtPVw4aXjw6YwwfLlkyhrI3OpyCIAjFX1cWlT6vf7+G2DKbGgUwVdIR/fJrQCS
-	 teImtMs97kKOZemLQQE0SkdFLfYfwrjw1YPQKaHzcyG9xG3SB5qjoYtFatawXP3ezV8If
-	 myVbO5enzlOpHTLRbbhxA3BWuXv+wCRkIqxPHx9XEJnimN/ylgy99i+BjIr1oyRPBfcN9
-	 vT7K/6xEpTR15HO3txkLdrF6lEWZTopY1DUR3zAagkKknjZizuTeltoVxhq8s0+xBnw==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=DMptpofoPipAOST0z5AaA9eTzHlmdt8NhlJpbOmi328=;
+	b=O8F3lSXB7acXDsavrPmb6QANkXnD4LFQDyqkRAOfAOT4+9i5irHf9xahmaX5QOEOdeo5
+	 GcnAAoGiGVn5jtqh8qs9LSEOLkheWiqe/QgaYXhoQVJkd/zoSRIUVyyHHiTocFUFM+QbE
+	 NBeBseff3jgibUPvGANXB6ZJBK68bP7o+E30uc7eZ5rpt9k/KmCCMl/W9DmhvzHJaCPmR
+	 nt254fNu8v8L8pk78umKOLKhxCsirlhSOMRIFV5i5H0HnOJ14OquUdGHBL+rtA2pyiygu
+	 vuZzy8u9pk7pVrciu57lIqJnx4szC11r0gc3hsDFecYux6fJWW+p2NCzSn7sZsiHToQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P92fgjm9;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797360949;
-	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	s=default; t=1797362138;
+	bh=DMptpofoPipAOST0z5AaA9eTzHlmdt8NhlJpbOmi328=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=jghfLzCeYeZScl0idO892Z5ys/h1qtnf1ZU5haJmqu1+iqAmkuF2DmEIk+d76gFaE
-	 YcGC3k6XNYuTTFiSQj6zR7X6UQ1pcLza8uleaTuJ5od5reAYh/sIwupP61Kd3IoB0z
-	 lAn8tUBli0e8dp0966Nsb2sP/J4sPa+OaFPPOsvcvn/m32wQJ3p9cuNQ7mjafej/oI
-	 cIsQORXHnkYzc8eTo5cAYD/pBC28p9kfb9siXbIx/4sLW6tGgq7gJzfsWU7P0ND0Fi
-	 95ZE5BQBMq1wPovbJ6DA1T6WrIthnYoL2ZW2cboMbGVIdPA9QmSJhjEDnVGFbxNrt7
-	 LIB9KWKWMQF0g==
+	b=FjEItjRkGw+RZ7NfHR2zX+cSiMZy9IfuODIOOzwcrmVOxAMtVYE+QXy961e8VylXa
+	 AIScYiKoYo/uyjiAwEf1RIxI7/RAvB/2Pujo855ZuIDE69WIPZurkz8ixNV5/9Iy5o
+	 NhFa1kIPNph737V2gEzx5/N/czZ075j+LudEs/i+vTkoWGwD62RL6KGWyIxi2d57Td
+	 TvPvSanEVCIzmt9xgmqb3A+4cot8TOWyxUKQcZp5nlJaPZRoJcU6J5hDHv1gVdAGZa
+	 5F8h6SGktfEUP8LCZc1T+yIcs3oEpd+CgPrqrQJClst9qmzouGxHODUSAddsedNS45
+	 70+VnGNOMI8Kg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5903460D4B;
-	Tue, 15 Dec 2026 18:55:49 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id E3934105
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 18:55:47 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1D2B160DBB;
+	Tue, 15 Dec 2026 19:15:38 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 61A411BF
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:15:37 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C92A381F59
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 18:55:47 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 530E660DBB
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:15:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9SnFKlICUVKc for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 18:55:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DB5A781F47
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2001:41d0:203:375::7d"
-X-Greylist: delayed 372 seconds by postgrey-1.37 at util1.osuosl.org;
- Tue, 15 Dec 2026 18:55:44 UTC
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256
- header.s=key1 header.b=X2PiPDck
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:41d0:203:375::7d; helo=mta1.migadu.com;
- envelope-from=yanjun.zhu@linux.dev; receiver=<UNKNOWN> 
-Received: from mta1.migadu.com (out-125.mta1.migadu.com
- [IPv6:2001:41d0:203:375::7d])
- by smtp1.osuosl.org (Postfix) with ESMTPS id DB5A781F47
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 18:55:44 +0000 (UTC)
-X-Envelope-To: intel-wired-lan@lists.osuosl.org
-DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797360942; v=1; x=1797965742;
- b=X2PiPDckjXSdXCPTqE7VvmL+cqlhTqItMwzrR39Va8T0oJCQQimChjdFDvpVkmT3lto/Ghzd
- KIhPFK3CmMMknFyy/T8Cezx7eWjcv6NdkbKZNhi3EN9YCOcAg3LX2tCGw4Mol4A5TuOiZBCXc1X
- /77Ab5bwrF/ARDf3neS1sEG4=
-X-Envelope-To: intel-wired-lan@lists.osuosl.org
-Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
- Tue, 15 Dec 2026 18:49:26 +0000
-X-Mizu-Trace-ID: 62ff0bc1d206a7b8
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
-Date: Tue, 15 Dec 2026 10:49:08 -0800
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id fanATkNui6ei for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 19:15:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E69A060DA2
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=198.175.65.15
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=198.175.65.15;
+ helo=mgamail.intel.com; envelope-from=marcin.szycik@linux.intel.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=linux.intel.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=P92fgjm9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id E69A060DA2
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:15:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797362136; x=1828898136;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=DMptpofoPipAOST0z5AaA9eTzHlmdt8NhlJpbOmi328=;
+ b=P92fgjm9pCk5jl7yTETz7pPaRl1B9ZexN/xjyexgshOd0Lryczjx4S+f
+ EVMCDacyp2RgfUE9o3wu/P5Q/o6PgnoBlyIK0eDK3INjtX62OQKjgcGbD
+ 5tUcoqmknmnbDYI/Fslr2tortpYfDwjvDDeQ4JcUOIoQoMD7uVHEeZKnv
+ 6nPvaSjbe/XQ9IU8HEka1w7A9znw36cfHrgvC8jyBPZ93OtZHCEiVRues
+ gqduuDfFipN3hQA/fGNkUWyvPGDm0xEpN7j5wQA8SnwhE9Ie9TVRmAnU/
+ 3zINbz5F25h8HS4M9NOVSWQhzjSjyKbsUPcgxaGaOdKjbJk3zPSnfSnuU w==;
+X-CSE-ConnectionGUID: uzCboCHUSf2YM6Azzi+qlA==
+X-CSE-MsgGUID: ncG3x+bUSnmPa46Z4vA4Bg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6445644"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6445644"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 11:15:35 -0800
+X-CSE-ConnectionGUID: BZWYl0+QQlyQVActwEEFNQ==
+X-CSE-MsgGUID: oGFI74cKTd+5FOxf13ToKg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17319059"
+Received: from irvmail002.ir.intel.com ([10.43.11.120])
+ by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 11:15:33 -0800
+Received: from mystra-4.igk.intel.com (mystra-4.igk.intel.com [10.123.220.40])
+ by irvmail002.ir.intel.com (Postfix) with ESMTP id F2C2B32EB5;
+ Tue, 15 Dec 2026 19:15:32 +0000 (GMT)
+From: Marcin Szycik <marcin.szycik@linux.intel.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: anthony.l.nguyen@intel.com, Marcin Szycik <marcin.szycik@linux.intel.com>
+Subject: [PATCH iwl-next v6 03/13] ice: fix NULL pointer dereference in
+ ice_is_arfs_using_perfect_flow()
+Date: Tue, 15 Dec 2026 20:15:19 +0100
+Message-ID: <20261215191529.23032-4-marcin.szycik@linux.intel.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215191529.23032-1-marcin.szycik@linux.intel.com>
+References: <20261215191529.23032-1-marcin.szycik@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
- Allison Henderson <achender@kernel.org>, Andy Moreton
- <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
- Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
- Petr Machata <petrm@nvidia.com>,
- Steen Hegelund <Steen.Hegelund@microchip.com>,
- Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
- Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- Miri Korenblit <miriam.rachel.korenblit@intel.com>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
- <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
- Marek Lindner <marek.lindner@mailbox.org>,
- Simon Wunderlich <sw@simonwunderlich.de>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Sven Eckelmann <sven@narfation.org>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
- Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
- linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
- linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
- linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
- linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
- bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
- rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
- linux-security-module@vger.kernel.org
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -179,135 +136,63 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-> 
-> Acked-by: Chuck Lever <cel@kernel.org>
-> Acked-by: Allison Henderson <achender@kernel.org> # rds
-> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
-> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
-> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
-> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
-> ---
->   drivers/infiniband/Kconfig                    |  2 +-
->   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
->   drivers/net/Kconfig                           | 23 ++++++++++---------
->   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
->   drivers/net/ethernet/intel/Kconfig            |  2 ++
->   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
->   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
->   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
->   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
->   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
->   drivers/net/ethernet/rocker/Kconfig           |  1 +
->   drivers/net/ethernet/sfc/Kconfig              |  1 +
->   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
->   drivers/net/ethernet/sun/Kconfig              |  2 +-
->   drivers/net/ethernet/via/Kconfig              |  1 +
->   drivers/net/ppp/Kconfig                       |  1 +
->   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
->   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
->   drivers/nvme/host/Kconfig                     |  2 +-
->   drivers/nvme/target/Kconfig                   |  2 +-
->   drivers/s390/net/Kconfig                      |  1 +
->   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
->   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
->   drivers/target/iscsi/Kconfig                  |  2 +-
->   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
->   fs/Kconfig                                    |  1 +
->   fs/afs/Kconfig                                |  2 +-
->   fs/nfs/Kconfig                                |  2 +-
->   fs/nfsd/Kconfig                               |  2 +-
->   net/Kconfig                                   | 12 ++++++----
->   net/batman-adv/Kconfig                        |  6 ++---
->   net/bridge/Kconfig                            |  2 +-
->   net/bridge/netfilter/Kconfig                  |  3 ++-
->   net/ipv4/Kconfig                              | 21 ++++++++++++++---
->   net/ipv4/Makefile                             | 21 ++++++++---------
->   net/ipv4/netfilter/Kconfig                    |  2 +-
->   net/ipv6/Kconfig                              | 17 ++++++++++----
->   net/ipv6/netfilter/Kconfig                    |  2 +-
->   net/l2tp/Kconfig                              |  2 +-
->   net/mptcp/Kconfig                             |  2 +-
->   net/netfilter/Kconfig                         |  2 +-
->   net/netfilter/ipset/Kconfig                   |  2 +-
->   net/netfilter/ipvs/Kconfig                    |  2 +-
->   net/rds/Kconfig                               |  1 +
->   net/rxrpc/Kconfig                             |  2 +-
->   net/sched/Kconfig                             |  2 +-
->   net/sctp/Kconfig                              |  2 +-
->   net/smc/Kconfig                               |  2 +-
->   net/sunrpc/Kconfig                            |  2 +-
->   net/tipc/Kconfig                              |  1 +
->   net/xfrm/Kconfig                              | 10 ++++++--
->   security/smack/Kconfig                        |  1 +
->   52 files changed, 120 insertions(+), 66 deletions(-)
-> 
-> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
-> index 086195758a8a..e9302002b6ea 100644
-> --- a/drivers/infiniband/Kconfig
-> +++ b/drivers/infiniband/Kconfig
-> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
->   	tristate "InfiniBand support"
->   	depends on HAS_IOMEM && HAS_DMA
->   	depends on NET
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on !ALPHA
->   	select DMA_SHARED_BUFFER
->   	select IRQ_POLL
-> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
-> index 1ed5b63f8afc..e4272f863944 100644
-> --- a/drivers/infiniband/sw/rxe/Kconfig
-> +++ b/drivers/infiniband/sw/rxe/Kconfig
-> @@ -1,7 +1,7 @@
->   # SPDX-License-Identifier: GPL-2.0-only
->   config RDMA_RXE
->   	tristate "Software RDMA over Ethernet (RoCE) driver"
-> -	depends on INET && PCI && INFINIBAND && 64BIT
-> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
->   	depends on INFINIBAND_VIRT_DMA
->   	select NET_UDP_TUNNEL
->   	select CRC32
-For RDMA_RXE
+ice_is_arfs_using_perfect_flow() dereferences vsi->arfs_fltr_cntrs
+without a NULL check. The pointer is NULL if ice_init_arfs() failed to
+allocate it while ntuple is enabled, and ice_fdir_set_hw_fltr_rule()
+reaches the dereference when an ntuple rule changes the input set of a
+flow type that has no Flow Director filters.
 
-Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+Reproducer (needs CONFIG_FUNCTION_ERROR_INJECTION, CONFIG_FAILSLAB and
+CONFIG_BPF_KPROBE_OVERRIDE):
+  ethtool -K $PF ntuple off
+  bpftrace --unsafe -c "ethtool -K $PF ntuple on" -e '
+    kprobe:ice_init_arfs { @in[tid] = 1; }
+    kprobe:__kmalloc_cache_noprof /@in[tid] && arg2 == 16/ { @arm[tid] = 1; }
+    kprobe:should_failslab /@arm[tid]/ { @arm[tid] = 0; @in[tid] = 0; override(-12); }'
+  ethtool -N $PF flow-type tcp4 dst-port 80 action 0
 
-ZhuYanjun
-> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-> index cb4d4bb87afc..cfee984cbc64 100644
-> --- a/drivers/net/Kconfig
-> +++ b/drivers/net/Kconfig
-> @@ -40,7 +40,7 @@ if NET_CORE
->   
->   config BONDING
->   	tristate "Bonding driver support"
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on TLS || TLS_DEVICE=n
->   	help
->   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
-> @@ -73,7 +73,7 @@ config DUMMY
->   
+Minimized splat:
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  RIP: 0010:ice_is_arfs_using_perfect_flow+0x39/0x80 [ice]
+  Call Trace:
+   ice_fdir_set_hw_fltr_rule+0x156/0x760 [ice]
+   ? trace_hardirqs_on+0x18/0xf0
+   ice_cfg_fdir_xtrct_seq+0x1ee/0x770 [ice]
+   ice_add_ntuple_ethtool+0x105/0x410 [ice]
+   ? ethtool_rxnfc_copy_from_user+0x59/0x80
+   ethtool_set_rxnfc+0x10c/0x160
+
+Return false if the counters are not allocated, as no aRFS filter can
+exist then.
+
+Discovered by AI code review agent.
+
+Fixes: 28bf26724fdb ("ice: Implement aRFS")
+Signed-off-by: Marcin Szycik <marcin.szycik@linux.intel.com>
+---
+ drivers/net/ethernet/intel/ice/ice_arfs.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/ethernet/intel/ice/ice_arfs.c b/drivers/net/ethernet/intel/ice/ice_arfs.c
+index 46f4b2940b41..2c7d211ab779 100644
+--- a/drivers/net/ethernet/intel/ice/ice_arfs.c
++++ b/drivers/net/ethernet/intel/ice/ice_arfs.c
+@@ -33,6 +33,8 @@ ice_is_arfs_using_perfect_flow(struct ice_hw *hw, enum ice_fltr_ptype flow_type)
+ 		return false;
+ 
+ 	arfs_fltr_cntrs = vsi->arfs_fltr_cntrs;
++	if (!arfs_fltr_cntrs)
++		return false;
+ 
+ 	/* active counters can be updated by multiple CPUs */
+ 	smp_mb__before_atomic();
+-- 
+2.56.1
+
