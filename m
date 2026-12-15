@@ -2,37 +2,37 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7AFF606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 10:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB66606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 10:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=pMDNIRE1;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZGOWUC+B
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=HScxWg8x;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W5eUWfI6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 81C3860A7E;
-	Tue, 15 Dec 2026 10:34:02 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D205960ABA;
+	Tue, 15 Dec 2026 10:36:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nm3crAfG07Zf; Tue, 15 Dec 2026 10:34:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C0CA060868
+ id FBBzRTwE3Pr2; Tue, 15 Dec 2026 10:36:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A585160A96
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797330841;
-	b=dH+A69Pususn+jwJF3zPvOiBfu5ONc0eop5+yvCU7mRuPkYhojBnkawuXWAIQEwb2/sP
-	 MjHPQWOgFYM1/rrKazduXweeVtXFmZCZ7vV7dnOhEArPq1vIBj22HcXDqAXFsjCp8jxng
-	 83qnn0dIA0mDKJ0/nd8pc7Auck+CdW7trg4f9sE7WUY3lVhB80FsQr44WpIykZXvGTMwV
-	 iF3cbhpLUMT7SIl39np9+hlF2j3sxrdwEBypXPzv6Yf8zhF4CJsiDh/6dxm1dwXtUnfVn
-	 nScLw7JxFnYA1PbVK/M+9hyQfpsYnpgp9B0ftc4C1p3qJki/oY6asXyDEQQlQD0TmCg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797331017;
+	b=DzRPqAuSBOVqSNusEBCT/B5fXrW7DNycquUGrTnpYlboK5M2kuXUOn3BRAH4OO6KNhsb
+	 KPXq8HqK1jM8T4yGQykNH1ZO+11PbcFeRaaucteZAN99NQEMzOUNmf+GwGpuXCvhfywbn
+	 XwxgXzXPDZrPRItTEDJv3zRhuQWQhFMBcvU0/avY+PfDOMYRXtwGZyEG0l2oCbB7osB2g
+	 9hxHXYCzFnyOs9XDNHQtg2zBxkjtMiqiHiB+t0Gdp6MtGMxp+bjx6u/8B00uhCHrzQh2o
+	 KGKOEsVqkcxwaGnp2xQPGMOG7eFQTQIm8pEaG/LZw2czEr8jDZWN62oJArzVEPr/KHA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797330841;
+	c=relaxed/relaxed; t=1797331017;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
 	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
 	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
-	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 From:To:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-ms-publictraffictype:
 	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
 	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
 	 x-microsoft-antispam:x-microsoft-antispam-message-info:
@@ -50,124 +50,116 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Epa+Bmpm/4NBCJa8u2H2eNnoy0uwwqMJQH+aixSOao8=;
-	b=IZW2l5DaV0GIpXWT0elsTRRO2J88EwJm3z1Zkf9iOJmAbs6D/5hW3Ua/uVqFdXS32yWj
-	 rbQ23lzSZqloT57V9R7M/rJRYSlp1pfcY4kkGaZXn9wSjqB/D0I2tIKDe4o3usNuaqJ77
-	 VHnfRk6b0znX7rnxg29/YytiWPsGYfccz0Nsiz8bgwUtSjAX7gfb3iVHWSQJ/P/Z40JrJ
-	 nQt1oWNfCfDOrDuFJVN0Q/vbZaPWasmB9w3Wk1n/6ciw5uot9Q4oJ7TebcvGhc2NuQVaN
-	 qmESNM6cD2JIRDyjvse9Drni9VGdiaY5ZBHHVWjOn0JqAQ86qPDyUeMIR56bxFrGsTQ==
+	bh=fQfsy+I/f26kPSF6OwnXhCdyNRQEdrrABAjmdX0x9rM=;
+	b=PbhWr6sHaZZQKKBkYkOL0firKl3/XCOEeUxq7jSeIDnCS7dJvCDFdetXqLg8pkmAXddw
+	 ca7YBbjQTCWKSXtCKVoAgewgNrkSMKZQja0WbMLvydExh7IkkZwazuisbJ+7TXBbDOSrK
+	 VjydGsLx19DVzjEjcA5tWGrUyBNPKEHkO6LCflFyXL1880qAmauUAqiuYUrctCwooD0sj
+	 isezbZ3bi08NfarOm2i/+RW3Ici5zu7ef+hLz7Wyry14S+EZaQBSqQl6u4QIs5GHe5OhI
+	 M7enKBj+/vjCT0UHm1Gv4CQpiZu13M2aMcbeuK9/qRff78sIkp/huoc1KubGrDWniRQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797330841;
-	bh=Epa+Bmpm/4NBCJa8u2H2eNnoy0uwwqMJQH+aixSOao8=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
+	s=default; t=1797331017;
+	bh=fQfsy+I/f26kPSF6OwnXhCdyNRQEdrrABAjmdX0x9rM=;
+	h=From:To:Subject:Date:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=pMDNIRE1tnbJ72ATHoCl1Rlvwo9SeuLYwbbCL7qLapqqFkQJJLQYuTMapTepQobw6
-	 YO5gX6m1Vm00apP2YtBUA8RYhqOAuZn9lbpEBeVvlBwnRScHQW9tI+En1b/vlxZRU1
-	 kqcpB+0Hj8TuNEKuPD/1YhSDlHzsBpqUWc2BT8muzYDhWgiWNJ1GweffuxCiuxOU0q
-	 V3gLaBhyhraJS464TEKORayUhs+9TGeKIspq/zizMNBJ8tP3v/ieW04bqecFi4r8wS
-	 Lf1ADoEckj7E2lQMmD1HVr5/4k3rVuVhW4OZHHk7fHsBvJxg9HE4dj4dcqAK0c2nTA
-	 64lWhrkk6tjqw==
+	b=HScxWg8xeikyuFYD22PGXwgcgXR8BwIhA4emrIeN8x1LOa2tSiFVcKc8d1NkMXNmO
+	 WfsKsTDTrkPf++OdZVhB5GOvV+gz0Nm0UihLxUE6OqDGDnYEpApz4wWwYaJBcIBfz4
+	 lZlerRG6gw7S8vpBwiAPSrpnTYz4wtrbX5ZZdSyrdEZJZ+33J8E65ua0/Ljp+bjaKY
+	 t5Yf/sXtb1KhTwpJTAsqILQNItmdRvY8Q85Pn7dQyEc9isEkyKmxJo73RkqUtEMNSS
+	 m06hhrEbGXeVievzBfHiO4ft7KMQrM67BmR90K5B2HsCaosf+3mUwjjhd3kjYc1f47
+	 m8HrHdKt6RlbA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C0CA060868;
-	Tue, 15 Dec 2026 10:34:01 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id C4D3ED3
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:34:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A585160A96;
+	Tue, 15 Dec 2026 10:36:57 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id A45EAD3
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:36:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C29E980F3C
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:34:00 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 95C6D402DE
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:36:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cevHxyHwMPvZ for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 10:34:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0CFE680F3A
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Qivb8zm89SLO for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 10:36:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 8767A40108
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip=192.198.163.14
 Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.14;
  helo=mgamail.intel.com; envelope-from=aleksandr.loktionov@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=ZGOWUC+B
+ header.a=rsa-sha256 header.s=Intel header.b=W5eUWfI6
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 0CFE680F3A
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:33:57 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 8767A40108
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:36:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797330840; x=1828866840;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=Epa+Bmpm/4NBCJa8u2H2eNnoy0uwwqMJQH+aixSOao8=;
- b=ZGOWUC+B5IljwL9lfQPO2NLtm13S2NRlH1ZBn/AvKPfPCVyIQjy8miUQ
- FFNRW64+D/14o4e0wBTQ7j+8g9E+En+i9x9/Qk2aUdtFFdYW0NxRBuZE5
- STU1ufftMe+C1TttrMQCKEpdGBVyOEZ9F87xq2utZ2FlEezs8e3Q+O63s
- mHBQ8ReW1seNP/pi9SXAL06MPgZGpSQ3nZCIeFFPpLNjYuB1vqTrQeQLE
- dPMwpImNXEl5CEi3PpyjQJRxIaqJ8XcCSRlmvB7tifgA1WG/GPRg0Fki6
- Gu3Ev8p9fvttxqTbPAq+0fdCzS4hN9ruWzZfEAf5Hp0bgNcdSh/6H8AJZ Q==;
-X-CSE-ConnectionGUID: J1BVdMKaQvSu8ds2/VSTVA==
-X-CSE-MsgGUID: rc2HQWdcSQK4eKzDVf9viA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6349126"
+ t=1797331015; x=1828867015;
+ h=from:to:subject:date:message-id:references:in-reply-to:
+ content-transfer-encoding:mime-version;
+ bh=fQfsy+I/f26kPSF6OwnXhCdyNRQEdrrABAjmdX0x9rM=;
+ b=W5eUWfI6nLFdbIt6gyz8UindJ/4KBlIvKtjFnTHpgE3nr05UV/9v1Ch+
+ N48shwcF5WllMg6LRb5s4qhaL/s0R9T3LeOa91te8Yqc88n3G6fupjsbh
+ 9cncKErBPkhX+jgWT78EN808iMWADups8CcenMHFSMfitWehd0PVWaJxf
+ FQTNSi0qo9yIKo8Cmn2nivZq4iPYPJQ0IMIhAxwGxnZbaNo5eoiPGqdaW
+ 3Zb8h687jJclJKLItwuGf7DiWvZA0B5JAPvqvZHaBQorHL1cyGgqAd7rL
+ TRNjRBO87xYx/hrxPV0ELZZf0HcOOjqu/P1yH8sh5UUQ8Eo6dMm8bP9fK Q==;
+X-CSE-ConnectionGUID: UCdzg62lRp2sIPObcKd+ng==
+X-CSE-MsgGUID: P2IIgV6SQS2SVV6p6CB4qA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6349436"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6349126"
+   d="scan'208";a="6349436"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 02:33:57 -0800
-X-CSE-ConnectionGUID: u3lrDkMCTI2nCg3iU+9FJg==
-X-CSE-MsgGUID: veS/tZzkR2WzHajJ8An3Tw==
+ 15 Dec 2026 02:36:54 -0800
+X-CSE-ConnectionGUID: u/V6u8cYTHeUUaf+q2zGhQ==
+X-CSE-MsgGUID: +t/B/tOzSdSz3gkd10rgnA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17026666"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17027117"
 Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 02:33:57 -0800
+ 15 Dec 2026 02:36:54 -0800
 Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
  fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 02:33:55 -0800
+ 15.2.2562.58; Tue, 15 Dec 2026 02:36:52 -0800
 Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
  FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 02:33:55 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.55) by
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 02:36:52 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.43) by
  edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 02:33:55 -0800
+ 15.2.2562.58; Tue, 15 Dec 2026 02:36:52 -0800
 Received: from CH3PR11MB566895.namprd11.prod.outlook.com
  (2603:10b6:610:34d::22) by IA0PR11MB8400.namprd11.prod.outlook.com
  (2603:10b6:208:482::13) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Tue, 15 Dec
- 2026 10:33:49 +0000
+ 2026 10:36:45 +0000
 Received: from CH3PR11MB566895.namprd11.prod.outlook.com
  ([fe80::87f5:c8cf:d52:e584]) by CH3PR11MB566895.namprd11.prod.outlook.com
  ([fe80::87f5:c8cf:d52:e584%2]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 10:33:49 +0000
+ 10:36:45 +0000
 From: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>
-To: Kuniyuki Iwashima <kuniyu@google.com>, "Lobakin, Aleksander"
- <aleksander.lobakin@intel.com>, "Nguyen, Anthony L"
- <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
- <przemyslaw.kitszel@intel.com>
-CC: "Chittim, Madhu" <madhu.chittim@intel.com>, "Burra, Phani R"
- <phani.r.burra@intel.com>, "Samudrala, Sridhar"
- <sridhar.samudrala@intel.com>, Brian Vazquez <brianvv@google.com>, "David
- Decotigny" <decot@google.com>, Li Li <boolli@google.com>, Kuniyuki Iwashima
- <kuni1840@gmail.com>, "intel-wired-lan@lists.osuosl.org"
- <intel-wired-lan@lists.osuosl.org>
-Subject: RE: [PATCH v3 iwl-net 1/2] idpf: Avoid double recycle on empty packet
- in idpf_rx_hsplit_wa().
-Thread-Topic: [PATCH v3 iwl-net 1/2] idpf: Avoid double recycle on empty
- packet in idpf_rx_hsplit_wa().
-Thread-Index: AQHdieI8CZIcv4qdIEKkNfVzQi4i/rdd67NQ
-Date: Tue, 15 Dec 2026 10:33:49 +0000
-Message-ID: <CH3PR11MB566895A8D8ECCECF14E3AFD09AE55F2@CH3PR11MB566895.namprd11.prod.outlook.com>
-References: <20261212024044.658783-1-kuniyu@google.com>
- <20261212024044.658783-2-kuniyu@google.com>
-In-Reply-To: <20261212024044.658783-2-kuniyu@google.com>
+To: "Hay, Joshua A" <joshua.a.hay@intel.com>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
+Subject: RE: [PATCH iwl-net v3 1/2] idpf: bump req minimum vectors and fail
+ gracefully if not available
+Thread-Topic: [PATCH iwl-net v3 1/2] idpf: bump req minimum vectors and fail
+ gracefully if not available
+Thread-Index: AQHdidlkEMXx9V5p3UmXcAIAW7qsobdd7HTg
+Date: Tue, 15 Dec 2026 10:36:45 +0000
+Message-ID: <CH3PR11MB566895FAEB39E24B562D9B7782E55F2@CH3PR11MB566895.namprd11.prod.outlook.com>
+References: <20261212013527.758496-1-joshua.a.hay@intel.com>
+ <20261212013527.758496-2-joshua.a.hay@intel.com>
+In-Reply-To: <20261212013527.758496-2-joshua.a.hay@intel.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
@@ -176,69 +168,60 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: CH3PR11MB566895:EE_|IA0PR11MB8400:EE_
-x-ms-office365-filtering-correlation-id: 149f9452-08e2-4053-b6d3-08df5a96e81c
+x-ms-office365-filtering-correlation-id: 55f87d9f-c904-4aca-da4b-08df5a9750f0
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|38070700021|261021123027099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261009223027099003|6133799003|56012099006|5023799004|4143699003|11063799006;
-x-microsoft-antispam-message-info: 3fLHd+bXta2WhhE7v5snRyDozJpnIALVXEkINBkrVXbI0PMki0U3akjRP4LjoppsDA1K0xUH6ND91bQP65tF2A038HMbmaB8t04niMlY6VdAwo8Ts/rANTP1G+JlGwY9Ot7ayj72eRwGExVyOFX7AHwENvB50sllp/on51LNPb+ygNmcAUKx8r3XuOPp63nm+E7KRB1oLg7MlcXNYIIoSV7WuHZRhwAXFp9Xq4chNbWgjmLA/eUtg/zvO58u9TMEFuFD0ploQGbGSpWqLMM41Dg0jJorPMZE5zHawFXJsD1c2/uCJccjwX+ast0IgoMFOMis6FkJmkF2q5etE+pSwNTpJJZSI2pfN2A3mNy1H+kRGnU0CW1wMzv9Do6wwNtgXRpyI7TViqNmUlGHWfi49gtHom3n9ypEg1CH3ht1665DGxTrCo58WjplnT5ilI9czak5REJnXfdfJ+l8WzV/FWX3kb8JZ4/C2PMvCiteUm55nXdn5/JvDlTEGP2sgcmQ7XMEwy1rgk0ZwUd9lcXEwFOrabtDrslxJseGpZc/9iC5qxwbwDCp74+65Et/vCP42accbnlTQMMgOrmYAgI1UgpissyDN+RsqU7UM2aKb/ny39Tx2uQjFZStwPCStYdHgxGiuCKyZ3WVYnInleXznc/lsRVh5M+XcbM8P9vzKaSvMJck8xnDCqsYsQvFtVwKjhKTPomwL5Ve3CbrK68d6EyvJ2eZNb2sCKhgHP7t1fI=
+ ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|38070700021|261021123027099003|10067099003|261026140227099003|261026121527099003|261026130827099003|261026135527099003|261028144727099003|261102123227099003|261021133027099003|261022115727099003|261022075727099003|261022105027099003|261021130227099003|261021135927099003|261022113327099003|261021121427099003|261009223027099003|6133799003|56012099006|4143699003|11063799006;
+x-microsoft-antispam-message-info: e4feI9sTmdXjLF99ErHWZgXu0xEQiSFT/FoFjRT/SXWD+zY5kWPk5nBUEKkIYjEHKyEOJNxskAupo3QO5APP6E11WrogD3Pf0PgYPGvOPw/lpfZEImlhUUmYbFem9OjFmdltbwtiAoELdUpUrIwFYHW/Ja/orKC4PHroXphczzkAsucc/Ppe6K0sWKU8nZNMs5GMbRbXaZIOLTpt4oC++mVvsPX9udQ/ZgzMC+H23v3YAcK4cKsDT8ZnGqoEc4uACkw4EhExMQ74P9RRaD9CdYhVBT5FC7z9zc9Zzk4r8/trSPhEGRM+f4u1/Rv9lmZLZ8P4cDi6b6EnnOwP4zF9LyK4dJqoKGkA73gxXzaYfzjxrLTE7G70ZgCXnfVlItnIWOcaeLjTC4lz3rZLUStK6oZUF8TI1JoCbdK8VCElopv6JyM0RoC06dw1VwY+fXXcW9zbGgvYhVHkFWCLcmdcsi5L1qPb7yn0GxJ+kC2M6llJdVvwqJwsSes6DUP8b8bzxJFVjUE2x9yelwGmxOCPVzJI8JYEly6dqx8PC6xAGKbF/P0Pl33vFTFRVGxoGRffiSZqfxD/08L6YDrv4LVfimMd0mqfezdx6Y0Btfat96Qtl/nORDq3lheAnBqnH/xLfny+wN6sN31qvgcXMLmvJKaGpkK9/WNgtsPgWMvgDpC6bmfXo+SjBqLhZxf+9hSL8V5juXDDlyYEDhay4sBf3tJe9gJqy80eDPrU448i3yg=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CH3PR11MB566895.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(38070700021)(261021123027099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261009223027099003)(6133799003)(56012099006)(5023799004)(4143699003)(11063799006);
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(38070700021)(261021123027099003)(10067099003)(261026140227099003)(261026121527099003)(261026130827099003)(261026135527099003)(261028144727099003)(261102123227099003)(261021133027099003)(261022115727099003)(261022075727099003)(261022105027099003)(261021130227099003)(261021135927099003)(261022113327099003)(261021121427099003)(261009223027099003)(6133799003)(56012099006)(4143699003)(11063799006);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?VjlaTWtVdi9LdTJXYkZESzZKYWcyQVVFbUhsR3Z2NmtYekh3UGVkWDF3RnN2?=
- =?utf-8?B?c0dwTUJuTndISit3MmRKYmp4RWZqWVhJV1FrajZSSGlQd2J0anNXV2RFNmNS?=
- =?utf-8?B?dFo2V3owY1QwQ3ZDNlZVaHpyMlUwbGhPRlc5MUkyR21XV3V0bE5GVmhYRTJh?=
- =?utf-8?B?VkM0UlhPc01ZL2xPN0ZaMUxYV0tGTzAvb0xpdnRzMlRhWFBFZWc4VXRMT0xx?=
- =?utf-8?B?YTd6ZkpteHlEdzV5dHhqRGpxSUF5MUxXTWlDUURvVHd1YVBCRlBHcXJUY05S?=
- =?utf-8?B?VmZVNVNRR081YXpJOEJyQ3RpdnB1dzl0TjJYZXZWc2VhMUhpRDc2ZlpJZklq?=
- =?utf-8?B?S2RBZTJ3Zk9sODhLK0cyM1pEMTF5dC9BU1lRY1BUR0lYZ2NrTVFPU0VtY2d0?=
- =?utf-8?B?eTFvd0xDeS9sTThmdUhCeVg1dlA2L2t1L2VQTlMzZExqZjNMdVpLTkgyNjIv?=
- =?utf-8?B?U2tLZjlTcktOTGt5RDcxT3Y2U3h4WXZoTmNTc0R5OVlsSHZiQURNb3NHazJr?=
- =?utf-8?B?UDRYUjRzc05rSjU5MGZPeGpvbWs0L2djMG5XbVRCNmltRVprb05UK0twVmxn?=
- =?utf-8?B?eUt3ZFBRd0k5UkJzT2dib0xzK2loV2lSRzhVQmlGZ2xMVDFvc0QvMnpDaEp3?=
- =?utf-8?B?VVBVTU5rOFVaMFZVeXpadEtSbHQ3VkVaVk5QR2pITTFCUmpTWXdGay85OWtu?=
- =?utf-8?B?SkVmQm9mTlVmUHh1U3ZSZmNaakw5ZGF5eGw0MVJhSkFDeVdpcVo2SFBraytO?=
- =?utf-8?B?WnIrOVFyRFBMQkJYUWhkRWVTTTViTG11SW9rb0lZYkZ5aDhHSlZBWTZGRHFq?=
- =?utf-8?B?b3I5NzliTEdQeHJUMG0zRjVOZXBHdG9aS1IyRVhkbERIcll2dGo1Snh4UVpP?=
- =?utf-8?B?RlY5Q2o2cHdUVGhtT2IyUUZEQ1RnbU1wdzZ1enJSWmJzTW8wOGV1Y1dSWng2?=
- =?utf-8?B?RmRzL1RQL3Aya3lCSDRnOXJqa0pySVNadEpTa09FYXdmYldDTkxpa3BEMkwx?=
- =?utf-8?B?SUxiTmxpaWlZU2ZRTURWdHJXNU5JT3JyRkJ2V0FNMndVeHNVS0dhT3A5MGZ5?=
- =?utf-8?B?akN0TWFjQlBjZlVvMVdMYko0YWd1L1ZUbEdMSmlUVHU1clowZkZkSGs4QmdN?=
- =?utf-8?B?TFlLUFlnOFRwUGc2K1lkbTBFMk5WQ3c0dXMwL0doUlp2SWNJb2RoeGtrTWw1?=
- =?utf-8?B?aEJjQjJwVnErMkxYbjg2UmJ4QlJQbGtsek5CbDVIOVZrVnJyZ2NEbDY4bnlU?=
- =?utf-8?B?b2xJUG1wTWt5VU9PT2x1Vko5Tys4MXE4Z29VSm1XbTZ1TzdkeXA0ejJPb094?=
- =?utf-8?B?ZnZNL0RGQytSS2t4Uzd5M2s2aVNSNjI3TytjMCtxR2o1b2JCWlJZeHV6ZlFm?=
- =?utf-8?B?TVJ3c0NZSkhPUXltZmllb3pET3NZRlZvbHYwWHVaazVWcHM3U3NNc1FHS3kz?=
- =?utf-8?B?QWdXNmFnN2dTa1dpRmZKMFhrZGlmbjdNQ2pSM21TY2RFbWdYS0ZKVGs0WVRC?=
- =?utf-8?B?MWt0RzJYYUErWjJEcDlnUlNDdGZqK0xNcERxV3VEazNNbkZ0L0VKbmY2c3BE?=
- =?utf-8?B?Qk52RFFtSDlRMXo4VEt4MGdHYStjWHE5bkRsVzkySGRDL3Roc3V6emVZWFo0?=
- =?utf-8?B?K3JPdFhGSWliTElNcTAyT3dSMUVJTmkrbGVtMEovN2xoLzFMaDlXV0tZaklO?=
- =?utf-8?B?N2dybmZ6bldGWFVocWVKRUhpcHVTbkh0S2xvUndWeEZ2V0dsVFJ6NnEwYU1M?=
- =?utf-8?B?TCt3UVNjWXBJSFJaS2krN296QkJmSk9kWFc2Y3o2MGoyaUd1ZytvR21Wa3ZO?=
- =?utf-8?B?QXZQVGVpT1FUVGpkODV5N2piYUpvQmkyTjVXSXE5eXNYNkNQb0VJaFplSzZh?=
- =?utf-8?B?NUwvRVBUczFKSUwzcTVmY0FyUUowOWtTczJUc01UZ2lrbFA2WHZYQ0NCdkhy?=
- =?utf-8?B?REVUY0k0R3BYdGtId0t1c2lieGZDOVBBZGwzYS95SHR0Tm9WM0dvS1l2cndZ?=
- =?utf-8?B?bjdDMnJwSHpNUlA1dlNJdTd3WDBFQi83QndzUU9WSFN5dUREOExDQXkrMlVt?=
- =?utf-8?B?NU1XTU1GSElRSlJ1eEttaFVRbVVoL2xGSjgwbmRtOGRrYU8yY2ZFd2JkMmpQ?=
- =?utf-8?B?cHFOZklUWitzbHRMczlqME15NHg4MEVxUDhIK2gzV1hnZEhvbE5KdkdQd0l0?=
- =?utf-8?B?RWV4eGlEdGl4SEhhdWJ3S3U0Wjg1d09VUk9xN1RLLzk4ZElxVjJJMTRIcEVZ?=
- =?utf-8?B?dmsrL1llaWZiNEYvT0ZxSEV2ZTJUZm5TdmhuNGx5TFFjNnhrNjROV2w2RTNU?=
- =?utf-8?B?aE5FeDIzdERzQnpsT1grb0M1aWxwK1JLWk1paE1QN2hPTnVMTWVUdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?cEH+o6KBIlnI4SfoNQJMP3SKzRvW618hvIw56HcNQccVpKv+g+h4aKKhP+Xu?=
+ =?us-ascii?Q?aMnz4gt8255+oxYYL/5CdoaFUz82vyLdVBCICEdhenpBd7P0jt8B0V+/u6nc?=
+ =?us-ascii?Q?3jKQwmrXoBj9TbJZMEhqh4P23l9hfY5Won2Lnn64kj+G/dz5MtT5aogJxfsR?=
+ =?us-ascii?Q?L8E6Vge5LweS7biQb4SZ40ZzehkUrqeqzSGs5qxAdbaQcWKQr0XlMl+e+ThY?=
+ =?us-ascii?Q?LLNOSxetHpr9CyQ0XZu2MIjLw0jHdQQdRyrvf4rFi1OwhWluhnlTajn7UIIA?=
+ =?us-ascii?Q?hGikuCxwFNjNE21mNZ644bxeS7uHOFA3rrNPDJICKKOEb4T+G3WtQhpDjIos?=
+ =?us-ascii?Q?XKKPWSmU/we/drVkrdyZyPqrIAIq4nYXTSyQ8jejSB+yjkYTV47IAnsuxyZI?=
+ =?us-ascii?Q?ftgrrPipsy6Lk8H44hXpmfd3RwrZXFp+mVyBDMoAfz+qsj2hodtYsbzgzm9b?=
+ =?us-ascii?Q?+vEnBL/bt3iSmksNzDKf+biDzqGOC02DYGB17wU1GUgY/X7weutfpKVRbmZN?=
+ =?us-ascii?Q?wn2FaYwC7lk6HgsFUbDgHAKGLyx/GBcm6f+ISftucYCh+43feHxh6OXvYu8a?=
+ =?us-ascii?Q?rZ3nFfv+naBbmvcm/Km17FaN0LhIpCI/LTI44XXYdK3WAJD4Wqso5FMld+9w?=
+ =?us-ascii?Q?VIglIybDaMtc07mDDbeZsnbzEC13QoaZUxkucPfij1JqhnMP54zcAyVQ+jIV?=
+ =?us-ascii?Q?c8NuAyx/ZodBFQbah9elnA+tkE/RIB8daogJN6MwFk/5XVM3S9bssoCh+4jy?=
+ =?us-ascii?Q?XzDW0EaYG3kAE5enAe7fK4dA4menrq8konnKc7Ipz6Foaqdiad1a3ESIvO30?=
+ =?us-ascii?Q?Gj2cwnRS+EbsCI9xvikFRTyqBPn5YlhmhtHRbXyVJG9iprWeLZejpCA+EP65?=
+ =?us-ascii?Q?FOIkrJglHNgFFgWUbQI6BO4D6M6xVy4NLYeixwBa2YoU6XVXP5itQkqLU2zO?=
+ =?us-ascii?Q?CIELn6b81TgwZQzlRZ7gemUKTs02EWKtekSm9hMlOMdnMXQe8/La2uUo2TOI?=
+ =?us-ascii?Q?nLql/tNQrj51DvK8bFpjWiNULcchXRoPkw3ulP9XM6FeXvlpkraKIN/ae9kp?=
+ =?us-ascii?Q?dD7+v0OYGoZSp7id0rZ7MECqGLS/+qdWPokzdMSVYCua9mxj4R9ibym1Tafn?=
+ =?us-ascii?Q?3ZjeHNvNau5+eo2Lr8R18f+dkPi4KGuxucddbKrwiwk7F9HO4KJdF33T0aqf?=
+ =?us-ascii?Q?teu7IUwfPL+jdJsbKy7crh7csp/mfmbMXKR5GFrEUVcpnWWptbYP1BjELfIi?=
+ =?us-ascii?Q?zaWAyX3afhPIgywmu8XvfBBx+f/4xU/qxw3Vw2y+gXNYgPZUUujzwiaBsDzX?=
+ =?us-ascii?Q?XG8eGmKPVMRd7C/RPsr3hPZ+YuPdRjBNeOkmv9edhTWw4YDoECufRQV2URqd?=
+ =?us-ascii?Q?LEWT7JCEPAv5v30YhmoKoIyFsO3fn9UlS7Ybx2ncBYDFcqYIyXWPwqA9Xs+o?=
+ =?us-ascii?Q?X+Id6tQJXhoVOi8hCVNd9aPCFwXfhVTP6eb9Neb3pnTDDBORluAnNY6gqfWh?=
+ =?us-ascii?Q?sT8+pETtwOcei+8xX3HCp8+cjFbcmz9o5s67NAhDg8W5umRThcfVfyy5J8N7?=
+ =?us-ascii?Q?91gtvU8Ig/0J/UfOPDSUx/zBCpPvcod10yQ2Y0YgHNYuKQQB6VFA0Uf13W8I?=
+ =?us-ascii?Q?gerndALnvLPnYw6nfj+d8YF/YqjQ6IXtmgo644Y/3BBjh65oeInwEYbrE3XG?=
+ =?us-ascii?Q?XA+hK4PPRRcLVU4rqQT1uP0VIRTCxvwHH8Pyg/LcL8LO93k6KY5T5J8X59WQ?=
+ =?us-ascii?Q?3afeSc7gRA=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: NK+jOkCSkMW3ervkULlQj1K3/3oFF9ZgooBhEi5MCrCCrWjjKpvszlfUwF1V++5kNVCArQ0OINdCK+0eMjYrQ2OqZ/kpjJdc33FK+n1+P4ZAp3bKQa0O5UFyb9wXentScZ5Pm+q0t/B9WlK6Q3bfsL3/j49AJPoAs7KI0SfvoonDRnNFQXeUWwH41EvMA8L8PPFkMRGVEZCQGT7yr7y14iKcrDAIY1fSbcgU/X8wXAcXeSEc1MEOWnm7F9N0pn+MOWHG5CK8Lkbw7GVmELUGoMNHMBlfmOviWzy9cIRedtzuffVIOXw/fyACV7ZGxnidl2rF9lPXWZ71/tj9zWCAWg==
+X-Exchange-RoutingPolicyChecked: hICe7UgNibFPuq/+MtumKKLc+B6XNKUv56qxeCHvswh3zT8IL/deiaxSQM93DQTDjlMRf5lvJk+0rtUUDzGnIbKw01li2DtcbBky0kjogqi15cW7mQs9gRkR835zKlUqzDwaXgNNiM/7T+oh13QOw5aAt7FSxhOPANkfIrbbiK8EIBlDazfKOKub+In+TcG6GO32Y9m3I+Cgu2k+UcqZ8MV1kcy8Kge3m3Dm9LUE9nWpH+YQgW6oYzvF4A/Yh+1uMtSHolSljpqMWImgPk1PIVvUxGGTJRcqIvhJbPeW2DR1tOD1tyN8lAts0rf3WF8DJv8RCd1aShQLBSJpX6+GGw==
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB566895.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 149f9452-08e2-4053-b6d3-08df5a96e81c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 10:33:49.4839 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 55f87d9f-c904-4aca-da4b-08df5a9750f0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 10:36:45.4082 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: qU68JReamfQ8PmHO39U8BTJA3jUTnOPbFXJXu0XJlKEowmmdSlc+h8eb0g7MLyBKNR4ywM1VwPlNRLQ4ryKRjC3gqiDpA74NRyRy+qRCm98=
+X-MS-Exchange-CrossTenant-userprincipalname: nncbC22TkqvDFEEcp3C7C0FpXY9tn3nz3YDmH3GfgGpVxDR3QHAuLGhn1pqK6YM+uKfGPXCP023Yv9dkJ5JNZHydfX8LYENF5ErPSOOjD2M=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR11MB8400
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
@@ -259,47 +242,162 @@ X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogS3VuaXl1a2kgSXdhc2hp
-bWEgPGt1bml5dUBnb29nbGUuY29tPg0KPiBTZW50OiBTYXR1cmRheSwgRGVjZW1iZXIgMTIsIDIw
-MjYgMzo0MSBBTQ0KPiBUbzogTG9iYWtpbiwgQWxla3NhbmRlciA8YWxla3NhbmRlci5sb2Jha2lu
-QGludGVsLmNvbT47IE5ndXllbiwgQW50aG9ueQ0KPiBMIDxhbnRob255Lmwubmd1eWVuQGludGVs
-LmNvbT47IEtpdHN6ZWwsIFByemVteXNsYXcNCj4gPHByemVteXNsYXcua2l0c3plbEBpbnRlbC5j
-b20+DQo+IENjOiBDaGl0dGltLCBNYWRodSA8bWFkaHUuY2hpdHRpbUBpbnRlbC5jb20+OyBCdXJy
-YSwgUGhhbmkgUg0KPiA8cGhhbmkuci5idXJyYUBpbnRlbC5jb20+OyBTYW11ZHJhbGEsIFNyaWRo
-YXINCj4gPHNyaWRoYXIuc2FtdWRyYWxhQGludGVsLmNvbT47IEJyaWFuIFZhenF1ZXogPGJyaWFu
-dnZAZ29vZ2xlLmNvbT47IERhdmlkDQo+IERlY290aWdueSA8ZGVjb3RAZ29vZ2xlLmNvbT47IExp
-IExpIDxib29sbGlAZ29vZ2xlLmNvbT47IEt1bml5dWtpDQo+IEl3YXNoaW1hIDxrdW5peXVAZ29v
-Z2xlLmNvbT47IEt1bml5dWtpIEl3YXNoaW1hIDxrdW5pMTg0MEBnbWFpbC5jb20+Ow0KPiBpbnRl
-bC13aXJlZC1sYW5AbGlzdHMub3N1b3NsLm9yZw0KPiBTdWJqZWN0OiBbUEFUQ0ggdjMgaXdsLW5l
-dCAxLzJdIGlkcGY6IEF2b2lkIGRvdWJsZSByZWN5Y2xlIG9uIGVtcHR5DQo+IHBhY2tldCBpbiBp
-ZHBmX3J4X2hzcGxpdF93YSgpLg0KPiANCj4gV2hlbiBoZWFkZXIgc3BsaXQgZmFpbHMgdG8gc2Vw
-YXJhdGUgdGhlIGhlYWRlciAoIWhkcl9sZW4pIGFuZCBwa3RfbGVuIGlzDQo+IDAsIGlkcGZfcnhf
-c3BsaXRxX2NsZWFuKCkgY2FsbHMgaWRwZl9yeF9oc3BsaXRfd2EoKSB3aXRoIHBrdF9sZW4gPT0g
-MC4NCj4gDQo+IGlkcGZfcnhfaHNwbGl0X3dhKCkgaW52b2tlcyBsaWJldGhfcnhfc3luY19mb3Jf
-Y3B1KGJ1ZiwgMCksIHdoaWNoDQo+IGltbWVkaWF0ZWx5IHJlY3ljbGVzIHRoZSBwYXlsb2FkIG5l
-dG1lbS4gIEV4ZWN1dGlvbiB0aGVuIGNvbnRpbnVlcyB0bw0KPiB0aGUgcGF5bG9hZCBsYWJlbCwg
-d2hlcmUgbGliZXRoX3hkcF9wcm9jZXNzX2J1ZmYoeGRwLCByeF9idWYsIDApIGNhbGxzDQo+IGxp
-YmV0aF9yeF9zeW5jX2Zvcl9jcHUoKSBhbmQgcmVjeWNsZXMgdGhlIHNhbWUgbmV0bWVtIGEgc2Vj
-b25kIHRpbWUuDQo+IA0KPiBMZXQncyBza2lwIHRoZSBoZWFkZXIgYnVmZmVyIG92ZXJmbG93IHBh
-dGggd2hlbiBwa3RfbGVuIGlzIDAgc28gZW1wdHkNCj4gZGVzY3JpcHRvcnMgYXJlIGhhbmRsZWQg
-b25jZSBieSBsaWJldGhfeGRwX3Byb2Nlc3NfYnVmZigpLg0KPiANCj4gRml4ZXM6IDkwOTEyZjlm
-NGYyZCAoImlkcGY6IGNvbnZlcnQgaGVhZGVyIHNwbGl0IG1vZGUgdG8gbGliZXRoICsNCj4gbmFw
-aV9idWlsZF9za2IoKSIpDQo+IFNpZ25lZC1vZmYtYnk6IEt1bml5dWtpIEl3YXNoaW1hIDxrdW5p
-eXVAZ29vZ2xlLmNvbT4NCj4gLS0tDQo+IHYzOiBDaGVjayBwa3RfbGVuIGFmdGVyICF4ZHAtPmRh
-dGENCj4gdjI6IEF2b2lkIGluY3JlbWVudGluZyBoc3BsaXRfYnVmX292ZiB3aGVuIHBrdF9sZW4g
-aXMgMA0KPiAtLS0NCj4gIGRyaXZlcnMvbmV0L2V0aGVybmV0L2ludGVsL2lkcGYvaWRwZl90eHJ4
-LmMgfCAyICstDQo+ICAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24o
-LSkNCj4gDQo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9pZHBmL2lk
-cGZfdHhyeC5jDQo+IGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50ZWwvaWRwZi9pZHBmX3R4cngu
-Yw0KPiBpbmRleCBlM2E2OGI0ZTk3ZDUuLjRmNGM3YjQ4OGI2ZSAxMDA2NDQNCj4gLS0tIGEvZHJp
-dmVycy9uZXQvZXRoZXJuZXQvaW50ZWwvaWRwZi9pZHBmX3R4cnguYw0KPiArKysgYi9kcml2ZXJz
-L25ldC9ldGhlcm5ldC9pbnRlbC9pZHBmL2lkcGZfdHhyeC5jDQo+IEBAIC0zNjk4LDcgKzM2OTgs
-NyBAQCBzdGF0aWMgaW50IGlkcGZfcnhfc3BsaXRxX2NsZWFuKHN0cnVjdA0KPiBpZHBmX3J4X3F1
-ZXVlICpyeHEsIGludCBidWRnZXQpDQo+IA0KPiAgCQloZHIgPSAmcnhfYnVmcS0+aGRyX2J1Zlti
-dWZfaWRdOw0KPiANCj4gLQkJaWYgKHVubGlrZWx5KCFoZHJfbGVuICYmICF4ZHAtPmRhdGEpKSB7
-DQo+ICsJCWlmICh1bmxpa2VseSghaGRyX2xlbiAmJiAheGRwLT5kYXRhICYmIHBrdF9sZW4pKSB7
-DQo+ICAJCQloZHJfbGVuID0gaWRwZl9yeF9oc3BsaXRfd2EoaGRyLCByeF9idWYsIHBrdF9sZW4p
-Ow0KPiAgCQkJLyogSWYgZmFpbGVkLCBkcm9wIGJvdGggYnVmZmVycyBieSBzZXR0aW5nIGxlbiB0
-byAwDQo+ICovDQo+ICAJCQlwa3RfbGVuIC09IGhkcl9sZW4gPyA6IHBrdF9sZW47DQo+IC0tDQo+
-IDIuNTYuMS45ODcuZzJlYzBhYjQyNjAtZ29vZw0KDQpSZXZpZXdlZC1ieTogQWxla3NhbmRyIExv
-a3Rpb25vdiA8YWxla3NhbmRyLmxva3Rpb25vdkBpbnRlbC5jb20+DQo=
+
+
+> -----Original Message-----
+> From: Joshua Hay <joshua.a.hay@intel.com>
+> Sent: Saturday, December 12, 2026 2:35 AM
+> To: intel-wired-lan@lists.osuosl.org
+> Subject: [PATCH iwl-net v3 1/2] idpf: bump req minimum vectors and fail
+> gracefully if not available
+>=20
+> With the addition of the of the NOIRQ reserved vector, each vport
+of the of the -> of the=20
+
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+
+> actually needs a minimum of 2 queue vectors. Otherwise, the
+> IDPF_RESERVED_VECS can steal the one reserved vector, resulting in
+> num_q_vectors =3D 0 and an eventual divide-by-zero during interrupt
+> allocation. This is triggered when the vector pool is exhausted before
+> the next interface is brought up, e.g. if the first vport requests N
+> number of queues/vectors where N >=3D num_allocated_vectors provided by
+> the control plane.
+>=20
+> Fail the vector distribution if we cannot get a minimum of 2 vectors.
+> Propagate that error to the callers so we fail gracefully, i.e. fail
+> vport_init|alloc, and do not attempt to reopen after a Q_CHANGE soft
+> reset failure.
+>=20
+> When RDMA is enabled, fall back to its minimum vector allocation if the
+> original reservation would leave too few LAN vectors. This prevents the
+> available vector count from underflowing and the vector stack from
+> starting past its end.
+>=20
+> Fixes: a0c60b07904c2 ("idpf: add support for nointerrupt queues")
+> Signed-off-by: Joshua Hay <joshua.a.hay@intel.com>
+> Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
+> Reviewed-by: Madhu Chittim <madhu.chittim@intel.com>
+> ---
+>  drivers/net/ethernet/intel/idpf/idpf_lib.c      | 16 +++++++++++-----
+>  drivers/net/ethernet/intel/idpf/idpf_txrx.h     |  2 +-
+>  drivers/net/ethernet/intel/idpf/idpf_virtchnl.c | 16 ++++++++++++++--
+>  3 files changed, 26 insertions(+), 8 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> index f0ebc0f18620..a972c7f72f3a 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> @@ -276,7 +276,7 @@ int idpf_req_rel_vector_indexes(struct idpf_adapter
+> *adapter,
+>  		 * default pool of the stack, use them for default vports
+>  		 */
+>  		j =3D vec_info->index * IDPF_MIN_Q_VEC + IDPF_MBX_Q_VEC;
+> -		for (i =3D 0; i < IDPF_MIN_Q_VEC; i++) {
+> +		for (i =3D 0; i < IDPF_MIN_Q_VEC && num_req_vecs > 0; i++) {
+>  			q_vector_idxs[num_alloc_vecs++] =3D stack-
+> >vec_idx[j++];
+>  			num_req_vecs--;
+>  		}
+> @@ -354,9 +354,10 @@ int idpf_intr_req(struct idpf_adapter *adapter)
+>  	}
+>=20
+>  	if (idpf_is_rdma_cap_ena(adapter)) {
+> -		if (actual_vecs < total_vecs) {
+> +		if (actual_vecs < total_vecs ||
+> +		    actual_vecs - num_rdma_vecs < min_lan_vecs) {
+>  			dev_warn(&adapter->pdev->dev,
+> -				 "Warning: %d vectors requested, only %d
+> available. Defaulting to minimum (%d) for RDMA and remaining for
+> LAN.\n",
+> +				 "%d vectors requested, %d available;
+> defaulting to minimum (%d)
+> +for RDMA and remaining for LAN.\n",
+>  				 total_vecs, actual_vecs,
+> IDPF_MIN_RDMA_VEC);
+>  			num_rdma_vecs =3D IDPF_MIN_RDMA_VEC;
+>  		}
+> @@ -2120,8 +2121,13 @@ int idpf_initiate_soft_reset(struct idpf_vport
+> *vport,
+>  	 */
+>  	memcpy(vport, new_vport, offsetof(struct idpf_vport, link_up));
+>=20
+> -	if (reset_cause =3D=3D IDPF_SR_Q_CHANGE)
+> -		idpf_vport_alloc_vec_indexes(vport, &vport->dflt_qv_rsrc);
+> +	if (reset_cause =3D=3D IDPF_SR_Q_CHANGE) {
+> +		err =3D idpf_vport_alloc_vec_indexes(vport,
+> +						   &vport->dflt_qv_rsrc);
+> +		if (err)
+> +			/* Do not attempt to reopen */
+> +			goto free_vport;
+> +	}
+>=20
+>  	err =3D idpf_set_real_num_queues(vport);
+>  	if (err)
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.h
+> b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
+> index fe0c913f9bb9..ac243a62d8d8 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.h
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
+> @@ -58,7 +58,7 @@
+>=20
+>  /* Default vector sharing */
+>  #define IDPF_MBX_Q_VEC		1
+> -#define IDPF_MIN_Q_VEC		1
+> +#define IDPF_MIN_Q_VEC		2
+>  #define IDPF_MIN_RDMA_VEC	2
+>  /* Data vector for NOIRQ queues */
+>  #define IDPF_RESERVED_VECS			1
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+> b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+> index 7b230d41e3d3..d78dd78c4797 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+> @@ -3359,9 +3359,14 @@ int idpf_vport_alloc_vec_indexes(struct
+> idpf_vport *vport,
+>  	num_alloc_vecs =3D idpf_req_rel_vector_indexes(vport->adapter,
+>  						     rsrc->q_vector_idxs,
+>  						     &vec_info);
+> -	if (num_alloc_vecs <=3D 0) {
+> +	if (num_alloc_vecs <=3D IDPF_RESERVED_VECS) {
+>  		dev_err(&vport->adapter->pdev->dev, "Vector distribution
+> failed: %d\n",
+>  			num_alloc_vecs);
+> +		vec_info.num_req_vecs =3D 0;
+> +		vec_info.num_curr_vecs =3D num_alloc_vecs;
+> +		idpf_req_rel_vector_indexes(vport->adapter, rsrc-
+> >q_vector_idxs,
+> +					    &vec_info);
+> +		rsrc->num_q_vectors =3D 0;
+>  		return -EINVAL;
+>  	}
+>=20
+> @@ -3424,7 +3429,9 @@ int idpf_vport_init(struct idpf_vport *vport,
+> struct idpf_vport_max_q *max_q)
+>  	idpf_vport_init_num_qs(vport, vport_msg, rsrc);
+>  	idpf_vport_calc_num_q_desc(vport, rsrc);
+>  	idpf_vport_calc_num_q_groups(rsrc);
+> -	idpf_vport_alloc_vec_indexes(vport, rsrc);
+> +	err =3D idpf_vport_alloc_vec_indexes(vport, rsrc);
+> +	if (err)
+> +		goto free_qreg_chunks;
+>=20
+>  	vport->crc_enable =3D adapter->crc_enable;
+>=20
+> @@ -3442,6 +3449,11 @@ int idpf_vport_init(struct idpf_vport *vport,
+> struct idpf_vport_max_q *max_q)
+>  	INIT_WORK(&vport->tstamp_task, idpf_tstamp_task);
+>=20
+>  	return 0;
+> +
+> +free_qreg_chunks:
+> +	idpf_vport_deinit_queue_reg_chunks(vport_config);
+> +
+> +	return err;
+>  }
+>=20
+>  /**
+> --
+> 2.49.0
+
