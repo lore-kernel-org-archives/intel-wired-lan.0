@@ -1,132 +1,144 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1161B606A321
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 01:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED79606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 01:20:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=A8YwnANZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=eNNaJFeT;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gAtpE1pv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E51E540621;
-	Tue, 15 Dec 2026 01:20:13 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9D78A80D05;
+	Tue, 15 Dec 2026 01:20:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id m9U52i3rPLKw; Tue, 15 Dec 2026 01:20:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 242D340623
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797297613;
-	b=J+K8JAbUC+jIM/AhvU81wIp80JqvZMqM6hWOcKkxYA2eXBwqqdxtQ2uk6uRmYKfWrTzF
-	 t32Vgr4P1ZlShbOIvC4tmHIiWxhJ7mIB7GM80VEYVya349xrU3E0Rdc/9Kt0jnbqVHAsR
-	 ViipXSpt+4CKyf2YC73CIxNhshUNvGAE9FlXeW/YuGsRocVWEI34cO3093h+IoznbnmOs
-	 B46JJhsgB2yh3JpfZ834R6QKpgMr69GyYdOd0IuUfp7oYCNHhKl6QemhsszuG2JA6041x
-	 BfEM2ew12CNCGGKTAcoWmVUciekj4QNyGx5ckWp7Tj6Y5616CkmfF8GL1jLjL66tjfg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dktYPJttPUUb; Tue, 15 Dec 2026 01:20:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E811080D02
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797297639;
+	b=VcoCuum+hIvgHOKA2axJjorhkOUJ+F7HnER08a1W9t6tWR9PT/UVXP6jfVC84H6CIFIK
+	 cfYreoeL1BpJTYoI21AxYnGp6IOY9b31oig7L40BLMhhVNzQ63f2IARsocUd4LAi44pc4
+	 UPl0cXlOZdQQVa0pNyMkRgNNR85drJuXKE7xVgDZ2IZh1zaCqgSHs6LRSnWihg9ruJfiv
+	 J751yCttDbqFVdY8QNuwczc0hiW0VET2l/WE4+7W/3PWxGg8q9UxjJX2O1Ui/rIpzQpd4
+	 zO3IWf6V9aO/5ew3QbFIQrfpbkgPdxzbIquMneFCS6Dbdex2KIYrQkiWxvuhfUx7DiA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797297613;
+	c=relaxed/relaxed; t=1797297639;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
-	b=V2MQwmcdYdwFEiTT52siObRBmlBB73zUUqq4HShcCZmFI8s9kG3X6V44CSD3KsmfUyDF
-	 596wOE7/o/Yh/QHmeY2APx+ZB5hV0MnMLj/mqCKsJt+UtAHbeBXnwOdc8fuGm3DibK/9L
-	 Efz9WYP8YxZeS36l+uCAdRfdKeLZAiACQlDi09v0p2PwEsEXdRM6VlFbmNRaTTNjehIke
-	 PL7yaql8iM8Nd0qKVd36YzY/08SFghxriMYB0lvorZ7ZQqCAnw+71hX4/MNnzzrgIihm2
-	 /hsVg74WYKuFfpaCjLtMj8aYDvybLklPWzgZGGoqJg2ZDAdoLnoI9svWocSzID3K/Ig==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E;
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=PV1hpcFR7F+PTaJ0gzzLArqTOjnTgVKTZ3rscXNlHD0=;
+	b=HFDRJj2epL45Xs1IBRa8iqtIlkfUpBQEyHkoG5G2SqeWZPYSeS89nulhcdiAxmyOWD+w
+	 6BaNsdUEN9U1TIsqicH5ldUl6NGQn+AwimoLn3RU7RCXWw2aDQ4TYx9AYrA45mpq284Lb
+	 VyIF887L7p3/WRd3UotBasL9EbcuzomF821Bf+4SGDdYMCVnAdP3QfEbN5Y38j03LbU7x
+	 bWAfc+I6ZGycxO+Em+2iIDAobL+XAjfQeyJyqUzUhvpbVJPUnosbUou28L/K2bl4OHnbG
+	 PfjSLop1QHpfDXp2VxTr2VvkuzRUOJ6Gtl7MrcJqhpLSp2mWVkjaUwcMi7QvkFC7A6w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797297613;
-	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc:List-Id:
+	s=default; t=1797297639;
+	bh=PV1hpcFR7F+PTaJ0gzzLArqTOjnTgVKTZ3rscXNlHD0=;
+	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=A8YwnANZl3vbSO1oxJCunFT8xJiZav6l3Htpjgc+L8SAOMHkXzjdlLI43wdh0ELQl
-	 zuGxl9n5ByvE+zy2VV4yIRKWOWYH+sxS3D6HlBFC4n8MzOEbOoagtf3QJeslj5R8Gq
-	 29cOvOdxlUz0Dsc57M/E6SxtKy2XIceBNW80eEw9AZZlKCxfKeCAkE7WKp1dpVRiG+
-	 BMo1LElZ6Y4vu3DD5w3Z7zyrNpCVoCKeGY5R0SBIQ9nUVzz1tLC3pHG7j3hKO0k+Wy
-	 2NjfJRRF6YnazyFY5ba4KAexTvnx1Iz+/va63RbSO2xHvW7R6SGZUdBMK6gSx04VsY
-	 fRnw+U7wIZ6Gg==
+	b=eNNaJFeTCGOUykLtbmrkaF4CuWLfzvHdWwHzImICekHfUEa9J4dVe4qSK4dN/63uD
+	 UWLtsKx30jGRZ+ASPiKMpVKpRKVYM12Zfq+dcn7syr40xOT8puv0lU6JF0IthbPPIf
+	 qSFNaCIjhLkHRpc9ea/VEFonoBuAanVsRcv4s+miAith74i8RiNeqPhBmadjo90wBf
+	 mCqqOy0XZitNB3nAy4P+59bJpwcEfgy0IFYMPdqM81JYf+xJjo7CVt7Ukicd6DnWW7
+	 BTOVwEWBLYiynQrDBSouLbzzu3A4VwzKdbv50VMT3ANirQ2XhMCH5zgZsACYxuj3hT
+	 8SnTCb+RmOkKg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 242D340623;
-	Tue, 15 Dec 2026 01:20:13 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 10DF425C
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 01:20:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E811080D02;
+	Tue, 15 Dec 2026 01:20:38 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id A5E6E25C
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 01:20:37 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id E768F40623
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 01:20:11 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 8B2CC60841
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 01:20:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YlV8k2zcbE_9 for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 01:20:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0E17B40621
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id yww9ovSQXYiY for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 01:20:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CB006605F4
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1046"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=patchwork-bot+netdevbpf@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=lVHJkN8E
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 0E17B40621
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 01:20:09 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1BE5740B50;
- Tue, 15 Dec 2026 01:20:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BF91F00936;
- Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797297609;
- bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
- h=Subject:From:Date:References:In-Reply-To:To:Cc;
- b=lVHJkN8E9NxAqcACOhCCF+IULm0UKnI7PNnVnYL6Sggu/Hlg4k6h+Uc8mSMtmJuRI
- tJGUVr6cVL2jk3UhmjncWNluAiNwKDIl4MAuwZwN0cNpq2D7QmRtRUUCPoPDohDD/z
- 3nU2zmKfTzu1/PLbYn0tsAq1Mem4z/Eo/RNAu4r5SI0PrR6tXjleKWmWqdiMuVPn7U
- 7kA+DhYR7QQ65raUBXSSgJ2GImjtfZNFJibOkn+QvPYeQ1+RrdFoTqq4xvBZ4dTza1
- mhwtQracUJGPxuaqIKKqLXfwcxVte8LMTuv3TLLQ+V+hwYNwAjRdvAA46K+t4Ck67E
- 9j7CENO/BCIgA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
- by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
- D3D543805DAD; Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+ client-ip=2607:f8b0:4864:20::1046; helo=mail-pj1-x1046.google.com;
+ envelope-from=345ugawykd_acmfaqmyggydw.ugeaflwd-oajwv-dsfdaklk.gkmgkd.gjy@flex--kuniyu.bounces.google.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256
+ header.s=20260707 header.b=gAtpE1pv
+Received: from mail-pj1-x1046.google.com (mail-pj1-x1046.google.com
+ [IPv6:2607:f8b0:4864:20::1046])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id CB006605F4
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 01:20:36 +0000 (UTC)
+Received: by mail-pj1-x1046.google.com with SMTP id
+ 98e67ed59e1d1-3b9136bc02fso473469a91.1
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 14 Dec 2026 17:20:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797297635; x=1797902435; darn=lists.osuosl.org;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=PV1hpcFR7F+PTaJ0gzzLArqTOjnTgVKTZ3rscXNlHD0=;
+ b=gAtpE1pvVS5rfBa5SXXGQM8PDgOeeQET/64B7Nkm3wc5ZwVsq+LLNlfj2hbZkEGzOI
+ f9clJmL3djqKavn2fuzViChRhzWvRVTP9jm7WQYubTgnR87AIkhAHDTSHClIgdMOl5Jf
+ rbcGOXRNvy1tPJf02/YZv9Tf6eF5KvBRTQ8Lcnrd9qFwLxCb6/d8SvppDJHSeECRD1Ll
+ 8hDTT1/7ztYNru+2u5dJJytL0s+TCWVpSAsNDRsVC1eq+1978gPCA0YUAkXDSYe8h6gK
+ LIzxBsS9Bpasv5GcxGRA6RfUhLZg+Hgh20lCaXYf1mjroPsnKlK5M8Uo2VrqCclKvqOp
+ Gfdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797297635; x=1797902435;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=PV1hpcFR7F+PTaJ0gzzLArqTOjnTgVKTZ3rscXNlHD0=;
+ b=FqcuVlR7cr6TvkOXxeZ+1UY+nbSKmNyzgnL3eeToBl5mJyTvwSY3DyA3WhTrfnz7kK
+ CVRZb0Oi1SOTYAumbuWCJj8VrsU997gCHdUDEXMH+1nO3L1ipiXx4o6nQVlzL/eqzz13
+ 4QkA9hxg2jPkVz32TFCsBl2BjI4lrMwAmJf++A2f5jEjG5Qdv8anhhxyVXTXtxBi57QD
+ e6A4H0jUVCbRTBLd0Z31XvID20M+DjFB/CXA2Mbky3juC2rDGQ8XagNqVN8yu8fl9TFY
+ pK70Qy8y6bf1mDABq1jxHeOVx2grkVlNLvYVFJkFsirf4uBf9YxJj1jIFHcVV6QcK7Zu
+ KgWw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG7ioF707FFep3MvIPeJ+CfuxSTdN1ZNkYPih30Jyjw66LsD5EzcNN4uE/tJM3ZRq8xM1b1fxHC1zR5yqJ2KLc=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uEhOj5vuf6TiGandVh6Ylyzkq1l/+RY3AlYlTq0yRfB864PkMQq
+ XCYrmrHbCJhycTbP2x1QJLbCdWQV2i89WKWc1t0h9myW8N5cjpoiY/6ZDyqxMYCJfiuTF3y1/io
+ JgiCprw==
+X-Received: from pjm7.prod.google.com ([2002:a17:90b:2fc7:b0:3b4:2475:1d41])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:1fc8:b0:3b0:9310:b255
+ with SMTP id 98e67ed59e1d1-3b931d19ba0mr374577a91.36.1797297635371; Mon, 14
+ Dec 2026 17:20:35 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:20:35 +0900
+In-Reply-To: <898b2c2d-b1f9-415b-85c0-a9ceccad587c@intel.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v7 0/4] xsk: Keep the shared info of zero-copy buffers
- in kernel memory
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179729760765.3778592.16492620200612408690.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 01:20:07 +0000
-References: <20261210075229.2611142-1-bjorn@kernel.org>
-In-Reply-To: <20261210075229.2611142-1-bjorn@kernel.org>
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
- horms@kernel.org, sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
- clecigne@google.com, michal.swiatkowski@linux.intel.com,
- sriram.yagnaraman@ericsson.com, kurt@linutronix.de, michal.kubiak@intel.com,
- dtatulea@nvidia.com, kerneljasonxing@gmail.com
+Mime-Version: 1.0
+References: <20261207090747.2862150-1-kuniyu@google.com>
+ <95c1890b-51f1-435e-a373-e81c5d080f1f@intel.com>
+ <axn9Y40ME6zUAApg@google.com> <898b2c2d-b1f9-415b-85c0-a9ceccad587c@intel.com>
+Message-ID: <ayCVeKTe-SLm3B7A@google.com>
+Subject: Re: [PATCH v3 iwl-next 0/5] idpf: Avoid IOVA exhaustion under DMA-FQ
+ IOMMU.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Alexander Lobakin <aleksander.lobakin@intel.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Brian Vazquez <brianvv@google.com>, 
+ David Decotigny <decot@google.com>, Li Li <boolli@google.com>, 
+ Kuniyuki Iwashima <kuni1840@gmail.com>, intel-wired-lan@lists.osuosl.org
+Content-Type: text/plain; charset="us-ascii"
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -137,46 +149,98 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
-
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Thu, 10 Dec 2026 08:52:22 +0100 you wrote:
-> A packet that AF_XDP receives in zero-copy mode over several buffers
-> keeps its shared info, the fragment list and its count, in the UMEM,
-> which userspace can write while the kernel uses it. A rewritten list
-> or count makes the kernel read and write out of bounds.
+On Mon, 14 Dec 2026 15:37:11 +0100, Alexander Lobakin wrote:
+> From: Kuniyuki Iwashima <kuniyu@google.com>
+> Date: Thu, 10 Dec 2026 10:24:55 +0900
 > 
-> Patch 4 moves the shared info into the buffer pool. Patch 1 makes
-> libeth count XSk XDP_TX buffers one by one, as it read the shared info
-> at a later bulk flush. Patches 2 and 3 fix skb builders that relied on
-> a tailroom that single-buffer pools do not reserve. The generic one
-> sized the skb head from the frame size, and i40e, igb, igc and ixgbe
-> read past the data.
+> > On Wed, 09 Dec 2026 17:38:43 +0100, Alexander Lobakin wrote:
+> >> From: Kuniyuki Iwashima <kuniyu@google.com>
+> >> Date: Mon,  7 Dec 2026 18:07:13 +0900
 > 
 > [...]
+> 
+> >> Does this particular issue (head page pinning) play sufficient role
+> >> in the overall picture or this could be postponed for now?
+> >>
+> >> If it's critical, another quick fix would be to use napi_alloc_skb() +
+> >> memcpy() in case of no XDP program, then you could recycle the header
+> >> buffer right after building an skb and it wouldn't be anyhow related
+> >> to it -- basically what your patch does, but without a separate array.
+> >>
+> > 
+> > Yes, it is critical.  With 100k flows sharing 4 header slots (1024B
+> > truesize each) per 4 KiB page in hdr_pp, a single stalled flow pins the
+> > entire 4 KiB page and its IOVA, and header pages alone can still exhaust
+> > the 32-bit IOVA window.
+> 
+> Ah I see. Since I almost don't work with sockets, I'm not deep into such
+> issues, thanks for the explanation!
+> 
+> > 
+> > Since this is urgent for us, I considered the quick fix too and picked
+> > the coherent array first to keep header ring IOVA smaller and avoid
+> > hdr_pp alloc/recycle.
+> > 
+> > Still, I'm happy to switch to napi_alloc_skb() + memcpy() + immediate
+> > recycle in libeth (which also cuts skb head truesize from 1024B to
+> > 512B and avoids duplicating the Rx path in idpf).
+> 
+> If this meets your perf requirements, doesn't regress the current
+> numbers a lot (although I remember that at least some time ago, my
+> colleagues noticed atomic contention on small PP fragments, so maybe
+> small napi_alloc_skb() + memcpy() s would be even faster), this would be
+> more optimal as a quick fix in idpf.
 
-Here is the summary with links:
-  - [net,v7,1/4] libeth: xsk: Count each XDP_TX buffer on its own
-    https://git.kernel.org/netdev/net/c/c6bbbc54589a
-  - [net,v7,2/4] xdp: Size zero-copy skbs from the data, not the frame size
-    https://git.kernel.org/netdev/net/c/23a1fa73d5ad
-  - [net,v7,3/4] intel: Copy the exact length of XSk packets to skbs
-    https://git.kernel.org/netdev/net/c/8bf94d7d3979
-  - [net,v7,4/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
-    https://git.kernel.org/netdev/net/c/4c75f44bd87d
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+It worked without regression, so I'll switch to it in v4.
 
 
+> Then we could investigate how we
+> can properly move coherent arrays for headers to the generic layer and
+> make it play with XDP!
+
+Sounds good !
+
+
+> 
+> [...]
+> 
+> >> This also looks like any driver can suffer from this? Is there any way
+> >> maybe to make this more generic?
+> > 
+> > Our internal NIC driver also migrated to page_pool around the same
+> > time and hit the exact same issue under DMA-FQ IOMMU.
+> > 
+> > Patches 3-4 are already generic in page_pool.  Doing the unmap tracking
+> > inside page_pool itself is tricky when pages are shared across multiple
+> > descriptors via page_pool_alloc_frag(), unless we stop splitting pages
+> > and inflate truesize.
+> > 
+> > I can move Patch 5's tracking/unmapping into libeth so both idpf and
+> > ice share it.  Does that sound good for v4?
+> 
+> You can leave it in idpf,
+
+Sure, will leave it there.
+
+
+> I'll once again investigate a bit later how we
+> could make this more generic -- if we can. Otherwise, I might move this
+> to libeth later if/when we have such need or when I'll be doing another
+> round of libeth improvements.
+
+Sounds good too, thank you !
+
+> 
+> > 
+> > Thanks !
+> 
+> Thanks,
+> Olek
