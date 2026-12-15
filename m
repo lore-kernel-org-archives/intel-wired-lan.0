@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62B8606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 19:28:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13540606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 19:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=h6gILBQy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLsRIpnC
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=A2z8eGyH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6XWCdtu
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C266A60DA5;
-	Tue, 15 Dec 2026 19:28:27 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E3B67813F5;
+	Tue, 15 Dec 2026 19:31:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id o5HxHgGedu1p; Tue, 15 Dec 2026 19:28:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EB77660D91
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797362907;
-	b=qP9iO4LWhd/vc8MDruCqgoU04ts1sF6P8yIVBfN5+v580ff2Xgsdnb9d7K7pu2ThGs2V
-	 Ams2Md69hhKZhN7IqXCssYViLgsP3zww9PU870aj6/rczvLB6TAS0CiZ3VFKHE0tmUcoS
-	 1+McQPcjXnJaTDV4bni6rTaLjIlKFq4tbG1aEfcDwRpMgnxeTlt2NqVExq6VNOrQpFYqJ
-	 KYNt1Jp0QQPLZCgWDk9895WuasGnmvptjFRM0IHvSIitrJoGtfB+tTfmr0TY80QAZPz2r
-	 HIq7G+Z5DzxUhEK2JbK3tS6u7CJfXtXaCKHxK7uvSJF5EdZfeUaiGARIe5vbOYV/CUw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id aJ_8oKDWBfZd; Tue, 15 Dec 2026 19:31:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 15CB381F4E
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797363078;
+	b=ThIMWz6IaT4Q3ekwAJfLidOQz5PLJrJiHg6Q4zlIJl+uZZEbXJLkHefzFiujlqMDLP5e
+	 cgwJ8bCDu/Rwck6l8i0UuNwW6GD2sI5LEhzPZIZOBBf0yUSfkiAwjg56mftA7TgT1pRW6
+	 c8th5UOfq++kWiUcmLWQ7t5j4e2jJZjFyLrBO1dIBQGHkI7mgTAq1cpJoY01a9RS9aDbL
+	 caQ0laVg3HIyU42XhRnQNeRaQFiNQqjnwUvPkOsq4ETDZurdAesbdwK0ytO9/LWDGHDgV
+	 /9uEsxyaJpwqan5pwy2AG9fSy89yqa3udl0N/bAFhBixjItcNzkl++Z7KjM3+uArfAA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797362907;
+	c=relaxed/relaxed; t=1797363078;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,84 +31,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=HkRU3+xb0DZQHW7f6RVyZqSmHGNSGNTP45f2aB2yQqc=;
-	b=cPGhhyxLgYNz7dLNn0TJQZdEuEFrzuLYiI3JNMxfBHLIbayR9xjrqvrrJyK5WbI8ngjT
-	 wP425kHPa8Tqs5HNWjkAO88gua6ReT4OCOY75DcduLhBl8ZrQ/igKeTh9qa1F0ETSSt+y
-	 Az3PUjt0el+mlW15RXQrj+rp+dJYobXfV9bndQRUlVLm6sD4y7vzC9Yp7jwPb1D87Fdu9
-	 NL3+7+mKnb2jIaIssl+Mm9GTQnGTTW5dWSpp+eKgF8XPvnmCuZvQhp3DR96/4jQ1B2516
-	 MttwuLXhYEjOxIz85Z1QGNDYcCEgRzi8AQqNgD8024t5LkyHfG/3NvMfVl0qO7CATPg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=1JdYsZ3to6/HRlabe4LiMakFOMtwQTUH/ehC0EklFgs=;
+	b=OQ5rcz42+nCmOOWSOROeqb7hFhoeVgXRMnHOcuKAXYvdf7de/9Tg7CnnJszHps3fusJT
+	 aUD5Ue+d19WJlHWbNCc9vr9/XXfShJo5jKkP8tHyYuZvCQ5n4yw8/Q/FjKF29kmUQ3EHm
+	 nEf4g5r/Boa4FPDA+9EJ6NkzX7sRTbwDV7MOsd9gF0AvBC2qw90plALYt/QO1F8JBd5El
+	 80IISJwZWhL/C2h+iX9oreIXD9/1pezTMN3rT+wp7Y1lgL10t06UaYuctFpm9pWtrU96e
+	 Rc0eO0LfPV2HDpYghViq1Cjcif39fQemKiMr9Z3/Qfn3Q59VQnrP8M7KJdQGvSD02Bw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6XWCdtu;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797362907;
-	bh=HkRU3+xb0DZQHW7f6RVyZqSmHGNSGNTP45f2aB2yQqc=;
+	s=default; t=1797363078;
+	bh=1JdYsZ3to6/HRlabe4LiMakFOMtwQTUH/ehC0EklFgs=;
 	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=h6gILBQyjM3Ep/pIBz77aSyCYE72FuzTiTvHshGvTwfOAAvuPm4KEKgIT40ZWqGjT
-	 xP0nBX4gbP3KT3HQElJe4ZxWrj3RadYl1s6R9cwAOnBPykpKCltlEZ6bugXlhogWgO
-	 dICH0kUnsyovLq6e9X9Fw70bXYtqXVe6Ryz0m0O2nfAMxRFVVrBag8C/+YfiUl0BxD
-	 RtzgC4ZhRLIChxLrhekW+vrBbe1bc0S7RlcZ0IWgHFRLWwRxXXyJwm0XofIp6Z7ZRQ
-	 uLpAPdJxJgHi+bryHGfLuFCeHFZLtG86J9uUpiZd8CKEmZjV9HDSX1bQNYjLpttOoE
-	 bKdCRyz0DpdzQ==
+	b=A2z8eGyHeKi4zcC/nQ4zGVH3q7/Z/vlLsdB3NL6lLUJlpuZva0fNiBv4J3d0V2tf3
+	 Sju6Goiq0q4u8MBX0sbKykvIkIlLFkZjTU5yYKeUxwZNriZGGjWZXn91ObmR0MHb2r
+	 A2a9auEzJrWWjPxIM01f5eB5F9J/UqBVSaBCfRIg1ws5eZXGqalvlvXlxJrQXp8eGF
+	 S8DAvizycWNAgcP5wwZ3gwDFtocDScW13D1q+Fgzx+/bvvG+oyBPVL3irPncaQpF/Y
+	 aUvQM3A17ImOZDYO6ufGqeOLdO5SbJbzfKEuGpeA1ZuGOPrrnQ6XqyZ96shbdawZHO
+	 Da8HFT94uteQQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EB77660D91;
-	Tue, 15 Dec 2026 19:28:26 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id D49221BF
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:28:25 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 15CB381F4E;
+	Tue, 15 Dec 2026 19:31:18 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 17E02105
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:31:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id D1A7440B96
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:28:25 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id F259781F4E
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:31:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UtAK4l2I1QZZ for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 19:28:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E234E40B7C
-Authentication-Results: smtp4.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LH7rrpdctAoK for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 19:31:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 15A16813F5
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=172.234.252.31
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
  helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=XLsRIpnC
+ header.s=k20260515 header.b=f6XWCdtu
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp4.osuosl.org (Postfix) with ESMTPS id E234E40B7C
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:28:24 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 15A16813F5
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:31:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A9F02443F1;
- Tue, 15 Dec 2026 19:28:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784E31F00936;
- Tue, 15 Dec 2026 19:28:23 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CA69A42148;
+ Tue, 15 Dec 2026 19:31:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991331F00936;
+ Tue, 15 Dec 2026 19:31:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797362903;
- bh=HkRU3+xb0DZQHW7f6RVyZqSmHGNSGNTP45f2aB2yQqc=;
+ s=k20260515; t=1797363074;
+ bh=1JdYsZ3to6/HRlabe4LiMakFOMtwQTUH/ehC0EklFgs=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=XLsRIpnC0GOBq1DfyUuBAMruIWCqQWbjKOa/sZfyWvHkXkXYR29AH0ZL3TCpp2LCS
- jsRDLIMzdd3BHYWrAQu4d9LXRhUJKpHfQb7CLk7jcJistinERemZjJJ2417PWS/i2r
- cFaLaNGq7FSYYnvG+l1a5refFgbJiMjj8wVLCPLiHXCMy5dhKJvkYvDLYNNubuaX1t
- jWI0Joy29VZyLBm8Q5zkfvz5dtF7J8RSb0lIRosrlgBugGwjZdvjgsD7TirbAoqZDQ
- pNE9m5cH8UvYyBoaSq+pPwyfYku19yT9mMdkLikuQGlSSfIy74WwJTxd2kfM22JrCR
- ag5zWVbDROGxw==
-Message-ID: <sashiko-outbox-271335@kernel.org>
+ b=f6XWCdtuPRBKmgcETqKmh3Ir+it/WGt5GNGxRsu1gO5rBQ09sKSdQJcDoc9ZbapVi
+ ArtqlC9NlEZLamKYQcH/ToABSHdMVv/opNvWb25w7b8VV7aXgsiFdcZi2nXsjEVHhu
+ 8JDPwCRr+D9jrr6LOhbSi0PQ7joSzqdW7wNOfv3XF1Wff27/z65jFQwCfUMbCqIFI2
+ ZL1kP4ZNCf5R3wT4+qsrin8v2gR3NTBOBnajwKvg+1sYJjVw763Q02ltV8fEGCwzAJ
+ HTiWlk0p9PPPN89bXewvLWcQ0m5not82hvVhnwtblnK9GbHwGxlhSQTwZ4/F0nMW6B
+ JVJPXSDmaC5Vw==
+Message-ID: <sashiko-outbox-271339@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next v6 01/13] ice: fix aRFS being disabled by a
- rejected ntuple rule
+Subject: Re: [PATCH iwl-next v6 04/13] ice: initialize ACL table
 To: "Marcin Szycik" <marcin.szycik@linux.intel.com>,
  intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261215191529.23032-2-marcin.szycik@linux.intel.com>
+In-Reply-To: <20261215191529.23032-5-marcin.szycik@linux.intel.com>
 References: <20261215191529.23032-1-marcin.szycik@linux.intel.com>
- <20261215191529.23032-2-marcin.szycik@linux.intel.com>
+ <20261215191529.23032-5-marcin.szycik@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 19:28:23 +0000
+Date: Tue, 15 Dec 2026 19:31:14 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -123,98 +124,95 @@ Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ice: stale fdir_perfect_fltr bit when
-  ice_fdir_set_hw_fltr_rule() fails
-- [Medium] ice: TOCTOU race between delayed assign_bit() on
-  fdir_perfect_fltr and aRFS
+- [Medium] ice: ice_acl_create_tbl() silently triples requested
+  entry_act_pairs
+- [Low] ice: incomplete firmware response validation in
+  ice_acl_create_tbl()
 --
 
-commit 1a8a1f06efcd731334a237c19dc187897a986ee2
-Author: Marcin Szycik <marcin.szycik@linux.intel.com>
+commit 9584d6cdcb887efbfc9707c4a1dcb5a20e89afcc
+Author: Real Valiquette <real.valiquette@intel.com>
 
-ice: fix aRFS being disabled by a rejected ntuple rule
+ice: initialize ACL table
 
-This commit defers programming the Flow Director input set in
-ice_add_ntuple_ethtool() until after the location, capacity, and duplicate
-checks under fdir_fltr_lock, and moves the fdir_perfect_fltr update in
-ice_cfg_fdir_xtrct_seq() after ice_fdir_set_hw_fltr_rule() succeeds or
-returns -EEXIST.
+This commit adds ACL table structures, AdminQ commands, and hardware
+table allocation and initialization to the ice driver.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/driver=
-s/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-> index 8805f0efe9773..d90d9f53f39a4 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-> @@ -1390,18 +1390,20 @@ ice_cfg_fdir_xtrct_seq(struct ice_pf *pf, struct =
-ethtool_rx_flow_spec *fsp,
-> =20
->  	fltr_idx =3D ice_ethtool_flow_to_fltr(fsp->flow_type & ~FLOW_EXT);
-> =20
-> -	assign_bit(fltr_idx, hw->fdir_perfect_fltr, perfect_filter);
-> -
->  	/* add filter for outer headers */
->  	ret =3D ice_fdir_set_hw_fltr_rule(pf, seg, fltr_idx,
->  					ICE_FD_HW_SEG_NON_TUN);
-> +	if (ret && ret !=3D -EEXIST) {
-> +		/* could not write filter, free memory */
-> +		goto err_exit;
-> +	}
+> diff --git a/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c b/drivers/net/=
+ethernet/intel/ice/ice_acl_ctrl.c
+> new file mode 100644
+> index 0000000000000..9a64b3949f215
+> --- /dev/null
+> +++ b/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c
+> @@ -0,0 +1,339 @@
+
+[ ... ]
+
+> +int ice_acl_create_tbl(struct ice_hw *hw, struct ice_acl_tbl_params *par=
+ams)
+> +{
+
+[ ... ]
+
+> +	if (params->entry_act_pairs < width / ICE_AQC_ACL_KEY_WIDTH_BYTES)
+> +		params->entry_act_pairs =3D width / ICE_AQC_ACL_KEY_WIDTH_BYTES;
 > +
-> +	assign_bit(fltr_idx, hw->fdir_perfect_fltr, perfect_filter);
+> +	if (params->entry_act_pairs > ICE_AQC_TBL_MAX_ACTION_PAIRS)
+> +		params->entry_act_pairs =3D ICE_AQC_TBL_MAX_ACTION_PAIRS;
 
 [Severity: Medium]
-Can jumping to err_exit here leave hw->fdir_perfect_fltr stale when
-ice_fdir_set_hw_fltr_rule() fails after removing the old profile?
+Should ice_acl_create_tbl() unconditionally raise entry_act_pairs to
+width / ICE_AQC_ACL_KEY_WIDTH_BYTES?
 
-When replacing a default 4-tuple profile with a non-perfect rule,
-ice_fdir_set_hw_fltr_rule() erases the old profile via ice_fdir_rem_flow()
-before calling ice_flow_add_prof() and ice_flow_add_entry().  If either
-fails, no hardware profile remains, but fdir_perfect_fltr stays set.
+ice_acl_create_hw() requests a 15-byte (3-TCAM) table with
+params.entry_act_pairs =3D 1, which this silently overrides to 3.  Neither
+ice_aq_alloc_acl_tbl() nor ice_acl_divide_act_mems_to_tcams() requires one
+action-memory bank per cascaded TCAM, and this function itself caps
+entry_act_pairs at ICE_AQC_TBL_MAX_ACTION_PAIRS (4) even for wider tables.
 
-aRFS then keeps submitting 4-tuple rules against a nonexistent hardware
-profile, while ice_fdir_do_rem_flow() skips recreating the default
-profile.  Clearing the bit in ice_fdir_rem_flow() when blk is ICE_BLK_FD
-would keep the bitmap in sync with hardware.
+Allocating 3 banks instead of 1 consumes triple the device-wide action
+memory per PF and adds 1,024 extra synchronous ice_aq_program_actpair()
+AdminQ calls per PF in ice_acl_init_tbl() at full depth (512 at half
+depth) on every probe or reload.
 
-[Severity: Medium]
-Does delaying assign_bit() until after ice_fdir_set_hw_fltr_rule() open a
-race with aRFS while the hardware profile is being replaced?
+[ ... ]
 
-ice_rx_flow_steer() reads hw->fdir_perfect_fltr locklessly in softirq
-context, and ice_sync_arfs_fltrs() programs queued entries without taking
-hw->fdir_fltr_lock or re-checking fdir_perfect_fltr.  Keeping the bit set
-across the sleeping AdminQ calls in ice_fdir_set_hw_fltr_rule() allows:
+> +	/* Sanity check the TCAM/entry range returned by firmware */
+> +	if (resp_buf->ops.table.first_tcam > resp_buf->ops.table.last_tcam ||
+> +	    resp_buf->ops.table.last_tcam >=3D ICE_AQC_ACL_SLICES ||
+> +	    le16_to_cpu(resp_buf->first_entry) >
+> +	    le16_to_cpu(resp_buf->last_entry) ||
+> +	    le16_to_cpu(resp_buf->last_entry) >=3D ICE_AQC_ACL_TCAM_DEPTH ||
+> +	    !IS_ALIGNED(le16_to_cpu(resp_buf->first_entry),
+> +			ICE_ACL_ENTRY_ALLOC_UNIT) ||
+> +	    !IS_ALIGNED(le16_to_cpu(resp_buf->last_entry) + 1,
+> +			ICE_ACL_ENTRY_ALLOC_UNIT)) {
+> +		dev_err(ice_hw_to_dev(hw),
+> +			"ACL table allocation returned invalid TCAM range\n");
+> +		err =3D -EIO;
+> +		goto err_dealloc_tbl;
+> +	}
 
-CPU0                                CPU1
-ice_cfg_fdir_xtrct_seq()
-  ice_fdir_set_hw_fltr_rule()
-    ice_is_arfs_using_perfect_flow()
-      /* false */
-    ice_fdir_rem_flow()
-    ice_flow_add_prof()
-      /* installs non-perfect prof */
-                                    <softirq>
-                                    ice_rx_flow_steer()
-                                      ice_arfs_is_perfect_flow_set()
-                                        /* still true; queues entry */
-                                    ice_service_task()
-                                      ice_sync_arfs_fltrs()
-                                        ice_arfs_add_flow_rules()
-                                          ice_fdir_write_fltr()
-                                            <-- writes to non-perfect prof
-  assign_bit(..., false)
+[Severity: Low]
+Should this sanity check also verify that the returned TCAM slice count,
+entry window, and valid act_mem[] count match the requested table
+dimensions?
 
-This programs a 4-tuple aRFS entry against the reduced input set,
-mis-steering all traffic matching that reduced key to the aRFS queue and
-leaving the active aRFS counter non-zero after fdir_perfect_fltr is
-cleared.
+ice_acl_divide_act_mems_to_tcams() loops stack_level * num_cscd times,
+incrementing tcam_idx from tbl->first_tcam without checking last_tcam.
+If firmware returns fewer slices than requested (e.g. slices 14..15 for
+a 3-slice table), member_of_tcam is set to 16 (>=3D ICE_AQC_ACL_SLICES).
+
+If firmware returns more valid act_mem[] entries than requested, the
+trailing entries stay at their zero-initialized member_of_tcam =3D=3D 0 even
+when first_tcam > 0.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215191529.2303=
-2-1-marcin.szycik@linux.intel.com?part=3D1
+2-1-marcin.szycik@linux.intel.com?part=3D4
