@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98BD606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 19:15:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB15606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 19:15:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=cKLAhQis;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WnlZfiCn
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=SuN/WuoK;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jwBLwMmZ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AD97D60DA2;
-	Tue, 15 Dec 2026 19:15:55 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5670D81F7E;
+	Tue, 15 Dec 2026 19:15:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id opagZ7vtk3XT; Tue, 15 Dec 2026 19:15:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3D2B760DA8
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797362146;
-	b=OeRKVIFRsxsTdhXNg4xZ+mjLgsPH/p04yrxnMXwAMsRyq+6RNruLMVgTmqx94kGeOY2m
-	 l/DTFkqiu1hRstlEoxSK6kaMYlQBVdgL0Xj8MXttWfFwEWs3RcrrVgJh2UG28D4HTr0IK
-	 YfmxjD9mindgffEeT59BgDsV1s3LKUcvRBiVYcOtc+QzgofNGNTEqtlEIcODAqkwffj75
-	 ww46NYiRzIpkvfCSgcI+z8Yeqd5kuI4kTC083aoSAc00fRjUraT0T02o5Zk8DtWFgow5e
-	 Dz2K5SbIlJmkZdRhSbaCCqTQzW58OJ4blaYe9RRNsV+2ourc05Yat7d9sRXqdXUfnyA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id H144SS-zgU1I; Tue, 15 Dec 2026 19:15:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 000DB8186B
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797362152;
+	b=bcptBjCrD4d9+JlLypjnoVBGCRyT2gkBV3CCeh5ZUUaSEvnDX+MFSNSSTCI121eACUf5
+	 HDtRXpNnA9rK/XmkBENNwm+QRGcajhHAVyAj8M96IReuto2PzabpzThYlGHja0soLv/pt
+	 HNIOwt7Gfr1BYncRljF5ILAXyBk4td5LjziBO+/XguEjT2KvvEtEWCgQZVWhtclaSOn/G
+	 qR3t1Wq8SCpRDgqY244amFs3ytwLzQkoKslZR9T8MMjoBijyApd/WcoTerIwwhoTaSUM2
+	 O7lLvfurjrYz+L1Gg9Ypg0AN6bHvQGPm1APv8uqBIHBs61Bs6eJFA0m2K2zuJAExyqw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797362146;
+	c=relaxed/relaxed; t=1797362152;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -34,91 +34,91 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=9jy2g+B8PykoL3NkMXTZDA9LwXefZcs3h31cIjoGMyc=;
-	b=M7c1Lhur3u/W4Pc1KqN0xtZYjLnZ0CepTAITNjT79n1Bg4vA2+eTSI2H8yoDGIZzqGrn
-	 uNZQPlX0+qUItHzOoBGvAUrh6DKmkyuQMk6y1msxZj9R2QtvSKqpu0cUudGTK8XNiheIX
-	 LwVeihk1MAS9+Wdrbi9sa6Xvn7YUSq4NQvF++yuGZRSIMwG+f0AxiPzevkILEwPBRxpBD
-	 8tEDm3KJWqJY09yoMHAhUpEI/OBFhUA7ifEiclaXgnC4KLSas4FEoX7vK20trP+alUeMc
-	 zVcGZWVMbWqDvVpcKIst1zPb+Ifl55SCj5FyRy43c8NQ/lDULIJWgVDI9OiFGAKtPQA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=7yLI9mLu1N1KicLm8RYKND6Q3hU9oEPdVnXvpd3/8tg=;
+	b=mjpa8Og8m8xM8KvJ/C4O2cX6Ds9TCv7xCPMP86lVYwVa91THNIVZsYKHeDGNmG8620Wp
+	 /Bv9b63VdJvGOfLxRgiXK4/dhkXKoa6KiDpi5D/tosm9rD7ndz32sG9S1+xKb/74nEwN1
+	 gIv/XlDfjMGRMrg99pjVq5t8q7P9VQPYVb9bakZviQkEv3LcrEBQM/zoLxQXos/Pv2jEv
+	 ghNptLWQZ6/3eE4OeY58oziLQ1YUd17P0STCx3b1zekNXMmNq1/y2yhLo7TjfiCulIckd
+	 jzBPNWq5IGnWwyv9nSx7ToZraGO5+2bURMmyH5i+q5QFVP9q1gHllEBTgd7s3Rp1MKg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797362146;
-	bh=9jy2g+B8PykoL3NkMXTZDA9LwXefZcs3h31cIjoGMyc=;
+	s=default; t=1797362152;
+	bh=7yLI9mLu1N1KicLm8RYKND6Q3hU9oEPdVnXvpd3/8tg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=cKLAhQisSE2xRjFQyKqGm+mxeWV1Qfv6PAklMnCDHdLBPIpZzi2Z10CiYjcZvRRVP
-	 7xT1XJD1y+jsUHOKxT5t8+6iq/SrbBVHq/2a8YjBTPZucipwtkqXALclu9VpqF5kq3
-	 LMhNFaadJuyC/Y3lpxzTZ52FT2XaxTaJEFYpqTgpLRuJRqU2yio7YHJaKFQ8U8RQys
-	 3V3tm1xcF5Fl+w6EwKoH7kATVXpiY74tfcTRI+PAUYDO7vXeHpZ/MMa+Dv4esnklS+
-	 6mzLKeHQ5eSnePB0JUejyOjajCFdeFRanaKfFvtOcTDGsI6BrCWSIjas7j4HkQozga
-	 JgH2PLgCjluCQ==
+	b=SuN/WuoKTCYVR0Kw1aB3XWbFsBuBkGnVfjqlgrjsytPo+Tw7GhrdHD+KS15BWGhJY
+	 SHgkEchK3bkcPW9XerXF+CffrNCjiZ0xmQhop1y0JWU9/AZV53jKPnLomYCmeFuK8W
+	 XXTXiOLAAd0xGL+lINvETqxrNvB0HNUJRGhhvw36YYpbz6PKcF241hppeYdfqJjFAC
+	 BuFDEMBDr9FJe57AApMXGa4qiZrrGX5b64ZeKxZxx6Rqm9gK91YKLIGp8ItcOmWnyz
+	 JedOtkDV42zzSI/zu7YMYFcwbwwGG4Qb/2O68juGQ9D20EHt8f+VTVZQwLBmvDeG52
+	 iNDz0qwKo0KCQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3D2B760DA8;
-	Tue, 15 Dec 2026 19:15:46 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 3E010105
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:15:41 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 000DB8186B;
+	Tue, 15 Dec 2026 19:15:51 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7D32E105
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:15:46 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 25D07400D0
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:15:41 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 63E7F40652
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:15:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rPWn5xDUMHSk for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 19:15:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7A6B5400D8
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=198.175.65.15
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xxe1O3u8Vh1a for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 19:15:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A87D440B5C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=198.175.65.15
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=198.175.65.15;
  helo=mgamail.intel.com; envelope-from=marcin.szycik@linux.intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=linux.intel.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=WnlZfiCn
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
+ header.a=rsa-sha256 header.s=Intel header.b=jwBLwMmZ
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 7A6B5400D8
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:15:38 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id A87D440B5C
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 19:15:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797362139; x=1828898139;
+ t=1797362144; x=1828898144;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=9jy2g+B8PykoL3NkMXTZDA9LwXefZcs3h31cIjoGMyc=;
- b=WnlZfiCnkJYwlrFD/KPLe25pPo3fNwpwEuH9CjZbty617YclhsnAawbF
- ZqlCnvqkuGNLT4pUm/zhnEaj7Jj/XQe7zJRcQg/O/JcSoZWkrFfBvXoUv
- Kw2+QJqDeUka3b7PyJuu7b7Ui5heRwTazZM9AaSBSLAXMZH4WEEkua2AE
- 6cJoIsPa/UYA22YZ06J3bZMlx/H3/X6ajXovs/j38tywozZobeOkEsWt9
- 8UVRohJwy8Y9sXADpYDif/OyvARRiOokQgQv/9PF5JJqVSDG5GFzMeoRL
- V7N4pV81vWp6vSG41I2QVkFKr4YFqMmptENmCbxuNd+T5PaXB5C1NzZp2 A==;
-X-CSE-ConnectionGUID: 9WBWN3FbSiKJP4j2lcnomw==
-X-CSE-MsgGUID: QvKu8cYfTk2TcWGIUIFpSg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6445655"
+ bh=7yLI9mLu1N1KicLm8RYKND6Q3hU9oEPdVnXvpd3/8tg=;
+ b=jwBLwMmZS7R8F2xe+hwPIftPHjdvWWBhYM8nB/rING2DxqInYQP6ab+/
+ M/NXcRV8ElqlE7W4c+B0Q9s1Ows7T+fAS/OSWBydMa/JrEELl5FzzPGo4
+ uhpRkFCmAUcMfuPuDAQC4exuRN/LAzkYnXl8vex4A/WTj92MgO+jFKfND
+ 6rxH3RH9PWgQClOyG6M9g/SblOtiTDGKKFLQvOMKMTfTT/Xx2+qEU6+7q
+ SHlJWqNvml/kbpi19Rm3bnC8RLLeMAlLn6xN/1pYTEPP0CVOUX3Qc15w5
+ dZ+NVpGiWmJBiafCw+DG+Ge6oAqUg2mhe9UtjBFviO38ztCQUytcQOJG1 A==;
+X-CSE-ConnectionGUID: +XocL2mrSXK/Pt+lltxTTQ==
+X-CSE-MsgGUID: dWgw/9bET9uEEDJkwtIatQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6445668"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6445655"
+   d="scan'208";a="6445668"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 11:15:38 -0800
-X-CSE-ConnectionGUID: JooOCN5eRDy66U7O0TnRTA==
-X-CSE-MsgGUID: WTKXpvZYQWCDVENiYGJPfg==
+ 15 Dec 2026 11:15:44 -0800
+X-CSE-ConnectionGUID: dVxtXwxESpOrUO3fY89A2g==
+X-CSE-MsgGUID: knUGnTCGSdqU27w4QREFRw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17319078"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17319109"
 Received: from irvmail002.ir.intel.com ([10.43.11.120])
- by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 11:15:35 -0800
+ by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 11:15:38 -0800
 Received: from mystra-4.igk.intel.com (mystra-4.igk.intel.com [10.123.220.40])
- by irvmail002.ir.intel.com (Postfix) with ESMTP id F24A032EB8;
- Tue, 15 Dec 2026 19:15:33 +0000 (GMT)
+ by irvmail002.ir.intel.com (Postfix) with ESMTP id 2AA2B32EB1;
+ Tue, 15 Dec 2026 19:15:37 +0000 (GMT)
 From: Marcin Szycik <marcin.szycik@linux.intel.com>
 To: intel-wired-lan@lists.osuosl.org
 Cc: anthony.l.nguyen@intel.com, Real Valiquette <real.valiquette@intel.com>,
  Chinh Cao <chinh.t.cao@intel.com>,
  Marcin Szycik <marcin.szycik@linux.intel.com>
-Subject: [PATCH iwl-next v6 05/13] ice: initialize ACL scenario
-Date: Tue, 15 Dec 2026 20:15:21 +0100
-Message-ID: <20261215191529.23032-6-marcin.szycik@linux.intel.com>
+Subject: [PATCH iwl-next v6 10/13] ice: program ACL entry
+Date: Tue, 15 Dec 2026 20:15:26 +0100
+Message-ID: <20261215191529.23032-11-marcin.szycik@linux.intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215191529.23032-1-marcin.szycik@linux.intel.com>
 References: <20261215191529.23032-1-marcin.szycik@linux.intel.com>
@@ -144,926 +144,748 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Real Valiquette <real.valiquette@intel.com>
 
-Complete initialization of the ACL table by programming the table with an
-initial scenario.
+Complete the filter programming process. Set the flow entry and action into
+the scenario and write it to hardware.
 
-Include the NORMAL-priority capacity of the ACL scenario in the maximum
-ntuple rule count reported to ethtool (ETHTOOL_GRXCLSRLCNT and
-ETHTOOL_GRXCLSRLALL) and in the rule location bound checked when adding
-a rule, since Flow Director and ACL rules share one location space. The
-Flow Director capacity is still checked separately. ACL rules can only
-be added once the ethtool dispatch to ACL is added in later patches.
+This adds the ACL core only: ACL rules are not yet accepted from ethtool.
+The dispatch of ntuple rules to ACL is added together with reset recovery
+and the NTUPLE feature toggle in a later patch.
 
-Prepare the ntuple filter bookkeeping for ACL filters: count them
-separately from Flow Director filters, skip them on Flow Director replay
-and removal, and add ice_acl_rem_flows() to remove ACL flow profiles on
-teardown.
+ACL TCAM precedence does not follow the ethtool location-based rule
+ordering, so a new rule that could match the same packets as an existing
+rule of the same flow type is rejected: an ACL rule overlapping an existing
+ACL or Flow Director rule, and a Flow Director rule overlapping an existing
+ACL rule. Configurations without ACL rules are unaffected. ACL rules with a
+VLAN match (FLOW_EXT vlan-etype/vlan) are rejected as unsupported, since
+the ACL key does not include VLAN fields.
+
+Programmed ACL entries now also have to be torn down on reset and
+unload: ice_free_flow_profs() uses a new ice_flow_free_prof_entries()
+helper, which removes each entry from HW and frees its SW state even
+if the removal fails (e.g. the AdminQ is unavailable during
+CORER/GLOBR/EMPR). ice_remove() also frees the ACL flow profiles in the
+recovery-mode branch, where recovery firmware may reject the AdminQ
+commands and leave flow entries behind. ice_prepare_for_reset() and
+ice_init_acl() take hw->fdir_fltr_lock around ice_clear_hw_tbls() and the
+ACL table/scenario creation respectively, so that the ethtool ACL path,
+which holds flow entry handles under that lock, cannot race with them.
+ice_flow_rem_prof_sync() no longer frees a profile whose entries could
+not be removed. When the last PF drops a profile,
+ice_flow_acl_disassoc_scen() resets that profile's shared extraction
+sequence state under the same change lock that serializes
+ice_flow_acl_set_xtrct_seq() across PFs.
+
+An ACL entry whose HW removal failed part-way is flagged and never reused
+in place, so re-adding the same rule programs a fresh entry.
 
 Co-developed-by: Chinh Cao <chinh.t.cao@intel.com>
 Signed-off-by: Chinh Cao <chinh.t.cao@intel.com>
 Signed-off-by: Real Valiquette <real.valiquette@intel.com>
 Signed-off-by: Marcin Szycik <marcin.szycik@linux.intel.com>
 ---
- drivers/net/ethernet/intel/ice/ice.h          |   2 +
- drivers/net/ethernet/intel/ice/ice_acl.c      | 116 ++++
- drivers/net/ethernet/intel/ice/ice_acl.h      |  13 +
- drivers/net/ethernet/intel/ice/ice_acl_ctrl.c | 570 ++++++++++++++++++
- .../net/ethernet/intel/ice/ice_adminq_cmd.h   |  29 +
- drivers/net/ethernet/intel/ice/ice_ethtool.c  |   4 +-
- .../ethernet/intel/ice/ice_ethtool_ntuple.c   |  79 ++-
- drivers/net/ethernet/intel/ice/ice_fdir.h     |   2 +
- drivers/net/ethernet/intel/ice/ice_flow.c     |  39 ++
- drivers/net/ethernet/intel/ice/ice_flow.h     |   6 +
- drivers/net/ethernet/intel/ice/ice_main.c     |  34 +-
- drivers/net/ethernet/intel/ice/ice_type.h     |  12 +
- 12 files changed, 891 insertions(+), 15 deletions(-)
+ drivers/net/ethernet/intel/ice/ice.h          |   6 +
+ drivers/net/ethernet/intel/ice/ice_acl.h      |  15 +
+ drivers/net/ethernet/intel/ice/ice_acl_ctrl.c | 277 ++++++++++++
+ drivers/net/ethernet/intel/ice/ice_acl_main.c | 190 ++++++++-
+ drivers/net/ethernet/intel/ice/ice_acl_main.h |   2 +
+ .../ethernet/intel/ice/ice_ethtool_ntuple.c   | 153 +++++--
+ .../net/ethernet/intel/ice/ice_flex_pipe.c    |   8 +-
+ .../net/ethernet/intel/ice/ice_flex_pipe.h    |   1 +
+ drivers/net/ethernet/intel/ice/ice_flow.c     | 400 +++++++++++++++++-
+ drivers/net/ethernet/intel/ice/ice_flow.h     |  13 +
+ drivers/net/ethernet/intel/ice/ice_main.c     |  22 +-
+ 11 files changed, 1021 insertions(+), 66 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-index 05fa5b9af549..444e4e51c4d0 100644
+index 06d7072a15a4..2f53d2033cfa 100644
 --- a/drivers/net/ethernet/intel/ice/ice.h
 +++ b/drivers/net/ethernet/intel/ice/ice.h
-@@ -1030,10 +1030,12 @@ void ice_vsi_manage_fdir(struct ice_vsi *vsi, bool ena);
- int ice_add_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd);
- int ice_del_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd);
- int ice_get_ethtool_fdir_entry(struct ice_hw *hw, struct ethtool_rxnfc *cmd);
-+u32 ice_ntuple_get_max_fltr_cnt(struct ice_hw *hw);
- int
+@@ -1045,6 +1045,7 @@ int
  ice_get_fdir_fltr_ids(struct ice_hw *hw, struct ethtool_rxnfc *cmd,
  		      u32 *rule_locs);
  void ice_fdir_rem_adq_chnl(struct ice_hw *hw, u16 vsi_idx);
-+void ice_acl_rem_flows(struct ice_hw *hw);
++void ice_acl_rem_flow(struct ice_hw *hw, enum ice_fltr_ptype flow);
+ void ice_acl_rem_flows(struct ice_hw *hw);
  void ice_fdir_release_flows(struct ice_hw *hw);
  void ice_fdir_replay_flows(struct ice_hw *hw);
- void ice_fdir_replay_fltrs(struct ice_pf *pf);
-diff --git a/drivers/net/ethernet/intel/ice/ice_acl.c b/drivers/net/ethernet/intel/ice/ice_acl.c
-index 37f8fc3cdb71..3cc625092a9e 100644
---- a/drivers/net/ethernet/intel/ice/ice_acl.c
-+++ b/drivers/net/ethernet/intel/ice/ice_acl.c
-@@ -134,3 +134,119 @@ int ice_aq_program_actpair(struct ice_hw *hw, u8 act_mem_idx, u16 act_entry_idx,
- 
- 	return ice_aq_send_cmd(hw, &desc, buf, sizeof(*buf), cd);
- }
-+
-+/**
-+ * ice_aq_alloc_acl_scen - allocate ACL scenario
-+ * @hw: pointer to the HW struct
-+ * @scen_id: memory location to receive allocated scenario ID
-+ * @buf: address of indirect data buffer
-+ * @cd: pointer to command details structure or NULL
-+ *
-+ * Allocate ACL scenario (indirect 0x0C14)
-+ *
-+ * Return: 0 on success, negative on error
-+ */
-+int ice_aq_alloc_acl_scen(struct ice_hw *hw, u16 *scen_id,
-+			  struct ice_aqc_acl_scen *buf, struct ice_sq_cd *cd)
-+{
-+	struct ice_aqc_acl_alloc_scen *cmd;
-+	struct libie_aq_desc desc;
-+	int err;
-+
-+	ice_fill_dflt_direct_cmd_desc(&desc, ice_aqc_opc_alloc_acl_scen);
-+	desc.flags |= cpu_to_le16(LIBIE_AQ_FLAG_RD);
-+	cmd = libie_aq_raw(&desc);
-+
-+	err = ice_aq_send_cmd(hw, &desc, buf, sizeof(*buf), cd);
-+	if (!err)
-+		*scen_id = le16_to_cpu(cmd->ops.resp.scen_id);
-+
-+	return err;
-+}
-+
-+/**
-+ * ice_aq_dealloc_acl_scen - deallocate ACL scenario
-+ * @hw: pointer to the HW struct
-+ * @scen_id: scen_id to be deallocated (input field)
-+ * @cd: pointer to command details structure or NULL
-+ *
-+ * Deallocate ACL scenario (direct 0x0C15)
-+ *
-+ * Return: 0 on success, negative on error
-+ */
-+int ice_aq_dealloc_acl_scen(struct ice_hw *hw, u16 scen_id,
-+			    struct ice_sq_cd *cd)
-+{
-+	struct ice_aqc_acl_dealloc_scen *cmd;
-+	struct libie_aq_desc desc;
-+
-+	ice_fill_dflt_direct_cmd_desc(&desc, ice_aqc_opc_dealloc_acl_scen);
-+	cmd = libie_aq_raw(&desc);
-+	cmd->scen_id = cpu_to_le16(scen_id);
-+
-+	return ice_aq_send_cmd(hw, &desc, NULL, 0, cd);
-+}
-+
-+/**
-+ * ice_aq_update_query_scen - update or query ACL scenario
-+ * @hw: pointer to the HW struct
-+ * @opcode: AQ command opcode for either query or update scenario
-+ * @scen_id: scen_id to be updated or queried
-+ * @buf: address of indirect data buffer
-+ * @cd: pointer to command details structure or NULL
-+ *
-+ * Calls update or query ACL scenario
-+ *
-+ * Return: 0 on success, negative on error
-+ */
-+static int ice_aq_update_query_scen(struct ice_hw *hw, u16 opcode, u16 scen_id,
-+				    struct ice_aqc_acl_scen *buf,
-+				    struct ice_sq_cd *cd)
-+{
-+	struct ice_aqc_acl_update_query_scen *cmd;
-+	struct libie_aq_desc desc;
-+
-+	ice_fill_dflt_direct_cmd_desc(&desc, opcode);
-+	if (opcode == ice_aqc_opc_update_acl_scen)
-+		desc.flags |= cpu_to_le16(LIBIE_AQ_FLAG_RD);
-+	cmd = libie_aq_raw(&desc);
-+	cmd->scen_id = cpu_to_le16(scen_id);
-+
-+	return ice_aq_send_cmd(hw, &desc, buf, sizeof(*buf), cd);
-+}
-+
-+/**
-+ * ice_aq_update_acl_scen - update ACL scenario
-+ * @hw: pointer to the HW struct
-+ * @scen_id: scen_id to be updated
-+ * @buf: address of indirect data buffer
-+ * @cd: pointer to command details structure or NULL
-+ *
-+ * Update ACL scenario (indirect 0x0C1B)
-+ *
-+ * Return: 0 on success, negative on error
-+ */
-+int ice_aq_update_acl_scen(struct ice_hw *hw, u16 scen_id,
-+			   struct ice_aqc_acl_scen *buf, struct ice_sq_cd *cd)
-+{
-+	return ice_aq_update_query_scen(hw, ice_aqc_opc_update_acl_scen,
-+					scen_id, buf, cd);
-+}
-+
-+/**
-+ * ice_aq_query_acl_scen - query ACL scenario
-+ * @hw: pointer to the HW struct
-+ * @scen_id: scen_id to be queried
-+ * @buf: address of indirect data buffer
-+ * @cd: pointer to command details structure or NULL
-+ *
-+ * Query ACL scenario (indirect 0x0C23)
-+ *
-+ * Return: 0 on success, negative on error
-+ */
-+int ice_aq_query_acl_scen(struct ice_hw *hw, u16 scen_id,
-+			  struct ice_aqc_acl_scen *buf, struct ice_sq_cd *cd)
-+{
-+	return ice_aq_update_query_scen(hw, ice_aqc_opc_query_acl_scen,
-+					scen_id, buf, cd);
-+}
+@@ -1070,6 +1071,11 @@ void ice_aq_prep_for_event(struct ice_pf *pf, struct ice_aq_task *task,
+ 			   u16 opcode);
+ int ice_aq_wait_for_event(struct ice_pf *pf, struct ice_aq_task *task,
+ 			  unsigned long timeout);
++int ice_ntuple_update_list_entry(struct ice_pf *pf,
++				 struct ice_ntuple_fltr *input, int fltr_idx);
++int __ice_ntuple_update_list_entry(struct ice_pf *pf,
++				   struct ice_ntuple_fltr *input,
++				   int fltr_idx);
+ int ice_open(struct net_device *netdev);
+ int ice_open_internal(struct net_device *netdev);
+ int ice_stop(struct net_device *netdev);
 diff --git a/drivers/net/ethernet/intel/ice/ice_acl.h b/drivers/net/ethernet/intel/ice/ice_acl.h
-index 4917d07a7526..fe4e98348c92 100644
+index c012710031cf..bb99395e6235 100644
 --- a/drivers/net/ethernet/intel/ice/ice_acl.h
 +++ b/drivers/net/ethernet/intel/ice/ice_acl.h
-@@ -52,6 +52,11 @@ enum ice_acl_entry_prio {
+@@ -46,6 +46,7 @@ struct ice_acl_tbl {
+ 	DECLARE_BITMAP(avail, ICE_AQC_ACL_ALLOC_UNITS);
+ };
  
- /* Size of fields always present in a scenario */
- #define ICE_ACL_SCEN_MIN_WIDTH			0x2
-+/* Max scenario width the Byte Selection Base can encode: entry 0 is unused
-+ * and the last two entries hold the profile ID and range checker, so at most
-+ * 6 cascaded TCAMs (28 data bytes + PID + range checker) fit.
-+ */
-+#define ICE_ACL_SCEN_MAX_WIDTH			30
++#define ICE_MAX_ACL_TCAM_ENTRY (ICE_AQC_ACL_TCAM_DEPTH * ICE_AQC_ACL_SLICES)
+ enum ice_acl_entry_prio {
+ 	ICE_ACL_PRIO_LOW = 0,
+ 	ICE_ACL_PRIO_NORMAL,
+@@ -78,6 +79,11 @@ struct ice_acl_scen {
+ 	 * participate in this scenario
+ 	 */
+ 	DECLARE_BITMAP(act_mem_bitmap, ICE_AQC_MAX_ACTION_MEMORIES);
++
++	/* If nth bit of entry_bitmap is set, then nth entry is
++	 * currently allocated/in-use in this scenario
++	 */
++	DECLARE_BITMAP(entry_bitmap, ICE_MAX_ACL_TCAM_ENTRY);
+ 	u16 first_idx[ICE_ACL_MAX_PRIO];
+ 	u16 last_idx[ICE_ACL_MAX_PRIO];
  
- #define ICE_ACL_SCEN_PID_IDX_IN_TCAM		0x3
- #define ICE_ACL_SCEN_RNG_CHK_IDX_IN_TCAM	0x4
-@@ -108,6 +113,8 @@ struct ice_acl_alloc_tbl {
- 
- int ice_acl_create_tbl(struct ice_hw *hw, struct ice_acl_tbl_params *params);
- void ice_acl_destroy_tbl(struct ice_hw *hw);
-+int ice_acl_create_scen(struct ice_hw *hw, u16 match_width, u16 num_entries,
-+			u16 *scen_id);
- int ice_aq_alloc_acl_tbl(struct ice_hw *hw, struct ice_acl_alloc_tbl *tbl,
- 			 struct ice_sq_cd *cd);
- int ice_aq_dealloc_acl_tbl(struct ice_hw *hw, u16 alloc_id,
-@@ -120,5 +127,11 @@ int ice_aq_program_actpair(struct ice_hw *hw, u8 act_mem_idx, u16 act_entry_idx,
- 			   struct ice_aqc_actpair *buf, struct ice_sq_cd *cd);
- int ice_aq_alloc_acl_scen(struct ice_hw *hw, u16 *scen_id,
+@@ -142,5 +148,14 @@ int ice_aq_update_acl_scen(struct ice_hw *hw, u16 scen_id,
+ 			   struct ice_aqc_acl_scen *buf, struct ice_sq_cd *cd);
+ int ice_aq_query_acl_scen(struct ice_hw *hw, u16 scen_id,
  			  struct ice_aqc_acl_scen *buf, struct ice_sq_cd *cd);
-+int ice_aq_dealloc_acl_scen(struct ice_hw *hw, u16 scen_id,
-+			    struct ice_sq_cd *cd);
-+int ice_aq_update_acl_scen(struct ice_hw *hw, u16 scen_id,
-+			   struct ice_aqc_acl_scen *buf, struct ice_sq_cd *cd);
-+int ice_aq_query_acl_scen(struct ice_hw *hw, u16 scen_id,
-+			  struct ice_aqc_acl_scen *buf, struct ice_sq_cd *cd);
++int ice_acl_add_entry(struct ice_hw *hw, struct ice_acl_scen *scen,
++		      enum ice_acl_entry_prio prio, u8 *keys, u8 *inverts,
++		      struct ice_acl_act_entry *acts, u8 acts_cnt,
++		      u16 *entry_idx);
++int ice_acl_prog_act(struct ice_hw *hw, struct ice_acl_scen *scen,
++		     struct ice_acl_act_entry *acts, u8 acts_cnt,
++		     u16 entry_idx);
++int ice_acl_rem_entry(struct ice_hw *hw, struct ice_acl_scen *scen,
++		      u16 entry_idx);
  
  #endif /* _ICE_ACL_H_ */
 diff --git a/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c b/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c
-index 9a64b3949f21..12f66bae14f7 100644
+index 12f66bae14f7..a868c5374a05 100644
 --- a/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c
 +++ b/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c
-@@ -6,6 +6,80 @@
+@@ -6,6 +6,11 @@
  /* Determine the device-wide TCAM index of device-wide linear entry index 'e' */
  #define ICE_ACL_TBL_TCAM_IDX(e) ((e) / ICE_AQC_ACL_TCAM_DEPTH)
  
-+/**
-+ * ice_acl_init_entry - initialize ACL entry
-+ * @scen: pointer to the scenario struct
-+ *
-+ * Initialize the scenario control structure.
-+ */
-+static void ice_acl_init_entry(struct ice_acl_scen *scen)
-+{
-+	/* low priority: start from the highest index, 25% of total entries
-+	 * normal priority: start from the highest index, 50% of total entries
-+	 * high priority: start from the lowest index, 25% of total entries
-+	 */
-+	scen->first_idx[ICE_ACL_PRIO_LOW] = scen->num_entry - 1;
-+	scen->first_idx[ICE_ACL_PRIO_NORMAL] = scen->num_entry -
-+		scen->num_entry / 4 - 1;
-+	scen->first_idx[ICE_ACL_PRIO_HIGH] = 0;
++/* Determine the entry index within the TCAM */
++#define ICE_ACL_TBL_TCAM_ENTRY_IDX(e) ((e) % ICE_AQC_ACL_TCAM_DEPTH)
 +
-+	scen->last_idx[ICE_ACL_PRIO_LOW] = scen->num_entry -
-+		scen->num_entry / 4;
-+	scen->last_idx[ICE_ACL_PRIO_NORMAL] = scen->num_entry / 4;
-+	scen->last_idx[ICE_ACL_PRIO_HIGH] = scen->num_entry / 4 - 1;
-+}
-+
-+/**
-+ * ice_acl_tbl_calc_end_idx - get end ACL entry index
-+ * @start: start index of the TCAM entry of this partition
-+ * @num_entries: number of entries in this partition
-+ * @width: width of a partition in number of TCAMs
-+ *
-+ * Calculate the end entry index for a partition with starting entry index
-+ * 'start', entries 'num_entries', and width 'width'.
-+ *
-+ * Returns: end entry index
-+ */
-+static u16 ice_acl_tbl_calc_end_idx(u16 start, u16 num_entries, u16 width)
-+{
-+	u16 end_idx, add_entries = 0;
-+
-+	end_idx = start + (num_entries - 1);
-+
-+	/* In case that our ACL partition requires cascading TCAMs */
-+	if (width > 1) {
-+		u16 num_stack_level;
-+
-+		/* Figure out the TCAM stacked level in this ACL scenario */
-+		num_stack_level = (start % ICE_AQC_ACL_TCAM_DEPTH) +
-+			num_entries;
-+		num_stack_level = DIV_ROUND_UP(num_stack_level,
-+					       ICE_AQC_ACL_TCAM_DEPTH);
-+
-+		/* In this case, each entries in our ACL partition span
-+		 * multiple TCAMs. Thus, we will need to add
-+		 * ((width - 1) * num_stack_level) TCAM's entries to
-+		 * end_idx.
-+		 *
-+		 * For example : In our case, our scenario is 2x2:
-+		 *	[TCAM 0]	[TCAM 1]
-+		 *	[TCAM 2]	[TCAM 3]
-+		 * Assuming that a TCAM will have 512 entries. If "start"
-+		 * is 500, "num_entries" is 3 and "width" = 2, then end_idx
-+		 * should be 1014 (belongs to TCAM 1).
-+		 * Before going to this if statement, end_idx will have the
-+		 * value of 502. If "width" is 1, then the final value of
-+		 * end_idx is 502. However, in our case, width is 2, then we
-+		 * will need add (2 - 1) * 1 * 512. As result, end_idx will
-+		 * have the value of 1014.
-+		 */
-+		add_entries = (width - 1) * num_stack_level *
-+			ICE_AQC_ACL_TCAM_DEPTH;
-+	}
-+
-+	return end_idx + add_entries;
-+}
++#define ICE_ACL_SCEN_ENTRY_INVAL 0xFFFF
 +
  /**
-  * ice_acl_init_tbl - initialize ACL table
-  * @hw: pointer to the hardware structure
-@@ -314,6 +388,464 @@ int ice_acl_create_tbl(struct ice_hw *hw, struct ice_acl_tbl_params *params)
- 	return err;
+  * ice_acl_init_entry - initialize ACL entry
+  * @scen: pointer to the scenario struct
+@@ -29,6 +34,51 @@ static void ice_acl_init_entry(struct ice_acl_scen *scen)
+ 	scen->last_idx[ICE_ACL_PRIO_HIGH] = scen->num_entry / 4 - 1;
  }
  
 +/**
-+ * ice_acl_alloc_partition - Allocate a partition from the ACL table
-+ * @hw: pointer to the hardware structure
-+ * @req: info of partition being allocated
-+ *
-+ * Returns: 0 on success, negative on error
-+ */
-+static int ice_acl_alloc_partition(struct ice_hw *hw, struct ice_acl_scen *req)
-+{
-+	u16 start = 0, cnt = 0, off = 0;
-+	u16 width, r_entries;
-+	bool done = false;
-+	int row;
-+	int dir;
-+
-+	/* Determine the number of TCAMs each entry overlaps */
-+	width = DIV_ROUND_UP(req->width, ICE_AQC_ACL_KEY_WIDTH_BYTES);
-+
-+	/* Check if we have enough TCAMs to accommodate the width */
-+	if (width > hw->acl_tbl->last_tcam - hw->acl_tbl->first_tcam + 1) {
-+		dev_err(ice_hw_to_dev(hw),
-+			"ACL partition allocation failed: not enough TCAM slices for width\n");
-+		return -ENOSPC;
-+	}
-+
-+	/* Number of entries must be multiple of ICE_ACL_ENTRY_ALLOC_UNIT's */
-+	r_entries = ALIGN(req->num_entry, ICE_ACL_ENTRY_ALLOC_UNIT);
-+
-+	/* To look for an available partition that can accommodate the request,
-+	 * the process first logically arranges available TCAMs in rows such
-+	 * that each row produces entries with the requested width. It then
-+	 * scans the TCAMs' available bitmap, one bit at a time, and
-+	 * accumulates contiguous available 64-entry chunks until there are
-+	 * enough of them or when all TCAM configurations have been checked.
-+	 *
-+	 * For width of 1 TCAM, the scanning process starts from the top most
-+	 * TCAM, and goes downward. Available bitmaps are examined from LSB
-+	 * to MSB.
-+	 *
-+	 * For width of multiple TCAMs, the process starts from the bottom-most
-+	 * row of TCAMs, and goes upward. Available bitmaps are examined from
-+	 * the MSB to the LSB.
-+	 *
-+	 * To make sure that adjacent TCAMs can be logically arranged in the
-+	 * same row, the scanning process may have multiple passes. In each
-+	 * pass, the first TCAM of the bottom-most row is displaced by one
-+	 * additional TCAM. The width of the row and the number of the TCAMs
-+	 * available determine the number of passes. When the displacement is
-+	 * more than the size of width, the TCAM row configurations will
-+	 * repeat. The process will terminate when the configurations repeat.
-+	 *
-+	 * Available partitions can span more than one row of TCAMs.
-+	 */
-+	if (width == 1) {
-+		row = hw->acl_tbl->first_tcam;
-+		dir = 1;
-+	} else {
-+		/* Start with the bottom-most row, and scan for available
-+		 * entries upward
-+		 */
-+		row = hw->acl_tbl->last_tcam + 1 - width;
-+		if (row < 0)
-+			return -EINVAL;
-+
-+		dir = -1;
-+	}
-+
-+	do {
-+		/* Scan all 64-entry chunks, one chunk at a time, in the
-+		 * current TCAM row
-+		 */
-+		for (u16 i = 0;
-+		     i < ICE_AQC_MAX_TCAM_ALLOC_UNITS && cnt < r_entries;
-+		     i++) {
-+			bool avail = true;
-+			u16 p;
-+
-+			/* Compute the cumulative available mask across the
-+			 * TCAM row to determine if the current 64-entry chunk
-+			 * is available.
-+			 */
-+			p = dir > 0 ? i : ICE_AQC_MAX_TCAM_ALLOC_UNITS - i - 1;
-+			for (u16 w = row; w < row + width && avail; w++) {
-+				u16 b;
-+
-+				b = (w * ICE_AQC_MAX_TCAM_ALLOC_UNITS) + p;
-+				avail &= test_bit(b, hw->acl_tbl->avail);
-+			}
-+
-+			if (!avail) {
-+				cnt = 0;
-+			} else {
-+				/* Compute the starting index of the newly
-+				 * found partition. When 'dir' is negative, the
-+				 * scan processes is going upward. If so, the
-+				 * starting index needs to be updated for every
-+				 * available 64-entry chunk found.
-+				 */
-+				if (!cnt || dir < 0)
-+					start = (row * ICE_AQC_ACL_TCAM_DEPTH) +
-+						(p * ICE_ACL_ENTRY_ALLOC_UNIT);
-+				cnt += ICE_ACL_ENTRY_ALLOC_UNIT;
-+			}
-+		}
-+
-+		if (cnt >= r_entries) {
-+			req->start = start;
-+			req->num_entry = r_entries;
-+			req->end = ice_acl_tbl_calc_end_idx(start, r_entries,
-+							    width);
-+			break;
-+		}
-+
-+		row = dir > 0 ? row + width : row - width;
-+
-+		if (row > hw->acl_tbl->last_tcam ||
-+		    row < hw->acl_tbl->first_tcam) {
-+			/* All rows have been checked. Increment 'off' that
-+			 * will help yield a different TCAM configuration in
-+			 * which adjacent TCAMs can be alternatively in the
-+			 * same row.
-+			 */
-+			off++;
-+
-+			/* However, if the new 'off' value yields previously
-+			 * checked configurations, then exit.
-+			 */
-+			if (off >= width) {
-+				done = true;
-+			} else {
-+				row = dir > 0 ? off :
-+					hw->acl_tbl->last_tcam + 1 - off -
-+					width;
-+				/* The first row of a new alignment pass is
-+				 * not adjacent to the last row scanned, so
-+				 * restart the contiguous-chunk accumulator.
-+				 */
-+				cnt = 0;
-+
-+				if (row < hw->acl_tbl->first_tcam)
-+					done = true;
-+			}
-+		}
-+	} while (!done);
-+
-+	return cnt >= r_entries ? 0 : -ENOSPC;
-+}
-+
-+/**
-+ * ice_acl_fill_tcam_select - fill key byte selection for scenario's TCAM
-+ * @scen_buf: Pointer to the scenario buffer that needs to be populated
-+ * @scen: Pointer to the available space for the scenario
-+ * @tcam_idx: Index of the TCAM used for this scenario
-+ * @tcam_idx_in_cascade: Local index of the TCAM in the cascade scenario
-+ *
-+ * For all TCAM that participate in this scenario, fill out the tcam_select
-+ * value.
-+ */
-+static void ice_acl_fill_tcam_select(struct ice_aqc_acl_scen *scen_buf,
-+				     struct ice_acl_scen *scen, u16 tcam_idx,
-+				     u16 tcam_idx_in_cascade)
-+{
-+	u16 cascade_cnt, idx;
-+
-+	idx = tcam_idx_in_cascade * ICE_AQC_ACL_KEY_WIDTH_BYTES;
-+	cascade_cnt = DIV_ROUND_UP(scen->width, ICE_AQC_ACL_KEY_WIDTH_BYTES);
-+
-+	/* Byte 0 of the Byte Selection Base is reserved/unused, so TCAM n of
-+	 * the cascade selects indices 5n+1..5n+5 of the Byte Selection Base.
-+	 * The last two bytes of the last cascaded TCAM are reserved for the
-+	 * profile ID and range checker, which are the last two entries of the
-+	 * Byte Selection Base. ice_acl_create_scen() limits the scenario width
-+	 * to ICE_ACL_SCEN_MAX_WIDTH, so all data bytes fit below them.
-+	 */
-+	for (int j = 0; j < ICE_AQC_ACL_KEY_WIDTH_BYTES; j++) {
-+		u8 val = ICE_AQC_ACL_BYTE_SEL_BASE + 1 + idx;
-+
-+		if (tcam_idx_in_cascade == cascade_cnt - 1) {
-+			if (j == ICE_ACL_SCEN_RNG_CHK_IDX_IN_TCAM)
-+				val = ICE_AQC_ACL_BYTE_SEL_BASE_RNG_CHK;
-+			else if (j == ICE_ACL_SCEN_PID_IDX_IN_TCAM)
-+				val = ICE_AQC_ACL_BYTE_SEL_BASE_PID;
-+		}
-+
-+		scen_buf->tcam_cfg[tcam_idx].tcam_select[j] = val;
-+
-+		idx++;
-+	}
-+}
-+
-+/**
-+ * ice_acl_set_scen_chnk_msk - set entries chunk masks
-+ * @scen_buf: Pointer to the scenario buffer that needs to be populated
-+ * @scen: pointer to the available space for the scenario
-+ *
-+ * Set the chunk mask for the entries that will be used by this scenario
-+ */
-+static void ice_acl_set_scen_chnk_msk(struct ice_aqc_acl_scen *scen_buf,
-+				      struct ice_acl_scen *scen)
-+{
-+	u16 tcam_idx, num_cscd, units;
-+	u8 chnk_offst;
-+
-+	/* Determine the starting TCAM index and offset of the start entry */
-+	tcam_idx = ICE_ACL_TBL_TCAM_IDX(scen->start);
-+	chnk_offst = (u8)((scen->start % ICE_AQC_ACL_TCAM_DEPTH) /
-+			  ICE_ACL_ENTRY_ALLOC_UNIT);
-+
-+	/* Entries are allocated and tracked in multiple of 64's */
-+	units = scen->num_entry / ICE_ACL_ENTRY_ALLOC_UNIT;
-+
-+	/* Determine number of cascaded TCAMs */
-+	num_cscd = scen->width / ICE_AQC_ACL_KEY_WIDTH_BYTES;
-+
-+	for (u16 cnt = 0; cnt < units; cnt++) {
-+		/* Set the corresponding bitmap of individual 64-entry
-+		 * chunk spans across a cascade of 1 or more TCAMs
-+		 * For each TCAM, there will be (ICE_AQC_ACL_TCAM_DEPTH
-+		 * / ICE_ACL_ENTRY_ALLOC_UNIT) or 8 chunks.
-+		 */
-+		for (u16 i = tcam_idx; i < tcam_idx + num_cscd; i++)
-+			scen_buf->tcam_cfg[i].chnk_msk |= BIT(chnk_offst);
-+
-+		chnk_offst = (chnk_offst + 1) % ICE_AQC_MAX_TCAM_ALLOC_UNITS;
-+		if (!chnk_offst)
-+			tcam_idx += num_cscd;
-+	}
-+}
-+
-+/**
-+ * ice_acl_assign_act_mem_for_scen - associate action memories to new TCAM
-+ * @tbl: pointer to ACL table structure
++ * ice_acl_scen_assign_entry_idx - find index of an available entry in scenario
 + * @scen: pointer to the scenario struct
-+ * @scen_buf: pointer to the available space for the scenario
-+ * @current_tcam_idx: theoretical index of the TCAM that we associated those
-+ *		      action memory banks with, at the table creation time
-+ * @target_tcam_idx: index of the TCAM that we want to associate those action
-+ *		     memory banks with
++ * @prio: the priority of the flow entry being allocated
++ *
++ * Return: entry index on success, ICE_ACL_SCEN_ENTRY_INVAL on error
 + */
-+static void ice_acl_assign_act_mem_for_scen(struct ice_acl_tbl *tbl,
-+					    struct ice_acl_scen *scen,
-+					    struct ice_aqc_acl_scen *scen_buf,
-+					    u8 current_tcam_idx,
-+					    u8 target_tcam_idx)
++static u16 ice_acl_scen_assign_entry_idx(struct ice_acl_scen *scen,
++					 enum ice_acl_entry_prio prio)
 +{
-+	for (int i = 0; i < ICE_AQC_MAX_ACTION_MEMORIES; i++) {
-+		struct ice_acl_act_mem *p_mem = &tbl->act_mems[i];
++	u16 first_idx, last_idx, i;
++	s8 step;
 +
-+		if (p_mem->act_mem == ICE_ACL_ACT_MEM_ACT_MEM_INVAL ||
-+		    p_mem->member_of_tcam != current_tcam_idx)
-+			continue;
++	if (prio >= ICE_ACL_MAX_PRIO)
++		return ICE_ACL_SCEN_ENTRY_INVAL;
 +
-+		scen_buf->act_mem_cfg[i] = target_tcam_idx;
-+		scen_buf->act_mem_cfg[i] |= ICE_AQC_ACL_SCE_ACT_MEM_EN;
-+		set_bit(i, scen->act_mem_bitmap);
-+	}
++	first_idx = scen->first_idx[prio];
++	last_idx = scen->last_idx[prio];
++	step = first_idx <= last_idx ? 1 : -1;
++
++	for (i = first_idx; i != last_idx + step; i += step)
++		if (!test_and_set_bit(i, scen->entry_bitmap))
++			return i;
++
++	return ICE_ACL_SCEN_ENTRY_INVAL;
 +}
 +
 +/**
-+ * ice_acl_commit_partition - Indicate if the specified partition is active
-+ * @hw: pointer to the hardware structure
++ * ice_acl_scen_free_entry_idx - mark an entry as available in a scenario
 + * @scen: pointer to the scenario struct
-+ * @release: true if the partition is being released back to the available
-+ *	     pool; false if it is being committed (marked in use)
-+ */
-+static void ice_acl_commit_partition(struct ice_hw *hw,
-+				     struct ice_acl_scen *scen, bool release)
-+{
-+	u16 tcam_idx, off, num_cscd, units;
-+
-+	/* Determine the starting TCAM index and offset of the start entry */
-+	tcam_idx = ICE_ACL_TBL_TCAM_IDX(scen->start);
-+	off = (scen->start % ICE_AQC_ACL_TCAM_DEPTH) /
-+		ICE_ACL_ENTRY_ALLOC_UNIT;
-+
-+	/* Entries are allocated and tracked in multiple of 64's */
-+	units = scen->num_entry / ICE_ACL_ENTRY_ALLOC_UNIT;
-+
-+	/* Determine number of cascaded TCAM */
-+	num_cscd = scen->width / ICE_AQC_ACL_KEY_WIDTH_BYTES;
-+
-+	for (u16 cnt = 0; cnt < units; cnt++) {
-+		/* Set/clear the corresponding bitmap of individual 64-entry
-+		 * chunk spans across a row of 1 or more TCAMs
-+		 */
-+		for (u16 w = 0; w < num_cscd; w++) {
-+			u16 b;
-+
-+			b = ((tcam_idx + w) * ICE_AQC_MAX_TCAM_ALLOC_UNITS) +
-+				off;
-+			if (release)
-+				set_bit(b, hw->acl_tbl->avail);
-+			else
-+				clear_bit(b, hw->acl_tbl->avail);
-+		}
-+
-+		off = (off + 1) % ICE_AQC_MAX_TCAM_ALLOC_UNITS;
-+		if (!off)
-+			tcam_idx += num_cscd;
-+	}
-+}
-+
-+/**
-+ * ice_acl_create_scen - create ACL scenario
-+ * @hw: pointer to the hardware structure
-+ * @match_width: total key width of the scenario in bytes; rounded up to a
-+ *		 multiple of ICE_AQC_ACL_KEY_WIDTH_BYTES. The last
-+ *		 ICE_ACL_SCEN_MIN_WIDTH bytes are reserved for the profile ID
-+ *		 and range checker, so the bytes available to match are
-+ *		 reported in scen->eff_width
-+ * @num_entries: number of entries to be allocated for the scenario
-+ * @scen_id: holds returned scenario ID if successful
++ * @idx: the index of the flow entry being de-allocated
 + *
 + * Return: 0 on success, negative on error
 + */
-+int ice_acl_create_scen(struct ice_hw *hw, u16 match_width, u16 num_entries,
-+			u16 *scen_id)
++static int ice_acl_scen_free_entry_idx(struct ice_acl_scen *scen, u16 idx)
 +{
-+	u8 cascade_cnt, first_tcam, last_tcam, i, k;
-+	struct ice_aqc_acl_scen scen_buf = {};
-+	struct ice_acl_scen *scen;
-+	int err;
-+
-+	if (match_width > ICE_ACL_SCEN_MAX_WIDTH) {
-+		dev_err(ice_hw_to_dev(hw),
-+			"ACL scenario creation failed: match_width %u exceeds max %u\n",
-+			match_width, ICE_ACL_SCEN_MAX_WIDTH);
++	if (idx >= scen->num_entry)
 +		return -EINVAL;
++
++	if (!test_and_clear_bit(idx, scen->entry_bitmap))
++		return -ENOENT;
++
++	return 0;
++}
++
+ /**
+  * ice_acl_tbl_calc_end_idx - get end ACL entry index
+  * @start: start index of the TCAM entry of this partition
+@@ -907,3 +957,230 @@ void ice_acl_destroy_tbl(struct ice_hw *hw)
+ 	kfree(hw->acl_tbl);
+ 	hw->acl_tbl = NULL;
+ }
++
++/**
++ * ice_acl_add_entry - Add a flow entry to ACL scenario
++ * @hw: pointer to the HW struct
++ * @scen: scenario to add the entry to
++ * @prio: priority level of the entry being added
++ * @keys: buffer of the value of the key to be programmed to the ACL entry
++ * @inverts: buffer of the value of the key inverts to be programmed
++ * @acts: pointer to a buffer containing formatted actions
++ * @acts_cnt: indicates the number of actions stored in "acts"
++ * @entry_idx: returned scenario relative index of the added flow entry
++ *
++ * Given an ACL table and a scenario, to add the specified key and key invert
++ * to an available entry in the specified scenario.
++ * The "keys" and "inverts" buffers must be of the size which is the same as
++ * the scenario's width
++ *
++ * Return: 0 on success, negative on error
++ */
++int ice_acl_add_entry(struct ice_hw *hw, struct ice_acl_scen *scen,
++		      enum ice_acl_entry_prio prio, u8 *keys, u8 *inverts,
++		      struct ice_acl_act_entry *acts, u8 acts_cnt,
++		      u16 *entry_idx)
++{
++	u8 entry_tcam, num_cscd, offset;
++	struct ice_aqc_acl_data buf = {};
++	int err = 0;
++	u16 idx;
++
++	if (!scen)
++		return -ENOENT;
++
++	*entry_idx = ice_acl_scen_assign_entry_idx(scen, prio);
++	if (*entry_idx >= scen->num_entry) {
++		*entry_idx = 0;
++		return -ENOSPC;
 +	}
 +
-+	scen = kzalloc_obj(*scen);
-+	if (!scen)
-+		return -ENOMEM;
++	/* Determine number of cascaded TCAMs */
++	num_cscd = DIV_ROUND_UP(scen->width, ICE_AQC_ACL_KEY_WIDTH_BYTES);
 +
-+	scen->width = ICE_AQC_ACL_KEY_WIDTH_BYTES *
-+		DIV_ROUND_UP(match_width, ICE_AQC_ACL_KEY_WIDTH_BYTES);
-+	scen->num_entry = num_entries;
++	entry_tcam = ICE_ACL_TBL_TCAM_IDX(scen->start);
++	idx = ICE_ACL_TBL_TCAM_ENTRY_IDX(scen->start + *entry_idx);
 +
-+	err = ice_acl_alloc_partition(hw, scen);
++	/* Program the action memory before completing the cascaded TCAM
++	 * match below, so the entry never matches in hardware with a
++	 * stale/NOP action.
++	 */
++	err = ice_acl_prog_act(hw, scen, acts, acts_cnt, *entry_idx);
 +	if (err)
 +		goto out;
 +
-+	/* Determine the number of cascade TCAMs, given the scenario's width */
-+	cascade_cnt = DIV_ROUND_UP(scen->width, ICE_AQC_ACL_KEY_WIDTH_BYTES);
-+	first_tcam = ICE_ACL_TBL_TCAM_IDX(scen->start);
-+	last_tcam = ICE_ACL_TBL_TCAM_IDX(scen->end);
-+
-+	/* For each scenario, we reserved last two bytes of scenario width for
-+	 * profile ID and range checker. Thus, we want to return back to the
-+	 * caller the eff_width and pid_idx.
-+	 */
-+	scen->eff_width = cascade_cnt * ICE_AQC_ACL_KEY_WIDTH_BYTES -
-+		ICE_ACL_SCEN_MIN_WIDTH;
-+	scen->pid_idx = (cascade_cnt - 1) * ICE_AQC_ACL_KEY_WIDTH_BYTES +
-+		ICE_ACL_SCEN_PID_IDX_IN_TCAM;
-+
-+	/* set the chunk mask for the tcams */
-+	ice_acl_set_scen_chnk_msk(&scen_buf, scen);
-+
-+	/* set the TCAM select and start_cmp and start_set bits */
-+	k = first_tcam;
-+	/* set the START_SET bit at the beginning of the stack */
-+	scen_buf.tcam_cfg[k].start_cmp_set |= ICE_AQC_ACL_ALLOC_SCE_START_SET;
-+	while (k <= last_tcam) {
-+		u8 last_tcam_idx_cascade = cascade_cnt + k - 1;
-+
-+		/* set start_cmp for the first cascaded TCAM */
-+		scen_buf.tcam_cfg[k].start_cmp_set |=
-+			ICE_AQC_ACL_ALLOC_SCE_START_CMP;
-+
-+		/* cascade TCAMs up to the width of the scenario */
-+		for (i = k; i < cascade_cnt + k; i++) {
-+			ice_acl_fill_tcam_select(&scen_buf, scen, i, i - k);
-+			ice_acl_assign_act_mem_for_scen(hw->acl_tbl, scen,
-+							&scen_buf, i,
-+							last_tcam_idx_cascade);
++	for (u8 i = 0; i < num_cscd; i++) {
++		/* If the key spans more than one TCAM in the case of cascaded
++		 * TCAMs, the key and key inverts need to be properly split
++		 * among TCAMs. E.g. bytes 0 - 4 go to an index in the first
++		 * TCAM and bytes 5 - 9 go to the same index in the next TCAM,
++		 * etc. If the entry spans more than one TCAM in a cascaded TCAM
++		 * mode, the programming of the entries in the TCAMs must be in
++		 * reversed order - the TCAM entry of the rightmost TCAM should
++		 * be programmed first; the TCAM entry of the leftmost TCAM
++		 * should be programmed last.
++		 */
++		offset = num_cscd - i - 1;
++		memcpy(&buf.entry_key.val,
++		       &keys[offset * sizeof(buf.entry_key.val)],
++		       sizeof(buf.entry_key.val));
++		memcpy(&buf.entry_key_invert.val,
++		       &inverts[offset * sizeof(buf.entry_key_invert.val)],
++		       sizeof(buf.entry_key_invert.val));
++		err = ice_aq_program_acl_entry(hw, entry_tcam + offset, idx,
++					       &buf, NULL);
++		if (err) {
++			ice_debug(hw, ICE_DBG_ACL, "aq program acl entry failed status: %d\n",
++				  err);
++			goto out;
 +		}
-+
-+		k = i;
 +	}
-+
-+	/* We need to set the start_cmp bit for the unused TCAMs. */
-+	i = 0;
-+	while (i < first_tcam)
-+		scen_buf.tcam_cfg[i++].start_cmp_set =
-+					ICE_AQC_ACL_ALLOC_SCE_START_CMP;
-+
-+	i = last_tcam + 1;
-+	while (i < ICE_AQC_ACL_SLICES)
-+		scen_buf.tcam_cfg[i++].start_cmp_set =
-+					ICE_AQC_ACL_ALLOC_SCE_START_CMP;
-+
-+	err = ice_aq_alloc_acl_scen(hw, scen_id, &scen_buf, NULL);
-+	if (err) {
-+		ice_debug(hw, ICE_DBG_ACL, "AQ allocation of ACL scenario failed. status: %d\n",
-+			  err);
-+		goto out;
-+	}
-+
-+	scen->id = *scen_id;
-+	ice_acl_commit_partition(hw, scen, false);
-+	ice_acl_init_entry(scen);
-+	list_add(&scen->list_entry, &hw->acl_tbl->scens);
 +
 +out:
-+	if (err)
-+		kfree(scen);
++	if (err) {
++		/* Best-effort HW invalidation. Nothing tracks this index after
++		 * a failed add, so keeping it allocated would leak the slot
++		 * without removing a stale HW entry. Release it even if
++		 * invalidation failed; the next add reuses and overwrites it.
++		 */
++		if (ice_acl_rem_entry(hw, scen, *entry_idx))
++			ice_acl_scen_free_entry_idx(scen, *entry_idx);
++		*entry_idx = 0;
++	}
 +
 +	return err;
 +}
 +
 +/**
-+ * ice_acl_destroy_scen - destroy an ACL scenario
++ * ice_acl_prog_act - Program a scenario's action memory
 + * @hw: pointer to the HW struct
-+ * @scen_id: ID of the remove scenario
++ * @scen: scenario to add the entry to
++ * @acts: pointer to a buffer containing formatted actions
++ * @acts_cnt: indicates the number of actions stored in "acts"
++ * @entry_idx: scenario relative index of the added flow entry
 + *
-+ * The scenario SW state is always freed, even when the AQ teardown calls
-+ * fail.
-+ *
-+ * Return: 0 on success, negative on the last AQ error
++ * Return: 0 on success, negative on error
 + */
-+static int ice_acl_destroy_scen(struct ice_hw *hw, u16 scen_id)
++int ice_acl_prog_act(struct ice_hw *hw, struct ice_acl_scen *scen,
++		     struct ice_acl_act_entry *acts, u8 acts_cnt, u16 entry_idx)
 +{
-+	struct ice_acl_scen *scen, *tmp_scen;
-+	int status = 0;
-+	int err;
++	u8 entry_tcam, num_cscd, i, actx_idx = 0;
++	struct ice_aqc_actpair act_buf = {};
++	int err = 0;
++	u16 idx;
 +
-+	/* Remove profiles that use "scen_id" scenario */
-+	err = ice_flow_rem_acl_scen_profs(hw, scen_id);
-+	if (err) {
-+		ice_debug(hw, ICE_DBG_ACL, "ice_flow_rem_acl_scen_profs failed. status: %d\n",
-+			  err);
-+		status = err;
-+	}
++	if (entry_idx >= scen->num_entry)
++		return -ENOSPC;
 +
-+	err = ice_aq_dealloc_acl_scen(hw, scen_id, NULL);
-+	if (err) {
-+		ice_debug(hw, ICE_DBG_ACL, "AQ de-allocation of scenario failed. status: %d\n",
-+			  err);
-+		status = err;
-+	}
++	/* Determine number of cascaded TCAMs */
++	num_cscd = DIV_ROUND_UP(scen->width, ICE_AQC_ACL_KEY_WIDTH_BYTES);
 +
-+	/* Remove scenario from hw->acl_tbl->scens regardless of the AQ
-+	 * errors above, so the scenario is never orphaned on a list whose
-+	 * head (hw->acl_tbl) the caller may be about to free.
-+	 */
-+	list_for_each_entry_safe(scen, tmp_scen, &hw->acl_tbl->scens,
-+				 list_entry)
-+		if (scen->id == scen_id) {
-+			ice_acl_commit_partition(hw, scen, true);
++	entry_tcam = ICE_ACL_TBL_TCAM_IDX(scen->start);
++	idx = ICE_ACL_TBL_TCAM_ENTRY_IDX(scen->start + entry_idx);
 +
-+			list_del(&scen->list_entry);
-+			kfree(scen);
-+		}
++	for_each_set_bit(i, scen->act_mem_bitmap, ICE_AQC_MAX_ACTION_MEMORIES) {
++		struct ice_acl_act_mem *mem = &hw->acl_tbl->act_mems[i];
 +
-+	return status;
-+}
++		if (actx_idx >= acts_cnt)
++			break;
++		if (mem->member_of_tcam >= entry_tcam &&
++		    mem->member_of_tcam < entry_tcam + num_cscd) {
++			memcpy(&act_buf.act[0], &acts[actx_idx],
++			       sizeof(struct ice_acl_act_entry));
 +
- /**
-  * ice_acl_destroy_tbl - Destroy a previously created TCAM table for ACL
-  * @hw: pointer to the HW struct
-@@ -323,12 +855,50 @@ int ice_acl_create_tbl(struct ice_hw *hw, struct ice_acl_tbl_params *params)
-  */
- void ice_acl_destroy_tbl(struct ice_hw *hw)
- {
-+	struct ice_acl_scen *pos_scen, *tmp_scen;
- 	struct ice_aqc_acl_generic resp_buf = {};
-+	struct ice_aqc_acl_scen buf = {};
- 	int err;
- 
- 	if (!hw->acl_tbl)
- 		return;
- 
-+	WRITE_ONCE(hw->acl_max_fltr, 0);
-+
-+	/* Mark all the created scenario's TCAM to stop the packet lookup and
-+	 * delete them afterward
-+	 */
-+	list_for_each_entry_safe(pos_scen, tmp_scen, &hw->acl_tbl->scens,
-+				 list_entry) {
-+		err = ice_aq_query_acl_scen(hw, pos_scen->id, &buf, NULL);
-+		if (err) {
-+			ice_debug(hw, ICE_DBG_ACL, "ice_aq_query_acl_scen() failed. status: %d\n",
-+				  err);
-+		} else {
-+			for (int i = 0; i < ICE_AQC_ACL_SLICES; i++) {
-+				memset(buf.tcam_cfg[i].tcam_select, 0,
-+				       sizeof(buf.tcam_cfg[i].tcam_select));
-+				buf.tcam_cfg[i].chnk_msk = 0;
-+				buf.tcam_cfg[i].start_cmp_set =
-+					ICE_AQC_ACL_ALLOC_SCE_START_CMP;
++			if (++actx_idx < acts_cnt) {
++				memcpy(&act_buf.act[1], &acts[actx_idx],
++				       sizeof(struct ice_acl_act_entry));
 +			}
 +
-+			for (int i = 0; i < ICE_AQC_MAX_ACTION_MEMORIES; i++)
-+				buf.act_mem_cfg[i] = 0;
-+
-+			err = ice_aq_update_acl_scen(hw, pos_scen->id, &buf,
++			err = ice_aq_program_actpair(hw, i, idx, &act_buf,
 +						     NULL);
-+			if (err)
-+				ice_debug(hw, ICE_DBG_ACL, "ice_aq_update_acl_scen() failed. status: %d\n",
++			if (err) {
++				ice_debug(hw, ICE_DBG_ACL, "program actpair failed status: %d\n",
 +					  err);
++				break;
++			}
++			actx_idx++;
 +		}
-+
-+		err = ice_acl_destroy_scen(hw, pos_scen->id);
-+		if (err)
-+			ice_debug(hw, ICE_DBG_ACL, "deletion of scenario failed. status: %d\n",
-+				  err);
 +	}
 +
- 	err = ice_aq_dealloc_acl_tbl(hw, hw->acl_tbl->id, &resp_buf, NULL);
- 	if (err)
- 		ice_debug(hw, ICE_DBG_ACL, "AQ de-allocation of ACL failed. status: %d\n",
-diff --git a/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h b/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h
-index 47bcc8fafb4f..c63daa23b985 100644
---- a/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h
-+++ b/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h
-@@ -2069,6 +2069,33 @@ struct ice_aqc_acl_generic {
- 	u8 act_mem[ICE_AQC_MAX_ACTION_MEMORIES];
- };
- 
-+/* Allocate ACL scenario (indirect 0x0C14). This command doesn't have separate
-+ * response buffer since original command buffer gets updated with
-+ * 'scen_id' in case of success
-+ */
-+struct ice_aqc_acl_alloc_scen {
-+	union {
-+		struct {
-+			u8 reserved[8];
-+		} cmd;
-+		struct {
-+			__le16 scen_id;
-+			u8 reserved[6];
-+		} resp;
-+	} ops;
-+	__le32 addr_high;
-+	__le32 addr_low;
-+};
++	if (!err && actx_idx < acts_cnt)
++		err = -ENOSPC;
 +
-+/* De-allocate ACL scenario (direct 0x0C15). This command doesn't need
-+ * separate response buffer since nothing to be returned as a response
-+ * except status.
-+ */
-+struct ice_aqc_acl_dealloc_scen {
-+	__le16 scen_id;
-+	u8 reserved[14];
-+};
-+
- /* Update ACL scenario (indirect 0x0C1B)
-  * Query ACL scenario (indirect 0x0C23)
-  */
-@@ -2837,6 +2864,8 @@ enum ice_adminq_opc {
- 	/* ACL commands */
- 	ice_aqc_opc_alloc_acl_tbl			= 0x0C10,
- 	ice_aqc_opc_dealloc_acl_tbl			= 0x0C11,
-+	ice_aqc_opc_alloc_acl_scen			= 0x0C14,
-+	ice_aqc_opc_dealloc_acl_scen			= 0x0C15,
- 	ice_aqc_opc_update_acl_scen			= 0x0C1B,
- 	ice_aqc_opc_program_acl_actpair			= 0x0C1C,
- 	ice_aqc_opc_program_acl_entry			= 0x0C20,
-diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-index dec43c50223d..eb9e39a4e682 100644
---- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-@@ -3131,8 +3131,8 @@ ice_get_rxnfc(struct net_device *netdev, struct ethtool_rxnfc *cmd,
- 	switch (cmd->cmd) {
- 	case ETHTOOL_GRXCLSRLCNT:
- 		cmd->rule_cnt = hw->ntuple_active_fltr_cnt;
--		/* report total rule count */
--		cmd->data = ice_get_fdir_cnt_all(hw);
-+		/* report max rule count */
-+		cmd->data = ice_ntuple_get_max_fltr_cnt(hw);
- 		ret = 0;
- 		break;
- 	case ETHTOOL_GRXCLSRULE:
-diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-index 1f742ad96c36..d0e3f7fd58a2 100644
---- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-@@ -7,6 +7,7 @@
- #include "ice_lib.h"
- #include "ice_fdir.h"
- #include "ice_flow.h"
-+#include "ice_acl.h"
- 
- static bool ice_ipv6_mask_full(const __be32 *a)
- {
-@@ -215,6 +216,17 @@ int ice_get_ethtool_fdir_entry(struct ice_hw *hw, struct ethtool_rxnfc *cmd)
- 	return ret;
- }
- 
-+/**
-+ * ice_ntuple_get_max_fltr_cnt - get max number of allowed filters
-+ * @hw: hardware structure containing filter information
-+ *
-+ * Return: maximum number of allowed filters
-+ */
-+u32 ice_ntuple_get_max_fltr_cnt(struct ice_hw *hw)
-+{
-+	return ice_get_fdir_cnt_all(hw) + READ_ONCE(hw->acl_max_fltr);
++	return err;
 +}
 +
- /**
-  * ice_get_fdir_fltr_ids - fill buffer with filter IDs of active filters
-  * @hw: hardware structure containing the filter list
-@@ -231,8 +243,8 @@ ice_get_fdir_fltr_ids(struct ice_hw *hw, struct ethtool_rxnfc *cmd,
- 	unsigned int cnt = 0;
- 	int val = 0;
- 
--	/* report total rule count */
--	cmd->data = ice_get_fdir_cnt_all(hw);
-+	/* report max rule count */
-+	cmd->data = ice_ntuple_get_max_fltr_cnt(hw);
- 
- 	mutex_lock(&hw->fdir_fltr_lock);
- 
-@@ -402,6 +414,36 @@ ice_fdir_rem_flow(struct ice_hw *hw, enum ice_block blk,
- 	prof->cnt = 0;
++/**
++ * ice_acl_rem_entry - Remove a flow entry from an ACL scenario
++ * @hw: pointer to the HW struct
++ * @scen: scenario to remove the entry from
++ * @entry_idx: the scenario-relative index of the flow entry being removed
++ *
++ * Return: 0 on success, negative on error
++ */
++int ice_acl_rem_entry(struct ice_hw *hw, struct ice_acl_scen *scen,
++		      u16 entry_idx)
++{
++	struct ice_aqc_actpair act_buf = {};
++	struct ice_aqc_acl_data buf;
++	u8 entry_tcam, num_cscd, i;
++	int err = 0;
++	u16 idx;
++
++	if (!scen)
++		return -ENOENT;
++
++	if (entry_idx >= scen->num_entry)
++		return -ENOSPC;
++
++	if (!test_bit(entry_idx, scen->entry_bitmap))
++		return -ENOENT;
++
++	/* Determine number of cascaded TCAMs */
++	num_cscd = DIV_ROUND_UP(scen->width, ICE_AQC_ACL_KEY_WIDTH_BYTES);
++
++	entry_tcam = ICE_ACL_TBL_TCAM_IDX(scen->start);
++	idx = ICE_ACL_TBL_TCAM_ENTRY_IDX(scen->start + entry_idx);
++
++	/* Invalidate the action pairs before the TCAM rows: while the key
++	 * still matches but the action pairs are already zeroed (mdid 0,
++	 * NOP), a match leaves the packet to the normal Rx path (FD/RSS);
++	 * it is neither dropped nor steered. This is preferred over a key
++	 * that still matches with the stale actions if every TCAM row
++	 * invalidation failed. Either way the rule is no longer enforced,
++	 * and the entry is flagged acl_hw_stale on error so that it is not
++	 * reused in place.
++	 */
++	for_each_set_bit(i, scen->act_mem_bitmap, ICE_AQC_MAX_ACTION_MEMORIES) {
++		struct ice_acl_act_mem *mem = &hw->acl_tbl->act_mems[i];
++
++		if (mem->member_of_tcam >= entry_tcam &&
++		    mem->member_of_tcam < entry_tcam + num_cscd) {
++			/* Invalidate allocated action pairs */
++			int aq_err = ice_aq_program_actpair(hw, i, idx,
++							    &act_buf, NULL);
++			if (aq_err) {
++				dev_warn(ice_hw_to_dev(hw), "AQ program ACL action pair failed, status: %d\n",
++					 aq_err);
++				err = aq_err;
++			}
++		}
++	}
++
++	/* invalidate the flow entry */
++	memset(&buf, 0, sizeof(buf));
++	for (i = 0; i < num_cscd; i++) {
++		int aq_err = ice_aq_program_acl_entry(hw, entry_tcam + i, idx,
++						      &buf, NULL);
++		if (aq_err) {
++			dev_warn(ice_hw_to_dev(hw), "AQ program ACL entry failed, status: %d\n",
++				 aq_err);
++			err = aq_err;
++		}
++	}
++
++	if (!err)
++		err = ice_acl_scen_free_entry_idx(scen, entry_idx);
++
++	return err;
++}
+diff --git a/drivers/net/ethernet/intel/ice/ice_acl_main.c b/drivers/net/ethernet/intel/ice/ice_acl_main.c
+index 84253cca2d17..c777d649a0d7 100644
+--- a/drivers/net/ethernet/intel/ice/ice_acl_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_acl_main.c
+@@ -297,13 +297,67 @@ ice_acl_comp_rules(struct ice_ntuple_fltr *a, struct ice_ntuple_fltr *b)
  }
  
+ /**
+- * ice_acl_is_dup_fltr - test if an ACL filter is already in the list
++ * ice_acl_rules_overlap - test if two ACL filters of one flow type overlap
++ * @a: first ACL filter
++ * @b: second ACL filter
++ *
++ * Only the match fields of the ACL filters themselves are compared. Flow
++ * Director filters of flow type ether, which also match IPv4 packets, are
++ * not considered.
++ *
++ * Return: true if some packet exists that matches both a's and b's masked
++ * values, false otherwise
++ */
++static bool
++ice_acl_rules_overlap(struct ice_ntuple_fltr *a, struct ice_ntuple_fltr *b)
++{
++	bool base_overlap;
++
++	if (a->flow_type != b->flow_type)
++		return false;
++
++	base_overlap = !((a->ip.v4.dst_ip ^ b->ip.v4.dst_ip) &
++			 a->mask.v4.dst_ip & b->mask.v4.dst_ip) &&
++		       !((a->ip.v4.src_ip ^ b->ip.v4.src_ip) &
++			 a->mask.v4.src_ip & b->mask.v4.src_ip);
++
++	switch (a->flow_type) {
++	case ICE_FLTR_PTYPE_NONF_IPV4_TCP:
++	case ICE_FLTR_PTYPE_NONF_IPV4_UDP:
++	case ICE_FLTR_PTYPE_NONF_IPV4_SCTP:
++		return base_overlap &&
++		       !((a->ip.v4.dst_port ^ b->ip.v4.dst_port) &
++			 a->mask.v4.dst_port & b->mask.v4.dst_port) &&
++		       !((a->ip.v4.src_port ^ b->ip.v4.src_port) &
++			 a->mask.v4.src_port & b->mask.v4.src_port);
++	case ICE_FLTR_PTYPE_NONF_IPV4_OTHER:
++		return base_overlap &&
++		       !((a->ip.v4.l4_header ^ b->ip.v4.l4_header) &
++			 a->mask.v4.l4_header & b->mask.v4.l4_header) &&
++		       !((a->ip.v4.proto ^ b->ip.v4.proto) &
++			 a->mask.v4.proto & b->mask.v4.proto) &&
++		       !((a->ip.v4.ip_ver ^ b->ip.v4.ip_ver) &
++			 a->mask.v4.ip_ver & b->mask.v4.ip_ver) &&
++		       !((a->ip.v4.tos ^ b->ip.v4.tos) &
++			 a->mask.v4.tos & b->mask.v4.tos);
++	default:
++		return false;
++	}
++}
++
++/**
++ * ice_acl_is_dup_fltr - test if an ACL filter is a duplicate or overlaps
+  * @hw: hardware data structure
+  * @input: ACL filter to check
+  *
+- * Return: true if a filter with identical match criteria (same flow type,
+- * values, and masks) already exists, unless it is at the same location with a
+- * different queue (an update)
++ * The HW ACL TCAM precedence does not follow the ethtool location-based
++ * rule-ordering contract, so a rule that overlaps an existing ACL or Flow
++ * Director rule of the same flow type cannot be ordered correctly and is
++ * rejected, same as an exact duplicate.
++ *
++ * Return: true if a filter with identical or overlapping match criteria
++ * (same flow type, values and masks) already exists, unless it is at the
++ * same location (an update), false otherwise
+  */
+ static bool
+ ice_acl_is_dup_fltr(struct ice_hw *hw, struct ice_ntuple_fltr *input)
+@@ -311,21 +365,40 @@ ice_acl_is_dup_fltr(struct ice_hw *hw, struct ice_ntuple_fltr *input)
+ 	struct ice_ntuple_fltr *rule;
+ 
+ 	list_for_each_entry(rule, &hw->fdir_list_head, fltr_node) {
+-		if (!rule->acl_fltr)
++		/* Replacing the rule at the same location is an update, not
++		 * a duplicate or an overlap - skip it.
++		 */
++		if (rule->fltr_id == input->fltr_id)
+ 			continue;
+ 
+-		if (!ice_acl_comp_rules(rule, input))
+-			continue;
++		if (ice_acl_comp_rules(rule, input) ||
++		    ice_acl_rules_overlap(rule, input))
++			return true;
++	}
+ 
+-		/* At this point rule and input have same match criteria.
+-		 * Same location with a different queue is an update, not a
+-		 * duplicate - skip it. Everything else is a duplicate.
+-		 */
+-		if (rule->fltr_id == input->fltr_id &&
+-		    rule->q_index != input->q_index)
++	return false;
++}
++
++/**
++ * ice_acl_fltr_overlaps_acl - test if a filter overlaps an existing ACL rule
++ * @hw: hardware data structure
++ * @input: filter to check
++ *
++ * Caller holds hw->fdir_fltr_lock.
++ *
++ * Return: true if input overlaps an existing ACL rule of the same flow type,
++ * false otherwise
++ */
++bool ice_acl_fltr_overlaps_acl(struct ice_hw *hw, struct ice_ntuple_fltr *input)
++{
++	struct ice_ntuple_fltr *rule;
++
++	list_for_each_entry(rule, &hw->fdir_list_head, fltr_node) {
++		if (!rule->acl_fltr || rule->fltr_id == input->fltr_id)
+ 			continue;
+ 
+-		return true;
++		if (ice_acl_rules_overlap(rule, input))
++			return true;
+ 	}
+ 
+ 	return false;
+@@ -340,15 +413,16 @@ ice_acl_is_dup_fltr(struct ice_hw *hw, struct ice_ntuple_fltr *input)
+  */
+ int ice_acl_add_rule_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
+ {
++	enum ice_fltr_ptype old_flow = ICE_FLTR_PTYPE_NONF_NONE;
+ 	struct ice_flow_action acts[ICE_ACL_NUM_ACT];
+ 	struct ethtool_rx_flow_spec *fsp;
+ 	struct ice_acl_hw_prof *hw_prof;
+-	struct ice_ntuple_fltr *input;
++	struct ice_ntuple_fltr *input, *old_fltr;
++	u64 entry_h = 0, old_entry_h;
+ 	enum ice_fltr_ptype flow;
+ 	struct device *dev;
+ 	struct ice_pf *pf;
+ 	struct ice_hw *hw;
+-	u64 entry_h = 0;
+ 	int err;
+ 
+ 	pf = vsi->back;
+@@ -357,6 +431,15 @@ int ice_acl_add_rule_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
+ 
+ 	fsp = (struct ethtool_rx_flow_spec *)&cmd->fs;
+ 
++	/* ACL key does not include VLAN fields; refuse instead of silently
++	 * offloading a broader rule than requested.
++	 */
++	if ((fsp->flow_type & FLOW_EXT) &&
++	    (fsp->m_ext.vlan_etype || fsp->m_ext.vlan_tci)) {
++		dev_info(dev, "Failed to add filter. VLAN match is not supported for ACL filters.\n");
++		return -EOPNOTSUPP;
++	}
++
+ 	err = ice_acl_prof_add_ethtool(pf, fsp);
+ 	if (err)
+ 		return err;
+@@ -382,13 +465,17 @@ int ice_acl_add_rule_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
+ 		goto free_input;
+ 	}
+ 
++	/* Hold fdir_fltr_lock across the whole find/add/update/remove
++	 * sequence so a reset cannot free ACL flow entries out from under
++	 * this path while it still holds their handles.
++	 */
+ 	mutex_lock(&hw->fdir_fltr_lock);
++
+ 	if (ice_acl_is_dup_fltr(hw, input)) {
+-		mutex_unlock(&hw->fdir_fltr_lock);
++		dev_info(dev, "Failed to add filter. Rule overlaps an existing ACL or FDir rule of the same flow type.\n");
+ 		err = -EINVAL;
+-		goto free_input;
++		goto unlock;
+ 	}
+-	mutex_unlock(&hw->fdir_fltr_lock);
+ 
+ 	memset(&acts, 0, sizeof(acts));
+ 	if (fsp->ring_cookie == RX_CLS_FLOW_DISC)
+@@ -402,16 +489,79 @@ int ice_acl_add_rule_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
+ 	flow = ice_ethtool_flow_to_fltr(fsp->flow_type & ~FLOW_EXT);
+ 	hw_prof = hw->acl_prof[flow];
+ 
++	/* Look up existing HW entry before adding/replacing, so we can
++	 * remove it if the new entry has different match data and a fresh
++	 * TCAM slot was allocated instead of updating in place.
++	 */
++	old_entry_h = ice_flow_find_entry(hw, ICE_BLK_ACL, fsp->location);
++
++	/* Cache the old filter's flow type now. For an ACL->ACL replacement
++	 * __ice_ntuple_update_list_entry() frees old_fltr but does not
++	 * release the old flow type's ACL profile. Release it ourselves
++	 * below once the old entry has been removed, if no filter of that
++	 * type is left.
++	 */
++	old_fltr = ice_fdir_find_fltr_by_idx(hw, fsp->location);
++	if (old_fltr && old_fltr->acl_fltr && old_fltr->flow_type != flow)
++		old_flow = old_fltr->flow_type;
++
+ 	err = ice_flow_add_entry(hw, ICE_BLK_ACL, hw_prof->prof_id,
+ 				 fsp->location, vsi->idx, ICE_FLOW_PRIO_NORMAL,
+ 				 input, acts, ICE_ACL_NUM_ACT, &entry_h);
+ 	if (err) {
+ 		dev_err(dev, "Could not add flow entry %d\n", flow);
+-		goto free_input;
++		goto unlock;
+ 	}
+ 
++	input->acl_fltr = true;
++
++	/* input struct is added to the HW filter list. HW may already run
++	 * the new action (in-place update), so don't bail out on a pending
++	 * reset here: keep SW in sync with HW, the reset replays the list.
++	 */
++	err = __ice_ntuple_update_list_entry(pf, input, fsp->location);
++	if (err)
++		goto del_entry;
++
++	/* Sweep every stale entry at this location (same ID), keeping only
++	 * the one this call just added/updated. A previous replacement may
++	 * have left a stale duplicate behind if its removal failed; this
++	 * retries it alongside the one from this call. The SW filter list
++	 * already points at the new entry, so do not unwind on failure.
++	 * An AdminQ failure here leaves the stale entry tracked in the
++	 * profile (same ID, TCAM slot still allocated) and possibly still
++	 * matching with its old action; it is retried on the next update or
++	 * delete of this location, and freed when the flow type's profile
++	 * is removed or on reset. Warn so the user knows.
++	 */
++	err = ice_flow_rem_entries_by_id(hw, ICE_BLK_ACL, fsp->location,
++					 entry_h);
++	if (err && err != -ENOENT)
++		dev_warn(dev, "Failed to remove stale ACL entry for location %u\n",
++			 fsp->location);
++	err = 0;
++
++	/* The old rule was the last one of its flow type; release that
++	 * flow type's profile now that its stale entry has been removed.
++	 */
++	if (old_flow != ICE_FLTR_PTYPE_NONF_NONE && !hw->acl_fltr_cnt[old_flow])
++		ice_acl_rem_flow(hw, old_flow);
++
++	mutex_unlock(&hw->fdir_fltr_lock);
++
+ 	return 0;
+ 
++del_entry:
++	/* On an in-place update entry_h is the pre-existing entry, still
++	 * owned by the filter already in the list; only remove it here if
++	 * it was freshly allocated for this request.
++	 */
++	if (entry_h != old_entry_h)
++		ice_flow_rem_entry(hw, ICE_BLK_ACL, entry_h);
++
++unlock:
++	mutex_unlock(&hw->fdir_fltr_lock);
++
+ free_input:
+ 	kfree(input);
+ 
+diff --git a/drivers/net/ethernet/intel/ice/ice_acl_main.h b/drivers/net/ethernet/intel/ice/ice_acl_main.h
+index 6665af2e7053..b3edbd25c9f1 100644
+--- a/drivers/net/ethernet/intel/ice/ice_acl_main.h
++++ b/drivers/net/ethernet/intel/ice/ice_acl_main.h
+@@ -6,4 +6,6 @@
+ #include "ice.h"
+ #include <linux/ethtool.h>
+ int ice_acl_add_rule_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd);
++bool ice_acl_fltr_overlaps_acl(struct ice_hw *hw,
++			       struct ice_ntuple_fltr *input);
+ #endif /* _ICE_ACL_MAIN_H_ */
+diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+index db3a969ac172..9dfff754588f 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
++++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+@@ -419,33 +419,45 @@ ice_fdir_rem_flow(struct ice_hw *hw, enum ice_block blk,
+ }
+ 
+ /**
+- * ice_acl_rem_flows - remove ACL flow profiles and all their entries
++ * ice_acl_rem_flow - remove the ACL flow profile of one flow type
+  * @hw: hardware structure containing the filter list
++ * @flow: flow type whose ACL profile should be removed
+  */
+-void ice_acl_rem_flows(struct ice_hw *hw)
++void ice_acl_rem_flow(struct ice_hw *hw, enum ice_fltr_ptype flow)
+ {
++	struct ice_acl_hw_prof *prof;
++	int err;
++
+ 	if (!hw->acl_prof)
+ 		return;
+ 
+-	for (enum ice_fltr_ptype flow = ICE_FLTR_PTYPE_NONF_NONE;
+-	     flow < ICE_FLTR_PTYPE_MAX; flow++) {
+-		struct ice_acl_hw_prof *prof;
+-		int err;
++	prof = hw->acl_prof[flow];
++	if (!prof || !prof->seg)
++		return;
+ 
+-		prof = hw->acl_prof[flow];
+-		if (!prof || !prof->seg)
+-			continue;
++	err = ice_flow_rem_prof(hw, ICE_BLK_ACL, prof->prof_id);
++	if (err) {
++		dev_err(ice_hw_to_dev(hw), "Could not remove ACL profile, flow type %d\n",
++			flow);
++		return;
++	}
+ 
+-		err = ice_flow_rem_prof(hw, ICE_BLK_ACL, prof->prof_id);
+-		if (err) {
+-			dev_err(ice_hw_to_dev(hw), "Could not remove ACL profile, flow type %d\n",
+-				flow);
+-			continue;
+-		}
++	kfree(prof->seg);
++	prof->seg = NULL;
++}
+ 
+-		kfree(prof->seg);
+-		prof->seg = NULL;
+-	}
 +/**
 + * ice_acl_rem_flows - remove ACL flow profiles and all their entries
 + * @hw: hardware structure containing the filter list
@@ -1074,307 +896,794 @@ index 1f742ad96c36..d0e3f7fd58a2 100644
 +		return;
 +
 +	for (enum ice_fltr_ptype flow = ICE_FLTR_PTYPE_NONF_NONE;
-+	     flow < ICE_FLTR_PTYPE_MAX; flow++) {
-+		struct ice_acl_hw_prof *prof;
-+		int err;
-+
-+		prof = hw->acl_prof[flow];
-+		if (!prof || !prof->seg)
-+			continue;
-+
-+		err = ice_flow_rem_prof(hw, ICE_BLK_ACL, prof->prof_id);
-+		if (err) {
-+			dev_err(ice_hw_to_dev(hw), "Could not remove ACL profile, flow type %d\n",
-+				flow);
-+			continue;
-+		}
-+
-+		kfree(prof->seg);
-+		prof->seg = NULL;
-+	}
++	     flow < ICE_FLTR_PTYPE_MAX; flow++)
++		ice_acl_rem_flow(hw, flow);
+ }
+ 
+ /**
+@@ -1801,6 +1813,19 @@ void ice_fdir_free_sw_fltrs(struct ice_pf *pf)
+ 	mutex_unlock(&hw->fdir_fltr_lock);
+ }
+ 
++/**
++ * ice_del_acl_ethtool - delete an ACL rule entry
++ * @hw: pointer to HW instance
++ * @fltr: filter structure
++ *
++ * Return: 0 on success, negative on error
++ */
++static int ice_del_acl_ethtool(struct ice_hw *hw, struct ice_ntuple_fltr *fltr)
++{
++	return ice_flow_rem_entries_by_id(hw, ICE_BLK_ACL, fltr->fltr_id,
++					  ICE_FLOW_ENTRY_HANDLE_INVAL);
 +}
 +
  /**
-  * ice_fdir_release_flows - release all flows in use for later replay
-  * @hw: pointer to HW instance
-@@ -1562,8 +1604,12 @@ void ice_fdir_replay_fltrs(struct ice_pf *pf)
- 	struct ice_hw *hw = &pf->hw;
- 
- 	list_for_each_entry(f_rule, &hw->fdir_list_head, fltr_node) {
--		int err = ice_fdir_write_all_fltr(pf, f_rule, true);
-+		int err;
-+
-+		if (f_rule->acl_fltr)
-+			continue;
- 
-+		err = ice_fdir_write_all_fltr(pf, f_rule, true);
- 		if (err)
- 			dev_dbg(ice_pf_to_dev(pf), "Flow Director error %d, could not reprogram filter %d\n",
- 				err, f_rule->fltr_id);
-@@ -1596,20 +1642,26 @@ int ice_fdir_create_dflt_rules(struct ice_pf *pf)
+  * ice_vsi_manage_fdir - turn on/off flow director
+  * @vsi: the VSI being changed
+@@ -1860,48 +1885,76 @@ ice_fdir_do_rem_flow(struct ice_pf *pf, enum ice_fltr_ptype flow_type)
  }
  
  /**
-- * ice_ntuple_update_cntrs - increment or decrement filter counter
-+ * ice_ntuple_update_cntrs - increment or decrement FDir/ACL filter counters
-  * @hw: pointer to hardware structure
-- * @flow: filter flow type
-+ * @fltr: filter node
-  * @add: true to increment, false to decrement
+- * ice_ntuple_update_list_entry - add or delete a filter from the filter list
++ * __ice_ntuple_update_list_entry - add or delete a filter from the filter
++ *				    list
+  * @pf: PF structure
+  * @input: filter structure
+  * @fltr_idx: ethtool index of filter to modify
+  *
++ * Unlike ice_ntuple_update_list_entry() this does not refuse to run while a
++ * reset is pending. Used by callers that already changed HW and must keep
++ * the SW list in sync with it; a pending reset replays the list afterwards.
++ *
+  * Return: 0 on success and negative on errors
   */
- static void ice_ntuple_update_cntrs(struct ice_hw *hw,
--				    enum ice_fltr_ptype flow, bool add)
-+				    struct ice_ntuple_fltr *fltr, bool add)
+-static int
+-ice_ntuple_update_list_entry(struct ice_pf *pf, struct ice_ntuple_fltr *input,
+-			     int fltr_idx)
++int
++__ice_ntuple_update_list_entry(struct ice_pf *pf, struct ice_ntuple_fltr *input,
++			       int fltr_idx)
  {
-+	enum ice_fltr_ptype flow = fltr->flow_type;
- 	int incr = add ? 1 : -1;
- 
- 	hw->ntuple_active_fltr_cnt += incr;
- 
--	if (flow == ICE_FLTR_PTYPE_NONF_NONE || flow >= ICE_FLTR_PTYPE_MAX)
-+	if (flow == ICE_FLTR_PTYPE_NONF_NONE || flow >= ICE_FLTR_PTYPE_MAX) {
- 		ice_debug(hw, ICE_DBG_SW, "Unknown filter type %d\n", flow);
-+		return;
-+	}
-+
-+	if (fltr->acl_fltr)
-+		hw->acl_fltr_cnt[flow] += incr;
- 	else
- 		hw->fdir_fltr_cnt[flow] += incr;
- }
-@@ -1627,8 +1679,11 @@ void ice_fdir_del_all_fltrs(struct ice_vsi *vsi)
+ 	struct ice_ntuple_fltr *old_fltr;
  	struct ice_hw *hw = &pf->hw;
+ 	struct ice_vsi *vsi;
+ 	int err = -ENOENT;
  
- 	list_for_each_entry_safe(f_rule, tmp, &hw->fdir_list_head, fltr_node) {
-+		if (f_rule->acl_fltr)
-+			continue;
+-	/* Do not update filters during reset */
+-	if (ice_is_reset_in_progress(pf->state))
+-		return -EBUSY;
+-
+ 	vsi = ice_get_main_vsi(pf);
+ 	if (!vsi)
+ 		return -EINVAL;
+ 
+ 	old_fltr = ice_fdir_find_fltr_by_idx(hw, fltr_idx);
+ 	if (old_fltr) {
+-		err = ice_fdir_write_all_fltr(pf, old_fltr, false);
+-		if (err)
+-			return err;
++		if (old_fltr->acl_fltr) {
++			/* ACL filter - if the new filter is also an ACL
++			 * filter then this is an update: the caller has
++			 * already programmed the new entry and, after this
++			 * returns, removes the replaced TCAM entry (when match
++			 * data changed) and the old flow type's profile (when
++			 * no filter of it is left) itself, so just update the
++			 * SW structures. Otherwise (delete, or replacement by
++			 * a Flow Director filter) remove the entry from HW and
++			 * clean up our SW structures.
++			 */
++			if (!input || !input->acl_fltr) {
++				err = ice_del_acl_ethtool(hw, old_fltr);
++				if (err)
++					return err;
++			}
++		} else {
++			/* FD filter */
++			err = ice_fdir_write_all_fltr(pf, old_fltr, false);
++			if (err)
++				return err;
++		}
 +
- 		ice_fdir_write_all_fltr(pf, f_rule, false);
--		ice_ntuple_update_cntrs(hw, f_rule->flow_type, false);
-+		ice_ntuple_update_cntrs(hw, f_rule, false);
- 		list_del(&f_rule->fltr_node);
- 		devm_kfree(ice_pf_to_dev(pf), f_rule);
- 	}
-@@ -1722,7 +1777,7 @@ ice_ntuple_update_list_entry(struct ice_pf *pf, struct ice_ntuple_fltr *input,
- 		err = ice_fdir_write_all_fltr(pf, old_fltr, false);
- 		if (err)
- 			return err;
--		ice_ntuple_update_cntrs(hw, old_fltr->flow_type, false);
-+		ice_ntuple_update_cntrs(hw, old_fltr, false);
+ 		ice_ntuple_update_cntrs(hw, old_fltr, false);
  		/* update sb-filters count, specific to ring->channel */
  		ice_update_per_q_fltr(vsi, old_fltr->orig_q_index, false);
- 		/* When a filter is replaced by another filter of the same flow
-@@ -1743,7 +1798,7 @@ ice_ntuple_update_list_entry(struct ice_pf *pf, struct ice_ntuple_fltr *input,
- 	ice_fdir_list_add_fltr(hw, input);
- 	/* update sb-filters count, specific to ring->channel */
- 	ice_update_per_q_fltr(vsi, input->orig_q_index, true);
--	ice_ntuple_update_cntrs(hw, input->flow_type, true);
-+	ice_ntuple_update_cntrs(hw, input, true);
+-		/* When a filter is replaced by another filter of the same flow
+-		 * type, the new filter's profile is already programmed and
+-		 * must be kept.
++		/* Also delete the HW filter info if we have just deleted the
++		 * last filter of flow_type. When an FDir filter is replaced
++		 * by another FDir filter of the same flow type, the new
++		 * filter's profile is already programmed and must be kept.
+ 		 */
+-		if ((!input || input->flow_type != old_fltr->flow_type) &&
++		if (!old_fltr->acl_fltr &&
++		    (!input || input->flow_type != old_fltr->flow_type) &&
+ 		    !hw->fdir_fltr_cnt[old_fltr->flow_type])
+ 			/* we just deleted the last filter of flow_type so we
+ 			 * should also delete the HW filter info.
+ 			 */
+ 			ice_fdir_do_rem_flow(pf, old_fltr->flow_type);
++		else if (old_fltr->acl_fltr &&
++			 (!input || !input->acl_fltr) &&
++			 !hw->acl_fltr_cnt[old_fltr->flow_type])
++			ice_acl_rem_flow(hw, old_fltr->flow_type);
++
+ 		list_del(&old_fltr->fltr_node);
+ 		kfree(old_fltr);
+ 	}
+@@ -1914,6 +1967,25 @@ ice_ntuple_update_list_entry(struct ice_pf *pf, struct ice_ntuple_fltr *input,
  	return 0;
  }
  
-@@ -2007,7 +2062,7 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
- 	if (fsp->flow_type & FLOW_MAC_EXT)
- 		return -EINVAL;
- 
--	max_location = ice_get_fdir_cnt_all(hw);
-+	max_location = ice_ntuple_get_max_fltr_cnt(hw);
- 	if (fsp->location >= max_location) {
- 		dev_err(dev, "Failed to add filter. The number of ntuple filters or provided location exceed max %d.\n",
- 			max_location);
-@@ -2062,7 +2117,7 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
- 	goto release_lock;
- 
- remove_sw_rule:
--	ice_ntuple_update_cntrs(hw, input->flow_type, false);
-+	ice_ntuple_update_cntrs(hw, input, false);
- 	/* update sb-filters count, specific to ring->channel */
- 	ice_update_per_q_fltr(vsi, input->orig_q_index, false);
- 	list_del(&input->fltr_node);
-diff --git a/drivers/net/ethernet/intel/ice/ice_fdir.h b/drivers/net/ethernet/intel/ice/ice_fdir.h
-index 54f51ae31b40..ad3f841070f7 100644
---- a/drivers/net/ethernet/intel/ice/ice_fdir.h
-+++ b/drivers/net/ethernet/intel/ice/ice_fdir.h
-@@ -198,6 +198,8 @@ struct ice_ntuple_fltr {
- 	u32 fltr_id;
- 	u8 fdid_prio;
- 	u8 comp_report;
++/**
++ * ice_ntuple_update_list_entry - add or delete a filter from the filter list
++ * @pf: PF structure
++ * @input: filter structure
++ * @fltr_idx: ethtool index of filter to modify
++ *
++ * Return: 0 on success, -EBUSY during reset, other negative on errors
++ */
++int
++ice_ntuple_update_list_entry(struct ice_pf *pf, struct ice_ntuple_fltr *input,
++			     int fltr_idx)
++{
++	/* Do not update filters during reset */
++	if (ice_is_reset_in_progress(pf->state))
++		return -EBUSY;
 +
-+	bool acl_fltr;
- };
++	return __ice_ntuple_update_list_entry(pf, input, fltr_idx);
++}
++
+ /**
+  * ice_del_ntuple_ethtool - delete Flow Director or ACL filter
+  * @vsi: pointer to target VSI
+@@ -2146,6 +2218,7 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
+ {
+ 	struct ice_rx_flow_userdef userdata;
+ 	struct ethtool_rx_flow_spec *fsp;
++	struct ice_ntuple_fltr *old_fltr;
+ 	struct ice_ntuple_fltr *input;
+ 	struct device *dev;
+ 	struct ice_pf *pf;
+@@ -2205,10 +2278,14 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
+ 		goto release_lock;
+ 	}
  
- /* Dummy packet filter definition structure */
+-	/* return error if not an update and no available filters */
++	/* return error if no FDir filters are available, unless this
++	 * replaces an existing FDir filter (whose slot gets freed);
++	 * replacing an ACL filter frees no FDir capacity
++	 */
+ 	fltrs_needed = ice_get_open_tunnel_port(hw, &tunnel_port, TNL_ALL) ?
+ 		       2 : 1;
+-	if (!ice_fdir_find_fltr_by_idx(hw, fsp->location) &&
++	old_fltr = ice_fdir_find_fltr_by_idx(hw, fsp->location);
++	if ((!old_fltr || old_fltr->acl_fltr) &&
+ 	    ice_fdir_num_avail_fltr(hw, pf->vsi[vsi->idx]) < fltrs_needed) {
+ 		dev_err(dev, "Failed to add filter. The maximum number of flow director filters has been reached.\n");
+ 		ret = -ENOSPC;
+@@ -2220,6 +2297,12 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
+ 		goto release_lock;
+ 	}
+ 
++	if (ice_acl_fltr_overlaps_acl(hw, input)) {
++		dev_info(dev, "Failed to add filter. Rule overlaps an existing ACL rule of the same flow type.\n");
++		ret = -EINVAL;
++		goto release_lock;
++	}
++
+ 	ret = ice_cfg_fdir_xtrct_seq(pf, fsp, &userdata);
+ 	if (ret)
+ 		goto release_lock;
+diff --git a/drivers/net/ethernet/intel/ice/ice_flex_pipe.c b/drivers/net/ethernet/intel/ice/ice_flex_pipe.c
+index d7b9dedb6af5..65018b76c7bf 100644
+--- a/drivers/net/ethernet/intel/ice/ice_flex_pipe.c
++++ b/drivers/net/ethernet/intel/ice/ice_flex_pipe.c
+@@ -2052,17 +2052,13 @@ static void ice_free_prof_map(struct ice_hw *hw, u8 blk_idx)
+  * @hw: pointer to the hardware structure
+  * @blk_idx: HW block index
+  */
+-static void ice_free_flow_profs(struct ice_hw *hw, u8 blk_idx)
++void ice_free_flow_profs(struct ice_hw *hw, u8 blk_idx)
+ {
+ 	struct ice_flow_prof *p, *tmp;
+ 
+ 	mutex_lock(&hw->fl_profs_locks[blk_idx]);
+ 	list_for_each_entry_safe(p, tmp, &hw->fl_profs[blk_idx], l_entry) {
+-		struct ice_flow_entry *e, *t;
+-
+-		list_for_each_entry_safe(e, t, &p->entries, l_entry)
+-			ice_flow_rem_entry(hw, (enum ice_block)blk_idx,
+-					   ICE_FLOW_ENTRY_HNDL(e));
++		ice_flow_free_prof_entries(hw, (enum ice_block)blk_idx, p);
+ 
+ 		list_del(&p->l_entry);
+ 
+diff --git a/drivers/net/ethernet/intel/ice/ice_flex_pipe.h b/drivers/net/ethernet/intel/ice/ice_flex_pipe.h
+index edb98afe200b..d9e8358cb705 100644
+--- a/drivers/net/ethernet/intel/ice/ice_flex_pipe.h
++++ b/drivers/net/ethernet/intel/ice/ice_flex_pipe.h
+@@ -63,6 +63,7 @@ void ice_free_seg(struct ice_hw *hw);
+ void ice_fill_blk_tbls(struct ice_hw *hw);
+ void ice_clear_hw_tbls(struct ice_hw *hw);
+ void ice_free_hw_tbls(struct ice_hw *hw);
++void ice_free_flow_profs(struct ice_hw *hw, u8 blk_idx);
+ int ice_rem_prof(struct ice_hw *hw, enum ice_block blk, u64 id);
+ struct ice_buf_build *
+ ice_pkg_buf_alloc_single_section(struct ice_hw *hw, u32 type, u16 size,
 diff --git a/drivers/net/ethernet/intel/ice/ice_flow.c b/drivers/net/ethernet/intel/ice/ice_flow.c
-index 646bcdca1326..1887a4ebb200 100644
+index 85cc3f6b2646..dedfbbabbbe7 100644
 --- a/drivers/net/ethernet/intel/ice/ice_flow.c
 +++ b/drivers/net/ethernet/intel/ice/ice_flow.c
-@@ -3,6 +3,7 @@
+@@ -1633,7 +1633,9 @@ ice_flow_acl_is_prof_in_use(const struct ice_aqc_acl_prof_generic_frmt *buf)
+  * @hw: pointer to the hardware structure
+  * @prof: pointer to flow profile
+  *
+- * Disassociate the scenario from the profile for the PF of the VSI.
++ * Disassociate the scenario from the profile for the PF of the VSI. If no
++ * PF uses the profile afterwards, also reset its shared range checker and
++ * extraction sequence state.
+  *
+  * Return: 0 on success, negative on failure
+  */
+@@ -1672,6 +1674,14 @@ static int ice_flow_acl_disassoc_scen(struct ice_hw *hw,
  
- #include "ice_common.h"
- #include "ice_flow.h"
-+#include "ice_acl.h"
- #include <net/gre.h>
+ 	/* Clear scenario for this PF */
+ 	buf.pf_scenario_num[hw->pf_id] = ICE_ACL_INVALID_SCEN;
++
++	/* Reset shared state if the profile is no longer used by any PF */
++	if (!ice_flow_acl_is_prof_in_use(&buf)) {
++		memset(buf.byte_selection, 0, sizeof(buf.byte_selection));
++		memset(buf.word_selection, 0, sizeof(buf.word_selection));
++		memset(buf.dword_selection, 0, sizeof(buf.dword_selection));
++	}
++
+ 	err = ice_aq_program_acl_prof_xtrct(hw, prof_id, &buf, NULL);
  
- /* Size of known protocol header fields */
-@@ -1782,6 +1783,44 @@ int ice_flow_rem_prof(struct ice_hw *hw, enum ice_block blk, u64 prof_id)
+ out:
+@@ -1693,6 +1703,20 @@ static int ice_flow_rem_entry_sync(struct ice_hw *hw, enum ice_block blk,
+ 	if (!entry)
+ 		return -EINVAL;
+ 
++	if (blk == ICE_BLK_ACL) {
++		int err;
++
++		if (!entry->prof)
++			return -EINVAL;
++
++		err = ice_acl_rem_entry(hw, entry->prof->cfg.scen,
++					entry->scen_entry_idx);
++		if (err) {
++			entry->acl_hw_stale = true;
++			return err;
++		}
++	}
++
+ 	list_del(&entry->l_entry);
+ 
+ 	kfree(entry->entry);
+@@ -1803,7 +1827,7 @@ static int
+ ice_flow_rem_prof_sync(struct ice_hw *hw, enum ice_block blk,
+ 		       struct ice_flow_prof *prof)
+ {
+-	int status;
++	int status = 0;
+ 
+ 	/* Remove all remaining flow entries before removing the flow profile */
+ 	if (!list_empty(&prof->entries)) {
+@@ -1818,10 +1842,15 @@ ice_flow_rem_prof_sync(struct ice_hw *hw, enum ice_block blk,
+ 		}
+ 
+ 		mutex_unlock(&prof->entries_lock);
++
++		if (status)
++			return status;
+ 	}
+ 
+ 	if (blk == ICE_BLK_ACL) {
+-		/* Disassociate the scenario from the profile for the PF */
++		/* Disassociate the scenario from the profile for the PF and
++		 * reset the profile if it is no longer used by any PF
++		 */
+ 		status = ice_flow_acl_disassoc_scen(hw, prof);
+ 		if (status)
+ 			return status;
+@@ -2204,6 +2233,44 @@ int ice_flow_rem_acl_scen_profs(struct ice_hw *hw, u16 scen_id)
  	return status;
  }
  
 +/**
-+ * ice_flow_rem_acl_scen_profs - remove ACL flow profiles tied to a scenario
++ * ice_flow_find_entry - look for a flow entry using its unique ID
 + * @hw: pointer to the HW struct
-+ * @scen_id: ID of the scenario whose flow profiles are to be removed
++ * @blk: classification stage
++ * @entry_id: unique ID to identify this flow entry
 + *
-+ * Walks hw->fl_profs[ICE_BLK_ACL] under hw->fl_profs_locks[ICE_BLK_ACL] and
-+ * removes every profile associated with @scen_id, so the list walk and the
-+ * per-entry removal are covered by a single critical section instead of
-+ * ice_flow_rem_prof()'s own per-call lock/unlock.
++ * Look for the flow entry with the specified unique ID in all flow profiles of
++ * the specified classification stage.
 + *
-+ * Return: 0 on success, or the last error encountered while removing a
-+ * profile.
++ * Return: flow entry handle if found, ICE_FLOW_ENTRY_HANDLE_INVAL otherwise
 + */
-+int ice_flow_rem_acl_scen_profs(struct ice_hw *hw, u16 scen_id)
++u64 ice_flow_find_entry(struct ice_hw *hw, enum ice_block blk, u64 entry_id)
 +{
-+	struct ice_flow_prof *p, *tmp;
-+	int status = 0;
++	struct ice_flow_entry *found = NULL;
++	struct ice_flow_prof *p;
 +
-+	mutex_lock(&hw->fl_profs_locks[ICE_BLK_ACL]);
++	mutex_lock(&hw->fl_profs_locks[blk]);
 +
-+	list_for_each_entry_safe(p, tmp, &hw->fl_profs[ICE_BLK_ACL], l_entry) {
-+		if (!p->cfg.scen || p->cfg.scen->id != scen_id)
-+			continue;
++	list_for_each_entry(p, &hw->fl_profs[blk], l_entry) {
++		struct ice_flow_entry *e;
 +
-+		/* p becomes invalid after the call if it succeeds */
-+		status = ice_flow_rem_prof_sync(hw, ICE_BLK_ACL, p);
-+		if (status) {
-+			ice_debug(hw, ICE_DBG_ACL, "ice_flow_rem_prof_sync failed. status: %d\n",
-+				  status);
++		mutex_lock(&p->entries_lock);
++		list_for_each_entry(e, &p->entries, l_entry)
++			if (e->id == entry_id) {
++				found = e;
++				break;
++			}
++		mutex_unlock(&p->entries_lock);
++
++		if (found)
 +			break;
-+		}
 +	}
 +
-+	mutex_unlock(&hw->fl_profs_locks[ICE_BLK_ACL]);
++	mutex_unlock(&hw->fl_profs_locks[blk]);
 +
-+	return status;
++	return found ? ICE_FLOW_ENTRY_HNDL(found) : ICE_FLOW_ENTRY_HANDLE_INVAL;
++}
++
+ /**
+  * ice_flow_acl_check_actions - Checks the ACL rule's actions
+  * @acts: array of actions to be performed on a match
+@@ -2424,6 +2491,239 @@ static int ice_flow_acl_frmt_entry(struct ice_hw *hw,
+ 
+ 	return err;
+ }
++
++/**
++ * ice_flow_acl_find_scen_entry_cond - Find an ACL scenario entry that matches
++ *				       the compared data
++ * @prof: pointer to flow profile
++ * @e: pointer to the comparing flow entry
++ * @do_chg_action: decide if we want to change the ACL action
++ * @do_add_entry: decide if we want to add the new ACL entry
++ * @do_rem_entry: decide if we want to remove the current ACL entry
++ *
++ * Find an ACL scenario entry that matches the compared data. Also figure out:
++ * a) If we want to change the ACL action
++ * b) If we want to add the new ACL entry
++ * c) If we want to remove the current ACL entry
++ *
++ * Return: ACL scenario entry, or NULL if not found
++ */
++static struct ice_flow_entry *
++ice_flow_acl_find_scen_entry_cond(struct ice_flow_prof *prof,
++				  struct ice_flow_entry *e, bool *do_chg_action,
++				  bool *do_add_entry, bool *do_rem_entry)
++{
++	struct ice_flow_entry *p, *return_entry = NULL;
++
++	/* If:
++	 * a) There exists an entry with same matching data but different
++	 *    priority, then remove this existing ACL entry and add the new
++	 *    entry to the ACL scenario
++	 * b) There exists an entry with same matching data, priority, and
++	 *    result action, then do nothing
++	 * c) There exists an entry with same matching data, priority, but
++	 *    different action, then only change the action's entry
++	 * d) Else, add this new entry to the ACL scenario
++	 */
++	*do_chg_action = false;
++	*do_add_entry = true;
++	*do_rem_entry = false;
++	list_for_each_entry(p, &prof->entries, l_entry) {
++		if (p->acl_hw_stale)
++			continue;
++		if (memcmp(p->entry, e->entry, p->entry_sz))
++			continue;
++
++		/* Now we have the same matching_data */
++
++		*do_add_entry = false;
++		return_entry = p;
++
++		if (p->priority != e->priority) {
++			/* matching data && !priority */
++			*do_add_entry = true;
++			*do_rem_entry = true;
++			break;
++		}
++
++		/* Now we have matching_data && priority */
++
++		if (p->acts_cnt != e->acts_cnt)
++			*do_chg_action = true;
++		if (p->acts_cnt == e->acts_cnt) {
++			for (int i = 0; i < p->acts_cnt; i++) {
++				if (memcmp(&p->acts[i], &e->acts[i],
++					   sizeof(struct ice_flow_action))) {
++					*do_chg_action = true;
++					break;
++				}
++			}
++		}
++
++		/* (do_chg_action = true) means :
++		 *    matching_data && priority && !result_action
++		 * (do_chg_action = false) means :
++		 *    matching_data && priority && result_action
++		 */
++		break;
++	}
++
++	return return_entry;
++}
++
++/**
++ * ice_flow_acl_convert_to_acl_prio - convert flow priority to ACL priority
++ * @p: flow priority
++ *
++ * Return: ACL priority
++ */
++static enum ice_acl_entry_prio
++ice_flow_acl_convert_to_acl_prio(enum ice_flow_priority p)
++{
++	switch (p) {
++	case ICE_FLOW_PRIO_LOW:
++		return ICE_ACL_PRIO_LOW;
++	case ICE_FLOW_PRIO_NORMAL:
++		return ICE_ACL_PRIO_NORMAL;
++	case ICE_FLOW_PRIO_HIGH:
++		return ICE_ACL_PRIO_HIGH;
++	default:
++		return ICE_ACL_PRIO_NORMAL;
++	}
++}
++
++/**
++ * ice_flow_acl_add_scen_entry_sync - add entry to ACL scenario sync
++ * @hw: pointer to the hardware structure
++ * @prof: pointer to flow profile
++ * @entry: double pointer to the flow entry
++ *
++ * Look at the current added entries in the corresponding ACL scenario and
++ * perform matching logic to see if we want to add/modify/do nothing with this
++ * new entry.
++ *
++ * Return: 0 on success, negative on error
++ */
++static int ice_flow_acl_add_scen_entry_sync(struct ice_hw *hw,
++					    struct ice_flow_prof *prof,
++					    struct ice_flow_entry **entry)
++{
++	bool do_add_entry, do_rem_entry, do_chg_action;
++	struct ice_acl_act_entry *acts = NULL;
++	struct ice_flow_entry *exist;
++	struct ice_flow_entry *e;
++	int err = 0;
++
++	e = *entry;
++
++	/* Figure out if we want to (change the ACL action) and/or
++	 * (Add the new ACL entry) and/or (Remove the current ACL entry)
++	 */
++	exist = ice_flow_acl_find_scen_entry_cond(prof, e, &do_chg_action,
++						  &do_add_entry, &do_rem_entry);
++
++	if (do_rem_entry) {
++		err = ice_flow_rem_entry_sync(hw, ICE_BLK_ACL, exist);
++		if (err)
++			return err;
++	}
++
++	/* Prepare the result action buffer */
++	acts = kzalloc_objs(*acts, e->acts_cnt);
++	if (!acts)
++		return -ENOMEM;
++
++	for (int i = 0; i < e->acts_cnt; i++)
++		memcpy(&acts[i], &e->acts[i].data.acl_act,
++		       sizeof(struct ice_acl_act_entry));
++
++	if (do_add_entry) {
++		enum ice_acl_entry_prio prio;
++		u8 *keys, *inverts;
++		u16 entry_idx;
++
++		keys = (u8 *)e->entry;
++		inverts = keys + (e->entry_sz / 2);
++		prio = ice_flow_acl_convert_to_acl_prio(e->priority);
++
++		err = ice_acl_add_entry(hw, prof->cfg.scen, prio, keys,
++					inverts, acts, e->acts_cnt,
++					&entry_idx);
++		if (err)
++			goto out;
++
++		e->scen_entry_idx = entry_idx;
++		list_add(&e->l_entry, &prof->entries);
++	} else {
++		if (do_chg_action) {
++			struct ice_flow_action *new_acts;
++
++			/* Only touch exist's SW state once HW has accepted
++			 * the new actions, so exist keeps describing what HW
++			 * executes if programming fails.
++			 */
++			new_acts = kmemdup_array(e->acts, e->acts_cnt,
++						 sizeof(*e->acts), GFP_KERNEL);
++			if (!new_acts) {
++				err = -ENOMEM;
++				goto out;
++			}
++
++			err = ice_acl_prog_act(hw, prof->cfg.scen, acts,
++					       e->acts_cnt,
++					       exist->scen_entry_idx);
++			if (err) {
++				kfree(new_acts);
++				goto out;
++			}
++
++			/* HW now uses e's actions; take over e's action
++			 * record.
++			 */
++			kfree(exist->acts);
++			exist->acts = new_acts;
++			exist->acts_cnt = e->acts_cnt;
++		}
++
++		/* As we don't add the new entry to our SW DB, deallocate its
++		 * memory and return the exist entry to the caller. Transfer
++		 * the new caller's entry_id to exist so that
++		 * ice_flow_find_entry() can locate it and the caller's
++		 * handle remains valid for deletion.
++		 */
++		exist->id = e->id;
++		kfree(e->entry);
++		kfree(e->acts);
++		devm_kfree(ice_hw_to_dev(hw), e);
++		*entry = exist;
++	}
++out:
++	kfree(acts);
++
++	return err;
++}
++
++/**
++ * ice_flow_acl_add_scen_entry - Add entry to ACL scenario
++ * @hw: pointer to the hardware structure
++ * @prof: pointer to flow profile
++ * @e: double pointer to the flow entry
++ *
++ * Return: 0 on success, negative on error
++ */
++static int ice_flow_acl_add_scen_entry(struct ice_hw *hw,
++				       struct ice_flow_prof *prof,
++				       struct ice_flow_entry **e)
++{
++	int err;
++
++	mutex_lock(&prof->entries_lock);
++	err = ice_flow_acl_add_scen_entry_sync(hw, prof, e);
++	mutex_unlock(&prof->entries_lock);
++
++	return err;
 +}
 +
  /**
   * ice_flow_add_entry - Add a flow entry
   * @hw: pointer to the HW struct
+@@ -2497,6 +2797,10 @@ int ice_flow_add_entry(struct ice_hw *hw, enum ice_block blk, u64 prof_id,
+ 						 acts_cnt);
+ 		if (status)
+ 			goto out_unlock;
++
++		status = ice_flow_acl_add_scen_entry(hw, prof, &e);
++		if (status)
++			goto out_unlock;
+ 		break;
+ 	default:
+ 		status = -EOPNOTSUPP;
+@@ -2553,6 +2857,96 @@ int ice_flow_rem_entry(struct ice_hw *hw, enum ice_block blk, u64 entry_h)
+ 	return status;
+ }
+ 
++/**
++ * ice_flow_rem_entries_by_id - remove all flow entries matching an ID
++ * @hw: pointer to the HW struct
++ * @blk: classification stage
++ * @entry_id: unique ID of the flow entries to be removed
++ * @keep_h: handle of an entry to keep, or ICE_FLOW_ENTRY_HANDLE_INVAL
++ *
++ * Remove every flow entry across all profiles of the given classification
++ * stage whose ID matches @entry_id, except the one identified by @keep_h (if
++ * any). Used to clean up stale duplicate IDs left behind by an ACL replace
++ * whose removal of the old entry failed.
++ *
++ * All matching entries are attempted. If any of them is not flagged
++ * acl_hw_stale, only errors of such entries are returned: a stale duplicate
++ * that fails removal again stays tracked and is retried later, it must not
++ * fail the removal of the entry currently in use.
++ *
++ * Return: 0 on success, -ENOENT if no matching entry was found, or the first
++ *	   relevant removal error
++ */
++int
++ice_flow_rem_entries_by_id(struct ice_hw *hw, enum ice_block blk,
++			   u64 entry_id, u64 keep_h)
++{
++	bool found = false, found_live = false;
++	int status = 0, stale_status = 0;
++	struct ice_flow_prof *p;
++
++	mutex_lock(&hw->fl_profs_locks[blk]);
++
++	list_for_each_entry(p, &hw->fl_profs[blk], l_entry) {
++		struct ice_flow_entry *e, *tmp;
++
++		mutex_lock(&p->entries_lock);
++		list_for_each_entry_safe(e, tmp, &p->entries, l_entry) {
++			bool stale;
++			int err;
++
++			if (e->id != entry_id ||
++			    ICE_FLOW_ENTRY_HNDL(e) == keep_h)
++				continue;
++
++			found = true;
++			stale = e->acl_hw_stale;
++			found_live |= !stale;
++			err = ice_flow_rem_entry_sync(hw, blk, e);
++			if (err && stale && !stale_status)
++				stale_status = err;
++			else if (err && !stale && !status)
++				status = err;
++		}
++		mutex_unlock(&p->entries_lock);
++	}
++
++	mutex_unlock(&hw->fl_profs_locks[blk]);
++
++	if (!found)
++		return -ENOENT;
++
++	return found_live ? status : stale_status;
++}
++
++/**
++ * ice_flow_free_prof_entries - free all flow entries of a flow profile
++ * @hw: pointer to the HW struct
++ * @blk: classification stage
++ * @prof: flow profile whose entries are freed
++ *
++ * Used when the profile itself is being freed regardless of the HW state
++ * (reset or teardown). The SW state of an entry is released even if its HW
++ * removal fails, e.g. because the AdminQ is unavailable during a reset.
++ */
++void ice_flow_free_prof_entries(struct ice_hw *hw, enum ice_block blk,
++				struct ice_flow_prof *prof)
++{
++	struct ice_flow_entry *e, *t;
++
++	mutex_lock(&prof->entries_lock);
++	list_for_each_entry_safe(e, t, &prof->entries, l_entry) {
++		if (!ice_flow_rem_entry_sync(hw, blk, e))
++			continue;
++
++		list_del(&e->l_entry);
++		kfree(e->entry);
++		kfree(e->acts);
++		devm_kfree(ice_hw_to_dev(hw), e);
++	}
++	mutex_unlock(&prof->entries_lock);
++}
++
+ /**
+  * ice_flow_set_fld_ext - specifies locations of field from entry's input buffer
+  * @seg: packet segment the field being set belongs to
 diff --git a/drivers/net/ethernet/intel/ice/ice_flow.h b/drivers/net/ethernet/intel/ice/ice_flow.h
-index 6c6cdc8addb1..e34b1f4f1047 100644
+index e901a717e222..b645832b5fae 100644
 --- a/drivers/net/ethernet/intel/ice/ice_flow.h
 +++ b/drivers/net/ethernet/intel/ice/ice_flow.h
-@@ -482,6 +482,11 @@ struct ice_flow_prof {
- 	DECLARE_BITMAP(vsis, ICE_MAX_VSI);
- 
- 	bool symm; /* Symmetric Hash for RSS */
-+
-+	union {
-+		/* ICE_BLK_ACL profiles only */
-+		struct ice_acl_scen *scen;
-+	} cfg;
+@@ -466,7 +466,14 @@ struct ice_flow_entry {
+ 	enum ice_flow_priority priority;
+ 	u16 vsi_handle;
+ 	u16 entry_sz;
++	/* Entry index in the ACL's scenario */
++	u16 scen_entry_idx;
+ 	u8 acts_cnt;
++	/* ACL only: a HW removal failed part-way, so the action pairs
++	 * and/or TCAM rows at scen_entry_idx may already be invalidated.
++	 * Never reuse such an entry in place.
++	 */
++	bool acl_hw_stale;
  };
  
- struct ice_rss_raw_cfg {
-@@ -502,6 +507,7 @@ ice_flow_add_prof(struct ice_hw *hw, enum ice_block blk, enum ice_flow_dir dir,
- 		  struct ice_flow_seg_info *segs, u8 segs_cnt,
+ #define ICE_FLOW_ENTRY_HNDL(e)	((u64)(uintptr_t)e)
+@@ -529,6 +536,7 @@ ice_flow_add_prof(struct ice_hw *hw, enum ice_block blk, enum ice_flow_dir dir,
  		  bool symm, struct ice_flow_prof **prof);
  int ice_flow_rem_prof(struct ice_hw *hw, enum ice_block blk, u64 prof_id);
-+int ice_flow_rem_acl_scen_profs(struct ice_hw *hw, u16 scen_id);
+ int ice_flow_rem_acl_scen_profs(struct ice_hw *hw, u16 scen_id);
++u64 ice_flow_find_entry(struct ice_hw *hw, enum ice_block blk, u64 entry_id);
  int
  ice_flow_set_parser_prof(struct ice_hw *hw, u16 dest_vsi, u16 fdir_vsi,
  			 struct ice_parser_profile *prof, enum ice_block blk);
+@@ -538,6 +546,11 @@ ice_flow_add_entry(struct ice_hw *hw, enum ice_block blk, u64 prof_id,
+ 		   void *data, struct ice_flow_action *acts, u8 acts_cnt,
+ 		   u64 *entry_h);
+ int ice_flow_rem_entry(struct ice_hw *hw, enum ice_block blk, u64 entry_h);
++int
++ice_flow_rem_entries_by_id(struct ice_hw *hw, enum ice_block blk,
++			   u64 entry_id, u64 keep_h);
++void ice_flow_free_prof_entries(struct ice_hw *hw, enum ice_block blk,
++				struct ice_flow_prof *prof);
+ void
+ ice_flow_set_fld(struct ice_flow_seg_info *seg, enum ice_flow_field fld,
+ 		 u16 val_loc, u16 mask_loc, u16 last_loc, bool range);
 diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 7106228480f1..4310da408979 100644
+index af894c7f7286..01ab68704f2b 100644
 --- a/drivers/net/ethernet/intel/ice/ice_main.c
 +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -4352,7 +4352,10 @@ static int ice_acl_create_hw(struct ice_pf *pf)
- {
- 	struct ice_acl_tbl_params params = {};
- 	struct ice_hw *hw = &pf->hw;
-+	struct ice_acl_scen *scen;
- 	int divider;
-+	u16 scen_id;
-+	int err;
+@@ -603,8 +603,14 @@ ice_prepare_for_reset(struct ice_pf *pf, enum ice_reset_req reset_type)
+ 		netif_device_detach(vsi->netdev);
+ skip:
  
- 	/* Create a single ACL table whose key consists of:
- 	 * - IPv4 source address (4 bytes)
-@@ -4378,7 +4381,33 @@ static int ice_acl_create_hw(struct ice_pf *pf)
- 	params.concurr = false;
- 	params.num_dep_tbls = 0;
- 
--	return ice_acl_create_tbl(hw, &params);
-+	err = ice_acl_create_tbl(hw, &params);
-+	if (err)
-+		return err;
-+
-+	err = ice_acl_create_scen(hw, params.width, params.depth, &scen_id);
-+	if (err) {
-+		dev_err(ice_pf_to_dev(pf),
-+			"Failed to create ACL scenario, err %d\n", err);
-+		goto destroy_table;
-+	}
-+
-+	scen = list_first_entry(&hw->acl_tbl->scens, struct ice_acl_scen,
-+				list_entry);
-+	/* ntuple ACL rules always use ICE_ACL_PRIO_NORMAL (see
-+	 * ice_acl_add_rule_ethtool()/replay), so only that priority's range
-+	 * of the scenario is actually usable capacity.
+-	/* clear SW filtering DB */
++	/* clear SW filtering DB
++	 *
++	 * fdir_fltr_lock serializes against ethtool ntuple paths that hold
++	 * ACL flow entry handles across the find/add/update/remove sequence
 +	 */
-+	WRITE_ONCE(hw->acl_max_fltr,
-+		   scen->first_idx[ICE_ACL_PRIO_NORMAL] -
-+		   scen->last_idx[ICE_ACL_PRIO_NORMAL] + 1);
-+
-+	return 0;
-+
-+destroy_table:
-+	ice_acl_destroy_tbl(hw);
-+
-+	return err;
- }
++	mutex_lock(&hw->fdir_fltr_lock);
+ 	ice_clear_hw_tbls(hw);
++	mutex_unlock(&hw->fdir_fltr_lock);
+ 	/* disable the VSIs and their queues that are not already DOWN */
+ 	set_bit(ICE_VSI_REBUILD_PENDING, ice_get_main_vsi(pf)->state);
+ 	ice_pf_dis_all_vsi(pf, false);
+@@ -4432,15 +4438,23 @@ static int ice_init_acl(struct ice_pf *pf)
+ 	if (!hw->acl_prof)
+ 		return -ENOMEM;
  
- /**
-@@ -4398,6 +4427,9 @@ static int ice_init_acl(struct ice_pf *pf)
-  */
- static void ice_deinit_acl(struct ice_pf *pf)
- {
-+	struct ice_hw *hw = &pf->hw;
-+
-+	ice_acl_rem_flows(hw);
- 	ice_acl_destroy_tbl(&pf->hw);
- }
- 
-diff --git a/drivers/net/ethernet/intel/ice/ice_type.h b/drivers/net/ethernet/intel/ice/ice_type.h
-index dadb75f1be52..4e062eb75666 100644
---- a/drivers/net/ethernet/intel/ice/ice_type.h
-+++ b/drivers/net/ethernet/intel/ice/ice_type.h
-@@ -264,6 +264,11 @@ struct ice_fd_hw_prof {
- 	u64 prof_id[ICE_FD_HW_SEG_MAX];
- };
- 
-+struct ice_acl_hw_prof {
-+	struct ice_flow_seg_info *seg;
-+	u64 prof_id;
-+};
-+
- /* Common HW capabilities for SW use */
- struct ice_hw_common_caps {
- 	u32 valid_functions;
-@@ -1016,6 +1021,13 @@ struct ice_hw {
- 	struct udp_tunnel_nic_info udp_tunnel_nic;
- 
- 	struct ice_acl_tbl *acl_tbl;
-+	struct ice_acl_hw_prof **acl_prof;
-+	u16 acl_fltr_cnt[ICE_FLTR_PTYPE_MAX];
-+	/* ACL NORMAL-priority capacity, or 0 if the ACL table doesn't
-+	 * exist; always accessed with READ_ONCE()/WRITE_ONCE() since
-+	 * lockless readers use it instead of dereferencing acl_tbl
++	/* The netdev is already registered by the time this runs, so a
++	 * concurrent ethtool ACL add may race table/scenario creation; it
++	 * rechecks hw->acl_tbl under fdir_fltr_lock, so hold the same lock
++	 * here across creation and the error unwind.
 +	 */
-+	u16 acl_max_fltr;
++	mutex_lock(&hw->fdir_fltr_lock);
+ 	err = ice_acl_create_hw(pf);
+ 	if (err)
+ 		goto free_acl_prof;
++	mutex_unlock(&hw->fdir_fltr_lock);
  
- 	/* dvm boost update information */
- 	struct ice_dvm_table dvm_upd;
+ 	return 0;
+ 
+ free_acl_prof:
+ 	devm_kfree(dev, hw->acl_prof);
+ 	hw->acl_prof = NULL;
++	mutex_unlock(&hw->fdir_fltr_lock);
+ 
+ 	return err;
+ }
+@@ -5558,12 +5572,16 @@ static void ice_remove(struct pci_dev *pdev)
+ 		ice_service_task_stop(pf);
+ 		/* A PF that loaded normally may have entered recovery mode
+ 		 * since; free its plainly-allocated ACL state and SW ntuple
+-		 * filter list. Only if ice_init_pf() ran and initialized
++		 * filter list. Recovery firmware may reject the ACL AdminQ
++		 * commands, leaving flow entries behind that only
++		 * ice_deinit_hw() would free, so free the ACL flow profiles
++		 * SW-only. Only if ice_init_pf() ran and initialized
+ 		 * hw->fdir_fltr_lock; a PF that probed directly in recovery
+ 		 * mode skipped it and has neither.
+ 		 */
+ 		if (test_bit(ICE_FLAG_FDIR_LOCK_INITED, pf->flags)) {
+ 			ice_deinit_acl(pf);
++			ice_free_flow_profs(&pf->hw, ICE_BLK_ACL);
+ 			ice_fdir_free_sw_fltrs(pf);
+ 		}
+ 		scoped_guard(devl, priv_to_devlink(pf)) {
 -- 
 2.56.1
 
