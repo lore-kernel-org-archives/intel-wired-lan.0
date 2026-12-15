@@ -1,126 +1,116 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D927606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 10:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278D7606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 11:00:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=66FFxz2o;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D6rYUk8q
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=yk/IM2QU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGAvW4ci
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4877E6086A;
-	Tue, 15 Dec 2026 10:41:13 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OSW834-Q5tF0; Tue, 15 Dec 2026 10:41:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3F5446087B
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797331272;
-	b=ad+fixGQ/UOBG3NSTgZ6G4R78cAiKcOl3g4Yr0oA1lMFnvE/GGcibbY1Ul8LzRCQrrol
-	 N86b5LDbcudU6Ktod3nbd9rxxeIGRb6xSmHlPcCpEx908fkm64pNdumKho0epEAMwSsT+
-	 eOdHlGmdk+EcvnEN19LJJt2lP7D1r2olAt+mUxE9nLAV4Xs6kJoHIJ8bg2qQDeN3lVTU1
-	 FgHi+xD8EEnNRLHbgw3TdW5NVZdUZcrHWcfjuJ8zTBRWdjLqvdKkeg+ScBMgRm6ZvmEIG
-	 m69A/MTA2IVsia/dcBRsVv4TMVF8Np+ZIZFjqzzDSbS/FYSYyqC3n6vr38/pzPFr1yg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797331272;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=idfR6d3P1Xp+7DjDt4n/GNUTD71vwu1tkLR/xKC5EBI=;
-	b=aBiVP0YsQ8GEA8KWGMo1i5nhPiPbuKhBqlOH/Um+LbCFf0So0Z/t9vieTAdvhSr9Uaof
-	 7Ln6cijiVpSzpT6QXOhRapeW6kGOsF3TyTj5PLakHyHwkpb0gx2tm1kODYZLso5kryp2x
-	 WY8EFFSipA+LPK8lylC3AwrG36CbeibWhE91gX6WeauqjDHbG7ARX6Th9CQeJSrc9zcOD
-	 MtTUU9CPA4wYSETdoUyVkS0BKN+wZME0mL6xhTnH3Vb/c1msyhbLgzrXgYWVfO+Wk14Uk
-	 trgqS7eBf4PkOsJR78dbWwNYVM0yPNeao/KqtkfQJK3wIAwmyLAjObbM5TDTV+3fY4g==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797331272;
-	bh=idfR6d3P1Xp+7DjDt4n/GNUTD71vwu1tkLR/xKC5EBI=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=66FFxz2oH3VeB0XGS7yKnxzO6o/X9F4Epeunf5V1/NnxR7goHiC8hSQAAMJUBVUYZ
-	 qIfReGlzSFUJjG8pw7g+sKyr1LMSvWw+ihcIOUTn2Prck8rcuXLOlEJ4cO1drdwqAl
-	 DS7JxOAnlk2VMcwtmJZQKAR3QHglOaiwCGi7+K6wcCxBL4yrGxYX36Q5FtD2/MrmAw
-	 FWRD6wj3p9ka2W7AFIMQguoFsnSyeDR6UGMrZ06076Tjr0iHy26e39maoOgI1+vmUX
-	 tPzRqlPVNsD0hDq1a8MGwiteXznHk4dwNNgg3wxTverdHizBmNBONDSGZRr76swaDI
-	 czh9aew8cElsw==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3F5446087B;
-	Tue, 15 Dec 2026 10:41:12 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 5EC2525C
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:41:10 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 437A340A8B
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:41:10 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 02CFC40627;
+	Tue, 15 Dec 2026 11:00:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id B22YB2TQCiCf for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 10:41:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1256240A6E
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=192.198.163.6
-X-Greylist: delayed 62 seconds by postgrey-1.37 at util1.osuosl.org;
- Tue, 15 Dec 2026 10:41:08 UTC
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=D6rYUk8q
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.6;
- helo=mgamail.intel.com; envelope-from=jedrzej.jagielski@intel.com;
- receiver=<UNKNOWN> 
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1256240A6E
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:41:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797331269; x=1828867269;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=BJBQmcXghxaBcBwf4nUPjRpCLtSW+G0oebyth9ky/KU=;
- b=D6rYUk8qZSgJeaAmcB8lhUXcbBRptDMEFVK976PE9hHH6C8pvPZUovQZ
- AgOXsiSxH43ncTY8O56ff5Zc3Wrbn5BNZV5i26hVoqZWgVbhXJCwesDpi
- o3G/oRj32QC9ByQJnVyfrIctFWla6i64S2wRUq+lg0P07t/WBPQ9J7/ep
- 5+H5rRDtkvBpUH72To6HsU2u8FAwpkmrulaR6j55LYhopd4B1PNJiNl/H
- /H/q6C7fJs+0GTpMNt931WwqsMMpuMuFZvyjamM7Q8brzNg1/IGWjO/h0
- d87dyZOo3227+i62Hcf0XsP2Iusno6OTW+hmt4XBT8ithDD6lbaxN9bV5 w==;
-X-CSE-ConnectionGUID: B4ti9BWNT8mNgUCop0MH9g==
-X-CSE-MsgGUID: +9J+CHncT6CEglo198ZaeA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="139795"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="139795"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 02:40:03 -0800
-X-CSE-ConnectionGUID: KHHGTQ41T1qFCjiogFaSFA==
-X-CSE-MsgGUID: gyur13x3TraJcbESkESzpQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17181361"
-Received: from os-delivery.igk.intel.com ([10.102.18.218])
- by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 02:40:02 -0800
-From: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: anthony.l.nguyen@intel.com,
- Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH iwl-next v4] ixgbe: E610: force phy link to get down when
- interface is down
-Date: Tue, 15 Dec 2026 11:17:57 +0100
-Message-Id: <20261215101757.952347-1-jedrzej.jagielski@intel.com>
-X-Mailer: git-send-email 2.31.1
+ id 6gPNagVKMHkc; Tue, 15 Dec 2026 11:00:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AD14840A8B
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797332426;
+	b=cj3Qp0sSyCHWLmzSJUxEBMcP1TrqbT+HmE7CAmQSMEZ5yJpfUjES/ZFPZ4hhGAeMWFa0
+	 26aQVe2zkb9AfGAYh1tOe0PH5H1BDfrWMrrolHxa4HOvsothnRW8eDTsMxuCbvrqHYFr7
+	 9ffHT5KfuktgN/Day06m+02fBfLciBt8I10zaNbg9PAGccR65iOz9svxonRMtOh8l6nIU
+	 QMc8smGm4TsPV8PCYFQCTwd5xv5fFzcKe1plkeMLl23Hf1PcewsLD+EekgOfztK1YTgMX
+	 nj8iYGGAMdE3DNkZIPP4KXu/B/YGas/cfmmPxOHoCDvycfArknRt1ud24y9b+IQ4njA==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797332426;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=BDNEb7RPjJVHrsTkcEKSwUbSyzgUWB35MP+su4/OhEk=;
+	b=BDSEXNL07rFb3IpaD7eKo+CV1Frx2lA+pOUhzhS6Q9aNshJYZJrujWlvqwLtCq/519JT
+	 QFTrZFYAHEV8KWsNJi1uH5ESUrLOcTq232mR+8bk22W20wUATPcRttmxHWoI30p7rgrvO
+	 fiUiInzGIP2A7T9AxoAQs23fQYo03i4zvOvqUc9VqRpeCMvGXMe5in7Y3Gz8wHAZd192w
+	 UJf6mBrvh54pjYAYr3e1LFqI5b9d9ZkhzQ9uLu42zRJJFFnlbBK4Q0wIAxjyR+WrzoiOe
+	 6khGVNF2B9VIBBewcprVcX/RqeKyqrItBS5wTM7jhlUIZXW6ci52FUM2Wfmn9sYbvOw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGAvW4ci;
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1797332426;
+	bh=BDNEb7RPjJVHrsTkcEKSwUbSyzgUWB35MP+su4/OhEk=;
+	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Reply-To:From;
+	b=yk/IM2QUZQ5adnoMJkwZ2Se6qt6mpPYf9UQT73GOs/c73Fot1jRytUJIR3LlpQ8DK
+	 FM501jQUM/y/Cec2RuHLv6bCKI1AGUIqHQTK68PHsbiII8yi8+LOvaExKGDasbOKOS
+	 MGvYR1iYhbInmKGC3RrgOHKcIC9RwZBB2BQxLBN3S7hBuPusDgjsSvdMTYoN+1IG9a
+	 q+tYWWq5e845n04tQT1Uujoz7wvBGj29sU9fH8NjZ05naXTGnK7s2f584vRrXbAvkP
+	 K6VtJTFE4KJFBNSuk/ZlO9C4RJwnJ7oLKDlN6GbEiUnQfwrg9gZJW6yUS5vpy65Lpr
+	 lpFSlPbUuZQMA==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id AD14840A8B;
+	Tue, 15 Dec 2026 11:00:26 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2484D364
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 11:00:25 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id 21E9D40A97
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 11:00:25 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BXPVcuHPeggw for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 11:00:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CFE3940627
+Authentication-Results: smtp4.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=JGAvW4ci
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id CFE3940627
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 11:00:23 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B9900620F6;
+ Tue, 15 Dec 2026 11:00:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DE11F00936;
+ Tue, 15 Dec 2026 11:00:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797332421;
+ bh=BDNEb7RPjJVHrsTkcEKSwUbSyzgUWB35MP+su4/OhEk=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=JGAvW4cigfl/4zeavZTaptiQJjZSE0g3vCa30Fw7sYIwAXYXr0cwmTKoBIEUvvjFV
+ gtFj/oECJZbpbZzKNPNiWl4CKwCdhJ0iBeGaDZcasolobtVkDd1M5oxvr0nQQdGsox
+ hFknN8KrCCp1+sccCpCg+OOYiilO3NfGILhLq/D+OFkUTENXQg2fJ8jGDs7LRC1v47
+ ud6uaSX8TToPVZR1lfXLDnnYQgeZLbIuqtYgZMDfgTEJlbITTvTvC5stY0cU/IYmpM
+ KF+bpYxd4hFK9BrbwjewXrPRQGXr4b2wcRRJjSHt38haQM+hZ/kd/P2T57CYifUAuQ
+ OvhrmmYgJE7wg==
+Message-ID: <sashiko-outbox-270442@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH iwl-next v4] ixgbe: E610: force phy link to get down
+ when interface is down
+To: "Jedrzej Jagielski" <jedrzej.jagielski@intel.com>,
+ intel-wired-lan@lists.osuosl.org
+In-Reply-To: <20261215101757.952347-1-jedrzej.jagielski@intel.com>
+References: <20261215101757.952347-1-jedrzej.jagielski@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 11:00:19 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -131,344 +121,342 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For the E610 family, similarly to the E8xx adapters, the default behavior
-is for the PHY link to remain up even when the corresponding OS interface
-is down.
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [Medium] ixgbe: ixgbe_prepare_phy_link_for_wol() leaves copper PHY in
+  low-power mode
+- [Medium] ixgbe: ixgbe_setup_phy_link_e610() skips disabling link when
+  phy_type matches
+- [Medium] ixgbe: TOCTOU race on IXGBE_ACI_PHY_ENA_LINK in unlocked E610
+  PHY config
+- [Medium] ixgbe: ixgbe_set_phy_power_e610() returns early before
+  updating link bit
+- [Medium] ixgbe: toggling link-down-on-close triggers unnecessary
+  ixgbe_reinit_locked()
+- [Medium] ixgbe: link-down-on-close broken on suspend, resume, AER, and
+  reset paths
+- [Medium] ixgbe: ixgbe_handle_link_down() leaves link_up and link_speed
+  stale on close
+- [Medium] ixgbe: ixgbe_close() disables PHY link on detached device or
+  after error
+- [Low] ixgbe: ixgbe_open() error path calls ixgbe_disable_phy_link()
+  unguarded
+--
 
-Add function setting down the PHY config IXGBE_ACI_PHY_ENA_LINK bit
-what leads to disabling PHY link. Make setting IXGBE_ACI_PHY_ENA_LINK
-by other function dependent on link-down-on-close state which is disabled
-by default and able to be toggled only for E610 devices.
+commit 478c7e5c905d87a519db348b8eceaebcf0484e14
+Author: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 
-Now ixgbe_close() needs to share some of the ixgbe_watchdog_link_is_down
-code so move the common part into the separate function.
+ixgbe: E610: force phy link to get down when interface is down
 
-Align functionality with the implementation of the ice driver.
+This commit adds a "link-down-on-close" ethtool private flag for E610
+adapters to disable the PHY link via ACI when the interface is closed,
+with mutual exclusion against Wake-on-LAN.
 
-Let user to configure link-down-on-close enablement through ethtool.
-As WoL and link-down-on-close are 2 contradictory features ensure
-they both cannot be enabled at same time.
+> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c b/drivers/net/=
+ethernet/intel/ixgbe/ixgbe_e610.c
+> index 4edb22ac24fde..eba8abaca877a 100644
+> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c
+> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c
+> @@ -1818,6 +1818,73 @@ void ixgbe_fc_autoneg_e610(struct ixgbe_hw *hw)
+>  	hw->fc.current_mode =3D hw->fc.requested_mode;
+>  }
+> =20
+> +bool ixgbe_is_phy_link_down(struct ixgbe_hw *hw)
+> +{
+> +	struct ixgbe_adapter *adapter =3D hw->back;
+> +
+> +	return (adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE) &&
+> +	       !netif_running(adapter->netdev);
+> +}
 
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Signed-off-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
----
-v2: apply Paul's notes
-v3: use e_err
-v4: mutual exclusion with wol; do not reconf on link toggling
----
- drivers/net/ethernet/intel/ixgbe/ixgbe.h      |  1 +
- drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c | 93 ++++++++++++++++++-
- drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h |  3 +
- .../net/ethernet/intel/ixgbe/ixgbe_ethtool.c  | 30 ++++++
- drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 37 ++++++--
- 5 files changed, 151 insertions(+), 13 deletions(-)
+[Severity: Medium]
+Can link-down-on-close be bypassed on suspend/shutdown and on offline
+reset paths?
 
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe.h b/drivers/net/ethernet/intel/ixgbe/ixgbe.h
-index f3dfeae5b1e8..344c7de4187b 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe.h
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe.h
-@@ -682,6 +682,7 @@ struct ixgbe_adapter {
- #define IXGBE_FLAG2_MOD_POWER_UNSUPPORTED	BIT(22)
- #define IXGBE_FLAG2_API_MISMATCH		BIT(23)
- #define IXGBE_FLAG2_FW_ROLLBACK			BIT(24)
-+#define IXGBE_FLAG2_LINK_DOWN_ON_CLOSE		BIT(25)
- 
- 	/* Tx fast path data */
- 	int num_tx_queues;
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c
-index 4edb22ac24fd..eba8abaca877 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c
-@@ -1818,6 +1818,73 @@ void ixgbe_fc_autoneg_e610(struct ixgbe_hw *hw)
- 	hw->fc.current_mode = hw->fc.requested_mode;
- }
- 
-+bool ixgbe_is_phy_link_down(struct ixgbe_hw *hw)
-+{
-+	struct ixgbe_adapter *adapter = hw->back;
-+
-+	return (adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE) &&
-+	       !netif_running(adapter->netdev);
-+}
-+
-+/**
-+ * ixgbe_disable_phy_link - force phy link to get down
-+ * @hw: pointer to hardware structure
-+ *
-+ * Send 0x0601 with the IXGBE_ACI_PHY_ENA_LINK bit set down.
-+ *
-+ * Return: the exit code of the operation.
-+ */
-+int ixgbe_disable_phy_link(struct ixgbe_hw *hw)
-+{
-+	struct ixgbe_aci_cmd_get_phy_caps_data pcaps = {};
-+	struct ixgbe_aci_cmd_set_phy_cfg_data pcfg = {};
-+	int err;
-+
-+	err = ixgbe_aci_get_phy_caps(hw, false, IXGBE_ACI_REPORT_ACTIVE_CFG,
-+				     &pcaps);
-+	if (err)
-+		return err;
-+
-+	ixgbe_copy_phy_caps_to_cfg(&pcaps, &pcfg);
-+
-+	pcfg.caps &= ~IXGBE_ACI_PHY_ENA_LINK;
-+	pcfg.caps |= IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
-+
-+	return ixgbe_aci_set_phy_cfg(hw, &pcfg);
-+}
-+
-+/**
-+ * ixgbe_prepare_phy_link_for_wol - make sure the PHY link allows Wake-on-LAN
-+ * @hw: pointer to hardware structure
-+ *
-+ * Return: 0 on success, -ENOLINK if link-down-on-close is enabled,
-+ * other negative error code on failure.
-+ */
-+int ixgbe_prepare_phy_link_for_wol(struct ixgbe_hw *hw)
-+{
-+	struct ixgbe_aci_cmd_get_phy_caps_data pcaps = {};
-+	struct ixgbe_aci_cmd_set_phy_cfg_data pcfg = {};
-+	struct ixgbe_adapter *adapter = hw->back;
-+	int err;
-+
-+	if (adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE)
-+		return -ENOLINK;
-+
-+	err = ixgbe_aci_get_phy_caps(hw, false, IXGBE_ACI_REPORT_ACTIVE_CFG,
-+				     &pcaps);
-+	if (err)
-+		return err;
-+
-+	if (pcaps.caps & IXGBE_ACI_PHY_ENA_LINK)
-+		return 0;
-+
-+	ixgbe_copy_phy_caps_to_cfg(&pcaps, &pcfg);
-+
-+	pcfg.caps |= IXGBE_ACI_PHY_ENA_LINK | IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
-+
-+	return ixgbe_aci_set_phy_cfg(hw, &pcfg);
-+}
-+
- /**
-  * ixgbe_disable_rx_e610 - Disable RX unit
-  * @hw: pointer to hardware structure
-@@ -2024,8 +2091,11 @@ int ixgbe_setup_eee_e610(struct ixgbe_hw *hw, bool enable_eee)
- 		return err;
- 
- 	ixgbe_copy_phy_caps_to_cfg(&phy_caps, &phy_cfg);
--	phy_cfg.caps |= (IXGBE_ACI_PHY_ENA_LINK |
--			IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT);
-+	if (ixgbe_is_phy_link_down(hw))
-+		phy_cfg.caps &= ~IXGBE_ACI_PHY_ENA_LINK;
-+	else
-+		phy_cfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
-+	phy_cfg.caps |= IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
- 
- 	if (enable_eee) {
- 		if (hw->phy.eee_speeds_advertised & IXGBE_LINK_SPEED_2_5GB_FULL)
-@@ -2102,6 +2172,7 @@ int ixgbe_setup_phy_link_e610(struct ixgbe_hw *hw)
- 	u8 rmode = IXGBE_ACI_REPORT_TOPO_CAP_MEDIA;
- 	u64 sup_phy_type_low, sup_phy_type_high;
- 	u64 phy_type_low = 0, phy_type_high = 0;
-+	bool force_on_required;
- 	int err;
- 
- 	err = ixgbe_aci_get_link_info(hw, NULL);
-@@ -2167,6 +2238,12 @@ int ixgbe_setup_phy_link_e610(struct ixgbe_hw *hw)
- 		phy_type_high |= IXGBE_PHY_TYPE_HIGH_10G_USXGMII;
- 	}
- 
-+	/* If IXGBE_ACI_PHY_ENA_LINK has been explicitly disabled that means
-+	 * we need to force PHY link UP state during PHY link setup
-+	 */
-+	force_on_required = !ixgbe_is_phy_link_down(hw) &&
-+			    !(pcfg.caps & IXGBE_ACI_PHY_ENA_LINK);
-+
- 	/* Mask the set values to avoid requesting unsupported link types. */
- 	phy_type_low &= sup_phy_type_low;
- 	pcfg.phy_type_low = cpu_to_le64(phy_type_low);
-@@ -2175,8 +2252,11 @@ int ixgbe_setup_phy_link_e610(struct ixgbe_hw *hw)
- 
- 	if (pcfg.phy_type_high != pcaps.phy_type_high ||
- 	    pcfg.phy_type_low != pcaps.phy_type_low ||
--	    pcfg.caps != pcaps.caps) {
--		pcfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
-+	    pcfg.caps != pcaps.caps || force_on_required) {
-+		if (ixgbe_is_phy_link_down(hw))
-+			pcfg.caps &= ~IXGBE_ACI_PHY_ENA_LINK;
-+		else
-+			pcfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
- 		pcfg.caps |= IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
- 
- 		err = ixgbe_aci_set_phy_cfg(hw, &pcfg);
-@@ -2221,7 +2301,10 @@ int ixgbe_set_phy_power_e610(struct ixgbe_hw *hw, bool on)
- 	if (phy_caps.caps == phy_cfg.caps)
- 		return 0;
- 
--	phy_cfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
-+	if (ixgbe_is_phy_link_down(hw))
-+		phy_cfg.caps &= ~IXGBE_ACI_PHY_ENA_LINK;
-+	else
-+		phy_cfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
- 	phy_cfg.caps |= IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
- 
- 	return ixgbe_aci_set_phy_cfg(hw, &phy_cfg);
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h b/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h
-index 4fb4ab99d458..8aad7608be3f 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h
-@@ -48,6 +48,9 @@ int ixgbe_cfg_phy_fc(struct ixgbe_hw *hw,
- 		     enum ixgbe_fc_mode req_mode);
- int ixgbe_setup_fc_e610(struct ixgbe_hw *hw);
- void ixgbe_fc_autoneg_e610(struct ixgbe_hw *hw);
-+bool ixgbe_is_phy_link_down(struct ixgbe_hw *hw);
-+int ixgbe_disable_phy_link(struct ixgbe_hw *hw);
-+int ixgbe_prepare_phy_link_for_wol(struct ixgbe_hw *hw);
- void ixgbe_disable_rx_e610(struct ixgbe_hw *hw);
- int ixgbe_init_phy_ops_e610(struct ixgbe_hw *hw);
- int ixgbe_identify_phy_e610(struct ixgbe_hw *hw);
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
-index 5197b07ab9b6..ccc049178010 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
-@@ -139,6 +139,8 @@ static const char ixgbe_priv_flags_strings[][ETH_GSTRING_LEN] = {
- 	"vf-ipsec",
- #define IXGBE_PRIV_FLAGS_AUTO_DISABLE_VF	BIT(2)
- 	"mdd-disable-vf",
-+#define IXGBE_PRIV_LINK_DOWN_ON_CLOSE	BIT(3)
-+	"link-down-on-close",
- };
- 
- #define IXGBE_PRIV_FLAGS_STR_LEN ARRAY_SIZE(ixgbe_priv_flags_strings)
-@@ -2460,6 +2462,18 @@ static int ixgbe_set_wol_acpi(struct net_device *netdev,
- static int ixgbe_set_wol_e610(struct net_device *netdev,
- 			      struct ethtool_wolinfo *wol)
- {
-+	struct ixgbe_adapter *adapter = ixgbe_from_netdev(netdev);
-+
-+	if (wol->wolopts) {
-+		int err = ixgbe_prepare_phy_link_for_wol(&adapter->hw);
-+
-+		if (err) {
-+			if (err == -ENOLINK)
-+				e_info(drv, "Cannot enable Wake-on-LAN while link-down-on-close is enabled\n");
-+			return err;
-+		}
-+	}
-+
- 	if (wol->wolopts & (WAKE_UCAST | WAKE_MCAST | WAKE_BCAST))
- 		return ixgbe_set_wol_acpi(netdev, wol);
- 	else
-@@ -3823,6 +3837,9 @@ static u32 ixgbe_get_priv_flags(struct net_device *netdev)
- 	if (adapter->flags2 & IXGBE_FLAG2_AUTO_DISABLE_VF)
- 		priv_flags |= IXGBE_PRIV_FLAGS_AUTO_DISABLE_VF;
- 
-+	if (adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE)
-+		priv_flags |= IXGBE_PRIV_LINK_DOWN_ON_CLOSE;
-+
- 	return priv_flags;
- }
- 
-@@ -3840,6 +3857,19 @@ static int ixgbe_set_priv_flags(struct net_device *netdev, u32 priv_flags)
- 	if (priv_flags & IXGBE_PRIV_FLAGS_VF_IPSEC_EN)
- 		flags2 |= IXGBE_FLAG2_VF_IPSEC_ENABLED;
- 
-+	flags2 &= ~IXGBE_FLAG2_LINK_DOWN_ON_CLOSE;
-+	if (priv_flags & IXGBE_PRIV_LINK_DOWN_ON_CLOSE) {
-+		if (adapter->hw.mac.type != ixgbe_mac_e610) {
-+			e_info(probe, "Cannot set private flags: Feature supported only for E610 devices\n");
-+			return -EOPNOTSUPP;
-+		}
-+		if (adapter->wol) {
-+			e_info(probe, "Cannot enable link-down-on-close while Wake-on-LAN is enabled\n");
-+			return -EBUSY;
-+		}
-+		flags2 |= IXGBE_FLAG2_LINK_DOWN_ON_CLOSE;
-+	}
-+
- 	flags2 &= ~IXGBE_FLAG2_AUTO_DISABLE_VF;
- 	if (priv_flags & IXGBE_PRIV_FLAGS_AUTO_DISABLE_VF) {
- 		if (adapter->hw.mac.type == ixgbe_mac_82599EB) {
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-index d44e0f909c3b..6c49e693c454 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-@@ -7487,6 +7487,9 @@ int ixgbe_open(struct net_device *netdev)
- 	ixgbe_free_all_tx_resources(adapter);
- err_setup_tx:
- 	ixgbe_reset(adapter);
-+	/* ixgbe_reset() may have re-enabled the link */
-+	if ((adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE))
-+		ixgbe_disable_phy_link(hw);
- 
- 	return err;
- }
-@@ -7510,6 +7513,20 @@ static void ixgbe_close_suspend(struct ixgbe_adapter *adapter)
- 	ixgbe_free_all_rx_resources(adapter);
- }
- 
-+static void ixgbe_handle_link_down(struct ixgbe_adapter *adapter)
-+{
-+	struct net_device *netdev = adapter->netdev;
-+
-+	if (test_bit(__IXGBE_PTP_RUNNING, &adapter->state))
-+		ixgbe_ptp_start_cyclecounter(adapter);
-+
-+	e_info(drv, "NIC Link is Down\n");
-+	netif_carrier_off(netdev);
-+
-+	/* ping all the active vfs to let them know link has changed */
-+	ixgbe_ping_all_vfs(adapter);
-+}
-+
- /**
-  * ixgbe_close - Disables a network interface
-  * @netdev: network interface device structure
-@@ -7532,6 +7549,17 @@ int ixgbe_close(struct net_device *netdev)
- 
- 	ixgbe_fdir_filter_exit(adapter);
- 
-+	/* internal close/open cycles keep netif_running() true */
-+	if (ixgbe_is_phy_link_down(&adapter->hw)) {
-+		int err;
-+
-+		err = ixgbe_disable_phy_link(&adapter->hw);
-+		if (err)
-+			e_err(drv, "Cannot set PHY link down\n");
-+
-+		ixgbe_handle_link_down(adapter);
-+	}
-+
- 	ixgbe_release_hw_control(adapter);
- 
- 	return 0;
-@@ -8207,14 +8235,7 @@ static void ixgbe_watchdog_link_is_down(struct ixgbe_adapter *adapter)
- 	if (ixgbe_is_sfp(hw) && hw->mac.type == ixgbe_mac_82598EB)
- 		adapter->flags2 |= IXGBE_FLAG2_SEARCH_FOR_SFP;
- 
--	if (test_bit(__IXGBE_PTP_RUNNING, &adapter->state))
--		ixgbe_ptp_start_cyclecounter(adapter);
--
--	e_info(drv, "NIC Link is Down\n");
--	netif_carrier_off(netdev);
--
--	/* ping all the active vfs to let them know link has changed */
--	ixgbe_ping_all_vfs(adapter);
-+	ixgbe_handle_link_down(adapter);
- }
- 
- static bool ixgbe_ring_tx_pending(struct ixgbe_adapter *adapter)
+__ixgbe_shutdown() detaches the netdev while leaving netif_running()
+true and bypasses ixgbe_close().  As a result, set_phy_power(hw, false)
+on copper E610 sees ixgbe_is_phy_link_down() return false and sets
+IXGBE_ACI_PHY_ENA_LINK, while non-copper E610 never disables the link.
 
-base-commit: 39708c618097b5cb252d9c28785d49ad100e683d
--- 
-2.31.1
+In addition, ixgbe_resume(), ixgbe_io_slot_reset(), and offline
+ixgbe_reset() paths do not call ixgbe_disable_phy_link() while closed,
+leaving the firmware-default link up on non-copper E610 devices.
 
+[ ... ]
+
+> +int ixgbe_prepare_phy_link_for_wol(struct ixgbe_hw *hw)
+> +{
+> +	struct ixgbe_aci_cmd_get_phy_caps_data pcaps =3D {};
+> +	struct ixgbe_aci_cmd_set_phy_cfg_data pcfg =3D {};
+> +	struct ixgbe_adapter *adapter =3D hw->back;
+> +	int err;
+> +
+> +	if (adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE)
+> +		return -ENOLINK;
+> +
+> +	err =3D ixgbe_aci_get_phy_caps(hw, false, IXGBE_ACI_REPORT_ACTIVE_CFG,
+> +				     &pcaps);
+> +	if (err)
+> +		return err;
+> +
+> +	if (pcaps.caps & IXGBE_ACI_PHY_ENA_LINK)
+> +		return 0;
+> +
+> +	ixgbe_copy_phy_caps_to_cfg(&pcaps, &pcfg);
+> +
+> +	pcfg.caps |=3D IXGBE_ACI_PHY_ENA_LINK | IXGBE_ACI_PHY_ENA_AUTO_LINK_UPD=
+T;
+> +
+> +	return ixgbe_aci_set_phy_cfg(hw, &pcfg);
+> +}
+
+[Severity: Medium]
+Does ixgbe_prepare_phy_link_for_wol() leave copper E610 PHYs in
+low-power mode?
+
+Closing a copper E610 interface without WoL calls
+ixgbe_set_phy_power_e610(hw, false) in ixgbe_reset(), setting
+IXGBE_ACI_PHY_ENA_LOW_POWER.
+
+If link-down-on-close is then cleared and WoL is enabled while the
+interface stays closed, this function preserves
+IXGBE_ACI_PHY_ENA_LOW_POWER (and returns early when
+IXGBE_ACI_PHY_ENA_LINK is already set), so WoL fails to wake the port.
+
+[ ... ]
+
+> @@ -2167,6 +2238,12 @@ int ixgbe_setup_phy_link_e610(struct ixgbe_hw *hw)
+>  		phy_type_high |=3D IXGBE_PHY_TYPE_HIGH_10G_USXGMII;
+>  	}
+> =20
+> +	/* If IXGBE_ACI_PHY_ENA_LINK has been explicitly disabled that means
+> +	 * we need to force PHY link UP state during PHY link setup
+> +	 */
+> +	force_on_required =3D !ixgbe_is_phy_link_down(hw) &&
+> +			    !(pcfg.caps & IXGBE_ACI_PHY_ENA_LINK);
+> +
+>  	/* Mask the set values to avoid requesting unsupported link types. */
+>  	phy_type_low &=3D sup_phy_type_low;
+>  	pcfg.phy_type_low =3D cpu_to_le64(phy_type_low);
+> @@ -2175,8 +2252,11 @@ int ixgbe_setup_phy_link_e610(struct ixgbe_hw *hw)
+> =20
+>  	if (pcfg.phy_type_high !=3D pcaps.phy_type_high ||
+>  	    pcfg.phy_type_low !=3D pcaps.phy_type_low ||
+> -	    pcfg.caps !=3D pcaps.caps) {
+> -		pcfg.caps |=3D IXGBE_ACI_PHY_ENA_LINK;
+> +	    pcfg.caps !=3D pcaps.caps || force_on_required) {
+
+[Severity: Medium]
+Can ixgbe_setup_phy_link_e610() skip disabling the PHY link when
+phy_type_low and phy_type_high already match active firmware caps?
+
+pcfg.caps is copied from pcaps.caps and unmodified before the check, and
+force_on_required only covers enabling the link.
+
+When a transceiver is reinserted while closed with link-down-on-close
+enabled, firmware re-enables IXGBE_ACI_PHY_ENA_LINK and
+ixgbe_check_media_subtask() calls here, skipping ixgbe_aci_set_phy_cfg()
+and leaving the link up.
+
+Updating IXGBE_ACI_PHY_ENA_LINK in pcfg.caps before the comparison would
+handle both transitions symmetrically via pcfg.caps !=3D pcaps.caps.
+
+> +		if (ixgbe_is_phy_link_down(hw))
+> +			pcfg.caps &=3D ~IXGBE_ACI_PHY_ENA_LINK;
+> +		else
+> +			pcfg.caps |=3D IXGBE_ACI_PHY_ENA_LINK;
+>  		pcfg.caps |=3D IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
+> =20
+>  		err =3D ixgbe_aci_set_phy_cfg(hw, &pcfg);
+
+[Severity: Medium]
+Is there a TOCTOU race on IXGBE_ACI_PHY_ENA_LINK between unlocked E610
+PHY configuration paths and interface open/close?
+
+hw->aci.lock only serializes individual ACI commands, not the
+get_phy_caps/set_phy_cfg read-modify-write.  In ixgbe_service_task(),
+ixgbe_check_media_subtask() runs before rtnl_lock() is acquired and does
+not synchronize with ixgbe_close() or ixgbe_open():
+
+CPU0 (rtnl_lock)                     CPU1 (ixgbe_service_task)
+                                     ixgbe_check_media_subtask()
+                                       ...
+                                       ixgbe_setup_phy_link_e610()
+                                         ixgbe_aci_get_phy_caps()
+                                         ixgbe_is_phy_link_down() =3D=3D fa=
+lse
+                                         pcfg.caps |=3D ENA_LINK
+__dev_close_many()
+  clear __LINK_STATE_START
+  ixgbe_close()
+    ixgbe_disable_phy_link()
+                                         ixgbe_aci_set_phy_cfg(&pcfg)
+                                           <-- re-enables PHY link
+
+The reverse interleaving can also disable the link on a newly opened
+interface, and ixgbe_probe() (setup_eee after register_netdev()) and
+__ixgbe_shutdown() (set_phy_power after rtnl_unlock()) perform the same
+unlocked read-modify-write.
+
+[ ... ]
+
+> @@ -2221,7 +2301,10 @@ int ixgbe_set_phy_power_e610(struct ixgbe_hw *hw, =
+bool on)
+>  	if (phy_caps.caps =3D=3D phy_cfg.caps)
+>  		return 0;
+> =20
+> -	phy_cfg.caps |=3D IXGBE_ACI_PHY_ENA_LINK;
+> +	if (ixgbe_is_phy_link_down(hw))
+> +		phy_cfg.caps &=3D ~IXGBE_ACI_PHY_ENA_LINK;
+> +	else
+> +		phy_cfg.caps |=3D IXGBE_ACI_PHY_ENA_LINK;
+>  	phy_cfg.caps |=3D IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
+> =20
+>  	return ixgbe_aci_set_phy_cfg(hw, &phy_cfg);
+
+[Severity: Medium]
+Does the early return when phy_caps.caps =3D=3D phy_cfg.caps skip updating
+IXGBE_ACI_PHY_ENA_LINK?
+
+If a closed copper E610 port is already in low-power mode with the link
+enabled, enabling link-down-on-close and triggering ixgbe_reset() hits
+this early return and leaves the link up.  Updating
+IXGBE_ACI_PHY_ENA_LINK before the comparison would cover both bits.
+
+> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c b/drivers/n=
+et/ethernet/intel/ixgbe/ixgbe_ethtool.c
+> index 5197b07ab9b68..ccc049178010e 100644
+> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
+> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
+
+[ ... ]
+
+> @@ -3840,6 +3857,19 @@ static int ixgbe_set_priv_flags(struct net_device =
+*netdev, u32 priv_flags)
+>  	if (priv_flags & IXGBE_PRIV_FLAGS_VF_IPSEC_EN)
+>  		flags2 |=3D IXGBE_FLAG2_VF_IPSEC_ENABLED;
+> =20
+> +	flags2 &=3D ~IXGBE_FLAG2_LINK_DOWN_ON_CLOSE;
+> +	if (priv_flags & IXGBE_PRIV_LINK_DOWN_ON_CLOSE) {
+> +		if (adapter->hw.mac.type !=3D ixgbe_mac_e610) {
+> +			e_info(probe, "Cannot set private flags: Feature supported only for E=
+610 devices\n");
+> +			return -EOPNOTSUPP;
+> +		}
+> +		if (adapter->wol) {
+> +			e_info(probe, "Cannot enable link-down-on-close while Wake-on-LAN is =
+enabled\n");
+> +			return -EBUSY;
+> +		}
+> +		flags2 |=3D IXGBE_FLAG2_LINK_DOWN_ON_CLOSE;
+> +	}
+> +
+>  	flags2 &=3D ~IXGBE_FLAG2_AUTO_DISABLE_VF;
+
+[Severity: Medium]
+Should toggling IXGBE_FLAG2_LINK_DOWN_ON_CLOSE avoid calling
+ixgbe_reinit_locked() at the end of ixgbe_set_priv_flags()?
+
+Because link-down-on-close only affects closed interfaces, falling
+through to ixgbe_reinit_locked() on a running port unnecessarily flaps
+the link, drops in-flight traffic, resets VFs, and sleeps 2 seconds
+under rtnl_lock() when SR-IOV is enabled.
+
+> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/=
+ethernet/intel/ixgbe/ixgbe_main.c
+> index d44e0f909c3bd..6c49e693c454f 100644
+> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+> @@ -7487,6 +7487,9 @@ int ixgbe_open(struct net_device *netdev)
+>  	ixgbe_free_all_tx_resources(adapter);
+>  err_setup_tx:
+>  	ixgbe_reset(adapter);
+> +	/* ixgbe_reset() may have re-enabled the link */
+> +	if ((adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE))
+> +		ixgbe_disable_phy_link(hw);
+> =20
+>  	return err;
+>  }
+
+[Severity: Low]
+Should this check !ixgbe_removed(hw->hw_addr) before calling
+ixgbe_disable_phy_link(hw)?
+
+Unlike ixgbe_reset(), ixgbe_disable_phy_link() does not bail out on a
+removed device, so an all-ones read of IXGBE_PF_HICR is treated as
+-EBUSY and triggers 3x10ms ACI retries under rtnl_lock().
+
+Also, because netif_running() is still true during ndo_open() unwind,
+ixgbe_reset() calls set_phy_power(hw, true) on copper E610 ports and
+ixgbe_disable_phy_link() leaves low-power mode cleared.
+
+> @@ -7510,6 +7513,20 @@ static void ixgbe_close_suspend(struct ixgbe_adapt=
+er *adapter)
+>  	ixgbe_free_all_rx_resources(adapter);
+>  }
+> =20
+> +static void ixgbe_handle_link_down(struct ixgbe_adapter *adapter)
+> +{
+> +	struct net_device *netdev =3D adapter->netdev;
+> +
+> +	if (test_bit(__IXGBE_PTP_RUNNING, &adapter->state))
+> +		ixgbe_ptp_start_cyclecounter(adapter);
+> +
+> +	e_info(drv, "NIC Link is Down\n");
+> +	netif_carrier_off(netdev);
+> +
+> +	/* ping all the active vfs to let them know link has changed */
+> +	ixgbe_ping_all_vfs(adapter);
+> +}
+
+[Severity: Medium]
+Does ixgbe_handle_link_down() leave adapter->link_up and
+adapter->link_speed stale when called from ixgbe_close()?
+
+Those fields are still only cleared in ixgbe_watchdog_link_is_down(),
+and the watchdog does not run while closed to refresh them.
+ixgbe_send_vf_link_status() then reports the old link-up state and speed
+to VFs, and ixgbe_ndo_set_vf_bw() also acts on the stale link state.
+
+> @@ -7532,6 +7549,17 @@ int ixgbe_close(struct net_device *netdev)
+> =20
+>  	ixgbe_fdir_filter_exit(adapter);
+> =20
+> +	/* internal close/open cycles keep netif_running() true */
+> +	if (ixgbe_is_phy_link_down(&adapter->hw)) {
+> +		int err;
+> +
+> +		err =3D ixgbe_disable_phy_link(&adapter->hw);
+> +		if (err)
+> +			e_err(drv, "Cannot set PHY link down\n");
+> +
+> +		ixgbe_handle_link_down(adapter);
+> +	}
+> +
+>  	ixgbe_release_hw_control(adapter);
+> =20
+>  	return 0;
+
+[Severity: Medium]
+Should this block be guarded by netif_device_present(netdev), and should
+ixgbe_handle_link_down() be skipped when ixgbe_disable_phy_link() fails?
+
+When ixgbe_close() runs on a suspended or detached device (for example
+after __ixgbe_shutdown() or on an ixgbe_io_resume() error), the ACI MMIO
+read returns 0xFFFFFFFF, which can falsely trigger ixgbe_remove_adapter()
+and stall for 3x10ms in -EBUSY retries under rtnl_lock().
+
+Calling ixgbe_handle_link_down() on error also logs "NIC Link is Down"
+and pings VFs even though disabling the PHY link failed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215101757.9523=
+47-1-jedrzej.jagielski@intel.com?part=3D1
