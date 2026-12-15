@@ -1,113 +1,132 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F65A606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 00:38:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1161B606A321
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 01:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=X6e79eja;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRJ3U0/+
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=A8YwnANZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DDB9F608E0;
-	Tue, 15 Dec 2026 00:38:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E51E540621;
+	Tue, 15 Dec 2026 01:20:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JAbvj5ghnVrg; Tue, 15 Dec 2026 00:38:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 74B4A60600
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797295083;
-	b=XmEH0/rSCYHV582RjPefebNXoxIdpOmOuJePWKPQcaO9LvkeLS1aH2zhnUzkOw4f2Sne
-	 SJh9oeY5Co8bOGrv8rKPg/0l0vdJMvhITsdTUQYpE0Cnd8zbWrtTESDVs3nQFUoaNtnTk
-	 WUDtP2HFbXK84LJoGG+Oy7QjzPel7j6kZB/UFQ6pYmMskJvwQ6ahLZeTd+GddAuLPB6AI
-	 QjtVMFSp5wO2YnIVd3x3Ey1x1273tL8quPcuThidkEdZz+v2uXLz1MkNo8U8nLoUDm3AF
-	 S1j1OxtiRvCiDKI0n/s4f9P69kJGdUYXW5Kon5wkIVPBgNmrOWjj9wf1SktgMfOcD1A==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id m9U52i3rPLKw; Tue, 15 Dec 2026 01:20:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 242D340623
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797297613;
+	b=J+K8JAbUC+jIM/AhvU81wIp80JqvZMqM6hWOcKkxYA2eXBwqqdxtQ2uk6uRmYKfWrTzF
+	 t32Vgr4P1ZlShbOIvC4tmHIiWxhJ7mIB7GM80VEYVya349xrU3E0Rdc/9Kt0jnbqVHAsR
+	 ViipXSpt+4CKyf2YC73CIxNhshUNvGAE9FlXeW/YuGsRocVWEI34cO3093h+IoznbnmOs
+	 B46JJhsgB2yh3JpfZ834R6QKpgMr69GyYdOd0IuUfp7oYCNHhKl6QemhsszuG2JA6041x
+	 BfEM2ew12CNCGGKTAcoWmVUciekj4QNyGx5ckWp7Tj6Y5616CkmfF8GL1jLjL66tjfg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797295083;
+	c=relaxed/relaxed; t=1797297613;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=pjbgQei1ED3Xmly6SIvRFPyHKt8ooje6BIeS/oAanak=;
-	b=rfK3lbLdHWZg7xsDFyi5vWXzDP5GrxBYOvW4NeLhNlZJf7k0Qacstv9tZrN7gnkv+F3D
-	 ieauWwIMlO9mbz2fvgRrYQZu1WfVUa//bFQpcVQY0nMFf22XVfaZdIhe3cwT39X0RGzZS
-	 clDvS4myIkyiddL8OhHevrg7IdhOnc26Hu8ZPuJbfTAdsGX4r0z9s1OHz5wRDOBKsT5zC
-	 bwftAnpabbFS8okDYDkJROrgzJ03S4IQsUWCitjaCczqTsKRqH72a5gZp/Cgzz6u9fm4W
-	 a3b0rSfmICymnJ/Z0GrcULdkG2NWfL9I1qJVwgOTOrXjfwVPXBvVl6rHlTJI7pDbK0A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
+	b=V2MQwmcdYdwFEiTT52siObRBmlBB73zUUqq4HShcCZmFI8s9kG3X6V44CSD3KsmfUyDF
+	 596wOE7/o/Yh/QHmeY2APx+ZB5hV0MnMLj/mqCKsJt+UtAHbeBXnwOdc8fuGm3DibK/9L
+	 Efz9WYP8YxZeS36l+uCAdRfdKeLZAiACQlDi09v0p2PwEsEXdRM6VlFbmNRaTTNjehIke
+	 PL7yaql8iM8Nd0qKVd36YzY/08SFghxriMYB0lvorZ7ZQqCAnw+71hX4/MNnzzrgIihm2
+	 /hsVg74WYKuFfpaCjLtMj8aYDvybLklPWzgZGGoqJg2ZDAdoLnoI9svWocSzID3K/Ig==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797295083;
-	bh=pjbgQei1ED3Xmly6SIvRFPyHKt8ooje6BIeS/oAanak=;
-	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
+	s=default; t=1797297613;
+	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=X6e79ejalvHC0XPybqSNSPK3XOcsOABc8jJ5G4MqBtJqKzlGzyOD4pZXUvu/SyY/e
-	 EmqKMP3XlsU2Qc0Ty1/k1BwCm9ZaSr/3gguu+DoxU099lQVzEDQLQShW6XydtcLtrH
-	 VK2NO++ElUZr06Er7lSMT94CyZBzXDHQRPNDWwJHlnZHzMp0RUE5zhglwEwOHood15
-	 jkxAzfzAeh2CXfOaVYvmmoTnzFW3v3T0XEi9fZZ8xXOL39PmQClLZMZCidVnS0Ov52
-	 JLPHN9I4UM1irSi4q6uZhFovdNjoxVLkJnZg3pHJ6+m/V7OeKa7WatekTANN0P6Fbu
-	 pLEl1g1+Ah52A==
+	 From;
+	b=A8YwnANZl3vbSO1oxJCunFT8xJiZav6l3Htpjgc+L8SAOMHkXzjdlLI43wdh0ELQl
+	 zuGxl9n5ByvE+zy2VV4yIRKWOWYH+sxS3D6HlBFC4n8MzOEbOoagtf3QJeslj5R8Gq
+	 29cOvOdxlUz0Dsc57M/E6SxtKy2XIceBNW80eEw9AZZlKCxfKeCAkE7WKp1dpVRiG+
+	 BMo1LElZ6Y4vu3DD5w3Z7zyrNpCVoCKeGY5R0SBIQ9nUVzz1tLC3pHG7j3hKO0k+Wy
+	 2NjfJRRF6YnazyFY5ba4KAexTvnx1Iz+/va63RbSO2xHvW7R6SGZUdBMK6gSx04VsY
+	 fRnw+U7wIZ6Gg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 74B4A60600;
-	Tue, 15 Dec 2026 00:38:03 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 14D42D7
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 00:38:02 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 242D340623;
+	Tue, 15 Dec 2026 01:20:13 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 10DF425C
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 01:20:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id ECE44400E9
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 00:38:01 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id E768F40623
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 01:20:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FH6IDO-9W7lw for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 00:38:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org D4F5840068
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YlV8k2zcbE_9 for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 01:20:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0E17B40621
+Authentication-Results: smtp4.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=patchwork-bot+netdevbpf@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=WRJ3U0/+
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp2.osuosl.org (Postfix) with ESMTPS id D4F5840068
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 00:38:00 +0000 (UTC)
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=lVHJkN8E
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 0E17B40621
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 01:20:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 746E261D9F;
- Tue, 15 Dec 2026 00:37:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17B9A1F00936;
- Tue, 15 Dec 2026 00:37:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1BE5740B50;
+ Tue, 15 Dec 2026 01:20:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BF91F00936;
+ Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797295079;
- bh=pjbgQei1ED3Xmly6SIvRFPyHKt8ooje6BIeS/oAanak=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=WRJ3U0/+D8k+uqKGScTW9mIXLJldL0C1+Z9Zg9qakiKqPPRYzKD2+YoovneU9DAvm
- YfyorN7JW2hLHVjjPFP0uNWPJyaafmgBu8RQisibYVx0GH5q8UvdG7456aIleZ1sgJ
- f5NLv5w3F75h5OwJIuvNQhE77Zxdf8yHHNZM64vbe/g2ZohIMDEN3K2V3+BOwwGQtH
- za1mHNzB3AaRhUCLa6/hsb754LP/YLMFYEHo0a3CGHUMDIy0Oiw28XoCSCGXRr/PIb
- AryGwMqGmAXWUEHlK6+zjEFEeh3zqGfGLEM2BuPmT31MlPJC/Y6h7YFwdQ2rr7vZEu
- kq7WTTVVYQnHA==
-Message-ID: <sashiko-outbox-269716@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next v5 2/5] ice: add PF to PTP port list only after
- initializing
-To: "Jacob Keller" <jacob.e.keller@intel.com>,
- "Intel Wired LAN" <intel-wired-lan@lists.osuosl.org>
-In-Reply-To: <20261214-jk-e825-e830-timecounter-v5-2-04afed17f504@intel.com>
-References: <20261214-jk-e825-e830-timecounter-v5-0-04afed17f504@intel.com>
- <20261214-jk-e825-e830-timecounter-v5-2-04afed17f504@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797297609;
+ bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
+ h=Subject:From:Date:References:In-Reply-To:To:Cc;
+ b=lVHJkN8E9NxAqcACOhCCF+IULm0UKnI7PNnVnYL6Sggu/Hlg4k6h+Uc8mSMtmJuRI
+ tJGUVr6cVL2jk3UhmjncWNluAiNwKDIl4MAuwZwN0cNpq2D7QmRtRUUCPoPDohDD/z
+ 3nU2zmKfTzu1/PLbYn0tsAq1Mem4z/Eo/RNAu4r5SI0PrR6tXjleKWmWqdiMuVPn7U
+ 7kA+DhYR7QQ65raUBXSSgJ2GImjtfZNFJibOkn+QvPYeQ1+RrdFoTqq4xvBZ4dTza1
+ mhwtQracUJGPxuaqIKKqLXfwcxVte8LMTuv3TLLQ+V+hwYNwAjRdvAA46K+t4Ck67E
+ 9j7CENO/BCIgA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+ by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
+ D3D543805DAD; Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 00:37:58 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v7 0/4] xsk: Keep the shared info of zero-copy buffers
+ in kernel memory
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179729760765.3778592.16492620200612408690.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 01:20:07 +0000
+References: <20261210075229.2611142-1-bjorn@kernel.org>
+In-Reply-To: <20261210075229.2611142-1-bjorn@kernel.org>
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ horms@kernel.org, sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com, michal.swiatkowski@linux.intel.com,
+ sriram.yagnaraman@ericsson.com, kurt@linutronix.de, michal.kubiak@intel.com,
+ dtatulea@nvidia.com, kerneljasonxing@gmail.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,104 +137,46 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ice: ice_ptp_init() frees kworker before
-  ptp_clock_unregister()
---
+Hello:
 
-commit 3165b2f94e31b43920f67f00beff739474edee0b
-Author: Jacob Keller <jacob.e.keller@intel.com>
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-ice: add PF to PTP port list only after initializing
+On Thu, 10 Dec 2026 08:52:22 +0100 you wrote:
+> A packet that AF_XDP receives in zero-copy mode over several buffers
+> keeps its shared info, the fragment list and its count, in the UMEM,
+> which userspace can write while the kernel uses it. A rewritten list
+> or count makes the kernel read and write out of bounds.
+> 
+> Patch 4 moves the shared info into the buffer pool. Patch 1 makes
+> libeth count XSk XDP_TX buffers one by one, as it read the shared info
+> at a later bulk flush. Patches 2 and 3 fix skb builders that relied on
+> a tailroom that single-buffer pools do not reserve. The generic one
+> sized the skb head from the frame size, and i40e, igb, igc and ixgbe
+> read past the data.
+> 
+> [...]
 
-This commit reorders ice_ptp_init() so that the PTP kworker and port
-timestamp tracker are initialized before ice_ptp_setup_pf() adds the PF
-to the shared PTP port list, and delays queuing the periodic work until
-the state is ICE_PTP_READY.
+Here is the summary with links:
+  - [net,v7,1/4] libeth: xsk: Count each XDP_TX buffer on its own
+    https://git.kernel.org/netdev/net/c/c6bbbc54589a
+  - [net,v7,2/4] xdp: Size zero-copy skbs from the data, not the frame size
+    https://git.kernel.org/netdev/net/c/23a1fa73d5ad
+  - [net,v7,3/4] intel: Copy the exact length of XSk packets to skbs
+    https://git.kernel.org/netdev/net/c/8bf94d7d3979
+  - [net,v7,4/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
+    https://git.kernel.org/netdev/net/c/4c75f44bd87d
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ether=
-net/intel/ice/ice_ptp.c
-> index 4ac30bb92a075..58872e25c2340 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_ptp.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
-[ ... ]
-> @@ -3551,16 +3556,19 @@ void ice_ptp_init(struct ice_pf *pf)
-> =20
->  	ptp->state =3D ICE_PTP_READY;
-> =20
-> -	err =3D ice_ptp_init_work(pf, ptp);
-> -	if (err)
-> -		goto err_exit;
-> +	/* Start periodic work now that the state is READY */
-> +	kthread_queue_delayed_work(ptp->kworker, &ptp->work, 0);
-> =20
->  	dev_info(ice_pf_to_dev(pf), "PTP init successful\n");
->  	return;
-> =20
-> -err_clean_pf:
-> +err_release_tx_tracker:
-> +	ice_ptp_release_tx_tracker(pf, &ptp->port.tx);
-> +err_release_kworker:
-> +	kthread_cancel_delayed_work_sync(&ptp->work);
-> +	kthread_destroy_worker(ptp->kworker);
-> +	ptp->kworker =3D NULL;
->  	mutex_destroy(&ptp->port.ps_lock);
-> -	ice_ptp_cleanup_pf(pf);
->  err_exit:
->  	/* If we registered a PTP clock, release it */
->  	if (pf->ptp.clock) {
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Medium]
-Can err_release_kworker destroy ptp->kworker while a concurrent /dev/ptpN
-callback is still using it?
 
-On the clock-owner PF, ice_ptp_init_owner() publishes /dev/ptpN before
-ice_ptp_init_work() and ice_ptp_init_port() run.  If ice_ptp_init_port()
-fails, err_release_kworker cancels ptp->work, destroys ptp->kworker, and
-clears it to NULL before err_exit calls ptp_clock_unregister() to drain
-active callbacks:
-
-CPU0                              CPU1
-ice_ptp_init()
-  ice_ptp_init_owner()
-    ptp_clock_register()
-  ice_ptp_init_work()
-  ice_ptp_init_port() -> -ENOMEM
-  kthread_cancel_delayed_work_sync(...)
-  kthread_destroy_worker(ptp->kworker)
-                                  ice_ptp_adjtime()
-                                    ice_ptp_reset_cached_phctime()
-                                      kthread_queue_delayed_work(
-                                        pf->ptp.kworker, ...)
-                                        <-- use-after-free
-  ptp->kworker =3D NULL
-  ptp_clock_unregister(ptp->clock)
-
-ice_ptp_adjtime() and ice_ptp_settime64() do not check pf->ptp.state, and
-when ICE_CFG_BUSY is held concurrently, ice_ptp_reset_cached_phctime()
-queues pf->ptp.work onto pf->ptp.kworker.  Depending on timing, this
-triggers a use-after-free, a NULL pointer dereference, or leaves an armed
-delayed-work timer referencing the freed kworker.
-
-Unregistering pf->ptp.clock before destroying ptp->kworker (or deferring
-ice_ptp_create_clock() until after the fallible setup steps succeed) would
-close this window.
-
-Later in this series, commit "ice: store cached PHC time in ice_adapter"
-removes the kthread_queue_delayed_work() call from
-ice_ptp_reset_cached_phctime(), though standalone stable backports of this
-patch and bisection before that commit remain exposed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-jk-e825-e8=
-30-timecounter-v5-0-04afed17f504@intel.com?part=3D2
