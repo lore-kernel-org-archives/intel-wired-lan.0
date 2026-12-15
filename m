@@ -1,113 +1,128 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24CA1606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 13:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45845606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 15:06:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=atP0CW4c;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQc/pTxz
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=epRg3QU8;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xzb+G4Iu
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id F21206080F;
-	Tue, 15 Dec 2026 13:27:31 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id f2feGfBprfgk; Tue, 15 Dec 2026 13:27:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1CD5D60897
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797341251;
-	b=eXuuO9R9kTmQiY0Xp3cw1eH3S+JAG7OKbgZwzxCyPgBPF17D+7ZJ5fT9fpbLSL41OnJg
-	 Z6lJKL2uA9kbibvqfaFAwGD1ycUiG6kkPL492d2qVNKK1sxO+upWYayXdBCrlW14wlxeF
-	 QwJ7ST5wm8vWTuQVO5MVT887oRKgH3YbGukeUPehPxboeCn46fmdK/dUoMJ8sJuDFR+lf
-	 muCIj5aMOLiFJ+mNQXGMT6P6YQpfBB4dKQ0L0fhAoUcI62pmoCbTJBdZwjzW4bMrw9fmo
-	 9VgjM0Bb+OJjlnvMs98R+HyL2Z+M+99ZY7Yj9zKaN0iDBIhQXDeKtC/vURFvfaN0RUw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797341251;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=aGExRA8jpqejwcZBkVD6Pj5jn1M9cWeCax069Xhm4z8=;
-	b=l4YVcotZYa+6EbKq8OuBZ7qzvDnOpDjkg4PQJcZqdfMFLPVow9O5Su8p5+LeTkPZYd2t
-	 feFbeQTyOFOiQirAIKu12xxbavFyDyV9spgTVUd582TdzAqzrwHWqbrVcmwVmZnEhhoic
-	 kJIxz60ydcMyw/BSJ6ygor8qegQvMyuyNgrfexIEnICkujFLsnIiDzNoWswbTsGhOMOYR
-	 XqowtyHpubj/pYGrCETDVnK/ZE3autmDqoxihghJGAynsApWGvgQb7/lG9Y0Tb6AFl8wC
-	 yDEgO4m3r1XcDU/ljeZFMreNPLeBMPomBKVPjazjWtyORKWwT8ZMt3C5IL/FF67Y4DQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797341251;
-	bh=aGExRA8jpqejwcZBkVD6Pj5jn1M9cWeCax069Xhm4z8=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=atP0CW4cJUuX744YJ5sJE+nX/BAc01mLWCMwXfwx9uGNRvuO+KG/JYsEqMqMGpg4T
-	 kxdEJwKBSHmyv9LO5lJ0RdhtwBMSHawNO6+qxct1OBMC7jcgKkapG4PsN+k056nHRq
-	 9by1CXAN07cy28B7W3vJd3qoq9A5iIMq+vFZ/jpWB2AGDjwnr5twnRcv3OKLK9o0rc
-	 IVCJVdvWHiHMlTbV+DZH9gXQK555hk6RSLdO7g6k9/WAu2dcrGgDLv5dCHxd9xMdNl
-	 F9B+7eRZRBeq0kewNE7tBfKcOhcWUnjB1NU0w7uhuPMIVUURwO1rlpxPH+aCz6J/Ts
-	 BFlJiZ0ipbTUA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1CD5D60897;
-	Tue, 15 Dec 2026 13:27:31 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 795D8364
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 13:27:29 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 6014D40AD0
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 13:27:29 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1AD0240CDE;
+	Tue, 15 Dec 2026 15:06:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yTzfh5jAcwFk for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 13:27:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6147D40AC1
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+ id mG-oVek76K8y; Tue, 15 Dec 2026 15:06:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 98B5E40C88
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797347213;
+	b=GP2dbj18tbuP8xbY+hVq+jiYYFseAphYpinW9TD4jtg/YWHxAy/1hbp/ifxPROxpZivs
+	 3OQsieG5gp3vFRIyPtmL9naVJXxa3bJ/tZM3FwlqI/xNxVHTnOGxvH7HwJ7cajbrqRai+
+	 iXGXGfS1DIRzwd64Ney3WJ+JZa8dzs3KMdrxgX7inOk+zQLhaAzDlhOY0np7a0+J/kAj9
+	 6g3jwKDzTJznJ3YrBAXJ7CXjKlaPqPBIrx2r24mvEXMSTcI++2fDXC61yqG0d9vftZl6C
+	 iUFC8tC8109DVflnpIqnOpjXKiWKbsJrDNAtvj9UEXO8JO7VmFOMjWIC3rMiJZ8PccA==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797347213;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=K2eaO5KthBm6xqXpWKBCvrCFiONFqgpc2DtBPnCprW8=;
+	b=rF8QBVrTPymXxld1ATEcIKUch5xQH20K6HTJj8zJqsQJq9ofA2/Cqf14CTyQlejCed1t
+	 QvfbjJhAtG6je6ATc+NkkdMScl1ptm9JDQUq1UR0CFIcOUkQ7Pc+V2woUtbGDX8TGhJWB
+	 gh0bb7tHPM9q1mJY2Pns+7EVX1XZWHvQsEeL83htzmQ7tjb1khjJQsDQogiuXsH5GUjJy
+	 XZciot7NisM26kOaex404y1quvEmSsfsVNFf6+5NZ/iBJuvi8KfemrtknHJ0t4DFicyVv
+	 U+cl2yVlRFkv2NaBtdK7dZ5eFGQq1e7jNw4a4J5VnU5l+qdW72L3kqe5erEOIZqbU3w==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1797347213;
+	bh=K2eaO5KthBm6xqXpWKBCvrCFiONFqgpc2DtBPnCprW8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=epRg3QU8EFcrjTptjCqBIz7/FZBfvZxD4SBr/RuO9dJ3k4/UfSOTZKjf0IG6wy3WU
+	 heG2rNf0ueqeP9pSWu2mDZ62jeFa66ngDhMtI83lbJdVNqfR6VJEsPMk9M8+hzBdNw
+	 UdgNEsT1D9HIjJ8zN3uMHrsWRrsSCUe7QaoZJORZJBz4tXvRM7yUzcjtQCJc0Q6V06
+	 DwczAp+YcQgpd9GgJex3fU8G9gSkH8fIR4BTC6soFSVHbJhHI9JAltKhOvIfrxwHbj
+	 /811KW02CEvD3RTlBcVPjB57udVJt1YWS2tCstuT+komXgqumHUonQeG9xYPK3aKEB
+	 j1eMzaNBY6BtQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 98B5E40C88;
+	Tue, 15 Dec 2026 15:06:53 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id CF8CF372
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 15:06:52 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp3.osuosl.org (Postfix) with ESMTP id C1AF960A5B
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 15:06:52 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dh2KWzA-hO08 for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 15:06:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 05F7E605D8
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=192.198.163.11
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.11;
+ helo=mgamail.intel.com; envelope-from=aleksander.lobakin@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=iQc/pTxz
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 6147D40AC1
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 13:27:28 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CBE69457DA;
- Tue, 15 Dec 2026 13:27:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13401F0156B;
- Tue, 15 Dec 2026 13:27:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797341247;
- bh=aGExRA8jpqejwcZBkVD6Pj5jn1M9cWeCax069Xhm4z8=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=iQc/pTxzqFUXpNX0m91t+mQ9TVX4pGziPWIBErJQEajfw7uA7jfwba1xPrgF2bCDr
- 4GKfM/aFONcuJisYXPHmfM71gXxfvWrFRt1pu1KaxufUOMIAAK1LtGa7WWI3BJ8y1m
- 3Wodpl3mZpOFsNh/k7UrZuvu638iaib21yNXYieRbWtnR66ilR3/WjS6RbzdSk5u22
- LKWr2EAYnDWh6vJBrCLxZ+moJCurE4m2fa50FPAzQXA+PuD/XZhX+xiZp+gLUKBoPt
- ABbKL0OzqSIKRWe39bBOYxlhk8XygOaUy7l8lYyprxjawvhZqgKxrMYwVwe260uUox
- e7n6uVMkXTYaQ==
-Message-ID: <sashiko-outbox-270662@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] e1000e: clear buffer_info on ring setup failure and
- guard ring free
-To: "Ziheng Wei" <zihengw03@163.com>
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261214132621.227871-1-zihengw03@163.com>
-References: <20261214132621.227871-1-zihengw03@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=Xzb+G4Iu
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 05F7E605D8
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 15:06:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797347212; x=1828883212;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=K2eaO5KthBm6xqXpWKBCvrCFiONFqgpc2DtBPnCprW8=;
+ b=Xzb+G4IuE0WQbBBmE24yJabHmVjaouOnxLSN+qcGovavo6AjCdlHYvGj
+ znY61HLTvqUkpg3YZschDPNbD4Xy150ocL947da05uhxwHUwcb7hGwA/T
+ 9mWru51Y6giTWpQOy1Abw7IilWLcyQnnCcIqGM7W0BS/pURm55NEv259M
+ +UBI454UDMgpRQOOSQ9edU42l6Yv/OcwHpdVubkoY64K69kQnN4Cl6Bgo
+ r8QBPaAENiDxiRRIAvZaQGqcEbjpsQd9qWgQdK1ki1Dd/SU9/61z2fuw+
+ O95qIJf0mDofd+63M/IfCektXHKfYQmJhNcDtOjNTZ+HwWM4UVr8+CH4O A==;
+X-CSE-ConnectionGUID: RUEMNHYEQGyCi4AOtfVU+A==
+X-CSE-MsgGUID: wew8DehEQAqQFnKWkdiFBg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6328603"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6328603"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 07:06:24 -0800
+X-CSE-ConnectionGUID: 7RZbJoakQEW220aXokWlWA==
+X-CSE-MsgGUID: V2kIt717QYOqDYVZoARD0w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17698863"
+Received: from newjersey.igk.intel.com ([10.102.20.203])
+ by fmviesa010.fm.intel.com with ESMTP; 15 Dec 2026 07:06:22 -0800
+From: Alexander Lobakin <aleksander.lobakin@intel.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, stable@vger.kernel.org
+Subject: [PATCH iwl-next v5 1/4] idpf: always reserve one empty descriptor on
+ XDPSQs
+Date: Tue, 15 Dec 2026 16:05:20 +0100
+Message-ID: <20261215150523.1754126-2-aleksander.lobakin@intel.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215150523.1754126-1-aleksander.lobakin@intel.com>
+References: <20261215150523.1754126-1-aleksander.lobakin@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 13:27:27 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,117 +133,61 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] e1000e: incomplete diag test open-failure fix leaves close/PM
-  crashes
-- [Low] e1000e: Fixes tag cites bc7f75fa9788 instead of d5ea45da1f04
---
+idpf-powered HW requires at least one Tx descriptor to be always
+free, so that head and tail are never equal, otherwise the HW will
+deadlock. This is already taken into account in the XSk xmit code,
+however, not in regular XDP Tx, xmit, and XSk Tx -- these are much
+slower and are in fact almost unable to trigger that.
 
-commit a172b97d3558f9b82658ef66c441e8d72d345a0d
-Author: Ziheng Wei <zihengw03@163.com>
+Either way, be better safe than sorry and always reserve one empty
+Tx descriptor by passing `free - 1` (this can't underflow since
+`free` is always at least 1 due to this reservation).
 
-> e1000e: clear buffer_info on ring setup failure and guard ring free
->
-> In e1000e_setup_tx_resources() and e1000e_setup_rx_resources(), the
-> err path vfree()s ring->buffer_info without clearing the pointer to NULL.
-> The ethtool offline self-test calls e1000e_open() without checking its
-> return value and later calls e1000e_close(), which invokes
-> e1000e_free_tx_resources() and e1000e_free_rx_resources(), causing
-> use-after-free accesses and a double vfree() on buffer_info (or NULL
-> dereference if guarded without checking buffer_info/desc).
->
-> Set buffer_info to NULL after vfree() in both setup error paths, and
-> guard buffer_info and desc cleanup in e1000e_free_tx_resources() and
-> e1000e_free_rx_resources().
->
-> Compile-tested only on x86_64.
->
-> Fixes: bc7f75fa9788 ("[E1000E]: New pci-express e1000 driver (currently f=
-or ICH9 devices only)")
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Found by Sashiko.
 
-[Severity: Low]
-Should the Fixes: tag cite d5ea45da1f04 ("e1000e: call ndo_stop() instead of
-dev_close() when running offline selftest") instead of bc7f75fa9788
-("[E1000E]: New pci-express e1000 driver (currently for ICH9 devices only)"=
-)?
+Fixes: cba102cd7190 ("idpf: add support for XDP on Rx")
+Fixes: 9705d6552f58 ("idpf: implement Rx path for AF_XDP")
+Cc: stable@vger.kernel.org # 6.18+
+Signed-off-by: Alexander Lobakin <aleksander.lobakin@intel.com>
+---
+ drivers/net/ethernet/intel/idpf/xdp.c | 2 +-
+ drivers/net/ethernet/intel/idpf/xsk.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-The original driver used dev_close() and dev_open() in e1000_diag_test(), so
-a failed open did not leave IFF_UP set and never triggered a later close on
-unallocated rings.  The offline selftest only started calling e1000e_close()
-and an unchecked e1000e_open() directly after that later change.
+diff --git a/drivers/net/ethernet/intel/idpf/xdp.c b/drivers/net/ethernet/intel/idpf/xdp.c
+index cbccd4546768..1d8ed7ac3e17 100644
+--- a/drivers/net/ethernet/intel/idpf/xdp.c
++++ b/drivers/net/ethernet/intel/idpf/xdp.c
+@@ -351,7 +351,7 @@ static u32 idpf_xdp_tx_prep(void *_xdpsq, struct libeth_xdpsq *sq)
+ 		.xdp_tx		= &xdpsq->xdp_tx,
+ 	};
+ 
+-	return free;
++	return free - 1;
+ }
+ 
+ LIBETH_XDP_DEFINE_START();
+diff --git a/drivers/net/ethernet/intel/idpf/xsk.c b/drivers/net/ethernet/intel/idpf/xsk.c
+index 5a0a1d8a7a86..ef079d2cfaa5 100644
+--- a/drivers/net/ethernet/intel/idpf/xsk.c
++++ b/drivers/net/ethernet/intel/idpf/xsk.c
+@@ -294,7 +294,7 @@ static u32 idpf_xsk_tx_prep(void *_xdpsq, struct libeth_xdpsq *sq)
+ 		.xdp_tx		= &xdpsq->xdp_tx,
+ 	};
+ 
+-	return free;
++	return free - 1;
+ }
+ 
+ static u32 idpf_xsk_xmit_prep(void *_xdpsq, struct libeth_xdpsq *sq)
+-- 
+2.56.1
 
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/eth=
-ernet/intel/e1000e/netdev.c
-> index 6f85dab5c55c5..36714aea8f6ba 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-
-[ ... ]
-
-> @@ -2463,14 +2465,17 @@ void e1000e_free_tx_resources(struct e1000_ring *=
-tx_ring)
->  	struct e1000_adapter *adapter =3D tx_ring->adapter;
->  	struct pci_dev *pdev =3D adapter->pdev;
-> =20
-> -	e1000_clean_tx_ring(tx_ring);
-> -
-> -	vfree(tx_ring->buffer_info);
-> -	tx_ring->buffer_info =3D NULL;
-> +	if (tx_ring->buffer_info) {
-> +		e1000_clean_tx_ring(tx_ring);
-> +		vfree(tx_ring->buffer_info);
-> +		tx_ring->buffer_info =3D NULL;
-> +	}
-> =20
-> -	dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
-> -			  tx_ring->dma);
-> -	tx_ring->desc =3D NULL;
-> +	if (tx_ring->desc) {
-> +		dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
-> +				  tx_ring->dma);
-> +		tx_ring->desc =3D NULL;
-> +	}
->  }
-
-[Severity: High]
-Does guarding e1000e_free_tx_resources() and e1000e_free_rx_resources()
-actually prevent the crash after e1000e_open() fails in e1000_diag_test()?
-
-When e1000e_close() runs later, it calls e1000e_down() before reaching the
-ring free helpers.  e1000e_down() calls e1000_clean_tx_ring() and
-e1000_clean_rx_ring(), which dereference buffer_info and desc without NULL
-checks and trigger an immediate NULL pointer dereference.
-
-Even if !netif_device_present() skips e1000e_down() and e1000_free_irq(),
-e1000e_close() still calls napi_disable() on an already-disabled NAPI struc=
-t,
-spinning forever under rtnl_lock.  Otherwise e1000e_close() also double-fre=
-es
-IRQs in e1000_free_irq() and warns in cpu_latency_qos_remove_request().
-
-Guarding buffer_info and desc independently is also inconsistent, since
-e1000_clean_tx_ring() and e1000_clean_rx_ring() inside the buffer_info bran=
-ch
-unconditionally memset() ring->desc.
-
-In addition, leaving IFF_UP set and ring->dma stale lets a later e1000e_up()
-on PM resume program freed DMA addresses into hardware in
-e1000_configure_tx() and e1000_configure_rx().
-
-The lifecycle mismatch needs to be handled in e1000_diag_test() when
-e1000e_open() fails rather than only guarding the ring free helpers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214132621.2278=
-71-1-zihengw03@163.com?part=3D1
