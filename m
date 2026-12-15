@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 266B9606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 00:21:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45920606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 00:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=RdC/lklM;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UYLphiw7
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=vCE2czMY;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gGwVFU+f
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E0E2D40629;
-	Tue, 15 Dec 2026 00:21:49 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1E9D8608DA;
+	Tue, 15 Dec 2026 00:21:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VLmoQQwGkds4; Tue, 15 Dec 2026 00:21:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 621FA40623
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797294107;
-	b=VfjOVUP4SGK7jokbaiAsUobpdBhXxwPp94KRPeLMj6fx6s0xpLLtPcYw4ytC7kRzBOAt
-	 nzTGWn8ur6VY+sZGyEAmWRZCKn9Clgh2UUA2LZyL/y9zJ8M+x+gg2tCYtBdSIAru6fsfw
-	 tSP/S10SOfikQl5ghGSIswA18U4U8ICkILay0Rp+Prz44McCVwMgX5WOAbqEmuWdcboMT
-	 3OVcm1Vir/R6LZjZEe9PShSny7bAaTnOAiLQ01MBY0/PPIvPsh40pmAj9bNOIv1u4W13Q
-	 M42PZ2badfPCQ9nuivWtmcKvoW1y8KLSkvtj/43Nz163KIGnpVLrM80v7fB/e4ZYJDQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id PmVkykPDgixp; Tue, 15 Dec 2026 00:21:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 42D6860AA9
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797294108;
+	b=mh/uI6eUAbzjvOpXDdhdbhgEX4FSS174FoFSZAKn03pYRPUBq+Ts+lcGnyu5pUDgpNSI
+	 wPFtK5uqhT63OKNYrgCAfGwlrqWzsj0u8YbtH8QObaDVdHHMLHk5hHyDKg8CJ6N2el4Ur
+	 +WlgnH1lRZi5z2HpG4wRlOGJo1euBR1igjdUKAg1423ThB5+QEikXZE+9EbMxiJNVUfHQ
+	 NxItbpYX9Xqvr4HvQwK3pSir+zOs6p6Lt65yhncOQWqSqWkAH8UMfZaScMQPtQPwvKzz2
+	 xs0/JkGbhOGjl5srOcubB07sLQH2DtCP6ozEOLj2o+AvzJ6X9T4v/FvVW+PXqyXlbpA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797294107;
+	c=relaxed/relaxed; t=1797294108;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -34,89 +34,91 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=DVa854gMV26sv0yYnF7dTr3KwaQuOrkWt1ELS2u5gjY=;
-	b=HS/P/wkymtrfxA+NIBRkL4NyvXEfgvRP+rwx+yzzRbtyla7i6L5sTiWayxWnnWbjm693
-	 72Jko3xb/Ugf8aafHGK8g1f9iQwbyLN+c9aMeQpE8tqIhyLmMFI5iXSzydnHKSu+1Bj/s
-	 NphjOmZVZ8S+Xw1EdN229tiZTg/vPuzhwzgPFzsWh6+93pkxzFVMKwmdo4eJspuLaCD0c
-	 G8h+LEVXO+lUBfUY10drOZxi+0ZZt/mQBuRuE/9AsNhmPnY0q4LycqtiNdjJUuC3iJwg4
-	 7DmqliA+saY3RKZ1tfvTBd3SVHoaDZw+TxM1voAai6RPxNvzt03nB4r1E4SaGRCcZyQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=pZEugopTPGxLBK4DMU6rOZflvfuPbSUWppgSn+L7FIA=;
+	b=sjeYhdCdtXV/wNhSyDyrzT5iL6LY2ZiBWLnwdylva2zAE4z08UzblwYUhb2H2Bd6Bz2Q
+	 LlrIZ3rdSEbguYapEOu5m6iYGGluPSk5i2zTFIxzsE5R11+9ylIosbbTVx8SBd9QGs3NK
+	 P33EMQTK2+rqyChJ8dWDx8FEOjvjh937NGG7ns6jHKNj4bPj99RuPX0cPiD2peF7sKwro
+	 JrogfpEo2POI6JcWoEhMZYoNL4v3mpWhnc6VPI5fSwjg/xT/PL8kwKGkjBGJGZEuomT6t
+	 xg/CaM7mssR+QCKMlOMFkgt2Dd/JjUlhOwah9k0K7FTrUlMG1QupSe/sTVDqYWNPquA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gGwVFU+f;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797294107;
-	bh=DVa854gMV26sv0yYnF7dTr3KwaQuOrkWt1ELS2u5gjY=;
+	s=default; t=1797294108;
+	bh=pZEugopTPGxLBK4DMU6rOZflvfuPbSUWppgSn+L7FIA=;
 	h=From:Date:Subject:References:In-Reply-To:To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=RdC/lklMNz4SFv8zfH3F18R4XRm6bTe8i2cgvV5fjtV5EQoq3ynUs2VwiJU5uchPT
-	 hwW8dUOUdQtdOighbSa1uTWNRginZLZUdif1EtAM+Tm9KlcngpDYQcVmbiOuS6oMxC
-	 m6Cu+2wrXdEpRC4J7Gx+kvtANwsVcBS/x9AKcZDBL/ipJciHCtWDOdsj4N+mevEYVG
-	 4CdkplWOdJESLT7Z6FW7vLq3yf1cDK5cnA4+Sh0HE8zlX4QpoW7dwl7/KnX7wDmmtM
-	 jdpqfVD49/LPrAYNV2JqldBd0pt6TQZFNM0wrEbmUh5KEUiHd8rHWRQw7gt0rPZkFx
-	 9GCEcD7LGj39g==
+	b=vCE2czMY23x2H13Yc4zygPKXimXSdsAjwQh5hS4q3fajLN+dHJ+vMjrW/FAuOn9RP
+	 tzQQBedt2UpzL9a5qKzDbZSigwzZJpWsaFiCO4vZgAofUm3a9O2Rj1K9a033am0D+k
+	 QiPdlukIE4Ka7olUg2YWQb5+mgSzl4OwDqoRsdhEhdkS8mpd1Nf/X+hxOQdx/zxjf1
+	 2yUAq+K01g21spYFGkDVj+PTL60iV2Z/8Ub0Dv/KzJGq5fqIrMB52S4L8V4zMPYG+8
+	 oP/bE5aDS97FNZGKCgCSMfFkXNdr6yll2V/YOadN13CNWrR7qEEgK1/PMO1Yo1EWJ/
+	 kOMbvpitCwRZg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 621FA40623;
-	Tue, 15 Dec 2026 00:21:47 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id C2A9A25C
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 00:21:43 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 42D6860AA9;
+	Tue, 15 Dec 2026 00:21:48 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6FD8A1E3
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 00:21:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id B2EE440068
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 00:21:43 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 572C260A73
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 00:21:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zhfbYYSYTP_E for <intel-wired-lan@lists.osuosl.org>;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Yjr45_WsD4v9 for <intel-wired-lan@lists.osuosl.org>;
  Tue, 15 Dec 2026 00:21:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0A981400E9
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=192.198.163.7
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2988960907
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=192.198.163.7
 Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.7;
  helo=mgamail.intel.com; envelope-from=jacob.e.keller@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=UYLphiw7
+ header.a=rsa-sha256 header.s=Intel header.b=gGwVFU+f
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 0A981400E9
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 2988960907
  for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 00:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1797294102; x=1828830102;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to;
- bh=DVa854gMV26sv0yYnF7dTr3KwaQuOrkWt1ELS2u5gjY=;
- b=UYLphiw7DT4NBVBj6eD+U41wOFc+HdYYMqS1FdIMGy+CLEZxloGQMfF6
- 3Jk3yZfpREMU1BLX1P39v+hl6xkyJuwbF6hqdRVb8asH2E3/YNJ97/MXM
- HOpVNxlY5jr/Ey2e7lj23yFg3qIOEswFmFVLqy3NLB5xP+eLbyh1Qsocb
- sOhYcmpLO6b+j0V3HvDA0UHLQWSOg/TsylrKjO2qlQHrR6FBRXopgPd13
- ROX19Tk6zc8QS4TP8dkHa6Wqz8hICyoXANqp1tJnOMoqn4o8KWymrGnSd
- wFYhTyG9pSwqRHU7h8Cl5DOURTnrntWZa5cWkiwsjZAouUOSVtrzIZFHt Q==;
-X-CSE-ConnectionGUID: E01gvoUvQZe45wOShzTdcA==
-X-CSE-MsgGUID: 3VZmZPYDSACIzxO8CorZaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6190678"
+ bh=pZEugopTPGxLBK4DMU6rOZflvfuPbSUWppgSn+L7FIA=;
+ b=gGwVFU+fU7rcd6OU+dzT7Zx4WNpoIN7lFhbAgkfsJdrA74obitsk0kEg
+ 4C0bfXlUW0+onNmU/K2XBhyJEEnjhzyJBwcaZWpqnKnf/3P+1GlIw6pma
+ x5yMskUJKnh5WVDH+zlSXr+iaDNlEZddNhGiefB4PbzI1nlNsLZFBE7JK
+ PU4OKa9sPJHzGOqhCLsvAqW61oDsjQWvmbbSIKKUDm+Quow3k47hNC7xN
+ wbxIbLpQqYt0LD73FoL20mdBd6FxwC0mR2X6PcopuXcA9fhm/PKGgupby
+ jpXsBO3SOeFS8KTi8fyGyGX4wPZ1gz0lJbuLmaQ6rOlVg1XVjXS68f7Pq A==;
+X-CSE-ConnectionGUID: 9v4ZMXUEQWqehDO/Sl6OdQ==
+X-CSE-MsgGUID: PqtOMTwwQFquO8Lkf/qsmg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6190679"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6190678"
+   d="scan'208";a="6190679"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  14 Dec 2026 16:21:41 -0800
-X-CSE-ConnectionGUID: ODGICBOxSAyaiDcX0A6paw==
-X-CSE-MsgGUID: H/8quGIORFiYoeuxqMqbIw==
+X-CSE-ConnectionGUID: jndd9ea7Si6q6IjWaeLOnw==
+X-CSE-MsgGUID: 0QJyPJNwRwS6sSxGXfljUA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16898052"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16898055"
 Received: from orcnseosdtjek.amr.corp.intel.com ([10.166.28.128])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 16:21:40 -0800
+ 14 Dec 2026 16:21:41 -0800
 From: Jacob Keller <jacob.e.keller@intel.com>
-Date: Mon, 14 Dec 2026 16:20:51 -0800
-Subject: [PATCH iwl-next v5 4/5] ice: store cached PHC time in ice_adapter
+Date: Mon, 14 Dec 2026 16:20:52 -0800
+Subject: [PATCH iwl-next v5 5/5] ice: use struct timecounter for E825
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-jk-e825-e830-timecounter-v5-4-04afed17f504@intel.com>
+Message-Id: <20261214-jk-e825-e830-timecounter-v5-5-04afed17f504@intel.com>
 References: <20261214-jk-e825-e830-timecounter-v5-0-04afed17f504@intel.com>
 In-Reply-To: <20261214-jk-e825-e830-timecounter-v5-0-04afed17f504@intel.com>
 To: Intel Wired LAN <intel-wired-lan@lists.osuosl.org>, 
@@ -129,13 +131,13 @@ To: Intel Wired LAN <intel-wired-lan@lists.osuosl.org>,
  Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>, 
  Jacob Keller <jacob.e.keller@intel.com>
 X-Mailer: b4 0.17-dev-67df5
-X-Developer-Signature: v=1; a=openpgp-sha256; l=26280;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=37705;
  i=jacob.e.keller@intel.com; h=from:subject:message-id;
- bh=tMbvUxibUt2GGduHAIEeudsNRyMJJUzBCz/mYd6f5P8=;
- b=owGbwMvMwCWWNS3WLp9f4wXjabUkhmyF9j+PXAK559ao6ci8Ma07Oyv4m3gq59nZiyQWGy1PO
- TdLM9uho5SFQYyLQVZMkUXBIWTldeMJYVpvnOVg5rAygQxh4OIUgIm8/MDIcH3dd5XjDP5hBmeC
- JufuvyNX9mDhv0hm+b3Tg6bctXPfYcjwT6MuPYBJamuRoeJlNaZ9CoUTy40/cTsFft7s98piXSM
- PIwA=
+ bh=+U1SOD1Pa737OK0tEnRNnW8oXdPeh9VNhGUupdk18Tw=;
+ b=owGbwMvMwCWWNS3WLp9f4wXjabUkhmyF9j9OZ1duC7/74nV3b84d8+C30/7EvfBr2Svq0S3Sm
+ HpY8hNHRykLgxgXg6yYIouCQ8jK68YTwrTeOMvBzGFlAhnCwMUpABPZHcfIcGPFulpl0S2OtfsO
+ 7WI6MlVWNfbgp59X4xKvFin8XHmoxoXhf/rh1v79PzSuHJz89MUuq+zEA1N6l7x/PmuHfouC3z/
+ eD0wA
 X-Developer-Key: i=jacob.e.keller@intel.com; a=openpgp;
  fpr=204054A9D73390562AEC431E6A965D3E6F0F28E8
 X-BeenThere: intel-wired-lan@osuosl.org
@@ -156,681 +158,972 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ice driver uses a cached copy of the PTP Hardware Clock time for its
-timestamp extension algorithm implemented in ice_ptp_extend_32b_ts(). This
-algorithm is based on work originally from struct timecounter, and relies
-on a cached copy of the PTP time used to extend 32-bit snapshots of the PTP
-time into full 64-bit time values.
+The ice driver maintains PTP clock time in the MAC with a 96-bit register.
+Timestamps are captured in the PHY which only stores 64 bits, only
+including the lower 32-bits of nanoseconds. The driver performs clock
+adjustments using a hardware timer command mechanism, where the clock
+adjustment is programmed into shadow registers in both the MAC and PHY, and
+then a timer command is initiated to synchronously update the timers.
 
-The driver currently stores this cache once in the ice_ptp structure for
-each PF and once per each Rx ring on each PF. Each PF is then responsible
-for calling ice_ptp_update_cached_phctime() at least once every 2 seconds.
-This is handled by the per-PF periodic work task that runs on a per-PF
-kthread. Each Rx ring must be updated, which requires looping the VSI and
-ring structures, and might fail due to the rings being reconfigured.
+Since the PHY only maintains the lower 32 bits of nanoseconds, adjustments
+are also limited such that the maximum atomic adjustment is ~2.1 seconds
+(2^31-1 nanoseconds).
 
-In order to fix some device-specific bugs, a following change is going to
-refactor the driver to support using a timecounter structure to avoid
-needing to perform direct time adjustments in hardware on E825 and E830.
+For large offsets, the driver uses a non-atomic flow where the current time
+is read, an adjustment is applied in software, and then written back. This
+necessarily loses some elapsed time, which applications must deal with. For
+particular servo configurations, where the parameters are tuned for a very
+slow servo, this error can take a long time to finish correction.
 
-Use of a timecounter will require the that the Rx path have a reference to
-that structure. To ensure that all PFs on the same device have the same
-time domain, the structure must be part of the whole adapter, making
-ice_adapter the best place to store it. The initial implementation will
-focus only on migrating the E825 and E830 devices, to minimize impact and
-potential regression.
+Worst, on E825 in specific, the adjustment in the PHY does not always work
+reliably. The reason for this is subtle, and is a quirk of how the
+timestamps are actually generated. The timestamps for Tx and Rx packets
+come from the PCS timer rather than directly from the PHY timer. The PCS
+timer is derived from internal PHY signaling.
 
-Since the Rx path will need to reference a structure anyways, it makes
-little sense to maintain both a cached copy of the PHC time in addition to
-a pointer to the adapter.
+To keep the PCS timer and PHY timer in sync, every few cycles (testing
+seems to indicate every 8 cycles) the PHY timer is copied to the PCS timer.
+On other cycles, the PCS timer is incremented by a value determined from
+the PCS clock rate.
 
-As a first step, refactor the driver to store the existing cached PHC time
-in ice_adapter, instead of per-PF in each ice_ptp structure and in the Rx
-rings.
+Crucially, the copy of the PHY timer is skipped if the current value of the
+PHY timer is lower than the PCS timer (*and* on this cycle the regular PCS
+clock increment is also skipped).
 
-Create a struct ice_phc structure to store the PTP Hardware Clock fields,
-and embed it in ice_adapter. Store a pointer to the PHC structure in the Rx
-rings, replacing the cached_phctime.
+During normal operation, the PCS timer will tick from its own source for 7
+ticks then copy the PCS timer. If the PCS timer is slightly ahead, then PHY
+timer update is skipped, and the PCS timer skips an update every 8 clock
+cycles until it is back in alignment with the PHY timer.
 
-Pass a pointer to the PHC structure to ice_ptp_extend_32b_ts() and obtain
-the cached time from that structure.
+Unfortunately, this hardware logic did not take into account manual
+adjustments to the PHY. If the PHY timer is adjusted backwards, (or if a
+forward adjustment causes the PHY timer to overflow), the PHY to PCS sync
+will not occur again until the PCS timer wraps back around to zero. In the
+worst case, an adjustment could land the PHY timer to just below the PCS
+timer just after it wraps around. PHY to PCS syncs would stop for ~3.6
+seconds.
 
-Modify the ice_ptp_update_cached_phctime(), removing logic to update the
-cached time within the Rx rings. Convert it to a void function since it can
-no longer fail in a meaningful way.
+During this time, the Tx and Rx timestamps will read from the PCS timer.
+These timestamps will be fed into the timestamp extension algorithm which
+will produce incoherent results, and data will be fed into the PTP
+application servo. During the invalid window, faulty timestamps will cause
+the servo to steer incorrectly, likely away from the true target time.
+After the PCS timer synchronizes again, the timestamps will return to
+normal. However, the servo may have steered the clock incorrectly. In
+default ptp4l configurations, direct clock adjustment is only performed
+once during startup. This forces the application to use frequency slewing
+to correct any remaining offset. With slow servo parameters, this can take
+a *very* long time. In some setups, we had reports of taking several
+minutes to nearly an hour before stabilizing, and in some configurations
+the servo was unable to ever recover. Note that this issue with the PCS
+synchronization happens regardless of *how* the PHY timer is set, either
+with the ICE_PTP_ADJ_TIME or ICE_PTP_INIT_TIME.
 
-Change ice_ptp_periodic_work() to check ice_pf_src_tmr_owned() and only
-call ice_ptp_update_cached_phctime() for the clock owner. To ensure a
-consistent update after the clock adjustments, use the PTP lock mutex to
-serialize the calls to ice_ptp_update_cached_phctime(). The callers that
-update the clock do already acquire this lock. Extend the critical section
-so that it covers the ice_ptp_reset_cached_phctime() as well. This ensures
-that a periodic update which coincides with a clock adjustment will either
-happen before the update or will see the adjusted clock after it has
-finished updating. This work also aligns with the long term goal of using
-the PTP lock as the primary mutex for all operations that affect the clock
-state.
+Note that adjustments work properly on the MAC timer, and indeed on the
+first-layer PHY timer value that the driver can read over the sideband
+queue. Only the PCS timer (which is inaccessible to the driver) fails to
+adjust. This made tracking the precise origin of the failure difficult.
 
-Note that performing a cached update only on the clock owner does mean that
-the late_cached_phc_updates ethtool stat now only has meaning on the clock
-owning PF and will remain zero on other PFs.
+To handle this, the most robust solution is to simply not adjust the
+hardware clock directly. The kernel already has struct timecounter and
+struct cyclecounter for representing hardware counters that cannot handle
+64-bits of precision. Indeed, the PHY timer already is only 32 bits, and
+ice has used its own custom logic in ice_ptp_extend_32b_ts to extend
+timestamps without using a timecounter.
 
-Since the Rx path now has access to the PHC structure, move the timeout
-check from ice_ptp_extend_40b_ts() into ice_ptp_extend_32b_ts(). This
-ensures that Rx timestamps also get discarded if the cached PHC update
-becomes stale.
+This makes switching to a timecounter fairly straight forward in most
+cases. However, directly switching to timecounter would affect many product
+families and devices. Only the E825 family is known to have the PCS timer
+issues. In particular, the VF PTP Rx timestamping requires modifications to
+the virtchnl interface for it to work properly with the timecounter. That
+work would require significant development which would delay fixing the
+E825 issues.
 
-When restoring the clock time, the driver currently uses the last cached
-copy of the PHC time, and adds the time the device took in reset. This is
-not very precise, since the time delta is calculated from a timestamp
-captured at the end of ice_ptp_prepare_for_reset(). Instead, replace using
-jiffies for the stale timestamp check with ktime values, storing the full
-ktime instead of jiffies in ice_ptp_update_cached_phctime(). When
-calculating the elapsed time, use the time since that last update instead.
-This is more precise than the original but is still an approximation and
-not intended to be perfectly accurate. If the update_time is zero, then
-fall back to just using the current time according to the system clock.
-This method also avoids needing to keep an extra copy of the PHC time or
-reset ktime in the PTP structure.
+For now, only switch to the timecounter for E825, while leaving the rest of
+the devices alone. Once the timecounter work has stabilized and all
+remaining gaps (including VF Rx timestamping) are ready, we plan to switch
+all devices to the timecounter mode in the future for consistency and to
+address the limitations of the hardware adjustment logic mentioned above.
+However, for now limiting to E825 will limit the scope of potential known
+and unknown regressions on legacy deployments.
 
-To protect readers from concurrent update, use a seqcount_latch_t which
-directs the ice_ptp_extend_32b_ts() to read from the secondary copy if it
-interrupts a writer. This ensures a consistent read of the update_time and
-cached_time, and will be even more necessary for the upcoming introduction
-of the timecounter.
+The timecounter and cyclecounter are embedded within the recently
+introduced ice_phc structure. They are initialized as part of ice_adapter.
+Locking and concurrency requirements for access are a bit awkward. The
+timestamps are extended from multiple places including the Rx hotpath, the
+Tx IRQ function, and the Tx IRQ thread function. The timecounter is updated
+as part of .adjtime and .settime64 callbacks, as well as periodically from
+the clock owner kworker. The updates are expected to be rare relative to
+reads, and we want to avoidt  a global lock on the readers.
 
-These changes eliminate failure points from the cached PHC time update,
-reduce needless duplicate work across PFs, and ensure consistency of the
-cached time update w.r.t clock adjustments. They also pave the way for
-introduction of a timecounter in a following change.
+As with the legacy flow, writers will first perform the update on the first
+timecounter, then latch and finish by copying the values from the first
+counter to the second. Readers that preempt the writer will be directed to
+the non-modified copy and see a clean status. If the writer preempts the
+reader, then the sequence counter is invalid and the reader will re-try.
 
-Careful readers may note that non-owner PFs now completely depend on the
-clock owner PF being loaded and operational to ensure the cached time is up
-to date, as they will start discarding timestamps 2 seconds after the last
-update. However, PTP already has a strong dependency on the clock owner PF.
-Only the owner initializes the PHC MAC timer and exposes the PTP clock
-device. E822 and E825 devices also depend on the clock owner miscellaneous
-IRQ for handling all Tx timestamps. PTP also will not behave right under
-PCIe device passthru unless all PFs are assigned into the same VM, due to
-depending on coordination via the ice_adapter structure. This is a
-limitation due to the quirks of the device design.
+With the exception of ice_ptp_extend_32b_ts(), the reader and writer logic
+are embedded in helper functions to enable handling of the seqcount_latch_t
+logic. For timestamp extension, the sequence counter is handled specially
+in order to correctly handle the update_time in addition to the
+timecounter.
 
-The Rx path now requires accessing the PHC structure via a dereference and
-performs the ktime timeout check which may impact performance. However,
-this ensures that Rx timestamps do not get extended on stale data and
-access to the PHC is required for the timecounter refactor anyways.
+In most places, the timecounter is a drop-in replacement for existing
+logic, including using ice_phc_init instead of ice_ptp_write_init and
+ice_phc_adjtime instead of ice_ptp_write_adj.
+
+The ice_ptp_update_cached_phctime will conditionally handle whether to
+update the cached_time value, or perform a timecounter_read(). To minimize
+the risk of contention, this is the only place which actually performs a
+timecounter_read(). In this way, only the periodic thread and the actual
+modifications through reset, .settime64 and .adjtime need the writer lock.
+
+All other accesses to time values use ice_phc_get_phase() when
+phc->use_timecounter is enabled, ensuring that the timecounter phase offset
+is handled, including external timestamp events, gettime, cross
+timestamping, and periodic output signals. This is preferred over
+timecounter_cyc2time because these flows already have a full 64-bit
+timestamp and do not need masking for extension.
+
+The SO_TX_TIME needs to compensate for the timecounter phase and uses
+ice_phc_get_phase() which computes the difference between the cycle_last
+and nsec fields. Note that the cyclecounter mask is 32bits to allow
+extending the shorter PHY timestamps. However, the cyclecounter still reads
+and reports the "full" 64 bit value from the MAC. This is important since
+phase adjustments need to convert from the timecounter to the MAC timer
+which keeps counting the higher bits after a rollover.
+
+Periodic output signal programming is a slightly tricky conversion:
+The ice_ptp_cfg_perout() function programs the SDP output signals. For
+timecounter, the clk time is adjusted using ice_phc_get_phase to convert to
+the timecounter domain. Then, the timecounter phase is subtracted from the
+requested start time. This works because the MAC timer still maintains the
+full 96 bits, so even if it overflows, we can still reliably program start
+times more than 4 seconds in the future.
+
+Finally, VF PTP features are disabled for the devices using the
+timecounter (currently only E825). To support this feature, the virtchnl
+interface must be extended to handle the timecounter phase appropriately
+which will require its own development work including modification to the
+VF driver. This is being investigated and planned in the future, and will
+be a requirement before we enable timecounter mode for any other device
+family.
+
+Careful readers may note that the driver still performs ICE_PTP_ADJ_TIME on
+the PHY timers after a device reset and when the PHY needs to be
+reinitialized at link up. The PHY must be adjusted to align with the MAC
+time in order for timestamps to be accurate. These adjustments are safe
+because the PHY restart procedure performs a PHY soft reset which forces
+the PHY to reinitialize to zero, and then be forward corrected as part of
+the ice_sync_phy_timer_eth56g() procedure. The soft reset was introduced as
+part of commit 24e335fff462 ("ice: E825: perform a soft reset when starting
+the PHY timer").
 
 Signed-off-by: Jacob Keller <jacob.e.keller@intel.com>
 ---
- drivers/net/ethernet/intel/ice/ice_adapter.h |  36 ++++-
- drivers/net/ethernet/intel/ice/ice_ptp.h     |   6 -
- drivers/net/ethernet/intel/ice/ice_txrx.h    |   4 +-
- drivers/net/ethernet/intel/ice/ice_adapter.c |   3 +
- drivers/net/ethernet/intel/ice/ice_ethtool.c |   1 -
- drivers/net/ethernet/intel/ice/ice_lib.c     |   2 +-
- drivers/net/ethernet/intel/ice/ice_ptp.c     | 207 ++++++++++++---------------
- 7 files changed, 132 insertions(+), 127 deletions(-)
+ drivers/net/ethernet/intel/ice/ice_adapter.h   |  17 ++
+ drivers/net/ethernet/intel/ice/ice_ptp.h       |  12 +
+ drivers/net/ethernet/intel/ice/ice_trace.h     |  18 +-
+ drivers/net/ethernet/intel/ice/ice_txrx.h      |   1 +
+ drivers/net/ethernet/intel/ice/ice_adapter.c   |  25 +-
+ drivers/net/ethernet/intel/ice/ice_ptp.c       | 333 ++++++++++++++++++++++---
+ drivers/net/ethernet/intel/ice/ice_txrx.c      |   7 +
+ drivers/net/ethernet/intel/ice/virt/virtchnl.c |   7 +-
+ 8 files changed, 383 insertions(+), 37 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/ice/ice_adapter.h b/drivers/net/ethernet/intel/ice/ice_adapter.h
-index 2b0ecd2f772f..9bddf30e9430 100644
+index 9bddf30e9430..fa910c2a4b53 100644
 --- a/drivers/net/ethernet/intel/ice/ice_adapter.h
 +++ b/drivers/net/ethernet/intel/ice/ice_adapter.h
-@@ -6,6 +6,7 @@
- 
- #include <linux/types.h>
- #include <linux/mutex.h>
-+#include <linux/seqlock.h>
+@@ -9,6 +9,7 @@
+ #include <linux/seqlock.h>
  #include <linux/srcu.h>
  #include <linux/spinlock_types.h>
++#include <linux/timecounter.h>
  
-@@ -34,6 +35,35 @@ struct ice_port_list {
- 	struct srcu_struct srcu;
+ #include <net/devlink.h>
+ 
+@@ -39,14 +40,25 @@ struct ice_port_list {
+  * struct ice_phc - PTP Hardware Clock fields
+  *
+  * Structure used for handling the timestamp extension logic for this device.
++ * Devices will either use the legacy timestamp extension logic or
++ * a timecounter, not both.
++ *
++ * For simplicity, the timecounter fields are initialized as part of creating
++ * the ice_adapter regardless of whether the device will actually use them.
+  *
+  * Legacy timestamp extension fields:
+  * @cached_time: Cached copy of the PHC time for timestamp extension
+  *
++ * struct timecounter fields:
++ * @tc: timecounter representing the current time. Accessed via seq to allow
++ *      lockless readers during updates.
++ * @cc: cyclecounter underlying the timecounter
++ *
+  * General fields:
+  * @update_time: Monotonic time when PHC was last updated
+  * @seq: seqcount_latch_t used to protect readers, directing them to the
+  *       secondary copy during an update.
++ * @use_timecounter: if true, the device uses the timecounter
+  *
+  * Readers are lockless and rely on the latched sequence counter for
+  * a consistent view of the most recent update, even if they interrupt
+@@ -59,9 +71,14 @@ struct ice_phc {
+ 	/* Legacy timestamp extension fields */
+ 	u64 cached_time[2];
+ 
++	/* struct timecounter fields */
++	struct timecounter tc[2];
++	struct cyclecounter cc;
++
+ 	/* General fields */
+ 	ktime_t update_time[2];
+ 	seqcount_latch_t seq;
++	bool use_timecounter;
  };
  
-+/**
-+ * struct ice_phc - PTP Hardware Clock fields
-+ *
-+ * Structure used for handling the timestamp extension logic for this device.
-+ *
-+ * Legacy timestamp extension fields:
-+ * @cached_time: Cached copy of the PHC time for timestamp extension
-+ *
-+ * General fields:
-+ * @update_time: Monotonic time when PHC was last updated
-+ * @seq: seqcount_latch_t used to protect readers, directing them to the
-+ *       secondary copy during an update.
-+ *
-+ * Readers are lockless and rely on the latched sequence counter for
-+ * a consistent view of the most recent update, even if they interrupt
-+ * a writer.
-+ *
-+ * Writers must acquire the adapter->ptp_lock mutex to ensure that the
-+ * periodic task cannot race with clock adjustment callbacks.
-+ */
-+struct ice_phc {
-+	/* Legacy timestamp extension fields */
-+	u64 cached_time[2];
-+
-+	/* General fields */
-+	ktime_t update_time[2];
-+	seqcount_latch_t seq;
-+};
-+
  /**
-  * struct ice_adapter - PCI adapter resources shared across PFs
-  * @devlink: ice adapter's devlink (whole dev devlink)
-@@ -44,7 +74,10 @@ struct ice_port_list {
-  *               Index 0 = PHY0, index 1 = PHY1. Used on E825C devices.
-  * @cgu_synce_lock: Mutex serializing changes of the CGU registers R10 and R11,
-  *                  which all PFs reach. Used on E825C devices.
-- * @ptp_lock: Protect access to the PTP hardware Clock.
-+ * @ptp_lock: Protects driver PTP interactions including:
-+ *             - Protect access to the PTP Hardware Clock timer commands
-+ *             - Protect writes to the PHC timestamp extension fields
-+ * @phc: PTP Hardware Clock fields
-  * @ctrl_pf: Control PF of the adapter
-  * @ports: Ports list
-  */
-@@ -62,6 +95,7 @@ struct ice_adapter {
- 
- 	/* Protects access to the PTP Hardware Clock */
- 	struct mutex ptp_lock;
-+	struct ice_phc phc;
- 	struct ice_pf *ctrl_pf;
- 	struct ice_port_list ports;
- };
 diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.h b/drivers/net/ethernet/intel/ice/ice_ptp.h
-index ade3ead2c494..3ae8148a6484 100644
+index 3ae8148a6484..53e8f76aa808 100644
 --- a/drivers/net/ethernet/intel/ice/ice_ptp.h
 +++ b/drivers/net/ethernet/intel/ice/ice_ptp.h
-@@ -234,8 +234,6 @@ struct ice_ptp_pin_desc {
-  * @tx_interrupt_mode: the TX interrupt mode for the PTP clock
-  * @port: data for the PHY port initialization procedure
-  * @work: delayed work function for periodic tasks
-- * @cached_phc_time: a cached copy of the PHC time for timestamp extension
-- * @cached_phc_jiffies: jiffies when cached_phc_time was last updated
-  * @kworker: kwork thread for handling periodic work
-  * @ext_ts_irq: the external timestamp IRQ in use
-  * @pin_desc: structure defining pins
-@@ -246,7 +244,6 @@ struct ice_ptp_pin_desc {
-  * @clock: pointer to registered PTP clock device
-  * @tstamp_config: hardware timestamping configuration
-  * @tx_refclks: bitmaps table to store the information about TX reference clocks
-- * @reset_time: kernel time after clock stop on reset
-  * @tx_hwtstamp_good: number of completed Tx timestamp requests
-  * @tx_hwtstamp_skipped: number of Tx time stamp requests skipped
-  * @tx_hwtstamp_timeouts: number of Tx skbs discarded with no time stamp
-@@ -269,8 +266,6 @@ struct ice_ptp {
- 	enum ice_ptp_tx_interrupt tx_interrupt_mode;
- 	struct ice_ptp_port port;
- 	struct kthread_delayed_work work;
--	u64 cached_phc_time;
--	unsigned long cached_phc_jiffies;
- 	struct kthread_worker *kworker;
- 	u8 ext_ts_irq;
- 	struct ptp_pin_desc pin_desc[ICE_N_PINS_MAX];
-@@ -281,7 +276,6 @@ struct ice_ptp {
- 	struct ptp_clock *clock;
- 	struct kernel_hwtstamp_config tstamp_config;
- 	unsigned long tx_refclks[ICE_E825_MAX_PHYS][ICE_REF_CLK_MAX];
--	u64 reset_time;
- 	u64 tx_hwtstamp_good;
- 	u32 tx_hwtstamp_skipped;
- 	u32 tx_hwtstamp_timeouts;
+@@ -324,6 +324,8 @@ irqreturn_t ice_ptp_ts_irq(struct ice_pf *pf);
+ bool ice_ptp_tx_tstamps_pending(struct ice_pf *pf);
+ u64 ice_ptp_read_src_clk_reg(struct ice_pf *pf,
+ 			     struct ptp_system_timestamp *sts);
++u64 ice_ptp_read_cycles(struct cyclecounter *cc);
++s64 ice_phc_get_phase(struct ice_phc *phc);
+ 
+ u64 ice_ptp_get_rx_hwts(const union ice_32b_rx_flex_desc *rx_desc,
+ 			const struct ice_pkt_ctx *pkt_ctx);
+@@ -380,6 +382,16 @@ static inline u64 ice_ptp_read_src_clk_reg(struct ice_pf *pf,
+ 	return 0;
+ }
+ 
++static inline u64 ice_ptp_read_cycles(struct cyclecounter *cc)
++{
++	return 0;
++}
++
++static inline s64 ice_phc_get_phase(struct ice_phc *phc)
++{
++	return 0;
++}
++
+ static inline u64
+ ice_ptp_get_rx_hwts(const union ice_32b_rx_flex_desc *rx_desc,
+ 		    const struct ice_pkt_ctx *pkt_ctx)
+diff --git a/drivers/net/ethernet/intel/ice/ice_trace.h b/drivers/net/ethernet/intel/ice/ice_trace.h
+index 7c43683a77d4..40c710a1d8b7 100644
+--- a/drivers/net/ethernet/intel/ice/ice_trace.h
++++ b/drivers/net/ethernet/intel/ice/ice_trace.h
+@@ -263,19 +263,27 @@ DEFINE_TX_TSTAMP_OP_EVENT(ice_tx_tstamp_complete);
+ 
+ /* Trace event for Rx timestamp */
+ TRACE_EVENT(ice_rx_hwtstamp,
+-	    TP_PROTO(u64 cached_time, u32 ts_high, u64 ts_ns),
++	    TP_PROTO(int timecounter, u64 cycle_last, u64 nsec,
++		     u64 cached_time, u32 ts_high, u64 ts_ns),
+ 
+-	    TP_ARGS(cached_time, ts_high, ts_ns),
++	    TP_ARGS(timecounter, cycle_last, nsec, cached_time, ts_high, ts_ns),
+ 
+-	    TP_STRUCT__entry(__field(u64, cached_time)
++	    TP_STRUCT__entry(__field(int, timecounter)
++			     __field(u64, cycle_last)
++			     __field(u64, nsec)
++			     __field(u64, cached_time)
+ 			     __field(u32, ts_high)
+ 			     __field(u64, ts_ns)),
+ 
+-	    TP_fast_assign(__entry->cached_time = cached_time;
++	    TP_fast_assign(__entry->timecounter = timecounter;
++			   __entry->cycle_last = cycle_last;
++			   __entry->nsec = nsec;
++			   __entry->cached_time = cached_time;
+ 			   __entry->ts_high = ts_high;
+ 			   __entry->ts_ns = ts_ns;),
+ 
+-	    TP_printk("cached_time=%llu ts_high=%u ts_ns=%llu",
++	    TP_printk("timecounter=%d cycle_last=%llu nsec=%llu cached_time=%llu ts_high=%u ts_ns=%llu",
++		      __entry->timecounter, __entry->cycle_last, __entry->nsec,
+ 		      __entry->cached_time, __entry->ts_high, __entry->ts_ns)
+ );
+ 
 diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.h b/drivers/net/ethernet/intel/ice/ice_txrx.h
-index 5e517f219379..83a34322e0d3 100644
+index 83a34322e0d3..095513c22ebc 100644
 --- a/drivers/net/ethernet/intel/ice/ice_txrx.h
 +++ b/drivers/net/ethernet/intel/ice/ice_txrx.h
-@@ -221,7 +221,7 @@ enum ice_tx_ring_flags {
- };
- 
- struct ice_pkt_ctx {
--	u64 cached_phctime;
+@@ -266,6 +266,7 @@ enum ice_dynamic_itr {
+ /* descriptor ring, associated with a VSI */
+ struct ice_tstamp_ring {
+ 	struct ice_tx_ring *tx_ring;	/* Backreference to associated Tx ring */
 +	struct ice_phc *phc;
- 	__be16 vlan_proto;
- };
- 
-@@ -321,7 +321,7 @@ struct ice_rx_ring {
- 	union {
- 		struct ice_pkt_ctx pkt_ctx;
- 		struct {
--			u64 cached_phctime;
-+			struct ice_phc *phc;
- 			__be16 vlan_proto;
- 		};
- 	};
+ 	dma_addr_t dma;			/* physical address of ring */
+ 	struct rcu_head rcu;            /* to avoid race on free */
+ 	u8 __iomem *tail;
 diff --git a/drivers/net/ethernet/intel/ice/ice_adapter.c b/drivers/net/ethernet/intel/ice/ice_adapter.c
-index 7ede9933a1ee..29be4c7c7d93 100644
+index 29be4c7c7d93..469b1fa86e11 100644
 --- a/drivers/net/ethernet/intel/ice/ice_adapter.c
 +++ b/drivers/net/ethernet/intel/ice/ice_adapter.c
-@@ -2,6 +2,7 @@
- // SPDX-FileCopyrightText: Copyright Red Hat
+@@ -15,6 +15,17 @@
+ #define ICE_ADAPTER_INDEX_E825C	\
+ 	(ICE_DEV_ID_E825C_BACKPLANE | ICE_ADAPTER_FIXED_INDEX)
  
- #include <linux/pci.h>
-+#include <linux/seqlock.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
- #include <linux/srcu.h>
-@@ -59,6 +60,8 @@ static int ice_adapter_init(void *priv, void *init_param)
++static bool ice_adapter_use_timecounter(const struct ice_hw *hw)
++{
++	switch (hw->mac_type) {
++	case ICE_MAC_GENERIC_3K_E825:
++		return true;
++	default:
++		/* Keep legacy approach for other device families */
++		return false;
++	}
++}
++
+ static u64 ice_adapter_index(struct pci_dev *pdev)
+ {
+ 	switch (pdev->device) {
+@@ -39,6 +50,7 @@ static u64 ice_adapter_index(struct pci_dev *pdev)
+ 
+ static int ice_adapter_init(void *priv, void *init_param)
+ {
++	const struct ice_hw *hw = init_param;
+ 	struct ice_adapter *adapter = priv;
+ 	struct devlink *devlink;
+ 	int err;
+@@ -60,8 +72,18 @@ static int ice_adapter_init(void *priv, void *init_param)
  	INIT_LIST_HEAD(&adapter->ports.list);
  	mutex_init(&adapter->ptp_lock);
  
-+	seqcount_latch_init(&adapter->phc.seq);
++	adapter->phc.cc.mask = CYCLECOUNTER_MASK(32);
++	adapter->phc.cc.mult = 1;
++	adapter->phc.cc.shift = 0;
++	adapter->phc.cc.read = ice_ptp_read_cycles;
++
++	timecounter_init(&adapter->phc.tc[0], &adapter->phc.cc, 0);
++	timecounter_init(&adapter->phc.tc[1], &adapter->phc.cc, 0);
++
+ 	seqcount_latch_init(&adapter->phc.seq);
+ 
++	adapter->phc.use_timecounter = ice_adapter_use_timecounter(hw);
 +
  	return 0;
  }
  
-diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-index dec43c50223d..3bdce067672a 100644
---- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-@@ -3338,7 +3338,6 @@ ice_set_ringparam(struct net_device *netdev, struct ethtool_ringparam *ring,
- 		/* clone ring and setup updated count */
- 		rx_rings[i] = *vsi->rx_rings[i];
- 		rx_rings[i].count = new_rx_cnt;
--		rx_rings[i].cached_phctime = pf->ptp.cached_phc_time;
- 		rx_rings[i].desc = NULL;
- 		rx_rings[i].xdp_buf = NULL;
- 		rx_rings[i].xdp_rxq = (struct xdp_rxq_info){ };
-diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
-index 91c88bb7f427..2763faf783dc 100644
---- a/drivers/net/ethernet/intel/ice/ice_lib.c
-+++ b/drivers/net/ethernet/intel/ice/ice_lib.c
-@@ -1527,7 +1527,7 @@ static int ice_vsi_alloc_rings(struct ice_vsi *vsi)
- 		ring->vsi = vsi;
- 		ring->netdev = vsi->netdev;
- 		ring->count = vsi->num_rx_desc;
--		ring->cached_phctime = pf->ptp.cached_phc_time;
-+		ring->phc = &pf->adapter->phc;
+@@ -98,6 +120,7 @@ static const struct devlink_ops ice_adapter_devlink_ops = {
+  */
+ struct ice_adapter *ice_adapter_get(struct pci_dev *pdev)
+ {
++	struct ice_pf *pf = pci_get_drvdata(pdev);
+ 	struct ice_adapter *adapter;
+ 	struct devlink *devlink;
+ 	char devlink_id[32];
+@@ -106,7 +129,7 @@ struct ice_adapter *ice_adapter_get(struct pci_dev *pdev)
+ 	index = ice_adapter_index(pdev);
+ 	snprintf(devlink_id, sizeof(devlink_id), "ice:%llx", index);
+ 	devlink = devlink_shd_get(devlink_id, &ice_adapter_devlink_ops,
+-				  sizeof(*adapter), NULL, pdev->dev.driver);
++				  sizeof(*adapter), &pf->hw, pdev->dev.driver);
+ 	if (IS_ERR(devlink))
+ 		return ERR_CAST(devlink);
  
- 		WRITE_ONCE(vsi->rx_rings[i], ring);
- 	}
 diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ethernet/intel/ice/ice_ptp.c
-index f7f953f89734..db29adc75077 100644
+index db29adc75077..6691f3f92904 100644
 --- a/drivers/net/ethernet/intel/ice/ice_ptp.c
 +++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
-@@ -249,8 +249,9 @@ u64 ice_ptp_read_src_clk_reg(struct ice_pf *pf,
+@@ -247,6 +247,129 @@ u64 ice_ptp_read_src_clk_reg(struct ice_pf *pf,
+ 	return ((u64)hi << 32) | lo;
+ }
  
- /**
-  * ice_ptp_extend_32b_ts - Convert a 32b nanoseconds timestamp to 64b
-- * @cached_phc_time: recently cached copy of PHC time
-+ * @phc: PTP Hardware Clock structure
-  * @in_tstamp: Ingress/egress 32b nanoseconds timestamp value
-+ * @trace_rx: True if this call should trigger an Rx timestamp trace
-  *
-  * Hardware captures timestamps which contain only 32 bits of nominal
-  * nanoseconds, as opposed to the 64bit timestamps that the stack expects.
-@@ -284,13 +285,34 @@ u64 ice_ptp_read_src_clk_reg(struct ice_pf *pf,
-  * This is prevented by (a) periodically updating the cached PHC time once
-  * a second, and (b) discarding any Tx timestamp packet if it has waited for
-  * a timestamp for more than one second.
++/**
++ * ice_ptp_read_cycles - cyclecounter read() callback function
++ * @cc: the hardware cycle counter structure
 + *
-+ * Return: the extended timestamp value, or 0 if phc->update_time is stale.
-  */
--static u64 ice_ptp_extend_32b_ts(u64 cached_phc_time, u32 in_tstamp)
-+static u64 ice_ptp_extend_32b_ts(struct ice_phc *phc,
-+				 u32 in_tstamp, bool trace_rx)
- {
-+	u64 ns, cached_phc_time;
- 	u32 delta, phc_time_lo;
--	u64 ns;
-+	unsigned int seq, idx;
-+	ktime_t update_time;
++ * Read the PHC time via ice_ptp_read_src_clk_reg() and report it for use
++ * within timecounter_read() and timecounter_init().
++ *
++ * Although the cycle counter is masked to 32-bits for timestamp extension,
++ * this still reports the full 64-bit time to enable determining the phase
++ * difference between the PHC hardware value and the timecounter properly.
++ *
++ * Return: The current PHC timer value from the hardware on success.
++ *         Since failure cannot be meaningfully reported, return the previous
++ *         cycle_last value when unable to access the device.
++ */
++u64 ice_ptp_read_cycles(struct cyclecounter *cc)
++{
++	struct ice_adapter *adapter;
++	struct ice_phc *phc;
++	struct ice_pf *pf;
++	u64 time;
 +
-+	/* Get a consistent copy of the update_time and PHC time */
++	phc = container_of(cc, struct ice_phc, cc);
++	adapter = container_of(phc, struct ice_adapter, phc);
++
++	pf = adapter->ctrl_pf;
++	if (!pf)
++		return phc->tc[0].cycle_last;
++
++	time = ice_ptp_read_src_clk_reg(pf, NULL);
++
++	/* This function should only be called as part of timecounter_read() or
++	 * timecounter_init(). With the exception of the adapter structure
++	 * initialization, these are always under write_seqcount_latch_begin()
++	 * updating the first copy of the timecounter.
++	 */
++	phc->update_time[0] = ktime_get();
++	return time;
++}
++
++/**
++ * ice_phc_get_phase - Determine timecounter phase offset
++ * @phc: pointer to the PHC structure
++ *
++ * Compute the phase difference between the timecounter and the current
++ * hardware clock value. Note that the cycle counter reports the full
++ * 64-bits of nanoseconds, so this computes the phase difference between the
++ * timecounter and the full MAC timer which keeps counting after the lower
++ * 32-bits of GLTSYN_TIME_L overflow.
++ *
++ * Return: phase difference between the timecounter and the MAC timer.
++ */
++s64 ice_phc_get_phase(struct ice_phc *phc)
++{
++	unsigned int seq, idx;
++	s64 phase;
++
 +	do {
 +		seq = read_seqcount_latch(&phc->seq);
 +		idx = seq & 0x1;
 +
-+		update_time = phc->update_time[idx];
-+		cached_phc_time = phc->cached_time[idx];
++		phase = phc->tc[idx].nsec - phc->tc[idx].cycle_last;
 +	} while (read_seqcount_latch_retry(&phc->seq, seq));
 +
-+	/* Discard the timestamp if update_time isn't initialized */
-+	if (!update_time)
-+		return 0;
++	return phase;
++}
 +
-+	/* Discard the hardware timestamp if update_time is stale */
-+	if (ktime_ms_delta(ktime_get_coarse(), update_time) > 2000)
-+		return 0;
++/**
++ * ice_phc_init - Initialize PHC timecounter to new start value
++ * @phc: pointer to the PHC structure
++ * @init_tstamp: New initial value for the timecounter
++ *
++ * Initialize the PHC timecounter to a new offset. The latched sequence
++ * counter is used to ensure readers get a consistent view of the timecounter
++ * phase. We always pass the same cyclecounter structure, so the mask, frac,
++ * and cc fields always remain the same, and only the cycle_last and nsec
++ * fields must be propagated to the secondary structure.
++ */
++static void ice_phc_init(struct ice_phc *phc, u64 init_tstamp)
++{
++	struct ice_adapter *adapter =
++		container_of(phc, struct ice_adapter, phc);
++
++	lockdep_assert_held(&adapter->ptp_lock);
++
++	write_seqcount_latch_begin(&phc->seq);
++	timecounter_init(&phc->tc[0], &phc->cc, init_tstamp);
++	write_seqcount_latch(&phc->seq);
++	/* Update the secondary copy */
++	phc->tc[1].cycle_last = phc->tc[0].cycle_last;
++	phc->tc[1].nsec = phc->tc[0].nsec;
++	phc->update_time[1] = phc->update_time[0];
++	write_seqcount_latch_end(&phc->seq);
++}
++
++/**
++ * ice_phc_adjtime - Adjust PHC timecounter by delta
++ * @phc: pointer to the PHC structure
++ * @delta: the delta to adjust by
++ *
++ * Adjust the PHC timecounter offset by the provided delta. The latched
++ * sequence counter is used to ensure readers get a consistent view of the
++ * timecounter phase. The frac, mask, and cc fields always remain their
++ * initial values, so only cycle_last and nsec need to be propagated to the
++ * secondary timecounter structure.
++ */
++static void ice_phc_adjtime(struct ice_phc *phc, s64 delta)
++{
++	struct ice_adapter *adapter =
++		container_of(phc, struct ice_adapter, phc);
++
++	lockdep_assert_held(&adapter->ptp_lock);
++
++	write_seqcount_latch_begin(&phc->seq);
++	timecounter_adjtime(&phc->tc[0], delta);
++	write_seqcount_latch(&phc->seq);
++	/* Update the secondary copy */
++	phc->tc[1].cycle_last = phc->tc[0].cycle_last;
++	phc->tc[1].nsec = phc->tc[0].nsec;
++	phc->update_time[1] = phc->update_time[0];
++	write_seqcount_latch_end(&phc->seq);
++}
++
+ /**
+  * ice_ptp_extend_32b_ts - Convert a 32b nanoseconds timestamp to 64b
+  * @phc: PTP Hardware Clock structure
+@@ -258,6 +381,12 @@ u64 ice_ptp_read_src_clk_reg(struct ice_pf *pf,
+  * Note that the captured timestamp values may be 40 bits, but the lower
+  * 8 bits are sub-nanoseconds and generally discarded.
+  *
++ * For devices which use the timecounter, use timecounter_cyc2time to
++ * convert the 32-bit hardware timestamp in cycles to the full 64-bit
++ * nanoseconds.
++ *
++ * For other devices not using the timecounter:
++ *
+  * Extend the 32bit nanosecond timestamp using the following algorithm and
+  * assumptions:
+  *
+@@ -291,7 +420,7 @@ u64 ice_ptp_read_src_clk_reg(struct ice_pf *pf,
+ static u64 ice_ptp_extend_32b_ts(struct ice_phc *phc,
+ 				 u32 in_tstamp, bool trace_rx)
+ {
+-	u64 ns, cached_phc_time;
++	u64 ns, cached_phc_time, cycle_last, nsec;
+ 	u32 delta, phc_time_lo;
+ 	unsigned int seq, idx;
+ 	ktime_t update_time;
+@@ -303,6 +432,12 @@ static u64 ice_ptp_extend_32b_ts(struct ice_phc *phc,
  
--	/* Extract the lower 32 bits of the PHC time */
+ 		update_time = phc->update_time[idx];
+ 		cached_phc_time = phc->cached_time[idx];
++
++		if (phc->use_timecounter) {
++			cycle_last = phc->tc[idx].cycle_last;
++			nsec = phc->tc[idx].nsec;
++			ns = timecounter_cyc2time(&phc->tc[idx], in_tstamp);
++		}
+ 	} while (read_seqcount_latch_retry(&phc->seq, seq));
+ 
+ 	/* Discard the timestamp if update_time isn't initialized */
+@@ -313,6 +448,14 @@ static u64 ice_ptp_extend_32b_ts(struct ice_phc *phc,
+ 	if (ktime_ms_delta(ktime_get_coarse(), update_time) > 2000)
+ 		return 0;
+ 
++	/* The timestamp was already converted for timecounter mode */
++	if (phc->use_timecounter) {
++		if (trace_rx)
++			ice_trace(rx_hwtstamp, phc->use_timecounter,
++				  cycle_last, nsec, 0, in_tstamp, ns);
++		return ns;
++	}
++
  	phc_time_lo = (u32)cached_phc_time;
  
  	/* Calculate the delta between the lower 32bits of the cached PHC
-@@ -311,6 +333,9 @@ static u64 ice_ptp_extend_32b_ts(u64 cached_phc_time, u32 in_tstamp)
- 		ns = cached_phc_time + delta;
+@@ -334,7 +477,8 @@ static u64 ice_ptp_extend_32b_ts(struct ice_phc *phc,
  	}
  
-+	if (trace_rx)
-+		ice_trace(rx_hwtstamp, cached_phc_time, in_tstamp, ns);
-+
+ 	if (trace_rx)
+-		ice_trace(rx_hwtstamp, cached_phc_time, in_tstamp, ns);
++		ice_trace(rx_hwtstamp, phc->use_timecounter,
++			  0, 0, cached_phc_time, in_tstamp, ns);
+ 
  	return ns;
  }
- 
-@@ -334,7 +359,7 @@ static u64 ice_ptp_extend_32b_ts(u64 cached_phc_time, u32 in_tstamp)
-  * calling this function.
-  *
-  * Extract the 32bit nominal nanoseconds and extend them. Use the cached PHC
-- * time stored in the device private PTP structure as the basis for timestamp
-+ * time stored in the adapter PHC structure as the basis for timestamp
-  * extension.
-  *
-  * See ice_ptp_extend_32b_ts for a detailed explanation of the extension
-@@ -342,18 +367,17 @@ static u64 ice_ptp_extend_32b_ts(u64 cached_phc_time, u32 in_tstamp)
-  */
- static u64 ice_ptp_extend_40b_ts(struct ice_pf *pf, u64 in_tstamp)
- {
-+	struct ice_phc *phc = &pf->adapter->phc;
- 	const u64 mask = GENMASK_ULL(31, 0);
--	unsigned long discard_time;
-+	u64 ns;
- 
--	/* Discard the hardware timestamp if the cached PHC time is too old */
--	discard_time = pf->ptp.cached_phc_jiffies + msecs_to_jiffies(2000);
--	if (time_is_before_jiffies(discard_time)) {
-+	ns = ice_ptp_extend_32b_ts(phc, (in_tstamp >> 8) & mask, false);
-+
-+	/* A value of 0 indicates the timestamp was discarded */
-+	if (!ns)
- 		pf->ptp.tx_hwtstamp_discarded++;
--		return 0;
--	}
- 
--	return ice_ptp_extend_32b_ts(READ_ONCE(pf->ptp.cached_phc_time),
--				     (in_tstamp >> 8) & mask);
-+	return ns;
- }
- 
- /**
-@@ -957,68 +981,46 @@ static int ice_ptp_init_tx(struct ice_pf *pf, struct ice_ptp_tx *tx, u8 port)
- }
- 
- /**
-- * ice_ptp_update_cached_phctime - Update the cached PHC time values
-+ * ice_ptp_update_cached_phctime - Update the cached PHC time value
+@@ -984,7 +1128,8 @@ static int ice_ptp_init_tx(struct ice_pf *pf, struct ice_ptp_tx *tx, u8 port)
+  * ice_ptp_update_cached_phctime - Update the cached PHC time value
   * @pf: Board specific private structure
   *
-- * This function updates the system time values which are cached in the PF
-- * structure and the Rx rings.
-+ * Update the cached PHC time used for timestamp extension.
+- * Update the cached PHC time used for timestamp extension.
++ * For devices that use a timecounter structure, update the timecounter.
++ * Otherwise, update the cached PHC time used for timestamp extension.
   *
-- * This function must be called periodically to ensure that the cached value
-- * is never more than 2 seconds old.
-+ * This function must be called periodically by the clock owner to ensure that
-+ * the timecounter or cached value is never more than 2 seconds old.
-  *
-- * Note that the cached copy in the PF PTP structure is always updated, even
-- * if we can't update the copy in the Rx rings.
-- *
-- * Return:
-- * * 0 - OK, successfully updated
-- * * -EAGAIN - PF was busy, need to reschedule the update
-+ * Context: Must hold the ice_hw_to_ptp_lock().
-  */
--static int ice_ptp_update_cached_phctime(struct ice_pf *pf)
-+static void ice_ptp_update_cached_phctime(struct ice_pf *pf)
- {
-+	struct ice_phc *phc = &pf->adapter->phc;
+  * This function must be called periodically by the clock owner to ensure that
+  * the timecounter or cached value is never more than 2 seconds old.
+@@ -997,7 +1142,6 @@ static void ice_ptp_update_cached_phctime(struct ice_pf *pf)
  	struct device *dev = ice_pf_to_dev(pf);
--	unsigned long update_before;
-+	struct ice_hw *hw = &pf->hw;
-+	ktime_t now;
- 	u64 systime;
--	int i;
-+	s64 delta;
+ 	struct ice_hw *hw = &pf->hw;
+ 	ktime_t now;
+-	u64 systime;
+ 	s64 delta;
  
--	update_before = pf->ptp.cached_phc_jiffies + msecs_to_jiffies(2000);
--	if (pf->ptp.cached_phc_time &&
--	    time_is_before_jiffies(update_before)) {
--		unsigned long time_taken = jiffies - pf->ptp.cached_phc_jiffies;
-+	lockdep_assert_held(ice_hw_to_ptp_lock(hw));
+ 	lockdep_assert_held(ice_hw_to_ptp_lock(hw));
+@@ -1012,14 +1156,26 @@ static void ice_ptp_update_cached_phctime(struct ice_pf *pf)
  
--		dev_warn(dev, "%u msecs passed between update to cached PHC time\n",
--			 jiffies_to_msecs(time_taken));
-+	now = ktime_get();
-+	delta = ktime_ms_delta(now, phc->update_time[0]);
-+	if (phc->update_time[0] && delta > 2000) {
-+		dev_warn(dev, "%lld msecs passed between update to cached PHC time\n",
-+			 delta);
- 		pf->ptp.late_cached_phc_updates++;
- 	}
+ 	write_seqcount_latch_begin(&phc->seq);
  
-+	write_seqcount_latch_begin(&phc->seq);
+-	/* Read the current PHC time */
+-	systime = ice_ptp_read_src_clk_reg(pf, NULL);
++	if (phc->use_timecounter) {
++		(void)timecounter_read(&phc->tc[0]);
++	} else {
++		u64 systime;
 +
- 	/* Read the current PHC time */
- 	systime = ice_ptp_read_src_clk_reg(pf, NULL);
++		/* Read the current PHC time */
++		systime = ice_ptp_read_src_clk_reg(pf, NULL);
++
++		phc->cached_time[0] = systime;
++		phc->update_time[0] = now;
++	}
  
--	/* Update the cached PHC time stored in the PF structure */
--	WRITE_ONCE(pf->ptp.cached_phc_time, systime);
--	WRITE_ONCE(pf->ptp.cached_phc_jiffies, jiffies);
--
--	if (test_and_set_bit(ICE_CFG_BUSY, pf->state))
--		return -EAGAIN;
--
--	ice_for_each_vsi(pf, i) {
--		struct ice_vsi *vsi = pf->vsi[i];
--		int j;
--
--		if (!vsi)
--			continue;
--
--		if (vsi->type != ICE_VSI_PF)
--			continue;
--
--		ice_for_each_rxq(vsi, j) {
--			if (!vsi->rx_rings[j])
--				continue;
--			WRITE_ONCE(vsi->rx_rings[j]->cached_phctime, systime);
--		}
--	}
--	clear_bit(ICE_CFG_BUSY, pf->state);
--
--	return 0;
-+	phc->cached_time[0] = systime;
-+	phc->update_time[0] = now;
-+	write_seqcount_latch(&phc->seq);
-+	phc->cached_time[1] = systime;
-+	phc->update_time[1] = now;
-+	write_seqcount_latch_end(&phc->seq);
+-	phc->cached_time[0] = systime;
+-	phc->update_time[0] = now;
+ 	write_seqcount_latch(&phc->seq);
+-	phc->cached_time[1] = systime;
+-	phc->update_time[1] = now;
++	if (phc->use_timecounter) {
++		phc->tc[1].cycle_last = phc->tc[0].cycle_last;
++		phc->tc[1].nsec = phc->tc[0].nsec;
++	} else {
++		phc->cached_time[1] = phc->cached_time[0];
++	}
++	phc->update_time[1] = phc->update_time[0];
+ 	write_seqcount_latch_end(&phc->seq);
  }
  
- /**
-@@ -1027,34 +1029,13 @@ static int ice_ptp_update_cached_phctime(struct ice_pf *pf)
-  *
-  * This function must be called when the cached PHC time is no longer valid,
-  * such as after a time adjustment. It marks any currently outstanding Tx
-- * timestamps as stale and updates the cached PHC time for both the PF and Rx
-- * rings.
-+ * timestamps as stale and updates the cached PHC time.
-  *
-- * If updating the PHC time cannot be done immediately, a warning message is
-- * logged and the work item is scheduled immediately to minimize the window
-- * with a wrong cached timestamp.
-+ * Context: Must hold the ice_hw_to_ptp_lock().
+@@ -1566,6 +1722,7 @@ static int ice_ptp_adjfine(struct ptp_clock_info *info, long scaled_ppm)
   */
- static void ice_ptp_reset_cached_phctime(struct ice_pf *pf)
+ void ice_ptp_extts_event(struct ice_pf *pf)
  {
--	struct device *dev = ice_pf_to_dev(pf);
--	int err;
--
--	/* Update the cached PHC time immediately if possible, otherwise
--	 * schedule the work item to execute soon.
--	 */
--	err = ice_ptp_update_cached_phctime(pf);
--	if (err) {
--		/* If another thread is updating the Rx rings, we won't
--		 * properly reset them here. This could lead to reporting of
--		 * invalid timestamps, but there isn't much we can do.
--		 */
--		dev_warn(dev, "%s: ICE_CFG_BUSY, unable to immediately update cached PHC time\n",
--			 __func__);
--
--		/* Queue the work item to update the Rx rings when possible */
--		kthread_queue_delayed_work(pf->ptp.kworker, &pf->ptp.work,
--					   msecs_to_jiffies(10));
--	}
-+	ice_ptp_update_cached_phctime(pf);
++	struct ice_phc *phc = &pf->adapter->phc;
+ 	struct ptp_clock_event event;
+ 	struct ice_hw *hw = &pf->hw;
+ 	u8 chan, tmr_idx;
+@@ -1592,6 +1749,9 @@ void ice_ptp_extts_event(struct ice_pf *pf)
+ 		hi = rd32(hw, GLTSYN_EVNT_H(chan, tmr_idx));
+ 		event.timestamp = (u64)hi << 32 | lo;
  
- 	/* Mark any outstanding timestamps as stale, since they might have
- 	 * been captured in hardware before the time update. This could lead
-@@ -2034,7 +2015,6 @@ ice_ptp_settime64(struct ptp_clock_info *info, const struct timespec64 *ts)
- 	ice_ptp_disable_all_perout(pf);
- 
- 	err = ice_ptp_write_init(pf, &ts64);
--	mutex_unlock(ice_hw_to_ptp_lock(hw));
- 
- 	if (!err)
- 		ice_ptp_reset_cached_phctime(pf);
-@@ -2042,6 +2022,8 @@ ice_ptp_settime64(struct ptp_clock_info *info, const struct timespec64 *ts)
- 	/* Reenable periodic outputs */
- 	ice_ptp_enable_all_perout(pf);
- 
-+	mutex_unlock(ice_hw_to_ptp_lock(hw));
++		if (phc->use_timecounter)
++			event.timestamp += ice_phc_get_phase(phc);
 +
- 	/* Recalibrate and re-enable timestamp blocks for E822/E823 */
- 	if (hw->mac_type == ICE_MAC_GENERIC)
- 		ice_ptp_restart_all_phy(pf);
-@@ -2103,6 +2085,9 @@ static int ice_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
+ 		/* Add delay compensation */
+ 		pin_desc_idx = ice_ptp_find_pin_idx(pf, PTP_PF_EXTTS, chan);
+ 		if (pin_desc_idx >= 0) {
+@@ -1793,8 +1953,9 @@ static int ice_ptp_write_perout(struct ice_hw *hw, unsigned int chan,
+ static int ice_ptp_cfg_perout(struct ice_pf *pf, struct ptp_perout_request *rq,
+ 			      int on)
+ {
++	u64 clk, period, start, phase, tc_phase;
++	struct ice_phc *phc = &pf->adapter->phc;
+ 	unsigned int gpio_pin, prop_delay_ns;
+-	u64 clk, period, start, phase;
+ 	struct ice_hw *hw = &pf->hw;
+ 	int pin_desc_idx;
  
- 	err = ice_ptp_write_adj(pf, delta);
- 
-+	if (!err)
-+		ice_ptp_reset_cached_phctime(pf);
+@@ -1835,13 +1996,23 @@ static int ice_ptp_cfg_perout(struct ice_pf *pf, struct ptp_perout_request *rq,
+ 	 * at the next multiple of period, maintaining phase at least 0.5 second
+ 	 * from now, so we have time to write it to HW.
+ 	 */
+-	clk = ice_ptp_read_src_clk_reg(pf, NULL) + NSEC_PER_MSEC * 500;
++	clk = ice_ptp_read_src_clk_reg(pf, NULL);
++	if (phc->use_timecounter) {
++		tc_phase = ice_phc_get_phase(phc);
++		clk += tc_phase;
++	}
++	clk += NSEC_PER_MSEC * 500;
 +
- 	/* Reenable periodic outputs */
- 	ice_ptp_enable_all_perout(pf);
+ 	if (rq->flags & PTP_PEROUT_PHASE || start <= clk - prop_delay_ns)
+ 		start = div64_u64(clk + period - 1, period) * period + phase;
  
-@@ -2113,8 +2098,6 @@ static int ice_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
+ 	/* Compensate for propagation delay from the generator to the pin. */
+ 	start -= prop_delay_ns;
+ 
++	/* Compensate for timecounter phase offset, if necessary */
++	if (phc->use_timecounter)
++		start -= tc_phase;
++
+ 	return ice_ptp_write_perout(hw, rq->index, gpio_pin, start, period);
+ }
+ 
+@@ -1936,6 +2107,8 @@ static int ice_ptp_gpio_enable(struct ptp_clock_info *info,
+ 		struct ptp_perout_request *cached =
+ 			&pf->ptp.perout_rqs[rq->perout.index];
+ 
++		/* Serialize against concurrent timecounter updates */
++		mutex_lock(ice_hw_to_ptp_lock(&pf->hw));
+ 		err = ice_ptp_cfg_perout(pf, &rq->perout, on);
+ 		if (!err) {
+ 			*cached = rq->perout;
+@@ -1943,6 +2116,7 @@ static int ice_ptp_gpio_enable(struct ptp_clock_info *info,
+ 			cached->period.sec = 0;
+ 			cached->period.nsec = 0;
+ 		}
++		mutex_unlock(ice_hw_to_ptp_lock(&pf->hw));
  		return err;
  	}
+ 	case PTP_CLK_REQ_EXTTS:
+@@ -1969,8 +2143,7 @@ static int ice_ptp_gpio_enable(struct ptp_clock_info *info,
+  * @sts: Optional parameter for holding a pair of system timestamps from
+  *       the system clock. Will be ignored if NULL is given.
+  *
+- * Read the device clock and return the correct value on ns, after converting it
+- * into a timespec struct.
++ * Read the device time from the PHC and return it as a timespec.
+  */
+ static int
+ ice_ptp_gettimex64(struct ptp_clock_info *info, struct timespec64 *ts,
+@@ -1980,6 +2153,9 @@ ice_ptp_gettimex64(struct ptp_clock_info *info, struct timespec64 *ts,
+ 	u64 time_ns;
  
--	ice_ptp_reset_cached_phctime(pf);
--
+ 	time_ns = ice_ptp_read_src_clk_reg(pf, sts);
++	if (pf->adapter->phc.use_timecounter)
++		time_ns += ice_phc_get_phase(&pf->adapter->phc);
++
+ 	*ts = ns_to_timespec64(time_ns);
+ 	return 0;
+ }
+@@ -2036,6 +2212,44 @@ ice_ptp_settime64(struct ptp_clock_info *info, const struct timespec64 *ts)
  	return 0;
  }
  
-@@ -2412,28 +2395,14 @@ int ice_ptp_hwtstamp_set(struct net_device *netdev,
- u64 ice_ptp_get_rx_hwts(const union ice_32b_rx_flex_desc *rx_desc,
- 			const struct ice_pkt_ctx *pkt_ctx)
- {
--	u64 ts_ns, cached_time;
- 	u32 ts_high;
-+	u64 ts_ns;
- 
- 	if (!(rx_desc->wb.time_stamp_low & ICE_PTP_TS_VALID))
- 		return 0;
- 
--	cached_time = READ_ONCE(pkt_ctx->cached_phctime);
--
--	/* Do not report a timestamp if we don't have a cached PHC time */
--	if (!cached_time)
--		return 0;
--
--	/* Use ice_ptp_extend_32b_ts directly, using the ring-specific cached
--	 * PHC value, rather than accessing the PF. This also allows us to
--	 * simply pass the upper 32bits of nanoseconds directly. Calling
--	 * ice_ptp_extend_40b_ts is unnecessary as it would just discard these
--	 * bits itself.
--	 */
- 	ts_high = le32_to_cpu(rx_desc->wb.flex_ts.ts_high);
--	ts_ns = ice_ptp_extend_32b_ts(cached_time, ts_high);
--
--	ice_trace(rx_hwtstamp, cached_time, ts_high, ts_ns);
-+	ts_ns = ice_ptp_extend_32b_ts(pkt_ctx->phc, ts_high, true);
- 
- 	return ts_ns;
- }
-@@ -3051,20 +3020,24 @@ static void ice_ptp_periodic_work(struct kthread_work *work)
- {
- 	struct ice_ptp *ptp = container_of(work, struct ice_ptp, work.work);
- 	struct ice_pf *pf = container_of(ptp, struct ice_pf, ptp);
--	int err;
-+	struct ice_hw *hw = &pf->hw;
- 
- 	if (pf->ptp.state != ICE_PTP_READY)
- 		return;
- 
- 	ice_ptp_tspll_monitor(pf);
- 
--	err = ice_ptp_update_cached_phctime(pf);
-+	if (ice_pf_src_tmr_owned(pf)) {
-+		mutex_lock(ice_hw_to_ptp_lock(hw));
-+		ice_ptp_update_cached_phctime(pf);
-+		mutex_unlock(ice_hw_to_ptp_lock(hw));
-+	}
- 
- 	ice_ptp_maybe_trigger_tx_interrupt(pf);
- 
--	/* Run twice a second or reschedule if phc update failed */
-+	/* Run twice a second */
- 	kthread_queue_delayed_work(ptp->kworker, &ptp->work,
--				   msecs_to_jiffies(err ? 10 : 500));
-+				   msecs_to_jiffies(500));
- }
- 
- /**
-@@ -3155,9 +3128,6 @@ void ice_ptp_prepare_for_reset(struct ice_pf *pf, enum ice_reset_req reset_type)
- 
- 	/* Disable source clock */
- 	wr32(&pf->hw, GLTSYN_ENA(src_tmr), (u32)~GLTSYN_ENA_TSYN_ENA_M);
--
--	/* Acquire PHC and system timer to restore after reset */
--	ptp->reset_time = ktime_get_real_ns();
- }
- 
- /**
-@@ -3169,10 +3139,10 @@ void ice_ptp_prepare_for_reset(struct ice_pf *pf, enum ice_reset_req reset_type)
-  */
- static int ice_ptp_rebuild_owner(struct ice_pf *pf)
- {
++/**
++ * ice_ptp_settime64_tc - Initialize the PHC timecounter to requested time
++ * @info: the driver's PTP info structure
++ * @ts: timespec64 structure that holds the new time value.
++ *
++ * Reset the PHC timecounter to the provided user input value.
++ *
++ * Return: 0 on success, -EIO if PTP state is not ready.
++ */
++static int ice_ptp_settime64_tc(struct ptp_clock_info *info,
++				const struct timespec64 *ts)
++{
++	struct ice_pf *pf = ptp_info_to_pf(info);
 +	struct ice_phc *phc = &pf->adapter->phc;
++	struct ice_hw *hw = &pf->hw;
++	u64 ns;
++
++	if (pf->ptp.state != ICE_PTP_READY)
++		return -EIO;
++
++	ns = timespec64_to_ns(ts);
++
++	mutex_lock(ice_hw_to_ptp_lock(hw));
++
++	ice_ptp_disable_all_perout(pf);
++
++	ice_phc_init(phc, ns);
++
++	ice_ptp_mark_all_tx_tracker_stale(pf);
++
++	/* Reenable periodic outputs */
++	ice_ptp_enable_all_perout(pf);
++
++	mutex_unlock(ice_hw_to_ptp_lock(hw));
++
++	return 0;
++}
++
+ /**
+  * ice_ptp_adjtime_nonatomic - Do a non-atomic clock adjustment
+  * @info: the driver's PTP info structure
+@@ -2101,6 +2315,38 @@ static int ice_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
+ 	return 0;
+ }
+ 
++/**
++ * ice_ptp_adjtime_tc - Adjust the timecounter offset by the indicated delta
++ * @info: the driver's PTP info structure
++ * @delta: Offset in nanoseconds to adjust the time by
++ *
++ * Return: 0 on success, -EIO if PTP state is not ready.
++ */
++static int ice_ptp_adjtime_tc(struct ptp_clock_info *info, s64 delta)
++{
++	struct ice_pf *pf = ptp_info_to_pf(info);
++	struct ice_phc *phc = &pf->adapter->phc;
++	struct ice_hw *hw = &pf->hw;
++
++	if (pf->ptp.state != ICE_PTP_READY)
++		return -EIO;
++
++	mutex_lock(ice_hw_to_ptp_lock(hw));
++
++	ice_ptp_disable_all_perout(pf);
++
++	ice_phc_adjtime(phc, delta);
++
++	ice_ptp_mark_all_tx_tracker_stale(pf);
++
++	/* Reenable periodic outputs */
++	ice_ptp_enable_all_perout(pf);
++
++	mutex_unlock(ice_hw_to_ptp_lock(hw));
++
++	return 0;
++}
++
+ /**
+  * struct ice_crosststamp_cfg - Device cross timestamp configuration
+  * @lock_reg: The hardware semaphore lock to use
+@@ -2236,6 +2482,11 @@ static int ice_capture_crosststamp(ktime_t *device,
+ 	ts_lo = rd32(hw, cfg->dev_time_l[tmr_idx]);
+ 	ts_hi = rd32(hw, cfg->dev_time_h[tmr_idx]);
+ 	ts = ((u64)ts_hi << 32) | ts_lo;
++
++	/* Account for timecounter phase offset if necessary */
++	if (pf->adapter->phc.use_timecounter)
++		ts += ice_phc_get_phase(&pf->adapter->phc);
++
+ 	*device = ns_to_ktime(ts);
+ 
+ err_timeout:
+@@ -2623,15 +2874,21 @@ static void ice_ptp_set_caps(struct ice_pf *pf)
+ 		 dev_driver_string(dev), dev_name(dev));
+ 	info->owner = THIS_MODULE;
+ 	info->max_adj = 100000000;
+-	info->adjtime = ice_ptp_adjtime;
+ 	info->adjfine = ice_ptp_adjfine;
+ 	info->gettimex64 = ice_ptp_gettimex64;
+-	info->settime64 = ice_ptp_settime64;
+ 	info->n_per_out = GLTSYN_TGT_H_IDX_MAX;
+ 	info->n_ext_ts = GLTSYN_EVNT_H_IDX_MAX;
+ 	info->enable = ice_ptp_gpio_enable;
+ 	info->verify = ice_verify_pin;
+ 
++	if (pf->adapter->phc.use_timecounter) {
++		info->adjtime = ice_ptp_adjtime_tc;
++		info->settime64 = ice_ptp_settime64_tc;
++	} else {
++		info->adjtime = ice_ptp_adjtime;
++		info->settime64 = ice_ptp_settime64;
++	}
++
+ 	info->supported_extts_flags = PTP_RISING_EDGE |
+ 				      PTP_FALLING_EDGE |
+ 				      PTP_STRICT_FLAGS;
+@@ -3142,8 +3399,8 @@ static int ice_ptp_rebuild_owner(struct ice_pf *pf)
+ 	struct ice_phc *phc = &pf->adapter->phc;
  	struct ice_ptp *ptp = &pf->ptp;
  	struct ice_hw *hw = &pf->hw;
- 	struct timespec64 ts;
--	u64 time_diff;
+-	struct timespec64 ts;
+ 	int err;
++	u64 ns;
+ 
+ 	err = ice_ptp_init_phc(hw);
+ 	if (err)
+@@ -3170,15 +3427,25 @@ static int ice_ptp_rebuild_owner(struct ice_pf *pf)
+ 	if (phc->update_time[0]) {
+ 		s64 delta = ktime_sub(ktime_get(), phc->update_time[0]);
+ 
+-		ts = ns_to_timespec64(phc->cached_time[0] + delta);
++		if (phc->use_timecounter)
++			ns = phc->tc[0].nsec + delta;
++		else
++			ns = phc->cached_time[0] + delta;
+ 	} else {
+-		ts = ktime_to_timespec64(ktime_get_real());
++		ns = ktime_get_real_ns();
+ 	}
+-	err = ice_ptp_write_init(pf, &ts);
+-	if (err)
+-		goto err_unlock;
+ 
+-	ice_ptp_update_cached_phctime(pf);
++	if (phc->use_timecounter) {
++		ice_phc_init(phc, ns);
++	} else {
++		struct timespec64 ts = ns_to_timespec64(ns);
++
++		err = ice_ptp_write_init(pf, &ts);
++		if (err)
++			goto err_unlock;
++
++		ice_ptp_update_cached_phctime(pf);
++	}
+ 
+ 	/* Release the global hardware lock */
+ 	mutex_unlock(ice_hw_to_ptp_lock(hw));
+@@ -3339,8 +3606,8 @@ int ice_ptp_clock_index(struct ice_pf *pf)
+  */
+ static int ice_ptp_init_owner(struct ice_pf *pf)
+ {
++	struct ice_phc *phc = &pf->adapter->phc;
+ 	struct ice_hw *hw = &pf->hw;
+-	struct timespec64 ts;
  	int err;
  
  	err = ice_ptp_init_phc(hw);
-@@ -3193,13 +3163,14 @@ static int ice_ptp_rebuild_owner(struct ice_pf *pf)
+@@ -3364,13 +3631,19 @@ static int ice_ptp_init_owner(struct ice_pf *pf)
  	if (err)
  		goto err_unlock;
  
--	/* Write the initial Time value to PHY and LAN using the cached PHC
--	 * time before the reset and time difference between stopping and
--	 * starting the clock.
-+	/* Write the initial Time value to PHY and LAN using the last known
-+	 * cached PHC time and the monotonic time difference since that
-+	 * update.
- 	 */
--	if (ptp->cached_phc_time) {
--		time_diff = ktime_get_real_ns() - ptp->reset_time;
--		ts = ns_to_timespec64(ptp->cached_phc_time + time_diff);
-+	if (phc->update_time[0]) {
-+		s64 delta = ktime_sub(ktime_get(), phc->update_time[0]);
-+
-+		ts = ns_to_timespec64(phc->cached_time[0] + delta);
- 	} else {
- 		ts = ktime_to_timespec64(ktime_get_real());
- 	}
-@@ -3207,6 +3178,8 @@ static int ice_ptp_rebuild_owner(struct ice_pf *pf)
- 	if (err)
- 		goto err_unlock;
+-	ts = ktime_to_timespec64(ktime_get_real());
+-	/* Write the initial Time value to PHY and LAN */
+-	err = ice_ptp_write_init(pf, &ts);
+-	if (err)
+-		goto err_unlock;
++	if (phc->use_timecounter) {
++		ice_phc_init(phc, ktime_get_real_ns());
++	} else {
++		struct timespec64 ts;
  
-+	ice_ptp_update_cached_phctime(pf);
+-	ice_ptp_update_cached_phctime(pf);
++		/* Write the initial Time value to PHY and LAN */
++		ktime_get_real_ts64(&ts);
++		err = ice_ptp_write_init(pf, &ts);
++		if (err)
++			goto err_unlock;
 +
++		ice_ptp_update_cached_phctime(pf);
++	}
+ 
  	/* Release the global hardware lock */
  	mutex_unlock(ice_hw_to_ptp_lock(hw));
+diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.c b/drivers/net/ethernet/intel/ice/ice_txrx.c
+index 3166055bc26a..c4bf2b8b97b8 100644
+--- a/drivers/net/ethernet/intel/ice/ice_txrx.c
++++ b/drivers/net/ethernet/intel/ice/ice_txrx.c
+@@ -396,6 +396,7 @@ static bool ice_clean_tx_irq(struct ice_tx_ring *tx_ring, int napi_budget)
+  */
+ static int ice_alloc_tstamp_ring(struct ice_tx_ring *tx_ring)
+ {
++	struct ice_pf *pf = tx_ring->vsi->back;
+ 	struct ice_tstamp_ring *tstamp_ring;
  
-@@ -3397,6 +3370,8 @@ static int ice_ptp_init_owner(struct ice_pf *pf)
- 	if (err)
- 		goto err_unlock;
+ 	/* allocate with kzalloc(), free with kfree_rcu() */
+@@ -404,6 +405,7 @@ static int ice_alloc_tstamp_ring(struct ice_tx_ring *tx_ring)
+ 		return -ENOMEM;
  
-+	ice_ptp_update_cached_phctime(pf);
+ 	tstamp_ring->tx_ring = tx_ring;
++	tstamp_ring->phc = &pf->adapter->phc;
+ 	tx_ring->tstamp_ring = tstamp_ring;
+ 	tstamp_ring->desc = NULL;
+ 	tstamp_ring->count = ice_calc_ts_ring_count(tx_ring);
+@@ -1521,6 +1523,7 @@ ice_tx_map(struct ice_tx_ring *tx_ring, struct ice_tx_buf *first,
+ 	if (ice_is_txtime_cfg(tx_ring)) {
+ 		struct ice_tstamp_ring *tstamp_ring;
+ 		struct ice_ts_desc *ts_desc;
++		struct ice_phc *phc;
+ 		u32 tstamp_count, j;
+ 		u64 tstamp;
+ 
+@@ -1529,10 +1532,14 @@ ice_tx_map(struct ice_tx_ring *tx_ring, struct ice_tx_buf *first,
+ 		if (unlikely(!tstamp_ring))
+ 			goto ring_kick;
+ 
++		phc = tstamp_ring->phc;
 +
- 	/* Release the global hardware lock */
- 	mutex_unlock(ice_hw_to_ptp_lock(hw));
+ 		tstamp_count = tstamp_ring->count;
+ 		j = tstamp_ring->next_to_use;
  
+ 		tstamp = ktime_to_ns(first->skb->tstamp);
++		if (phc->use_timecounter)
++			tstamp -= ice_phc_get_phase(phc);
+ 		tstamp >>= ICE_TXTIME_CTX_RESOLUTION_128NS;
+ 
+ 		ts_desc = ICE_TS_DESC(tstamp_ring, j);
+diff --git a/drivers/net/ethernet/intel/ice/virt/virtchnl.c b/drivers/net/ethernet/intel/ice/virt/virtchnl.c
+index 27f0e1dee246..1180bf44cbea 100644
+--- a/drivers/net/ethernet/intel/ice/virt/virtchnl.c
++++ b/drivers/net/ethernet/intel/ice/virt/virtchnl.c
+@@ -326,7 +326,12 @@ static int ice_vc_get_vf_res_msg(struct ice_vf *vf, u8 *msg)
+ 	if (vf->driver_caps & VIRTCHNL_VF_OFFLOAD_QOS)
+ 		vfres->vf_cap_flags |= VIRTCHNL_VF_OFFLOAD_QOS;
+ 
+-	if (vf->driver_caps & VIRTCHNL_VF_CAP_PTP)
++	/* Do not enable VF PTP capability on devices which use a timecounter.
++	 * Proper support for these devices requires extensions to the
++	 * virtchnl interface that have not yet been developed.
++	 */
++	if (vf->driver_caps & VIRTCHNL_VF_CAP_PTP &&
++	    !vf->pf->adapter->phc.use_timecounter)
+ 		vfres->vf_cap_flags |= VIRTCHNL_VF_CAP_PTP;
+ 
+ 	vfres->num_vsis = 1;
 
 -- 
 2.56.1.663.g77904e546de3
