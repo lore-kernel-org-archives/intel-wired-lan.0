@@ -2,228 +2,125 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB66606A31D
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 10:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D927606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 15 Dec 2026 10:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=HScxWg8x;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W5eUWfI6
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=66FFxz2o;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D6rYUk8q
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D205960ABA;
-	Tue, 15 Dec 2026 10:36:59 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4877E6086A;
+	Tue, 15 Dec 2026 10:41:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FBBzRTwE3Pr2; Tue, 15 Dec 2026 10:36:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A585160A96
+ id OSW834-Q5tF0; Tue, 15 Dec 2026 10:41:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3F5446087B
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797331017;
-	b=DzRPqAuSBOVqSNusEBCT/B5fXrW7DNycquUGrTnpYlboK5M2kuXUOn3BRAH4OO6KNhsb
-	 KPXq8HqK1jM8T4yGQykNH1ZO+11PbcFeRaaucteZAN99NQEMzOUNmf+GwGpuXCvhfywbn
-	 XwxgXzXPDZrPRItTEDJv3zRhuQWQhFMBcvU0/avY+PfDOMYRXtwGZyEG0l2oCbB7osB2g
-	 9hxHXYCzFnyOs9XDNHQtg2zBxkjtMiqiHiB+t0Gdp6MtGMxp+bjx6u/8B00uhCHrzQh2o
-	 KGKOEsVqkcxwaGnp2xQPGMOG7eFQTQIm8pEaG/LZw2czEr8jDZWN62oJArzVEPr/KHA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797331272;
+	b=ad+fixGQ/UOBG3NSTgZ6G4R78cAiKcOl3g4Yr0oA1lMFnvE/GGcibbY1Ul8LzRCQrrol
+	 N86b5LDbcudU6Ktod3nbd9rxxeIGRb6xSmHlPcCpEx908fkm64pNdumKho0epEAMwSsT+
+	 eOdHlGmdk+EcvnEN19LJJt2lP7D1r2olAt+mUxE9nLAV4Xs6kJoHIJ8bg2qQDeN3lVTU1
+	 FgHi+xD8EEnNRLHbgw3TdW5NVZdUZcrHWcfjuJ8zTBRWdjLqvdKkeg+ScBMgRm6ZvmEIG
+	 m69A/MTA2IVsia/dcBRsVv4TMVF8Np+ZIZFjqzzDSbS/FYSYyqC3n6vr38/pzPFr1yg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797331017;
+	c=relaxed/relaxed; t=1797331272;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
 	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
 	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
-	 From:To:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
-	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=fQfsy+I/f26kPSF6OwnXhCdyNRQEdrrABAjmdX0x9rM=;
-	b=PbhWr6sHaZZQKKBkYkOL0firKl3/XCOEeUxq7jSeIDnCS7dJvCDFdetXqLg8pkmAXddw
-	 ca7YBbjQTCWKSXtCKVoAgewgNrkSMKZQja0WbMLvydExh7IkkZwazuisbJ+7TXBbDOSrK
-	 VjydGsLx19DVzjEjcA5tWGrUyBNPKEHkO6LCflFyXL1880qAmauUAqiuYUrctCwooD0sj
-	 isezbZ3bi08NfarOm2i/+RW3Ici5zu7ef+hLz7Wyry14S+EZaQBSqQl6u4QIs5GHe5OhI
-	 M7enKBj+/vjCT0UHm1Gv4CQpiZu13M2aMcbeuK9/qRff78sIkp/huoc1KubGrDWniRQ==
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=idfR6d3P1Xp+7DjDt4n/GNUTD71vwu1tkLR/xKC5EBI=;
+	b=aBiVP0YsQ8GEA8KWGMo1i5nhPiPbuKhBqlOH/Um+LbCFf0So0Z/t9vieTAdvhSr9Uaof
+	 7Ln6cijiVpSzpT6QXOhRapeW6kGOsF3TyTj5PLakHyHwkpb0gx2tm1kODYZLso5kryp2x
+	 WY8EFFSipA+LPK8lylC3AwrG36CbeibWhE91gX6WeauqjDHbG7ARX6Th9CQeJSrc9zcOD
+	 MtTUU9CPA4wYSETdoUyVkS0BKN+wZME0mL6xhTnH3Vb/c1msyhbLgzrXgYWVfO+Wk14Uk
+	 trgqS7eBf4PkOsJR78dbWwNYVM0yPNeao/KqtkfQJK3wIAwmyLAjObbM5TDTV+3fY4g==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797331017;
-	bh=fQfsy+I/f26kPSF6OwnXhCdyNRQEdrrABAjmdX0x9rM=;
-	h=From:To:Subject:Date:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=HScxWg8xeikyuFYD22PGXwgcgXR8BwIhA4emrIeN8x1LOa2tSiFVcKc8d1NkMXNmO
-	 WfsKsTDTrkPf++OdZVhB5GOvV+gz0Nm0UihLxUE6OqDGDnYEpApz4wWwYaJBcIBfz4
-	 lZlerRG6gw7S8vpBwiAPSrpnTYz4wtrbX5ZZdSyrdEZJZ+33J8E65ua0/Ljp+bjaKY
-	 t5Yf/sXtb1KhTwpJTAsqILQNItmdRvY8Q85Pn7dQyEc9isEkyKmxJo73RkqUtEMNSS
-	 m06hhrEbGXeVievzBfHiO4ft7KMQrM67BmR90K5B2HsCaosf+3mUwjjhd3kjYc1f47
-	 m8HrHdKt6RlbA==
+	s=default; t=1797331272;
+	bh=idfR6d3P1Xp+7DjDt4n/GNUTD71vwu1tkLR/xKC5EBI=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=66FFxz2oH3VeB0XGS7yKnxzO6o/X9F4Epeunf5V1/NnxR7goHiC8hSQAAMJUBVUYZ
+	 qIfReGlzSFUJjG8pw7g+sKyr1LMSvWw+ihcIOUTn2Prck8rcuXLOlEJ4cO1drdwqAl
+	 DS7JxOAnlk2VMcwtmJZQKAR3QHglOaiwCGi7+K6wcCxBL4yrGxYX36Q5FtD2/MrmAw
+	 FWRD6wj3p9ka2W7AFIMQguoFsnSyeDR6UGMrZ06076Tjr0iHy26e39maoOgI1+vmUX
+	 tPzRqlPVNsD0hDq1a8MGwiteXznHk4dwNNgg3wxTverdHizBmNBONDSGZRr76swaDI
+	 czh9aew8cElsw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A585160A96;
-	Tue, 15 Dec 2026 10:36:57 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id A45EAD3
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:36:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3F5446087B;
+	Tue, 15 Dec 2026 10:41:12 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5EC2525C
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:41:10 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 95C6D402DE
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:36:55 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 437A340A8B
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:41:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Qivb8zm89SLO for <intel-wired-lan@lists.osuosl.org>;
- Tue, 15 Dec 2026 10:36:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 8767A40108
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=192.198.163.14
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.14;
- helo=mgamail.intel.com; envelope-from=aleksandr.loktionov@intel.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id B22YB2TQCiCf for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 15 Dec 2026 10:41:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1256240A6E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=192.198.163.6
+X-Greylist: delayed 62 seconds by postgrey-1.37 at util1.osuosl.org;
+ Tue, 15 Dec 2026 10:41:08 UTC
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=W5eUWfI6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 8767A40108
- for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:36:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ header.a=rsa-sha256 header.s=Intel header.b=D6rYUk8q
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.6;
+ helo=mgamail.intel.com; envelope-from=jedrzej.jagielski@intel.com;
+ receiver=<UNKNOWN> 
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 1256240A6E
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 15 Dec 2026 10:41:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797331015; x=1828867015;
- h=from:to:subject:date:message-id:references:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=fQfsy+I/f26kPSF6OwnXhCdyNRQEdrrABAjmdX0x9rM=;
- b=W5eUWfI6nLFdbIt6gyz8UindJ/4KBlIvKtjFnTHpgE3nr05UV/9v1Ch+
- N48shwcF5WllMg6LRb5s4qhaL/s0R9T3LeOa91te8Yqc88n3G6fupjsbh
- 9cncKErBPkhX+jgWT78EN808iMWADups8CcenMHFSMfitWehd0PVWaJxf
- FQTNSi0qo9yIKo8Cmn2nivZq4iPYPJQ0IMIhAxwGxnZbaNo5eoiPGqdaW
- 3Zb8h687jJclJKLItwuGf7DiWvZA0B5JAPvqvZHaBQorHL1cyGgqAd7rL
- TRNjRBO87xYx/hrxPV0ELZZf0HcOOjqu/P1yH8sh5UUQ8Eo6dMm8bP9fK Q==;
-X-CSE-ConnectionGUID: UCdzg62lRp2sIPObcKd+ng==
-X-CSE-MsgGUID: P2IIgV6SQS2SVV6p6CB4qA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6349436"
+ t=1797331269; x=1828867269;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=BJBQmcXghxaBcBwf4nUPjRpCLtSW+G0oebyth9ky/KU=;
+ b=D6rYUk8qZSgJeaAmcB8lhUXcbBRptDMEFVK976PE9hHH6C8pvPZUovQZ
+ AgOXsiSxH43ncTY8O56ff5Zc3Wrbn5BNZV5i26hVoqZWgVbhXJCwesDpi
+ o3G/oRj32QC9ByQJnVyfrIctFWla6i64S2wRUq+lg0P07t/WBPQ9J7/ep
+ 5+H5rRDtkvBpUH72To6HsU2u8FAwpkmrulaR6j55LYhopd4B1PNJiNl/H
+ /H/q6C7fJs+0GTpMNt931WwqsMMpuMuFZvyjamM7Q8brzNg1/IGWjO/h0
+ d87dyZOo3227+i62Hcf0XsP2Iusno6OTW+hmt4XBT8ithDD6lbaxN9bV5 w==;
+X-CSE-ConnectionGUID: B4ti9BWNT8mNgUCop0MH9g==
+X-CSE-MsgGUID: +9J+CHncT6CEglo198ZaeA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="139795"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6349436"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 02:36:54 -0800
-X-CSE-ConnectionGUID: u/V6u8cYTHeUUaf+q2zGhQ==
-X-CSE-MsgGUID: +t/B/tOzSdSz3gkd10rgnA==
+   d="scan'208";a="139795"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 02:40:03 -0800
+X-CSE-ConnectionGUID: KHHGTQ41T1qFCjiogFaSFA==
+X-CSE-MsgGUID: gyur13x3TraJcbESkESzpQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17027117"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 02:36:54 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 02:36:52 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 02:36:52 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.43) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 02:36:52 -0800
-Received: from CH3PR11MB566895.namprd11.prod.outlook.com
- (2603:10b6:610:34d::22) by IA0PR11MB8400.namprd11.prod.outlook.com
- (2603:10b6:208:482::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Tue, 15 Dec
- 2026 10:36:45 +0000
-Received: from CH3PR11MB566895.namprd11.prod.outlook.com
- ([fe80::87f5:c8cf:d52:e584]) by CH3PR11MB566895.namprd11.prod.outlook.com
- ([fe80::87f5:c8cf:d52:e584%2]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 10:36:45 +0000
-From: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>
-To: "Hay, Joshua A" <joshua.a.hay@intel.com>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
-Subject: RE: [PATCH iwl-net v3 1/2] idpf: bump req minimum vectors and fail
- gracefully if not available
-Thread-Topic: [PATCH iwl-net v3 1/2] idpf: bump req minimum vectors and fail
- gracefully if not available
-Thread-Index: AQHdidlkEMXx9V5p3UmXcAIAW7qsobdd7HTg
-Date: Tue, 15 Dec 2026 10:36:45 +0000
-Message-ID: <CH3PR11MB566895FAEB39E24B562D9B7782E55F2@CH3PR11MB566895.namprd11.prod.outlook.com>
-References: <20261212013527.758496-1-joshua.a.hay@intel.com>
- <20261212013527.758496-2-joshua.a.hay@intel.com>
-In-Reply-To: <20261212013527.758496-2-joshua.a.hay@intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH3PR11MB566895:EE_|IA0PR11MB8400:EE_
-x-ms-office365-filtering-correlation-id: 55f87d9f-c904-4aca-da4b-08df5a9750f0
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|38070700021|261021123027099003|10067099003|261026140227099003|261026121527099003|261026130827099003|261026135527099003|261028144727099003|261102123227099003|261021133027099003|261022115727099003|261022075727099003|261022105027099003|261021130227099003|261021135927099003|261022113327099003|261021121427099003|261009223027099003|6133799003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info: e4feI9sTmdXjLF99ErHWZgXu0xEQiSFT/FoFjRT/SXWD+zY5kWPk5nBUEKkIYjEHKyEOJNxskAupo3QO5APP6E11WrogD3Pf0PgYPGvOPw/lpfZEImlhUUmYbFem9OjFmdltbwtiAoELdUpUrIwFYHW/Ja/orKC4PHroXphczzkAsucc/Ppe6K0sWKU8nZNMs5GMbRbXaZIOLTpt4oC++mVvsPX9udQ/ZgzMC+H23v3YAcK4cKsDT8ZnGqoEc4uACkw4EhExMQ74P9RRaD9CdYhVBT5FC7z9zc9Zzk4r8/trSPhEGRM+f4u1/Rv9lmZLZ8P4cDi6b6EnnOwP4zF9LyK4dJqoKGkA73gxXzaYfzjxrLTE7G70ZgCXnfVlItnIWOcaeLjTC4lz3rZLUStK6oZUF8TI1JoCbdK8VCElopv6JyM0RoC06dw1VwY+fXXcW9zbGgvYhVHkFWCLcmdcsi5L1qPb7yn0GxJ+kC2M6llJdVvwqJwsSes6DUP8b8bzxJFVjUE2x9yelwGmxOCPVzJI8JYEly6dqx8PC6xAGKbF/P0Pl33vFTFRVGxoGRffiSZqfxD/08L6YDrv4LVfimMd0mqfezdx6Y0Btfat96Qtl/nORDq3lheAnBqnH/xLfny+wN6sN31qvgcXMLmvJKaGpkK9/WNgtsPgWMvgDpC6bmfXo+SjBqLhZxf+9hSL8V5juXDDlyYEDhay4sBf3tJe9gJqy80eDPrU448i3yg=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CH3PR11MB566895.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(38070700021)(261021123027099003)(10067099003)(261026140227099003)(261026121527099003)(261026130827099003)(261026135527099003)(261028144727099003)(261102123227099003)(261021133027099003)(261022115727099003)(261022075727099003)(261022105027099003)(261021130227099003)(261021135927099003)(261022113327099003)(261021121427099003)(261009223027099003)(6133799003)(56012099006)(4143699003)(11063799006);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?cEH+o6KBIlnI4SfoNQJMP3SKzRvW618hvIw56HcNQccVpKv+g+h4aKKhP+Xu?=
- =?us-ascii?Q?aMnz4gt8255+oxYYL/5CdoaFUz82vyLdVBCICEdhenpBd7P0jt8B0V+/u6nc?=
- =?us-ascii?Q?3jKQwmrXoBj9TbJZMEhqh4P23l9hfY5Won2Lnn64kj+G/dz5MtT5aogJxfsR?=
- =?us-ascii?Q?L8E6Vge5LweS7biQb4SZ40ZzehkUrqeqzSGs5qxAdbaQcWKQr0XlMl+e+ThY?=
- =?us-ascii?Q?LLNOSxetHpr9CyQ0XZu2MIjLw0jHdQQdRyrvf4rFi1OwhWluhnlTajn7UIIA?=
- =?us-ascii?Q?hGikuCxwFNjNE21mNZ644bxeS7uHOFA3rrNPDJICKKOEb4T+G3WtQhpDjIos?=
- =?us-ascii?Q?XKKPWSmU/we/drVkrdyZyPqrIAIq4nYXTSyQ8jejSB+yjkYTV47IAnsuxyZI?=
- =?us-ascii?Q?ftgrrPipsy6Lk8H44hXpmfd3RwrZXFp+mVyBDMoAfz+qsj2hodtYsbzgzm9b?=
- =?us-ascii?Q?+vEnBL/bt3iSmksNzDKf+biDzqGOC02DYGB17wU1GUgY/X7weutfpKVRbmZN?=
- =?us-ascii?Q?wn2FaYwC7lk6HgsFUbDgHAKGLyx/GBcm6f+ISftucYCh+43feHxh6OXvYu8a?=
- =?us-ascii?Q?rZ3nFfv+naBbmvcm/Km17FaN0LhIpCI/LTI44XXYdK3WAJD4Wqso5FMld+9w?=
- =?us-ascii?Q?VIglIybDaMtc07mDDbeZsnbzEC13QoaZUxkucPfij1JqhnMP54zcAyVQ+jIV?=
- =?us-ascii?Q?c8NuAyx/ZodBFQbah9elnA+tkE/RIB8daogJN6MwFk/5XVM3S9bssoCh+4jy?=
- =?us-ascii?Q?XzDW0EaYG3kAE5enAe7fK4dA4menrq8konnKc7Ipz6Foaqdiad1a3ESIvO30?=
- =?us-ascii?Q?Gj2cwnRS+EbsCI9xvikFRTyqBPn5YlhmhtHRbXyVJG9iprWeLZejpCA+EP65?=
- =?us-ascii?Q?FOIkrJglHNgFFgWUbQI6BO4D6M6xVy4NLYeixwBa2YoU6XVXP5itQkqLU2zO?=
- =?us-ascii?Q?CIELn6b81TgwZQzlRZ7gemUKTs02EWKtekSm9hMlOMdnMXQe8/La2uUo2TOI?=
- =?us-ascii?Q?nLql/tNQrj51DvK8bFpjWiNULcchXRoPkw3ulP9XM6FeXvlpkraKIN/ae9kp?=
- =?us-ascii?Q?dD7+v0OYGoZSp7id0rZ7MECqGLS/+qdWPokzdMSVYCua9mxj4R9ibym1Tafn?=
- =?us-ascii?Q?3ZjeHNvNau5+eo2Lr8R18f+dkPi4KGuxucddbKrwiwk7F9HO4KJdF33T0aqf?=
- =?us-ascii?Q?teu7IUwfPL+jdJsbKy7crh7csp/mfmbMXKR5GFrEUVcpnWWptbYP1BjELfIi?=
- =?us-ascii?Q?zaWAyX3afhPIgywmu8XvfBBx+f/4xU/qxw3Vw2y+gXNYgPZUUujzwiaBsDzX?=
- =?us-ascii?Q?XG8eGmKPVMRd7C/RPsr3hPZ+YuPdRjBNeOkmv9edhTWw4YDoECufRQV2URqd?=
- =?us-ascii?Q?LEWT7JCEPAv5v30YhmoKoIyFsO3fn9UlS7Ybx2ncBYDFcqYIyXWPwqA9Xs+o?=
- =?us-ascii?Q?X+Id6tQJXhoVOi8hCVNd9aPCFwXfhVTP6eb9Neb3pnTDDBORluAnNY6gqfWh?=
- =?us-ascii?Q?sT8+pETtwOcei+8xX3HCp8+cjFbcmz9o5s67NAhDg8W5umRThcfVfyy5J8N7?=
- =?us-ascii?Q?91gtvU8Ig/0J/UfOPDSUx/zBCpPvcod10yQ2Y0YgHNYuKQQB6VFA0Uf13W8I?=
- =?us-ascii?Q?gerndALnvLPnYw6nfj+d8YF/YqjQ6IXtmgo644Y/3BBjh65oeInwEYbrE3XG?=
- =?us-ascii?Q?XA+hK4PPRRcLVU4rqQT1uP0VIRTCxvwHH8Pyg/LcL8LO93k6KY5T5J8X59WQ?=
- =?us-ascii?Q?3afeSc7gRA=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17181361"
+Received: from os-delivery.igk.intel.com ([10.102.18.218])
+ by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 02:40:02 -0800
+From: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: anthony.l.nguyen@intel.com,
+ Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Subject: [PATCH iwl-next v4] ixgbe: E610: force phy link to get down when
+ interface is down
+Date: Tue, 15 Dec 2026 11:17:57 +0100
+Message-Id: <20261215101757.952347-1-jedrzej.jagielski@intel.com>
+X-Mailer: git-send-email 2.31.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: hICe7UgNibFPuq/+MtumKKLc+B6XNKUv56qxeCHvswh3zT8IL/deiaxSQM93DQTDjlMRf5lvJk+0rtUUDzGnIbKw01li2DtcbBky0kjogqi15cW7mQs9gRkR835zKlUqzDwaXgNNiM/7T+oh13QOw5aAt7FSxhOPANkfIrbbiK8EIBlDazfKOKub+In+TcG6GO32Y9m3I+Cgu2k+UcqZ8MV1kcy8Kge3m3Dm9LUE9nWpH+YQgW6oYzvF4A/Yh+1uMtSHolSljpqMWImgPk1PIVvUxGGTJRcqIvhJbPeW2DR1tOD1tyN8lAts0rf3WF8DJv8RCd1aShQLBSJpX6+GGw==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB566895.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 55f87d9f-c904-4aca-da4b-08df5a9750f0
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 10:36:45.4082 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: nncbC22TkqvDFEEcp3C7C0FpXY9tn3nz3YDmH3GfgGpVxDR3QHAuLGhn1pqK6YM+uKfGPXCP023Yv9dkJ5JNZHydfX8LYENF5ErPSOOjD2M=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR11MB8400
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -234,170 +131,344 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+For the E610 family, similarly to the E8xx adapters, the default behavior
+is for the PHY link to remain up even when the corresponding OS interface
+is down.
 
+Add function setting down the PHY config IXGBE_ACI_PHY_ENA_LINK bit
+what leads to disabling PHY link. Make setting IXGBE_ACI_PHY_ENA_LINK
+by other function dependent on link-down-on-close state which is disabled
+by default and able to be toggled only for E610 devices.
 
-> -----Original Message-----
-> From: Joshua Hay <joshua.a.hay@intel.com>
-> Sent: Saturday, December 12, 2026 2:35 AM
-> To: intel-wired-lan@lists.osuosl.org
-> Subject: [PATCH iwl-net v3 1/2] idpf: bump req minimum vectors and fail
-> gracefully if not available
->=20
-> With the addition of the of the NOIRQ reserved vector, each vport
-of the of the -> of the=20
+Now ixgbe_close() needs to share some of the ixgbe_watchdog_link_is_down
+code so move the common part into the separate function.
+
+Align functionality with the implementation of the ice driver.
+
+Let user to configure link-down-on-close enablement through ethtool.
+As WoL and link-down-on-close are 2 contradictory features ensure
+they both cannot be enabled at same time.
 
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+---
+v2: apply Paul's notes
+v3: use e_err
+v4: mutual exclusion with wol; do not reconf on link toggling
+---
+ drivers/net/ethernet/intel/ixgbe/ixgbe.h      |  1 +
+ drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c | 93 ++++++++++++++++++-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h |  3 +
+ .../net/ethernet/intel/ixgbe/ixgbe_ethtool.c  | 30 ++++++
+ drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 37 ++++++--
+ 5 files changed, 151 insertions(+), 13 deletions(-)
 
-> actually needs a minimum of 2 queue vectors. Otherwise, the
-> IDPF_RESERVED_VECS can steal the one reserved vector, resulting in
-> num_q_vectors =3D 0 and an eventual divide-by-zero during interrupt
-> allocation. This is triggered when the vector pool is exhausted before
-> the next interface is brought up, e.g. if the first vport requests N
-> number of queues/vectors where N >=3D num_allocated_vectors provided by
-> the control plane.
->=20
-> Fail the vector distribution if we cannot get a minimum of 2 vectors.
-> Propagate that error to the callers so we fail gracefully, i.e. fail
-> vport_init|alloc, and do not attempt to reopen after a Q_CHANGE soft
-> reset failure.
->=20
-> When RDMA is enabled, fall back to its minimum vector allocation if the
-> original reservation would leave too few LAN vectors. This prevents the
-> available vector count from underflowing and the vector stack from
-> starting past its end.
->=20
-> Fixes: a0c60b07904c2 ("idpf: add support for nointerrupt queues")
-> Signed-off-by: Joshua Hay <joshua.a.hay@intel.com>
-> Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
-> Reviewed-by: Madhu Chittim <madhu.chittim@intel.com>
-> ---
->  drivers/net/ethernet/intel/idpf/idpf_lib.c      | 16 +++++++++++-----
->  drivers/net/ethernet/intel/idpf/idpf_txrx.h     |  2 +-
->  drivers/net/ethernet/intel/idpf/idpf_virtchnl.c | 16 ++++++++++++++--
->  3 files changed, 26 insertions(+), 8 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> index f0ebc0f18620..a972c7f72f3a 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> @@ -276,7 +276,7 @@ int idpf_req_rel_vector_indexes(struct idpf_adapter
-> *adapter,
->  		 * default pool of the stack, use them for default vports
->  		 */
->  		j =3D vec_info->index * IDPF_MIN_Q_VEC + IDPF_MBX_Q_VEC;
-> -		for (i =3D 0; i < IDPF_MIN_Q_VEC; i++) {
-> +		for (i =3D 0; i < IDPF_MIN_Q_VEC && num_req_vecs > 0; i++) {
->  			q_vector_idxs[num_alloc_vecs++] =3D stack-
-> >vec_idx[j++];
->  			num_req_vecs--;
->  		}
-> @@ -354,9 +354,10 @@ int idpf_intr_req(struct idpf_adapter *adapter)
->  	}
->=20
->  	if (idpf_is_rdma_cap_ena(adapter)) {
-> -		if (actual_vecs < total_vecs) {
-> +		if (actual_vecs < total_vecs ||
-> +		    actual_vecs - num_rdma_vecs < min_lan_vecs) {
->  			dev_warn(&adapter->pdev->dev,
-> -				 "Warning: %d vectors requested, only %d
-> available. Defaulting to minimum (%d) for RDMA and remaining for
-> LAN.\n",
-> +				 "%d vectors requested, %d available;
-> defaulting to minimum (%d)
-> +for RDMA and remaining for LAN.\n",
->  				 total_vecs, actual_vecs,
-> IDPF_MIN_RDMA_VEC);
->  			num_rdma_vecs =3D IDPF_MIN_RDMA_VEC;
->  		}
-> @@ -2120,8 +2121,13 @@ int idpf_initiate_soft_reset(struct idpf_vport
-> *vport,
->  	 */
->  	memcpy(vport, new_vport, offsetof(struct idpf_vport, link_up));
->=20
-> -	if (reset_cause =3D=3D IDPF_SR_Q_CHANGE)
-> -		idpf_vport_alloc_vec_indexes(vport, &vport->dflt_qv_rsrc);
-> +	if (reset_cause =3D=3D IDPF_SR_Q_CHANGE) {
-> +		err =3D idpf_vport_alloc_vec_indexes(vport,
-> +						   &vport->dflt_qv_rsrc);
-> +		if (err)
-> +			/* Do not attempt to reopen */
-> +			goto free_vport;
-> +	}
->=20
->  	err =3D idpf_set_real_num_queues(vport);
->  	if (err)
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.h
-> b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
-> index fe0c913f9bb9..ac243a62d8d8 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.h
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.h
-> @@ -58,7 +58,7 @@
->=20
->  /* Default vector sharing */
->  #define IDPF_MBX_Q_VEC		1
-> -#define IDPF_MIN_Q_VEC		1
-> +#define IDPF_MIN_Q_VEC		2
->  #define IDPF_MIN_RDMA_VEC	2
->  /* Data vector for NOIRQ queues */
->  #define IDPF_RESERVED_VECS			1
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> index 7b230d41e3d3..d78dd78c4797 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> @@ -3359,9 +3359,14 @@ int idpf_vport_alloc_vec_indexes(struct
-> idpf_vport *vport,
->  	num_alloc_vecs =3D idpf_req_rel_vector_indexes(vport->adapter,
->  						     rsrc->q_vector_idxs,
->  						     &vec_info);
-> -	if (num_alloc_vecs <=3D 0) {
-> +	if (num_alloc_vecs <=3D IDPF_RESERVED_VECS) {
->  		dev_err(&vport->adapter->pdev->dev, "Vector distribution
-> failed: %d\n",
->  			num_alloc_vecs);
-> +		vec_info.num_req_vecs =3D 0;
-> +		vec_info.num_curr_vecs =3D num_alloc_vecs;
-> +		idpf_req_rel_vector_indexes(vport->adapter, rsrc-
-> >q_vector_idxs,
-> +					    &vec_info);
-> +		rsrc->num_q_vectors =3D 0;
->  		return -EINVAL;
->  	}
->=20
-> @@ -3424,7 +3429,9 @@ int idpf_vport_init(struct idpf_vport *vport,
-> struct idpf_vport_max_q *max_q)
->  	idpf_vport_init_num_qs(vport, vport_msg, rsrc);
->  	idpf_vport_calc_num_q_desc(vport, rsrc);
->  	idpf_vport_calc_num_q_groups(rsrc);
-> -	idpf_vport_alloc_vec_indexes(vport, rsrc);
-> +	err =3D idpf_vport_alloc_vec_indexes(vport, rsrc);
-> +	if (err)
-> +		goto free_qreg_chunks;
->=20
->  	vport->crc_enable =3D adapter->crc_enable;
->=20
-> @@ -3442,6 +3449,11 @@ int idpf_vport_init(struct idpf_vport *vport,
-> struct idpf_vport_max_q *max_q)
->  	INIT_WORK(&vport->tstamp_task, idpf_tstamp_task);
->=20
->  	return 0;
-> +
-> +free_qreg_chunks:
-> +	idpf_vport_deinit_queue_reg_chunks(vport_config);
-> +
-> +	return err;
->  }
->=20
->  /**
-> --
-> 2.49.0
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe.h b/drivers/net/ethernet/intel/ixgbe/ixgbe.h
+index f3dfeae5b1e8..344c7de4187b 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe.h
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe.h
+@@ -682,6 +682,7 @@ struct ixgbe_adapter {
+ #define IXGBE_FLAG2_MOD_POWER_UNSUPPORTED	BIT(22)
+ #define IXGBE_FLAG2_API_MISMATCH		BIT(23)
+ #define IXGBE_FLAG2_FW_ROLLBACK			BIT(24)
++#define IXGBE_FLAG2_LINK_DOWN_ON_CLOSE		BIT(25)
+ 
+ 	/* Tx fast path data */
+ 	int num_tx_queues;
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c
+index 4edb22ac24fd..eba8abaca877 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c
+@@ -1818,6 +1818,73 @@ void ixgbe_fc_autoneg_e610(struct ixgbe_hw *hw)
+ 	hw->fc.current_mode = hw->fc.requested_mode;
+ }
+ 
++bool ixgbe_is_phy_link_down(struct ixgbe_hw *hw)
++{
++	struct ixgbe_adapter *adapter = hw->back;
++
++	return (adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE) &&
++	       !netif_running(adapter->netdev);
++}
++
++/**
++ * ixgbe_disable_phy_link - force phy link to get down
++ * @hw: pointer to hardware structure
++ *
++ * Send 0x0601 with the IXGBE_ACI_PHY_ENA_LINK bit set down.
++ *
++ * Return: the exit code of the operation.
++ */
++int ixgbe_disable_phy_link(struct ixgbe_hw *hw)
++{
++	struct ixgbe_aci_cmd_get_phy_caps_data pcaps = {};
++	struct ixgbe_aci_cmd_set_phy_cfg_data pcfg = {};
++	int err;
++
++	err = ixgbe_aci_get_phy_caps(hw, false, IXGBE_ACI_REPORT_ACTIVE_CFG,
++				     &pcaps);
++	if (err)
++		return err;
++
++	ixgbe_copy_phy_caps_to_cfg(&pcaps, &pcfg);
++
++	pcfg.caps &= ~IXGBE_ACI_PHY_ENA_LINK;
++	pcfg.caps |= IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
++
++	return ixgbe_aci_set_phy_cfg(hw, &pcfg);
++}
++
++/**
++ * ixgbe_prepare_phy_link_for_wol - make sure the PHY link allows Wake-on-LAN
++ * @hw: pointer to hardware structure
++ *
++ * Return: 0 on success, -ENOLINK if link-down-on-close is enabled,
++ * other negative error code on failure.
++ */
++int ixgbe_prepare_phy_link_for_wol(struct ixgbe_hw *hw)
++{
++	struct ixgbe_aci_cmd_get_phy_caps_data pcaps = {};
++	struct ixgbe_aci_cmd_set_phy_cfg_data pcfg = {};
++	struct ixgbe_adapter *adapter = hw->back;
++	int err;
++
++	if (adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE)
++		return -ENOLINK;
++
++	err = ixgbe_aci_get_phy_caps(hw, false, IXGBE_ACI_REPORT_ACTIVE_CFG,
++				     &pcaps);
++	if (err)
++		return err;
++
++	if (pcaps.caps & IXGBE_ACI_PHY_ENA_LINK)
++		return 0;
++
++	ixgbe_copy_phy_caps_to_cfg(&pcaps, &pcfg);
++
++	pcfg.caps |= IXGBE_ACI_PHY_ENA_LINK | IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
++
++	return ixgbe_aci_set_phy_cfg(hw, &pcfg);
++}
++
+ /**
+  * ixgbe_disable_rx_e610 - Disable RX unit
+  * @hw: pointer to hardware structure
+@@ -2024,8 +2091,11 @@ int ixgbe_setup_eee_e610(struct ixgbe_hw *hw, bool enable_eee)
+ 		return err;
+ 
+ 	ixgbe_copy_phy_caps_to_cfg(&phy_caps, &phy_cfg);
+-	phy_cfg.caps |= (IXGBE_ACI_PHY_ENA_LINK |
+-			IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT);
++	if (ixgbe_is_phy_link_down(hw))
++		phy_cfg.caps &= ~IXGBE_ACI_PHY_ENA_LINK;
++	else
++		phy_cfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
++	phy_cfg.caps |= IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
+ 
+ 	if (enable_eee) {
+ 		if (hw->phy.eee_speeds_advertised & IXGBE_LINK_SPEED_2_5GB_FULL)
+@@ -2102,6 +2172,7 @@ int ixgbe_setup_phy_link_e610(struct ixgbe_hw *hw)
+ 	u8 rmode = IXGBE_ACI_REPORT_TOPO_CAP_MEDIA;
+ 	u64 sup_phy_type_low, sup_phy_type_high;
+ 	u64 phy_type_low = 0, phy_type_high = 0;
++	bool force_on_required;
+ 	int err;
+ 
+ 	err = ixgbe_aci_get_link_info(hw, NULL);
+@@ -2167,6 +2238,12 @@ int ixgbe_setup_phy_link_e610(struct ixgbe_hw *hw)
+ 		phy_type_high |= IXGBE_PHY_TYPE_HIGH_10G_USXGMII;
+ 	}
+ 
++	/* If IXGBE_ACI_PHY_ENA_LINK has been explicitly disabled that means
++	 * we need to force PHY link UP state during PHY link setup
++	 */
++	force_on_required = !ixgbe_is_phy_link_down(hw) &&
++			    !(pcfg.caps & IXGBE_ACI_PHY_ENA_LINK);
++
+ 	/* Mask the set values to avoid requesting unsupported link types. */
+ 	phy_type_low &= sup_phy_type_low;
+ 	pcfg.phy_type_low = cpu_to_le64(phy_type_low);
+@@ -2175,8 +2252,11 @@ int ixgbe_setup_phy_link_e610(struct ixgbe_hw *hw)
+ 
+ 	if (pcfg.phy_type_high != pcaps.phy_type_high ||
+ 	    pcfg.phy_type_low != pcaps.phy_type_low ||
+-	    pcfg.caps != pcaps.caps) {
+-		pcfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
++	    pcfg.caps != pcaps.caps || force_on_required) {
++		if (ixgbe_is_phy_link_down(hw))
++			pcfg.caps &= ~IXGBE_ACI_PHY_ENA_LINK;
++		else
++			pcfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
+ 		pcfg.caps |= IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
+ 
+ 		err = ixgbe_aci_set_phy_cfg(hw, &pcfg);
+@@ -2221,7 +2301,10 @@ int ixgbe_set_phy_power_e610(struct ixgbe_hw *hw, bool on)
+ 	if (phy_caps.caps == phy_cfg.caps)
+ 		return 0;
+ 
+-	phy_cfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
++	if (ixgbe_is_phy_link_down(hw))
++		phy_cfg.caps &= ~IXGBE_ACI_PHY_ENA_LINK;
++	else
++		phy_cfg.caps |= IXGBE_ACI_PHY_ENA_LINK;
+ 	phy_cfg.caps |= IXGBE_ACI_PHY_ENA_AUTO_LINK_UPDT;
+ 
+ 	return ixgbe_aci_set_phy_cfg(hw, &phy_cfg);
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h b/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h
+index 4fb4ab99d458..8aad7608be3f 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h
+@@ -48,6 +48,9 @@ int ixgbe_cfg_phy_fc(struct ixgbe_hw *hw,
+ 		     enum ixgbe_fc_mode req_mode);
+ int ixgbe_setup_fc_e610(struct ixgbe_hw *hw);
+ void ixgbe_fc_autoneg_e610(struct ixgbe_hw *hw);
++bool ixgbe_is_phy_link_down(struct ixgbe_hw *hw);
++int ixgbe_disable_phy_link(struct ixgbe_hw *hw);
++int ixgbe_prepare_phy_link_for_wol(struct ixgbe_hw *hw);
+ void ixgbe_disable_rx_e610(struct ixgbe_hw *hw);
+ int ixgbe_init_phy_ops_e610(struct ixgbe_hw *hw);
+ int ixgbe_identify_phy_e610(struct ixgbe_hw *hw);
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
+index 5197b07ab9b6..ccc049178010 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.c
+@@ -139,6 +139,8 @@ static const char ixgbe_priv_flags_strings[][ETH_GSTRING_LEN] = {
+ 	"vf-ipsec",
+ #define IXGBE_PRIV_FLAGS_AUTO_DISABLE_VF	BIT(2)
+ 	"mdd-disable-vf",
++#define IXGBE_PRIV_LINK_DOWN_ON_CLOSE	BIT(3)
++	"link-down-on-close",
+ };
+ 
+ #define IXGBE_PRIV_FLAGS_STR_LEN ARRAY_SIZE(ixgbe_priv_flags_strings)
+@@ -2460,6 +2462,18 @@ static int ixgbe_set_wol_acpi(struct net_device *netdev,
+ static int ixgbe_set_wol_e610(struct net_device *netdev,
+ 			      struct ethtool_wolinfo *wol)
+ {
++	struct ixgbe_adapter *adapter = ixgbe_from_netdev(netdev);
++
++	if (wol->wolopts) {
++		int err = ixgbe_prepare_phy_link_for_wol(&adapter->hw);
++
++		if (err) {
++			if (err == -ENOLINK)
++				e_info(drv, "Cannot enable Wake-on-LAN while link-down-on-close is enabled\n");
++			return err;
++		}
++	}
++
+ 	if (wol->wolopts & (WAKE_UCAST | WAKE_MCAST | WAKE_BCAST))
+ 		return ixgbe_set_wol_acpi(netdev, wol);
+ 	else
+@@ -3823,6 +3837,9 @@ static u32 ixgbe_get_priv_flags(struct net_device *netdev)
+ 	if (adapter->flags2 & IXGBE_FLAG2_AUTO_DISABLE_VF)
+ 		priv_flags |= IXGBE_PRIV_FLAGS_AUTO_DISABLE_VF;
+ 
++	if (adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE)
++		priv_flags |= IXGBE_PRIV_LINK_DOWN_ON_CLOSE;
++
+ 	return priv_flags;
+ }
+ 
+@@ -3840,6 +3857,19 @@ static int ixgbe_set_priv_flags(struct net_device *netdev, u32 priv_flags)
+ 	if (priv_flags & IXGBE_PRIV_FLAGS_VF_IPSEC_EN)
+ 		flags2 |= IXGBE_FLAG2_VF_IPSEC_ENABLED;
+ 
++	flags2 &= ~IXGBE_FLAG2_LINK_DOWN_ON_CLOSE;
++	if (priv_flags & IXGBE_PRIV_LINK_DOWN_ON_CLOSE) {
++		if (adapter->hw.mac.type != ixgbe_mac_e610) {
++			e_info(probe, "Cannot set private flags: Feature supported only for E610 devices\n");
++			return -EOPNOTSUPP;
++		}
++		if (adapter->wol) {
++			e_info(probe, "Cannot enable link-down-on-close while Wake-on-LAN is enabled\n");
++			return -EBUSY;
++		}
++		flags2 |= IXGBE_FLAG2_LINK_DOWN_ON_CLOSE;
++	}
++
+ 	flags2 &= ~IXGBE_FLAG2_AUTO_DISABLE_VF;
+ 	if (priv_flags & IXGBE_PRIV_FLAGS_AUTO_DISABLE_VF) {
+ 		if (adapter->hw.mac.type == ixgbe_mac_82599EB) {
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+index d44e0f909c3b..6c49e693c454 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+@@ -7487,6 +7487,9 @@ int ixgbe_open(struct net_device *netdev)
+ 	ixgbe_free_all_tx_resources(adapter);
+ err_setup_tx:
+ 	ixgbe_reset(adapter);
++	/* ixgbe_reset() may have re-enabled the link */
++	if ((adapter->flags2 & IXGBE_FLAG2_LINK_DOWN_ON_CLOSE))
++		ixgbe_disable_phy_link(hw);
+ 
+ 	return err;
+ }
+@@ -7510,6 +7513,20 @@ static void ixgbe_close_suspend(struct ixgbe_adapter *adapter)
+ 	ixgbe_free_all_rx_resources(adapter);
+ }
+ 
++static void ixgbe_handle_link_down(struct ixgbe_adapter *adapter)
++{
++	struct net_device *netdev = adapter->netdev;
++
++	if (test_bit(__IXGBE_PTP_RUNNING, &adapter->state))
++		ixgbe_ptp_start_cyclecounter(adapter);
++
++	e_info(drv, "NIC Link is Down\n");
++	netif_carrier_off(netdev);
++
++	/* ping all the active vfs to let them know link has changed */
++	ixgbe_ping_all_vfs(adapter);
++}
++
+ /**
+  * ixgbe_close - Disables a network interface
+  * @netdev: network interface device structure
+@@ -7532,6 +7549,17 @@ int ixgbe_close(struct net_device *netdev)
+ 
+ 	ixgbe_fdir_filter_exit(adapter);
+ 
++	/* internal close/open cycles keep netif_running() true */
++	if (ixgbe_is_phy_link_down(&adapter->hw)) {
++		int err;
++
++		err = ixgbe_disable_phy_link(&adapter->hw);
++		if (err)
++			e_err(drv, "Cannot set PHY link down\n");
++
++		ixgbe_handle_link_down(adapter);
++	}
++
+ 	ixgbe_release_hw_control(adapter);
+ 
+ 	return 0;
+@@ -8207,14 +8235,7 @@ static void ixgbe_watchdog_link_is_down(struct ixgbe_adapter *adapter)
+ 	if (ixgbe_is_sfp(hw) && hw->mac.type == ixgbe_mac_82598EB)
+ 		adapter->flags2 |= IXGBE_FLAG2_SEARCH_FOR_SFP;
+ 
+-	if (test_bit(__IXGBE_PTP_RUNNING, &adapter->state))
+-		ixgbe_ptp_start_cyclecounter(adapter);
+-
+-	e_info(drv, "NIC Link is Down\n");
+-	netif_carrier_off(netdev);
+-
+-	/* ping all the active vfs to let them know link has changed */
+-	ixgbe_ping_all_vfs(adapter);
++	ixgbe_handle_link_down(adapter);
+ }
+ 
+ static bool ixgbe_ring_tx_pending(struct ixgbe_adapter *adapter)
+
+base-commit: 39708c618097b5cb252d9c28785d49ad100e683d
+-- 
+2.31.1
 
