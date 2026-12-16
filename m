@@ -2,201 +2,112 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91162606A320
-	for <intel-wired-lan@archiver.kernel.org>; Wed, 16 Dec 2026 16:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63136606A322
+	for <intel-wired-lan@archiver.kernel.org>; Wed, 16 Dec 2026 16:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=HJSfMhQQ;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jv9MXsj6
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=v6Fu3ZvP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWjMvxfB
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 64A10608D7;
-	Wed, 16 Dec 2026 16:36:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3BF0C605C9;
+	Wed, 16 Dec 2026 16:43:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FIO-KvFVOn39; Wed, 16 Dec 2026 16:36:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B17C16066C
+ id zJr3HIJgpUMs; Wed, 16 Dec 2026 16:43:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5FD0460671
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797438979;
-	b=D5Fh+QU5G01rl11JPpPT3VO6SgUNhATTE+12A8Fi5UHyduKPfeUQaGN9MQzAK6i0RAnG
-	 TTgVybhS2tLAXN3ApaOQXniWj2vjvSVJSw+BSzaSgqtcKH2F8f/gVpZgvMt1SX/i7wH/k
-	 El1Eox06r3g9XePvMq3QrP3md1mRjTKwG+nZMdc4CFZ4MR4bj8pxuEHsdzvfFW8qIo9MR
-	 bURr2YcFt2/oQkfO804e78zFVgYXoiYTrGSmrY9mO7rXiZlJXm7eQttUukA/V/VeEcBej
-	 HxFcny4rC7DwdXCJ1/rX6KgF/dVgNFySxUGNGeD79wyZ8qOfU5q/CXiGAzdagIEIiTA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797439386;
+	b=teACjl9/QsSlGwR64S8weIQsZMmUwbB97yxmBhQ5EeQs4d3jSsFX7wMq0rhGLcG9t8kr
+	 NsLSckpWC48Fj5JRnVAAm9EUHMnMjqk/00vnXQ0W84CmqkcLQhtUVpm+I/qyugY9Awfyz
+	 yFuAiilI/03X+4YOeI3YpkPYbZFgR4CdG5CEWUX3Jx/4GYBrD+yQCjoG93JXSPmVGPhLj
+	 8lZwiBr3eH0ofrfzWsrfwM0AWzt00g/Q9DMjW3Ig4UJaUoqLrKlpChUHCu40FHSNrXnZq
+	 GXog7iXyDBJMWlJ+9mb258uPIYRpP/LzxCARL3V7rhanpsniFyMtOEwuJzj272S2aRg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797438979;
+	c=relaxed/relaxed; t=1797439386;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Autocrypt:In-Reply-To:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
-	b=dHsDYC4im7fUELAVBSvtgMa4xUeDBnq3OO7kKLXvajdMCZYauOgp8UD6jZsE4fHuiA8W
-	 CYkpIrtAvb5rkGkJEjdTyTmCpDBrWaE5rVdnPTMGQLK/AsJTQbxnpXUSUlOLGyGpjPYhc
-	 KKSen05iCFcUVVtRQXpSEqDhNwvC37nUyb/J3zT+fkX/S+3QfsGJH0Dqp0Gd5n4/zFQGA
-	 YKb24fHmmVneid4yV9KOOKM4r030d/tnXGG/wHvzdl5sTV+ic1Tc8cQA9TqopZDNpOE0n
-	 LkCSoXUpModXYoQ9fkSn12IuV0T0NBqmq0M2ip/QkOIQwR157BRs+EJQqirFPQmPzfg==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=Z3tPiMiAKadu4wAwd3qc0ub0y9lvKOpYpGWQpPZch/A=;
+	b=Dx8xZX6jkUC1O29yBpORNRUywq1bl2ibddeal3u2ihwf/wKrA56snCZ+BdjA8t2xlR3F
+	 ul1iII87Ps4QGAIyuqETmBLqDUsIqQblDel5Kw0NwbIPQU4XOUdg0qlG5BW2+5vktQqw6
+	 uPO7SwmaFmWU5LjMa9BqWgfgjCP6pB0u4bOG24KY6+LOBg67682SV8xgLIv17Vx/lmLrP
+	 wIs31+ByNul1UkMrn5s/9FtWBJbqZzc9Je/LV7AJtMzHfyqG42n9GJZecU2bCgLmOeDcX
+	 4cVJivEmdWHjNsuSgeCE/x69cvmrjQ9G+hAlPNbq21q6MfiuFm5Y56Y9zovxchUzv+w==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797438979;
-	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	s=default; t=1797439386;
+	bh=Z3tPiMiAKadu4wAwd3qc0ub0y9lvKOpYpGWQpPZch/A=;
+	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=HJSfMhQQ75Cz9A557XKaMqR3TsN/Z6wjdIVHKMk26fbchLTWqTVmvuSQtXw24Iw+l
-	 u9LoWndoaxTARPfRKvwtcnZGieZjejG0XZ7zpEZwphelm9jFsunIae7SSOhu/VWHZB
-	 O/hpqz/xsvTAf2mLlUQsmn63pkpsna0zeYVaRI7XFvSYNSu9Xh13bixRpGB+N9/krl
-	 fuWNKXhrEw31ORo9JOLp4r8hUI8/WTcUnGEGLD2NAPZtvTtl7lNgxdwK4nwJ4/WV1N
-	 xVS3yOkv7LJmXRcpnFBflgahjz4RqB1NefZMIoBlVwn3TC/AHgORz+Lkg5JmgKk9DS
-	 rkykH8KlmX9vw==
+	 Reply-To:From;
+	b=v6Fu3ZvPoG+2i3qK3YyFMmXMC4toR37hA6iR0Sn2A87A45FVwAE/H7A86ikjm7b9b
+	 3OXFLXRkpSSbY+WWFd0tXG/fAEK0el0q0oYhLT54oTjwp2f86n4YguK13HhW1Yn5B8
+	 tOsB4w5qz8W5HQW92tJP5jC+WheStv2Qb+AwJW9CXtIhmH2qbxIe5BoYeYl+SHn0Ec
+	 4Er8EtpcMiU0+domADJIVz/O2ImG02c+Qji1mh6feIFtX99y2LZiBgUuX53xggGP1D
+	 Mg6714uj/2bj/iRghx1LmBNFXeygAiAv0mnCkhwq3BoXiZLD2dc5ubUWKb4g0uY7T/
+	 9JH8AmV9jPSZg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B17C16066C;
-	Wed, 16 Dec 2026 16:36:19 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 8F38F25C
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5FD0460671;
+	Wed, 16 Dec 2026 16:43:06 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 705FF2FB
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 16:43:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 8042040E0D
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6D3F940C56
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 16:43:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jgznxJc4PlFE for <intel-wired-lan@lists.osuosl.org>;
- Wed, 16 Dec 2026 16:36:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DB8C140E05
+ id BAX4w2YY_KeA for <intel-wired-lan@lists.osuosl.org>;
+ Wed, 16 Dec 2026 16:43:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 72C9540C19
 Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=170.10.133.124
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.133.124;
- helo=us-smtp-delivery-124.mimecast.com; envelope-from=ivecera@redhat.com;
+ arc=none smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=redhat.com
+ header.from=kernel.org
 Authentication-Results: smtp4.osuosl.org;
- dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com
- header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jv9MXsj6
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by smtp4.osuosl.org (Postfix) with ESMTPS id DB8C140E05
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 16:36:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797438973;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
- b=Jv9MXsj6FlcgDj+tzeZuK5nKdLMo7jv1S0G2up4pRWEXe9O0JrmAbM5svPqDk1amSzY7K3
- FhzXb5YY2l9sY8vk2QYEKIuxJ8AKB6cjEQGClorhBUI7e+HNrlMQtRvnUQoBOgnKvAjXFP
- f46178YQdfgkSSqYs6vWpgEuM4fC8/g=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-362-ndHPNNpTOzGY0Dsx4Vpnyg-1; Wed,
- 16 Dec 2026 16:36:08 +0000
-X-MC-Unique: ndHPNNpTOzGY0Dsx4Vpnyg-1
-X-Mimecast-MFC-AGG-ID: ndHPNNpTOzGY0Dsx4Vpnyg_1797438965
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 4E4041800546; Wed, 16 Dec 2026 16:36:04 +0000 (UTC)
-Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 7F3321800BFA; Wed, 16 Dec 2026 16:35:57 +0000 (UTC)
-Message-ID: <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
-Date: Wed, 16 Dec 2026 17:35:56 +0100
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=XWjMvxfB
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 72C9540C19
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 16:43:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0F2AD43202;
+ Wed, 16 Dec 2026 16:43:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D48451F01568;
+ Wed, 16 Dec 2026 16:43:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797439381;
+ bh=Z3tPiMiAKadu4wAwd3qc0ub0y9lvKOpYpGWQpPZch/A=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=XWjMvxfBwiGpc2e2gw5rCvvTHMjnT7gonAFcQAT2KXqnJ6RkNcCQSgLbm3HS8SanE
+ DV1uSedqCWCeVrPjL2625O5mCxwoxXogd/VP1vpjPYscbx5BKK9M+OTjIX1v3JATFl
+ dAp/smCEAndzEDLHoa/MH53KvoKNC+yzWUUlrzexfImePrWRstHdym7Gcn5GfeY73F
+ zLAO6zN4FzV4+gYVro8ZLWgPPjQhNjF/RYqbE6Ljf24+1sW2PztWaUOTKmyp+KYYVj
+ GbOFChmWFFCT+9ExeP7qHLytGCEXxrCGwM6QTePZncSvznmpmjunMaLglp5GQO0Fp5
+ zvDi0Azl7D3pg==
+Message-ID: <sashiko-outbox-273504@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH iwl-next] i40e: program MAC filters before restarting
+ VSIs after a reset
+To: "Tushar Vyavahare" <tushar.vyavahare@intel.com>,
+ intel-wired-lan@lists.osuosl.org
+In-Reply-To: <20261216124754.350390-1-tushar.vyavahare@intel.com>
+References: <20261216124754.350390-1-tushar.vyavahare@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko
- <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Donald Hunter <donald.hunter@gmail.com>,
- "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
- Richard Cochran <richardcochran@gmail.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
- Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
- Karol Kolacinski <karol.kolacinski@intel.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- "Oros, Petr" <poros@redhat.com>
-References: <20261126203231.934632-1-ivecera@redhat.com>
- <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
- <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
- <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
- <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
-From: Ivan Vecera <ivecera@redhat.com>
-Autocrypt: addr=ivecera@redhat.com; keydata=
- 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
-In-Reply-To: <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-MFC-PROC-ID: HFvbC1DmOm9JZfEM-7I3M67GlbAtYAaILhuLulDxgdU_1797438965
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 16:43:01 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -207,87 +118,126 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 12:32, Kubalewski, Arkadiusz wrote:
->> From: Ivan Vecera <ivecera@redhat.com>
->> Sent: Friday, December 11, 2026 12:32 PM
->>
->> [...]
- >>
->> Fair enough. The zl3073x channels of one type differ only in the index
->> the driver passes to dpll_device_get(), and netlink does not report
->> it. And yes, I meant the mux devices. The series brings the same gap
->> to ice, where TXC avoids it with a clock-id per PF. The muxes cannot
->> simply get different clock-ids: a port pin is registered with both, so
->> both must be of its owner.
->>
->> So I would rather close the gap in the core, for all drivers. Two
->> options for discussion:
->>
->> 1. Device index: report the index the driver passes to
->>     dpll_device_get() as a new attribute, and accept it as a key in
->>     device-id-get. It is simple and needs no driver change, but the
->>     number means something else in each driver.
->>
->> 2. Device label: an optional label set by the driver, like the board
->>     label of a pin, reported by device-get and accepted as a key by
->>     device-id-get. ice would name the muxes after their outputs (RCLK0,
->>     RCLK1), zl3073x could read the names from a new property next to
->>     dpll-types. It needs a small addition to the driver API, but the
->>     name tells the user what the device is.
->>
->> Either would be a separate series, as it is not tied to the links.
->> Any preference, or other ideas?
-> 
-> We need input from Vadim and Jiri or others interested in this.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] i40e: i40e_rebuild() clobbers IFF_ALLMULTI after syncing
+  filters
+- [Medium] i40e: i40e_sync_filters_subtask() in i40e_rebuild() can skip
+  filter sync
+- [Medium] i40e: syncing VF filters under rtnl_lock() in i40e_rebuild()
+  adds 2x AQ
+--
 
-Agreed.
+commit fb79d75fc40b0cd0ff113ee48d35a15cf7880d13
+Author: Tushar Vyavahare <tushar.vyavahare@intel.com>
 
-> For the idea '1' the user with id passed by a driver would still
-> need a way to determine which is which by looking into the driver
-> code?
-> 
-> AFAIR label is not good way to go here, as this would tend to create
-> multiple labels for the same issue, where userspace would not be
-> deterministic on this.
+i40e: program MAC filters before restarting VSIs after a reset
 
-Fair points, both options have that weakness.
+This commit calls i40e_sync_filters_subtask() from i40e_rebuild() before
+i40e_pf_unquiesce_all_vsi() so MAC filters for rebuilt VSIs are programmed
+before the VSIs restart.
 
-> For the TX clk we use generic dpll type and user needs to find those
-> through the associated pf clock id and the links between pins, so
-> similar to your previous idea. After all, maybe a way to go here?
-> Nevertheless a kind of magic is still there for one pf which would
-> register 2 generic type dpll devices and they would differ in the pin
-> connections, where user needs to find out the purpose based on pin
-> connection.
-> 
-> But if such is already netdev-approved, then not sure if we want to
-> look for a new one.
-I would go that way too. The muxes need no new key, they are found
-through their pins like TXC: the netdev gives its port pin, the port
-pin lists both muxes as parents, and each mux has one output pin,
-RCLK0 or RCLK1 by its board label, linked with the zl3073x input it
-drives. A user tells the zl3073x inputs apart the same way, by their
-labels.
+> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/et=
+hernet/intel/i40e/i40e_main.c
+> index c8337bef5dbf7..70694dd95d057 100644
+> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
+> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+> @@ -11084,6 +11084,12 @@ static void i40e_rebuild(struct i40e_pf *pf, boo=
+l reinit, bool lock_acquired)
+>  	i40e_add_filter_to_drop_tx_flow_control_frames(&pf->hw,
+>  						       pf->main_vsi_seid);
+> =20
+> +	/* i40e_add_vsi() only marked the MAC filters of the rebuilt VSIs as
+> +	 * new. Program them before restarting the VSIs instead of leaving it
+> +	 * to the service task, as the HW drops frames for a VSI without them.
+> +	 */
+> +	i40e_sync_filters_subtask(pf);
+> +
+>  	/* restart the VSIs that were rebuilt and running before the reset */
+>  	i40e_pf_unquiesce_all_vsi(pf);
 
-Devices with the same module, clock-id and type are not new either:
-zl3073x registers all its channels as PPS when the firmware has no
-dpll-types.
+[Severity: High]
+Does running i40e_sync_filters_subtask() here cause i40e_set_promiscuous()
+later in i40e_rebuild() to permanently clobber IFF_ALLMULTI?
 
-So I would keep the series as it is and leave a device-id-get key for
-later, when Vadim, Jiri or a user ask for one.
+During reset preparation, i40e_vsi_close() clears vsi->current_netdev_flags
+to 0.  With IFF_ALLMULTI set and IFF_PROMISC clear, the new sync call runs
+i40e_sync_vsi_filters(), enables multicast promiscuous mode in hardware,
+and records IFF_ALLMULTI in vsi->current_netdev_flags.
 
-Vadim, Jiri, is finding the muxes through their pins fine with you?
+Later in i40e_rebuild(), i40e_set_promiscuous(pf, pf->cur_promisc) runs
+with promisc false.  Without a main VEB (or with I40E_FLAG_MFP_ENA set), it
+unconditionally calls i40e_aq_set_vsi_multicast_promiscuous(..., false,
+NULL) and disables multicast promiscuous mode in hardware.
 
-Unless Vadim or Jiri object, I'll send v1 with the 'link' nest renamed
-to 'linked-pin'.
+Because vsi->current_netdev_flags already matches vsi->netdev->flags and
+__I40E_MACVLAN_SYNC_PENDING was cleared, neither i40e_set_rx_mode() nor
+i40e_service_task() re-enables it.  Multicast promiscuous reception stays
+disabled until userspace toggles allmulticast or flaps the interface.
 
-Thanks,
-Ivan
+[Severity: Medium]
+Can i40e_sync_filters_subtask() return early here without programming the
+main VSI's filters before i40e_pf_unquiesce_all_vsi()?
 
+Direct reset callers such as i40e_xdp_setup() and i40e_reconfig_rss_queues()
+enter i40e_rebuild() without waiting for an already-running
+i40e_service_task(), which only checks __I40E_RESET_RECOVERY_PENDING at
+entry:
+
+CPU0 (i40e_rebuild)               kworker (i40e_service_task)
+                                  !__I40E_RESET_RECOVERY_PENDING
+i40e_prep_for_reset()
+  set __I40E_RESET_RECOVERY_PENDING
+i40e_add_vsi()
+  set __I40E_MACVLAN_SYNC_PENDING
+                                  i40e_sync_filters_subtask()
+                                    test_and_clear_bit(
+                                      __I40E_MACVLAN_SYNC_PENDING)
+                                    i40e_sync_vsi_filters() ...
+i40e_sync_filters_subtask()
+  __I40E_MACVLAN_SYNC_PENDING is 0
+  return  <-- skips wait
+i40e_pf_unquiesce_all_vsi()  <-- VSI restarts without filters
+
+Because i40e_sync_filters_subtask() returns immediately when the pending bit
+is already cleared instead of waiting on __I40E_VSI_SYNCING_FILTERS, the VSI
+can restart while filter programming is still in flight.
+
+Separately, if i40e_free_vfs() sets __I40E_VF_DISABLE concurrently before
+pci_disable_sriov() blocks on rtnl_lock(), i40e_sync_filters_subtask()
+returns without syncing any VSI, including the PF main VSI.  Calling
+i40e_sync_vsi_filters() directly on non-VF VSIs avoids both issues.
+
+[Severity: Medium]
+Will calling i40e_sync_filters_subtask() under rtnl_lock() trigger two
+wasted waves of busy-waiting AdminQ commands across all VF VSIs?
+
+Previously, rebuilt I40E_VSI_SRIOV VF filters stayed in I40E_FILTER_NEW
+until i40e_reset_all_vfs() -> i40e_vsi_release() -> __i40e_del_filter()
+freed them in memory with zero AdminQ commands.
+
+Syncing them here runs synchronous i40e_aq_add_macvlan_v2() commands (with
+udelay(50) busy-waiting in i40e_asq_send_command_atomic_exec()) under
+global rtnl_lock() before i40e_pf_unquiesce_all_vsi(), marking them
+I40E_FILTER_ACTIVE.
+
+Right after, i40e_reset_all_vfs() -> i40e_vsi_release() sees
+I40E_FILTER_ACTIVE and emits a second wave of busy-waiting
+i40e_aq_remove_macvlan_v2() commands just before deleting each VF VSI.
+
+With many VFs enabled, this extends the PF main VSI outage and global
+rtnl_lock() hold time, undermining commit 024b05f4246e ("i40e: don't hold
+RTNL lock while waiting for VF reset to finish").  Skipping I40E_VSI_SRIOV
+VSIs when syncing in i40e_rebuild() avoids both waves and the RTNL delay.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216124754.3503=
+90-1-tushar.vyavahare@intel.com?part=3D1
