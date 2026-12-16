@@ -2,113 +2,116 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 026E7606A33A
-	for <intel-wired-lan@archiver.kernel.org>; Wed, 16 Dec 2026 18:31:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555C0606A33D
+	for <intel-wired-lan@archiver.kernel.org>; Wed, 16 Dec 2026 20:35:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Omgxrekf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTOytM0T
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Z9MnUoEM;
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1wZlqRxE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id CDC408125E;
-	Wed, 16 Dec 2026 18:31:27 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2A6118212E;
+	Wed, 16 Dec 2026 20:35:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LODcrbyOW4B7; Wed, 16 Dec 2026 18:31:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D1B4281FD9
+ id 3sQmA-aZU-WM; Wed, 16 Dec 2026 20:35:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 090E882141
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797445886;
-	b=FKWLeLtedPxaOgkrpDZ1LsA16YyEioHGmdpFT48RFciol1cQCEy9nL6hLj9bx/bwkxxN
-	 AOtmzdsP3jxlEzS1Ikx8yx6G/1V5LEOuAiSGKnYEj9MtzdIZjCDoY3kIzQ2/w0CLeyPP8
-	 Dy3wcPVcaQPa3mJB0NQecPVTv2FXbHG/S6X6Ky9OZHQiJtzkB2jCXeE1iPqsTE8y5oFgp
-	 +WfREeAo5FT7ZakHWoCdE9MBgIijNls7aMu4rRrV2V64O/H3Hh8IBeMaqMpX0HzfHxAA1
-	 fRVLBxXIejOzJ4WOJjthD1tImK9qjGHe4qBYyihWlJL7gCtQIudq/jHJ9URt+6GcDQQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797453304;
+	b=tH92nyxgcZOsRsxS4UCOGLglBHqQCxMGJOflzi/jTbqmLxFfpCga60XkB0XghqXvqDsL
+	 F9HSO8cL0Td6dyeHP5REXb0UQI+zhfvrBpqTf0qDAKYV729wUA9RtEBwp11T3SwjNStUS
+	 cVajAA9T+K1271766eRg1dxxlAjgduj3lvzZ/b4f6byussbE2l1hlKP0bCVDxJ91yrBzq
+	 aMcNHN8+FtuP4CCBVsjWPF3vq6Rc3O4bI/g5PO5HLoT5GP4JSreTBtQKHeSq5hzYN1lUC
+	 0JWK6AHGyc7AoIMDvdYBuXZ+fhiPmb9gNdJtZovTWaZRRXyA9fDA9MdGL7Gm30hvgQA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797445886;
+	c=relaxed/relaxed; t=1797453304;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=O6Seu2LMaAr6t34XzKSXo6FdNT/JMUt17ruCiDW+cSM=;
-	b=OSxwUhJekH4hgbrXrH1WXJsgQdgT77BxloyR3iuu15MIQME69OMzlnCsmCi7KSs3Lzy4
-	 b9T4uakWA46+LBE4tS39AzDMIpj9k7behED0vW3Hicj3m9QZVcQqdQnYUZuHMmmAs+K+o
-	 G9/bMuAm2umhKlekpnHilTbw2ezwVkshiocm5cGpkexLTS5bDki/Hic8l6iw0KmV1KJPZ
-	 QDiBC4ATNVvaoH+kZVOLp7gJV8IJvzeeUP3f7/2xwZmhyZQbwIvdvZ+KjzvwuJ7HkkjYS
-	 8dV6+sy4i0ye1J+9Id5CMjMdKP8hcbZCdOsIHx0IYuz6Ms4UHvjNLwZJRQGhZQCUlMQ==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=kUft6AyymQLrOGIveIibJ0RCm5afPfEJjph5MCQwVm0=;
+	b=JRuQluyOC9vhAm0lz56AfTkK/8ZGc9dK+etZY5xNQyRzlpP1fvItl/EC7kpmTOGIk9Db
+	 Jl2HSJyqkTigJgFlSIyeVFQOfHUOzvzjhIlvlICdcT/MjKViUOUBieRmYJOlkQAIKXGYZ
+	 zZ6iFl86kKp9r8R96eDYNgulqZz/k+KxGSEbpccMILAzxZK6dZaxUWZ2kfA3chR843QI+
+	 35XI39Fp39t/h//+csPR/OU7efPklku70LkopSXxUb8e3GOSIpqRJrApleFJRAIpWAVWU
+	 xvwAWQFrAiKbPGcE/HbV70kY5lyj3AlaOzXYesGxgFjkFWP1iRMRy7dQK8Bb/KABbBw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797445886;
-	bh=O6Seu2LMaAr6t34XzKSXo6FdNT/JMUt17ruCiDW+cSM=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
+	s=default; t=1797453304;
+	bh=kUft6AyymQLrOGIveIibJ0RCm5afPfEJjph5MCQwVm0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=OmgxrekfCYW+wtz+VqNutIfLRgZTJmfmsOBhzfq2LqoT4UuRvO0YGChG3Mrg8j1+d
-	 4JFm7G6boagGG+lInumEVt0cT0SaI55WWVsSyvFPVQteQeQAsjAxUizeiaREFymurk
-	 a15QUNzB8IDJDwPngLXa3pHeEWsvV9/UF3SwI/rrcMc1PSKNHoUwCXjM5961g+ev/c
-	 lX3yTCy1VCivYGBezcUhupJWxkILmSREoDFaIDzvKqrTP2uFILr/w4O6a4y5E7Ttu1
-	 7eOU1W8Q0DzuYfSXD5uKMT5mUjUBIaPERhzqFhyE5ul8OjXdZMTOtugDe3Tnh2lxga
-	 sb9P9K+ud/ZmQ==
+	 From;
+	b=Z9MnUoEMIcizkyQf9Lfa1ilb7zefyL0gUZqAWKLT7esjxde3hxiAMhtPvV6tjFrkY
+	 dS3Blana0CYKbO/gEUdPRmu+pp055G/s1WpiGM/ROPhcEwCv2M/hrfdQiD46PRDQLg
+	 riQRbhNh6/e5tQcME2lWWDsIJ9JvXBJEnRFPh4ilNo8U2sVD7Q6KptrM9dYNQqscz0
+	 oL6HlZQ/b7wobAxNcVjq7VtSg9nn3clmL9EVqbwp1uD849uUJDK+cBjkJUsphSTvXi
+	 iBUHlbzvHti0Br8T5/+m77yXgZrhIB9vbZB50VPlu5gMKrOOzPeK0mH3OIoSg/RU7+
+	 IgqxT1Xnpnr5w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D1B4281FD9;
-	Wed, 16 Dec 2026 18:31:26 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id E247925C
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 18:31:25 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 090E882141;
+	Wed, 16 Dec 2026 20:35:04 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1D781111
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 20:35:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E013B60ADD
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 18:31:25 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 0EBCC4104A
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 20:35:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zkzuZ7TyO3bM for <intel-wired-lan@lists.osuosl.org>;
- Wed, 16 Dec 2026 18:31:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D502B608B9
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=cTOytM0T
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp3.osuosl.org (Postfix) with ESMTPS id D502B608B9
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 18:31:24 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BB10A40285;
- Wed, 16 Dec 2026 18:31:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B5301F00936;
- Wed, 16 Dec 2026 18:31:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797445883;
- bh=O6Seu2LMaAr6t34XzKSXo6FdNT/JMUt17ruCiDW+cSM=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=cTOytM0TtyOOBt5EHAJIQsBa/CSMXTNbVF5z4doo3xbB+s0dAmQ0/VSrHlI/Utp2Q
- HhVUfgUD4Avv/v0G7pVF2uYZF2JiZBO9RtAmM8XtWn+Ch25ZB9XcAunZPUGvqLGrDH
- /sjvB0ryV6lKNmv99haX0auwpfVJm/ibwCt+KCzg8U03+rnriXuzrUqTgdoH+ZE0vx
- wuv18NOXQfIuDOXFGmmUDbuRt1JLQ+Vj0aL6O1KLuC39dgxwW+idue/nHbqi3gUET0
- ftIDyOW/fpG2WjNY51JXmswNmGXH/Jp0kJXyKZEDei+YdMLjo/UtM/adulh6xX63a0
- VNcXDAgVlJmmg==
-Message-ID: <sashiko-outbox-273647@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next v3 1/3] igb: set up flow control even when the
- PHY reset is blocked
-To: "Maxime Chevallier" <maxime.chevallier@bootlin.com>
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261215183039.529753-2-maxime.chevallier@bootlin.com>
-References: <20261215183039.529753-1-maxime.chevallier@bootlin.com>
- <20261215183039.529753-2-maxime.chevallier@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id h3-6CyzL-WyN for <intel-wired-lan@lists.osuosl.org>;
+ Wed, 16 Dec 2026 20:35:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7DE4B4101A
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=156.67.10.101
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=156.67.10.101;
+ helo=vps0.lunn.ch; envelope-from=andrew@lunn.ch; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch
+ header.a=rsa-sha256 header.s=20171124 header.b=1wZlqRxE
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 7DE4B4101A
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 20:35:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+ s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+ References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+ Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+ Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+ bh=kUft6AyymQLrOGIveIibJ0RCm5afPfEJjph5MCQwVm0=; b=1wZlqRxEn+M1UIvgxYsq5hwtO+
+ prFY/NAHwyqkt3HGH5tMyAXk27LPoH1/EN5BrqLRqiYM50+oprnK/ezGHclrGjxl4iaRj5JSCXPLc
+ cotthAyJC/XWtMR0nT3uDND45dEttwtdsi1cx8vHJK0VF58AX+DsikF6yUBuoq/sltk8=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+ (envelope-from <andrew@lunn.ch>)
+ id 1xdvi0-005ZIk-Bn; Wed, 16 Dec 2026 21:34:44 +0100
+Date: Wed, 16 Dec 2026 21:34:44 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>
+Subject: Re: [PATCH iwl-next v5 2/4] e1000: use phylink for a CE4100 fixed link
+Message-ID: <29c5921e-c863-432b-98a8-bdb660ad52a2@lunn.ch>
+References: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
+ <20261216-e1000-phylink-v5-2-61d881e9e2c7@telaak.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 18:31:23 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-e1000-phylink-v5-2-61d881e9e2c7@telaak.dev>
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,125 +122,23 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] igb: igb_setup_link() overwrites active SoL/IDER link flow
-  control
-- [Medium] igb: igb_setup_link() zeroes FC watermarks while TFCE is
-  enabled
---
-
-commit 98b8f0672c01e6bfcb0b0ec61fa7413e46f33dc9
-Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
-
-igb: set up flow control even when the PHY reset is blocked
-
-This commit moves the igb_check_reset_block() check in igb_setup_link() so
-that it only guards hw->mac.ops.setup_physical_interface(), allowing the
-default flow-control mode and MAC flow-control registers to be programmed
-even when PHY reset is blocked.
-
-> diff --git a/drivers/net/ethernet/intel/igb/e1000_mac.c b/drivers/net/eth=
-ernet/intel/igb/e1000_mac.c
-> index 2bcce6eef0c70..02d3032812f88 100644
-> --- a/drivers/net/ethernet/intel/igb/e1000_mac.c
-> +++ b/drivers/net/ethernet/intel/igb/e1000_mac.c
-> @@ -679,12 +679,6 @@ s32 igb_setup_link(struct e1000_hw *hw)
+>  static int e1000_link_test(struct e1000_adapter *adapter, u64 *data)
 >  {
->  	s32 ret_val =3D 0;
-> =20
-> -	/* In the case of the phy reset being blocked, we already have a link.
-> -	 * We do not need to set it up again.
-> -	 */
-> -	if (igb_check_reset_block(hw))
-> -		goto out;
-> -
->  	/* If requested flow control is set to default, set flow control
->  	 * based on the EEPROM flow control settings.
->  	 */
+>  	struct e1000_hw *hw = &adapter->hw;
+> +
+> +	/* Under phylink the MAC's link is forced; ask phylink */
+> +	if (adapter->phylink) {
+> +		*data = !READ_ONCE(adapter->phylink_up);
+> +		return *data;
 
-[Severity: Medium]
-Can populating hw->fc.current_mode from the EEPROM while skipping
-setup_physical_interface() overwrite flow control on an active SoL/IDER lin=
-k?
+phylink manages the carrier. If there is link, the carrier will be
+up. Maybe use that here?
 
-Previously, returning early when igb_check_reset_block() was set left
-hw->fc.current_mode at e1000_fc_default (0xff), so igb_force_mac_fc() inside
-igb_config_fc_after_link_up() returned -E1000_ERR_CONFIG without touching
-E1000_CTRL.
-
-With hw->fc.current_mode now set to a valid EEPROM mode,
-igb_config_fc_after_link_up() succeeds at igb_force_mac_fc() and immediately
-writes E1000_CTRL.{TFCE,RFCE} before checking MII_SR_AUTONEG_COMPLETE or
-duplex, which can force flow control onto a forced-speed or half-duplex lin=
-k.
-
-Even on an autonegotiated link, igb_config_fc_after_link_up() checks
-hw->fc.requested_mode =3D=3D e1000_fc_full when both peers advertise symmet=
-ric
-pause, so an EEPROM default of e1000_fc_none or e1000_fc_tx_pause will drop
-the active link to e1000_fc_rx_pause and disable TX pause.
-
-In addition, __igb_shutdown() -> igb_power_up_link() -> igb_setup_link() wi=
-th
-manageability pass-through enabled will clobber negotiated current_mode back
-to requested_mode, and igb_setup_srrctl() will alter multi-queue
-E1000_SRRCTL_DROP_EN behavior from what 0xff previously selected.
-
-> @@ -702,10 +696,17 @@ s32 igb_setup_link(struct e1000_hw *hw)
-> =20
->  	hw_dbg("After fix-ups FlowControl is now =3D %x\n", hw->fc.current_mode=
-);
-> =20
-> -	/* Call the necessary media_type subroutine to configure the link. */
-> -	ret_val =3D hw->mac.ops.setup_physical_interface(hw);
-> -	if (ret_val)
-> -		goto out;
-> +	/* In the case of the phy reset being blocked, we already have a link.
-> +	 * We do not need to set it up again.
-> +	 */
-> +	if (!igb_check_reset_block(hw)) {
-> +		/* Call the necessary media_type subroutine to configure the
-> +		 * link.
-> +		 */
-> +		ret_val =3D hw->mac.ops.setup_physical_interface(hw);
-> +		if (ret_val)
-> +			goto out;
-> +	}
-> =20
->  	/* Initialize the flow control address, type, and PAUSE timer
->  	 * registers to their default values.  This is done even if flow
-
-[Severity: Medium]
-Does falling through to igb_set_fc_watermarks() when PHY reset is blocked
-risk zeroing E1000_FCRTL and E1000_FCRTH while E1000_CTRL_TFCE is enabled?
-
-If hw->fc.requested_mode lacks e1000_fc_tx_pause, igb_setup_link() skips
-PHY/PCS setup and calls igb_set_fc_watermarks(), writing 0 to E1000_FCRTL
-(clearing E1000_FCRTL_XONE) and E1000_FCRTH.
-
-When igb_config_fc_after_link_up() later resolves asymmetric TX pause on the
-untouched link, it enables E1000_CTRL_TFCE via igb_force_mac_fc() without
-reprogramming the watermarks.
-
-Similarly, on non-copper media with autoneg disabled, igb_set_pauseparam()
-calls igb_setup_link() directly; skipping igb_setup_serdes_link_82575() ski=
-ps
-igb_force_mac_fc(), so disabling tx_pause zeroes the watermarks while
-E1000_CTRL_TFCE remains set in hardware.
-
-With E1000_CTRL_TFCE enabled and zeroed thresholds without XONE, any RX FIFO
-occupancy sends continuous XOFF pause frames without XON recovery, stalling
-the link partner and disrupting the active SoL/IDER session.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215183039.5297=
-53-1-maxime.chevallier@bootlin.com?part=3D1
+    Andrew
