@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF2C606A6A3
-	for <intel-wired-lan@archiver.kernel.org>; Wed, 16 Dec 2026 10:22:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33272606A6AD
+	for <intel-wired-lan@archiver.kernel.org>; Wed, 16 Dec 2026 10:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=bm4Nqh0S;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Tyz868Dm
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=bei1QRwh;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Dx+lqvxw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 439B140F06;
-	Wed, 16 Dec 2026 10:22:26 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 171A980FBC;
+	Wed, 16 Dec 2026 10:22:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GiEmySTzNu1y; Wed, 16 Dec 2026 10:22:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 732B840F25
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797416545;
-	b=ngH4zVUkwOtoylBAgVx6fgqn+DObuB2jXUNAOn0+vzfs2juzpuCNNdlnZBQuOnqJ5904
-	 hUulWG3xr7/oLQzcpKbfL+zrxEv50EyufMpPBhS3+fvJiv2gGxfrhP4ZfwD9ImahPZQ6p
-	 6AESJCXSi1LX7DPlTc4kl2QlsoHMTPAbfM6aWTsj+kRmGMNd5k/rfOoAkcDdbAcNA1cQz
-	 1+C4WjjyyO1nhyMn4sYofZa/GgX0HcggUcDyvQ5wMj+GlDr2h2rmq8iijC+CdlsE5qK4/
-	 Wu54oSVapNi5XkHffrwfgqLO+eoV9DARm6D0DpUFvg9Do68XTSkHZabinHlRgwRvUtQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6R7CeywtX2kY; Wed, 16 Dec 2026 10:22:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 572138108A
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797416547;
+	b=s6RwGQYWhCcjIfBzQ/L7s5Q8Vi1LOtZsA2/YFXq3DUPVKCtBrFY7V0DN1fVIcOZ2GSsO
+	 CYKlKu0eTNw4SYeittJcKw7jOpgftaF4NRiOLd9fAOM6129RIfxTb/5NOwwul6zrxfgif
+	 hrw37zP1mGhAN6o2rTawtj5rWtwhWQ5DuBcI+6z2+IxJ+sMbrXcx846Vzvti7+Bw9uukc
+	 /fPpCa4iVD6dGnHbk/E+10qSQ+hmiRN5pWH2x1t74Gh0miHh66c/Jr6wf29E2o2Sx0XBB
+	 Es/JnEfshYL5wb8BuHd0OrjLhvYGrVewW11mc2jSyf37lBKaKK10wkGEB1wIzKefYJQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797416545;
+	c=relaxed/relaxed; t=1797416547;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,73 +32,75 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Rspamd-Queue-Id:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=ju1bcwv2G3rTXt8rmgYY6KR4Vis8zh/8XPm0B8wZ6vU=;
-	b=pmU5hYfIM2OyiKhluMb0GNm8W2IPrmz693ow8PrdL8rW9yaeENKNo7avFo674EENzz9g
-	 qnxf2Vn1jPtaVOhAGHaE0Fw1a1pw+PCzRMMx2AgJ/CU/iLpVqJezD8I+zDGer82AZ5Zq/
-	 2Q37cr4KFhdi5vzSzyU9f5c4bOyEGF7a7rGqerorShPgLo4QNz5igBbElalyW1hU9O4ZF
-	 wrcOywlAv/HVS/cRzqrJGZ6XMx8TaHk56s2Iglwg6r+UpLK9qn+tGgVxSxxpLb5lGCQpR
-	 wz+0iz5fT/i/PPyowYIq6nOqQ61tzHuh72yEiaNnvJIJBdNK50PGMhGQoSLs0Zi94dg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=TOBc851KouRXP+5CNXXZPHrfAzKSoBqXffA7GFK1aDY=;
+	b=SNwwrVwzwjHckNhG+xg7wz1OHfJUwhCqvB5YsyR61L9KcC6lB2kaFMP6dgranHLYaLlx
+	 PdJ7FPzDe9xqJpiJlVgzROqqh8l+1F1nMnlJDfJO8VIZ0EYglIeSf4qJQiYCJjnCygFlb
+	 T/352HMnWgn8vohEKZJGtA7XVVaDEz7ZI3OzqONevVS//QUXJggsQX3i1uAN0Go8s7FHM
+	 k+T4WeAzNpqR8OurVebUTSepRiTGiibNMM3XgUhFOx51Jlhohkb7ubpw7l5YqUnhYCwWG
+	 /z00Kim2T1rXA09bOa32AypJ2r6Xd6R80ddrVRiElx4b2ouYfojdAEwyPg0M8hktPnA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797416545;
-	bh=ju1bcwv2G3rTXt8rmgYY6KR4Vis8zh/8XPm0B8wZ6vU=;
+	s=default; t=1797416547;
+	bh=TOBc851KouRXP+5CNXXZPHrfAzKSoBqXffA7GFK1aDY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=bm4Nqh0SVArl6syqizThEbq5bNTprr8rfhfcwD2FgKiaqeqjwbVLQw76xf2ZiGsM+
-	 f8v0liYTeJZKG+kickwSDZxee8WL+9IZmnlb9Kp5Q2hahfqdhp1fBWgEsiDfKvo5Oi
-	 JPr8YuJP2F3reLGEZk2jw/9ywcFSJZSTfSb/yEnObyKWn1VpE6jivbMgAj7s4tCDcm
-	 fYSTkQz9PCIt84kpnj+EFxArvwCqz96DBFArFZLCAeI3A/3aEx2ioh8nrFLVEVBlMS
-	 PsslGn6kJyJOZExcQ9Nii08c7LDACLkZVWLOqnVAbrwRNC9I17QUMbx+URRiN6PZLC
-	 U/84WOCiqK1Ag==
+	b=bei1QRwhQU437zVS8Ep6jxn1zuCJuWwLjLUruyCiimQ28nW7xiXLgLfkIX7QbPlgz
+	 rzSBMyB6JwNjxRy7cTDJMx4XLjtkBQyuJeQc1vaEuWQVbEUG7z93fNDQQ9DOi5fIBI
+	 fiej2qIg60n5yDS+DdRZyUBOAus/G8fq41TklhDKQUlxrHnx/AymIcP4LjmpxtAGOq
+	 Uihg62q6RtLplxdhrgsWbzBV80R89SDh/qx9OLS/84EwACfXva+FjPRKmYjBeOrOEx
+	 goly8CzFiPGggzGGFKJMG2pjaJZe5YROM1JOOmAupSf8O7n0KXWwyRiMEmPyvh4TiS
+	 HKYIMKHD3rLfg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 732B840F25;
-	Wed, 16 Dec 2026 10:22:25 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 572138108A;
+	Wed, 16 Dec 2026 10:22:27 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 974122FB
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:22:23 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id F2A74111
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:22:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 8994460E3E
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:22:23 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id E44B160E53
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:22:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FR8cDiUNiWE9 for <intel-wired-lan@lists.osuosl.org>;
- Wed, 16 Dec 2026 10:22:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9C0CE60DE0
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=195.10.208.62
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.62;
- helo=mout-b-202.mailbox.org; envelope-from=antonio@mandelbit.com;
- receiver=<UNKNOWN> 
+ id AY6qluaNrlws for <intel-wired-lan@lists.osuosl.org>;
+ Wed, 16 Dec 2026 10:22:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1AFD760DE0
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2001:67c:2050:102:465::202"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2001:67c:2050:102:465::202; helo=mout-b-202.mailbox.org;
+ envelope-from=antonio@mandelbit.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=mandelbit.com header.i=@mandelbit.com
- header.a=rsa-sha256 header.s=MBO0001 header.b=Tyz868Dm
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 9C0CE60DE0
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:22:21 +0000 (UTC)
+ header.a=rsa-sha256 header.s=MBO0001 header.b=Dx+lqvxw
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org
+ [IPv6:2001:67c:2050:102:465::202])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 1AFD760DE0
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:22:24 +0000 (UTC)
 Received: from smtp202.mailbox.org (smtp202.mailbox.org
  [IPv6:2001:67c:2050:b231:465::202])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq92g0qBrzKmwG;
- Wed, 16 Dec 2026 11:22:19 +0100 (CET)
+ by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq92j5H6RzKn31;
+ Wed, 16 Dec 2026 11:22:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1797416539;
+ s=MBO0001; t=1797416541;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=ju1bcwv2G3rTXt8rmgYY6KR4Vis8zh/8XPm0B8wZ6vU=;
- b=Tyz868DmkcjEBH/GQLzG1bh5t53lqoMIsBlTWAC1aZf24Ra7TG+2O1N6cXJXtl55krFHSn
- 8uQU44Z+CoCRR1erPV+Ny1iqzdnZEo3FgUoBxORINiX9itrbdS4gCuPuDkHuDhLdbTT/J/
- fuWU0PFxtuACt54Fc8f0pEOOYRji9l5plydTsa3z+XBR9jn10qhOwmHAHdDRcspqdjv/y8
- fepuYdo5n7uDb3cEKVIa1pxgvPcbUxKzMZ7c9S+X9EnL3rajnlGd7iLroIrg6sK5iw5Xgk
- YBjsoIHf5VPEVRB41JKGFx2vuulm5SaGD7SExcJ0cW3yZM0Da6CkzeZhWC61PA==
+ bh=TOBc851KouRXP+5CNXXZPHrfAzKSoBqXffA7GFK1aDY=;
+ b=Dx+lqvxwaIj84bXofeujnetcTTpxE50VdEu+inJd58gWBqcAcqLaT/hnQjUOMEc0QPDYR6
+ 9p7rMJ05RnkH1mshDO+UQQMjZgCxeB3aPFGwKNXZfUP/CV1h8txX0FwRk7Sqa7ksJl+Yk+
+ 8+ZvEIaBEgTIZdhChO8FDszNxNa6/Z/j8ubrn8tbkJNlKYTz8sAJWlhVdw/EM6QTyJPVkE
+ rT2fduY9X4//UC9UkIb2C8f1W0ppDzFYaRwwOFK+Wa1/SPoSYGYnEq14O3492MBxvcKLSd
+ evQd25FfvNywbhekM9t1vk7x02OSMYmzO3Mc1gkqrW5dweON2YTrf67wN3mUPg==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates
  2001:67c:2050:b231:465::202 as permitted sender)
@@ -115,18 +117,18 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>, anthony.l.nguyen@intel.com,
  rafael@kernel.org, sven.auhagen@voleatech.de, netdev@vger.kernel.org,
  linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
  bpf@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v8 3/6] igb: fix RTNL assertions when resuming from
- runtime suspend
-Date: Wed, 16 Dec 2026 11:21:55 +0100
-Message-ID: <20261216102200.2576340-5-antonio@mandelbit.com>
+Subject: Re: [PATCH net v8 4/6] igb: keep the stack's Rx queues that still
+ have an XSK pool
+Date: Wed, 16 Dec 2026 11:21:56 +0100
+Message-ID: <20261216102200.2576340-6-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179726491883.3136.7682180599729390562@kernel.org>
-References: <20261210153450.1913294-4-antonio@mandelbit.com>
- <179726491883.3136.7682180599729390562@kernel.org>
+In-Reply-To: <179726492077.3136.16885153671533017453@kernel.org>
+References: <20261210153450.1913294-5-antonio@mandelbit.com>
+ <179726492077.3136.16885153671533017453@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq92g0qBrzKmwG
+X-Rspamd-Queue-Id: 4jq92j5H6RzKn31
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -144,22 +146,21 @@ X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Can the queue count update be lost if __IGB_DOWN is set when this work
-> runs?
+> This isn't a bug, but igb_set_real_num_queues() tells zero-copy pools
+> apart from copy-mode ones by reading pool->umem->zc. struct xdp_umem is
+> defined in include/net/xdp_sock.h with the AF_XDP internals. As far as
+> I can see, no other driver under drivers/net/ dereferences umem->zc
+> directly.
 
-Right. In v9 the work item checks whether resuming worked and for
-q_vectors instead of __IGB_DOWN, so the counts are still set during PCI
-error recovery.
+Changed to pool->dev in v9.
 
-> What state is the device left in if this netif_set_real_num_queues() call
-> fails?
+> This isn't a bug in the series as posted, but should the commit message
+> name its prerequisite?
 
-That needs an allocation failure while raising the counts after an
-earlier fallback; I've left it logged.
+The v9 message names the patches it needs.
 
-> Does runtime resume still hit an RTNL assertion here?
+> This isn't a bug, but this comment says Rx queues that still have any
+> XSK pool are kept. igb_set_real_num_queues() only keeps a queue when the
+> pool is zero-copy:
 
-Yes, since dfaf57ef99cf (7.3), which the 6.18 kernel I tested on didn't
-have. In v9 the assertion moves from igb_write_rss_key() to the place
-in igb_set_rxfh() where the key changes; reproduced and checked with the
-RSS key commits backported.
+Fixed in v9.
