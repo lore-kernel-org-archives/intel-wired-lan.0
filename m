@@ -1,150 +1,137 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6285660A2620
-	for <intel-wired-lan@archiver.kernel.org>; Wed, 16 Dec 2026 10:24:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6A260A2629
+	for <intel-wired-lan@archiver.kernel.org>; Wed, 16 Dec 2026 10:24:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=5rCk8s1k;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SEtAmFpN
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=JHQ3Axe6;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lu7Ulm8d
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4598582117;
-	Wed, 16 Dec 2026 10:24:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 92AA040F25;
+	Wed, 16 Dec 2026 10:24:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vacvOQ8-B0Wd; Wed, 16 Dec 2026 10:23:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9BBFE820FE
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797416638;
-	b=EE0DOitq5gGdWTAsWjGzuR98Xb44jZTwx4go2oQOsgAiexGWw1LG9YdD4wrbrC0gqLm8
-	 jLRXnKjkEoEX+hEqBJc11JFOheYNbmOBiFqgu2Y3rsdYk8MWKkZe3jBRkS/h/zehPVIuM
-	 bm8AN1tVU3E1lF3Ft0D0gsBQy3+4d2EASCaydSRSIP03tWbzyauY35dZ7LF1XCBezcYTG
-	 IxndWKVhf6il/76UVC2KGWcBTXFhMt3pWKyPGeuPKOfGxQgCMNeRjAo3jNLXb9GqCG3Xb
-	 WHmly5rcwCPcg3rH+/BhGi6WJK82CATKBSX0NDWOuSupfNQeGqKSCKt4RH7Pe3mNfBQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bkGhlolUzyRA; Wed, 16 Dec 2026 10:24:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7BE7540F00
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797416640;
+	b=KwvQVYGfqn2RDpM8Z4NH7+0oWaTE400xmDoip5asM6wVug4N1r9jiHYOaS5ikRGCmdVm
+	 deNHf4pfAZ5x2ZciFsAgnhVIzTq5j2dYfp/QH1LPH857hBGxAJp/N8M87XDa3gYmX4yX0
+	 JFh5ESAFM3qdFa/pQYv1ttuiRl1/CkeMkRcOmBXNDqk4a3JdNGnC5/M49AArY2XO0LGep
+	 nwXhP+OXs+/vSAacqUBn9jx4+bFAAW/BtOsoVRE+htMLrEygDrvNBHzwE6ByHiy/vYviW
+	 3OqkEPG636OjT/ATYqN7rCFKItcQrXCxLijhOCJg6nnirv4CoxMpXF7IwVo0ubhS+EA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797416638;
+	c=relaxed/relaxed; t=1797416640;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=kFKmAwdNxPsd3XCnPJyOI1Oiyo+zOuJ0JsU8wcYXwE4=;
-	b=TwyonE8iD2IAGruUZejMiW+FjMLZFQ/gicIXZGplcP8hLbTSaOmJ/C/TlsDWb5tdvUsC
-	 j1oMTrf/KyTAi7BYWhRhoyHi6N6ITBCybmZccQ5zVtvaMDxAO878jbD9Iw+pGjEO2f+4k
-	 6dgIAFS8h0TnMf5MGDewhUA5w+EEEJDMM/eJw4DBwMkc2qvULhHSeOCx1seLrHrZ/DAkn
-	 a6PGQCrBwAmq0SkioeTqolg7Xvkfgm4u4gMRQZ7rbsg8PUdP+FgZYEsbReQq2457LBsfY
-	 IKL6OcKzEjH6srYY4INb67jXBwFujgD6b5O0wJ//OpIO3ZwlDWSHrWaWkLwXU/3icoQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=lmwszgMHfg1B/Jo1Qr+7wpbh37EjPIknKfEtTlICa2Q=;
+	b=YWLIe0dYDj3K49Je7z+hC3syNJ8r50T2YgdHj3Stlke/XcD5esW0HBadNWfBlUKBovFv
+	 h0DSk2w2UhZ6n7aR6M+AyuwYQXQRZDOwfSWleOlaSMwMPpPACUhli64Xnc2jLDMtdl8Cx
+	 Pavvf+4wkXyv9MGvaYU1h8Pa2BVU+hZ7flBFZXvswk5wBbIxRHNLKu77kZ/i4DLhLrlQA
+	 oaWAHbsoKNqlRZLwiLRsdGVzq7xk807JHHeQtaUIJg+TzQoRLCpvuk69Wn8yAxNdxF/XA
+	 jR3vUdrXfLOrnDl55mQvGa2XC7lE2jV897C6NarKjYFCxmanKsJW2PG0YHShAzCr+zw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797416638;
-	bh=kFKmAwdNxPsd3XCnPJyOI1Oiyo+zOuJ0JsU8wcYXwE4=;
-	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=5rCk8s1kzdw6Hy1QueElQ/ZJXV0luZkTTw8g5t6zl73i9ZBp6nUiH+b8k5KHC2eMX
-	 teSQiGWVqgK8XjIHxvRRcR3Gf6Aib1tOlpVJKodv2y2i6zWgRIh4vuqDvdOUY7uif/
-	 YUp0cz/eaO21N2dhJN1vufa0ScVLpsIe7qlyQuKVc/Zkt0569c46JIo4obOUng69Qd
-	 ulsC2UZhQa4wwXh+YLi1jcIW6S1pteFnYs1gk3HIR2D/bj4t1uWyI9vLctFLT+LbCf
-	 9qzE1HrpatqI0jOMdr9NGAapUMs/c1OcwUTHJPyFgNv7lDDX85wJ4Q1kNa2IwKlip/
-	 Tz43UnU3Ho4oQ==
+	s=default; t=1797416640;
+	bh=lmwszgMHfg1B/Jo1Qr+7wpbh37EjPIknKfEtTlICa2Q=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=JHQ3Axe63a03Pr9XC3OC+POYXmUhNdiwAyeBV1g+lSJzpnt5Pghj6B+HGerNRNd6P
+	 0yoFC+3hYtcb2xMayWqKl2jkAzJW0J0k2E84iktONXj8bdkbO6GudGDogCaLH6Xkzt
+	 /NXBIRfBLZrKokPjfdkMS1tGUAgz7pxvzC0pVKtKsZKwfpeenj6M5vBnJ7JCzMweJK
+	 KOzEHMJ8Hm0i4GYKV2EFWU31j3ypw67mNRkaWiQqnY7kj5HLwDXVajDiK5vbhVce1n
+	 BjkD0kWIx9PmJRPN89fYMl6XXMa/6cJe27nXCV8CTMjxIcbJsVsTGQ87I5esB3lp8R
+	 SbMNwy19pQmDQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9BBFE820FE;
-	Wed, 16 Dec 2026 10:23:58 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 3F9E21BF
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:23:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7BE7540F00;
+	Wed, 16 Dec 2026 10:24:00 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2FAD4111
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:23:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 25DE06064E
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:23:52 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2172C60DE0
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:23:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SKVhzyu_4Iel for <intel-wired-lan@lists.osuosl.org>;
- Wed, 16 Dec 2026 10:23:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 22CDB60DE0
+ id REUw8ZHbVpq1 for <intel-wired-lan@lists.osuosl.org>;
+ Wed, 16 Dec 2026 10:23:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 03D446064E
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::845"
+ arc=none smtp.remote-ip="2001:67c:2050:102:465::107"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::845; helo=mail-qt1-x845.google.com;
- envelope-from=3twyiawukd2wcdkxsqyyqvo.mywsxdov-gsbon-vkxvscdc.yceycv.ybq@flex--stani.bounces.google.com;
- receiver=<UNKNOWN> 
+ client-ip=2001:67c:2050:102:465::107; helo=mout-b-107.mailbox.org;
+ envelope-from=antonio@mandelbit.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
- header.a=rsa-sha256 header.s=20260707 header.b=SEtAmFpN
-Received: from mail-qt1-x845.google.com (mail-qt1-x845.google.com
- [IPv6:2607:f8b0:4864:20::845])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 22CDB60DE0
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:23:50 +0000 (UTC)
-Received: by mail-qt1-x845.google.com with SMTP id
- d75a77b69052e-5363763b556so28953291cf.3
- for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 02:23:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797416629; x=1798021429; darn=lists.osuosl.org;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=kFKmAwdNxPsd3XCnPJyOI1Oiyo+zOuJ0JsU8wcYXwE4=;
- b=SEtAmFpN16ZPOrMKijlYfP5AXRVO2gwcFJa8acVg0fvheUK2vrXmJ9HYPiFhKgrwn/
- jbvrttXdLQb90HN1sjxU5iezP71wlo4Gmsqz+aR/VhLTaEGrF9xrDZy49EL6k+KNYDAY
- C0OdzBJI9xOjJCVqsOKpjOmOsASCzXI70TZPiHKBLjbYqrZsqg/4bUHYj2euNT4ipeTL
- Ysj08dSjypu/P0JRP+mdgshGCkc1JfXoX9LOVHFmCB/aDeGz4QbEic3hIU5C0aOUAfAb
- U6HztOg/e8+dK19OOkHrJWbILq+/er+/Cc+boSx+7V1ex4oNVbuWKAeSMpDDVY0Zd+2n
- pg6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797416629; x=1798021429;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=kFKmAwdNxPsd3XCnPJyOI1Oiyo+zOuJ0JsU8wcYXwE4=;
- b=k15JP42A/gPRagv985AUnWY/zZkmLpCdDGrOQlarskcei9oKpZrJxYIFbfP/0XWo0F
- 2QJajt6YNyYXWcXq/j9l05U4ru57Ojw9vHjA3bcZkUCEEW1BUyLQubLNWXspUjoCh5aI
- fxbAhcXeHtLR8QFvC34yZcX87yh6MfrfwII45EPikz+t+ycCbcF22r5N57JYIKha3k/9
- 2yED5KlA6PaXdt8RJ9ZWFt/LIDwbnfiK7cqozc5sUnDq70VFP4yThs72FoWwhr1cTlPs
- 8Hy1xIqGrrGE2a4EwSz3Z85r3zhuKRFlveD+/Wg8pMtDxmLtkbSPRFlevvdD2yY4uS2A
- u7Rw==
-X-Forwarded-Encrypted: i=1;
- AL+hErEJva8G6kiQIINJ1Ixw4jprefKS3fWnh/phdcVhQLTcBvvewaDFIlp8/i9VoNJIQwtapezEov1pGNUmEfmSUMA=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uEE1/BrnrXHXMuO5+cTJ0ls9CGVv1Hik/6ldUCEY21cr2bVpXzA
- tzpmtYE/sK/I41V033scs0qx5E+idxchjynAZqStY+PwUM/75mG3Ftv2UgYlyjF1vztd7dkWhM/
- rMA==
-X-Received: from qtcpx4-n2.prod.google.com
- ([2002:a05:622a:e304:20b0:55f:5a2d:8a93])
- (user=stani job=prod-delivery.src-stubby-dispatcher) by
- 2002:ac8:5e4d:0:b0:560:4178:1bd7
- with SMTP id d75a77b69052e-5604178241amr19803081cf.67.1797416629383; Wed, 16
- Dec 2026 02:23:49 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:23:31 +0000
-In-Reply-To: <20261216102331.1525250-1-stani@google.com>
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261216102331.1525250-1-stani@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216102331.1525250-15-stani@google.com>
-Subject: [PATCH iwl-next v2 14/14] idpf: psp: add psp tx key registration
-From: Stan Iliev <stani@google.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=mandelbit.com header.i=@mandelbit.com
+ header.a=rsa-sha256 header.s=MBO0001 header.b=lu7Ulm8d
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org
+ [IPv6:2001:67c:2050:102:465::107])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 03D446064E
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 16 Dec 2026 10:23:53 +0000 (UTC)
+Received: from smtp2.mailbox.org (smtp2.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::2])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jq94Q351Dz3wZ9;
+ Wed, 16 Dec 2026 11:23:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+ s=MBO0001; t=1797416630;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=lmwszgMHfg1B/Jo1Qr+7wpbh37EjPIknKfEtTlICa2Q=;
+ b=lu7Ulm8d46juasUFoO2RzGY7XAT9z+pQxKmYJcS1ZYaAImIUSLRwthly7YCPruAWXQOXpu
+ n2XdiUmLyoG3KBpaIf1VBjVS2coHg7t4TL5ZwZGy+fV4X2N2gAD1gl1LN9HFFN6lsGCSyj
+ wJgrwue/XUBQujjjNx3KAxHNJABdEsmOElF7UDA/+ODFT6edmeJpOKBYky0s1R1gjeIO2c
+ rEExxOgZEsbF72eZF/6VHOAtviKyvpRt+JNBENkKCrX1ohN3129PhD8C5IompCAEDZQFMh
+ NI8/dtPeEuBMkjp0EctQBqs/fz1xeSCfOxXNinkrw96i8gG/NQ2d2utToXwZKA==
+Authentication-Results: outgoing_mbo_mout; dkim=none;
+ spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates
+ 2001:67c:2050:b231:465::2 as permitted sender)
+ smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
  Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- "David S. Miller" <davem@davemloft.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- David Decotigny <decot@google.com>, Madhu Chittim <madhu.chittim@intel.com>, 
- Emil Tantilov <emil.s.tantilov@intel.com>,
- Sridhar Samudrala <sridhar.samudrala@intel.com>, 
- Brian Vazquez <brianvv@google.com>, Li Li <boolli@google.com>, 
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Daniel Zahka <daniel.zahka@gmail.com>, 
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+ Paolo Abeni <pabeni@redhat.com>,
+ Janis Edvarts Lacis <janislacis06@gmail.com>,
+ Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+ Kurt Kanzenbach <kurt@linutronix.de>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Joe Damato <joe@dama.to>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Sven Auhagen <sven.auhagen@voleatech.de>, netdev@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: [PATCH net v9 0/6] igb: fix runtime PM resume issues
+Date: Wed, 16 Dec 2026 11:23:38 +0100
+Message-ID: <20261216102346.2580138-1-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jq94Q351Dz3wZ9
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -155,204 +142,151 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-26.6 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add idpf_psp_queue_insert(), which queues a TX key for insertion:
-- The key reserves a SADB entry, released if the insertion fails, or
-  once its SA index was deleted. An SA index that couldn't be deleted
-  keeps its SADB entry, as does the SA index of a late insertion reply
-  until it is deleted.
-- New TX keys are refused with -ENOSPC once the SADB or the insert
-  queue (IDPF_PSP_INS_QUEUE_MAX keys) is full. The RX SPI allocation
-  isn't refused then: an RX rekey needs no SADB entry.
+igb can be runtime suspended when the link goes down (with power/control
+set to auto). The suspend can deadlock with an RTNL holder resuming the
+device, e.g. ethtool (patch 1). XDP and XSK changes race with a resume
+or follow a failed one (patch 2), resuming calls functions that need
+RTNL without holding it (patch 4), and devices that can't signal a
+wake-up are suspended anyway, so their port stays down when the link
+comes back (patch 6).
 
-Signed-off-by: Stan Iliev <stani@google.com>
----
- drivers/net/ethernet/intel/idpf/idpf_psp.c    | 55 +++++++++++++++++++
- drivers/net/ethernet/intel/idpf/idpf_psp.h    |  2 +
- .../net/ethernet/intel/idpf/idpf_psp_def.h    |  4 ++
- .../ethernet/intel/idpf/idpf_psp_virtchnl.c   |  4 ++
- 4 files changed, 65 insertions(+)
+Patch 3 fixes the XSK pool disable path when the device has fewer Tx
+rings than the stack has queues (with VFs on 82576); patch 5 keeps the
+stack's Rx queues while they still have a zero-copy pool, so that it can
+still be disabled.
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-index bee8577845d6..795649798d37 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-@@ -11,6 +11,9 @@
- /* Delay before the PSP work sends again a request that couldn't be sent */
- #define IDPF_PSP_RETRY_MSEC		100
- 
-+/* Maximum number of TX keys queued for insertion */
-+#define IDPF_PSP_INS_QUEUE_MAX		1024
-+
- /**
-  * idpf_queue_psp_work - Queue the PSP work
-  * @adapter: private data struct
-@@ -227,6 +230,7 @@ void idpf_psp_init(struct idpf_adapter *adapter)
- 	psp->del_stopped = false;
- 	atomic_set(&psp->keys_removed, 0);
- 	atomic_set(&psp->keys_lost, 0);
-+	atomic_set(&psp->sadb_used, 0);
- 	spin_unlock_bh(&psp->del_lock);
- 
- 	/* The next PSP device starts at generation 0, the master keys of the
-@@ -244,6 +248,7 @@ void idpf_psp_init(struct idpf_adapter *adapter)
- 	atomic_set(&psp->keys_inserted, 0);
- 	atomic_set(&psp->insert_errors, 0);
- 	atomic_set(&psp->insert_late, 0);
-+	atomic_set(&psp->keys_refused, 0);
- 
- 	WRITE_ONCE(psp->enabled, true);
- }
-@@ -449,6 +454,8 @@ void idpf_psp_tx_key_failed(struct idpf_adapter *adapter,
- 			    struct idpf_psp_tx_key *key)
- {
- 	atomic_inc(&adapter->psp.insert_errors);
-+	/* The SADB entry reserved for the key wasn't used */
-+	atomic_dec(&adapter->psp.sadb_used);
- 
- 	spin_lock_bh(&key->lock);
- 	if (key->idx == IDPF_PSP_IDX_IN_PROG)
-@@ -456,6 +463,54 @@ void idpf_psp_tx_key_failed(struct idpf_adapter *adapter,
- 	spin_unlock_bh(&key->lock);
- }
- 
-+/**
-+ * idpf_psp_sadb_full - Check if new PSP TX keys must be refused
-+ * @adapter: private data struct
-+ *
-+ * Return: true if the SADB or the insertion queue is full, false otherwise.
-+ */
-+static bool idpf_psp_sadb_full(struct idpf_adapter *adapter)
-+{
-+	/* sadb_entries fits in 26 bits, see idpf_psp_negotiate_caps() */
-+	return atomic_read(&adapter->psp.sadb_used) >=
-+	       (int)adapter->psp.sadb_entries ||
-+	       READ_ONCE(adapter->psp.ins_queued) >= IDPF_PSP_INS_QUEUE_MAX;
-+}
-+
-+/**
-+ * idpf_psp_queue_insert - Queue a TX key for insertion into the SADB
-+ * @adapter: private data struct
-+ * @key: the TX key, with its SPI and key set
-+ *
-+ * Reserve a SADB entry for the key and queue it for insertion. The PSP work
-+ * inserts the queued keys, see idpf_send_insert_psp_keys(), and releases the
-+ * reference taken on @key once the insertion completed.
-+ *
-+ * Return: 0 on success, -ENOSPC if the SADB or the insertion queue is full.
-+ */
-+int idpf_psp_queue_insert(struct idpf_adapter *adapter,
-+			  struct idpf_psp_tx_key *key)
-+{
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+
-+	spin_lock_bh(&psp->insert_lock);
-+	if (idpf_psp_sadb_full(adapter)) {
-+		spin_unlock_bh(&psp->insert_lock);
-+		atomic_inc(&psp->keys_refused);
-+		return -ENOSPC;
-+	}
-+
-+	atomic_inc(&psp->sadb_used);
-+	idpf_psp_tx_key_get(key);
-+	list_add_tail(&key->ins_node, &psp->ins_list);
-+	WRITE_ONCE(psp->ins_queued, psp->ins_queued + 1);
-+	spin_unlock_bh(&psp->insert_lock);
-+
-+	idpf_queue_psp_work(adapter);
-+
-+	return 0;
-+}
-+
- /**
-  * idpf_psp_set_config - Set the PSP device configuration
-  * @psd: PSP device
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.h b/drivers/net/ethernet/intel/idpf/idpf_psp.h
-index 0b2ae019b4a0..377cd4889f51 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp.h
-@@ -59,6 +59,8 @@ void idpf_psp_tx_key_inserted(struct idpf_adapter *adapter,
- 			      struct idpf_psp_tx_key *key, u32 saidx);
- void idpf_psp_tx_key_failed(struct idpf_adapter *adapter,
- 			    struct idpf_psp_tx_key *key);
-+int idpf_psp_queue_insert(struct idpf_adapter *adapter,
-+			  struct idpf_psp_tx_key *key);
- 
- #else /* !CONFIG_INET_PSP */
- 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-index e503f3cd6cfe..ea8ddde5cee2 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-@@ -127,6 +127,7 @@ struct idpf_psp_rx_key {
-  *		  see idpf_psp_insert_timeout()
-  * @ins_list: TX keys queued for insertion
-  * @ins_queued: number of keys in @ins_list
-+ * @sadb_used: SADB entries used, or reserved by keys queued for insertion
-  * @keys_allocated: RX keys allocated
-  * @keys_inserted: TX keys inserted into the SADB
-  * @insert_errors: TX keys whose insertion failed
-@@ -134,6 +135,7 @@ struct idpf_psp_rx_key {
-  * @keys_removed: SA indexes deleted
-  * @keys_lost: SA indexes that couldn't be deleted
-  * @del_retries: SA indexes retried after a failed deletion request
-+ * @keys_refused: TX keys refused, SADB or insertion queue full
-  * @psp_dev: the PSP device, see idpf_psp_register()
-  * @caps: capabilities of @psp_dev
-  */
-@@ -170,6 +172,7 @@ struct idpf_adapter_psp {
- 	struct timer_list insert_timer;
- 	struct list_head ins_list;
- 	u32 ins_queued;
-+	atomic_t sadb_used;
- 	atomic_t keys_allocated;
- 	atomic_t keys_inserted;
- 	atomic_t insert_errors;
-@@ -177,6 +180,7 @@ struct idpf_adapter_psp {
- 	atomic_t keys_removed;
- 	atomic_t keys_lost;
- 	atomic_t del_retries;
-+	atomic_t keys_refused;
- 	struct psp_dev *psp_dev;
- 	struct psp_dev_caps caps;
- };
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-index 846d5047cbfc..12eee48446af 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-@@ -360,6 +360,7 @@ static u32 idpf_psp_keys_deleted(struct idpf_adapter *adapter, u32 deleted)
- 	sub = min_t(u32, deleted, max(atomic_read(&psp->keys_lost), 0));
- 	atomic_sub(sub, &psp->keys_lost);
- 	atomic_add(sub, &psp->keys_removed);
-+	atomic_sub(sub, &psp->sadb_used);
- 
- 	return sub;
- }
-@@ -404,6 +405,7 @@ static void idpf_psp_delete_done(struct idpf_adapter *adapter,
- 	struct idpf_psp_tx_key *key, *tmp;
- 
- 	atomic_add(removed, &adapter->psp.keys_removed);
-+	atomic_sub(removed, &adapter->psp.sadb_used);
- 	idpf_psp_delete_settled(adapter, lost, timed_out);
- 	if (lost)
- 		net_warn_ratelimited("%s: %u SA indexes couldn't be deleted\n",
-@@ -661,6 +663,8 @@ static void idpf_psp_insert_late(struct idpf_adapter *adapter,
- 			continue;
- 
- 		atomic_inc(&adapter->psp.insert_late);
-+		/* The SA index is used until it is deleted */
-+		atomic_inc(&adapter->psp.sadb_used);
- 		key = idpf_psp_tx_key_alloc();
- 		if (!key) {
- 			atomic_inc(&adapter->psp.keys_lost);
+Patch 2 adds a mutex, rpm_lock, held by a runtime resume while it
+rebuilds the rings and by igb_xdp(), which uses them: a runtime resume
+can't take RTNL, and a failed one can be retried without it. The lock
+order (RTNL, then rpm_lock) is documented in struct igb_adapter, and
+igb_xdp_setup() and igb_xsk_pool_setup() assert both locks.
+
+Tested with the 82576 emulated by QEMU, with test-only hooks to delay a
+runtime suspend, to make the open fail on resume, and to force MSI with
+a single queue on resume. Without/with this series: ethtool during a
+runtime suspend hangs with RTNL held / completes, and the suspend is
+retried; closing a zero-copy AF_XDP socket after a failed resume hangs
+in napi_disable() with RTNL held / completes, then removing the XDP
+program works; a runtime resume warns about RTNL in igb_write_rss_key()
+/ doesn't (on 6.18 with the RSS key commits backported). Also a system
+suspend right after a runtime resume (system sleep simulated by calling
+the callbacks). The runtime suspend tests ran without patch 6, as QEMU's
+82576 can't signal PME, and on 6.18, where a failed resume isn't
+retried, unlike on net since 7.3. Each commit builds on net. Not tested:
+real hardware and PME wake-up, a real system sleep, PCI error recovery,
+a kernel with lockdep enabled. Not run under KASAN.
+
+Pre-existing issues left for a follow-up: in the XSK queue disable and
+enable paths the Tx NAPI isn't stopped when Rx and Tx don't share a
+vector, a failed buffer reallocation leaves the queue half torn down, Rx
+wakeups fail on a queue without a Tx ring, the queue disables aren't
+flushed before the buffers are unmapped, and the XSK state isn't handled
+during PCI error recovery, where changing the XDP program also opens the
+device twice; a failed igb_open() at the end of igb_xdp_setup() leaves
+the NAPIs disabled, as does a failed runtime resume for a later system
+suspend; the MSI-X to MSI fallback leaves the other hardware queues
+enabled, and with VFs it calls pci_disable_sriov(), which can take RTNL
+while a runtime resume holds rpm_lock; and igb_save_cbs_params() and
+igb_save_txtime_params() accept a queue index equal to the number of Tx
+queues. igc has the same resume issues (see the notes) and also takes
+RTNL when runtime suspending; its fixes will be sent separately.
+
+Changes in v9:
+- patch 2 (v8 patch 5) now comes before the XSK ring patch (v8 patch 2),
+  which only handles the missing Tx ring with VFs (Sashiko)
+- patch 2: new rpm_lock, with lockdep annotations, serializing XDP and
+  XSK changes with the ring rebuild of a runtime resume (Sashiko); a
+  system resume takes RTNL before rebuilding the rings
+- patch 4: don't assert RTNL in igb_write_rss_key() on runtime resume;
+  the work item checks whether resuming worked rather than __IGB_DOWN
+  (Sashiko)
+- patch 1: the retry work doesn't wake a device suspended meanwhile;
+  patch 5: pool->dev instead of pool->umem->zc; patch 6: check
+  pci_dev_run_wake() again when suspending (Sashiko)
+
+Changes in v8:
+- patch 3: merged with "igb: link queues to NAPIs under RTNL after runtime
+  resume", so that no commit keeps one of the two assertions (Sashiko)
+- patch 5 (v7 patch 6): only update the software state after a failed
+  resume and leave PCI error recovery as it was, as v7 turned its double
+  open into an out-of-bounds write; check unconfigured rings against the
+  largest buffer they can get (Sashiko)
+- new work items at the bottom of struct igb_adapter, comments (Sashiko)
+
+The patch numbers below refer to the series of that version.
+
+Changes in v7:
+- patch 6: only update the software state on a detached device, and only
+  check the Rx buffer size when adding or replacing an XDP program, as
+  removing one failed after a resume with the interface down (Sashiko)
+- patch 7: comments (Sashiko)
+
+Changes in v6:
+- new patch 1: don't wait for RTNL when runtime suspending (Sashiko)
+- patch 2: the message and comment name the runtime suspended case
+  (Sashiko)
+- patch 3: the work item resumes the device first (Sashiko)
+- patch 4: only zero-copy pools keep a queue (Sashiko)
+- patch 5: don't cancel the work item in __igb_shutdown() anymore
+- patch 6: handle a failed resume (Sashiko)
+- added Janis's Reviewed-by to the unchanged patches 2 and 7
+
+Changes in v5:
+- new patch 3: keep the stack's Rx queues that still have an XSK pool
+  (Janis)
+- patch 4: cancel the work item before a suspend (Sashiko)
+- new patch 5: resume the device before changing XDP or XSK settings
+  (Sashiko)
+- patch 6: check pci_dev_run_wake() when scheduling the suspend
+  (Sashiko)
+
+Changes in v4:
+- patch 1: also handle queues with an Rx but no Tx ring, as with VFs:
+  tear down the Rx ring and skip only the Tx part (Sashiko); subject
+  changed from "don't disable rings ..." to "don't touch rings ..."
+
+Changes in v3:
+- new patch 1
+- patch 2: set the real queue counts on system sleep resume and from a
+  work item on runtime resume, and drop packets for queues the device
+  doesn't have until then (Janis, Sashiko)
+- patch 3 (now 4): link the NAPIs from the same work item
+
+Changes in v2:
+- patch 2 (v2 patch 1): keep setting the queue counts in __igb_open(),
+  only skipping them on resume (Sashiko)
+- mention the tested hardware in the commit messages
+
+v8: https://lore.kernel.org/netdev/20261210153450.1913294-1-antonio@mandelbit.com/
+v7: https://lore.kernel.org/netdev/20261202002317.3140591-1-antonio@mandelbit.com/
+v6: https://lore.kernel.org/netdev/20261130213740.3323814-1-antonio@mandelbit.com/
+v5: https://lore.kernel.org/netdev/20261124235723.1135808-1-antonio@mandelbit.com/
+v4: https://lore.kernel.org/netdev/20261120210134.133238-1-antonio@mandelbit.com/
+v3: https://lore.kernel.org/netdev/20261119140412.163202-1-antonio@mandelbit.com/
+v2: https://lore.kernel.org/netdev/20261116153041.3002666-1-antonio@mandelbit.com/
+v1: https://lore.kernel.org/netdev/20261113105835.3821433-1-antonio@mandelbit.com/
+
+Antonio Quartulli (6):
+  igb: don't wait for RTNL when runtime suspending
+  igb: resume the device before changing XDP or XSK settings
+  igb: don't touch rings that don't exist when disabling an XSK pool
+  igb: fix RTNL assertions when resuming from runtime suspend
+  igb: keep the stack's Rx queues that still have an XSK pool
+  igb: only allow runtime PM if the device can wake up
+
+ drivers/net/ethernet/intel/igb/igb.h         |   9 +
+ drivers/net/ethernet/intel/igb/igb_ethtool.c |   6 +-
+ drivers/net/ethernet/intel/igb/igb_main.c    | 244 ++++++++++++++++---
+ drivers/net/ethernet/intel/igb/igb_xsk.c     |  44 +++-
+ 4 files changed, 252 insertions(+), 51 deletions(-)
+
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.56.1
 
