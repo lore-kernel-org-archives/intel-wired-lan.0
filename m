@@ -1,237 +1,119 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E15606A68C
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 08:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80929606A31D
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 09:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=hn5WcxZH;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kvWe+yvO
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=HUObFrLT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZALG5sT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A611E60884;
-	Thu, 17 Dec 2026 08:53:48 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id laBoCX3Zgcp5; Thu, 17 Dec 2026 08:53:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 02B5360B9D
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797497628;
-	b=Da/afPlMNG6RP1ohKp5fUb/QbBgXctXqWEcXfIw31AdKUVygl+pCHZP/T7r5rf1aH1wK
-	 cF+1vtEvb1DhH06FHZiKEZ8NQNeHCRpvuJk51ga/+e8B99PpC3svZKQ/OUCEYPKHi4nQ2
-	 HsgsfKPVDlFWA8NdwQk/DQgWlI+1b64bo/ac76JgnhaZQ0j7jJ0g1elHSIQXJk83zeXOl
-	 rNxAPlyzN0nGV16RANI9aEezfA8tzsd74/QgLc7lEnGqzg0zwQfNdyLn3sEjQgmg+8AFD
-	 sC3JyAQkG09+cH4PNCY9VqYfGfHsmg+f3JK9kFEt/D2iY/d+GwKRAwJqwFUr0fKKcKQ==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797497628;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
-	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=HDaz9lZiO368GS3Vy3v+tpSuYxHxZ74DJznEnhm1D1I=;
-	b=d2NmurOMcwXUmRi4mDN1YGktz4qUqQBXWaGYMhMW90IvD1yRM68k37BHISS7PPRD54tO
-	 zHzuBJsej4A6xNY5FWT3q/Guwx/M1H31B6uljcJV6OW5Z7ZeIeAoUm3HPPtep5vXlrM37
-	 EK/i6OmotHRkoaTvLpyK3UPBWBkeA/iJZB5J/+4Ek7FXoxsELOF7ipKarM3GrmnANYnvC
-	 OHl8wWepljPCGt+KFQBHgBd1AIKat5PzNF8GEAppH3BKU9LCYOKP2U33Avg3d7ZkXO0DU
-	 5HRZYCbaI0EpINXqPtt/mklFLXBZdvvfgbc6sS/hMqwwH+Gh3cECT3zQFikphkX3YmA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797497628;
-	bh=HDaz9lZiO368GS3Vy3v+tpSuYxHxZ74DJznEnhm1D1I=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=hn5WcxZHkwDf/9jDsyPTLHtHVfg5Zyl4XKjFe7qefaLcbHmmABL67tjiDWil2mrUt
-	 +/G2o2xIsiBYHMguoSoS4poWNObLot4K/n41JZ8BbCIftbAGca8CJEaW+Ro9tKzg9R
-	 7yiHGtKCoG4SZh/6wnmgmWTQIf6sXaCzjj/PHEBQ8AvweKx3dQdqdvnq77D+6Oe1Il
-	 gWS5FpCPUoSPSkEPrVbtCvt4InoMm9g1x1QGqSEzXMxwSk7Ok2Kuj9kNWtT6YKx9i4
-	 v/pTcr4jaPrkxrmLWserD27jvH/kqEKwF5xae46qYd90gwjPKn4BVUWn/z6t+/jzUg
-	 cv7/gj/phcFUA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 02B5360B9D;
-	Thu, 17 Dec 2026 08:53:48 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 4AFEC105
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 08:53:47 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 3BF5E820C2
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 08:53:47 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5B02A81FA9;
+	Thu, 17 Dec 2026 09:32:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id s4EuAWm8AIyA for <intel-wired-lan@lists.osuosl.org>;
- Thu, 17 Dec 2026 08:53:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 692C58204C
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=192.198.163.5
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.5;
- helo=mgamail.intel.com; envelope-from=jedrzej.jagielski@intel.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=kvWe+yvO
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 692C58204C
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 08:53:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797497626; x=1829033626;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=HDaz9lZiO368GS3Vy3v+tpSuYxHxZ74DJznEnhm1D1I=;
- b=kvWe+yvOIBSZRrxKshYdpaJYMiY3t1qPkWzRVdHfmW0/2A9s2ofwkYmM
- nwBwJYg2h2I/AMjqnI/XYIAoa6lPsf00i1/VpTWxU4nf9J5fBj5PZhw6Z
- fX43YWaovhjr0CulFg27zCu0p4ueCfLX8e0X+lQ5yoXsjZ21JdDIxv2Bn
- 2cV5AL+xkztLqKnKLSgj2c3GxC+2/V6F65G+vDq2+PL9GpMTTrugSqCKF
- 5bYYzBy+0V51SOfxCwWnLefVwsnK94qn3RgeJCJiHjPdM049aXJO7B27W
- /Lv5OcbzF/NLa8nWiPcvlDfvq74hI7mXpaaMnyw+wtDIGEYNt+TyKIHgu g==;
-X-CSE-ConnectionGUID: /wpy4P2DT5K0r4kZLvss3A==
-X-CSE-MsgGUID: dxIcYq6gRKKPs895EXVZOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="776649"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="776649"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 00:53:45 -0800
-X-CSE-ConnectionGUID: Mb66x6dhQl+U8U93Q+Qm9Q==
-X-CSE-MsgGUID: 2yrChUe7SxiKhGeCPRfsQA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18317265"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 00:53:45 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 00:53:39 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 00:53:39 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.26) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 00:53:39 -0800
-Received: from PH0PR11MB5902.namprd11.prod.outlook.com (2603:10b6:510:14d::19)
- by PH9PR11MB126636.namprd11.prod.outlook.com (2603:10b6:510:3e9::12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 08:53:37 +0000
-Received: from PH0PR11MB5902.namprd11.prod.outlook.com
- ([fe80::f95a:602a:34d3:5d37]) by PH0PR11MB5902.namprd11.prod.outlook.com
- ([fe80::f95a:602a:34d3:5d37%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 08:53:37 +0000
-From: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>
-To: Nick Hainke <nick.hainke@posteo.de>, "intel-wired-lan@lists.osuosl.org"
- <intel-wired-lan@lists.osuosl.org>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "Nguyen, Anthony L"
- <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
- <przemyslaw.kitszel@intel.com>, "Keller, Jacob E" <jacob.e.keller@intel.com>, 
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>, "Fijalkowski, Maciej"
- <maciej.fijalkowski@intel.com>, "Ruinskiy, Dima" <dima.ruinskiy@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>, "Paul
- Menzel" <pmenzel@molgen.mpg.de>, "Gomes, Vinicius" <vinicius.gomes@intel.com>
-Subject: RE: [PATCH iwl-net] igc: return -EBUSY from getcrosststamp() while
- PTM is stopped
-Thread-Topic: [PATCH iwl-net] igc: return -EBUSY from getcrosststamp() while
- PTM is stopped
-Thread-Index: AQHdjf+CBbzsyKrEDUy+Lr2f1/LFjrdg696A
-Date: Thu, 17 Dec 2026 08:53:36 +0000
-Message-ID: <PH0PR11MB590262F4A022D6A6693E64E6F05D2@PH0PR11MB5902.namprd11.prod.outlook.com>
-References: <20261217081946.2014243-1-nick.hainke@posteo.de>
-In-Reply-To: <20261217081946.2014243-1-nick.hainke@posteo.de>
-Accept-Language: pl-PL, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|PH9PR11MB126636:EE_
-x-ms-office365-filtering-correlation-id: cc34a17b-92ca-43f8-12ec-08df5c1b3d28
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|38070700021|10067099003|261022075727099003|261021121427099003|261021135927099003|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261022105027099003|6133799003|11063799006|56012099006;
-x-microsoft-antispam-message-info: KNnw33M7AdQi0N3Jo7NE5E4gq+YHNwOzrBEt/5sq9w9VAU3KhYl9YR8Y/nmkFSmD0g8Dzb4/73MBonnfP/Zf7U+bSTPin7l2bqKkn9KUAQp/RRc6y5R0aDtDlS3eYhJgdMDy+9pK0cRbt8gnQ4Ca9SG+b6j7kSeCYXBlij2xxiT3kcQigYZyURsg1Mz6XNPhyNJoJiPNbMKX6slusZArKVshGHX3LFVqpFW3gAC9+TPQGinz3IOlgSVnP+wot2ihjg/v6y9nJ64lsysa/C/u9kkocslAY5+H5CZHTT/sTl5RJ5OzJnQ3TgLZWC5RJPJfHXeMR17mQ2hhBppMEO4i5jy+mAJf8jIgkGz1hF8SQjeIn5gyz2T7cQEHmy3qCkf8ztSiZfxKB7lxSvBQQXpDlxIGJDXZxZ52jLvEnwjrWH1w/JqUvaBq5VFY66zwjyPt+8QUm7w0trh6ag/SU6Vp+iRuYE2td+OVOR0payiwvQJxK3GjP9AMShdR/SRs4jbegP3XICiN+dBxFwPzkylg1ExxU21rm02lAWaHHmvin0a0W+G0fBbuh306oU4W/W/IJ9W0ki+FCoZximB35f2ZSBDgudw+XK85ZvoCTfoUvnbzQfkvROWOAPwKL5qiTH2pKRWkVBMuRYpiRLXx2lCs/jnq4zbpBhzxaVZgcoMOGFfRes5bdkeaU9uQrA+lV5lzJepGzbMDN4mHwQlL2EPrLIebMLJO/3E9LRMjaRJJtas=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR11MB5902.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(38070700021)(10067099003)(261022075727099003)(261021121427099003)(261021135927099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261022105027099003)(6133799003)(11063799006)(56012099006);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?CBzaShepCk5q/JOzlNJ53dTb134lhNtkfEh/EaTTcZ5Vt8MVz0GMWgxz/STO?=
- =?us-ascii?Q?4IW1iDcgpevuFwzah7ETjsozJpoFVadq2TrOw73YjVtndqnGA1Bcs3qZq7RY?=
- =?us-ascii?Q?ILajHSUJBmptw84K6jLoomoqCGnfH/pDulF0AQvwdJGZC8Gub/r+txx1aFY7?=
- =?us-ascii?Q?8XgS85M5pYwrkN05QMGo42y8pHyZlVMUJ4NnI/O5HVbpe9JcA5sczlIjI+He?=
- =?us-ascii?Q?L5YrLnJ9fT1Y6Vnyl2KX7hf4j5Tsx9UGdQYeJFLJr0V2wy074zcJZ346p2AD?=
- =?us-ascii?Q?XKKIj24AL0Cv3gU7BcFAA5l2M0yQW0DETPIp+6buYpwqT++tusCYb1WDHMLN?=
- =?us-ascii?Q?RD7CHvO6q68rNsbWT6mtVtvlRKYkAfPbu48oUEaYr6tFWSmxEzdXpszhiqZ3?=
- =?us-ascii?Q?kLExMAinUJeiaPtCcWJ4+3M+zDgNTyURjKtOOqx3bWTTadVRIUaKpNixlv2Y?=
- =?us-ascii?Q?7iOqYwfZex1Z1wC3a7weHqekHuixEEYFCP6FOdshvYlv/iCxyBP9dB85ayW1?=
- =?us-ascii?Q?8uMiPys6mW0qS1BCcDrDgjN2hCs1hRQfS/AdXOtMOIQwjCn45ciaGUeVk4CP?=
- =?us-ascii?Q?mpvNN5dAzEEdc1Ue8wnpN40UjPgNYSmT+wZewMeEBnC/s0mdddYJfj9GMPRq?=
- =?us-ascii?Q?VSPmMidvpMW+E0B/UPX4xd7VrRgIatRwnz4POB7SochE0pOfQSOr83W0VJSe?=
- =?us-ascii?Q?+UWVh1m5o+sV4oNFeU6t360vDKarvGaCCcO3GdeldYNME9EXaHkzSuOvmygh?=
- =?us-ascii?Q?Z1HgbTsmc8h1LeJww+lSAvLrA23b+gvxfxGZAfQ8v0M6d0p/LacRhisRsPz/?=
- =?us-ascii?Q?j1FxxMgPZqIEJOrkaoJsErYcaKye8NxfQKPDsXdikFSCIXBgcoe0WUj447kv?=
- =?us-ascii?Q?IlgKSNoGxqj31p1XFcT832IPMjAUQMzK/DhNrpC1PHECt8hdGGaHg2MPqvjr?=
- =?us-ascii?Q?j7mANW2Bypb2fM9fPLbo1cM91Ggw3JLbnAgLr/ZpG3iRnkMBPX2Iz5/3dROv?=
- =?us-ascii?Q?kR6flNgy6wu/5WUhjEDPtnA9fo9IOg5EcrlxMeXc9ZNRHVCZ8FsfS6OEsZ1X?=
- =?us-ascii?Q?RJXaCyw8ZRP3LmSb9KE1JtJmyeuCuNg0fazx4SE8S1AMWn2HlByTfbYHM/ED?=
- =?us-ascii?Q?ho+lMCGQpM+kYKiTvV9rIWKandkm4n0kbHAkP3EzQnKJ7Ox5A2f9EKuNwbFI?=
- =?us-ascii?Q?vyGHU5i+1ePhC0qzZ9Ww+rb4csYZzLcYMfqGECX2AhGMrggqXtfisr8EoyTo?=
- =?us-ascii?Q?tynmGlEQ0BsTIASubUb5v18SOrw9dSdsoU0UgTISTe6bEh+nJ+cCreqotOOh?=
- =?us-ascii?Q?OPxObS7wTOV8lBaunBrfkbQXdQEcNOne6L3vyjyH1BAJszwwQdwe5VUa54kj?=
- =?us-ascii?Q?aol3LaKO6wcGnkfpRaFWEwC363l+oYa11u5ZkP3hWy/672EmgwFNbLkKbpMR?=
- =?us-ascii?Q?ALrCjsWOad/r0vnnwJbyqWPfKbOtczHHETaLc5JIIoGggHReEPVFeMxjO4RO?=
- =?us-ascii?Q?HQ79zwlxKwPjNMgjIVmpfGziNG7Rqy18ryDzLa6Sv/RrhONjG4/j46VPjPhh?=
- =?us-ascii?Q?oh7Xm5MuxlpPmbNSy5S2KslRujZdo4uZTzRuLPpB7PvG6SdHLnDfVaV9d/Jo?=
- =?us-ascii?Q?ALnbneZQS+Owb61YncnajumU5mf/2mqvsTbZjUpm7oFXrmnVxJTYfIHUs0vu?=
- =?us-ascii?Q?Zd1lnNDaXEk2PjWOAWBOqb06DCToAjfOFTjDGJc+6ETvWfjKl6iBxYZ4TyBT?=
- =?us-ascii?Q?lKk4Go2v8PR6YOFNOWt1LHNEm6GvSaM=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+ id T8geg9C2-W13; Thu, 17 Dec 2026 09:32:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 68D7E81FAF
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797499950;
+	b=szlQXa0lzh7wcnELY5PmLRlS3ocDMffkPmk65So9arGfjUBtWBUWzQ/E6R8Ks8FCbqaY
+	 rhZhCShfIdPu3d4ZS+4pSNk9aAun6FuR+8L6jX3ZbSQZzj7q9tYzVcEXUTD2tTzExREi9
+	 WlaZABVE5yRBKOu4+d5qlKcHOgcuqbjQgEJMn8KZHd+EkJ8Ag7T+mjIBTUI2cJO+29KRA
+	 lRJcvU+UQS90E+wsi5QXJg9CsV6GbuxMC0qqtaACb28V/Ey9X1yn+ijLp3GzNZL3WUD0J
+	 BGFdxdJ/0w9JEX03nulTj5bGci+dPi7n5Gn5YxHmY+8gakMxp5IgSmm6lieX0hG9fZg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797499950;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=BLS7ndDYGe1KkYAIevtaZyVHtwu4+QVXxASFranYlcI=;
+	b=A23VIpDOKrHBjKYp3jv8m4HwhzCLNnbvzNUYLyVqu5DZHtvIoGc009dtD7torpFKpnEm
+	 W20lAFWmhnsrlZkI2bjRsgdBPfCqmS6AvXsuVvaCvClTZjd0rLxXNwPSRkvkNOl0mmeUz
+	 LuOPz/OewMbgNolqWktTasnyiuInQX9fHUWceoBM4SFGl6asUaJKPXUQPboURJbBSc1Z7
+	 csegSzC77WYvZFsVP+XE8oSw6YRITbD/MK9wEa28yILuw1HrT/boBdldLOPjQd8raXenD
+	 WMVMJRSm8eM/aDDHJarlRStCUvKrmDPARNa7WjTINae4Nzx0AfttXJI/C6MNFXs0rxQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1797499950;
+	bh=BLS7ndDYGe1KkYAIevtaZyVHtwu4+QVXxASFranYlcI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=HUObFrLTZjKU+fQx9JoaM/wZQGTkGufF6djgXY01gxCzbnvyhC1qDFGtLfUcmgkuL
+	 8BMMcGE8W1Z1DZBYoLhDTzw8GnmJRC2iH1piSs+ggugtOS0SwwQnDsp4JDUJh7czXn
+	 bQkKQ3pSRhRDYdSE5TolJTn7nT2j5Jw4ANUrHyA4qL9sO6jLDPvwYp26HH4nEwIkU7
+	 mhXisMWnki1vNHDc/fkaH41zi71siioxdm+EohHiVDvEVV2XNdQq0pcXPs8LM62QLX
+	 7fQNUfM40qigtgeiu5tNrpRN+Kp/zO8E6p3mVxJJVhojH5MxRFjTV8GXsRvWqxnZn6
+	 di1cJWQCUPSCQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 68D7E81FAF;
+	Thu, 17 Dec 2026 09:32:30 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2514FD3
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 09:32:29 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 169CD406E7
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 09:32:29 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xM1iv_PcGdhj for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 17 Dec 2026 09:32:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 236B54067E
+Authentication-Results: smtp2.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=lZALG5sT
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 236B54067E
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 09:32:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 4C81E452A5;
+ Thu, 17 Dec 2026 09:32:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B91581F01565;
+ Thu, 17 Dec 2026 09:32:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797499947;
+ bh=BLS7ndDYGe1KkYAIevtaZyVHtwu4+QVXxASFranYlcI=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=lZALG5sTXlMPqrsOLS/yaty2jriR/LTyg3IdEkV8qdFkn4YJsyZPlWwfF0XkAqown
+ 3BuqkKcgoaRM8yFRhzGBYmukCsSNovqcKKm3Ctw4txJpl7hhyvL1ZjXInR40k254q1
+ 4K+LX6Un3wdbHsq1NRjZUakrIvF5dJwVngztyjcetUsoSlAbkC9Sis9dDAGkngYMPF
+ 0VkLqgYxFGQYCCxiRVpQovc29HbEmnVWG/FMpk6PmFRQ2CMDLDlkJAVa5O8of+K+WD
+ fV8gUItx7obJYR2SXH12dgk9enR2mry/4PvgNBX8BfX7bvlb1a14WcjNdvfaUzJLfY
+ oSX81bSpC0wRw==
+Subject: Re: [PATCH net] ixgbe: ptp: init timecounter before registering the
+ clock
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ richardcochran@gmail.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Thu, 17 Dec 2026 09:32:26 +0000
+Message-ID: <179749994630.3147.11476540256875660831@kernel.org>
+In-Reply-To: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: LE3hFui6i0w15Ir9lGjHfUkUfqg5rYUm2/NJww/s8xdNFDzwn9PC8AEMq5+XH6n0FgAxoFAebNEkBJEZyzdM5XjUVxYKKjKzS/QuDdmR9+VhIP2aTRakXLKTiPnhWjS8ZVt/xSXTUz8ZDB2+PezuFjBqI2078ALK5lH0KXDhsy2xckVFIWBp249f056050YqwMmrOLv9Ci5wETAjVn1LjMnal02jeZ3WQEb9uk47GxqJScoUNosK5ZglRjikN/FFsw407PjXV3jIDcqbIyuLkQ01OkOlmsS2kbOSwsY1rxCIgZs37iGRI+Z6NOoHrW0YohZQStYXQPR9wMmqtTQv1A==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5902.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cc34a17b-92ca-43f8-12ec-08df5c1b3d28
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 08:53:36.9323 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: QcxFruFpxGI2tRNNukyXUn0TnM0a6lPqzdx4WIUD5zWyFyk6IbXDQv1Qj6roY+eUpphgr9zVLoLEzDuAUB7AO4MJ2QgGmbempwadnnmD7Lw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR11MB126636
-X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -244,48 +126,160 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Nick Hainke <nick.hainke@posteo.de>=20
-Sent: Thursday, December 17, 2026 9:20 AM
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
->igc_down() stops PTM before it resets the adapter: igc_ptp_suspend()
->calls igc_ptm_stop(), which clears IGC_PTM_CTRL_EN. PTM stays off for
->more than 10 ms, until igc_reset() calls igc_ptp_reset().
->igc_ptp_getcrosststamp() takes ptm_lock, but it does not know that PTM is
->off. A PTP_SYS_OFFSET_PRECISE request in this window triggers a PTM cycle
->that cannot complete, logs "Timeout reading IGC_PTM_STAT register" and
->fails with -ETIMEDOUT.
->
->Switching a taprio offload on or off schedules such a reset. phc2sys from
->linuxptp exits when the ioctl fails with ETIMEDOUT. With 325 of these
->resets in about 12 hours and phc2sys reading the PHC of an I226 once per
->second, phc2sys exited 14 times, each time within 40 ms of the "Reset
->adapter" message.
->
->Record under ptm_lock whether PTM is active, and return -EBUSY without
->touching the PTM registers while it is not. Other drivers return -EBUSY
->when a cross timestamp is temporarily unavailable (mlx5, ice, stmmac).
->Since linuxptp 4.0, phc2sys skips the sample on -EBUSY instead of exiting.
->
->Some callers of igc_reset() do not go through igc_down(), for example an
->ethtool or MTU change while the interface is down. Stop PTM in
->igc_reset() before the hardware reset, so that they are covered as well.
->
->Tested on an I226 with v7.3.5 by switching a taprio offload 200 times
->while reading PTP_SYS_OFFSET_PRECISE every 5 ms. Without this patch,
->every reset caused -ETIMEDOUT and phc2sys exited 13 times. With it, there
->was no -ETIMEDOUT, every reset caused -EBUSY for less than 50 ms, and
->phc2sys kept running.
->
->Fixes: 822f52e7efdc ("igc: Fix suspending when PTM is active")
->Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Hi Nick,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks for the patch.
+- [Medium] When the PHC is re-created, ixgbe_ptp_create_clock() now
+  programs the hardware from the previous session's timestamp config and…
+- [Low] Stale comment: in ixgbe_ptp_create_clock() the early-return
+  branch is still commented '/* do nothing if we already have a clock…
+- [Low] If ptp_clock_register() fails, the PTP hardware may already be
+  timestamping with nothing maintaining it.
 
-Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+--
+
+ixgbe: ptp: init timecounter before registering the clock
+
+This patch moves the ixgbe_ptp_reset() and INIT_WORK() calls ahead of
+ptp_clock_register(), so adapter->hw_cc and adapter->hw_tc are set up
+before /dev/ptpN becomes visible. ixgbe_ptp_create_clock() now calls
+ixgbe_ptp_reset() on both the clock reuse path and the new clock path.
+
+> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+> index 6885d2343c483..43f2ced4031d0 100644
+> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+> @@ -1375,8 +1375,10 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
+>  	long err;
+>  
+>  	/* do nothing if we already have a clock device */
+> -	if (!IS_ERR_OR_NULL(adapter->ptp_clock))
+> +	if (!IS_ERR_OR_NULL(adapter->ptp_clock)) {
+> +		ixgbe_ptp_reset(adapter);
+>  		return 0;
+> +	}
+
+[Severity: Low]
+This isn't a bug, but the "do nothing if we already have a clock device"
+comment above this branch no longer matches the code. The branch now does
+a full ixgbe_ptp_reset().
+
+The kernel-doc for ixgbe_ptp_create_clock() still describes only the setup
+of the entry point table and the clock device.
+
+The kernel-doc for ixgbe_ptp_init() still says:
+
+  If PTP support has already been loaded it simply calls the
+  cyclecounter init routine and exits.
+
+That work now happens inside ixgbe_ptp_create_clock().
+
+Should these comments be updated as well?
+
+[ ... ]
+
+> @@ -1436,6 +1438,8 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
+>  		return -EOPNOTSUPP;
+>  	}
+>  
+> +	ixgbe_ptp_reset(adapter);
+> +
+
+[Severity: Medium]
+Can this program the hardware from a stale timestamp config?
+
+ixgbe_ptp_reset() starts with:
+
+	ixgbe_ptp_set_timestamp_mode(adapter, &adapter->tstamp_config);
+
+The defaults are only applied later in ixgbe_ptp_create_clock(), after
+registration:
+
+	adapter->tstamp_config.rx_filter = HWTSTAMP_FILTER_NONE;
+	adapter->tstamp_config.tx_type = HWTSTAMP_TX_OFF;
+
+Consider this sequence:
+
+  ndo_hwtstamp_set()            /* user enables RX/TX timestamping */
+  ixgbe_close()
+    ixgbe_ptp_stop()            /* ptp_clock = NULL, tstamp_config kept */
+  ixgbe_open()
+    ixgbe_ptp_init()
+      ixgbe_ptp_create_clock()
+        ixgbe_ptp_reset()
+          ixgbe_ptp_set_timestamp_mode()  /* programs the old config */
+        ptp_clock_register()
+        tstamp_config set to HWTSTAMP_FILTER_NONE / HWTSTAMP_TX_OFF
+
+ixgbe_ptp_set_timestamp_mode() writes ETQF, TSYNCTXCTL, TSYNCRXCTL and
+RXMTRL from the old config. It also sets adapter->flags, including
+IXGBE_FLAG_RX_HWTSTAMP_ENABLED, plus IXGBE_FLAG_RX_HWTSTAMP_IN_REGISTER on
+82599/X540. Nothing reprograms the hardware after tstamp_config is reset.
+
+After that, ixgbe_ptp_hwtstamp_get() reports timestamping as disabled.
+However, ixgbe_process_skb_fields() still sees
+IXGBE_FLAG_RX_HWTSTAMP_ENABLED and keeps timestamping RX packets.
+
+On X550/E610 with HWTSTAMP_FILTER_ALL, that means every packet is
+converted under tmreg_lock. TSYNCTXCTL also stays enabled, while the TX
+path treats TX timestamping as off.
+
+Before this patch, the config was reset first and then programmed by the
+ixgbe_ptp_reset() call in ixgbe_ptp_init(). So each re-creation disabled
+timestamping in hardware, which is what the "set default timestamp mode
+to disabled here" comment describes. The same close/open path is also
+reached from ixgbe_setup_tc().
+
+Would it work to apply the defaults before this ixgbe_ptp_reset() call on
+the create path? Another option is to split the timecounter init out of
+ixgbe_ptp_reset().
+
+>  	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_caps,
+>  						&adapter->pdev->dev);
+>  	if (IS_ERR(adapter->ptp_clock)) {
+
+[Severity: Low]
+What state is the hardware left in if ptp_clock_register() fails here?
+
+By this point ixgbe_ptp_reset() has already programmed the PTP hardware
+from tstamp_config. The error return skips the defaults. Then
+ixgbe_ptp_init() returns before setting __IXGBE_PTP_RUNNING:
+
+	if (ixgbe_ptp_create_clock(adapter))
+		return;
+
+Suppose tstamp_config still holds an enabled setting from an earlier
+session, as in the close/open sequence above. Then RX timestamping stays
+enabled in TSYNCRXCTL/ETQF, and IXGBE_FLAG_RX_HWTSTAMP_ENABLED stays set.
+
+With __IXGBE_PTP_RUNNING clear, ixgbe_service_task() skips
+ixgbe_ptp_overflow_check() and ixgbe_ptp_rx_hang(). ixgbe_reset() also
+does not re-apply the PTP state.
+
+RX timestamps would keep being converted through hw_tc with no overflow
+tracking. On 82599/X540, a latched RXSTMPL/H for a dropped packet would
+never be released, so RX timestamping would stop.
+
+Before this patch, a registration failure returned before any PTP
+hardware programming. Userspace could already reach a similar state by
+calling ndo_hwtstamp_set() after a failed registration, but this patch
+adds an automatic path into it.
+
+Applying the defaults before ixgbe_ptp_reset(), as suggested above, would
+also cover this case.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082939.2497544-1-yuanfuxie%40stu.pku.edu.cn
