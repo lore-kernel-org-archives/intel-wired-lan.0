@@ -1,118 +1,115 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD65606A320
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 01:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD8B606A320
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 01:29:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FXl++HO9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7eU+7p8
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=JFf8CGzJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow/UomTO
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5BDEE40A89;
-	Thu, 17 Dec 2026 01:28:11 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6C7B4820CC;
+	Thu, 17 Dec 2026 01:29:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id O8Xh7bHJRGsX; Thu, 17 Dec 2026 01:28:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3A5EA40AC9
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797470890;
-	b=LXSs0RkuAR0Qu264Hl0pQUrEUrUYslWKmxYnG8w519uB+STTIuWBi6rPqwQRAQ/n3l7C
-	 LejGuViBQVSeNBf/Z7rF3Ce0yLehIINxDUuBL2/3ZsTXwl5xsx3rFhv7BPS+uSBO47Fcj
-	 j0FAZ1w7u4BsLxAOfkItNaHGpIPjV2ouORYoY3NiSxbYdwB2LZz7/67GS6pkDMG6VRqiU
-	 jvmMva02Di8/BNZqKrSapzxSFKW+v8fZ97EgLFgneJanmoXjCdIxz2cToi5VZkg00A6WP
-	 fvNVA07G6aHjj1wsnHSbDdzW5d/wozUyVle3bwEmlARVnxUlqMJh3KyTVI+doRm9fuA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id oFqmh_TIUgpb; Thu, 17 Dec 2026 01:29:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 64211820CD
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797470956;
+	b=mxGj2/fY/C2kI79qNNcTSxuXNDo2XzEP891IBpPzwQKHmihPcZRyg2LEmRd5NxvGTxpb
+	 v/hCDAG+Gl2DGGNybOMTiFUjzYY4FEQXl+QD1N73hiNfXK712BkI8LUAP77Y3iHmbjjG1
+	 pOLod/0Qs20XVFX3tKjZCMcrAzSgv/8AGaGke0cHGKKhZBITHTsZBeAHoWDwUw+azSRXH
+	 dVVwRuXxSJRUF6Ys6snlPdHfVWA/n4Q0lDAiq2S3G/Dg9UnD65PSOhQp+FQmABKsUKUMC
+	 WbBi77yY8LWuMJl5glRcAlJ7NhhYzdD1APhaiNHK4VF61BoARWX4zF+udO7hRILvjfw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797470890;
+	c=relaxed/relaxed; t=1797470956;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=td5mQ94uV8dQZFxzAnThx+Tlc75Od9a1zaha+8uLXSA=;
-	b=eOp7O3d5/Mvz9lATb0lE7lHLLPCsPPXit5RwUrZZZnS+BAod1G2QXzLDzNMmmr3O+hWU
-	 wv1Bzr2kisEBgtIhPDD23rZqKo4UFMhksN7SQnqgsr/9B1y8RFjQnzhyNVvaufHqcLamI
-	 02Fvr/iKuI7022ksm0PK/VISL6PgVoJMLkPZM9WiYznhNvgg2UGQEOKp1ut5CLYe+tGxE
-	 y/vwv0p2dfXgFf3RRUjzGc9N6h6P1rCP+5ZbQh1Nuh/aU4AH4s9MSX+1d06EUHTPPFuPT
-	 SOR93mwTmBI9EkOXeYFmEKPc4dGr4fTmeMf6O85h7clhgMBHd5+VRNYxoMO8tL6rmZw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=7lNNwe9SBHow0m8YRCk5SWeTlZDnRMTlDj3QT2x9H7s=;
+	b=p+1aMCeE9bpdYT1B0FgQ8do1MRbuQNW3GoqmHqSsu65d+/eWfzcVRj4EEBjQKhUDl2ur
+	 g2DWTf5KWT2QWlfWhuEoKf01xpfoOXYMJYm8txEHzFU2YoWQzNGQeNsau7gXKbIvUpqlw
+	 ixuFaSPtJDc6MgaIX4XuowYmoCqG1rYXRyfEkmRciltzQ8ZgjquORTJlDnmlc5SCdN7+H
+	 jHdr2Q5WAkZe5wHiG5BDQ/UJ1vwEVsxnI6isaRsGZHYIfj8RyBAge19e8ssZfGFB/pMAb
+	 lANEHtCFLTfw7LlanTKsBLLHGJoNNITydCsy5gsVskKSpUeWIDuqr8olQDpoYF/NZ7w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ow/UomTO";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797470890;
-	bh=td5mQ94uV8dQZFxzAnThx+Tlc75Od9a1zaha+8uLXSA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
+	s=default; t=1797470956;
+	bh=7lNNwe9SBHow0m8YRCk5SWeTlZDnRMTlDj3QT2x9H7s=;
+	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=FXl++HO94aZpaMV2G+9krG6JkOMC29EV3HJzb73/Z4oiex+rUe4wcPRf67GhS60lr
-	 /s9oJ41GLnAGnwLFSCmNpkVkJUs7Zgj+0LFczybtHm6VAI+2u3xNZm0usxQ/AkE4Mk
-	 ItmSNPWHNhPn9IYZPG5w2QumVIO9UDFvZil+tZC9SAvT8Es5zU/iqnkQ90BWsYCqC0
-	 Le6fKGl9KTbE+Ts8cn5LuR/Yid+7ciTq/zp35zr2xGe3XyQzsA3G0OUiIC5oKH8/y8
-	 T4+z9XGsIgQoUztZ8okt3u0nFekJgT5Dr6W6MUTB+l3rw3e9DVck0CznfxgSShWwuv
-	 0c4k2qUu7ZSSQ==
+	 Reply-To:From;
+	b=JFf8CGzJaK7h/D+qaum+6lHXAGh92gu88RBz0tqgnXXnY3tKrDghKiM9T2vPVdJJD
+	 rCeztUpoxJqT1516ry8STuee/bStL8d1VOBqHZ1ASUEaM9FK5Smg/oOpsGHoTvlOQ+
+	 IImK+4nTKCCI71pkhwa4NEWAaxoQU9GnUpc6R8ev+wUV30svHm2J/no6ZU7WZPzYhj
+	 N6e5Mx2ChzkeTY7fkdnV95hiRbpPUZAnLempdek1TKcVphn9zhNKaUtOFDFHHp/CCC
+	 cRK1+cKmxpIhfJ/c591SzwKt/bTMn1WuZ+XztVnk/9w/z8VXSy66jyZqxduvgy+XrI
+	 42xvdyNZswtQw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3A5EA40AC9;
-	Thu, 17 Dec 2026 01:28:10 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id B30B01BF
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 01:28:08 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 64211820CD;
+	Thu, 17 Dec 2026 01:29:16 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id B64911BF
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 01:29:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id A51C560665
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 01:28:08 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9A027820CD
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 01:29:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id DEj2f94x8eOy for <intel-wired-lan@lists.osuosl.org>;
- Thu, 17 Dec 2026 01:28:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5987460628
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id VWIvvI3uJiie for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 17 Dec 2026 01:29:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 78288820CC
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=172.234.252.31
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
+ helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=F7eU+7p8
+ header.s=k20260515 header.b=ow/UomTO
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 5987460628
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 01:28:06 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 78288820CC
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 01:29:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1F4664325D;
- Thu, 17 Dec 2026 01:28:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72F801F00936;
- Thu, 17 Dec 2026 01:28:05 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7E8A941142;
+ Thu, 17 Dec 2026 01:29:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2581F01564;
+ Thu, 17 Dec 2026 01:29:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797470886;
- bh=td5mQ94uV8dQZFxzAnThx+Tlc75Od9a1zaha+8uLXSA=;
- h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=F7eU+7p8d6WVYc/UxRnNmRFu29TRZejd4UWsexk43CiGnrjFJc3xvEnD2Yc7PQs7N
- PsKpwVSHBGHrG8dx3xphbVS12gCUZg1U64gZM0HBurGvrj6qZDb312HoPH/lVPvLle
- 34/0WmodM/8ISu8Qs9RF1jfIaTzLGHFPhYCF39IrARGSMss9TwhFJ7oUBdAleletTo
- m+oEuJpr+NS6TApVSNYMh+80qTTjDG4IrowC6Bqv496Io7+lYBQ/PK28KSBVX61ukA
- a0eLZ6Z6XF9JNxxaXTNBKXZxBc8+/d8nkG/V3XmakRkP1JTOLHt+3y6XzDoRO7T8Nq
- NkmEf+TBZtJiA==
-Subject: Re: [PATCH net] e1000e: clear buffer_info on ring setup failure and
- guard ring free
-From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 01:28:05 +0000
-Message-ID: <179747088502.3147.12514557710100646658@kernel.org>
-In-Reply-To: <20261214132621.227871-1-zihengw03@163.com>
-References: <20261214132621.227871-1-zihengw03@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+ s=k20260515; t=1797470952;
+ bh=7lNNwe9SBHow0m8YRCk5SWeTlZDnRMTlDj3QT2x9H7s=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=ow/UomTO5hmlEEfxAyKE7Dvp90R0DFDNXcGzRe2hyROyjltXWKVbV+aic/qeVpYv5
+ E1P3JNErKfSkrRrpuuAJ3F4wkSj58GRP9YwjgRCAMQkMNP9bKX/EVf/qvhyBU8KJJ5
+ EcjQFNPEjndDVf/SY56b3We4F67UGee77qVOkwBNUCKmOjkyQcptWUGBJhtiMoDa6t
+ obZPiVaFFjhMMRmVdagrasmhaGm7+snLoFPkJk6iIS2U5atQuJ7JEpzsI2StTZdHha
+ vRTI8MHO4ILCvgzazmSDf0mUmxAoH18HociREXICjf1wKtF+RebB7T699/BxPPf69p
+ i7kMAYMS2mEjA==
+Message-ID: <sashiko-outbox-274315@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH iwl-next v6 5/6] ice: store cached PHC time in ice_adapter
+To: "Jacob Keller" <jacob.e.keller@intel.com>,
+ "Intel Wired LAN" <intel-wired-lan@lists.osuosl.org>
+In-Reply-To: <20261216-jk-e825-e830-timecounter-v6-5-0ec1a718cb8a@intel.com>
+References: <20261216-jk-e825-e830-timecounter-v6-0-0ec1a718cb8a@intel.com>
+ <20261216-jk-e825-e830-timecounter-v6-5-0ec1a718cb8a@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 01:29:11 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -123,260 +120,249 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix does not stop the crash or hang it describes.
-- [Medium] The commit message gets the crash site wrong.
-- [Low] e1000e: Fixes tag cites bc7f75fa9788 instead of d5ea45da1f04
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the
-  e1000e_open() error path frees the RX DMA memory while the receiver is…
-
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] ice: ice_ptp_resume() runs before control queues and PHC are
+  reinitialized
+- [High] ice: uncancelled ice_ptp_periodic_work() runs in D3hot and
+  corrupts PHC
+- [Medium] ice: ice_ptp_suspend() and ice_ptp_resume() lack PTP state
+  and flag gating
+- [Medium] ice: ice_ptp_resume() resets cached PHC time even when
+  init_time fails
+- [Medium] ice: per-packet staleness check and duplicate latch read in
+  ice_xdp_rx_hw_ts()
+- [Medium] ice: unconditional PTP validity check at NAPI poll entry in
+  Rx clean paths
+- [Low] ice: ice_ptp_resume() triggers spurious late_cached_phc_updates
+  warning
 --
 
-e1000e: clear buffer_info on ring setup failure and guard ring free
+commit cc2d1c3f3ad5a1fcc68f1da3c7157078d40d5afe
+Author: Jacob Keller <jacob.e.keller@intel.com>
 
-This commit sets ring->buffer_info to NULL after vfree() in the tx and rx
-ring setup error paths. It also makes e1000e_free_tx_resources() and
-e1000e_free_rx_resources() skip cleanup when buffer_info or desc is NULL.
-The target is a use-after-free and double vfree() after a failed
-e1000e_open() in the ethtool offline self-test.
+ice: store cached PHC time in ice_adapter
 
-> The ethtool offline self-test calls e1000e_open() without checking its
-> return value and later calls e1000e_close(), which invokes
-> e1000e_free_tx_resources() and e1000e_free_rx_resources(), causing
-> use-after-free accesses and a double vfree() on buffer_info (or NULL
-> dereference if guarded without checking buffer_info/desc).
+This commit moves the cached PHC time and its update timestamp into a shared
+struct ice_phc embedded in struct ice_adapter, protected by a
+seqcount_latch_t, so only the clock owner PF updates it.  It also adds
+ice_ptp_suspend() and ice_ptp_resume() and hoists the Rx cached-time validi=
+ty
+check to the start of NAPI polling.
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
+rnet/intel/ice/ice_main.c
+> index 6def9f277774b..a170022660590 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+> @@ -5583,6 +5583,8 @@ static int ice_suspend(struct device *dev)
+>  		return 0;
+>  	}
+> =20
+> +	ice_ptp_suspend(pf);
+> +
+>  	ice_setup_mc_magic_wake(pf);
+> =20
+>  	ice_prepare_for_shutdown(pf);
 
 [Severity: Medium]
+Should ice_suspend() and ice_resume() gate these calls on
+ICE_FLAG_PTP_SUPPORTED, and should ice_ptp_suspend() and ice_ptp_resume()
+check pf->ptp.state?
 
-Is this description of the crash site accurate?
+Other PTP lifecycle hooks in ice_main.c check ICE_FLAG_PTP_SUPPORTED, and
+the helpers in ice_ptp.c check pf->ptp.state before touching hardware.  If
+ice_ptp_init() or an earlier ice_ptp_rebuild() failed, ice_pf_src_tmr_owned=
+()
+is still true, so suspend and resume will access uninitialized or errored
+PHC registers and write a non-zero phc->update_time, undoing
+ice_ptp_clear_update_time() and marking the cached time valid while PTP is
+in ICE_PTP_UNINIT or ICE_PTP_ERROR.
 
-In e1000_diag_test(), the offline test calls e1000e_close() first and
-e1000e_open() last. So the later close comes from ifdown, unregister or a
-second self-test, not from the self-test itself.
+> @@ -5653,6 +5655,8 @@ static int ice_resume(struct device *dev)
+>  		dev_err(dev, "Reinitialize RDMA during resume failed: %d\n",
+>  			ret);
+> =20
+> +	ice_ptp_resume(pf);
+> +
+>  	clear_bit(ICE_DOWN, pf->state);
+>  	/* Now perform PF reset and rebuild */
+>  	reset_type =3D ICE_RESET_PFR;
 
-Also, e1000e_close() always calls e1000e_down() before
-e1000e_free_tx_resources() and e1000e_free_rx_resources():
+[Severity: High]
+Does ice_ptp_resume() run before the control queues are reinitialized?
 
-- On SMP, e1000e_down() hangs in napi_synchronize().
-- On !SMP, the unguarded e1000_clean_tx_ring() and e1000_clean_rx_ring()
-  calls in e1000e_down() fault first. That is a use-after-free on the
-  dangling tx buffer_info, or a NULL dereference.
+During suspend, ice_prepare_for_shutdown() calls ice_shutdown_all_ctrlq(),
+which zeroes cq->sq.count.  Control queues are not reinitialized until the
+subsequent ice_schedule_reset(pf, ICE_RESET_PFR) runs ice_rebuild() ->
+ice_init_all_ctrlq().  On E810, E82X, and E825C, ice_ptp_resume() ->
+ice_ptp_init_time() writes PHY registers through SBQ/AdminQ, so
+ice_sq_send_cmd() fails immediately with -EIO before ICE_PTP_INIT_TIME is
+executed.
 
-The double vfree() in the free helpers does not appear to be reached on
-this path.
+Because ice_ptp_rebuild() skips ice_ptp_rebuild_owner() for ICE_RESET_PFR,
+the failed time initialization (and any PHC, incval, or TSPLL state lost
+across D3cold) is never recovered after resume.
 
-Could the commit message be updated so it doesn't suggest that the
-reported crash is fixed?
-
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-> index 6f85dab5c55c5..36714aea8f6ba 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+> diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ether=
+net/intel/ice/ice_ptp.c
+> index 597aade0dbaa5..f874d688af7d9 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_ptp.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
 
 [ ... ]
 
-> @@ -2463,14 +2465,17 @@ void e1000e_free_tx_resources(struct e1000_ring *tx_ring)
->  	struct e1000_adapter *adapter = tx_ring->adapter;
->  	struct pci_dev *pdev = adapter->pdev;
->  
-> -	e1000_clean_tx_ring(tx_ring);
-> -
-> -	vfree(tx_ring->buffer_info);
-> -	tx_ring->buffer_info = NULL;
-> +	if (tx_ring->buffer_info) {
-> +		e1000_clean_tx_ring(tx_ring);
-> +		vfree(tx_ring->buffer_info);
-> +		tx_ring->buffer_info = NULL;
+> +	now =3D ktime_get_boottime();
+> +	delta =3D ktime_ms_delta(now, phc->update_time[0]);
+> +	if (phc->update_time[0] && delta > 2000) {
+> +		dev_warn(dev, "%lld msecs passed between update to cached PHC time\n",
+> +			 delta);
+> +		pf->ptp.late_cached_phc_updates++;
 > +	}
->  
-> -	dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
-> -			  tx_ring->dma);
-> -	tx_ring->desc = NULL;
-> +	if (tx_ring->desc) {
-> +		dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
-> +				  tx_ring->dma);
-> +		tx_ring->desc = NULL;
-> +	}
->  }
-
-[Severity: High]
-
-Does this fix actually stop the crash or hang it describes?
-
-The root cause looks like it is in e1000_diag_test() in ethtool.c, which
-ignores the return value of e1000e_open():
-
-		clear_bit(__E1000_TESTING, &adapter->state);
-		if (if_running)
-			e1000e_open(netdev);
-
-Since these are direct driver calls, IFF_UP and netif_running() stay set.
-When e1000e_open() fails, its err_req_irq/err_setup_rx/err_setup_tx unwind
-leaves the device in this state:
-
-- Both rings are freed, and with this patch buffer_info and desc are NULL.
-- The PM QoS request has been removed.
-- No IRQ is held.
-- NAPI is still disabled from the e1000e_close() at the start of the
-  offline test, because napi_enable() never ran.
-
-The next e1000e_close() can come from ifdown, unregister_netdev on unbind,
-or a second offline self-test. It runs e1000e_down() before it reaches the
-newly guarded free helpers:
-
-e1000e_close()
-  e1000e_down()
-    napi_synchronize(&adapter->napi);
-    ...
-    e1000_clean_tx_ring(adapter->tx_ring);
-    e1000_clean_rx_ring(adapter->rx_ring);
-
-With CONFIG_SMP, napi_synchronize() loops on msleep(1) while
-NAPI_STATE_SCHED is set. That bit is still set from the earlier
-napi_disable(). Wouldn't this hang forever with RTNL held?
-
-On !SMP, e1000_clean_tx_ring() has no NULL checks:
-
-- e1000_put_txbuf() dereferences tx_ring->buffer_info[i].
-- It does memset(tx_ring->buffer_info, ...).
-- It does memset(tx_ring->desc, ...).
-
-Before the patch this was a use-after-free on the dangling buffer_info.
-With the patch it becomes a NULL dereference.
-
-After that point, e1000e_close() also does three things on state the
-failed open has already torn down:
-
-- e1000_free_irq() on IRQs that are not held.
-- napi_disable() on an already-disabled NAPI, which waits while
-  SCHED|NPSVC are set.
-- cpu_latency_qos_remove_request() a second time.
-
-Other paths gated on netif_running() reach the same unguarded
-e1000e_down()/e1000e_up():
-
-- e1000_set_ringparam()
-- e1000_change_mtu()
-- e1000e_reinit_locked() and reset_task
-- suspend
-
-e1000e_up()->e1000_configure() would program the stale ring DMA bases and
-call alloc_rx_buf() through the NULL buffer_info/desc.
-
-Would it be better to handle the e1000e_open() failure in
-e1000_diag_test() instead? For example, it could use dev_close() or
-otherwise leave the device in a consistent down state, rather than only
-making the free helpers NULL tolerant.
-
-> @@ -2485,17 +2490,21 @@ void e1000e_free_rx_resources(struct e1000_ring *rx_ring)
->  	struct pci_dev *pdev = adapter->pdev;
->  	int i;
->  
-> -	e1000_clean_rx_ring(rx_ring);
-> +	if (rx_ring->buffer_info) {
-> +		e1000_clean_rx_ring(rx_ring);
->  
-> -	for (i = 0; i < rx_ring->count; i++)
-> -		kfree(rx_ring->buffer_info[i].ps_pages);
-> +		for (i = 0; i < rx_ring->count; i++)
-> +			kfree(rx_ring->buffer_info[i].ps_pages);
->  
-> -	vfree(rx_ring->buffer_info);
-> -	rx_ring->buffer_info = NULL;
-> +		vfree(rx_ring->buffer_info);
-> +		rx_ring->buffer_info = NULL;
-> +	}
->  
-> -	dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
-> -			  rx_ring->dma);
-> -	rx_ring->desc = NULL;
-> +	if (rx_ring->desc) {
-> +		dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
-> +				  rx_ring->dma);
-> +		rx_ring->desc = NULL;
-> +	}
->  }
-
-[Severity: High]
-
-This is a pre-existing issue and was not introduced by this patch. Since
-this path is being touched, though: can the e1000e_open() error path free
-the RX buffers and descriptor ring while the receiver is still enabled?
-
-Before e1000_request_irq() runs, e1000e_open() has already called
-e1000_configure(). That sets E1000_RCTL_EN in e1000_setup_rctl() and
-writes it in e1000_configure_rx():
-
-	/* Enable Receives */
-	ew32(RCTL, rctl);
-
-It also posts buffers to the hardware via alloc_rx_buf().
-
-If e1000_request_irq() or e1000_test_msi() fails, the unwind is:
-
-err_req_irq:
-	cpu_latency_qos_remove_request(&adapter->pm_qos_req);
-	e1000e_release_hw_control(adapter);
-	e1000_power_down_phy(adapter);
-	e1000e_free_rx_resources(adapter->rx_ring);
-err_setup_rx:
-	e1000e_free_tx_resources(adapter->tx_ring);
-err_setup_tx:
-	e1000e_reset(adapter);
-
-e1000e_free_rx_resources() unmaps and puts each posted page, then
-dma_free_coherent()s the descriptor ring. Nothing clears RCTL.EN or waits
-for in-flight DMA until e1000e_reset() runs afterwards.
-
-e1000_power_down_phy() may not power down the PHY when manageability or
-WoL is active, so the link can stay up.
-
-Could a frame that arrives in that window be DMAed into freed pages, or
-have its descriptor status written into freed coherent memory?
-
-e1000e_down() avoids this by clearing RCTL.EN, flushing and resetting
-before it cleans the rings. Would a similar order make sense here?
 
 [Severity: Low]
-Does the cited commit actually contain the scenario described in the
-changelog?
+Will this emit a spurious warning and increment late_cached_phc_updates on
+every suspend/resume cycle longer than 2 seconds?
 
-In bc7f75fa9788, e1000_diag_test() used dev_close() and dev_open()
-around the offline test. A failed dev_open() leaves IFF_UP clear, so no
-later close would run e1000e_free_tx_resources() or
-e1000e_free_rx_resources() on a ring whose setup had failed.
+Unlike jiffies, ktime_get_boottime() advances during system suspend.  Since
+ice_ptp_suspend() stores the pre-suspend boottime in phc->update_time[0] and
+ice_ptp_resume() calls ice_ptp_reset_cached_phctime() ->
+ice_ptp_update_cached_phctime() while that timestamp is still set, delta
+includes the full suspend duration and triggers dev_warn().
 
-The only other caller of the setup helpers at that point was
-e1000_set_ringparam(). It did not free a ring after that ring's setup
-failed either.
+[ ... ]
 
-The direct e1000e_close()/e1000e_open() calls in e1000_diag_test(),
-with the e1000e_open() return value ignored, came in with d5ea45da1f04
-("e1000e: call ndo_stop() instead of dev_close() when running offline
-selftest"). That is the change that makes this path reachable, because
-IFF_UP and netif_running() stay set after a failed open.
+> +void ice_ptp_suspend(struct ice_pf *pf)
+> +{
+> +	struct ice_hw *hw =3D &pf->hw;
+> +
+> +	if (!ice_pf_src_tmr_owned(pf))
+> +		return;
+> +
+> +	mutex_lock(ice_hw_to_ptp_lock(hw));
+> +	ice_ptp_update_cached_phctime(pf);
+> +	mutex_unlock(ice_hw_to_ptp_lock(hw));
+> +}
 
-Should the Fixes tag point at d5ea45da1f04 instead? That would let
-stable backports and bisection target the right range.
+[Severity: High]
+Can ice_ptp_periodic_work() keep running after ice_ptp_suspend() and
+overwrite the pre-suspend PHC snapshot from PCI_D3hot?
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214132621.227871-1-zihengw03%40163.com
+ice_ptp_init_work() creates pf->ptp.kworker without KTW_FREEZABLE, so the
+PM freezer does not stop it.  ice_ptp_suspend() neither cancels pf->ptp.work
+nor changes pf->ptp.state from ICE_PTP_READY, allowing the worker to fire
+every 500 ms after control queues and interrupts are torn down and the
+device enters D3hot:
+
+ice_suspend()                     ice_ptp_periodic_work()
+  ice_ptp_suspend()
+    save adapter->phc snapshot
+  ice_prepare_for_shutdown()
+  pci_set_power_state(PCI_D3hot)
+                                  ice_ptp_update_cached_phctime()
+                                    rd32(GLTSYN_TIME_L/H) -> ~0ULL
+                                    phc->cached_time[] =3D ~0ULL  <-- corru=
+pts
+ice_resume()
+  ice_ptp_resume()
+    ns =3D phc->cached_time[0] + delta  <-- wraps to bogus time
+
+The wrapped timestamp is then programmed into the PHC on resume, while
+ice_ptp_tspll_monitor() and ice_ptp_maybe_trigger_tx_interrupt() also issue
+SBQ/MMIO accesses against the suspended device.  Cancelling pf->ptp.work
+and transitioning pf->ptp.state out of ICE_PTP_READY in ice_ptp_suspend()
+would prevent this.
+
+[ ... ]
+
+> +	err =3D ice_ptp_init_time(hw, ns);
+> +	if (err)
+> +		dev_err(ice_pf_to_dev(pf), "Failed to initialize PTP time during resum=
+e, err %pe\n",
+> +			ERR_PTR(err));
+> +
+> +	ice_ptp_reset_cached_phctime(pf);
+
+[Severity: Medium]
+Should ice_ptp_reset_cached_phctime() be skipped when ice_ptp_init_time()
+fails?
+
+Unlike ice_ptp_settime64(), ice_ptp_adjtime(), and ice_ptp_rebuild_owner(),
+this unconditionally reads the uninitialized GLTSYN_TIME register into
+adapter->phc and stamps phc->update_time with the current boottime.  All
+PFs sharing the adapter then treat the uninitialized hardware clock as
+valid for Rx and Tx timestamp extension instead of discarding timestamps.
+Clearing phc->update_time on error instead would match the other init and
+rebuild error paths.
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.c b/drivers/net/ethe=
+rnet/intel/ice/ice_txrx.c
+> index 3166055bc26af..fe9b604a8303e 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_txrx.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_txrx.c
+> @@ -963,6 +964,9 @@ static int ice_clean_rx_irq(struct ice_rx_ring *rx_ri=
+ng, int budget)
+>  		cached_ntu =3D xdp_ring->next_to_use;
+>  	}
+> =20
+> +	hwts =3D rx_ring->ptp_rx &&
+> +		ice_is_ptp_cached_time_valid(rx_ring->pkt_ctx.phc);
+> +
+>  	/* start the loop to process Rx packets bounded by 'budget' */
+
+[Severity: Medium]
+Does calling ice_is_ptp_cached_time_valid() unconditionally at NAPI poll
+entry add avoidable overhead on empty, Tx-only, and pure XDP polls?
+
+Because ice_napi_poll() shares a q_vector between Tx and Rx rings, every
+Tx-only completion interrupt, idle busy-poll iteration, and XDP poll that
+never reaches construct_skb now pays for the cross-PF adapter->phc latch
+read and ktime_get_coarse_boottime() whenever rx_ring->ptp_rx is enabled.
+The same happens in ice_clean_rx_irq_zc(), where hwts is only used on the
+rare XDP_PASS fallback.  Evaluating hwts lazily on first entry into
+construct_skb would avoid this overhead when no skb is built.
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_txrx_lib.c b/drivers/net/=
+ethernet/intel/ice/ice_txrx_lib.c
+> index 19307086c238f..57441a03dc8a2 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_txrx_lib.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_txrx_lib.c
+
+[ ... ]
+
+> @@ -512,6 +513,9 @@ static int ice_xdp_rx_hw_ts(const struct xdp_md *ctx,=
+ u64 *ts_ns)
+> =20
+>  	rx_ring =3D libeth_xdp_buff_to_rq(xdp_ext, typeof(*rx_ring), xdp_rxq);
+> =20
+> +	if (!ice_is_ptp_cached_time_valid(rx_ring->pkt_ctx.phc))
+> +		return -ENODATA;
+> +
+>  	*ts_ns =3D ice_ptp_get_rx_hwts(xdp_ext->desc,
+>  				     &rx_ring->pkt_ctx);
+
+[Severity: Medium]
+Does ice_xdp_rx_hw_ts() perform the staleness check and seqcount_latch read
+twice per XDP packet?
+
+Unlike the skb path, ice_xdp_rx_hw_ts() calls ice_is_ptp_cached_time_valid()
+on every packet before even checking ICE_PTP_TS_VALID, executing a
+seqcount_latch read loop (with smp_rmb()), ktime_get_coarse_boottime(), and
+ktime_ms_delta().  ice_ptp_get_rx_hwts() -> ice_ptp_extend_32b_ts() then
+immediately runs a second seqcount_latch read loop on adapter->phc for the
+same packet.  Checking ICE_PTP_TS_VALID first and reusing a poll-level
+validity flag or doing a single latch read would avoid the duplicate barrier
+and per-packet timekeeper access.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-jk-e825-e8=
+30-timecounter-v6-0-0ec1a718cb8a@intel.com?part=3D5
