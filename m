@@ -1,113 +1,123 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27AF606A323
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 21:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917DC606A32C
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 22:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=JCnaCLqs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0VOtpkI
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FrWeYTJa;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SEm6py48
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9AF6981EF9;
-	Thu, 17 Dec 2026 21:46:47 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6A1B3606F5;
+	Thu, 17 Dec 2026 22:14:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 38HYtRJCriGt; Thu, 17 Dec 2026 21:46:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D7BB581F95
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797544006;
-	b=jfCdNwkgC8m79TymHM8Di1dFw1j6cQ7z0lppNIWGwg3HGbJYEsLAO0ZtqQCOpSqpyJid
-	 Mq8hCvrfVZyo/Jizy8hitiybqtlwYw9k+VXbeZzSv/ZC8LJD794u0xhnNTZkNOVXZ4lmX
-	 P7rhUOH9LUArNheUOHLauI2UbstQXbzBb+Xc7TJhv6eSXHYfSIPWg6kwDDAoCPtPvcOMp
-	 xzrnbhz5kW5X555QcvowsKR1PB2oa4p8YuQ9lCwTdCgrlK+Nc5hq9otn9P5CgcQsDJW2s
-	 0Zlz6yJBeAtOhUv1b+i28EZNvL9gwODwxwjVUVmPfBl5TPkVoxrw0MwBKcX74z6B4Tw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uHq9D7sEOBFV; Thu, 17 Dec 2026 22:14:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 38E77608B9
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797545682;
+	b=OhbQJLsInetYUGBQ50egvHkTSnjNhIc5S+8BZuNChvXRQr8qG5XOrWjX4akb0FFncvfJ
+	 eo64YvxbVkmMY9xeqxcIvCC+a/RlfKuu/q/ZSLqrMni+EXllTpb3pjgrEhNyIGswp6mk2
+	 11tAgXP2EReFRHtmLGnr00Cn4pA8HY1202WgCY8phX9zlD0hQxcrdH5E3KaLELxcLe1+W
+	 aSenFE6dG3C1o632mv/alhNrWbLFHLtHrwnzfhckEomI6Q/bEn8TnfiEyxqn2/VepskEh
+	 wkCLJ/d/6l/eXMqB9aTRmjj0jDf2eElnEqrQHAISWbazMoy+Vz4B4TTLRFYNzM8XMOw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797544006;
+	c=relaxed/relaxed; t=1797545682;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=jfmONL2pSuKnpCWwspwlwBu1C7GIYPO6m9OGoP6cLF0=;
-	b=BaBNoFrYd7EGvLJhITaGFtk/9DymTZX6qFLrNL/cePthDCEVA91mwN6fjePrXIg2JmlW
-	 3Al4TG6lSqZHOYGUhwzWNDsPFPZO1qN/F/68fGM5mqEvA6iOKoFS/qhu3Nqo7iIQogUjY
-	 WDRMSPaklKXkk7eqCU8i0yc+/L4kptYu4c33bYj9WkCw1v+HJXub2GeX7BtAGRhu/i/Xf
-	 DF8PuVbMUquelP8Ww7ik/HfXxy7rGjb/9kiIxqdSOAQeyS0HfPwuzj1r47D0txKKfeS12
-	 ztMAKmpjOO31XBYWpE5qbu5FHsXMI1P8iBfSDrVUUiJ4C6mhQWCTRYREqtjVsRRunHw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:X-Envelope-To:
+	 DKIM-Signature:X-Envelope-To:Received:X-Mizu-Trace-ID:X-Migadu-Flow:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=yEg0XY91hlDirmgnmnxsqXHe8UCYplzVaUZKFnBTOa4=;
+	b=hGLofLeGPV4q3DkSoDppTuKHidBnVpyCq7ijbjGWqc3f31dddCkKA7mcXUlyU1oQzSSi
+	 zAZ+gzg7zUTtvOnCIHvntC1jh9XJpqIPHVwhLUu0rORRxLUmEU45TM03ZCqFS6Wvnnnag
+	 78t56HtLoEUz6LmWuBWWHb7Pp0wFnarhygT8aRc40Au5DN+rtHk0tMOuspJrrAIr3Q+Ig
+	 iDr50QDWKYOoA187CEpCKrC2u+ALmND/n78LNvNeI9re22Io2N7VphDYl2oP9zKx+uIWO
+	 x+rLdF3rhBSdNz3zs5Ob7d3TRbZaaW5hs+PS5gqS3SzRo0ITmMFl1Hw/vQY428McIIQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797544006;
-	bh=jfmONL2pSuKnpCWwspwlwBu1C7GIYPO6m9OGoP6cLF0=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
+	s=default; t=1797545682;
+	bh=yEg0XY91hlDirmgnmnxsqXHe8UCYplzVaUZKFnBTOa4=;
+	h=Date:Subject:To:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=JCnaCLqsDsbgze11hEaRBpjZNbfrrC9hOdkqaolnkWW03/OGq9X0s/oBTvNB+0tF3
-	 a/guP5+ZTpYf3Rf7q32sVlUVUHbjb0kMlAfq642k7tccCpLJBuKuzVbKGkc7SxWtW7
-	 4ldE4wWDqWJ4Fguou+xg6sBEZdnDwnq8ZK2UwLbf/nL6bLKMckmCusgbqmxGBisvgT
-	 Iin1/0rlDUMulLmq5zP57wtSb0MB7BcG4bhEJwq+B0UPFjV1cwKKYTYIv2bHgzcnk6
-	 ASWDu+jIyHAyltKZ94Nq0Uu+wx3MMW6fJOvzszvb9S29963MBZEsWZE7WlC/Xt9eqy
-	 Oh0ti32Km03Ag==
+	 From;
+	b=FrWeYTJauah65JfMuQMkTaE1/7iPMoZ2uJOhWgvECZXfO3O1+ohz/69/Cy5j+MGsO
+	 K4UI8oz3nPgC33THokHNuz5T1NcOoiaNCXAfk3LRDiqVuencH4n/0Telq+hgTbbrfp
+	 CZVFUpyC3WwKDD5v+kF5Wh/Gtmus/pMTLnYW2b86Z8/ZQ8xcCew1Ne5dVxb0q7K5sN
+	 pGoO00lCEJ+8CtN9gzq2eLpsi4JDnn0r49oaEzu8PaUUtvzfcjl8Ue1oMWtcJbsUc0
+	 cpjXZMHM8apnfZnlU9DUFVaHZUub0pzpq8BVNOqlEkv75smBKo7aQNnfAWUCqS8STn
+	 EsI2Pv7bO23+A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D7BB581F95;
-	Thu, 17 Dec 2026 21:46:46 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 1FE63111
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 21:46:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 38E77608B9;
+	Thu, 17 Dec 2026 22:14:42 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id D8E33111
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 22:14:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 05AA0402AE
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 21:46:45 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id BDC5540C5A
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 22:14:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YQlFqhQSzAuk for <intel-wired-lan@lists.osuosl.org>;
- Thu, 17 Dec 2026 21:46:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2558640286
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8Z9LthtxXdSB for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 17 Dec 2026 22:14:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AE6EA40C14
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2001:41d0:203:375::cc"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=F0VOtpkI
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2558640286
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 21:46:43 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 34AF643442;
- Thu, 17 Dec 2026 21:46:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06EBA1F000D9;
- Thu, 17 Dec 2026 21:46:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797544003;
- bh=jfmONL2pSuKnpCWwspwlwBu1C7GIYPO6m9OGoP6cLF0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=F0VOtpkIRQ9j7M19efsSAIJzjKj3FFW4QhiYzRrXI9Qh1mb+isnZXX1VF3ljGMIIg
- 1jpwQKxObUY3A5N6qKDawLWmXjlyI2//GwHrtqCS8LzRGl29b9vfMOI2/i5ovoN3kB
- AXTM72aK2kVJaIAwF1cMJdOl76Ik1UfLW1W/2cX440HCxPgWDZYhTGBuFgKD8zGxNi
- Cck9+4G9RnEUFus0E4s/pSZVd7cEky1y3ziQVhwYaFAEOcH0lAneLfWRhnTCWTOsMv
- CjjrvBmdWyIkLOKYC2GtxZC16UaCAH+o2sQgmcvQ8RVRR4grBeOyZMeaE2au1PP4Nf
- 2oAT0q1zbZ2WQ==
-Message-ID: <sashiko-outbox-276285@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-net] ixgbe: don't check FWSM.FW_VAL on X520-T2
-To: "Han Gao" <gaohan@iscas.ac.cn>
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261217-b4-ixgbe-fwsm-v1-1-b73c4a5096c9@iscas.ac.cn>
-References: <20261217-b4-ixgbe-fwsm-v1-1-b73c4a5096c9@iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ client-ip=2001:41d0:203:375::cc; helo=mta1.migadu.com;
+ envelope-from=vadim.fedorenko@linux.dev; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256
+ header.s=key1 header.b=SEm6py48
+Received: from mta1.migadu.com (out-204.mta1.migadu.com
+ [IPv6:2001:41d0:203:375::cc])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id AE6EA40C14
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 22:14:37 +0000 (UTC)
+X-Envelope-To: intel-wired-lan@lists.osuosl.org
+DKIM-Signature: a=rsa-sha256; bh=sZCVe9C6eeJhRZPo0YtYq1HS0ZWch0ygc8dgFq8EJeg=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797545675; v=1; x=1798150475;
+ b=SEm6py48JI/fufH89c8a9X4vC6k+7IvxP16eNtIN8WgGoWvU3TjCSdJph2C2HiWBGarWUM8Q
+ CbqMGci94yX8zwjYB4yuEKztryz17G/1m6FcUqjlUkPOiR+UbhP+tPCqASjJyiAEOxUc9HiwGIm
+ zvNzseyc8TX8JonLjMiIsMNI=
+X-Envelope-To: intel-wired-lan@lists.osuosl.org
+Received: by smtp.migadu.com with ESMTPS id 603494d936297cc3;
+ Thu, 17 Dec 2026 22:14:35 +0000
+X-Mizu-Trace-ID: 603494d936297cc3
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d608710f-3f2a-4284-acae-0e1ec4d8fad2@linux.dev>
+Date: Thu, 17 Dec 2026 22:14:34 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:46:42 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-next v5 2/5] ice: add PF to PTP port list only after
+ initializing
+To: Jacob Keller <jacob.e.keller@intel.com>,
+ Intel Wired LAN <intel-wired-lan@lists.osuosl.org>
+References: <20261214-jk-e825-e830-timecounter-v5-0-04afed17f504@intel.com>
+ <20261214-jk-e825-e830-timecounter-v5-2-04afed17f504@intel.com>
+ <sashiko-outbox-269716@kernel.org>
+ <2f5ef9fd-766c-47a5-a3d8-3004763e9366@intel.com>
+ <8e0d7e81-de5d-4239-9e6c-68688ee85522@linux.dev>
+ <2158c0c6-5703-4962-961b-7a20f877e575@intel.com>
+ <5f4e899a-f7cf-4a97-94b0-44dbb7762054@linux.dev>
+ <eb56769e-e248-47cd-bd1e-6978f385e2cf@intel.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <eb56769e-e248-47cd-bd1e-6978f385e2cf@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,78 +128,57 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ixgbe: single PCI ID quirk in ixgbe_check_fw_error() misses
-  other MACs
---
+On 17.12.2026 17:25, Jacob Keller wrote:
+> On 12/16/2026 2:58 PM, Vadim Fedorenko wrote:
+>>>>> We really should delay ptp_clock_register until everything is
+>>>>> initialized. I'll see how hard that is to fixup.
+>>>>
+>>>> Ok, as you are already thinking of how to rewrite this part, could you
+>>>> please move periodic work into ptp_clock_info->do_aux_work. That should
+>>>> simplify worker management and make infrastructure work easier as there
+>>>> will be common name for the ptp worker process
+>>>
+>>> The reason periodic work today isn't part of PTP is because the work
+>>> task was previously required to execute on each PF, since each PF needed
+>>> a cached copy. After patch 4 of this series, thats no longer true.
+>>>
+>>> I was hoping to get a chance to send some of this series (well, a
+>>> version of this patch and the semaphore lock change) in this window
+>>> assuming Tony gets some space before things close. At this rate it looks
+>>> like timecounter as a whole must be delayed.
+>>>
+>>> I can include a change to switch to the auxiliary work thread after the
+>>> timecounter changeover, would that be acceptable?
+>>
+>> We are waiting for other patches to get to upstream. And they are
+>> blocked on this change. We can make aux work thread change as a part of
+>> next work.
+> 
+> I'm not sure I follow what you mean here. Could you clarify? Do you mean
+> that you're waiting on other patches that are dependent on this series
+> (timecounter work?) or dependent on switching the aux work thread?
 
-commit 72d6107b74e2a332f60d7426ab9cef53bf9dd4c1
-Author: Han Gao <gaohan@iscas.ac.cn>
+We are waiting for patches that depend on timecounter work.
 
-ixgbe: don't check FWSM.FW_VAL on X520-T2
+> 
+> Do you want me to include the aux work thread refactor in the same
+> series as the timecounter work or hold it until after as a separate
+> work? I'm ok with either since it seems likely that there won't be space
+> to submit anything else for next this cycle. There are only a couple
+> days left and the Intel queue is still blocked by XLVF. Due to that, its
+> likely timecounter work be delayed until the beginning of the next cycle
+> in early 2027. As I explained earlier I can't do it "first" because
+> currently each PF does work that we need to merge with the cleanup of
+> the cached time value.
+> 
+> I'm drafting a version of the aux work change which I plan to include in
+> v7 of my timecounter proposal.
+Oh, that's great! Let's include it if you have it ready.
 
-This commit skips the FWSM.FW_VAL check in ixgbe_check_fw_error() when
-hw->device_id is IXGBE_DEV_ID_82599_T3_LOM so that X520-T2 cards without
-manageability firmware stop logging periodic warnings.
-
-> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/=
-ethernet/intel/ixgbe/ixgbe_main.c
-> index b9496f0bee131..d4c8cbde22572 100644
-> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-> @@ -8610,15 +8610,21 @@ static int ixgbe_check_fw_api_mismatch(struct ixg=
-be_adapter *adapter)
->  static bool ixgbe_check_fw_error(struct ixgbe_adapter *adapter)
->  {
->  	struct ixgbe_hw *hw =3D &adapter->hw;
-> +	bool check_fw_val;
->  	u32 fwsm;
->  	int err;
-> =20
->  	/* read fwsm.ext_err_ind register and log errors */
->  	fwsm =3D IXGBE_READ_REG(hw, IXGBE_FWSM(hw));
-> =20
-> -	/* skip if E610's FW is reloading, warning in that case may be misleadi=
-ng */
-> +	/* E610 FW clears FW_VAL while it reloads. The X520-T2 has no
-> +	 * manageability firmware to set FW_VAL.
-> +	 */
-> +	check_fw_val =3D hw->mac.type !=3D ixgbe_mac_e610 &&
-> +		       hw->device_id !=3D IXGBE_DEV_ID_82599_T3_LOM;
-> +
->  	if (fwsm & IXGBE_FWSM_EXT_ERR_IND_MASK ||
-> -	    (!(fwsm & IXGBE_FWSM_FW_VAL_BIT) && !(hw->mac.type =3D=3D ixgbe_mac=
-_e610)))
-> +	    (check_fw_val && !(fwsm & IXGBE_FWSM_FW_VAL_BIT)))
->  		e_dev_warn("Warning firmware error detected FWSM: 0x%08X\n",
->  			   fwsm);
-
-[Severity: Low]
-Should check_fw_val check MAC manageability capability and hardware state
-instead of hardcoding IXGBE_DEV_ID_82599_T3_LOM?
-
-Excluding one device ID leaves spurious FWSM warnings on ixgbe_mac_82598EB
-adapters, which have no manageability firmware (ixgbe_mng_present() returns
-false before reading IXGBE_FWSM(hw)), and on other non-SFI 82599 variants
-without firmware or with IXGBE_FACTPS_MNGCG set in ixgbe_mng_enabled().
-
-Conversely, IXGBE_DEV_ID_82599_T3_LOM is shared by retail X520-T2 cards and
-82599 T3 LOM boards, so matching only hw->device_id suppresses FW_VAL
-warnings on any 0x151c board that does run manageability firmware.
-
-Gating check_fw_val on MAC capability (excluding ixgbe_mac_82598EB) and
-hardware or EEPROM state, such as IXGBE_FACTPS_MNGCG or cached firmware
-presence, would handle all of these without a per-device-ID denylist.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-b4-ixgbe-f=
-wsm-v1-1-b73c4a5096c9@iscas.ac.cn?part=3D1
