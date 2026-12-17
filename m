@@ -2,133 +2,138 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520A5606A6A0
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 18:43:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370CF606A6A9
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 18:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=OuqEo91L;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=U8tOEx2i
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=VNq2FY9e;
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=hXeG83zQ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2DB72606FF;
-	Thu, 17 Dec 2026 18:43:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 14A55608B9;
+	Thu, 17 Dec 2026 18:43:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LnL830VNTUwA; Thu, 17 Dec 2026 18:43:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4A11F6071C
+ id Li9KYi96r5db; Thu, 17 Dec 2026 18:43:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 43CCC6071C
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533024;
-	b=Bvgz9yv+Q2+1p0fCXCnWsf46qFbt4MqUhXec9UIVlGk5oPxLRdC+tFz0oo+Iu4K/saEU
-	 Pq50T9XmfyEmD/3mtpb+MxJv0QnK9DwzxP9F0AUkJybsqE58Zery6q1QwPbUH6vteZt1P
-	 o0gzw4pVuLtgQ3VoAU97Hx5g6C+1yOozeYpuzGgW5oG1VFBntMVNDnBgKOjxjcC4lR5sK
-	 KmMRKEzYSvQ7FW47sYJ++hSayJ00dodNj/cU8+V03XU0cBQx5ZpSFLbmD0cjy9OuxOwdx
-	 tTUsmwV6YKRo/GmL0F+LuJK7r0/w42n0OPOuMegEJoLRotH8+x8wXw0+/18BfgkMP9A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533025;
+	b=VFaW+Q3tOX+G19Vb6xU+PMNL1/ZyKt9z/g9Ze01VO5pVC39QCVIXEMCh9zYoFSZD970x
+	 Lbpoys1lzTbhVmKvWSMIxzvxJW0E/0Q8j2Ouiyk4K5Aiv5OrQKvfdWYmHFVAeRn8acEJm
+	 itEiVVNisnJymNaYF6OQ/WW0dmmlz1Ew/dDN7lwZ6PLpVGLLXoIvCN7tfCMwWZrtAGzT+
+	 lwD8ZKINe36+NcTMcINtob2/ZniqCl7DSOwzsvgrRnsaMlq6PE5TjY1eXPbeVsDbbB7E2
+	 BVraJUnlHlnbEWfJwqKnMxvaPqXM87kkHvN7QtrkvoQhfZyD3jHY2yFQRYELZPzx06g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533024;
+	c=relaxed/relaxed; t=1797533025;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=BzurysbCuROm7NSuB+O4/NR54hyQGqhKIize8lYbzjA=;
-	b=WlVO9CTMNoEgpHxGfa3hohYiUBZ75A/+bbD8wzBZK4mvDloKitpeVDdTaMAMi1Xvf9NA
-	 yPy5hv/SUyin70+7Q3LTeIVoZH3rlOxdvgYveswVbdADJeimwQWU64DtxDpIx2uomxXdf
-	 v8VZkm0QnQmJdHukYK9YTMC2p5tjxqpmbMbtHCsBaEIkcLuV0H6T+BSqFIkyJDTGtNpKF
-	 kHqaGDnC83e3m6aHe+r9sH/rUq5d7+Sv1dKeyiu/ZQ/bZqeNHwrcYP+q5ZHZEO8kPqWlt
-	 OWpYyLHFcGELL6LqxXwTGJkqRx+uCt4PyqMGGSy446Kj8uAcBlMhbD36TLpMjrVGFOg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=;
+	b=qdSbxrVb+eQjlOEvnqGtwvQonWXC6z+5D2Ap9+8dqN9wZTTxahiZhxTyWdFOb/FqRMyJ
+	 +o66QalYz6QfWJJ5Rvot/ldTH+eFHz1HaOTpPu1nXRArx2RvvwGAQ/YLTTM8JODNssno6
+	 8j5xZjUSBiR39MklIL5Sldg8ERG01kKsB9g1MwEXVFT7zC6yI0vHh5emtbTiJ/4wm3qQ+
+	 EIJl4EzKd3MkjLXQrycHLQQKop3crY+xl5P0JnRooPgHrJ5ixc2MShjNVvOjgN+sM4O5r
+	 4Kx1OrU0eDBu32Jj70quyToaOrxQ7i4fZnD4qe5wIkth/Rg+DJe5Mrt/XMAfgH+4SVg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=t0.technology;
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=hXeG83zQ;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797533024;
-	bh=BzurysbCuROm7NSuB+O4/NR54hyQGqhKIize8lYbzjA=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=OuqEo91L8MUadLFWZjaT+f6WVKs+21GduLT8VM8Dr+9G5q9+7/bHxPUAj+9uPcFLq
-	 /a7QUREuNcezIJmF0ABTrCP8/2CDPOi8g7lSOvGRmqAbe1LT3IuZkXAZMxzxRRb3FH
-	 IU/+rTgtwV60nFCAY0Qp4lwkpNZELR3Tc7tcyR0l2oQFtKFURSzfowpMYXYG9jxixS
-	 WdQ6kElvqYdTJp/r5eMk/5bKXUfy16GRdrsS/p8AH8+z3PzYZb8miupi1EV/MReW/K
-	 ywtj/elXmha5DlANCBEW9pbjY/+jKneiZ8AS2lnbySC2d4DJtUCePArUNbVnKd62/9
-	 wF6L1rCsXrHxA==
+	s=default; t=1797533025;
+	bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=VNq2FY9eoewjsLJAkpvhSkfx9M63HD6THrxeI0lOfVAMr4DCt1//AkCIqr/yQKT9F
+	 mrw0/RvbujQTJYcIDj8peW5i2JseqygjMbJ3u23PCBgmXf4qBuINi7hxWqDy4UQptJ
+	 rnGntbOc/6PmH2KAsQlUGRQLUKJTC6KZ7NpVtBzz4uuMPCnWFgc+8UnaSW9RV3jyG8
+	 ZMCTwx1eOg/SU/MKD7B9xqF43n0OoX4h67xSnKSQCjGUgzOW0hQZZlN1tXGYZT9s+y
+	 S9H2Kboscx4X+3/yrB7U6krn/L64UDdXYFzLh0JWMZhbi+gFXrSYkxbVJGHpHLV9sb
+	 sBrBrcsvThVvQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4A11F6071C;
-	Thu, 17 Dec 2026 18:43:44 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 2147F1BF
+	by smtp3.osuosl.org (Postfix) with ESMTP id 43CCC6071C;
+	Thu, 17 Dec 2026 18:43:45 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id A8BA41BF
  for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 18:43:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 12C118216B
+ by smtp3.osuosl.org (Postfix) with ESMTP id 8F58B608B9
  for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 18:43:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id E0wYahfcu_XC for <intel-wired-lan@lists.osuosl.org>;
- Thu, 17 Dec 2026 18:43:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CB6418222B
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::530"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id AP-a6t26bSzt for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 17 Dec 2026 18:43:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DB1ED606FF
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::102d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::530; helo=mail-pg1-x530.google.com;
+ client-ip=2607:f8b0:4864:20::102d; helo=mail-pj1-x102d.google.com;
  envelope-from=gsmecher@t0.technology; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=t0.technology
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=t0.technology header.i=@t0.technology
- header.a=rsa-sha256 header.s=google header.b=U8tOEx2i
-Received: from mail-pg1-x530.google.com (mail-pg1-x530.google.com
- [IPv6:2607:f8b0:4864:20::530])
- by smtp1.osuosl.org (Postfix) with ESMTPS id CB6418222B
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 18:43:40 +0000 (UTC)
-Received: by mail-pg1-x530.google.com with SMTP id
- 41be03b00d2f7-cc751eddf25so823027a12.3
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 10:43:40 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=hXeG83zQ
+Received: from mail-pj1-x102d.google.com (mail-pj1-x102d.google.com
+ [IPv6:2607:f8b0:4864:20::102d])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id DB1ED606FF
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 18:43:41 +0000 (UTC)
+Received: by mail-pj1-x102d.google.com with SMTP id
+ 98e67ed59e1d1-3b532dfb874so734327a91.3
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 10:43:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=t0.technology; s=google; t=1797533020; x=1798137820; darn=lists.osuosl.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=BzurysbCuROm7NSuB+O4/NR54hyQGqhKIize8lYbzjA=;
- b=U8tOEx2iSCOaq3zTeIigmg0Ey75Hr+X83xAPy8ZTW810R/yovb7WEBHbrcaQN8urow
- lIE4dV3nM3DpkGvSeYR6ooR2hp97Asvzm/MwoJ7paT/ChVxG7HvWkaBN64n0/FaCUq8X
- VfCkqpJ96C+b/vcQjYM4mSDZhRiPUtY27LT7ixXbgspBVRfl+UvhzWCNnwKwTzQl17+O
- /3Yhx7H1hGQkqLJI/07ewnYZrf0jSvZSl8cxkdFRIqBpduW5ROQD0P3GfSkf2+9nN8hS
- QVJywbMP8TeDh5rUJrleOnXF103NSS1Th7au9LlMviIC+FwoaXLypLeEmrvT1O6SH3Cw
- lihg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797533020; x=1798137820;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=t0.technology; s=google; t=1797533021; x=1798137821; darn=lists.osuosl.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=BzurysbCuROm7NSuB+O4/NR54hyQGqhKIize8lYbzjA=;
- b=yP1H+KBA1FF8WN02aGjWCO6V6LjSrJJC0TLVD+bgu5P4cSjcHASF7D6fZ4QEuc7rlC
- d91NMYICwahPVIOMta+rRWPireWw4T2jbvr8hORewO4IS1m7G54m5XyMWE6WlrX/xFjV
- dMl2PXnNF3wY5MdP+F6rpG6NanwbNlNJuAIePq8x8pCaNpun4/Ny4Mam5mxQRbd0APvE
- p3scjG6kRUhAwHvY5yNR0qsEaeUhwRKl6nb2xLX9yVCuTrA+hMUsEjFo4n3/hkuFAPfw
- dNQl9lsXdKX43E0DBfBXGzDaYr/4y1ZzLCP15gLYWMoCA2i+EGK1HWVzC5x8GXEQGRDe
- FZrQ==
+ bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=;
+ b=hXeG83zQybLnfa3O431QLi7+lWmWZf1MmyrXqNlmlXkC/5WjjCzp/O3HqWrJU3s5kS
+ B8CUQ3a5m+V7lk87vQe4v7LBuZIBfqcuRVFGpqLQhQ+EzYP9cQ9g6Qhb57wZRPIMzxTy
+ iveiketoYF9wK0E+I8YFWQb9CjKEg5nkbJbaCs5bqomqa7zQZZCVUnnvRSrcsPHQ4qZx
+ Gas0VKgRrW80UrBFqZdh6bSw/Gr8bpKrIbjI/U4ocGlZR16zI8j2i0gLb0ngJFIsI0TS
+ RrOlpKNKj7nec4+gRHr4+9ymuSHKWUuzUdK/zl94XKaTtFikAyTo1fnHy1P9YvBeNA6k
+ Wu+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797533021; x=1798137821;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=;
+ b=tP5/mfTFwitFr8VcsLmdDEU/v9VAqN+grCdCUcvudT58vr4LJ9aw+PB7i0Kib3RPFe
+ uq0KZfpL4aYp3A37/zjiMVc9QUlArRVu2xCZQzfpYHf1qkANSwqh1BBJoraRe99kRC+w
+ j7S+dp8YHEBXLFKJR+36wpTMAd5l07bZv7kKegucXXQLSBW+D2iJoMnBB5SRbv7p8E6N
+ ZsXzBYOf5SboZ5lza4oOqMJHkUYv3sr8M74v5Pwpo+6hCuaZf7kVNThBW6EmMb3vw6iP
+ QDjq5m4cwTGm6LGIS5orbB9dpwILKnky9s1S8sTkSmyX2bIX8EsbVyJSZkOLFjs+hGbH
+ ogow==
 X-Forwarded-Encrypted: i=1;
- AL+hErF/XVXUebobFPlVsBHUQgZ8I1vHf5ERnGeesOgWkVjKR6fvlG30JdPO27RY+QiS9vlxIeZHK7Q6MyTUpMn0438=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uFOZ+pAArko4zo/eIFnVQLso2qkmiN7HyyDfNso7YgRNWRc0UbK
- HG04dTU3npwHaNUs9q3eLZX6K29/2tfGyLOnJ/UMKj6CDkzZKmJhbS1lKGHYwH4hb6w=
-X-Gm-Gg: AZFdTZea6bsjndLTbaFz4pQCm9Bwu1RRF05t9PLTLP+WvslK1t6RwteGnoa2bk2tcTf
- mrjkiEvLppgMKxpUs+1AlxLTFosIl3oeJ68p3xZeZs08qy74xtXbWrBY1fNMMIuWMX+ha86pjiT
- frm6Loh/cdvZW4HCthzOR1X0EJsb/9H/N99djLRyACMjhpptDAyJLrep1YfhaqQUJwohho5LVvw
- 7n5bO2HFzbirRV6AlVhSWqQ5AfMC27HqUDNovS6LSCPLqRfZ6f79chInreIDcp8c4y8IWxAcKMZ
- +uyF+7dGvWS8+5FFW7FNdPyuI8s8hbGIjrah4xiaLQqV/EBtb6dCl2lg3CWqP5/nZOQer2nU/u/
- RrCkQTqL9+CHQBciyhis4RcCyVBtv4atmrUCOm0IlTVRcKwrk1D1SVewy796hLIA2aNQ/efyob+
- UXaWfPyT9agE1RMOlmD1rWuISV4/3f0Sqo0qMhJFL4HoDVHOSmXCqKksmJU4VnIHJOAion6T68o
- mfAd6BeWbI6zmpht6jlOD9FPj9zgP5qEDtHhgZfJVZ+9EvdkE/LQ/Lu0Vj9XlD78Y21tIF/ziYA
- T4BV1TQKk2PE3UhlL0GAe1pSqIhW7dtL1JOYUM3bgx9NvQxqwC0hX7kAFyEb/HLnOs6TQ9AwNHO
- +nqPrat9eOLo=
-X-Received: by 2002:a17:90b:1847:b0:3b9:5565:982 with SMTP id
- 98e67ed59e1d1-3b96fe6826fmr2227714a91.11.1797533019739; 
- Thu, 17 Dec 2026 10:43:39 -0800 (PST)
+ AL+hErEnp5YhNee3V3Uq/sGI1goYYcps8IJmpOj9F9B+42BmhPUb4dMAA2trA1jdLhjGIj6wZIVTI5Flqnf23LMCUOs=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uHfDLvIPc04cvM2WoY+9+Gug7+8qiN9JrjxPnGf64sXoDvK1Wc7
+ mn1sJbumNhGsAf7CvKmVmTD20PU/hMrW0KhQbR12XeOGQEdOXw8/GlghPJjz3KXM7us=
+X-Gm-Gg: AZFdTZesa+GI7gHTye9jS8y4hG5h1/WdYnHC0SUp/ZOzN6QRn73zotmaTw8nFWJ+Sb+
+ 6zhYAN3b3VADDSDwv9bgxaklcELMt8w+ZlWqGOOxi+WmUP/PyGOQvIiTD7lsg9Jn7JS/ncNuXpd
+ NATs8rmDWax3myMjYS38Zt9yHA5lTJVP4m0RaBXE5CVQrJt4EiC6jzc7+F3sTJ/+ZYsySjIJiPU
+ zi00V0PiG3xn2whzRcXX4z+O8P9azMvdvvkJafTJ2jGp44Lvvy2GQ/Cv28Z5dd3ajkt+hi7HzNR
+ OIh6RR1Vj0UgbVEUHK7hhHy/RXqOac/AtGVXfb3jALzhXU3bDfKdKxmldKhlV5pXWYhoVr4oYuV
+ xSFCz5ligdrftNw2GXmryUgNkHDZjpkEjccrMwP7VlwNCkyJdEfGB4h4A99KmafDy8C8ci2Vodq
+ 0kefhn5IYXw251UosW17n5m9Si50NroPlMCFcsaiK2/LGaWOvcbN7NI14AFLmpNfklg3oUOYknf
+ QloW8GbSlg/Vqp/s6cd/3frIGGmGPsAJEBVoWKWN+lVdhgSrnzj5ZCwwd87Ft28mDPlL6RyRyKQ
+ qpgY9R1avtOUsROAzP3sMTkcCEWjZeO8lA08cJ9HSXUGM36jIyqPBYNhm3MSaQhB7esag4OVMe5
+ X2+XQc3ufbHeI
+X-Received: by 2002:a17:90b:540c:b0:3b9:7cd0:2ec4 with SMTP id
+ 98e67ed59e1d1-3b97cd03645mr1379499a91.23.1797533020897; 
+ Thu, 17 Dec 2026 10:43:40 -0800 (PST)
 Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.38
+ 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 10:43:39 -0800 (PST)
+ Thu, 17 Dec 2026 10:43:40 -0800 (PST)
 From: Graeme Smecher <gsmecher@t0.technology>
 To: netdev@vger.kernel.org
 Cc: bpf@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>,
@@ -164,10 +169,13 @@ Cc: bpf@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>,
  MD Danish Anwar <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
  Meghana Malladi <m-malladi@ti.com>, David Carlier <devnexen@gmail.com>,
  linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net v2 0/9] xsk: fix leaks and Tx cleanup with zero-copy XDP_TX
-Date: Thu, 17 Dec 2026 11:43:17 -0700
-Message-ID: <20261217184316.28888-11-gsmecher@t0.technology>
+Subject: [PATCH net v2 1/9] i40e: fix double free when mapping an XDP frame
+ fails
+Date: Thu, 17 Dec 2026 11:43:18 -0700
+Message-ID: <20261217184316.28888-12-gsmecher@t0.technology>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217184316.28888-11-gsmecher@t0.technology>
+References: <20261217184316.28888-11-gsmecher@t0.technology>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -181,68 +189,39 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On XDP_TX, xdp_convert_buff_to_frame() copies AF_XDP zero-copy buffs into
-new pages. Several drivers leak the copy if it can't be queued (patches 2
-and 4-8). Patch 1 fixes a related double free in i40e. Patches 3 and 9
-fix the cleanup of XDP frames on Tx rings with an AF_XDP socket.
+If DMA mapping fails, i40e_xmit_xdp_ring() leaves tx_head->xdpf set, but
+the caller frees the frame. It is freed again when the ring is cleaned,
+or when AF_XDP Tx reuses the slot. Clear the pointer.
 
-The ixgbe leak was reproduced on an X520 with unmodified 7.3.4, and is
-gone with its patch applied. Patch 9 was tested on an X520. The other
-patches are compile-tested only.
+Compile-tested only.
 
-ice needs a similar cleanup fix, but also a lock: ndo_xdp_xmit and the NAPI
-can use the same ring on different CPUs. ixgbe has that race too, so I will
-send those fixes as a separate series. i40e looks to have it as well, but I
-don't have the hardware to test a fix.
+Fixes: fe63ec97e394 ("i40e: add xdp frags support to ndo_xdp_xmit")
+Cc: stable@vger.kernel.org
+Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
+---
+ drivers/net/ethernet/intel/i40e/i40e_txrx.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-The icssg leak (patch 8) is separate from the DMA address bug fixed by David
-Carlier's patch. They can be applied in any order:
-https://lore.kernel.org/all/20260625063121.24746-1-devnexen@gmail.com/
-
-AI assisted (Opus 5.5).
-
-v2:
- - Target net, and Cc the maintainers, whom I missed in v1.
- - Drop the redirect leak fix, as Maciej already posted one (Alexei).
- - Drop the igc leak fix, as Paul Moses already posted one.
- - Split the frag copy out, to be sent after these land (Alexei).
- - Patch 1: new, split out of the i40e leak fix (Sashiko).
- - Patch 8: new, the same leak in icssg.
- - Patch 9: new, the same kind of cleanup bug in ixgbe (also reported by
-   Alexei). His ice Rx buffer length bug will be fixed separately.
- - Patch 6 (gve): check the type of the frame, not rx->xsk_pool (Sashiko).
-
-v1: https://lore.kernel.org/all/20261216185622.5655-1-gsmecher@t0.technology/
-
-Graeme Smecher (9):
-  i40e: fix double free when mapping an XDP frame fails
-  i40e: free the frame copy when XSK zero-copy XDP_TX fails
-  i40e: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
-  ixgbe: free the frame copy when XSK zero-copy XDP_TX fails
-  igb: free the frame copy when XSK zero-copy XDP_TX fails
-  gve: free the frame copy when XSK zero-copy XDP_TX fails
-  tsnep: free the frame copy when XSK zero-copy XDP_TX fails
-  net: ti: icssg: free the frame copy when XSK zero-copy XDP_TX fails
-  ixgbe: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
-
- drivers/net/ethernet/engleder/tsnep_main.c   |  4 +
- drivers/net/ethernet/google/gve/gve_rx_dqo.c |  4 +
- drivers/net/ethernet/intel/i40e/i40e_txrx.c  | 12 ++-
- drivers/net/ethernet/intel/i40e/i40e_xsk.c   | 71 +++++++++-------
- drivers/net/ethernet/intel/igb/igb_main.c    | 12 ++-
- drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c | 88 +++++++++++---------
- drivers/net/ethernet/ti/icssg/icssg_common.c |  3 +
- 7 files changed, 123 insertions(+), 71 deletions(-)
-
-
-base-commit: 484e57d2728ce26614e362891e2567e84245eab3
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_txrx.c b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
+index 7f68adb5109b..ce56fb32bcb9 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_txrx.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
+@@ -3858,6 +3858,8 @@ static int i40e_xmit_xdp_ring(struct xdp_frame *xdpf,
+ 		index--;
+ 	}
+ 
++	tx_head->xdpf = NULL;
++
+ 	return I40E_XDP_CONSUMED;
+ }
+ 
 -- 
 2.47.3
 
