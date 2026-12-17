@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84789606A336
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 10:08:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AB5606A32E
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 17 Dec 2026 10:17:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=VbTasQ85;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNzYypLS
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=L5DrHR3r;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DavDHL8a
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5B72B40BA1;
-	Thu, 17 Dec 2026 10:08:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B738E60627;
+	Thu, 17 Dec 2026 10:17:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id h5x-ToR0cy34; Thu, 17 Dec 2026 10:08:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BA05040BA3
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797502099;
-	b=XHMn9aloHtAVqhEl2RgT7Levd9je+8AYafpQMOrNBQOz1wPZagQwuC/aIg67S578NE8X
-	 CPk/W3Frh7HdIeRZfmbakX6q01+IY7etAHmmC/hK9i2tHdRsYADcXhtuJ4qc0Eb7cSTL7
-	 Wr9F3+iSXfmfKABSN2ZsxhlPF4/hYf9dTdcBcTUQBPAGoOqDVg9sei0g2qYRSraDF4qKX
-	 s3IvhE6A7LTW2dr94lZHD/tDcKUawNQjgRy57RmCVA2QeLtMMzkL/UZTOuRZSUqXiGGj/
-	 ijeiiQZJuiJE3cK4IQLbnAhJeVwO7ZC8Mp9jBR/0MP+O+CV0g8410Y2U8ZbsbmaBgQg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YeTFBtAsd4Dh; Thu, 17 Dec 2026 10:17:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 06D6360670
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797502667;
+	b=GuLwgEhAtAsvG/LGaUJUWcEmepcEQvUw1bH/0r7x3gvTpvAikKyGo9CUWnrr8cZVFCkM
+	 VkPw6cmIGe0anKuxMo+L+TV96P/wqkqKXK6AtgINQMxMxPH9mhXo+lBdaNifTYTQT6HRT
+	 bI/fquErxr1er5kRRjGmnNzGrqieWZsSe6YFWz75grnxBYd7Aq/ztlLSiaqMseKMM1gst
+	 HtBfjxXOZgrB4LmhJOG0aC/k/sPRQldVWJaUiSj5wPXjHO8xGL4JtKDk2Kgs76hGeDxG7
+	 SmgnW/koUhU6LuS27P5VmsFK2q4KcneiKM90bst4YsJ3xGKzotdmleYKgUBURkGM3LQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797502099;
+	c=relaxed/relaxed; t=1797502667;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,108 +33,108 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Disposition:In-Reply-To:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
-	b=hPUqnMyIYrSeXwUAZ7918b+HLoyK1PszoWiouXeOq6waRdX4nWHMXyciPMECCA3BzV8l
-	 A5RR4dz/hgMwX12Q7OCC3lryVZpdmmYDvB2oMmevIZsb291WprhHXCNtXMimQqWG5HZbM
-	 WmcjQct9fCzxMwWbTs4jnNLZ9Fnf6k+VkjCVeUqoi5JqcsctZTYVC4PFhX1bOs0FrhIu3
-	 KZcy6/TY1VtX8Zv6aKp/OnlbZSO6/DIPonK0x1JYOnXV1LALXMi9nr2zjZTz77q868BTf
-	 J8IU0Yh/nenXztwHFJrU3xpm/DjpAHywvCq0fOcsAoe/eQrZ+HCp5wTlx/3OiixAPaw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
+	b=kqgHkPpmLr/sn/q04LbqNjXwoVLtcxaXM+p+TRbS7V7v71ZHP/pqvzPYOa2O0kfu03zD
+	 5AagqiZc9He+aLGb4hchfDX8/C3xQtRXYFl0ZWoG3tFW2k+GFrC1b9ahoW6+jEDWBmf3J
+	 h0xCH/JUHC0Ylgab58J75QWddkxfWku/L0Yy8InhYaB5/mWnJrPEJZlXxNKSbZzva9bAO
+	 cuBYmFBusdcbtP5Wb4+tN95T81cwiYWVoTxfihzdryDFLBF0Z9GUSk5GUh0ovw5y68BNp
+	 ZPPwIJI/I4KcJS7oJLcgHz54CW1/n7GoI01hs9scfrrgjqej1h2H2bOjbbBD//UCUnA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797502099;
-	bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
+	s=default; t=1797502667;
+	bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=VbTasQ85X3XvmQPKmS50l+zCykTlhhnn85XkdnwEVOeR2aEPc+ihusU81V4aOgml3
-	 NjwPumehj9fG4bMEMzghnT4+JMF2YmIA8NiDRpSc+UbQaNdT0C0NKRK/iERK7f3HUQ
-	 kEDf2DInZQLVnoiMKIyDqySBQC860yKhnxnD26W9MPMqbmp6oMHDS04SFPdDFWl6UD
-	 tbYwvO+blvNoq8nQDU/MpK20M/yVWq9LBCFE8DCreG9jQu1XBDo1pDIk7YwyO5oEuP
-	 dgMWEHi4lzLrEmOVfcomSiT9uZE+D3sowoTN+BD0Sbw8mgWu9JQanMxrFbaBQRqHif
-	 13RJ3X6bHLIfQ==
+	b=L5DrHR3r+i7x2IwmpITF/tAxlKAm29kS20pe0muUjLMYP6lfm8D62x4eP8qjNKnrh
+	 +IV7kaqIKbCSjCAmriw5huECdpkXa7cF/nKLzqZbRYTLLRzM0S+e1nrqYxz1dVIvMC
+	 zAK6L3MYxbrjLr34rkRn5AYU8octe0bvLriWMgK58cbY7a2kUOI5dJn+wBqm23p4d0
+	 waZZjGzjtRQJumQxeP96g3tFn4vk6b5OfuGDNZCNP+3AMeSraYmp3ud+Fbm/U5raxo
+	 PSFyQYxXBXsq9VOVViMExizXV4QF/1XOP2uNZy40zwfEGzDubMCXfXgUAtT1HOFEai
+	 RKcxTLJon6ZvA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BA05040BA3;
-	Thu, 17 Dec 2026 10:08:19 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id AF914D7
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 10:08:18 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 06D6360670;
+	Thu, 17 Dec 2026 10:17:47 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id E6220111
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 10:17:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 9579B60B72
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 10:08:18 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id D7BFB40F81
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 10:17:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5iAViob-Lruf for <intel-wired-lan@lists.osuosl.org>;
- Thu, 17 Dec 2026 10:08:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A1BA360B5D
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42e"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 7ysQepnT4lGt for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 17 Dec 2026 10:17:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EA69140F7A
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::430"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42e; helo=mail-wr1-x42e.google.com;
+ client-ip=2a00:1450:4864:20::430; helo=mail-wr1-x430.google.com;
  envelope-from=error27@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=LNzYypLS
-Received: from mail-wr1-x42e.google.com (mail-wr1-x42e.google.com
- [IPv6:2a00:1450:4864:20::42e])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A1BA360B5D
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 10:08:16 +0000 (UTC)
-Received: by mail-wr1-x42e.google.com with SMTP id
- ffacd0b85a97d-48e09aa5264so337747f8f.2
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 02:08:16 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=DavDHL8a
+Received: from mail-wr1-x430.google.com (mail-wr1-x430.google.com
+ [IPv6:2a00:1450:4864:20::430])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id EA69140F7A
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 10:17:43 +0000 (UTC)
+Received: by mail-wr1-x430.google.com with SMTP id
+ ffacd0b85a97d-4ebe34a780dso318149f8f.0
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 02:17:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797502095; x=1798106895; darn=lists.osuosl.org;
+ d=gmail.com; s=20260707; t=1797502661; x=1798107461; darn=lists.osuosl.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
- b=LNzYypLSJLTSY8wsE9bRTHkch/iu3nR7yc2i5BrR2Prc6CMMbzWH1GgeElCbS1YENx
- Xivqxp8kbDLbgD10Rvv9ltVSBDjt4sJq3qy06qbtdanjkEWT4jCooOSlthP37XDcxnN3
- /xYX1jsowccgccK1qyiNo/k7IHWS58Gipq27onyBnBHjRNI2y3T5NghtT8Xj+wFfDwPh
- ztYelBT58iTHhdcwDJOlXB8heYqfk603+dSfv3qRVg2DqV7GlQF4twJdT4TTXIf3BUjS
- 96afxah8dJBpm4rh9Q4BVtifsZTaGJO1GIW6nY/L7/8Eywp1WLawPcuDLL9FQ12Bqjwa
- 5WlA==
+ bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
+ b=DavDHL8avj+g5LXZrYwxMF71DtvevV75DzguToI/fpCM0YaV8cPYORBorkuSt4hGcH
+ EpAydk0XVsleSSBATqHRadRuJ4GVyXSsFhjlYH/8aT9Wn/BfJFBlaYCR+JBOtwR0CxFq
+ VkchzIlitysQBCrU8lpCriMZ/RMm3So3+f74miTrLTxWuJ8UdHDoow5lkElTP/2EDDSN
+ k1bQE96/0JysxaJjMKb9LF+OduZCNA0Gd0MhxZyhst7Ydzx+pOQw+jM/ZrUuLd+5Df0K
+ nQe8X+B+oquRfXZsrR6hb9bwITv1Io6FsWQ6HEzK7EmvffECtCRlb+/R3m6rDzFQCUPf
+ hfdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797502095; x=1798106895;
+ d=1e100.net; s=20260707; t=1797502661; x=1798107461;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
- b=TZb0cyeCZTnzCkEw8yBvwNVfRDnsBMhrmx91MkM8F5p5UQSNTJBMsRPg9MNByCcNhU
- TSB3T5PwJ8VOxm8M407NJZ1FBlnOpDtEw3+4embdzaXTNu/Ifjc+qk4vNe3RrDxGy4s+
- BD/N1mvlJtNJ9tRKnPHwAhAMbgdhKmhbdzb0VR6WTUqrK0tFhcz+oszmsEexwXltaJ6/
- KY3OckPLlmlJakvjHYsraLggaSYQrx3BeR1Nh0TKAlXM7EgTsURuZHNFSsNnR14MCH14
- +uOdQDNpf4OSfE/YmJje03MjoylNpaSWD4W7nJFbR7sXYw3hKt7kJX6/EbWrCCHMsvgD
- R50A==
+ bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
+ b=CFdoGiM1p70a9zva6hHS2cmQq4YBrbIW0a1u67UJ+VWhneOHdvdaZL8Dd9oZvU8gVN
+ b/5q/Fc9nPYgbRubC0VcQ6GEMjo3oucG++v5gwpMRTiFrG1AqAxRe+rX7Ju5J3N1Zc6q
+ IPdoM0PyrraCQiyU5tAGJxrmb88ZZJuxe7RWsfEE+slFWKrfKP19Qowfj7f6YVskzpCd
+ DZM9aZka1sXUTo70YjLWNrDCSUePIKmL5SvZ0hWpN7MOGUehGarCYtu4GvZ+INazG5Zh
+ qsjixOAAkv3jnHwpgmakJa2q1i3PAkAFOD3IgbEXJrsKTpzv6lAcDfV5JhBFVqcc80gD
+ 6Gtw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHwYr8Tnla2CEHUdhIhPeSn+pfizH6azMZ7r/UffAuVL0NTW4AHkYsotCh3A8N4Xo7uY7mV/O7lpaXDOKVwJpU=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uFjIjQnWjFEsGirV9PPTUXDsbIdWIQCldENezVw9odlW9S2apLV
- yyRRneiYRat8KHf+Qsn7A6EtTOAKS1UwCforkk83YieioDHMZbJCnyKA
-X-Gm-Gg: AZFdTZcWGYtplEXW2idgbI51WJD8VxPUZvdE3Fa5CfxHwMbaKMkwn7SqDTa1UNiawDt
- Z3/M9LeeWPCcXd13USON1oR+clMjkIr4rzU7mpk7Wr5m8C89+vXsvvUhpcdZ5fqMzLlLDuLAfHo
- xTMacybc/jdd/N5q7YIyWDxQULY63A04rBEVswkEtQTr/Cesoio6eooV5jADR6nScmfpcoB0oVp
- v5ReJQ5yWa1BvvBmFgOoIUmOmIM/B/FI7g7a7nuMSFEZCpq10QqL0ILP9aL9vdjqO4pUKmx1XVx
- ShKf8D7X96aqOmWpybQp4pXmQtjVmap5ev5dOW5B+wo6Hl5K6Ix6CaekTEr2AXIuIgvIZ+fYT8z
- vCMZn8Mo65tb1RWIAfrBkReTH1LMibuyJqulRPyGqnlryxqPTmVQ9M+ul48k18zG1qT1/aZa2Br
- tLNieTDKzX43rcGWlTQW1F+YwC5YlLzxOhZkg/GfV1B3kaSJEZ+GJ+knOeKmlLeQ2R2YacHwPL9
- ZMmVX961MNIXPaybMEaFbyy9SkqHdz4/oYPNlYlD46vCuWr2XAyu6j+Ovqv6/q+hy9e4r73PRZj
- ZHnWjXGguMAb9pccxyxRxvNJ2kVp81QCCLuvHnvEOUDMQGbOHXJo75DotHV8/OH21ph5+ugdP30
- FuCUhbfsulErTusCyfdgBVeRJN7OvK1L5ylgUdvI5kUaEJ90SNKIlv1RWEStz0yJIEmtvaRVz0g
- qaj+rZan+M/WzIgg==
-X-Received: by 2002:adf:e007:0:20b0:4a7:1428:13dd with SMTP id
- ffacd0b85a97d-4ec1ecd5f7emr1695616f8f.21.1797502094781; 
- Thu, 17 Dec 2026 02:08:14 -0800 (PST)
+ AL+hErEJWPiAO03TTX5NfopSaXFUhQerc4S4iB1h/0iRYiHXnlByQdT8RUKdWUWgwXA7ncW2ecAAyYCTicnATJg2KbE=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uE2EkZTNWLMABEgs3Ip3HOzCq+STPLMYyD/uv8hIvsUks1dVlp2
+ 3SS/Lp4Ruv6Mh4LXQl6fGSyDHJI+6Xt7G9zGZItrVaYl/tbtln5CYZBk
+X-Gm-Gg: AZFdTZdBcJ75mms/nSfCAXGl4fALRvD3SiTJWntayZfGK16up6yrQEhxLuT3NwwD2Ff
+ UeKzCwP+UTsz9WxprXtkJlYKQuXFvIkckpQSvGj6iLyRQ82joy6DQ4QmpkHRueej2TPImD1sf1O
+ sUNE1gdIzC/cvm6gTWm4eNSec0FFstH8T8Oue1OgtgEiU4rBwqYWzY7h1hqQPFmcv7VnJayezRu
+ ASY/S94WQ9DDn9vZRt/nLEbDRCBvsaCcRTnh68dj8nnbHCvL9rTYBuTUqba9f6nKuLL4C7RI4ts
+ k38cRr0eHfsuTcfYX8CmDS624mv/1swDOnIlMm9i55KdNRVBdBYQvbk0RnHvgxi+RrSJsC/t6I8
+ c527sVMIknLh8jR8la0N48XSvo0PQxsdCpBqLN6EDmqQ+mwuUuYt4UnXNFxgqYdoeE6SUu+awmo
+ by6G3y5U6AY+1HrU0ZhkcjUJYEkaZVHt5lQn/aoipxTNH9VQjCG9Rvn9ZQKAd6+wz1FpUjYkxH8
+ +bMYnNrGkneTaBGqdEU7YB5Ytq8j8jvQaGmwse/BCfJ2D/+Wh1p8cC9I4pcn7mlJArrTdJGwq4V
+ G56w6y5Qvos0/mqyi1rUYrhLLn+4DvTKyEFMb9+Scjos2x4uzbFrQ0zqA6yIcU/WxElAgfE4+xP
+ yW7TP6ypTJBoW8gML+3jUS/YWbT7i56DyhBvHg58Z1iSp7rqu0hNn7tIjOwvDThlVsd72ixoMUg
+ 9xe14MaDrpp1tq0A==
+X-Received: by 2002:a05:6000:310a:b0:4e1:934c:e029 with SMTP id
+ ffacd0b85a97d-4ec1de5bea1mr2425916f8f.30.1797502660830; 
+ Thu, 17 Dec 2026 02:17:40 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ecb42d4648sm254441f8f.48.2026.12.17.02.08.13
+ ffacd0b85a97d-4ea5b89e7f7sm11681823f8f.9.2026.12.17.02.17.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 02:08:14 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:08:10 +0300
+ Thu, 17 Dec 2026 02:17:40 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:17:36 +0300
 From: Dan Carpenter <error27@gmail.com>
 To: Richard Cheng <icheng@nvidia.com>
 Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
@@ -156,16 +156,14 @@ Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
  virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
  newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
  kobak@nvidia.com
-Subject: Re: [PATCH v4 2/7] PCI: Propagate state restoration failures through
- function reset
-Message-ID: <ayO0ilvHXE2GxnY9@stanley.mountain>
+Subject: Re: [PATCH v4 0/7] PCI: Guard device accesses during reset recovery
+Message-ID: <ayO2wGVKedL8oW7a@stanley.mountain>
 References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-3-icheng@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-3-icheng@nvidia.com>
+In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -176,28 +174,45 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-2.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 05:16:12PM +0800, Richard Cheng wrote:
-> A successful reset does not guarantee successful state restoration.
-> Currently, PCI function reset interfaces return only the reset result
-> and may report success even when state restoration fails.
+On Thu, Dec 17, 2026 at 05:16:10PM +0800, Richard Cheng wrote:
+> PCI state restoration may proceed even when a device is inaccessible.
+> Accessing the device in that state can cause additional errors,
+> including Downstream Port Containment (DPC), as observed during
+> MSI-X table restoration.
 > 
-> Return the restoration error if the reset succeeded.
-> Preserve reset error even both operation fail.
+> A PCI device may become inaccessible at any time for various reasons,
+> including surprise removal, power failure or DPC. Therefore, checking
+> device accessibility is inherently racy and can only be done on a
+> best-effort basis.
+> 
+> Reset and state restoration can fail independently. This series handles
+> the case for restoration failure, while leaving the reset part unchanged.
+> 
+> This patch series guards the restoration of PCI device state with
+> accessibility check and propagate the result so callers can decide
+> how to handle the situtiation by themselves.
+> 
+> The series is categorized in the following way:
+> 
+> Patch 1~2: Report inaccessible device and propagate the result
+>            to the caller of restoration operation.
+> Patch 3: Pass restoration result to reset_done() and modify
+>          the drivers without changing their behavior.
+> Patch 4~7: Modify the driver that will affect their original behavior
+>            due to inaccessible device.
+> 
 
-It's unclear what the motivation is for this.  Is this part of an
-incoming feature or does it fix a bug for users or is it just a
-correctness issue that doesn't have a known effect for runtime?
-
-I'm all in favour of correctness fixes, but the commit message
-should be a bit more clear.
+Part way through reviewing these commits, I realized that maybe the
+cover letter explains the motivation and it does...  I guess it's fine.
+What's the story with the MSI-X table restoration?  That one mention
+that something occured is the only description we have of the bug...
 
 regards,
 dan carpenter
