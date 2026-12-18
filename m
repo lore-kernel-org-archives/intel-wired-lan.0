@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5489606A339
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 14:19:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A394606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 14:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FbfgK+cO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfpm9TMo
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=72qhdUm+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=asjl15rr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9932382109;
-	Fri, 18 Dec 2026 14:19:08 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ED73E822CF;
+	Fri, 18 Dec 2026 14:20:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VLF_c2P4pjwX; Fri, 18 Dec 2026 14:19:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BCC1882126
+ id 3Ph5GrBEemrE; Fri, 18 Dec 2026 14:20:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3538D82359
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797603547;
-	b=lp9Ma3/T9BiOSXNhc6HNcdKB8zbFnSQZcKzVx+NYPAFmiZtQ7ZRzo4mW799KCxtMTomy
-	 P8XdPXYwAErjqS2JfKpk/PfEOOJDe8jICeyST7+hjNCRpPdzwt9FblqtozB5KBmwHt6Di
-	 vOmmC2/Wm5UEMyznvuLp+7Y10rhCRTpGW0JT3634rhjOShOxhi68hzojgjf2M9qgD7Rha
-	 2haZAelwbnUoylx4W3lqxpk16NMZf4vh4w+EJgwmB1YfvUWD6fvsBCjowcY8n2x0oFuWV
-	 +tWxb3LEubi5iVUpw7oLAIfcuhZSfZdxVeaxzx5w3lJj2Zc4ZkEDAADGBcXZC0PWIgg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797603610;
+	b=G9VoLl8ujJDDxqEseGQwjVu/KniJYFtoUplkEii662OSuMcUDAQDL4DQjuHCzByqjcVy
+	 mqxK2Dz8nHTP5jHS9d2ThbEVRYfHmvVxKjoKNtGozowCTAFH/+e0bmyFkarPwN6BxVBpm
+	 XcjYBljA0sPE2oIWXTuUQE3bMbiWiDApN6wyFQXsfjrIPsN+7iGkowPuiX9GbaLC3B/An
+	 46U+QPfby/bsIf/zdqNt00IxTiB3yMzvOJ3ubJPf3hKo0ciJ3gT8MSGpb4qsUlH31DLr7
+	 gTakjuUnibqQhRFzVYSbv50mBQd8h0B4v2+QUMGaTcVLxp/2JWDCZgsRqMLJ8UIpViw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797603547;
+	c=relaxed/relaxed; t=1797603610;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,86 +31,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=+IcpIpwOwqT0BhxKRF5yX1mwSIbtrkJ5RPN+EUvTT24=;
-	b=JpwK8ns//VmNaq0ksO7z9xKwE1TNIaslD0J+/ZXbIPVc+R/lY4+6JVTlQccbpJdk17j1
-	 HvMtTveEzX9eStdPSJTspm8yk4KytZ2cA24IDVw1tS9wIZG2I5fw5TD4/chq3lbyPzeRl
-	 vPsZ97G0pTYEzlIbWI1dX8taUHuVfwjyhBUbxSI/x9CaRuAkmLMZhGkaH14wsRwOS6Lh7
-	 VclOcH6PKzaBikslw3u/sYgfmEJr1jLgwByjvLCYqSYUFPqP+wXe8SF+Lh1I7g9Hn85Ax
-	 0K2l1YWxs5cIVxWzdUM3OquZ1E8yblrm9Boxw/ZRBESANDaNX+NSOv5xsFpTq4UDpXg==
+	bh=Wa879ik6LENWeiBJK229zM/UvWfdb/OSgYb35h+6VXs=;
+	b=FX2ByNcMf2bBO++24grLMwaVnBsgY/eSzN/H+rG3aK04osXIopayf84OhOX07jX+l/R9
+	 lkK4Y17W2Ia+EmOQgiNu6JPAEEv6TdAylN81Dq4wq7fp9P6zq+Kdi9rYgkABItm5E5dV7
+	 vIimxun3qZsuOuXWetsNom6t4Iz4UG8SfXuahePd3pbLVM9zd+AgjzbMwmNZFNoHiVJfU
+	 /FFbxcVI0HzMTedrITHpw4eS8MA9obycPGd4bWGmfjRV2zPcwcU4HoDujS3Myot3HE2as
+	 szlMz8n8eMO9UxV5XSfawxYOycFD1qSISWosdEfx1CxpwQKUIqSFZaf/b9Z8fAFmrvQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfpm9TMo;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797603547;
-	bh=+IcpIpwOwqT0BhxKRF5yX1mwSIbtrkJ5RPN+EUvTT24=;
+	s=default; t=1797603610;
+	bh=Wa879ik6LENWeiBJK229zM/UvWfdb/OSgYb35h+6VXs=;
 	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=FbfgK+cOiTsXfsjCjnSMZvic6PUz/W0xZM653KTaCtrBtUHKoEAb18q9H5+a7EZxr
-	 1NGmwlmvos8y1Eof7r0gNKU5RWdXZ4UUmUete5c9ld0yR6SldN31faeEB0luen+HV4
-	 LeS4jkmkP8x7NowcokmXcAFZKXkHoXgbL9bXVT3EjQL3yMGzFVtXgLb73KD1Kf9sPg
-	 V1adJaXYg+56C2Owy1MRbHyfP3SPzf0TbcTnmEMGd4t1ttESVeFu7c9YpWm3VbXt+Q
-	 zGzZ8OAOYJR6oabY/JM2fVreCtsxQr+HU4BV1aZKcR5UlOyz3oxxuwVjTuEJUmFqZL
-	 vp7063U0zjIIQ==
+	b=72qhdUm+LRV5zusImevNbtfCT719FyQKMIz258qJlZcC4Reaek0quE60HZ5glHPsY
+	 4gpkf6P3lq0N6BHaQV6/jQqd59iIL8SqAAwhTxS3hJ6bM8YA+FQ2lmgJZ5wN7Irm0g
+	 ynC1T5Y5oGemAKHQdbC+Cj0uFu+nIOkLKTTT54vpSgw7/ClKzzCgTJq1htei1eOMZi
+	 WFKNs7C4Uxtj0a/a0Ir7YQtBvBlxHdGwiQAO7WpusEy8jsPaIit6Jq6ZjeO5PUEJfq
+	 075jZ3S4fR/gYA58WGjGc2Zs2F5lph+qJuYnLIf7AAUffs3EiOIEqE416fFgki2k8G
+	 fn7v7bkH9cP7g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BCC1882126;
-	Fri, 18 Dec 2026 14:19:07 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 59F04364
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:19:06 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3538D82359;
+	Fri, 18 Dec 2026 14:20:10 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3B31A364
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:20:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 4BAA582126
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:19:06 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 2D37440C9A
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:20:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aMilRH1d9m4u for <intel-wired-lan@lists.osuosl.org>;
- Fri, 18 Dec 2026 14:19:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5D0E882109
-Authentication-Results: smtp1.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZF9FEKy6_Sps for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 18 Dec 2026 14:20:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 36F6A40C92
+Authentication-Results: smtp4.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
  envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=hfpm9TMo
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 5D0E882109
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:19:04 +0000 (UTC)
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=asjl15rr
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 36F6A40C92
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:20:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 787796182F;
- Fri, 18 Dec 2026 14:19:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DDE61F000DB;
- Fri, 18 Dec 2026 14:19:03 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 82C1F4300D;
+ Fri, 18 Dec 2026 14:20:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535F41F000DE;
+ Fri, 18 Dec 2026 14:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797603543;
- bh=+IcpIpwOwqT0BhxKRF5yX1mwSIbtrkJ5RPN+EUvTT24=;
+ s=k20260515; t=1797603606;
+ bh=Wa879ik6LENWeiBJK229zM/UvWfdb/OSgYb35h+6VXs=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=hfpm9TMo/eQjZTeMkJMayNP00LnYUO5K3BviVyCCUIC9PiN74f8sbUKZFw3dD+DOY
- 7tdVt7h0MZaOB6hcgK3LfpQYS49KtV77Q5ai/0FsmisHrNSfWl4EkAJqCXHoj+Jt9o
- 057gvT7wIDa/IWQMZ6JfBrLsLNmo+ohAyccW6fqOQnD4bEY4wTCpSlW4wkBADttYnT
- hbaG3qczjifhK+IQvYJyMnR+7y8ex4S5T5lruxplgP3wzbhHCtrUoIl0lCjFeLt7VB
- BCRs3yMfStzYRX2QHLQO4g3VJtlbVqX0TMqpeLsHFicmnj0bEbijRQMnVA6xslN/Pl
- WfcHj8OuOGJIA==
-Message-ID: <sashiko-outbox-277890@kernel.org>
+ b=asjl15rrbF5t/wuRLuacOLStFUQA6m2QfVtkw9xrZGQU90fAKROaOiRIZZkEYaF96
+ yz1sHd2kMDwpPwOygiRJCZctJxV+iE9SM+CqwzXCveTCspJOafLJTRkBesuYMLTqhC
+ fdr0tEs0LgMy5cuY0eRSmkZfhjQKLGtesc/UtPtte0LBSp4NZeF3pQUfzqEyGEUhp/
+ cfhPoUh+N9+4jxqjqjas4bOUhdIKIxMWxbIILLvq2blf6uny8hy+b2PvddMFD+RVnA
+ GlUJ2FdVtgjJgotiagxSjaqBJUiTeldl17awyEo7qSMvW9bKYfprxznODCBV0CsVDJ
+ sKdIPtusx86ew==
+Message-ID: <sashiko-outbox-277892@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next v7 09/13] ice: create ACL entry
+Subject: Re: [PATCH iwl-next v7 08/13] ice: use plain alloc/dealloc for
+ ice_ntuple_fltr
 To: "Marcin Szycik" <marcin.szycik@linux.intel.com>,
  intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261218140021.20529-10-marcin.szycik@linux.intel.com>
+In-Reply-To: <20261218140021.20529-9-marcin.szycik@linux.intel.com>
 References: <20261218140021.20529-1-marcin.szycik@linux.intel.com>
- <20261218140021.20529-10-marcin.szycik@linux.intel.com>
+ <20261218140021.20529-9-marcin.szycik@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:19:02 +0000
+Date: Fri, 18 Dec 2026 14:20:05 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,97 +124,145 @@ Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ice: shared ACL HW prof_id clobbered by
-  ice_flow_acl_set_xtrct_seq()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ice: unfenced ntuple and ACL teardown in ice_remove()
+  recovery path
+- [Medium] ice: ice_deinit_acl() sends ACL AdminQ commands in
+  recovery-mode ice_remove()
+- [Low] ice: unnecessary ICE_FLAG_FDIR_LOCK_INITED flag for
+  hw->fdir_fltr_lock
 --
 
-commit 9c15359ad80654bc82b22e2924e0fe3b79aa2155
-Author: Real Valiquette <real.valiquette@intel.com>
+commit 2e309ba79fb146791b1eac6791dc2c23f9bb2f4f
+Author: Marcin Szycik <marcin.szycik@linux.intel.com>
 
-ice: create ACL entry
+ice: use plain alloc/dealloc for ice_ntuple_fltr
 
-This patch adds software formatting for ACL flow entries and actions, and
-programs the hardware ACL profile extraction sequence and PF scenario
-association.
+This commit converts struct ice_ntuple_fltr from devm_kzalloc_obj() to
+kzalloc_obj(), adds ice_fdir_free_sw_fltrs() to free the software filter
+list on teardown paths that skip regular FDir deinit, and moves
+hw->fdir_fltr_lock init/destroy to ice_init_pf()/ice_deinit_pf() tracked
+by ICE_FLAG_FDIR_LOCK_INITED.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_flow.c b/drivers/net/ethe=
-rnet/intel/ice/ice_flow.c
-> index 9047860f1be04..1ba284f6a5552 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_flow.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_flow.c
+> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/=
+intel/ice/ice.h
+> index 4f35defed347e..72ff6bba2a332 100644
+> --- a/drivers/net/ethernet/intel/ice/ice.h
+> +++ b/drivers/net/ethernet/intel/ice/ice.h
+> @@ -529,6 +529,7 @@ enum ice_pf_flags {
+>  	ICE_FLAG_GNSS,			/* GNSS successfully initialized */
+>  	ICE_FLAG_DPLL,			/* SyncE/PTP dplls initialized */
+>  	ICE_FLAG_LLDP_AQ_FLTR,
+> +	ICE_FLAG_FDIR_LOCK_INITED,	/* hw->fdir_fltr_lock is initialized */
+>  	ICE_PF_FLAGS_NBITS		/* must be last */
+>  };
+
+[Severity: Low]
+Is ICE_FLAG_FDIR_LOCK_INITED needed if hw->fdir_fltr_lock and
+hw->fdir_list_head are initialized in ice_allocate_pf() instead of
+ice_init_pf()?
+
+struct ice_hw is embedded in struct ice_pf, which is allocated once in
+ice_allocate_pf() before the recovery-mode branch in ice_probe() and freed
+in ice_devlink_free() after ice_remove() returns.  Initializing
+hw->fdir_fltr_lock and hw->fdir_list_head in ice_allocate_pf() and calling
+mutex_destroy() in ice_devlink_free() keeps the lock valid for the full PF
+lifetime, eliminates the flag and its teardown guards in ice_unload() and
+ice_remove(), and avoids calling mutex_destroy() twice when ice_remove()
+runs ice_deinit_pf() after a failed devlink reinit.
 
 [ ... ]
 
-> +static int ice_flow_acl_set_xtrct_seq(struct ice_hw *hw,
-> +				      struct ice_flow_prof *prof)
-> +{
-> +	struct ice_aqc_acl_prof_generic_frmt buf =3D {};
-> +	struct ice_flow_fld_info *info;
-> +	u8 prof_id =3D 0;
-> +	int err;
-> +
-> +	err =3D ice_flow_get_hw_prof(hw, ICE_BLK_ACL, prof->id, &prof_id);
-> +	if (err)
-> +		return err;
-> +
-> +	/* ACL HW profile IDs are allocated as dedicated resources, so this
-> +	 * PF is the only legitimate user of prof_id. Any other PF's scenario
-> +	 * slot still set in the profile is stale (e.g. left behind when that
-> +	 * PF was reset and FW released the ID) and the extraction sequence
-> +	 * may describe that PF's old layout, so always program this
-> +	 * profile's extraction sequence and invalidate all other slots.
-> +	 * Hold the change lock so this does not interleave with a sibling
-> +	 * PF's query-modify-program of the same device-wide table entry.
-> +	 */
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
+rnet/intel/ice/ice_main.c
+> index 6fd30208e0d52..a6c4d86365610 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
 
 [ ... ]
 
-> +	memset(&buf.pf_scenario_num[0], ICE_ACL_INVALID_SCEN,
-> +	       ICE_AQC_ACL_PROF_PF_SCEN_NUM_ELEMS);
-> +
-> +	/* Update the current PF */
-> +	buf.pf_scenario_num[hw->pf_id] =3D (u8)prof->cfg.scen->id;
-> +	err =3D ice_aq_program_acl_prof_xtrct(hw, prof_id, &buf, NULL);
+> @@ -5543,6 +5559,16 @@ static void ice_remove(struct pci_dev *pdev)
+> =20
+>  	if (ice_is_recovery_mode(&pf->hw)) {
+>  		ice_service_task_stop(pf);
+> +		/* A PF that loaded normally may have entered recovery mode
+> +		 * since; free its plainly-allocated ACL state and SW ntuple
+> +		 * filter list. Only if ice_init_pf() ran and initialized
+> +		 * hw->fdir_fltr_lock; a PF that probed directly in recovery
+> +		 * mode skipped it and has neither.
+> +		 */
+> +		if (test_bit(ICE_FLAG_FDIR_LOCK_INITED, pf->flags)) {
+> +			ice_deinit_acl(pf);
+> +			ice_fdir_free_sw_fltrs(pf);
+> +		}
+>  		scoped_guard(devl, priv_to_devlink(pf)) {
+>  			ice_deinit_devlink(pf);
+>  		}
 
 [Severity: Medium]
-Can prof_id actually be shared across PFs here, causing this memset() to
-clobber sibling PFs' scenario slots?
+Can this leak plainly allocated struct ice_ntuple_fltr entries and race on
+hw->acl_tbl because vsi->netdev is still registered?
 
-ice_add_prof() calls ice_find_prof_id_with_mask() before ice_alloc_prof_id(=
-),
-and only ICE_BLK_FD is excluded from profile reuse:
+Unlike ice_unload(), the recovery-mode branch of ice_remove() does not
+call ice_unregister_netdev() or hold rtnl_lock() before tearing down ACL
+and FDir state.  When a normally probed PF enters recovery mode at runtime
+(or suffers PCIe surprise removal, where rd32(hw, GL_MNG_FWSM) returns
+0xFFFFFFFF), concurrent ethtool calls can still run:
 
-drivers/net/ethernet/intel/ice/ice_flex_pipe.c:ice_find_prof_id_with_mask()=
- {
-    ...
-	if (blk =3D=3D ICE_BLK_FD)
-		return -ENOENT;
-    ...
-}
+CPU0                              CPU1
+ice_remove()
+  ice_fdir_free_sw_fltrs()
+    mutex_lock(&hw->fdir_fltr_lock)
+    clear_bit(ICE_FLAG_FD_ENA, ...)
+    /* frees hw->fdir_list_head */
+    mutex_unlock(&hw->fdir_fltr_lock)
+                                  ice_set_features()  /* rtnl */
+                                    ice_vsi_manage_fdir(vsi, true)
+                                      set_bit(ICE_FLAG_FD_ENA, ...)
+                                  ice_add_ntuple_ethtool()  /* rtnl */
+                                    input =3D kzalloc_obj(*input)
+                                    mutex_lock(&hw->fdir_fltr_lock)
+                                    /* inserts into hw->fdir_list_head */
+                                    mutex_unlock(&hw->fdir_fltr_lock)
+  ice_deinit_devlink()
+  return  <-- input leaked
 
-For ICE_BLK_ACL, ice_fill_tbl() populates hw->blk[ICE_BLK_ACL].es.t from
-the DDP package's ICE_SID_FLD_VEC_ACL section identically on every PF.  If
-an ACL profile matches one of those preloaded entries, ice_add_prof() reuses
-that prof_id instead of allocating a dedicated one, so invalidating all
-other slots in buf.pf_scenario_num[] breaks active ACL rules on sibling PFs.
+Because struct ice_ntuple_fltr is now allocated with kzalloc_obj() rather
+than devm_kzalloc_obj(), any filter inserted after ice_fdir_free_sw_fltrs()
+is permanently leaked when ice_remove() returns.  In addition, calling
+ice_deinit_acl() without rtnl_lock() or hw->fdir_fltr_lock races with
+concurrent ethtool readers of hw->acl_tbl in ice_add_ntuple_ethtool() and
+ice_del_ntuple_ethtool(), causing a use-after-free while
+ice_acl_destroy_tbl() frees hw->acl_tbl.
 
-On teardown, ice_flow_rem_prof_sync() also calls ice_flow_acl_disassoc_scen=
-()
-before ice_rem_prof() checks es.ref_count[prof_id], clearing the PF's
-scenario slot while another profile on the same PF still shares prof_id.
-When es.ref_count[prof_id] drops to zero on a DDP-reused ID,
-ice_prof_dec_ref() then zeroes es.t and calls ice_free_prof_id() on an ID
-that was never allocated.
+Commit "ice: add ACL reset recovery and NTUPLE feature toggle" later in
+this series adds locking around ACL teardown, but this recovery-mode
+branch still leaves vsi->netdev registered and the struct ice_ntuple_fltr
+leak unfixed.
 
-Excluding ICE_BLK_ACL alongside ICE_BLK_FD in ice_find_prof_id_with_mask()
-would ensure every ACL profile gets a dedicated HW profile ID.
+[Severity: Medium]
+Does calling ice_deinit_acl() here send ACL AdminQ commands to firmware
+that is in recovery mode?
+
+Unlike ice_fdir_free_sw_fltrs(), ice_deinit_acl() unconditionally calls
+ice_acl_rem_flows() and ice_acl_destroy_tbl(), which issue AdminQ commands
+(ice_flow_rem_prof(), ice_aq_query_acl_scen(), ice_acl_destroy_scen(), and
+ice_aq_dealloc_acl_tbl()) even if no ACL rules were ever configured, since
+ice_init_acl() creates a scenario in hw->acl_tbl->scens.
+
+When a PF enters recovery mode at runtime without ice_prepare_for_reset()
+having torn down hw->adminq, those commands fail with spurious dev_err()
+logs, leave stale ice_flow_prof entries on hw->fl_profs[ICE_BLK_ACL], and
+each unresponsive AdminQ command polls ice_sq_done() for
+ICE_CTL_Q_SQ_CMD_TIMEOUT (1 second), stalling ice_remove() for several
+seconds under the PCI device lock.  A software-only ACL cleanup helper
+would avoid touching the AdminQ in recovery mode.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218140021.2052=
-9-1-marcin.szycik@linux.intel.com?part=3D9
+9-1-marcin.szycik@linux.intel.com?part=3D8
