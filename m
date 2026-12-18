@@ -1,241 +1,123 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8498E606A331
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 22:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3771E606A687
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 23:16:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=PgvcqWKH;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IigRpEcV
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=W1b+gpjS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9ub4AXy
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 61AF08221B;
-	Fri, 18 Dec 2026 22:03:14 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Wa_qF_bUMxL5; Fri, 18 Dec 2026 22:03:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9413C821FB
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797631393;
-	b=MjdtBaV2v5TJDQ+RQgbaTkANZsRmsoO1WX6KBEpJ3IHICPuL6JNAI1W+WXdNc5f9zWjW
-	 VcZsMXpoSyu4S9cUGaz/ngNjgR06U2OCQnaXPV164SYMSoMb2EOq0YP9wvYAEYI/juioV
-	 VrqO2MLyL3SoOE0HbFlXPcpGM09iTaX3aL7BOarmMMj9oVmad+s4zIEyNnIW4uyItciYB
-	 AzF2ocmo5NpXk1PhJpXT4d5X66FayN/FLID/55jR2HslwnzU87aDyKrsGS4ubIwbEl243
-	 +P4aRfUXHdXnHt2GZNcQNEreVtw/zu8wxxJwGz/ovRvY9yCn3LsrPzM9UltE27fFjGg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797631393;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
-	 Message-ID:Date:User-Agent:Subject:To:CC:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=yZMXZwnRWb1jYuiZY3Av071fVEy1eJNB+i+GRPQDuaU=;
-	b=RZoCcpAuSy6kxppeFr6W/QQ0QLCNjTkkOv0TqLmE2YwGb2YsEsfpVMQIdzmJC1Q+ZIyH
-	 E++fsMClqsoaAW3CMRVZoiz4dFTZvI3FgSdeAMcdzC1gUpu+bYtCFFbuE5GZsyCz3LtdM
-	 bpoYHBB6MOUyIMlAT29OA7tH4akER6k1ExVQcp5MBKw66jjnuPXNslrqo5QiwGngFu4jy
-	 kNEMk9U0ZNWFl1ENutGTXPkkJwKC4draGI08tmM8jrgFzEaIssJGlRA3AP3HPiUlfkthl
-	 lFKm7suw7T9WIZhAONkds0ZyRhkvczBPOA71SH1WZsgtNfjptwm9rrVwPT+NKpBifdQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797631393;
-	bh=yZMXZwnRWb1jYuiZY3Av071fVEy1eJNB+i+GRPQDuaU=;
-	h=Date:Subject:To:CC:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=PgvcqWKH1LKHn4/feuM2xiodMQYblOqHEUT0WQYuOI2CCHzBFExrDX60NDBJ8Fwka
-	 +9Pyaih7DgMRRUSgFIkzKW7VVeFoIvOlPQJpzO6gRhbynzEooAjW5InaMZBX/HQ++M
-	 /ypxomgeaigqKgR8S/Fso31yT92I5BO0WAdZGYHROHPMjHP5HZw7VPEUr8Zfmmjc8Y
-	 BmXPNt/x03wRLc68K/b1fL9GaXIRvkGrRyKfoV0g1VWGxkHqx/sMbU03cOiZ3erpwE
-	 roUKTSqSSCd/XfzrTpagPtbMN+gj8DseSB6L8ciANoXnF+0ckXEZna1odkH63s7l8F
-	 5JD4SGhJ3DEbA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9413C821FB;
-	Fri, 18 Dec 2026 22:03:13 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 9D2E4311
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 22:03:11 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 9ADB76100E
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 22:03:11 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1564260690;
+	Fri, 18 Dec 2026 23:16:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WHlcG_8V5oCn for <intel-wired-lan@lists.osuosl.org>;
- Fri, 18 Dec 2026 22:03:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org F302060AC8
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=192.198.163.18
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.18;
- helo=mgamail.intel.com; envelope-from=anthony.l.nguyen@intel.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=IigRpEcV
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by smtp3.osuosl.org (Postfix) with ESMTPS id F302060AC8
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 22:03:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797631391; x=1829167391;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=yZMXZwnRWb1jYuiZY3Av071fVEy1eJNB+i+GRPQDuaU=;
- b=IigRpEcVgbsOQKj5RJOHho3C9X4/PlI71P4Fr/IrcEHoOvoEyZtlRJ5X
- zn11DWTYc2PoqGq1C39OL6RbdCx7QJo/6iM2X0ph/x8cBd+EO/OBqz9pJ
- qYVh1sNlJpy095A+B0TR1jWUWTHvvx/v4BO7XRklnaw9bX8RmuJILTX6p
- 5wTKmmbva6SU9XBmllKJoLpf5wN07qnafj/s+IazEUEuOytEYiGi/hl/g
- JT8kZkiZyUaCB72lzkDUGqxe7ZRRW3/ElSVqDavcsS1BZN9FAuggV+4+L
- jeOf5gaFP9vneqrOkwFvs6tRaKJVfmn9VSk48QtcrwH5Y5VMAWc6jHDwZ A==;
-X-CSE-ConnectionGUID: 7WTzQOHxT16E4EQXleL4vg==
-X-CSE-MsgGUID: y+4r+F64RnKty3rqnY95IQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6810557"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6810557"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 14:03:10 -0800
-X-CSE-ConnectionGUID: 8GVNHpsiSmGHPi7hrU7D6w==
-X-CSE-MsgGUID: ihVhZ6RhR4+Dz0EaUlag3Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="19840028"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 14:03:10 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 14:03:09 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 14:03:09 -0800
-Received: from DM5PR21CU001.outbound.protection.outlook.com (52.101.62.42) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 14:03:09 -0800
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
- by CH9PR11MB9903.namprd11.prod.outlook.com (2603:10b6:610:341::11)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 22:03:01 +0000
-Received: from PH0PR11MB7710.namprd11.prod.outlook.com
- ([fe80::dc6:ac78:d884:137b]) by PH0PR11MB7710.namprd11.prod.outlook.com
- ([fe80::dc6:ac78:d884:137b%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 22:03:01 +0000
-Message-ID: <8d066969-599b-4ede-b195-0615b833691d@intel.com>
-Date: Fri, 18 Dec 2026 14:02:58 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net v2] ice: handle 200G PHY types in media type and
- PHY type dump
-To: Jakub Kicinski <kuba@kernel.org>
-CC: Alex Guo <alexguo1023@gmail.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, <intel-wired-lan@lists.osuosl.org>,
- <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-References: <179670319189.1332326.8872307673988752534@gmail.com>
- <fb49e96c-1d94-4bc4-a57d-5c1a7ca35cdc@intel.com>
- <20261218114849.7e7887f8@kernel.org>
- <98d324fd-9c8e-438b-9ccb-e3c4598e4b6e@intel.com>
- <20261218131717.198a0fe3@kernel.org>
-Content-Language: en-US
-From: Tony Nguyen <anthony.l.nguyen@intel.com>
-In-Reply-To: <20261218131717.198a0fe3@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0372.namprd04.prod.outlook.com
- (2603:10b6:303:81::17) To PH0PR11MB7710.namprd11.prod.outlook.com
- (2603:10b6:510:298::9)
+ id 3dGVmicbAWkK; Fri, 18 Dec 2026 23:16:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0D0C06100E
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797635787;
+	b=TtuJWNhLXRDH0PWChn5OKRVRFZqlqyYsuLz7LQAiQBFd+85BI1ocKJCd+54wmOeulQns
+	 XrFg/RpN+fCH6lV2VR7R3e9VTeSmyRDmrpb/ITcowYpzkmDO2c+xhCmY0qtK1iXxYJOYD
+	 cVrGuANV3uJ6jwR9VGUV7YbmM8HdTNjBTB2P+qKH1jtbFvkh6YnMdgQBLkjGAbTgV2t5l
+	 M9p4QJVFZPZv7TKG6GAvS1AZMuTh8D3lWFLfYMbJvdgFj4878xYf1Hb/o/Ieah71SAscZ
+	 8NnXuWqbh0fDv+AKEFNaJJSTBxCD1ke6+mqSBIwHH826fbC9g5yjsFRw5Wjdk8UpAvA==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797635787;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=CzPqAUF82iK+OdwcSe1GlWzdM8RNfANyyS2nM5K0U8U=;
+	b=bWXIogUplWWsyYQVHDu76sS6Mh17R+4ztb7jd8W3NP1NP/Gyq83LsZp8NUn2t7eACVsa
+	 ZytzfXMFiTQPvL9HY5jdMIfgISTjlx6E2/7Hdn5em40QyuaPON8Fzew/ruzkYQqkSEj5G
+	 i6TyI6V+u0obFeNTt7QC7xtfwQT/UtLUmF3jikdsc7xRuUcAlB/dutRPbWRGT4Wdh3sb0
+	 YiQXNEjdBoRVy8bBiznhmRRo4xSA3CgPkLIn3spku4tIBO2kg0CsuGy0+W1b8oKFPsGZw
+	 OcFTeWZ2zdBEG/u9YTEMnQOpkDVuHdMK7ulfas/7yQ1fy6YNYkr9ibaJg3ol5GYibBQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1797635787;
+	bh=CzPqAUF82iK+OdwcSe1GlWzdM8RNfANyyS2nM5K0U8U=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=W1b+gpjSb3hMnNUMUUWIfl72tFNoLdzf3ZDPojPc9r1TjjmhXQ5RmJCU5HniQRNMj
+	 svEoMdEirU4DF343NSF1KZzcBK/LKJWZ1Dzxdg8rr2OZFz0y87/dQYA9ma3P3VeNaW
+	 sx5aVIVfkIZsOAWmSdOzF6nbA/TwmAH3H8bavXguLcL8I3+48cDc1WLu6/LvW7Hvbo
+	 kdfbYX4rcfc/hU7Zfa6pxxPoaXIVuEku3BM4ivoxsVJQzn2RjXC9cqXNNxox+yOmlt
+	 9v/i8oFAd8O8vAfEiQbVYcGYTVZ8rYIKOoEvyQyov0Hxr93qeTbJOg2x+kPOiSd6wM
+	 r0+93mf57jZfA==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0D0C06100E;
+	Fri, 18 Dec 2026 23:16:27 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 445C630A
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 23:16:25 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 29EB38238E
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 23:16:25 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id zbhKMDCqlFRc for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 18 Dec 2026 23:16:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 14DB582358
+Authentication-Results: smtp1.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=J9ub4AXy
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 14DB582358
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 23:16:23 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 31A3E403CD;
+ Fri, 18 Dec 2026 23:16:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA1A1F000D9;
+ Fri, 18 Dec 2026 23:16:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797635783;
+ bh=CzPqAUF82iK+OdwcSe1GlWzdM8RNfANyyS2nM5K0U8U=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=J9ub4AXyJqynpQafr72re4vZF04XprkhpAUzZgCg/ohIItI5CtHM5wariAyqUHK00
+ vpK1EMshNpt4Mg8J8I8auAhckphpYyNmlxPnOIFfYpaFnvcCJCoVoQ32s9pLzXnyK4
+ dxDV85JONv2WCiukwqOmJ+lp74SUxbzazpKwBPumzfpyNnVlcyG/4/yqvc1rT4Ne0s
+ m2aZ9FiO7ZNrcYcwI38oT17+qnF5q+32oJXoTneTwWMSmIidzazOiLCQTmpZLbCS/1
+ DbZ0fLRvvbrUKewVrZXt7AATHpJ1RVLusujsOpTyZr9Qh2VdO6nkwTRRLE3Al+KOql
+ 8hrV9pO+vSm7g==
+Subject: Re: [PATCH net] xdp: make room for skb_shared_info in
+ xdp_build_skb_from_zc()
+From: netdev-bot+sashiko@kernel.org
+To: aarnahmd@amazon.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, horms@kernel.org,
+ willemb@google.com, aleksander.lobakin@intel.com,
+ maciej.fijalkowski@intel.com, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, lorenz@monogon.tech, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 23:16:21 +0000
+Message-ID: <179763578148.3147.6585555328964728132@kernel.org>
+In-Reply-To: <20261214225959.31720-1-aarnahmd@amazon.com>
+References: <20261214225959.31720-1-aarnahmd@amazon.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR11MB7710:EE_|CH9PR11MB9903:EE_
-X-MS-Office365-Filtering-Correlation-Id: 650df769-4040-475d-28c4-08df5d52aec2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|366016|1800799024|18002099003|22082099003|10067099003|261026121527099003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info: M7tzG8Jakdn5nP6xPO1/uarn+x/1lY7n/IuH93zanOstZIdPre/rF1l5/BgekVPURzztJZg7M1GDe5TRRx73DZco4+30VZ7hsrKNO5QfytKJ0kUnksQ7cLzPbvQEZ0tcCn5v51MVBZkOna3p9qUHVPO598cFfIG2LsrOHwNi6PnaRi8JBJRNka49E4RsGPUBat2qjJ5G4lM3i/HvsOsu2xTS7PJ/epmy3jz0Gl0zITNCBhiggTHo2FAGidLKC3n4igJcR2YU/pqUfxyxzqURPDteMGqS72sBK+oUX4WfbFISdrsKa4ncJTGX++iGSO/rLZvSTCpS4qAzJQfUiPk7wVBW6DGrR4G6EPnPTHtLVCj7MgDXzUSIM5g0TVH6KAwNhTvd4jIleuoQwCPJx2guKMJcF7Y5ep7iJ6rdKjw0ZDJmfFmampbfif3cjWCalBoNWnqYcBryn+mpRyyoDcO85ST0RHfvp9mw5TZpoOJaDdJJeStn9TZ9TcJ8CBU2CnrwVZF3mcih96NLEgj3fKm09ek64dgPIQP02V73y+wb/pXlXNDQypNEla0jQssvF7HQ1giumqvA3prZ9CdKxIgxqE2mpK2Mh6+G+AyX3YS5jVs2eZuYC39O/Lym7h9woV/R2Y9AltQK9Ujz8pOaY8ubif4Dog8r/U4Zwrc9zRxdOQU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR11MB7710.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(18002099003)(22082099003)(10067099003)(261026121527099003)(11063799006)(56012099006)(4143699003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VllybDliWVhQMjhlc0d6OE9DM1E5a0RrRHpjSkdEd1B4eDhwaGdMUytWNnF2?=
- =?utf-8?B?dkhGcGpYMm4zZHppank1cXJCRC9WL01oRHN0eGd5b0hHOW9GTjJOVlI2bVFq?=
- =?utf-8?B?TXF0aEtQMlZ4emxaMXo0MHdrVTBycC9RNURMa2d2QjlLSVkzcnM4aVc3blpP?=
- =?utf-8?B?eGp0RitBSTdKYWgzSVgwcmVrWGRhSjl2RWFFMlk3YTEvRnhzNlgyTGVWQTNO?=
- =?utf-8?B?MXB4aTk4aHFMS2E0NExNY0xXK0IreUpQWlQ4cTRNWjNCeFdSQlFRekJ2OU5Q?=
- =?utf-8?B?VHRGcGQ5NlVINjU5YXo0Y2c3aDJxQ3dyTlMxbWdwWGMrQ0wrN0xoSmhvVjBa?=
- =?utf-8?B?ejVoRXhubDNPdkI2ZmFaZi9aTnNsVVE5WDltcjVTVjUvWGQycHdVaWFKYmdO?=
- =?utf-8?B?QjFmMmtTUW44QjhvSWpMSndWbzl6a0FXVE1HMXJEZUUyVFEyS20zcjVPZEky?=
- =?utf-8?B?NmhMaXl3c3VUNEhMRkpvbFRYZVdndERsbHgzaWZneWM1NEVwYXJFUkt6VG81?=
- =?utf-8?B?d0ltaGc2R3N0VEFZSmUrdVZocFlURkpQU2Y0NnRoSitxWkttTktBcStMWEsv?=
- =?utf-8?B?TUJSNm1NRUgyTlR3VldUKzNYcGFYN3Z2YWNBUmlrdmtJNjJGOXM3N1hjYnNK?=
- =?utf-8?B?NnJnYWtwR0ZQYlA2dExHK0lvVW4rV1l0WGNxQ1Z2SnRRdG5xV2lmbmpQVXQv?=
- =?utf-8?B?UTNnS3NneTRMMjNiRjJvbE9GSlUzbDd4a0g5NitoVVkxTmhGSjZPaWFOaXBl?=
- =?utf-8?B?SVVCMG91UHp1VEpXalE3T2VjUGx2ZHZ5Qm5Id3ZsYVdQcm9SZURFTlppV3Z2?=
- =?utf-8?B?Qnd3QzNuYVlTZDZUelVSRUhYQ2thWGlybG5md0ZoN3RjM0RHOE43N2xycXRB?=
- =?utf-8?B?YnhHYmc3MFE0LzdSb0tNeWdXOTNQdkd6UmVRMWlvck1WeXBlYjhUc3d6ZmNq?=
- =?utf-8?B?OHNoWm9zaFJidWVGQkFWYUNhUm91cHUyajNXZG5DNFZtSWwrOXBHeHBrcFNn?=
- =?utf-8?B?ZTdGM2dvWDQxeHFsMkRQZW1oVDJlWlhQK3l2enJQajBCL1Frc2ZaODZ4endz?=
- =?utf-8?B?YUs2RUdSMmhXZUlLWFJRWmFaVUY2YXd6aVZLWUxoWlhENzJ6R3QvanNGSnRD?=
- =?utf-8?B?SGsrNGNvWGROZ2N6Zng4ZWdHdjBPSWZJV1FhQzNJemFvcVpOVEFpdXd0QUJh?=
- =?utf-8?B?SXhqUitUTnpiWFlmZjIzcTNmY2g3VTA0OHZCa3h3R1FYQjRBbTlZYlUyR3FZ?=
- =?utf-8?B?eU5NMTBDZEV1OEVaaUVTNTV3bDBRbkFLN01OZDN3bFZFK2M4ZHB5cjJaTGFq?=
- =?utf-8?B?TmhKemlkZWF6NlBNcDJKamRCV1JONXNaRlV5dm1aazJTQzE1WCs3T2xEUTNy?=
- =?utf-8?B?aWtmMlI0LzZCTkxFZXRzVUpFVkpqbWRoZnkxODJwaW1JWUhnZ29vbkRRRERX?=
- =?utf-8?B?Ly95MlBnTFBwVzFRbTZKdk1IMVp1TmxjL2JxLzN1QjZpMldET1crZ1FwMWVC?=
- =?utf-8?B?NS9IRVBRSWRtQlhTMmV2S0Zmb0pHMHMyTm92YVZKMTVWOVNxSXNiNEx2RXRP?=
- =?utf-8?B?Q0t2b05TSDRUMWR4d1J1KzcrT3k1Tk50RS9CRmYwbE1UK1lXblRXZ2FGdTY3?=
- =?utf-8?B?MDJEOFo3QmxUYVFidTJscG95S3EydUFqREZaVmdJVmdacDMzaFlhSmtlQ0h1?=
- =?utf-8?B?MUNEaVVzSzl4ckxXVHRUcFllT1Y5K2VrTGxSdmVkMm43QlRxang1VVdzWXNV?=
- =?utf-8?B?YWc1WTRrZ0R2RWlXTTBSWGYwT1JWb0lzSi9zNFlVZGdKa3gyd04vcG5xRG1P?=
- =?utf-8?B?SGlES0pwcmVTZFRmYmlOYitrVTVyTlFWNm1mb2V1dWhER0hRazhrUHlkQ2FU?=
- =?utf-8?B?RXV0b0tSV1drekVJSmVKb2NJanBxUWRuMzBjcmN4UDh5NEtES3lvUHdmZDIz?=
- =?utf-8?B?bktGYk5PMzlFcWcyeGFYSHlsb2l4R3djT0FQcjlzdzdkQis0dzliN3BSbHJm?=
- =?utf-8?B?RWgrTnVjOGRnYlpXbVJVRjlvSXJTeGF4dWVIOFJYVUJFcCs1YlJVM2I4SCsz?=
- =?utf-8?B?ZTlCaTN2ODZKQ1JPa3ZZRi83eW9RbzczZ2pIM3NGQTFCMXB3U0ZuUHZGR2dz?=
- =?utf-8?B?TFZNL2RwV2xTcDFlVE1nY1BrTWlaOUxsK0pCc3I4ZXlHNUJFN3JGR2phOVVo?=
- =?utf-8?B?eUpKQWxwTHZUZHNZdm40S2l3VHJLUzArUURSakM2T2hGdXBHZ0FXQXZDMnIy?=
- =?utf-8?B?Uk9ObzlyNTBBcXZ4T1A2NzBYQnU4ZDB1WmkxY2U2aTNFUXJJWS9RTFI2b3BQ?=
- =?utf-8?B?WXorM1UvZHo0VDFaSjRzQkJXaGs1b3pZK1Y1VFQ4Q2xHdTZob2NLZz09?=
-X-Exchange-RoutingPolicyChecked: hxQJTIc4pxwBsJvjnj4yFHOFz9tJvACtw6AyJmVqZ+JimH/Vm13cGNhYx7yCAYTMLinUTBjT01bAOTyefcvnRsC/J/IADaiOBTjLnNqMRxGdBvYFOh4xuLFeRouZoRkE3SC8fD+ASpOpBVIeJmDv6GhhriYisgwWF+t6yEJhMha3CaqEmG2g86fGyudRv6Afc05zO0prIu+HKzoGRXuRD0yH9T9g54JFIcO4H5HDBMi6W21pHH7MVy622WEaWc0VGSDdRy5DpllC4P2+fwqpQuV5fsngqKDMRGhYD5ApMrcsMcOnxcPNFRnXiw3bFElCPlePFIibbd7hyRYsm1dqhA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 650df769-4040-475d-28c4-08df5d52aec2
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7710.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 22:03:01.2988 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /wZbVgGj0OTBLaANldbgDka6Hw3X1xityO57XojxBBzv9X+cTmwURjn1KNMCoDMY5Uvy3QZ46+Paj2vZYzB8FuLprVCIBXpArBDmrFGmJI0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR11MB9903
-X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -246,29 +128,206 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 (1) · High: 0 (1) · Medium: 1 · Low: 0
 
-On 12/18/2026 1:17 PM, Jakub Kicinski wrote:
-> On Fri, 18 Dec 2026 13:08:55 -0800 Tony Nguyen wrote:
->>> To be clear - I don't think we will directly take patches tagged
->>> with iwl-* Please take this one to your queue
->>
->> Would you be okay with us asking the submitters to resend acked patches
->> targeting net?
-> 
-> Yes, that should be fine.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Ok, thanks.
+- [Medium] The fix is incomplete and adds a drop path that the commit
+  message does not mention.
 
-Alex, could you resend the iwl-net fixes that have received acks, 
-targeting net instead?
+Pre-existing issues:
+- [Critical] The frag copy in xdp_copy_frags_from_zc() (net/core/xdp.c,
+  called from xdp_build_skb_from_zc()) can write up to 8 bytes past the…
+- [High] The linear copy in xdp_build_skb_from_zc() (net/core/xdp.c line
+  774, `memcpy(__skb_put(skb, len), xdp->data_meta,…
 
-Thanks,
-Tony
+--
+
+xdp: make room for skb_shared_info in xdp_build_skb_from_zc()
+
+This patch changes how xdp_build_skb_from_zc() sizes the skb head. The
+headroom, the rounded-up packet copy and struct skb_shared_info now all
+fit, where the old code used xdp->frame_sz directly. If the required size
+is larger than PAGE_SIZE, the function now returns NULL.
+
+Closes: https://lore.kernel.org/all/20260512152658.2818805-1-lorenz@monogon.tech/
+
+> diff --git a/net/core/xdp.c b/net/core/xdp.c
+> index 1d679e8fd6493..dc421a61db3a0 100644
+> --- a/net/core/xdp.c
+> +++ b/net/core/xdp.c
+> @@ -740,15 +740,22 @@ struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
+
+[ ... ]
+
+> +	/* frame_sz leaves no room for skb_shared_info, make sure it fits */
+> +	truesize = max_t(u32, xdp->frame_sz,
+> +			 SKB_HEAD_ALIGN(xdp->data_meta - xdp->data_hard_start +
+> +					LARGEST_ALIGN(len)));
+> +	if (unlikely(truesize > PAGE_SIZE))
+> +		return NULL;
+
+[Severity: Medium]
+Will this new check always drop some valid single-buffer frames?
+
+The commit message says "growing the buffer if needed", but the head can
+only grow up to PAGE_SIZE here.
+
+For a pool without XDP_UMEM_SG_FLAG, xsk_pool_get_rx_frame_size()
+reserves no tailroom:
+
+include/net/xdp_sock_drv.h:xsk_pool_get_rx_frame_size() {
+    ...
+	mbuf = pool->dev && (umem->flags & XDP_UMEM_SG_FLAG);
+	frame_size -= xsk_pool_get_tailroom(mbuf);
+
+	return ALIGN_DOWN(frame_size, 128);
+}
+
+With 4K chunks and umem headroom 0 this gives
+ALIGN_DOWN(4096 - 256, 128) = 3840, so the NIC can fill data up to the
+end of the chunk.
+
+Take any head where 256 + LARGEST_ALIGN(len) is more than 3776 (len above
+roughly 3520 on x86-64). For those, SKB_HEAD_ALIGN() is larger than 4096,
+and every such XDP_PASS frame now returns NULL.
+
+One way to hit this is ice with a frags-capable XDP program, a non-SG
+UMEM and an MTU above roughly 3500. ice_xdp_setup_prog() only limits
+non-frags programs to ICE_RXBUF_3072.
+
+The callers treat the NULL as an allocation failure.
+ice_clean_rx_irq_zc() frees the buffer and increments rx_buf_failed:
+
+	skb = xdp_build_skb_from_zc(first);
+	if (!skb) {
+		xsk_buff_free(first);
+		first = NULL;
+
+		ice_stats_inc(rx_ring->ring_stats, rx_buf_failed);
+
+gve_rx_xsk_dqo() returns -ENOMEM, and libeth drops the frame without
+reporting it.
+
+Before this patch these frames overwrote skb_shared_info. The patch turns
+that memory corruption into a drop, but the frames still never reach the
+stack. A smaller skb headroom would not help, since
+NET_SKB_PAD + 3840 + 320 is still more than 4096.
+
+Could the part that does not fit go into a page_pool frag (the
+xdp_copy_frags_from_zc() machinery already exists), or could a larger
+head be used? At a minimum, since this is tagged for stable, could the
+commit message say that such frames are now dropped?
+
+>  	local_lock_nested_bh(&system_page_pool.bh_lock);
+>  	pp = this_cpu_read(system_page_pool.pool);
+>  	data = page_pool_dev_alloc_va(pp, &truesize);
+
+[Severity: High]
+This is a pre-existing issue, but this patch only enlarges the
+destination of the linear copy further down in xdp_build_skb_from_zc().
+The source side is unchanged:
+
+net/core/xdp.c:xdp_build_skb_from_zc() {
+    ...
+	memcpy(__skb_put(skb, len), xdp->data_meta, LARGEST_ALIGN(len));
+    ...
+}
+
+The UMEM source is only guaranteed to hold len bytes past data_meta. Can
+this read up to __LARGEST_ALIGN - 1 bytes past xdp->data_end, and past
+the end of the chunk?
+
+For non-SG pools with 2K chunks and umem headroom 0, rx_frame_size is
+ALIGN_DOWN(2048 - 256, 128) = 1792. A received frame can therefore end
+exactly at the chunk end.
+
+If the XDP program moves data_meta or data off 16-byte alignment, the
+rounded-up read goes past the chunk end:
+
+  bpf_xdp_adjust_meta() with metalen 4: data_meta = chunk + 252,
+  len = 1796 and LARGEST_ALIGN(len) = 1808. The read ends at
+  chunk + 2060.
+
+  bpf_xdp_adjust_head() pulling 14 bytes: the read ends 14 bytes past
+  the chunk.
+
+xdp_umem_addr_map() maps the UMEM with vmap(), which puts a guard page
+after the mapping:
+
+	umem->addrs = vmap(pages, nr_pages, VM_MAP, PAGE_KERNEL);
+
+If the frame is in the last chunk of the UMEM, would the over-read fault
+on that guard page in NAPI softirq context? Unaligned-chunk mode also
+lets userspace place a chunk that ends exactly at the end of the UMEM.
+
+This configuration still reaches the memcpy after this patch, because
+truesize = SKB_HEAD_ALIGN(252 + 1808) = 2432, which is below PAGE_SIZE.
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but xdp_copy_frags_from_zc()
+has the same problem of copying more than was allocated. It is called
+from xdp_build_skb_from_zc(), and the patch does not change it:
+
+net/core/xdp.c:xdp_copy_frags_from_zc() {
+    ...
+		u32 len = skb_frag_size(frag);
+		u32 offset, truesize = len;
+		struct page *page;
+
+		page = page_pool_dev_alloc(pp, &offset, &truesize);
+    ...
+		memcpy(page_address(page) + offset, skb_frag_address(frag),
+		       LARGEST_ALIGN(len));
+    ...
+}
+
+page_pool_alloc_frag_netmem() rounds the size only to
+max(dma_get_cache_alignment(), __alignof__(struct skb_shared_info)):
+
+	size = ALIGN(size, max_t(unsigned int, dma_get_cache_alignment(),
+				 __alignof__(struct skb_shared_info)));
+	*offset = pool->frag_offset;
+
+	if (netmem && *offset + size > max_size) {
+
+On x86-64 that rounding is to 8. dma_get_cache_alignment() returns 1
+there, because x86 does not define ARCH_HAS_DMA_MINALIGN. __LARGEST_ALIGN
+is 16.
+
+So a frag at offset 8 mod 16 whose rounded length is 8 mod 16 can end
+exactly at 4096. LARGEST_ALIGN(len) then copies 8 more bytes into the
+next physical page.
+
+For example, take a 4K-chunk SG UMEM with rx_frame_size 3456. Heads and
+middle frags take full pages, so only last frags share the per-CPU system
+pool frag page.
+
+Four XDP_PASS packets on one CPU with last frags of 1096, 1000, 1000 and
+1000 bytes land at offsets 0, 1096, 2096 and 3096. Since 3096 + 1000 ==
+4096 is not greater than 4096, the fourth allocation is accepted. Its
+memcpy writes bytes 3096..4104.
+
+The 8 extra bytes come from the UMEM past the frag, which userspace
+controls. This code came in with 560d958c6c68, the same commit as the
+head sizing fixed here.
+
+Can this memcpy() write past the end of the frag page into the next
+physical page?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214225959.31720-1-aarnahmd%40amazon.com
