@@ -1,116 +1,133 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5432606A32E
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 14:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75061606A33A
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 15:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=SfFjA6Zf;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZaqtOAL6
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Fo1QKkxs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8UMRsqn
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 81E4A82333;
-	Fri, 18 Dec 2026 14:49:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 548CD40C18;
+	Fri, 18 Dec 2026 15:35:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V8QPANsdvlnp; Fri, 18 Dec 2026 14:49:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1FA5182335
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797605343;
-	b=kt9iVnAF4takeL3vLq9rB7R1/2CZqVoBy8U/UWx4rvNc259jwcJBYu6YnUzaHjoNwhBC
-	 man+ZWt6Vn6w8MxoUcnlg8biK5Ua11pJNq34r1V41HB88DEOfEuILkBl6A4+Rhh+rBD+8
-	 SzLFXmD57ZI0SraNKpdBJz7MLU5zN/eRU/BI3UM6f34JGWw1JH1EFIcK1+d8kbhC/4X3w
-	 IRfd58Gw0S94vQMtnLWbyZOX5m9WyAFbDJiAjxK75CVRGWZbHheYw/1wozXZknZp723UC
-	 xoS0J7we3Bq8SqygNknHW8pj2P2AWuSTlqe+xPVgzISPNI9THvuW8RF1vd7nsWy1iDQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id g4ZKI1_N2IiE; Fri, 18 Dec 2026 15:35:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D244C40C8C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797608106;
+	b=HsD3aXC1biHb45VeXgE4nXYoQxhgX3Jz6DbnNzjQQLa4d9cdbZaZ2JSfAa5GvnP+xbM0
+	 9NJsMFuAzIa5zHAW65fQ77IDAn4kawVL17DfH5sQgzYWs4olBOitD0eEiywbqyfCPhWmc
+	 +bENw85tPYo2zfqNvZ84V6GxSNEfADUr89jPhTJHnZxpHxUubh+Nrw2c0TB1EyxRzhS8Y
+	 Y8FC9LXYMduEGwlr6F9hT2BASrBdC0XbfIB8KOc3Lght43MpZfM9rQaIAUiRQdi2EGdeR
+	 Chwe2j1f5bW29NDjG+w95WzEK1CyPqaWs4J6pWUKfTGXpzdDjW/m1ZbGUk+aCianMbQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797605343;
+	c=relaxed/relaxed; t=1797608106;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:X-Envelope-To:
-	 DKIM-Signature:X-Envelope-To:Received:X-Mizu-Trace-ID:X-Migadu-Flow:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=9C5g1/heO1u68RLqTok/d2zEQQfgknuDA+bTl4UFAyM=;
-	b=WXEg3KxBcSrPcpvqeDe1Lemeea/1c7jsupqs+mYs/bMzIl2RvK7qEgWcvWDyttwKJAnL
-	 5FCVqtyVhn7BlBXFJM9r517KTx/T8irqadQj+yrof0xyA55loY/POmVHpIoZgmvPdZgi0
-	 bvCkaR1IZe6KGXLc6yqtZpVhRlORWVsom/rh4tem25bWZw41JknHcWglkBPJIVXh+mdgh
-	 00cbHj+R+nTsZpza/qEWasOGBWSAAoOAM27bW4ZmftQhtID4E+FOLr8tgxAT22dRldatr
-	 RGLgGh7jwNGiyAXi39AxjSFiH7e0/ou+W08OKSNJCwdBEri5tqDZ/K6qO22nPqYwIQg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=+tDQubddLl+I5iGtYUYoNIg5lMM+z/38LM00vTxcZiQ=;
+	b=ZN+VEPM1P+REMj86CQioabp2s3LWPO429HNB8hbomx9r3gLO76T9eqqRs/AcvoaNSUf4
+	 G3pfTQ+O/zRSuos6FAZk0x7YjO+O/YHPjCvqC4UWn1AMD2iLJCEsNlLAp33DoSsXzrZ0y
+	 D+lsMxSvvws0tkeMf1RqpwKOL3CgR35K6MGvz5oCkKHT+fHWoOyGCJRJQagTPBcMFTX43
+	 KJqp4SkgCPt8hd0c8vMdHnAspuoI4lYRfJU2aRH+5txZ+hPbPH3NHzD4KhbGuKZnC06WP
+	 bAgtfMMueFrIK6EFmhlBTh6CTEGOFvMY9NvVToReWlwqbRA8X7wTcOVOO0s0FAdsVIQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797605343;
-	bh=9C5g1/heO1u68RLqTok/d2zEQQfgknuDA+bTl4UFAyM=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=SfFjA6ZfLVv3hH2bZjdN7eJ9HtwUPwMYJQxchCk93XXBhY2asccAfzOowkCC2S/2A
-	 VnXOfASkOh26VzCFPuO8GyGCX3TzCRyfFSuQLv7MafiMGt+9gCP1Rt1c5pBPE60I+X
-	 ibkgLawHwchrZ3756atahBQES9RswdqsKtWwLwBjR+8VnAJaHt3m2566aCJOvLEAkV
-	 xp/DHZx/vf+JmoiVcHpaqB4S1pJY3qy4D7Ph6FgOkJYP/CjZTeG6bdN3hM10DBcnDv
-	 WpY9wq+midb/rgGuUg/LXJSWEtmET4cgiSY3Fn3vkNEcbXGkXkFu2GQYImwq94mWbC
-	 JKKq1TiaoXt3w==
+	s=default; t=1797608106;
+	bh=+tDQubddLl+I5iGtYUYoNIg5lMM+z/38LM00vTxcZiQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=Fo1QKkxs9TcDrMhPgu4zGH3aBl4uL4omevTD1ZyjvEJL+wYOS64nFZQ/1HoYw+pwx
+	 JpbXaYJzC7QQ8/+GZUpknrt//RTJusall9i88G+I3OezHS3Z5jrZD8KBKiI/ZjySXn
+	 mJnPVnxH8HqgPUL0BYDw1ZqSAHolx+GhtZ5iw9TIjQ8PtVMu6ohIjWqaVtI1Ns5zjS
+	 YadPdAPeu01xcyrfOoGP5w/BCaDbzPTwUYzfqBrE7WoKBbUiYOl/+YzeGLkK662XaT
+	 VcEHkFYAcMOKusZV/ZVID+WvnMru92vvZgsQmB8C4z9XLQH1bf44pLZz5CsbqNhcHU
+	 7auNonGtu91YA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1FA5182335;
-	Fri, 18 Dec 2026 14:49:03 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 49419169
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:49:02 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D244C40C8C;
+	Fri, 18 Dec 2026 15:35:06 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 66C1EF3
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 15:35:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 2FDB4607D4
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:49:02 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 5839860833
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 15:35:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RCjbIgaMnYjI for <intel-wired-lan@lists.osuosl.org>;
- Fri, 18 Dec 2026 14:49:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D86AA606D6
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2001:41d0:203:375::6a"
+ id TvzPDPboUDLy for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 18 Dec 2026 15:35:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9C25A60697
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:41d0:203:375::6a; helo=mta1.migadu.com;
- envelope-from=vadim.fedorenko@linux.dev; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256
- header.s=key1 header.b=ZaqtOAL6
-Received: from mta1.migadu.com (out-106.mta1.migadu.com
- [IPv6:2001:41d0:203:375::6a])
- by smtp3.osuosl.org (Postfix) with ESMTPS id D86AA606D6
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:48:58 +0000 (UTC)
-X-Envelope-To: intel-wired-lan@lists.osuosl.org
-DKIM-Signature: a=rsa-sha256; bh=aFD9FFTAaUVX94SHQe8Kjxx9PIeaihyg7UeC6I2N7D8=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797605336; v=1; x=1798210136;
- b=ZaqtOAL6fT27+DkRn00KijrOM/u12IM+D3S/Wg/6yvNFLIYkA3Gl34xGthNctpeX8r8O3PHu
- RjlwYoioZd9mt7oqJ0P0CN4Iwf4QgAKseLHZoLHG8bdndwma0kyBnsde6oFNVj3yYXE3WaVB1VN
- lpX1NP2c4xw2d7THIunRJx4E=
-X-Envelope-To: intel-wired-lan@lists.osuosl.org
-Received: by smtp.migadu.com with ESMTPS id 752be919877b1e14;
- Fri, 18 Dec 2026 14:48:56 +0000
-X-Mizu-Trace-ID: 752be919877b1e14
-X-Migadu-Flow: FLOW_OUT
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>, Jakub Kicinski <kuba@kernel.org>
-Cc: Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org,
- Vadim Fedorenko <vadim.fedorenko@linux.dev>
-Subject: [PATCH net-next v2] ice: make devlink param to configure misc ITR
-Date: Fri, 18 Dec 2026 14:48:46 +0000
-Message-ID: <20261218144846.3040308-1-vadim.fedorenko@linux.dev>
-X-Mailer: git-send-email 2.52.0
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=kuba@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=m8UMRsqn
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 9C25A60697
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 15:35:03 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id CC56F605E7;
+ Fri, 18 Dec 2026 15:35:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57701F000DB;
+ Fri, 18 Dec 2026 15:35:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797608101;
+ bh=+tDQubddLl+I5iGtYUYoNIg5lMM+z/38LM00vTxcZiQ=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References;
+ b=m8UMRsqnujdP+I5PCxalpyQXrFdQWTDpKcHX5ayLKggKJmh2+EhMmR24qEr9ZJmGN
+ 78CUO7x0Szktlz6LjemNLVLdw1sjidLRSjd32xHCli4XsUsvedbA7fafuQ9BCTQgJf
+ k0r2cPmn1VhZ2JABbpnhcWIei1jDcYcTSB3W6Xee5pEIODxk5+cYrOg7VDaMS8bRb6
+ CJglJtVmpMSUq3aQ2JB+X6hezeyJVV9ru5+7+47V3WAx2J3YwfDBA1wXYiK6LIfO/x
+ G+jedkp+bihdDt5Wmx605pgZKA+XF6N5ts7JwMQ3E/MmW0X2Kg1E8jucXPlCpt1FgW
+ poP2YXyFzzDAg==
+Date: Fri, 18 Dec 2026 07:35:00 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Petr Oros <poros@redhat.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, netdev@vger.kernel.org, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Aleksandr Loktionov
+ <aleksandr.loktionov@intel.com>, Simon Horman <horms@kernel.org>, Michal
+ Swiatkowski <michal.swiatkowski@linux.intel.com>, Grzegorz Nitka
+ <grzegorz.nitka@intel.com>, Paul Menzel <pmenzel@molgen.mpg.de>, Wojciech
+ Drewek <wojciech.drewek@intel.com>, Marcin Szycik
+ <marcin.szycik@linux.intel.com>, Martyna Szapar-Mudlaw
+ <martyna.szapar-mudlaw@linux.intel.com>, Ivan Vecera <ivecera@redhat.com>,
+ Alice Michael <alice.michael@intel.com>, Jacob Keller
+ <jacob.e.keller@intel.com>, Jesse Brandeburg <jbrandeb@kernel.org>, Patryk
+ Holda <patryk.holda@intel.com>, Rinitha S <sx.rinitha@intel.com>, Aaron Ma
+ <aaron.ma@canonical.com>, intel-wired-lan@lists.osuosl.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v7 0/4] ice: fix DFLT Rx rule handling for promisc
+ and switchdev
+Message-ID: <20261218073500.53b6d943@kernel.org>
+In-Reply-To: <20261218083524.94320-1-poros@redhat.com>
+References: <20261202071642.2527605-1-poros@redhat.com>
+ <3891eada-4970-4494-a1c5-9097559e6f86@intel.com>
+ <4b925f1c-484c-434e-aaeb-dce328f3a21b@intel.com>
+ <20261218083524.94320-1-poros@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -121,197 +138,18 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ICE driver processes Tx hardware timestamps in the misc hardirq.
-Even at 50us the hardware holds ready timestamps long enough to cap
-the Tx timestamp rate on high pps rates. Make the rate configurable
-through devlink param with the range of 24 to 124 us keeping 50 us
-as default. The low limit of 24 us was figured during extensive tests
-and lower values showed no improvements.
+On Fri, 18 Dec 2026 09:35:21 +0100 Petr Oros wrote:
+> Jacob and Tony acked this series on Dec 11 and it has been Under Review
+> in patchwork since Dec 13. All four patches also have Reviewed-by from
+> Ivan and Jacob, and the Sashiko findings are all answered in the thread.
+> It still applies to net as of today. Is anything else blocking it?
 
-Acked-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Signed-off-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
----
- Documentation/networking/devlink/ice.rst      |  3 +
- .../net/ethernet/intel/ice/devlink/devlink.c  | 96 ++++++++++++++++++-
- drivers/net/ethernet/intel/ice/ice_txrx.h     |  1 +
- 3 files changed, 99 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/networking/devlink/ice.rst b/Documentation/networking/devlink/ice.rst
-index 792e9f8c846a..e2294a6740fe 100644
---- a/Documentation/networking/devlink/ice.rst
-+++ b/Documentation/networking/devlink/ice.rst
-@@ -104,6 +104,9 @@ Parameters
-         one port capacity at cost of the another. User needs to disable
-         local forwarding on one of the ports in order have increased capacity
-         on the ``prioritized`` port.
-+   * - ``misc_interrupt_rate``
-+     - runtime
-+     - Set the misc interrupt rate.  The range is from 24 to 124 us
- 
- Info versions
- =============
-diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-index 5a69f0f8a7bc..c556c474fbb1 100644
---- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-+++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-@@ -1639,10 +1639,84 @@ static int ice_devlink_enable_rdma_validate(struct devlink *devlink, u32 id,
- 	return 0;
- }
- 
-+static int ice_devlink_misc_irq_rate_get(struct devlink *devlink, u32 id,
-+					 struct devlink_param_gset_ctx *ctx,
-+					 struct netlink_ext_ack *extack)
-+{
-+	struct ice_pf *pf = devlink_priv(devlink);
-+	struct ice_hw *hw = &pf->hw;
-+	u32 val;
-+
-+	if (!ice_pf_state_is_nominal(pf)) {
-+		NL_SET_ERR_MSG_MOD(extack, "The device is not ready");
-+		return -EPERM;
-+	}
-+	
-+	val = rd32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index));
-+	if (val == U32_MAX) {
-+		NL_SET_ERR_MSG_MOD(extack, "The bus is not ready");
-+		return -ENXIO;
-+	}
-+	val <<= ICE_ITR_GRAN_S;
-+	if (val > U8_MAX) {
-+		NL_SET_ERR_MSG_MOD(extack, "Wrong value read");
-+		return -E2BIG;
-+	}
-+	ctx->val.vu8 = val;
-+
-+	return 0;
-+}
-+
-+static int ice_devlink_misc_irq_rate_set(struct devlink *devlink, u32 id,
-+					 struct devlink_param_gset_ctx *ctx,
-+					 struct netlink_ext_ack *extack)
-+{
-+	struct ice_pf *pf = devlink_priv(devlink);
-+	struct ice_hw *hw = &pf->hw;
-+
-+	if (!ice_pf_state_is_nominal(pf)) {
-+		NL_SET_ERR_MSG_MOD(extack, "The device is not ready");
-+		return -EPERM;
-+	}
-+
-+	wr32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index),
-+	     ITR_REG_ALIGN(ctx->val.vu8) >> ICE_ITR_GRAN_S);
-+	ice_flush(hw);
-+
-+	return 0;
-+}
-+
-+static int
-+ice_devlink_misc_irq_rate_validate(struct devlink *devlink, u32 id,
-+				   union devlink_param_value *val,
-+				   struct netlink_ext_ack *extack)
-+{
-+	struct ice_pf *pf = devlink_priv(devlink);
-+
-+	if (ice_is_safe_mode(pf)) {
-+		NL_SET_ERR_MSG_MOD(extack, "The device is in safe mode");
-+		return -EPERM;
-+	}
-+	if (!IS_ALIGNED(val->vu8, ICE_ITR_GRAN_US)) {
-+		NL_SET_ERR_MSG_FMT_MOD(extack,
-+				       "ITR granularity is always %ld us",
-+				       ICE_ITR_GRAN_US);
-+		return -EINVAL;
-+	}
-+	if (val->vu8 < ICE_ITR_40K || val->vu8 > ICE_ITR_8K) {
-+		NL_SET_ERR_MSG_FMT_MOD(extack,
-+				       "ITR is between %d and %d us",
-+				       ICE_ITR_40K, ICE_ITR_8K);
-+		return -EINVAL;
-+	}
-+	return 0;
-+}
-+
- enum ice_param_id {
- 	ICE_DEVLINK_PARAM_ID_BASE = DEVLINK_PARAM_GENERIC_ID_MAX,
- 	ICE_DEVLINK_PARAM_ID_TX_SCHED_LAYERS,
- 	ICE_DEVLINK_PARAM_ID_LOCAL_FWD,
-+	ICE_DEVLINK_PARAM_ID_MISC_IRQ_RATE,
- };
- 
- static const struct devlink_param ice_dvl_rdma_params[] = {
-@@ -1683,6 +1757,16 @@ static const struct devlink_param ice_dvl_sched_params[] = {
- 			     ice_devlink_local_fwd_validate),
- };
- 
-+static const struct devlink_param ice_dvl_misc_irq_rate_params[] = {
-+	DEVLINK_PARAM_DRIVER(ICE_DEVLINK_PARAM_ID_MISC_IRQ_RATE,
-+			     "misc_interrupt_rate",
-+			     DEVLINK_PARAM_TYPE_U8,
-+			     BIT(DEVLINK_PARAM_CMODE_RUNTIME),
-+			     ice_devlink_misc_irq_rate_get,
-+			     ice_devlink_misc_irq_rate_set,
-+			     ice_devlink_misc_irq_rate_validate),
-+};
-+
- static void ice_devlink_free(void *devlink_ptr)
- {
- 	devlink_free((struct devlink *)devlink_ptr);
-@@ -1791,11 +1875,16 @@ int ice_devlink_register_params(struct ice_pf *pf)
- 	if (status)
- 		goto unregister_rdma_params;
- 
-+	status = devl_params_register(devlink, ice_dvl_misc_irq_rate_params,
-+				      ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
-+	if (status)
-+		goto unregister_msix_params;
-+
- 	if (hw->func_caps.common_cap.tx_sched_topo_comp_mode_en)
- 		status = devl_params_register(devlink, ice_dvl_sched_params,
- 					      ARRAY_SIZE(ice_dvl_sched_params));
- 	if (status)
--		goto unregister_msix_params;
-+		goto unregister_misc_irq_params;
- 
- 	value.vu32 = pf->msix.max;
- 	devl_param_driverinit_value_set(devlink,
-@@ -1813,6 +1902,9 @@ int ice_devlink_register_params(struct ice_pf *pf)
- 
- 	return 0;
- 
-+unregister_misc_irq_params:
-+	devl_params_unregister(devlink, ice_dvl_misc_irq_rate_params,
-+			       ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
- unregister_msix_params:
- 	devl_params_unregister(devlink, ice_dvl_msix_params,
- 			       ARRAY_SIZE(ice_dvl_msix_params));
-@@ -1831,6 +1923,8 @@ void ice_devlink_unregister_params(struct ice_pf *pf)
- 			       ARRAY_SIZE(ice_dvl_rdma_params));
- 	devl_params_unregister(devlink, ice_dvl_msix_params,
- 			       ARRAY_SIZE(ice_dvl_msix_params));
-+	devl_params_unregister(devlink, ice_dvl_misc_irq_rate_params,
-+			       ARRAY_SIZE(ice_dvl_misc_irq_rate_params));
- 
- 	if (hw->func_caps.common_cap.tx_sched_topo_comp_mode_en)
- 		devl_params_unregister(devlink, ice_dvl_sched_params,
-diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.h b/drivers/net/ethernet/intel/ice/ice_txrx.h
-index 5e517f219379..9d54b69d76d7 100644
---- a/drivers/net/ethernet/intel/ice/ice_txrx.h
-+++ b/drivers/net/ethernet/intel/ice/ice_txrx.h
-@@ -230,6 +230,7 @@ struct ice_pkt_ctx {
- #define ICE_TX_ITR	ICE_IDX_ITR1
- #define ICE_ITR_8K	124
- #define ICE_ITR_20K	50
-+#define ICE_ITR_40K	24
- #define ICE_ITR_MAX	8160 /* 0x1FE0 */
- #define ICE_DFLT_TX_ITR	ICE_ITR_20K
- #define ICE_DFLT_RX_ITR	ICE_ITR_20K
--- 
-2.52.0
-
+Please don't ping us if it's in patchwork.
+Backlog is 1351 patches right now.
