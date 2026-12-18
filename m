@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49425606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 15:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE1A606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 15:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=pE3SjzJy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrWgLNaJ
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=cCT6kYkP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGKDSq7n
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 249E341056;
+	by smtp3.osuosl.org (Postfix) with ESMTP id EFC95606FA;
 	Fri, 18 Dec 2026 15:49:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VqvSC_zriAG5; Fri, 18 Dec 2026 15:49:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 53C5F41071
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797608980;
-	b=LWAO15lKntM239yDiCHYX3yiNWLviTZbcPGVwdMxLvTDpMJesNIWeKud1yXt0bC/qBTr
-	 1voqJxZrblX/whuEovtlVVmHzEjfTb+iU0/Qi/tbCYW57HhXUdS5e6kY9HzwDGAnMi4pz
-	 tB9jfq/MpgRZuHkW8Biizkd7dE8JKxSPb6cmScPhOI++wd7Rmd7rKVL2DaYzwErxmgy0d
-	 hPGSbpH1HWSScvOpTP2C6XHsLxAtGpEcL3LTxXqgdXHeCCXumDWQxRncbnll4B+3Ci45S
-	 4rJeiylWveg5IvR+qUhHJ19KUVku7qR9HKJo782x0IBfcg26KtaEhnCVt9PjMxxXecA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sxsbPc-HRVqt; Fri, 18 Dec 2026 15:49:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1684C607D4
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797608981;
+	b=Tm0R9ndsuFJcAWZpMFH3/TQ1iDe7obPQIn1VzHBrIAhGcE/imgkcFH2+UAjNc9oNhXBy
+	 F5dUkSmmdSwwfHP/e5HuneSzKDWHe9AsVabpi8dbcUj+mzBPesypAa2sqZcgq5k4KVtC1
+	 o70jIRdE+NBD84lb1biY+YCKfhR4uKgn74gDMPrrjUXwUeKAzNPKG3O/R8c+TzHApW7hE
+	 Hv6NtdeS5Nz5BogDSvYjIuK1jO1lZhVtSnfJglhVkV33jSXUC4Gpdvw74ZQVNiK9tnNep
+	 MBkEX13pavT6jFQ7bA90JwXaxqilgNH9mFm/9AGCd9GQJbIDygBq3g3EpMhPjdonQIQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797608980;
+	c=relaxed/relaxed; t=1797608981;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,87 +31,84 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=I5sOdZ8psYIQ4XWPc99zcL1OG96nndNhWYONZeoB2vY=;
-	b=Oog3Iz9tQJz+JY9sTmY+j70IGMteFTAyHQQic9n0FR+yZq4DeJm5Ya1X6dernfdwHWbW
-	 WpcSRmYoU4NUKy8IJvEFcyxCov4O6afnEpf9dR2GhlPhjEKh9ta0W2n6Pw1nlHoBWmMKn
-	 HpYF4GRar2ftHbrBSBR3mIdbbcW4r7+ySdL8UwPe4yzQBd7eKsvqDZSzbrI96lBBlKDtC
-	 m7aBQAv5LOtOoYQSiai3M1qcidRGxhEs3/MQ74C7hykp/ecn2zhfCHO6iBd6wYTRoN4DF
-	 bE5bRR6jp/AQqLe1+k13OcHh9ipQFcCTsQo0EiZxto0USXR1BL3NjcNE3nNoGdAgkYA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrWgLNaJ;
+	bh=3ErUjMpjwlZls41ALwfMfyPOgfCGmG3lBdH409ataYA=;
+	b=WRd3d7P10guqCgm0gMrRlLEAG5n2m//9FiWrWJEBAGVHlD98iPvkibBrlCEhT2gZeysw
+	 eK768ZoMGNF5Y9/mgim7VplicL1wzsojMzMeE6T9WN5YKG7xeKbytcSBt6pSLjTkJkKl6
+	 NCi4Lxq77A2cx2HJlrrMmUuPobgNnaLkqf+ZuIRcH4gvKT1+MjjWSWEL/PQD8yE550p8c
+	 wShUvypvVddxXTo08mAASxvH2R+nLSLq5ekbFuOL+5M48MScDrGoAoKIVauxV6OwELJmw
+	 QCPygZbv7Ee798RUVCFVIPPh4fb3ABZUuBGKkT4/smiYV72+NuG8y7o5nE25J5O2l4w==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797608980;
-	bh=I5sOdZ8psYIQ4XWPc99zcL1OG96nndNhWYONZeoB2vY=;
+	s=default; t=1797608981;
+	bh=3ErUjMpjwlZls41ALwfMfyPOgfCGmG3lBdH409ataYA=;
 	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=pE3SjzJyoERzJV3TC75+i7MD/EiNEyMV31AMQStfMm1wMEOq286DLClUqn4UzXbbo
-	 xKdklyP7WJhJuCxhgQKMiD5Ba0xzjzhYJgUCTz2L2R4TS3jxuprF9qDeqKcn/l1HhJ
-	 BpvT+WkjBPVvP2IrSfpuVysoOA35EPjEZsuW6lu/b4OP+h+kkaN9E3ARGHNNtHPBpS
-	 M5aVJFXHhYICYaqrenfkhgqu3IbG1QK4EHMwhdzpRjmNd3orAf/jZ8Qbi4ZnbScM87
-	 vlpRTzec6xYKmpkkO1lRiBpkCHFAfEvz7PP+Sz7nsyVmvRAKOuevcC0EMqkXWIuPg4
-	 CTVIvKT4ZVjIQ==
+	b=cCT6kYkPIDrVOVskeuRrI2huyZc/bScBns3mnADqszUpqhyJMvb4DOVIoA9HX9rJv
+	 yVfOGdhyWsxSX8mE9Wtq85FLQx8K97cZmKRWCxicL5cUqFOgHLWXcYmlPX86eSOAxw
+	 q71rSzXKDW5GY185ajAfsflfJQsTwJS5A/+U3ViH37UVq752v52eS1YNJr6sRPzSEa
+	 1Q9cdvMWQAKV2P71jJzO+7bf5TCjO1h9r3RYyM6ZhIlBrCZSK7mULtkcQwjJQE1mZD
+	 Qb6B++skatz+BLJQvpVF9hGc9r0+2004YXF9Kt+kJ96g0fdI8XBOhFimwGt3l/5IFE
+	 5Zzgodd7LB1mA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 53C5F41071;
-	Fri, 18 Dec 2026 15:49:40 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1684C607D4;
+	Fri, 18 Dec 2026 15:49:41 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id C1C9C2B1
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 15:49:38 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 25BCF364
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 15:49:39 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B3A5840D6C
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 15:49:38 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 183C340CE7
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 15:49:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Up4Gc9O5ZL5Z for <intel-wired-lan@lists.osuosl.org>;
+ id Dm4JFPMs232w for <intel-wired-lan@lists.osuosl.org>;
  Fri, 18 Dec 2026 15:49:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B897640CE7
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E9AB240D61
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=UrWgLNaJ
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp4.osuosl.org (Postfix) with ESMTPS id B897640CE7
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=AGKDSq7n
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id E9AB240D61
  for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 15:49:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BC131414C0;
+ by tor.source.kernel.org (Postfix) with ESMTP id 5C4E362962;
  Fri, 18 Dec 2026 15:49:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8535C1F000DB;
- Fri, 18 Dec 2026 15:49:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECB711F000E4;
+ Fri, 18 Dec 2026 15:49:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797608976;
- bh=I5sOdZ8psYIQ4XWPc99zcL1OG96nndNhWYONZeoB2vY=;
+ bh=3ErUjMpjwlZls41ALwfMfyPOgfCGmG3lBdH409ataYA=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=UrWgLNaJapi+bpAtLronlp2ErpfxEIRSOt+7C/5Htnivjg/i2WWoMXPjsMo/dn8bJ
- Hp07ttuxgMye4W9NOKIJIOF6fbb987dbSIyKwfFCzfZZUsXNuAJqUfsEdFUp4+VlPZ
- 5ujEI0Rn+r6e7iJorg6QHj98XgljhAkTYgO1ML2ctrxl9N8EMW0OTPiN22uKEl8CXd
- CNF5T88AbmfGwJXzUoIDqWcmzuI7SZMt48+HIVY8NR4A66HEbNuowC+MHOBJKfW8cF
- Sl9duHGCkBuIgKoxcn0tOa8ZWRWwAg1pK2ue0TfGh+H7vc//6RtHy4mMQbcmbuDCmk
- gYqVWQYJYmEuA==
-Message-ID: <sashiko-outbox-278095@kernel.org>
+ b=AGKDSq7nBu9Sscz1Aba9e0hRQrtMBjFkYBNjezviQZCq6i0KyDYTFGcDhNIOR0E+k
+ DFuJiBVddgO93/PVuvuT0YWRb3FsLfkqIpVmm5md4UINLk8ineOll6JyXVrXr6Y5VZ
+ skgl5++jvLKUYIfWhf292wYny4WgdUESjXPC6RhpRNJA5mJDwBEOt3phQ0I2tQE/K/
+ 9+71/A6EH9J10H3Dt+Da2brTHuSazSYoPsCEr/NsOT63Gb589Psu56mOU1Da7/z+/E
+ KKLr1WTb8K/BlX9mJP00wDJ8PLA/efAYvl6Miwq4dQ0pZb5ynLHGP90k2BvDKB5gi3
+ ZDk70C/ctySwQ==
+Message-ID: <sashiko-outbox-278094@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v10 4/5] igb: keep the stack's Rx queues that still
- have an XSK pool
+Subject: Re: [PATCH net v10 3/5] igb: fix RTNL assertions when resuming from
+ runtime suspend
 To: "Antonio Quartulli" <antonio@mandelbit.com>,
  intel-wired-lan@lists.osuosl.org
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261217154909.2455384-5-antonio@mandelbit.com>
+In-Reply-To: <20261217154909.2455384-4-antonio@mandelbit.com>
 References: <20261217154909.2455384-1-antonio@mandelbit.com>
- <20261217154909.2455384-5-antonio@mandelbit.com>
+ <20261217154909.2455384-4-antonio@mandelbit.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 15:49:36 +0000
+Date: Fri, 18 Dec 2026 15:49:35 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -130,79 +127,156 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] igb: data race between igb_rtnl_resume_task() and system
-  __igb_resume()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] igb: deferred NAPI linking breaks AF_XDP busy polling in
+  xsk_bind()
+- [Medium] igb: igb_rtnl_resume_task() races with __igb_resume() on
+  queue counts
 --
 
-commit 1c1c9b6ef64075ba95336072ed5146089d7867b5
+commit 3e5364a49bfd01de3631db4c75344cddbf3aec81
 Author: Antonio Quartulli <antonio@mandelbit.com>
 
-igb: keep the stack's Rx queues that still have an XSK pool
+igb: fix RTNL assertions when resuming from runtime suspend
 
-This commit adds igb_set_real_num_queues() and calls it from __igb_open()
-and igb_rtnl_resume_task() so that lowering queue counts keeps the stack's
-real Rx queue count up to the highest queue that still has a zero-copy XSK
-pool.
+This commit avoids RTNL assertions during runtime resume by deferring
+netif_set_real_num_queues() and igb_set_queue_napi() to a new work item,
+moving the RTNL assertion out of igb_write_rss_key() into igb_set_rxfh(),
+and dropping packets for out-of-range TX queues until queue counts are
+updated.
 
 > diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethe=
 rnet/intel/igb/igb_main.c
-> index 8d6a0dee69e76..b769ce9b7a3e7 100644
+> index 5aefc605a464a..8d6a0dee69e76 100644
 > --- a/drivers/net/ethernet/intel/igb/igb_main.c
 > +++ b/drivers/net/ethernet/intel/igb/igb_main.c
 
 [ ... ]
 
-> @@ -4202,9 +4225,7 @@ static void igb_rtnl_resume_task(struct work_struct=
- *work)
+> @@ -4173,10 +4176,51 @@ static int igb_sw_init(struct igb_adapter *adapte=
+r)
+>  	return 0;
+>  }
 > =20
->  	rtnl_lock();
->  	if (netif_running(adapter->netdev) && adapter->num_q_vectors) {
-> -		if (netif_set_real_num_queues(adapter->netdev,
-> -					      adapter->num_tx_queues,
-> -					      adapter->num_rx_queues))
-> +		if (igb_set_real_num_queues(adapter))
->  			netdev_err(adapter->netdev,
->  				   "error setting real queue count\n");
->  		/* PCI error recovery unlinks them, igb_up() links them again */
+> +static void igb_link_queue_napis(struct igb_adapter *adapter)
+> +{
+> +	int i;
+> +
+> +	for (i =3D 0; i < adapter->num_q_vectors; i++)
+> +		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
+> +}
+> +
+> +/* Some settings need RTNL, which isn't held when resuming from runtime
+> + * suspend: apply them from here instead, if the device is still up. Res=
+ume
+> + * it before taking RTNL, which a runtime suspend takes too; then no res=
+ume
+> + * or suspend can run until pm_runtime_put(). A failed resume is caught =
+by
+> + * pm_runtime_get_sync(); there are no q_vectors after a system suspend =
+or
+> + * shutdown that started after the runtime resume.
+> + */
+> +static void igb_rtnl_resume_task(struct work_struct *work)
+> +{
+> +	struct igb_adapter *adapter =3D container_of(work, struct igb_adapter,
+> +						   rtnl_resume_task);
+> +	struct device *dev =3D &adapter->pdev->dev;
+> +
+> +	if (pm_runtime_get_sync(dev) < 0)
+> +		goto out;
+> +
+> +	rtnl_lock();
+> +	if (netif_running(adapter->netdev) && adapter->num_q_vectors) {
+> +		if (netif_set_real_num_queues(adapter->netdev,
+> +					      adapter->num_tx_queues,
+> +					      adapter->num_rx_queues))
+> +			netdev_err(adapter->netdev,
+> +				   "error setting real queue count\n");
+> +		/* PCI error recovery unlinks them, igb_up() links them again */
+> +		if (!test_bit(__IGB_DOWN, &adapter->state))
+> +			igb_link_queue_napis(adapter);
+> +	}
+> +	rtnl_unlock();
+> +out:
+> +	pm_runtime_put(dev);
+> +}
 
 [Severity: Medium]
-Can igb_rtnl_resume_task() race with system resume on adapter->num_q_vector=
-s,
-adapter->num_rx_queues, and adapter->num_tx_queues?
+Can igb_rtnl_resume_task() race with system sleep resume on
+adapter->num_q_vectors, adapter->num_tx_queues, and adapter->num_rx_queues?
 
-When pci_pm_suspend() runtime-resumes the device before igb_suspend(),
-__igb_resume(dev, true) queues adapter->rtnl_resume_task on the non-freezab=
-le
-system_wq, and __igb_shutdown() does not cancel or flush it.
+When a runtime-suspended active device enters system suspend,
+pci_pm_suspend() calls pm_runtime_resume() before igb_suspend(), which
+schedules adapter->rtnl_resume_task on the non-freezable system_percpu_wq.
+__igb_shutdown() does not cancel it.
 
-During system resume, device_resume_early() re-enables runtime PM while the
-device is still RPM_ACTIVE, so pm_runtime_get_sync() returns immediately.
-Since __igb_resume(dev, false) runs igb_init_interrupt_scheme() without
-adapter->rpm_lock or rtnl_lock(), igb_rtnl_resume_task() runs concurrently:
+On system resume, device_resume_early() re-enables runtime PM with status
+still RPM_ACTIVE before igb_resume() runs.  In __igb_resume(dev, false),
+igb_init_interrupt_scheme() runs without rpm_lock or rtnl_lock():
 
-CPU0 (system resume)              CPU1 (kworker)
+CPU0 (system resume)              kworker
 device_resume_early()
   pm_runtime_enable(dev)
-__igb_resume(..., false)
-  igb_init_interrupt_scheme()
-    igb_set_interrupt_capability()
-      adapter->num_q_vectors =3D ...
+device_resume()
+  __igb_resume(dev, false)
                                   igb_rtnl_resume_task()
-                                    pm_runtime_get_sync()
+                                    pm_runtime_get_sync(dev) -> 1
                                     rtnl_lock()
-    igb_alloc_q_vectors() fails
-      adapter->num_rx_queues =3D 0
-      adapter->num_tx_queues =3D 0
-                                    igb_set_real_num_queues() <-- data race
+    igb_init_interrupt_scheme()
+      mutates num_q_vectors,        reads num_q_vectors,
+      num_tx_queues, num_rx_queues  num_tx_queues, num_rx_queues
+                                      <-- data race
 
-igb_set_real_num_queues() can then read zeroed counts on allocation failure
-(causing netif_set_real_num_queues() to fail with -EINVAL) or transient MSI=
--X
-counts before an MSI fallback.  Canceling adapter->rtnl_resume_task in
-__igb_shutdown() would prevent it from racing with system resume.
+If igb_init_interrupt_scheme() falls back from MSI-X to MSI or zeros the
+counts on allocation failure, igb_rtnl_resume_task() can pass inconsistent
+or zero queue counts to netif_set_real_num_queues(), triggering spurious
+-EINVAL errors or temporary TX/RX queue count mismatches.
+
+Serializing igb_init_interrupt_scheme() on system resume against
+igb_rtnl_resume_task() would prevent this data race.
+
+[ ... ]
+
+> @@ -4246,7 +4290,8 @@ static int __igb_open(struct net_device *netdev, bo=
+ol resuming)
+>  	for (i =3D 0; i < adapter->num_q_vectors; i++) {
+>  		napi =3D &adapter->q_vector[i]->napi;
+>  		napi_enable(napi);
+> -		igb_set_queue_napi(adapter, i, napi);
+> +		if (rtnl_held)
+> +			igb_set_queue_napi(adapter, i, napi);
+>  	}
+
+[Severity: Medium]
+Does skipping igb_set_queue_napi() during runtime resume permanently break
+AF_XDP busy polling when an AF_XDP socket is bound on a runtime-suspended
+interface?
+
+During runtime suspend, __igb_shutdown() -> igb_down() unlinks all queue
+NAPIs.  When userspace then binds an AF_XDP socket, xsk_bind() holds
+rtnl_lock() across xp_assign_dev() -> igb_xdp() -> pm_runtime_get_sync(),
+which runs __igb_open(netdev, true, false) and defers NAPI linking.
+
+Because xsk_bind() keeps holding rtnl_lock() until after it returns from
+xp_assign_dev(), igb_rtnl_resume_task() cannot run before xsk_bind() checks
+rxq->napi:
+
+net/xdp/xsk.c:xsk_bind() {
+	...
+	if (qid < dev->real_num_rx_queues) {
+		struct netdev_rx_queue *rxq;
+
+		rxq =3D __netif_get_rx_queue(dev, qid);
+		if (rxq->napi)
+			__sk_mark_napi_id_once(sk, rxq->napi->napi_id);
+	}
+
+Since rxq->napi is still NULL, __sk_mark_napi_id_once() is skipped and
+sk->sk_napi_id stays 0 for the lifetime of the socket, disabling AF_XDP
+busy polling.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217154909.2455=
-384-1-antonio@mandelbit.com?part=3D4
+384-1-antonio@mandelbit.com?part=3D3
