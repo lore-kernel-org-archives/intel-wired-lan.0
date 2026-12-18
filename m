@@ -2,164 +2,141 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A74606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 13:31:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1101606A685
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 13:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=5Ppro9Wm;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=GFWMHgkh
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=OI7WzKzQ;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EmcDvgU0
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 94E7B81E51;
-	Fri, 18 Dec 2026 13:31:55 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7E64281F53;
+	Fri, 18 Dec 2026 13:42:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ttlooeO1TAHJ; Fri, 18 Dec 2026 13:31:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D298C81E56
+ id FR8JFdzMyikV; Fri, 18 Dec 2026 13:42:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A0BB981F81
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797600714;
-	b=Gnzk+XFGkwOxObgcks2LQ9ak0aY0+/UXlV1fYxs6pbwhbQqcnn1hP5EwfMfD8tv4Jf2T
-	 5xQIJe0Wi4yYWA5w+bDHE7y6zMGUdPAhGRQulY4R8KCLo1mevW7ekPADSYbrBwN0qu8nr
-	 msexWQW4TiZWW1NHfhUcCis4JEuqMBfeyU2HySk+PA4CF1zCQ6swflUmWr+e5rEDwkcjh
-	 OaFmqbTH2ytrPcJTs/lA6ZdzbX56moBObOXi9pbiRWnxFdPn+4YyrOj71VupmmxFVYFod
-	 xqaLQLFVn9BjIoWhjmXRuHmEIY4wIc6N7hsRMSbpJGrlCPlb7SWzhI0CaBrWZl7hD1Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797601329;
+	b=fY1E2MEZLX9V9abkuzgf3W1+MBtrGKHXT/RKJK251HRZeO98N8fZ/Kmw7k4R2gBaEh8f
+	 RPtRi9XPI7KyB30XUEP9Ee/xvEKo3rZ2JtJt+UvIzvlka+Mpf5yTg1eQpuN0Sj9hQp6d8
+	 326T/zjw2E3hr1RjHdgsrlIrb2xQi7icajXADj9wjGsmRRyindEletRMmEBsw5N85p0DV
+	 MN9ZcT7DBQPmzNpfiCVyTYxDbpaUb3yNr4693QjtXWvTTDRjAd7hlFfEOAsJUVwjU+Wgl
+	 kzIbtynEFWknbQC4mk0Bv7TbJRd3dXdUSxgLpBFymfhJ3TFgmNGFNbptIKwiBY9WO4g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797600714;
+	c=relaxed/relaxed; t=1797601329;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=ONyTBGyzm1/D7qqsguR0hyJlwfhj9z3rB4j2isXemm0=;
-	b=GAS7i45MSNbYUgbvvLHsZ1ZCnCfEB3QXSfS8fVZlLeAZLGQF7KgD7p85t4GqWt1xi7+C
-	 8bCsCi7puEurf26WQrWKG7rI+DL6guyrwyf0XhMG0O3tt2lHrkVM12R1fumF2PXBcXUA5
-	 f3C/Vig9QDVPNkpf/Da3XGQJBgKIeO6AW8KWqlozXxS2rnrgAOzs3OU/TEM5dtk1LlsdP
-	 QOeu8qp21Mt97vHfAGDie17+ZUoKCloW/k+aI3OhMsTi3m9LcJiTAODc6VZSkjQidCA0r
-	 gpS7PNa0jJGjFOa80kTrv7+YzEdiIewxSnG3rz4O3A2/hU+yxFVGzOeawtv1rhHXgoA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=BbgPYjKBTpiG/HexKF9zMcY3JMAG5MO9my/tECbVyys=;
+	b=CXlbmaGDecI8g3bBkLMYcGEPFly860AFtnRnxPs2woD0hYFE+ATpSfvpg0hzjOnR0tYf
+	 Zl69ybld3VmIke5eneebZWfqjF/zM/XxEcT6ojiXOC8eyH5TKU31C6G4IQGFOTuk97Zqj
+	 oiyH/YPct6rQjzvBiaF2nR82F0Uv2fs0wgBL4p7iCzuzaMKyQ3Ir7RHVUDfXd9EN3qVXX
+	 GkbSpYRH2EGAMxFyYb/P4lQ2aA8U+Jyy6U2YTOEUgE+KdUsryFI9Ba5JjnS17ofl9+Upk
+	 W0ZQxVX6QvhC7kpixUr8Zp96VgeCIiqfRZ/JhJIKvGaGXWrTpeSHdv+T7k8eWCBbw7Q==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797600714;
-	bh=ONyTBGyzm1/D7qqsguR0hyJlwfhj9z3rB4j2isXemm0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	s=default; t=1797601329;
+	bh=BbgPYjKBTpiG/HexKF9zMcY3JMAG5MO9my/tECbVyys=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=5Ppro9Wm/AjqQgRlW2dS2mKU+F4uemUXz2R007MA/NrAwjwAQnJmCHoAqs3BP5BLj
-	 qmYeK1sY5dQ+GU4oaosMN+aZAVIU5mSCh6DmwhCBmnE4nLp77UvOTS6g8seqjHTm6X
-	 ztjKE6LWlb8EjnRrrdKyYI3366tZJl+0EtouYH/P/Ph7DU74+HWlxphbA8eWEb1TvN
-	 aWm1cXBYJ8Zatg0J50k1utg1LYjYmnCqPYc3Rx3S6HMuBDKo/TT00KsdMK/UNSMo3e
-	 1un7Bd+/cbNPVXf3D37uG+gk7+8/a6IU91IODL9JXlKygwtiemTah9NQSSCHWRKbQ2
-	 iwGLK2knL1/uA==
+	b=OI7WzKzQTTB0iJogSIOKRKBfaAJ7S6kw5IUm6lFoDBMPAodfiZiKyowJHujtZB0O8
+	 jm6+U25oIqCMdLn22DfL6yWqBdLw256Bsv8YyR7b1clR6ihIYtgSORqBZ11ZLFNc5t
+	 pJg/nv1coK9NaPySXSN3pEFry5JJS0Am+4nK7NiYQRrwQH/ldxPRVmLMYxN9j2X7F7
+	 wM9BseVUKtf2AlPzPi4IL14KUQ62kCHnJnIr7s+GQrqxyL7VKfs125VBECNfRWvt3/
+	 aYL8k9qMqoZlxLFpr5KlF+xSxdgWNYfxXtfXZfbouLv1wAbg5636nYiFn/UDLdHsDu
+	 pUYiAd8vPlIOg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D298C81E56;
-	Fri, 18 Dec 2026 13:31:54 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id E6C66F3
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 13:31:52 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A0BB981F81;
+	Fri, 18 Dec 2026 13:42:09 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 22ECBD7
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 13:42:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id D8C846071C
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 13:31:52 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 149A8402F5
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 13:42:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LRM2BNhdYJpv for <intel-wired-lan@lists.osuosl.org>;
- Fri, 18 Dec 2026 13:31:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4A88E606C6
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=185.125.188.123
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.188.123;
- helo=smtp-relay-internal-1.canonical.com; envelope-from=aaron.ma@canonical.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=canonical.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (4096-bit key,
- unprotected) header.d=canonical.com header.i=@canonical.com
- header.a=rsa-sha256 header.s=20251003 header.b=GFWMHgkh
-Received: from smtp-relay-internal-1.canonical.com
- (smtp-relay-internal-1.canonical.com [185.125.188.123])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 4A88E606C6
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 13:31:50 +0000 (UTC)
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id A9FBC3F830
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 13:31:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20251003; t=1797600708;
- bh=ONyTBGyzm1/D7qqsguR0hyJlwfhj9z3rB4j2isXemm0=;
- h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
- To:Cc:Content-Type;
- b=GFWMHgkhQyL+XZfhPDKSvH53ybpc8V8kntMfeSsugEW0ljWh/OVWkkqxy6FKQeL9Z
- 5cDvq+fTcQhobTTyexmsNTZNvm3jO5GZzToxpZ0MIa2Vnh6/IFEtfBDRb7S1dyUBKx
- QY3L9xJ9HG4+LjnxkWpX41TIv5uhHkGlwCeGqMaNiEecJfe7bNm1JBMUkaw4+JYvzD
- 1NYuTcFa9ZMEqM+e0GNQbr94GIF5YCXhbSVz2AxhbWYtUbjUyYk4cBy+qTfFWeZD/g
- scEw1jYKsO+mkcSY56yyJystJ5DcxW4OOVeXKITS+dr4ijmuD0LCIiQ0jH2hOh3SBi
- gIf0Pa3zkDIBB4g4Y+XGzl4QrmIOw31/jDyYSiPjjlGik2C9HLdHFsQ7EpcclpZ6Zi
- t7dn/Z5J01s6HxiqJXypgoxoJZppPxpGOK8vdff4uj/MYCTZugxO5bZH/Km3MM8uFF
- as3Ooi16JsKPBv8rwzKweW0Yiwz1ZM5W/Dvzzjk2vTOQe6t76wyH+2S+bPrZLtpgFB
- TWQvAnaeR5ACYE6XvSfG+BM7Usbd9JCf7B6nHx0x5Ztj9lpMmQACXfbvDQdSG6Xl3F
- cNdr5B6mOJCLTjK7kzwKi9P7gYKQXw+Yhk4nVXzjS/HEMVUF5PydixE9xff36OlPfx
- BEwCoDRUSBslsrJ1UL2nxVTU=
-Received: by mail-dl1-f69.google.com with SMTP id
- a92af1059eb24-1b5fdc87a7eso1749480c88.1
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 05:31:48 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797600707; x=1798205507;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=ONyTBGyzm1/D7qqsguR0hyJlwfhj9z3rB4j2isXemm0=;
- b=w462qk7uWNdbNcVU7+TJ+XoJhC6kwjD+yy9Z+UPTVP1ZcM4QnAV9y7GgWMag43E2X2
- RaK+fNf9e+M+KqRRKoAOEwp8HKxWNOp5ZwO2BNRqzr47200U3NCVGpZ0P/585WBhIE7S
- yMKLyfLuopC9/bj8XS/go613xQUapjOaFnK+jH7K8PYIiRR0g8L8G7jNTfbX8b9Akod5
- Vvov4dswRAgRM2OGJ9J+2jm5IUwfjjdxdarkDaHFs/zIqVMv59dGgfnYhLecAtp1RI/4
- 3R/+T1y81Du28iKjS3vgJhOK+zjDcBBFjgPVyOerc8E2l6wC2UhGbZT8DGCFbr+310Em
- WThQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHvfk4aKAUbjPRAhv2Z+AnL3WQvuxoiTjrjgdBHMArKIF8oJBBklitnDTGMskx3JesPuZX7y+rjUMYlOS6IKak=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uHRuhLEI3DXCQWj5Dxb76/NxrOad7w2Tw2wm9cxDCHnp15s32y6
- 4NQJssdb51Qk+PIEe30Od3hG2q+ujph0+NciQJGHFvL9FGt9iwVVYQHjW3B2IorlF0Oja8nvERJ
- Z32I5x4+k0LH7quDt1DoG/+3yXOg2Ei4k8RwuuFby/9VDXKUsiUFIeAOlUd8oY/BKh51n3oCmkE
- q8+YRBbl1/+sOOGUxNunqSA36dzOyk3OY562F21dw9VfrAGW7U2ndlsPqNkCknYQ==
-X-Gm-Gg: AZFdTZdg5A2wcFbjgcmtnDyiXMigQVwHc0m8iw2AB7rC3RjROuiy8Iw+CrRObXHPjHB
- b23nDn+EdetiFK0kQzRa9bR5jeM43L2BMgXLEwas4JB3Uh5Wf2nNEXBw91hjl8gE9JUuPoKChog
- TTOFrzBkubD2W3hC+eqEwU6fVG9pD7B2ABb7FemB1+m74/y2+Ehy5KJUmt9mGG3q/9UmCLDLl5S
- RZ1zZO29dL/TkBpVuV9Wpx4V5/2ka/sb+ZpEVW+Q/a6Yyb8cWYy7z/4M+jXiRnv2sHSovW1Tyej
- MjmhV/HMsmnWkxRjxrIxjFf93GgQODle2BaDTvEkwIlBe/2BCEIiuIxatANxG/LD4MCR23oTEKZ
- 2kJBK
-X-Received: by 2002:a05:701b:5b:10b0:1bb:cd1b:ced with SMTP id
- a92af1059eb24-1bc0788eed0mr5499721c88.11.1797600707038; 
- Fri, 18 Dec 2026 05:31:47 -0800 (PST)
-X-Received: by 2002:a05:701b:5b:10b0:1bb:cd1b:ced with SMTP id
- a92af1059eb24-1bc0788eed0mr5499704c88.11.1797600706559; Fri, 18 Dec 2026
- 05:31:46 -0800 (PST)
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wrgHb7TuczGC for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 18 Dec 2026 13:42:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 14A9240128
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=192.198.163.16
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.16;
+ helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
+ header.a=rsa-sha256 header.s=Intel header.b=EmcDvgU0
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 14A9240128
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 13:42:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797601329; x=1829137329;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=BbgPYjKBTpiG/HexKF9zMcY3JMAG5MO9my/tECbVyys=;
+ b=EmcDvgU0YCUu2BSKCHSNEtlzegyzKPcu9dzKLYsP5CjKKKq6nrMVUtkb
+ JXoowpirSI/R7BtsSoCm6v3czHHKB6ngzOECLyf6SMOqqy/VZkkwjICZr
+ icnz2087aOHgyT9WLdHAhRiguxyb2mZzwAKWMhqTFCW0q+EddOxRLEav3
+ IepmTWDqE5B8m40NP46yIIHawP5IPmvs686ncqXyhF6IiaqWdf0jxl5qu
+ 8hg4QXI0WVVOkv0ASSDx4zqQxcovlal246ZcFKVZrVTImHot59bbpUQ3Q
+ 4Mvxc4CfeiBhtliw+fGeGiKRJ3EN7O4fHXKIhro8K7bSq7mIMDG6tTeFP Q==;
+X-CSE-ConnectionGUID: 4VA12fn7TLm9vokrZGPoDw==
+X-CSE-MsgGUID: 5X1Zu+GBSTConWZz2gW9Aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6786937"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6786937"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 05:42:07 -0800
+X-CSE-ConnectionGUID: +aUU9xw1Tiqn5AzBfdKxIQ==
+X-CSE-MsgGUID: x816aYqKTn+ZKp/yxfGeCg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17923563"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993)
+ ([10.211.93.152])
+ by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 05:42:00 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+ (envelope-from <lkp@intel.com>) id 1xeYDe-000000004cT-1EGu;
+ Fri, 18 Dec 2026 13:41:58 +0000
+Date: Fri, 18 Dec 2026 14:41:56 +0100
+From: kernel test robot <lkp@intel.com>
+To: Richard Cheng <icheng@nvidia.com>, bhelgaas@google.com,
+ dave@stgolabs.net, jic23@kernel.org, dave.jiang@intel.com,
+ alison.schofield@intel.com, vishal.l.verma@intel.com,
+ karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
+ ogabbay@kernel.org, yangxingui@huawei.com,
+ James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+ jeff.hugo@oss.qualcomm.com
+Cc: oe-kbuild-all@lists.linux.dev, iweiny@kernel.org, ming.li@zohomail.com,
+ carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
+ qat-linux@intel.com, dmaengine@vger.kernel.org,
+ linux-media@vger.kernel.org, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org
+Subject: Re: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
+ failure after reset
+Message-ID: <20261218143620.oMf2NyBE-lkp@intel.com>
+References: <20261217091617.24097-7-icheng@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208080908.109246-1-aaron.ma@canonical.com>
- <003f6452-e9c9-4a76-880c-a4e1fea5425a@intel.com>
-In-Reply-To: <003f6452-e9c9-4a76-880c-a4e1fea5425a@intel.com>
-From: Aaron Ma <aaron.ma@canonical.com>
-Date: Fri, 18 Dec 2026 21:31:34 +0800
-X-Gm-Features: Aa3M54oxI-sqrir633hWOmPwURFT7SHv2SJYFTGBc6s7caZfEK5q3N8X8mkLha0
-Message-ID: <CAJ6xRxVdV6NX+BM=sgs_dZ27mQkFB7Jo5NAcJju9AbwBLGE-Zg@mail.gmail.com>
-Subject: Re: [PATCH net v4 1/2] ice: restore DDP state during PFR recovery
-To: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, netdev@vger.kernel.org, 
- Petr Oros <poros@redhat.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>, 
- Jakub Kicinski <kuba@kernel.org>, Qi Zhang <qi.z.zhang@intel.com>, 
- Beilei Xing <beilei.xing@intel.com>, Yahui Cao <yahui.cao@intel.com>, 
- Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org, 
- Paolo Abeni <pabeni@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217091617.24097-7-icheng@nvidia.com>
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -170,76 +147,85 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_NONE autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 10:33=E2=80=AFPM Przemek Kitszel
-<przemyslaw.kitszel@intel.com> wrote:
->
-> On 12/8/26 9:09 AM, Aaron Ma wrote:
-> > During system suspend and resume, affected adapters can lose firmware
-> > DDP, Double VLAN Mode (DVM) recipe, and offloaded UDP tunnel state. On
->
-> expanding a bit my last comment, after additional tests and twiddling
-> and cross-checking with Petr's stuff in flight.
-> perhaps it would be worth re-posting your series with Petr's fix, and
-> one from me (feel free to cherry-pick both), one PR that is overall
-> sashiko clear and fixes (as the main purpose) real bugs found outside
-> of intel is most likely to get merged this year ;)
->
-> I have read back the boost TCAM before and after a PFR on E810-CQDA1,
-> E810-CQDA2T, E810-XXV (your card), E810-C and E830. On all of them:
-> - a PFR wipes the VXLAN/GENEVE entries of the resetting PF, and nothing
->    programs them again (an upstream bug, not only on resume);
-> - the DVM entries, the DVM recipes and the package survive a PFR.
->
-> So the package is most likely lost at suspend, not by the PFR:
-> ice_prepare_for_shutdown() shuts the control queues down with the
-> "driver unloading" flag, as rmmod does, and FW drops the package once
-> all PFs did that. The PFR on resume does not download it again.
-> Please describe it like that in the commit message.
->
-> For v5:
-> 1. Keep the package reload on PFR.
->
-> 2. Drop ice_dvm_update_dflt_recipes(), unless you have a readback that
->     shows the recipes lost while the package stayed loaded.
->
-> 3. Keep udp_tunnel_nic_reset_ntf(), for every PFR, as a separate patch
->     with Fixes: a4e82a81f573 ("ice: Add support for tunnel offloads").
->     Petr's "ice: replay UDP tunnel ports after a core or global reset"
->     skips the PFR on the wrong assumption that a PFR keeps the table;
->     would be best to agree with him on one call site for all reset types.
-> https://lore.kernel.org/netdev/20261209143152.1367868-2-poros@redhat.com
->
-> 4. Split out the service task part. Stop the task at the beginning of
->     ice_unload() and in ice_deinit(); ice_remove() is covered by Petr's
->     "ice: stop the service task before the PF is unloaded".
->
-> 5. Then drop the reg_state checks and the rtnl_lock() calls, they are
->     not needed. rtnl under adapter->rebuild_lock also deadlocks with
->     ice_dcbnl_devreset() on another PF, which waits for its reset under
->     rtnl (until my "ice: don't wait out a reset in ice_dcbnl_devreset()",
->     now in Tony's dev-queue, lands).
-> https://lore.kernel.org/netdev/20261102105346.30739-2-przemyslaw.kitszel@=
-intel.com
->
-> 6. Keep the PFR quiet when the package stayed loaded (no "already
->     present" message on every PFR).
->
-> 7. One Fixes: tag per patch.
->
+Hi Richard,
 
-The patches will be split into four: package reload (1/4), tunnel replay (2=
-/4),
-service task stop (3/4), Flow Director (4/4).
+kernel test robot noticed the following build warnings:
 
-I've written to Petr on his thread, asked if I can carry it in my
-series to complete the rework.
+[auto build test WARNING on awilliam-vfio/next]
+[also build test WARNING on pci/for-linus drm-misc/drm-misc-next linus/master awilliam-vfio/for-linus v7.4-rc7]
+[cannot apply to linux-review/Richard-Cheng/PCI-MSI-Skip-MSI-MSI-X-restoration-when-config-space-is-inaccessible/20261116-145228 pci/next next-20261217]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Thanks,
-Aaron
+url:    https://github.com/intel-lab-lkp/linux/commits/Richard-Cheng/PCI-Report-inaccessible-devices-during-state-restoration/20261217-171611
+base:   https://github.com/awilliam/linux-vfio.git next
+patch link:    https://lore.kernel.org/r/20261217091617.24097-7-icheng%40nvidia.com
+patch subject: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration failure after reset
+config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261218/20261218143620.oMf2NyBE-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218143620.oMf2NyBE-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218143620.oMf2NyBE-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5164:6: warning: variable 'rc' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+    5164 |         if (!restore_status) {
+         |             ^~~~~~~~~~~~~~~
+   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5168:6: note: uninitialized use occurs here
+    5168 |         if (rc) {
+         |             ^~
+   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5164:2: note: remove the 'if' if its condition is always true
+    5164 |         if (!restore_status) {
+         |         ^~~~~~~~~~~~~~~~~~~~
+   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5162:8: note: initialize the variable 'rc' to silence this warning
+    5162 |         int rc;
+         |               ^
+         |                = 0
+   1 warning generated.
+
+
+vim +5164 drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+
+  5155	
+  5156	static void hisi_sas_reset_done_v3_hw(struct pci_dev *pdev, int restore_status)
+  5157	{
+  5158		struct sas_ha_struct *sha = pci_get_drvdata(pdev);
+  5159		struct hisi_hba *hisi_hba = sha->lldd_ha;
+  5160		struct Scsi_Host *shost = hisi_hba->shost;
+  5161		struct device *dev = hisi_hba->dev;
+  5162		int rc;
+  5163	
+> 5164		if (!restore_status) {
+  5165			hisi_sas_init_mem(hisi_hba);
+  5166			rc = hw_init_v3_hw(hisi_hba);
+  5167		}
+  5168		if (rc) {
+  5169			dev_err(dev, "FLR: recovery failed rc=%d\n", rc);
+  5170			clear_bit(HISI_SAS_REJECT_CMD_BIT, &hisi_hba->flags);
+  5171			scsi_unblock_requests(shost);
+  5172			clear_bit(HISI_SAS_RESETTING_BIT, &hisi_hba->flags);
+  5173			up(&hisi_hba->sem);
+  5174			return;
+  5175		}
+  5176	
+  5177		hisi_sas_controller_reset_done(hisi_hba);
+  5178		dev_info(dev, "FLR done\n");
+  5179	}
+  5180	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
