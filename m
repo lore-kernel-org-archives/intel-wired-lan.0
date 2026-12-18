@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA1F606A32F
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 16:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AD4606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 16:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=5AuY9+Ck;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HT8MUjA/
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=R5q6aks1;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AcV1hqlq
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id AE58540BEC;
-	Fri, 18 Dec 2026 16:18:31 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 71E35606FA;
+	Fri, 18 Dec 2026 16:18:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HVGMR4yz_YpA; Fri, 18 Dec 2026 16:18:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E6D4340CB0
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797610711;
-	b=J9MUqLF6lg+zURWoeNEesDd6NESt6mUua8qTc7kBb+4u2UnbzBB5OmCj1JnDwviCwxqi
-	 C7vwxKTtD1KeBMDCMyM04PEGKC5cMelWJA+V6I0wZNpTEa2FjZWXGubsL6N5qQ5MGXlrX
-	 JOfj4Hsq2C6nFEsbKFqFLQYhWJ8lk/k6jnNLMdLnH1zCcA3/OiuIVq0PCVneYl9hwH1pE
-	 4W1Y04Lr9nhOZ0/ySNL/f74cJJhEJFdJhyODnabd79Dn9HX3NTx0eW/kkeQ2R+SV0nWzv
-	 /bcGfviXRIObZaG3bJfXb8g4+Hlzd/7fyWayVPSHsjCKrsK0v8KUEEd1fmAHYb1KShw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QieHVbZ2MQn6; Fri, 18 Dec 2026 16:18:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C1373607D4
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797610712;
+	b=fRdirNSYxnlrC5qBgwemZlWzs4KUqYhbKroGql5sSTSCJUoNpvDpi5KQK307ezJi2wix
+	 fvwCL20NeM4cI/d7N5w3WWFPkf8qXk4ssed0CUBlwByj5RVNzCBGTmjNTun4RtaBype4J
+	 gySpqzZe/bH4/Xd1SNL3Hlbh/MYRXvvir2cV82hkZ9g0zEhF8PAq562FIVStXpfH7EK/V
+	 CTRRex2pnF7E3vXJFdaj/5BubM5fXPghlC+2UszRBXi/PcN2L9GfHC+QLbrNYf7YJOsgV
+	 m0dLjnjTftmQzVlPaYmC4bPMnJMwVIvPbOVfgEcUNzpQrWMt2zSn8eJdD3Qon/vWZeA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797610711;
+	c=relaxed/relaxed; t=1797610712;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,102 +33,104 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=2K30+oLnYAfOp7tfZRAd22+9AkDq6mbv8ddnQ7p7CCU=;
-	b=rN1LFF6S76v928+HRJwPjkH4rfcaG9/hldICr1/DcleHGWxeWRJfwxeFxgIQsIaouQ0i
-	 Nlw6LO4xRNxtNBjTEQWQntrSqvnKFdf0t1QXdaAbCip9YF+Yv59+F4nwszrHTI2LAEjXV
-	 QorjuDG8VzVwoRdo9YIaV1f81vrCCDaP4vp/AoZBJCsn1NE+rCXvUe5nsdrELS5Ksck4m
-	 QsX/UsFMJ12zZf1ahPAfIeVmH0AiktXCsgKKVVTKqWYascWI0mj2S9CH6cN99d2zj3XCB
-	 RSFnhrOHw3WMWFgOEj1ZUquwSt7e7/+pyQ4JkZox30AX45CtxVE7pJ73f3oGqtmo7ww==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=ojMij6hTkseNTZ9n/oiczrPuVXxzi+qllZxC8QYFf3k=;
+	b=QbYIQFPL2k/MO/zCNfN9scHV2V2UB0CCuL51x0D2Gr0riDJ7ql0UjsVnid1M7SD9vBpN
+	 vfpS4c9y/A8ow+U0ipfoGUiKxcKlVPW6xvUqkKU8At2O2XAQD3qKr4GRbzdDg5iMcfUZ6
+	 JJuFsKqZySp91wYxPv8+rLA0ECK+dTVnvB/7bDu2onZYD445Oh0H1HQ0l/gvWadUSbg4x
+	 dBW4BkxccaZjEgnxeRV41EXu9jL69LoHodhKn3vxUDwFWBI77OQZpAlQ+ibl78jD4fYZo
+	 iodKAmPtnhWmgIwpjhpSavliPlZQ3oLYnk5rWYGnkMp/y4eMy9lb7FdNdhCjnycFSzQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AcV1hqlq;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797610710;
-	bh=2K30+oLnYAfOp7tfZRAd22+9AkDq6mbv8ddnQ7p7CCU=;
+	s=default; t=1797610712;
+	bh=ojMij6hTkseNTZ9n/oiczrPuVXxzi+qllZxC8QYFf3k=;
 	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=5AuY9+Cki1V0i6VVT9vTPxZGFO4bs5Mgoby5WHaTVLToBVg1rk5lWV/ueO/pFFlhZ
-	 +FMM9/XfAuCbZ+V9aAI7/eeRIXXud/qP6KhdwM7KWbZqo4/sqfSOCwnNzg2Ml44xzs
-	 pkc7Z1UE25m7GSBtuODiQcBBGSuPStZSm7sVUEzmCo2u+fuKxSspKfaC/ic5mGPyZC
-	 jrDGIj7JhvJTRb2vRYn5KlqUPMS+q0fMYd6HsvzYSIFhD7heM2a02PiU8bZlNSUmCT
-	 /30MOxw+lvs6Olc53Z85msmmuwqgMYysPfsNFRfjQ+EmYXyOj6Ow8Pea7MoB2ZJbyh
-	 ifUJA26RYVi8w==
+	b=R5q6aks1/FGaMQxf618dFOiZxMNZ92ZXn0hbK/scNSxmOrxVLBLTb1ea3fMRtshfJ
+	 ZCc6lSGYIKwd/cZNVgSBjMuBbanbDNHHDn9e47wQhlSUMoPl9YeCqgWdVJq+CMmTBG
+	 2vojoLFZk9lLVMjBzzY+yM2NoGlGSyTP/vASBmOwxaiJg7OQXgkgsJ/TbH0gY7NR41
+	 fMTc1A9QghD7MQMBYUR0rZqHZQXUUt5MP+GC3nisD1xkGWyJGFgPdKuqT8bAcCehg0
+	 2OeUpaK/GAE8XGauTsEBybYEWh/KHLJxYDPxAQsIIHxGsLqzUZdJQQfKTpj9CU/Yv5
+	 5yqL+URTI1BtA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E6D4340CB0;
-	Fri, 18 Dec 2026 16:18:30 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C1373607D4;
+	Fri, 18 Dec 2026 16:18:32 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 7ABEED3
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 03:36:33 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id E9EDAD3
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 03:36:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 60EDE60FA7
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 03:36:33 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id CFF9160FAC
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 03:36:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HWkYHUGttGfk for <intel-wired-lan@lists.osuosl.org>;
- Fri, 18 Dec 2026 03:36:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B1A9160626
+ id thgm71QMiAXS for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 18 Dec 2026 03:36:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2B9D660FA4
 Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip="2607:f8b0:4864:20::646"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2607:f8b0:4864:20::646; helo=mail-pl1-x646.google.com;
- envelope-from=3p6okaw0kaiy1k3rynz1s8kxuqyyqvo.myw@flex--rathodpriyank.bounces.google.com;
+ envelope-from=3qaokaw0kaig3m5t0p13uamzws00sxq.o0y@flex--rathodpriyank.bounces.google.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
- header.a=rsa-sha256 header.s=20260707 header.b=HT8MUjA/
+ header.a=rsa-sha256 header.s=20260707 header.b=AcV1hqlq
 Received: from mail-pl1-x646.google.com (mail-pl1-x646.google.com
  [IPv6:2607:f8b0:4864:20::646])
- by smtp3.osuosl.org (Postfix) with ESMTPS id B1A9160626
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 03:36:32 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 2B9D660FA4
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 03:36:34 +0000 (UTC)
 Received: by mail-pl1-x646.google.com with SMTP id
- d9443c01a7336-2f17334f36fso14025685ad.3
- for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 19:36:32 -0800 (PST)
+ d9443c01a7336-2f1426c0ee8so26668685ad.2
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 17 Dec 2026 19:36:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797564992; x=1798169792; darn=lists.osuosl.org;
+ d=google.com; s=20260707; t=1797564993; x=1798169793; darn=lists.osuosl.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=2K30+oLnYAfOp7tfZRAd22+9AkDq6mbv8ddnQ7p7CCU=;
- b=HT8MUjA/uApUpmib60JjCzXbcAw9IrYVVQe3d9yPSkQl9j8bxqiHW54M6xQBkDSLdg
- nJfo5E81t+H2pO+x3ku6YrSXsOQKRz57fGiYpRSOLS/NWBrGpUOlBA8+LGiKiBMYhaOs
- sNQ+Iaf+5OeIn/OBTy6AOT92TkxnNgcpOvT7V0fRMfcWuHfNPdUtfrnGdwXk5rSMxp2y
- jLj28PAmneWwe6MF/Mu1+O6CSE96o08ts2L7EbcOuD0HWpbUbw+D4MIqWtEtivn5VAHP
- D107XbwStg0Q18C6hCdOYKqLwU/PSRmx6MBUXYFvdlRNAWYBLQRW/LoA+PMchoWd2tWm
- EODg==
+ :content-type; bh=ojMij6hTkseNTZ9n/oiczrPuVXxzi+qllZxC8QYFf3k=;
+ b=AcV1hqlqFFyNG3ccprY4k5Vk73ZG2ahl443gRn18xmkhgkhhcQkPzXjsZxsnuQdzPp
+ yDWFRDw4ZjMHLclM5XOBoG32qFoZYWbP7mYHX75A8xuQIkcZqz8DabuCAXdHHeT8kCE+
+ X0NKG8gdpNdsKLGVCM2pSA0llTzIgOJKwGqIA9UIEhBYEaMw5F0lSVoVADCHgooNxIFu
+ 2gsw8FtKYFITeG6eCsOsBAI4vew/lw7HbkP+mb/+7G65gCHTPyb+eDHBm+SSiZei6ATL
+ ZaXBjzqMJuhTZxx39/Ul0bpYEHG5QSOwVyTYgFSxfJnrY7a4XH4QrXqaTsXF2T0OmLsP
+ afhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797564992; x=1798169792;
+ d=1e100.net; s=20260707; t=1797564993; x=1798169793;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=2K30+oLnYAfOp7tfZRAd22+9AkDq6mbv8ddnQ7p7CCU=;
- b=FoSkuquYSe7rsIZI/mYEkrj/KBRlqN5Wvxf4asIPH3A5SpC5TkCbsvmuB00drQRslE
- uymirZ9PsIHqadsG7bw0R0/dAgisAg8A0Vjs53Yx2LFO9PRU7BZZnBG8jxd+qe36V7+o
- BVuF5u5rxXaRv2tXh/1UUi13AutzoSf6NDopprvsw6qIeX89IIDwc9K+7Gr0vnoYnGTZ
- sC5n001C36D6t5uTKJzTdUaEsDmzNjtLQbEn3ENPjeVGuIBnP+KXT9PZ7tIHB3YF2SFh
- xVwot8HKZNkL73+jgrGlkwxzhUKSHcTM8dkKpwmPoQjXt2KPZhOevJRHTrwlVOf46XfJ
- C09g==
+ bh=ojMij6hTkseNTZ9n/oiczrPuVXxzi+qllZxC8QYFf3k=;
+ b=wT5DiG8vB1URCyRcc5Ewa7oPiCUPqI+zPzp951L3s/BStGscexYrJGoF3DVH/2ALvP
+ v1fHKapvLW7yOGDy7Q0Ik7XCOC5rYvtp7Mjw1RlM0VbAZ5jC+M/BEn7y1EUbqVdBXjtT
+ iMSLm6wQrTVwXhOpPYkNtn28lr7X+0rW9stYjlk2Ei2R6s7kQbk/ejMoVDL5/kLCVrsf
+ yBYwbvOPoNAyZF9hHocKnuI7r6zrFNQZ53zG5Jzmot2xwz3TgyR62++kYDTM5LloVAn6
+ RFRhb+0zrWholbKT+gA5E5/vWnTW36leYgQS3s033Y1EQJ3odBOfkmMv5BawTBZam0QY
+ 3pVg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFHHAExgsXP29yAxJW8Ru3uyVbimAqrSE7dtEV38leWmwR3sCt0Pn+35XZ5+OdbncvpJOnIj3XZlRR1KgFaA0I=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uFozS2pV0wHbvvK3v5N3lWaX2vmszw8/o1lGmAl3zQ6l06WMqBw
- Krd4Q2x7ofHolJhCW5LMcUawrJnzwTCElYDIxCARqq9Yvxf6nYnWei7nHDQRjwoShXibpfW9J7k
- ZOliy6nCaUxiPFWdCYrBVRSlU5J53swIa8g==
-X-Received: from plhs18.prod.google.com ([2002:a17:903:3212:b0:2ef:f76f:c4])
+ AL+hErF4k/BfBn/kqgaouT9cAa8zY2LkoVNy1dRPKYFMeDvyyqcwDH7MgRm55ci8IRa5LgBwh8fKGhXuK8NzwC4z7bA=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uGpV/kk5ZPiNWYCTUlrhbsodQWWDnFQrEVp4GRq4neZjTVnJ5W7
+ MTJINzl3ebsROHW+wU/emcm/ySmVnAa/wnp82uudqiWIvO7FzPjtZTA5UMGYj8+vphdo6X2RKsV
+ FHoOypKzDPSejbDC9KYx3+QaZ3AFCaMA/ZA==
+X-Received: from pjbmg6.prod.google.com ([2002:a17:90b:3706:b0:3b9:70f1:b1e1])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:d2cb:b0:2f0:7707:22a0 with SMTP id
- d9443c01a7336-2f56b5383e2mr8094885ad.16.1797564991546; 
- Thu, 17 Dec 2026 19:36:31 -0800 (PST)
-Date: Fri, 18 Dec 2026 03:36:27 +0000
+ 2002:a17:90b:4c89:b0:3b5:728d:2d18 with SMTP id
+ 98e67ed59e1d1-3b96f55add6mr3192303a91.2.1797564993235; 
+ Thu, 17 Dec 2026 19:36:33 -0800 (PST)
+Date: Fri, 18 Dec 2026 03:36:28 +0000
 In-Reply-To: <20261218033629.3472820-1-rathodpriyank@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261218033629.3472820-1-rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218033629.3472820-3-rathodpriyank@google.com>
-Subject: [PATCH 2/4] PCI: Return -ETIMEDOUT from pci_bus_error_reset() on
- failed reset
+Message-ID: <20261218033629.3472820-4-rathodpriyank@google.com>
+Subject: [PATCH 3/4] PCI/AER: Tell unsupported from failed resets in
+ aer_root_reset()
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>
 Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>,
@@ -162,113 +164,91 @@ X-Spam-Status: No, score=-26.6 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pci_bus_error_reset() returns -ENOTTY both when no slot or bus reset is
-available and when a reset was performed but the devices below the
-bridge did not become accessible again, because
-pci_bridge_wait_for_secondary_bus() and pci_dev_wait() report a timeout
-as -ENOTTY.  Error recovery cannot tell "reset not attempted" from
-"reset attempted and failed".
+aer_root_reset() returns PCI_ERS_RESULT_DISCONNECT whenever the reset
+returns an error, both when no reset was attempted and when a reset was
+performed but failed.  Error recovery needs to tell the two apart in
+order to decide whether the affected devices are still accessible.
 
-- Track whether pci_slot_reset() actually invoked the hotplug driver's
-  ->reset_slot() callback and map a resulting -ENOTTY to -ETIMEDOUT.
-- Map -ENOTTY from pci_bus_reset() after the Secondary Bus Reset was
-  issued to -ETIMEDOUT.
-- Document the return values of pci_bus_error_reset().
+- For an RCEC or RCiEP, probe for FLR support first.  If it is not
+  supported, return PCI_ERS_RESULT_NONE.  Otherwise issue
+  pcie_reset_flr(dev, PCI_RESET_DO_RESET): pcie_flr() returns -ENOTTY
+  if the device's config space is inaccessible or if pci_dev_wait()
+  fails after issuing FLR, in which case log FLR failure and return
+  PCI_ERS_RESULT_DISCONNECT.  Any other non-zero error comes from
+  pci_dev_reset_iommu_prepare() before FLR is issued, leaving the device
+  accessible, so log that prepare failed and return PCI_ERS_RESULT_NONE.
+- For a Port, return PCI_ERS_RESULT_NONE if pci_bus_error_reset() found
+  no slot or bus reset method (-ENOTTY) and PCI_ERS_RESULT_DISCONNECT for
+  any other error.
 
-Probing and pci_dev_reset_slot_function() keep returning -ENOTTY, so
-__pci_reset_function_locked() still falls through to the next reset
-method.  All current callers of pci_bus_error_reset() treat any non-zero
-return as failure, so there is no functional change for them.
+pcie_do_recovery() treats every result other than
+PCI_ERS_RESULT_RECOVERED as a failed reset, so this does not change
+behavior on its own.
 
 Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
- drivers/pci/pci.c | 31 +++++++++++++++++++++++++++----
- 1 file changed, 27 insertions(+), 4 deletions(-)
+ drivers/pci/pcie/aer.c | 34 +++++++++++++++++++++++++++++-----
+ 1 file changed, 29 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 0960ae1a7e47..d789ecdf53b8 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -4988,21 +4988,30 @@ static int pci_parent_bus_reset(struct pci_dev *dev, bool probe)
- 	return pci_bridge_secondary_bus_reset(dev->bus->self);
- }
- 
--static int pci_reset_hotplug_slot(struct hotplug_slot *hotplug, bool probe)
-+static int __pci_reset_hotplug_slot(struct hotplug_slot *hotplug, bool probe,
-+				    bool *attempted)
- {
- 	int rc = -ENOTTY;
- 
- 	if (!hotplug || !try_module_get(hotplug->owner))
- 		return rc;
- 
--	if (hotplug->ops->reset_slot)
-+	if (hotplug->ops->reset_slot) {
-+		if (attempted)
-+			*attempted = !probe;
- 		rc = hotplug->ops->reset_slot(hotplug, probe);
-+	}
- 
- 	module_put(hotplug->owner);
- 
- 	return rc;
- }
- 
-+static int pci_reset_hotplug_slot(struct hotplug_slot *hotplug, bool probe)
-+{
-+	return __pci_reset_hotplug_slot(hotplug, probe, NULL);
-+}
-+
- static int pci_dev_reset_slot_function(struct pci_dev *dev, bool probe)
- {
- 	if (dev->subordinate || !dev->slot ||
-@@ -5665,6 +5674,7 @@ static void pci_slot_restore_locked(struct pci_slot *slot)
- 
- static int pci_slot_reset(struct pci_slot *slot, bool probe)
- {
-+	bool attempted = false;
+diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+index 1973b6eba6b3..da557adf5890 100644
+--- a/drivers/pci/pcie/aer.c
++++ b/drivers/pci/pcie/aer.c
+@@ -1912,6 +1912,7 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
+ 	struct pci_dev *root;
+ 	int aer;
+ 	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
++	bool reset_failed = false;
+ 	u32 reg32;
  	int rc;
  
- 	if (!slot || !pci_slot_resettable(slot))
-@@ -5675,11 +5685,19 @@ static int pci_slot_reset(struct pci_slot *slot, bool probe)
+@@ -1936,13 +1937,29 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
+ 		aer_disable_irq(root);
  
- 	might_sleep();
+ 	if (type == PCI_EXP_TYPE_RC_EC || type == PCI_EXP_TYPE_RC_END) {
+-		rc = pcie_reset_flr(dev, PCI_RESET_DO_RESET);
+-		if (!rc)
+-			pci_info(dev, "has been reset\n");
+-		else
++		rc = pcie_reset_flr(dev, PCI_RESET_PROBE);
++		if (rc) {
+ 			pci_info(dev, "not reset (no FLR support: %d)\n", rc);
++		} else {
++			rc = pcie_reset_flr(dev, PCI_RESET_DO_RESET);
++			/*
++			 * pcie_flr() returns -ENOTTY if config space is
++			 * inaccessible or pci_dev_wait() fails after FLR is
++			 * issued; any other error comes from
++			 * pci_dev_reset_iommu_prepare() before FLR is issued.
++			 */
++			reset_failed = rc == -ENOTTY;
++			if (reset_failed)
++				pci_info(dev, "FLR failed (%d)\n", rc);
++			else if (rc)
++				pci_info(dev, "not reset (FLR prepare failed: %d)\n",
++					 rc);
++			else
++				pci_info(dev, "has been reset\n");
++		}
+ 	} else {
+ 		rc = pci_bus_error_reset(dev);
++		reset_failed = rc && rc != -ENOTTY;
+ 		pci_info(dev, "%s Port link has been reset (%d)\n",
+ 			pci_is_root_bus(dev->bus) ? "Root" : "Downstream", rc);
+ 	}
+@@ -1955,7 +1972,14 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
+ 		aer_enable_irq(root);
+ 	}
  
--	rc = pci_reset_hotplug_slot(slot->hotplug, probe);
-+	rc = __pci_reset_hotplug_slot(slot->hotplug, probe, &attempted);
- 
- 	if (!probe)
- 		pci_slot_unlock(slot);
- 
-+	/*
-+	 * -ENOTTY after an attempted reset means the devices did not become
-+	 * accessible again.  Report that as a timeout so callers can tell it
-+	 * apart from a slot that does not support reset.
-+	 */
-+	if (attempted && rc == -ENOTTY)
-+		rc = -ETIMEDOUT;
+-	return rc ? PCI_ERS_RESULT_DISCONNECT : PCI_ERS_RESULT_RECOVERED;
++	if (!rc)
++		return PCI_ERS_RESULT_RECOVERED;
 +
- 	return rc;
++	/*
++	 * Only report devices as disconnected if they are inaccessible or a
++	 * reset was performed and failed, not if no reset was attempted.
++	 */
++	return reset_failed ? PCI_ERS_RESULT_DISCONNECT : PCI_ERS_RESULT_NONE;
  }
  
-@@ -5748,7 +5766,8 @@ static int pci_bus_reset(struct pci_bus *bus, bool probe)
- 
- 	pci_bus_unlock(bus);
- 
--	return ret;
-+	/* Devices did not become accessible after the reset, see above */
-+	return ret == -ENOTTY ? -ETIMEDOUT : ret;
- }
- 
- /**
-@@ -5829,6 +5848,10 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
- /**
-  * pci_bus_error_reset - reset the bridge's subordinate bus
-  * @bridge: The parent device that connects to the bus to reset
-+ *
-+ * Return: 0 on success, -ENOTTY if neither a slot nor a bus reset is
-+ * available, or another negative error code (e.g. -ETIMEDOUT if devices
-+ * did not become accessible again) if a reset was attempted but failed.
-  */
- int pci_bus_error_reset(struct pci_dev *bridge)
- {
+ static struct pcie_port_service_driver aerdriver = {
