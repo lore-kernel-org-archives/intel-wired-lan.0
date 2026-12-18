@@ -2,112 +2,243 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A600606A334
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 14:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13178606A331
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 18 Dec 2026 14:29:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=8d4Pmx5u;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g598eMin
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=4GlgEW3c;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y1stzgJI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 36FE582347;
-	Fri, 18 Dec 2026 14:28:47 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E659F82355;
+	Fri, 18 Dec 2026 14:29:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VQzFi6DEaKxq; Fri, 18 Dec 2026 14:28:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 068758234A
+ id bKbGgiXjWX86; Fri, 18 Dec 2026 14:29:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E428F8234A
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797604126;
-	b=E/WRhamCLoIMWE4WL7V/4M7Q5naaIo6uuAy75BAc0YQhZkZhg6FkpaQ6e+PQMGCQIEp+
-	 UCzRmOyH1ef1CjsP1wANbJzUVL7ZQsHFwdA40I1KsHfs6fI6sroiPTdW7LESC9YTTsCod
-	 uHfaMIH8pCtNYU+04btCb3G1Y32GgbqdjY7GSGnGswseimJ/Nw8Hd+hRstaLy7zvdI4YZ
-	 xEsbWC3LuZWCSoR7kn38OIXwjPbpIEvvr8U8h1sAHfDA97AEtIOqe00H1BiRqo5FR0TQx
-	 wIZo4PO3Q9MZx+l02ZqT6bxNFgMgrh0iON9vlTT2FRY+nfWaJ9SelwomXZooCm5HgaA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797604195;
+	b=Y+5dBXdGwxevr9EhhawMmqcTwWf/bzbfAzp10oAurkUfQ4V80CeFEjATLyUYHWx7ZllN
+	 5T7oG2K4AonY0vWUKBKM0ewPJr0dYMsWu0UoBgI/FgPQPOU+FhTYNVXiwbZYsfPTvfstI
+	 Cqzdunf2QHfB0663/1PB4cEb3o67BmNJmNtqQe3Y4LnofiZlc+YVBH3JSuF55z1GtQJIC
+	 +bdXEiTvBhXMoDAbeiL2LRKo4JqJ8u9BZ/tT07XawqRcxz5/gYWWJ8rzFOP8nEy8Ig2KU
+	 MWcPJgRVn94U2Gkb4vdLuZStcXd6RXwxu0dGQHkF8PgIeK5R4vaCyB9TyGDcV85HftA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797604126;
+	c=relaxed/relaxed; t=1797604195;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
+	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=xx0Bzm0F1i/qwvGmdIrHC3E/wHcaJJ3iu+e1DM5B6Y8=;
-	b=tRZ4DSIPrBRKwzZDA3WtQ1YhjrvxjB1CqIOFzZjxv/HUaj3RKZ3G7qlB1P5A24gTztlL
-	 ASVWSWUxYkC2LsHK9qnE4NpU8UeEZj8XXveot4JuTZ5H66iCwhgAfJhxgPAf92KM7QABE
-	 CAcdECxKn6VuAcYXL0yYefMVR+NhRJ6NnY5shMPqMF4jp3iq0ujTgIgHje+kbrQQGwfex
-	 7/12pLAcxwcsDF7dahUTAqFWho+TiEElrcmKGBVVPqrmJem+xr3f28QyZRquiMxFOe5Zc
-	 jTMBizNURhRgOtfdYJOWcsSQgH0hhHfVYcEOpjLq3V286H5vsPqQ00yovZ/dDA+Bk5Q==
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=YJCfGHTSwpNpQ5f0ihVBLAmtI712xNJYUh1xdQJ98tQ=;
+	b=ryyFEdJ4KRwCiRP2gOgWYCp0+UDJJpkiM9KXR+eOJR7YuP2pTE5RadbNLxeBpbwN2g5Y
+	 WkoysSg00eqTDdkDDAsgGbutimecH9weDjRoquoorNeGvjTRtJIBC8Mgshp+C3HsqEq2p
+	 hCPwC376e7r1so6fEAtCqigHZSRF+Zp+YpagK11p3nTUpaitb5Bhcbz5HbFwvju//UVfv
+	 ndkyotKVa6XtXD5bjRaWaYMrnDQxOSMi1pCgi7dpHVkDo80EuLL1gqMRE3C2b3TkVqH51
+	 YY+yTsIq2TJqVUNVSfzORLTD0jZSKOasjcFoNotq+Z062PcPGs3EXVyJjC/IOk3Ne0w==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797604126;
-	bh=xx0Bzm0F1i/qwvGmdIrHC3E/wHcaJJ3iu+e1DM5B6Y8=;
-	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
+	s=default; t=1797604194;
+	bh=YJCfGHTSwpNpQ5f0ihVBLAmtI712xNJYUh1xdQJ98tQ=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=8d4Pmx5umvqRayy4nBSRwYjTDnfdAAD8uX+YOOzxjvWNdckKvxdWGeXAW656A87Oa
-	 MoT4BMjbXtub/UxAKLixM0+ss9awWlB6LOL0Cb1tX9hx3vXApJ07tjitN+pZdC+I22
-	 S6J60OSgeJZPoQsy+PEAjxpFmqbCztjqvgsaRCYlS9j2yXKpDeExjNsuFumVGLYG5J
-	 OaeUuQKpqA7in7Qi/s1UQRCNDzdxU7TvejBUyjKlX1ibKqzXmo25wXHCKQY4GQJaWr
-	 Eo01r1KHW1NWrpbTyADGH4w+1n9AYHgoiX9zIB0ky9QEDTB066p4XVbopus91ilPXQ
-	 Nc/nvsZzuowUw==
+	 From;
+	b=4GlgEW3cfTBd7tMtdkq3O0sIwb4wYXBW34NdJio5Qayaa9VfC/55v/YV2gN8JTAKf
+	 UkHUymuLrLYwCXfn3PdUPjwiQS8TpswatOMhFYyd25izIZVh6fqfuVE5W2etUz+bfQ
+	 XqXD+1ashXO+T/5Dn/ASCJSuI/PEqCcpouaEpfi8uKoAhIVwR5yLpgKektfQTSwgWb
+	 pmPADZeMTrgeejmWdVDxVAZbxSeiM050ZdKIlNYt1LHCbXCz8P31LRSgexaGiO/Ui0
+	 hv6TH5XsnCnRiIB8mOOoPI0/YNKJ4hTuos5eRjY4J4NyHG5OozS7xyHrijoIoS1GBR
+	 /OyOiyj5RvCaw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 068758234A;
-	Fri, 18 Dec 2026 14:28:46 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 0F98E169
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:28:45 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E428F8234A;
+	Fri, 18 Dec 2026 14:29:54 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id A6C5F364
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:29:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 0119C40662
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:28:45 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 8CF3E60833
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:29:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jPZorYAywPo4 for <intel-wired-lan@lists.osuosl.org>;
- Fri, 18 Dec 2026 14:28:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 8CFA2402F5
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3G8A-YDUCGgf for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 18 Dec 2026 14:29:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 112ED606F3
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=198.175.65.10
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.10;
+ helo=mgamail.intel.com; envelope-from=jedrzej.jagielski@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=g598eMin
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 8CFA2402F5
- for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:28:42 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E98376191C;
- Fri, 18 Dec 2026 14:28:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 892551F000DB;
- Fri, 18 Dec 2026 14:28:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797604121;
- bh=xx0Bzm0F1i/qwvGmdIrHC3E/wHcaJJ3iu+e1DM5B6Y8=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=g598eMinQwdRQ0xP+qVRU4m/sbA8MyHlo7fph3pTmB3pyCj8w4Os3y/mgrSx26l0N
- ywOSDi0DMRWeCfuSAeP5kVI9EzdSBHWpJ6VAfUQsJVfXltDMOKMr64WfXCdmdm0Z3w
- use75xQYaqJO0+iUoquTawHTP2Q7MBDcxOSZYZTY12qGDtQm0cqzgxr6z7rw7RC1pp
- j8I7vsK8VxyB4dnANECT1o9O8tU0MbZSh5oxrAmLm1huhqFGYcOrGHbuWhtP89WUtx
- mQG0LlNHzSofw7DyFcPBGfnVGxLSL6E8IBlG0Pk5jYgLnfsdgPLsWrhEOE9zFcHygT
- RZ/LXFK5KqDQg==
-Message-ID: <sashiko-outbox-277925@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next v7 11/13] ice: add ACL reset recovery and
- NTUPLE feature toggle
-To: "Marcin Szycik" <marcin.szycik@linux.intel.com>,
- intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261218140021.20529-12-marcin.szycik@linux.intel.com>
-References: <20261218140021.20529-1-marcin.szycik@linux.intel.com>
- <20261218140021.20529-12-marcin.szycik@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
+ header.a=rsa-sha256 header.s=Intel header.b=Y1stzgJI
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 112ED606F3
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 18 Dec 2026 14:29:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797604192; x=1829140192;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=YJCfGHTSwpNpQ5f0ihVBLAmtI712xNJYUh1xdQJ98tQ=;
+ b=Y1stzgJIgL/znS0jVLchu/K3lChmZBjEnETcoZPVTSUXOeXnTAG/IBDG
+ aDMdtkXpwXkbMu0LGP/N2wyn1i6yKhrsVXtqa8OrTAQ4bKktlmGNphZi0
+ gfCMWAf5/e/iKLTiNwxCc1IWt1i9NZvqzh3HhxVTYnmfRIgjJJwAxeU/T
+ 8bwqIUM3AjGPTIDouoZ7kUw9nIyKEei+33SdI+BPROp59nJmNF17EGyj5
+ QxDf1XfJYZJ4kBd/cyjN7BgIiSax5OENiGiq7Dik/3WqtahUidXAiAs2C
+ aXbJKsy/AixCYYdILa4JHzsDATZDuWOaQZ8uAnpW5r7PGnhqnYmwTDfUO g==;
+X-CSE-ConnectionGUID: MCVAdzbgTfeF0LjWSjUQ/w==
+X-CSE-MsgGUID: rely5NWVQlOSP2QRuBhXvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6722722"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6722722"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 06:29:49 -0800
+X-CSE-ConnectionGUID: S7a2v6bOS36mXBQbTUw4bA==
+X-CSE-MsgGUID: AhunrUPJT7iSuVloY2aXcA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18107479"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 06:29:49 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 06:29:48 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 06:29:48 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.11) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 06:29:48 -0800
+Received: from PH0PR11MB5902.namprd11.prod.outlook.com (2603:10b6:510:14d::19)
+ by PH3PPF4B53DB4B3.namprd11.prod.outlook.com (2603:10b6:518:1::d1d)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
+ 2026 14:29:46 +0000
+Received: from PH0PR11MB5902.namprd11.prod.outlook.com
+ ([fe80::f95a:602a:34d3:5d37]) by PH0PR11MB5902.namprd11.prod.outlook.com
+ ([fe80::f95a:602a:34d3:5d37%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 14:29:46 +0000
+From: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>
+To: "gaohan@iscas.ac.cn" <gaohan@iscas.ac.cn>, "Nguyen, Anthony L"
+ <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
+ <przemyslaw.kitszel@intel.com>, "Keller, Jacob E" <jacob.e.keller@intel.com>, 
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>, "Fijalkowski, Maciej"
+ <maciej.fijalkowski@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Sebastian
+ Basierski" <sebastianx.basierski@intel.com>
+CC: "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>, Han Gao
+ <rabenda.cn@gmail.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH iwl-net] ixgbe: don't check FWSM.FW_VAL on X520-T2
+Thread-Topic: [PATCH iwl-net] ixgbe: don't check FWSM.FW_VAL on X520-T2
+Thread-Index: AQHdjabP6jMVQU4/Pk+26WDiehlBRbdi3G5A
+Date: Fri, 18 Dec 2026 14:29:45 +0000
+Message-ID: <PH0PR11MB59026E81CEEF01BBD3462E4CF05C2@PH0PR11MB5902.namprd11.prod.outlook.com>
+References: <20261217-b4-ixgbe-fwsm-v1-1-b73c4a5096c9@iscas.ac.cn>
+In-Reply-To: <20261217-b4-ixgbe-fwsm-v1-1-b73c4a5096c9@iscas.ac.cn>
+Accept-Language: pl-PL, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|PH3PPF4B53DB4B3:EE_
+x-ms-office365-filtering-correlation-id: 246487eb-6e7c-425f-cc2c-08df5d135d32
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|7416014|376014|1800799024|366016|23010399003|22082099003|18002099003|921020|38070700021|10067099003|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|6133799003|56012099006|11063799006;
+x-microsoft-antispam-message-info: M1yZJdmU6TESVmoHYvOf7lNXWfgnBLn8Nza/NJoATLGsCc97prAhZaSNAtgIP/rD/qXgM82mg5fIB/7xo3xI3F9BNAAY7CukplOaB0hWAHWtUZ4RIskqPcfP0S9rXw46EUcsj6plFASVUj78DNJZpDU4p9Br/xjNxBksjEhslrydAUM7eJ5uQIpKrL7X3HWGOVj1yDTqvu/ka+sqVJi7S2dMiopJe5A76BbcdVo+1hXEurR8375XdMm5EhM2vWBqfjx4z5gDr++BF2mJZS68f138t2h8b5Z36WJr/hUALEgD1GmGXDZUNHvAydF8DVj2zVPVNFDQIe1rPZKIkpIU2haiZNsm/DO/IkLt6+7MdBvyOuKMJrt+2uyi5F1JfftfSxTsJGD700RgI2UUqBbQ/HUGmCoq6xefeB/6L6Qn2IUKCkJ9nZnlDGMH8z6d6B1NgT1DkEHjsRbBE4G6Hl2FaNfNJfaFHLsVSbFHAuduMTjvomAGdgXKzio7YQeIuOLGhNKF255oZEiyjYDcTCCMXO7/LWdPrag6gZd6+QHSNQHWkgltZlIXRlWj2cQT9ZDMxUIi0E2Vx4PduZoIK2wRRkKwneIFCJH7dt0Qpgvehz5godfgiAvGBoYx1Vo5vZvJvy46w1qRWt88Y9DCiNsX5R1D8W8FLRF+XmkBIiXOMpPX6hdKjoFF+GgjfJQ7E+JN
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH0PR11MB5902.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(921020)(38070700021)(10067099003)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(6133799003)(56012099006)(11063799006);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?QzdyQzFXejh1clUrdkp3MFpVS251R0J0dzNGN3JoeVBPR0R5UVBmSTFnWmIw?=
+ =?utf-8?B?WU1SYzFKOXhVd1V4MWdkclMyaHhoOGVxdG9QVHUyaXM1ZTl6d1hjbTF3Vk1X?=
+ =?utf-8?B?ZjF5QjNjL25ORXd5S2ZGWGlWMUVwR2FkbUpxSk5hYk9KVG9qTHNTQThlQVRX?=
+ =?utf-8?B?Qnk1ditEYlJFYmEwcEMzT21NTy9zQWd0UlFUcVRuWEkvckdyS3V6U1VHVDJa?=
+ =?utf-8?B?M2d6RTNtNEZGVnY5RWRFZGN0dzUxZFdWSm05M0VPc1J2VnhHWkhBKzU0Yjhy?=
+ =?utf-8?B?ZHBwTUFkdXhtMSs2blY4UFdaZXhVU0EwTWdaWVIvejVTOHFYOEZSRkJrb3JD?=
+ =?utf-8?B?NHlPSXlwR3Z6eUx0U3RoUElUbDdkWHVjQUNxVDRFQjM2bjVVNkdXRmdhUTR2?=
+ =?utf-8?B?S25WWWN2UTZTM2hXVWg1eCtqZXZPSFpvS3NWZXpOTll4TlB5NG9HNDJRTUU0?=
+ =?utf-8?B?NzB4UUhSY2FNS0ZwdThkZSs1djRyMjNzSEcvYlJUS3phSmVNbEMyVnB2WCt1?=
+ =?utf-8?B?Zys4WVF3ZkFrdTI1cktBU2sxbXRCYUszaWxjeUdiT0hqbGh2SUxjZkRabld0?=
+ =?utf-8?B?a3A5K0l2OUdlTkg4OEFOUGMzbGxmejdmdVZDcDk2QlJVNnozaFhYZyt2WVNY?=
+ =?utf-8?B?cCthSE1tcXY0UXNzRTNPTzN4VzhCSDRVcFhydGZqa2xYdlVwREZMQlhoWEsv?=
+ =?utf-8?B?UHBjazVnakNXNU1GbU1wdlp0VFgrblFOVUg5bEtLQ01iYm10NG9KZFFTZTVS?=
+ =?utf-8?B?N3lVMVk3Lzl2ZmlpTUErVWs3UmVjdjhOSDB5dU1Veno3QllwU3ErbjlpRjds?=
+ =?utf-8?B?eEI5ZjNNcmhtcmpiUjZINU9qVmgyUXF2RWhWRmgzdW1CVFBuUlVqMWU3L0Vt?=
+ =?utf-8?B?eWdWc1dOY1EwSFFZbGdPU1FkR3BOVFNHWUFKZEEvc2c3NjhBbmM2S2h6MkUz?=
+ =?utf-8?B?bm5tRUc2L1RzQ0E1UlUraFFXNDVYUERHREo2cUJwb0owYmkxbStrQzVOb0FR?=
+ =?utf-8?B?elNJOUdHbElKZDA0d1o4NDVaUGlFUC9XelI1b0VCS0ZZTTZsdHQ1VmxGdWVB?=
+ =?utf-8?B?WHlRbVpNd2pZUVJrMER5SzB4RVBreVYyV1k2NlNDaFo2QXNxaFdTdjlneEFq?=
+ =?utf-8?B?dW53Mit2SWg1blkzdzRSVUU0ZE1QSlIwMWVYekoxNVRrSlE5SnVZdk01VHc1?=
+ =?utf-8?B?VkRFY1FBanZ3bHprcm0zS2RER1pyWFgvdDk1QXAyL3YyaHR0WDRZV0FtOENI?=
+ =?utf-8?B?ZXhiNTRWUjl4aitqeEtpanR3M1Q4TFErbUQwbkhoMWM1a0c3VlplV3IybktM?=
+ =?utf-8?B?Vmd5UG01OStpenMybzFIUmZlVHJrNFBQZmdLeXllKy9jejBhUU5zeVVCbmRH?=
+ =?utf-8?B?NjFDcXEzYjdNQ0FBUDVLbGNHclNPMFBPQWt2UklieTBmVVZFaE9DUFRGVlJ1?=
+ =?utf-8?B?Nm1HRjhFcHAzSjBjcGh1Tk1PYWxRSXAvcEwyZ3VKNFo1NWF5cmZGZG84USt5?=
+ =?utf-8?B?Q1lMSlNkZkNaSk0zTkhCVXMwTW91L0dLQnhGbHczcE5VaURPRmluejYwZHYx?=
+ =?utf-8?B?RkZzZG81R0hDaVlYVU5NSmViR1A5UGxFZWp2Rmdva2hmWjdBVWhvbG5GY0l6?=
+ =?utf-8?B?WGFGVi9MQW1zSnl6MS90WTZJR2JxalhMeEh1QXh1ZVVMT0lpeklLamZ2K0Qz?=
+ =?utf-8?B?SGRtTUw0aDJVSjhNNjN2Rkd4eGJ4UVZuRXNDUWhmRDErckNPYThmZ1gyWURF?=
+ =?utf-8?B?VzV6a08zSzQ4YmhGQTk1VDMxWmhRSllEV0JTWVBieFRnVTM0cCt1cUpsbHZJ?=
+ =?utf-8?B?dmIzeExvckVPeFVGQmJtV0ZPNVNpamd0endKeDE4VzU4YkJjaUtCWkM3ZGpt?=
+ =?utf-8?B?Z0R6bVV4eGRvc0xnZUErYXF1THVmRGIyK1hoOWV6ZFN2RnI0YkpWZzN3aXU4?=
+ =?utf-8?B?OTd6eGxpM2JqakRoL05vbzYyK1I4Q3NSQmd2WlFtTzNmQmdtZTBCUmZrZ3l0?=
+ =?utf-8?B?WXRDUms0ZmsvUTVtYkl6aWZEL1o5TURjaThrdWs4ZlJWU09jNTlNNjhYVUY4?=
+ =?utf-8?B?OEJIdDVjZ2pnTUVGZFVEMTgzejNWZHdPYy9Sb2dWeGFiSGgvS0lGb3JVNjJQ?=
+ =?utf-8?B?bit3TkN3ZCtmU21JeTRrYjJ2WlFadnNyWWJUZGxjZmpuOGl4NDBVS25WT0ZH?=
+ =?utf-8?B?clBBeXFTcklrUXV0M25TR3RMQlJIS2JXUTE4NDhnaERib3FvMHArdDJjTmZv?=
+ =?utf-8?B?V1BBU2h6UTAwWGJ3MC92UW5TSnJiZitGcE1lVlhid2dOTEJCaFhMSlN5dEdj?=
+ =?utf-8?B?eHQyUDVOck1vdFdTTU5KRjFLM000V0RnME9UK1B4RmU3dE1TMk9Udz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:28:41 +0000
+X-Exchange-RoutingPolicyChecked: CbFw7Abuo0y4X/FR5Nuv27JEbNnsHirePVTz5J4vlFHtxszXGNZqQW6yw+DDQkLUGmUNW5803CPwERnDpDZi6PbUqsjaQJG/eijZcFrUIyy7Qe8pxtd/eDfRiE11L2vDXueLCdlthxN3dP8vK/Uyg23jFySiN0EjbhxRiVvgIq/ZQUWF0oHE00qGa5T0XGG/rTD6FGmdpAUiVgt6gkxv8sZBCi3fHkFt7jfeYGjLME6yUsGXjzHngknJRjnns4t0Bq06rchWVyBGlCWUlHwjS0dr0hOzysUhftObgnjUU/wq9bzeX5hAsQwINMhs24EyW3GLR2B/64p3jfdcbOxwzQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5902.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 246487eb-6e7c-425f-cc2c-08df5d135d32
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 14:29:45.8088 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: l7xTXLNkmOYo9pyBBw2b49lfun8WmVkGdePE+Zf2nyU9Bnb5//FefwScJZXH2mAx0aP3wVUlw0Popezw0CCvxlzk5adSBOGnScZg5g5ccNk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF4B53DB4B3
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,379 +249,51 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] ice: ice_set_channels() misses active ACL filters when FDir
-  is disabled
-- [Medium] ice: ACL-to-FDir error path in ice_add_ntuple_ethtool() leaks
-  FDir profile
-- [Medium] ice: probe-time ACL profile scan takes write change lock 128
-  times
-- [Medium] ice: ethtool rxnfc queries stall rtnl_lock() during ACL init
-  and rebuild
-- [Medium] ice: ice_rebuild() unconditionally zeroes ACL table before
-  netdev attach
-- [Medium] ice: hw->fdir_fltr_lock destroyed before service task stops
-  on teardown
-- [Low] ice: unlocked hw->ntuple_active_fltr_cnt read in ice_get_rxnfc()
-- [Low] ice: TOCTOU race on table size and acl_max_fltr in
-  ice_add_ntuple_ethtool()
-- [Low] ice: ice_acl_del_all_fltrs() does O(N^2) scan and redundant AQ
-  teardown
---
-
-commit 6c10702669706ac9dab053c48c189826c2c419d4
-Author: Marcin Szycik <marcin.szycik@linux.intel.com>
-
-ice: add ACL reset recovery and NTUPLE feature toggle
-
-This commit adds PF reset recovery for ACL tables, flow profiles, and
-filters, gates ACL offload on a new ICE_FLAG_ACL_ENA flag tied to
-NETIF_F_NTUPLE, and wires partial-mask ethtool ntuple filter dispatch to
-the ACL block.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/e=
-thernet/intel/ice/ice_ethtool.c
-> index eb9e39a4e6829..d9746849c51af 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-> @@ -3131,8 +3131,9 @@ ice_get_rxnfc(struct net_device *netdev, struct eth=
-tool_rxnfc *cmd,
->  	switch (cmd->cmd) {
->  	case ETHTOOL_GRXCLSRLCNT:
->  		cmd->rule_cnt =3D hw->ntuple_active_fltr_cnt;
-> -		/* report max rule count */
-> -		cmd->data =3D ice_ntuple_get_max_fltr_cnt(hw);
-> +		mutex_lock(&hw->fdir_fltr_lock);
-> +		cmd->data =3D ice_ntuple_get_tbl_size(hw);
-> +		mutex_unlock(&hw->fdir_fltr_lock);
->  		ret =3D 0;
->  		break;
-
-[Severity: Low]
-Should hw->ntuple_active_fltr_cnt also be read under hw->fdir_fltr_lock
-here?
-
-ice_get_rxnfc() holds only rtnl_lock, while the service task updates
-hw->ntuple_active_fltr_cnt under hw->fdir_fltr_lock without rtnl_lock
-(for example in ice_rebuild() -> ice_acl_del_all_fltrs()).  Reading it
-before taking the mutex causes a data race and can return a torn snapshot
-with cmd->rule_cnt > cmd->data if an ACL rebuild failure clears the filters
-and resets hw->acl_max_fltr in between.
-
-[Severity: Medium]
-Can taking hw->fdir_fltr_lock here stall global rtnl_lock() during ACL init
-and reset rebuild?
-
-ice_get_rxnfc() runs under rtnl_lock() with no reset check, while
-ice_init_acl() (after ice_register_netdev()) and ice_rebuild() now hold
-hw->fdir_fltr_lock across ice_acl_create_hw() and filter replay.  That
-covers hundreds to thousands of synchronous AdminQ commands and firmware
-change-lock polling, so a concurrent ethtool -n query blocks unrelated
-host-wide control-plane operations until ACL setup finishes.
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/driver=
-s/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-> index efca955a4e5dc..dd2c5f851da75 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-
-[ ... ]
-
-> @@ -1827,6 +1923,28 @@ static int ice_del_acl_ethtool(struct ice_hw *hw, =
-struct ice_ntuple_fltr *fltr)
->  					  ICE_FLOW_ENTRY_HANDLE_INVAL);
->  }
-> =20
-> +/**
-> + * ice_acl_del_all_fltrs - Delete all ACL filters from the filter list
-> + * @vsi: the VSI being changed
-> + *
-> + * This function needs to be called while holding hw->fdir_fltr_lock
-> + */
-> +void ice_acl_del_all_fltrs(struct ice_vsi *vsi)
-> +{
-> +	struct ice_ntuple_fltr *f_rule, *tmp;
-> +	struct ice_hw *hw =3D &vsi->back->hw;
-> +
-> +	list_for_each_entry_safe(f_rule, tmp, &hw->fdir_list_head, fltr_node) {
-> +		if (!f_rule->acl_fltr)
-> +			continue;
-> +
-> +		ice_del_acl_ethtool(hw, f_rule);
-> +		ice_ntuple_update_cntrs(hw, f_rule, false);
-> +		list_del(&f_rule->fltr_node);
-> +		kfree(f_rule);
-> +	}
-> +}
-
-[Severity: Low]
-Does ice_acl_del_all_fltrs() need to remove each ACL entry individually in
-hardware before ice_acl_rem_flows() and ice_acl_destroy_tbl()?
-
-For every ACL filter, ice_del_acl_ethtool() calls
-ice_flow_rem_entries_by_id(), which scans all ACL profiles and entries
-(O(N^2) overall) and issues four synchronous AdminQ commands per entry.
-In ice_deinit_acl(), ice_acl_destroy_tbl() immediately deallocates the
-entire table anyway; in recovery-mode ice_remove(), failing AdminQ calls
-leave entries marked acl_hw_stale on prof->entries so ice_acl_rem_flows()
-and ice_acl_destroy_tbl() retry them again.  Removing profiles first in
-ice_vsi_manage_acl() and ice_remove_q_channels() already drains
-prof->entries linearly in ice_flow_rem_prof_sync().
-
-[ ... ]
-
-> @@ -2253,13 +2455,31 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, s=
-truct ethtool_rxnfc *cmd)
->  	if (fsp->flow_type & FLOW_MAC_EXT)
->  		return -EINVAL;
-> =20
-> -	max_location =3D ice_ntuple_get_max_fltr_cnt(hw);
-> +	mutex_lock(&hw->fdir_fltr_lock);
-> +	max_location =3D ice_ntuple_get_tbl_size(hw);
-> +	mutex_unlock(&hw->fdir_fltr_lock);
->  	if (fsp->location >=3D max_location) {
->  		dev_err(dev, "Failed to add filter. The number of ntuple filters or pr=
-ovided location exceed max %d.\n",
->  			max_location);
->  		return -ENOSPC;
->  	}
-> =20
-> +	/* ACL filter */
-> +	if (test_bit(ICE_FLAG_ACL_ENA, pf->flags) &&
-> +	    READ_ONCE(hw->acl_max_fltr) && ice_is_acl_filter(fsp)) {
-> +		/* The ACL programming path does not honor flex byte
-> +		 * (user-def) constraints. Routing a flex filter to ACL would
-> +		 * silently drop the flex match and offload a much broader
-> +		 * rule than requested, so reject it explicitly instead.
-> +		 */
-> +		if (userdata.flex_fltr) {
-> +			dev_err(dev, "Failed to add filter. Flex byte (user-def) filters cann=
-ot be offloaded to ACL.\n");
-> +			return -EOPNOTSUPP;
-> +		}
-> +
-> +		return ice_acl_add_rule_ethtool(vsi, cmd);
-> +	}
-
-[Severity: Low]
-Is there a TOCTOU race after dropping hw->fdir_fltr_lock here before
-reacquiring it on the FDir or ACL add path?
-
-When the interface is down and not in switchdev mode, ice_dis_vsi() skips
-rtnl_lock(), so a reset with a failed ACL rebuild can complete between
-releasing hw->fdir_fltr_lock here and reacquiring it later.  Because
-neither path rechecks fsp->location against ice_ntuple_get_tbl_size(hw)
-under the lock, an FDir rule can be accepted past the post-reset table
-size and inflate future table-size reports.
-
-Also, if a reset starts before the unlocked READ_ONCE(hw->acl_max_fltr)
-check and ice_prepare_for_reset() zeroes hw->acl_max_fltr, a partial-mask
-rule falls through to the FDir path and returns -EOPNOTSUPP instead of
--EBUSY.
-
-[ ... ]
-
-> @@ -2318,6 +2545,23 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, st=
-ruct ethtool_rxnfc *cmd)
->  	input->fdid_prio =3D ICE_FXD_FLTR_QW1_FDID_PRI_THREE;
->  	input->comp_report =3D ICE_FXD_FLTR_QW0_COMP_REPORT_SW_FAIL;
-> =20
-> +	/* Program the FDir rule before removing the ACL rule it replaces,
-> +	 * so that a failure leaves the ACL rule in place.
-> +	 */
-> +	if (old_fltr && old_fltr->acl_fltr) {
-> +		ret =3D ice_fdir_write_all_fltr(pf, input, true);
-> +		if (ret) {
-> +			ice_fdir_write_all_fltr(pf, input, false);
-> +			goto release_lock;
-> +		}
-> +
-> +		ret =3D ice_ntuple_update_list_entry(pf, input, fsp->location);
-> +		if (ret)
-> +			ice_fdir_write_all_fltr(pf, input, false);
-> +
-> +		goto release_lock;
-> +	}
-
-[Severity: Medium]
-Does this error path leak the Flow Director profile configured earlier by
-ice_cfg_fdir_xtrct_seq()?
-
-When hw->fdir_fltr_cnt[flow] is zero and a non-perfect FDir rule replaces
-an ACL rule, ice_cfg_fdir_xtrct_seq() removes the default 4-tuple perfect
-profile, installs the non-perfect profile, and clears the flow type in
-hw->fdir_perfect_fltr.  If ice_fdir_write_all_fltr() or
-ice_ntuple_update_list_entry() then fails, jumping straight to
-release_lock leaves that profile orphaned with zero active FDir filters
-and leaves aRFS returning -EOPNOTSUPP for that flow type.  Calling
-ice_fdir_do_rem_flow() when !hw->fdir_fltr_cnt[input->flow_type] would
-restore the default profile.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_flow.c b/drivers/net/ethe=
-rnet/intel/ice/ice_flow.c
-> index 42cdeefac934c..715d05c004c23 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_flow.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_flow.c
-
-[ ... ]
-
-> +void ice_flow_acl_reset_pf_profs(struct ice_hw *hw)
-> +{
-> +	for (u8 prof_id =3D 0; prof_id < ICE_ACL_MAX_PROF; prof_id++) {
-> +		if (hw->reset_ongoing)
-> +			break;
-> +		ice_flow_acl_reset_prof_id(hw, prof_id);
-> +	}
-> +}
-
-[Severity: Medium]
-Can this loop contend on the device-wide change lock 128 times per PF on
-every probe and devlink reload, or stall for over two minutes on a
-persistent timeout?
-
-ice_acl_create_hw() calls ice_flow_acl_reset_pf_profs() unconditionally at
-probe before ice_acl_create_tbl() while holding devl_lock and
-hw->fdir_fltr_lock, even on devices without ACL support.  Each iteration
-takes ICE_CHANGE_LOCK_RES_ID for write in ice_flow_acl_reset_prof_assoc()
-before querying the profile, and ice_acquire_res() busy-waits with
-mdelay(10) for up to 1000 ms under contention.  Because
-ice_flow_acl_reset_prof_id() ignores all errors and the loop only breaks
-on hw->reset_ongoing, a persistent change-lock or AdminQ timeout repeats
-that 1-second busy-wait 128 times.
-
-Doing an unlocked ice_aq_query_acl_prof() pre-check to skip clean profiles
-and aborting the loop on persistent or unsupported-opcode errors would
-avoid both the cross-PF contention and the stall.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
-rnet/intel/ice/ice_main.c
-> index 2170e4a6bfa2d..00a3420bb3c55 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-
-[ ... ]
-
-> @@ -3973,6 +3995,9 @@ static void ice_set_pf_caps(struct ice_pf *pf)
->  				       func_caps->fd_fltr_best_effort);
->  	}
-> =20
-> +	/* ACL is always initially available */
-> +	set_bit(ICE_FLAG_ACL_ENA, pf->flags);
-> +
->  	clear_bit(ICE_FLAG_PTP_SUPPORTED, pf->flags);
->  	if (func_caps->common_cap.ieee_1588)
->  		set_bit(ICE_FLAG_PTP_SUPPORTED, pf->flags);
-
-[Severity: Medium]
-When ICE_FLAG_ACL_ENA is set on a PF where ICE_FLAG_FD_ENA is clear, does
-ice_set_channels() still block channel shrinking while ACL filters are
-active?
-
-ice_add_ntuple_ethtool() now allows programming ACL filters when only
-ICE_FLAG_ACL_ENA is set, but ice_set_channels() still gates its check on
-ICE_FLAG_FD_ENA:
-
-drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_channels() {
-	...
-	if (test_bit(ICE_FLAG_FD_ENA, pf->flags) &&
-	    pf->hw.ntuple_active_fltr_cnt) {
-		netdev_err(dev, "Cannot set channels when Flow Director filters are activ=
-e\n");
-		return -EOPNOTSUPP;
-	}
-	...
-}
-
-If ethtool -L shrinks vsi->num_rxq below an active ACL rule's
-orig_q_index, both the live TCAM entry and subsequent ice_acl_replay_fltrs()
-replays continue steering matching traffic to a disabled or non-existent
-Rx queue.
-
-[ ... ]
-
-> @@ -8005,6 +8114,46 @@ static void ice_rebuild(struct ice_pf *pf, enum ic=
-e_reset_req reset_type)
->  		ice_rebuild_arfs(pf);
->  	}
-> =20
-> +	mutex_lock(&hw->fdir_fltr_lock);
-> +	if (hw->acl_prof) {
-
-[Severity: Medium]
-Can ice_rebuild() (and ice_prepare_for_reset()) acquire hw->fdir_fltr_lock
-after ice_deinit_pf() has already destroyed it during teardown?
-
-On PCI remove and devlink driver_reinit, ice_deinit_pf() destroys
-hw->fdir_fltr_lock before ice_deinit_dev() calls ice_service_task_stop()
-to cancel an in-flight service task:
-
-CPU0                              CPU1 (ice_service_task)
-ice_remove() /
-ice_devlink_reinit_down()
-  ice_unload()
-  ice_deinit_pf()
-    mutex_destroy(&hw->fdir_fltr_lock)
-                                  ice_reset_subtask()
-                                    ice_rebuild()
-                                      mutex_lock(&hw->fdir_fltr_lock)
-                                        <-- use of destroyed mutex
-  ice_deinit_dev()
-    ice_service_task_stop()
-
-Moving hw->fdir_fltr_lock initialization and destruction to
-ice_init_dev()/ice_deinit_dev() (after ice_service_task_stop()) would
-keep the mutex valid for the full lifetime of the service task.
-
-[ ... ]
-
-> +		if (ice_is_safe_mode(pf)) {
-> +			err =3D -EOPNOTSUPP;
-> +		} else if (!ice_acl_create_hw(pf, false)) {
-> +			err =3D ice_acl_replay_flows(hw);
-> +			if (!err)
-> +				err =3D ice_acl_replay_fltrs(pf);
-> +		} else {
-> +			err =3D -EIO;
-> +		}
-> +
-> +		if (err) {
-> +			dev_err(dev, "Failed to rebuild ACL\n");
-> +			if (vsi)
-> +				ice_acl_del_all_fltrs(vsi);
-> +			ice_acl_rem_flows(hw);
-> +		}
-> +	}
-> +	mutex_unlock(&hw->fdir_fltr_lock);
-> +
->  	if (vsi && vsi->netdev)
->  		netif_device_attach(vsi->netdev);
-
-[Severity: Medium]
-Does ice_rebuild() need to recreate and zero the entire ACL table before
-netif_device_attach() even when no ACL filters exist or NTUPLE is
-disabled?
-
-ice_acl_create_hw() -> ice_acl_create_tbl() -> ice_acl_init_tbl()
-synchronously issues 1,024 to 2,048 AdminQ commands per PF (up to 8,192
-across a 4-PF or 8-PF NIC on a device-wide reset), each polling in
-ice_sq_done().  Running this unconditionally before netif_device_attach(),
-link restoration, RDMA finalization, and LAG rebuild extends reset
-downtime even when ACL is unused.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218140021.2052=
-9-1-marcin.szycik@linux.intel.com?part=3D11
+RnJvbTogSGFuIEdhbyB2aWEgQjQgUmVsYXkgPGRldm51bGwrZ2FvaGFuLmlzY2FzLmFjLmNuQGtl
+cm5lbC5vcmc+IA0KU2VudDogV2VkbmVzZGF5LCBEZWNlbWJlciAxNiwgMjAyNiAxMDo0NSBQTQ0K
+DQo+RnJvbTogSGFuIEdhbyA8Z2FvaGFuQGlzY2FzLmFjLmNuPg0KPg0KPlRoZSBYNTIwLVQyIChk
+ZXZpY2UgSUQgMHgxNTFjKSBoYXMgbm8gbWFuYWdlYWJpbGl0eSBmaXJtd2FyZS4gRldTTQ0KPnJl
+YWRzIDB4MDAwMDAwMDAsIHNvIGl4Z2JlX2NoZWNrX2Z3X2Vycm9yKCkgd2FybnMgZnJvbSB0aGUg
+c2VydmljZSB0YXNrDQo+YWJvdXQgZXZlcnkgdHdvIHNlY29uZHMgcGVyIHBvcnQ6DQo+DQo+ICBp
+eGdiZSAwMDAwOjAzOjAwLjA6IFdhcm5pbmcgZmlybXdhcmUgZXJyb3IgZGV0ZWN0ZWQgRldTTTog
+MHgwMDAwMDAwMA0KPg0KPlNraXAgdGhlIEZXX1ZBTCBjaGVjayBmb3IgdGhpcyBkZXZpY2UgSUQs
+IGFzIGFscmVhZHkgZG9uZSBmb3IgRTYxMC4NCj4NCj5UZXN0ZWQgb24gWDUyMC1UMiBFMTBHNDJC
+VCwgUEJBIEU5NTk5MC0wMDQsIHN1YnN5c3RlbSA4MDg2OmEwMmMuDQo+DQo+Rml4ZXM6IDU5ZGQ0
+NWQ1NTBjNSAoIml4Z2JlOiBmaXJtd2FyZSByZWNvdmVyeSBtb2RlIikNCj5DbG9zZXM6IGh0dHBz
+Oi8vYnVnemlsbGEua2VybmVsLm9yZy9zaG93X2J1Zy5jZ2k/aWQ9MjA3NTU1DQo+Q2M6IHN0YWJs
+ZUB2Z2VyLmtlcm5lbC5vcmcNCj5TaWduZWQtb2ZmLWJ5OiBIYW4gR2FvIDxnYW9oYW5AaXNjYXMu
+YWMuY24+DQo+LS0tDQo+IGRyaXZlcnMvbmV0L2V0aGVybmV0L2ludGVsL2l4Z2JlL2l4Z2JlX21h
+aW4uYyB8IDEwICsrKysrKysrLS0NCj4gMSBmaWxlIGNoYW5nZWQsIDggaW5zZXJ0aW9ucygrKSwg
+MiBkZWxldGlvbnMoLSkNCj4NCj5kaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50
+ZWwvaXhnYmUvaXhnYmVfbWFpbi5jIGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50ZWwvaXhnYmUv
+aXhnYmVfbWFpbi5jDQo+aW5kZXggYjk0OTZmMGJlZTEzMTI0OTlmMjhjMmYzYzI0ZmNmZjlhMWU2
+NmUwZC4uZDRjOGNiZGUyMjU3MjQyZWM3NWFlZTQzMTY2NmU3MDM4ZDlkZWNjYyAxMDA2NDQNCj4t
+LS0gYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9peGdiZS9peGdiZV9tYWluLmMNCj4rKysg
+Yi9kcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9peGdiZS9peGdiZV9tYWluLmMNCj5AQCAtODYx
+MCwxNSArODYxMCwyMSBAQCBzdGF0aWMgaW50IGl4Z2JlX2NoZWNrX2Z3X2FwaV9taXNtYXRjaChz
+dHJ1Y3QgaXhnYmVfYWRhcHRlciAqYWRhcHRlcikNCj4gc3RhdGljIGJvb2wgaXhnYmVfY2hlY2tf
+ZndfZXJyb3Ioc3RydWN0IGl4Z2JlX2FkYXB0ZXIgKmFkYXB0ZXIpDQo+IHsNCj4gCXN0cnVjdCBp
+eGdiZV9odyAqaHcgPSAmYWRhcHRlci0+aHc7DQo+Kwlib29sIGNoZWNrX2Z3X3ZhbDsNCj4gCXUz
+MiBmd3NtOw0KPiAJaW50IGVycjsNCj4gDQo+IAkvKiByZWFkIGZ3c20uZXh0X2Vycl9pbmQgcmVn
+aXN0ZXIgYW5kIGxvZyBlcnJvcnMgKi8NCj4gCWZ3c20gPSBJWEdCRV9SRUFEX1JFRyhodywgSVhH
+QkVfRldTTShodykpOw0KPiANCj4tCS8qIHNraXAgaWYgRTYxMCdzIEZXIGlzIHJlbG9hZGluZywg
+d2FybmluZyBpbiB0aGF0IGNhc2UgbWF5IGJlIG1pc2xlYWRpbmcgKi8NCj4rCS8qIEU2MTAgRlcg
+Y2xlYXJzIEZXX1ZBTCB3aGlsZSBpdCByZWxvYWRzLiBUaGUgWDUyMC1UMiBoYXMgbm8NCj4rCSAq
+IG1hbmFnZWFiaWxpdHkgZmlybXdhcmUgdG8gc2V0IEZXX1ZBTC4NCj4rCSAqLw0KPisJY2hlY2tf
+ZndfdmFsID0gaHctPm1hYy50eXBlICE9IGl4Z2JlX21hY19lNjEwICYmDQo+KwkJICAgICAgIGh3
+LT5kZXZpY2VfaWQgIT0gSVhHQkVfREVWX0lEXzgyNTk5X1QzX0xPTTsNCj4rDQoNCkhpIEhhbiwN
+Cg0KdGhhbmtzIGZvciB0aGUgcGF0Y2ghDQoNCmdlbmVyYWxseSBMR1RNDQoNCm9uZSBuaXQgLSB3
+b3VsZCBiZSBnb29kIHRvIGhhdmUgaXQgYXMgc2VwYXJhdGUgaGVscGVyDQoNCg0KPiAJaWYgKGZ3
+c20gJiBJWEdCRV9GV1NNX0VYVF9FUlJfSU5EX01BU0sgfHwNCj4tCSAgICAoIShmd3NtICYgSVhH
+QkVfRldTTV9GV19WQUxfQklUKSAmJiAhKGh3LT5tYWMudHlwZSA9PSBpeGdiZV9tYWNfZTYxMCkp
+KQ0KPisJICAgIChjaGVja19md192YWwgJiYgIShmd3NtICYgSVhHQkVfRldTTV9GV19WQUxfQklU
+KSkpDQo+IAkJZV9kZXZfd2FybigiV2FybmluZyBmaXJtd2FyZSBlcnJvciBkZXRlY3RlZCBGV1NN
+OiAweCUwOFhcbiIsDQo+IAkJCSAgIGZ3c20pOw0KPiANCj4NCj4NCg==
