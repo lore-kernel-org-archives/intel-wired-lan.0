@@ -1,111 +1,132 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9437606A32F
-	for <intel-wired-lan@archiver.kernel.org>; Sat, 19 Dec 2026 14:49:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1083606A32F
+	for <intel-wired-lan@archiver.kernel.org>; Sat, 19 Dec 2026 17:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=5qf00JkC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oW4eenwl
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=TMKrrNVS;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SjcjIUQy
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AA8F960652;
-	Sat, 19 Dec 2026 14:49:11 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ht2iXIbWZN2e; Sat, 19 Dec 2026 14:49:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8FE3760661
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797691750;
-	b=p8O5zbqHcCwgN5ZK0D2D26mE6Jb4bVqq1tA45BdGfWum954jzMSbFftP/vLYq2/pNEkn
-	 XuHNDTbqsjr+oZ3O1TCey74UhkvU5WV+x42Ikvew53fRofxT+V8oQd8olZa7rPylCIw1z
-	 Ct+sH6yOTwmSTsruqdxZI3rcRBRVPOZXs82p3kMEx6pVDWkjGApbTJkngMQ1YF6ROABaw
-	 zcLCeAOjKD/5amco8ZQCF7NPkUEichIWpiS3+hP4AI58iVN4O6WTnJ5lCwQMxt10VDAfN
-	 /IIZ29wcp0qvmN0AHDLadvZ7Y/XdpOoBHGQwYDdSx3+B6U1aRNTZpl6a3Gk/wpcEPtA==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797691750;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=f7p+mKDKTXaFZgCjzdTpDsg9iGXupW5ieS8dU9G1KPw=;
-	b=dcJqKapV0VPbgKvs6J679pG0QdkqieAlVdRADCJYlDujyddOk33cno3ov1HUiHsRE6ZH
-	 2Yct44+DTGL2LbjlllY3gdTxIGCyK5FaO0or6KpjrDruFQUE4UU3S/fJBAfjAv3BawCNw
-	 ZsVBjEBqabsYBrRudo0GBV/T04fQf2sjL+6I0u/MyizGfbYseSWpHpZW3mnDR3zKkMaeE
-	 f6EHVWmBgR7WGMrK7mAZrYLp3+lqq3FESyG5hivAzSAN8RkE36oPSrM77wYZ6TJLC6WBV
-	 wRBXkhQemr9/yOc028ihqn1wuchdtrS8wBc928Qw2pzZtvpO3aGihsCk3JdKAgPaETg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797691750;
-	bh=f7p+mKDKTXaFZgCjzdTpDsg9iGXupW5ieS8dU9G1KPw=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=5qf00JkCPuf1rVWhHyz5xJzCm3OR+XY/t43qFByEak8tVuJiMJ2w17jmp2aLprMGT
-	 85ZCGNj/+cuEGg8kyQCq8mJQmsoe33gnRETAgMyOFKGm2v7MPa9Mjh/uZLN07vsARy
-	 OME7s9VmZRSdd8ZOFYydJ/wAGWT/5tqgTY0smW+x5uwXMKwx5fkPK1TRYvxHRS8SM/
-	 bYGhyF1NTY2vYf/6fc/R/dw4MhDj3so4d9P/y7PGsEk7x9pA49u1XsL+t3o0jYl4y3
-	 5fP1K2rn4MxFjS/hxur5zJ1+hV4cJV/K+Ckaq1tG1t0mhE6CY8PF9fKYuSD0KDmjtI
-	 lNIx3gCxPMK7Q==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8FE3760661;
-	Sat, 19 Dec 2026 14:49:10 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 5FD5DF3
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 14:49:09 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 4E79F8222E
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 14:49:09 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BEC2881F2C;
+	Sat, 19 Dec 2026 17:28:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NDeI0Nw74k39 for <intel-wired-lan@lists.osuosl.org>;
- Sat, 19 Dec 2026 14:49:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2B5798222D
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+ id zk3Ma5qxTI0l; Sat, 19 Dec 2026 17:28:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C887781F2A
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797701330;
+	b=RAcju3CymCDpUcBl1p2VZLdr9et2/2HmzX7fkaDH6y2TCGUvlMm6CLDXhuHEmgVeD645
+	 KyzP5c+DTBvbPIXuaKnj0e6vQS7K+ATyOIWL2HOfqSC1cVeNoLUZz841YzIKT8thHhD7D
+	 /eEAdjaWwDcm6DONUD9i71w4Yjutsy0x6BKfP7BzL08tBS1YvvgPx7hRRJzJ7ZROvYGfU
+	 Il/CBr/q2lefxhjC7gS5lEXTyYxMeyS5rPmw3fk/L4Pa4ulyOlrmbrcleWG3QTeXknzGh
+	 L67iXgEBaJL+4G0yZYHD9T1xTMZOtZ0IfDVR7YdwJm0orX4NIGzPVwazlahO99rps4g==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797701330;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:content-type:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=kN3abhH2iwE+em6WcF1ADekQvj6OkelmrjquTWdiGMw=;
+	b=ASYG5KKwObCy8C/WpX8WLnbZtdi3I6Vyy2XHp8eiNGRpnAk5lNLBLGBhaxlvQD0L570B
+	 0TlwPl6DIM7qKbAx5GL1zCbIFVCnLmArGXjzU9L0OeO4XgYa5C2wkRbDwK/EijldgSn+w
+	 dqU/1d6NUAaG2PtFfRFu9ZbJiSqOd/cS4ki8uPGouYlbCZLiK6LqUwStvt5rCE6lfvvYm
+	 K6ExjBFXpBEj7z1sWYPdpk/amqqrRr2IW512gJ5lioFJE2XdPVrhwacMqFoLXSif0+hLN
+	 jfoBGKRC75P1mNG0bExmHwiTEuDy++JHO5h84lvzoTZF9tu9EorqqQU9ZA/qjZ//Qhg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1797701330;
+	bh=kN3abhH2iwE+em6WcF1ADekQvj6OkelmrjquTWdiGMw=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=TMKrrNVSK1u7KSnfncmKeEzQu2hi/8C6hfYBU7AD/rInWnyPYcs6SfR+xbF9gv9FL
+	 q/F7wCzDmQaONGLOuS0bdFo0GqHTQzl3xNyq50+Dp2izUF7BTBuqRADNHsm8jCmtE9
+	 dC8Ke/lVBM9IZI2AgcYdueOz1OwwFAzMvcjNzniQfTIHTU/gk0zBJymfznAO/U0eBN
+	 MRtQRVvlrXjm9OEDKzyhZBC1FAOLZiiyLgjcGuFRXPgeNEdANPUS0CiEVweO6UjdJm
+	 U6BNTmhkkilWJuyZh12uECjoiRA/7PZM24eIJJ+ASufATQhaHvccJJY7JQHbtp5gT0
+	 xh8wwiXr9rlyA==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id C887781F2A;
+	Sat, 19 Dec 2026 17:28:50 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 376416C
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 17:28:49 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 28EB840063
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 17:28:49 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id OdM8SwNMVnYy for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 19 Dec 2026 17:28:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 92B7F400B5
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=170.10.133.124
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.133.124;
+ helo=us-smtp-delivery-124.mimecast.com; envelope-from=mschmidt@redhat.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=oW4eenwl
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 2B5798222D
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 14:49:07 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7DB3F6015B;
- Sat, 19 Dec 2026 14:49:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20DC51F000D9;
- Sat, 19 Dec 2026 14:49:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797691746;
- bh=f7p+mKDKTXaFZgCjzdTpDsg9iGXupW5ieS8dU9G1KPw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=oW4eenwl0RGF0LR+yq4qnFMI8qdYN8ouZvnMO/FiIJywLqo/pWLzqWmbrMKASO06E
- X0MXicdqindGqdPg3nyx+/GY//zfthPeToeth5lMBcxC0qY8jHlIOW+bEWHAux1Nif
- 7hFasRTPWrXHcI262eGZ5I52REJb61G6PcCOcqnNjKSLsVSv9FS5h1ylTSfZQgsiO9
- Lt4V9O6TxhYJZCtOxNqVwULZ//JdK3++Kg8tpvgnQgq5Ipiw7fDLKpp8i/NVJYkDoz
- cBA41KflmnQZ5xge5CCnNpImVkpPZ39L52MZ4wTKjd8PrTz7Huqwf8hgK9tdvkYfDP
- bVV7tPrQntZhA==
-Message-ID: <sashiko-outbox-279542@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2] ice: make devlink param to configure misc ITR
-To: "Vadim Fedorenko" <vadim.fedorenko@linux.dev>
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261218144846.3040308-1-vadim.fedorenko@linux.dev>
-References: <20261218144846.3040308-1-vadim.fedorenko@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=redhat.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256
+ header.s=mimecast20190719 header.b=SjcjIUQy
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 92B7F400B5
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 17:28:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797701324;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=kN3abhH2iwE+em6WcF1ADekQvj6OkelmrjquTWdiGMw=;
+ b=SjcjIUQy22W9GfL1HcvY8zDqGxv/C8sRoBjg8sOiSwp94o20IrW161Rcqo30OraFDl6s0R
+ 9PCVfWEmWomJlusEQTp9pykObCCRlZA0ehuJG2DbfQUdWiy9GQKS5WsU2weorj/TMrvlH7
+ sMk+XsqCX3WiPriPS9hj7HgTfih+kWQ=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-108--pUsHkeGOxi79P6LJ06MfQ-1; Sat,
+ 19 Dec 2026 17:28:38 +0000
+X-MC-Unique: -pUsHkeGOxi79P6LJ06MfQ-1
+X-Mimecast-MFC-AGG-ID: -pUsHkeGOxi79P6LJ06MfQ_1797701316
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 5371D195608B; Sat, 19 Dec 2026 17:28:35 +0000 (UTC)
+Received: from mschmidt-thinkpadp1gen4i.redhat.corp
+ (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 080D91800BFE; Sat, 19 Dec 2026 17:28:30 +0000 (UTC)
+From: Michal Schmidt <mschmidt@redhat.com>
+To: intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com, aleksander.lobakin@intel.com,
+ maciej.fijalkowski@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ tirthendu.sarkar@intel.com, aleksandr.loktionov@intel.com
+Subject: [PATCH net v2] i40e: free the armed xdp_buff when cleaning the Rx ring
+Date: Sat, 19 Dec 2026 18:28:29 +0100
+Message-ID: <20261219172829.153772-1-mschmidt@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 14:49:05 +0000
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Mimecast-MFC-PROC-ID: o4m4w90AI4EAzJ9oOKOlAKO_B3_CaCHqQMiEgiJQPSc_1797701316
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -116,185 +137,116 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] ice: misc_interrupt_rate not persisted across resets or
-  resume
-- [Medium] ice: -EPERM in ice_devlink_misc_irq_rate_get() aborts param
-  dumps
-- [Medium] ice: stale oicr_irq MMIO in misc_interrupt_rate after reinit
-  down
-- [Medium] ice: unsynchronized misc_interrupt_rate MMIO and reinit state
-  gap
-- [Low] ice: misaligned RST list-table indentation in ice.rst
-- [Low] ice: misc_interrupt_rate assumes 2 us granularity before
-  GLINT_CTL init
---
+i40e_clean_rx_irq() legitimately exits mid-packet with the ring's
+xdp_buff armed ("if (!size) break"): the remaining descriptors of a
+chained frame are processed in the next poll, so an armed
+rx_ring->xdp_ctx.xdp across polls is by design.
 
-commit 8c9083a7905b2b82525686f9a622e94d07919ec7
-Author: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+If the ring is torn down while a packet is pending (ifdown/ifup,
+ethtool -G, MTU change, PF reset), the drain in i40e_clean_rx_ring()
+drops the pagecnt_bias references of every Rx buffer slot, but the
+reference that i40e_get_rx_buffer() lent to the pending packet's
+head (and to each registered frag) is not accounted for by the
+drain: the head page is left with one leaked reference. Nothing
+clears the armed xdp_buff's data pointers either:
+xdp_init_buff() at reconfiguration only resets frame_sz/rxq/flags.
+The first frame received after the rebuild is therefore misprocessed
+as a continuation of the phantom packet: i40e_add_xdp_frag() writes
+skb_shared_info state into the stale page and i40e_build_skb()
+constructs an skb over it.
 
-ice: make devlink param to configure misc ITR
+i40e_set_ringparam() can also resurrect an armed xdp_buff that
+points at freed pages: it clones the live rings into temporary ones
+while the interface is still running, so a clone can inherit an
+armed xdp_buff. If the pending packet completes between the clone
+and i40e_down(), the pages are freed by the time of the copy-back,
+and the clone's xdp_buff is copied over the live ring pointing at
+them. The first frame received after the rebuild then writes into
+freed memory, as reproduced on net/main v7.4-rc6:
 
-This commit adds a runtime devlink parameter, misc_interrupt_rate, to
-configure the interrupt moderation interval of the misc IRQ between 24
-and 124 us.
+    BUG: KASAN: use-after-free in i40e_clean_rx_irq [i40e]
+    Write of size 1 at addr ffff8881d6297ec2 by task swapper/8/0
+    ...
+    kernel BUG at include/linux/mm.h:1189!  /* page_frag_free(),
+       VM_BUG_ON_PAGE(page_ref_count(page) == 0), from skb_release_data()
+       of an skb built over the same freed page */
 
-> diff --git a/Documentation/networking/devlink/ice.rst b/Documentation/net=
-working/devlink/ice.rst
-> index 792e9f8c846ab..e2294a6740fe5 100644
-> --- a/Documentation/networking/devlink/ice.rst
-> +++ b/Documentation/networking/devlink/ice.rst
-> @@ -104,6 +104,9 @@ Parameters
->          one port capacity at cost of the another. User needs to disable
->          local forwarding on one of the ports in order have increased cap=
-acity
->          on the ``prioritized`` port.
-> +   * - ``misc_interrupt_rate``
-> +     - runtime
-> +     - Set the misc interrupt rate.  The range is from 24 to 124 us
+The same signature was observed twice in an ethtool feature-toggle
+test under traffic, originally reported by the Red Hat QE team on
+RHEL 9.8. With an instrumented driver, the armed xdp_buff
+surviving i40e_clean_rx_ring() and the misprocessed first frame
+afterwards are directly observable within a few ring teardown
+cycles under a flood of chained frames. A self-contained
+reproducer and the instrumentation are available at
+https://gitlab.com/mschmidt2/repro/-/tree/master/RHEL-156006.
 
-[Severity: Low]
-The new list-table row is indented by 3 and 5 spaces, whereas the
-enclosing "Driver specific parameters implemented" table uses 4 and 6
-spaces (matching local_forwarding above).  This causes an unexpected
-unindent warning and a list-table parse error during make htmldocs.
+The sibling ice driver handles this state in ice_clean_rx_ring() by
+returning the armed buffer before draining the ring slots. Do the
+same in i40e: xdp_return_buff() drops the reference that
+i40e_get_rx_buffer() lent to the pending packet's head and to each
+registered frag, so the subsequent __page_frag_cache_drain() of the
+same slots returns the pages to the allocator exactly once.
+Clearing the cloned xdp_ctx in i40e_set_ringparam() together with
+the already cleared xdp_rxq prevents the clone from carrying the
+stale state back. With the i40e_clean_rx_ring() change alone, the
+allocation-failure unwind path in i40e_set_ringparam() would call
+xdp_return_buff() on a clone that may still share pages with the
+live ring; the memset prevents this as well.
 
-> diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/n=
-et/ethernet/intel/ice/devlink/devlink.c
-> index 5a69f0f8a7bc4..c556c474fbb14 100644
-> --- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-> +++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-> @@ -1639,10 +1639,84 @@ static int ice_devlink_enable_rdma_validate(struc=
-t devlink *devlink, u32 id,
->  	return 0;
->  }
-> =20
-> +static int ice_devlink_misc_irq_rate_get(struct devlink *devlink, u32 id,
-> +					 struct devlink_param_gset_ctx *ctx,
-> +					 struct netlink_ext_ack *extack)
-> +{
-> +	struct ice_pf *pf =3D devlink_priv(devlink);
-> +	struct ice_hw *hw =3D &pf->hw;
-> +	u32 val;
-> +
-> +	if (!ice_pf_state_is_nominal(pf)) {
-> +		NL_SET_ERR_MSG_MOD(extack, "The device is not ready");
-> +		return -EPERM;
-> +	}
+This bug was found, analyzed, and the fix developed with AI
+assistance (GLM 5.3, via the OpenCode agent). The commit message
+was revised following review by Claude Opus 5.5, also via OpenCode.
+Reproduction and validation were performed on an Intel XL710.
 
-[Severity: Medium]
-Should this return -EOPNOTSUPP instead of -EPERM when the PF state is
-not nominal?
+Fixes: e213ced19bef ("i40e: add support for XDP multi-buffer Rx")
+Signed-off-by: Michal Schmidt <mschmidt@redhat.com>
+---
+Changes in v2: also clear the cloned xdp_ctx in i40e_set_ringparam()
+and drop the comment above the i40e_clean_rx_ring() hunk (feedback
+from Aleksandr Loktionov and the Sashiko AI review); reword the
+commit message to accurately describe the page reference accounting;
+add AI assistance disclosure.
+---
+ drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 1 +
+ drivers/net/ethernet/intel/i40e/i40e_txrx.c    | 5 +++++
+ 2 files changed, 6 insertions(+)
 
-devlink_nl_param_get_dump_one() only skips parameters that return
--EOPNOTSUPP; any other error breaks out of the dump and propagates to
-userspace.  Because ice_devlink_register_params() registers
-misc_interrupt_rate even in firmware recovery mode (where ICE_DOWN
-stays permanently set), returning -EPERM aborts "devlink dev param
-show" for the remaining parameters on this PF and any subsequent
-devlink devices.
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+index 58d842d67642..26b009eccb75 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+@@ -2180,6 +2180,7 @@ static int i40e_set_ringparam(struct net_device *netdev,
+ 			rx_rings[i].rx_bi = NULL;
+ 			/* Clear cloned XDP RX-queue info before setup call */
+ 			memset(&rx_rings[i].xdp_rxq, 0, sizeof(rx_rings[i].xdp_rxq));
++			memset(&rx_rings[i].xdp_ctx, 0, sizeof(rx_rings[i].xdp_ctx));
+ 			/* this is to allow wr32 to have something to write to
+ 			 * during early allocation of Rx buffers
+ 			 */
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_txrx.c b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
+index 7f68adb5109b..98676d22c1b2 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_txrx.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
+@@ -1470,6 +1470,11 @@ void i40e_clean_rx_ring(struct i40e_ring *rx_ring)
+ 	if (!rx_ring->rx_bi)
+ 		return;
+ 
++	if (rx_ring->xdp_ctx.xdp.data) {
++		xdp_return_buff(&rx_ring->xdp_ctx.xdp);
++		rx_ring->xdp_ctx.xdp.data = NULL;
++	}
++
+ 	if (xdp_rxq_info_is_reg(&rx_ring->xdp_rxq))
+ 		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
+ 
+-- 
+2.56.1
 
-> +=09
-> +	val =3D rd32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index));
-
-[Severity: Medium]
-Can this read (and the matching write in ice_devlink_misc_irq_rate_set())
-access GLINT_ITR using a freed pf->oicr_irq.index after
-ice_devlink_reinit_down()?
-
-ice_devlink_reinit_down() calls ice_free_irq_msix_misc() (which frees
-pf->oicr_irq without invalidating pf->oicr_irq.index), issues a PFR
-reset, and clears the interrupt scheme, but never sets ICE_DOWN or any
-other bit before ICE_STATE_NOMINAL_CHECK_BITS in pf->state.  During a
-driver_reinit reload with a netns change, devlink_reload_netns_change()
-calls ice_devlink_misc_irq_rate_get() while torn down and reports the
-post-reset register value (0), and if ice_devlink_reinit_up() fails,
-both get and set keep performing MMIO against the freed vector index.
-
-> +	if (val =3D=3D U32_MAX) {
-> +		NL_SET_ERR_MSG_MOD(extack, "The bus is not ready");
-> +		return -ENXIO;
-> +	}
-> +	val <<=3D ICE_ITR_GRAN_S;
-
-[Severity: Low]
-Does shifting by ICE_ITR_GRAN_S here (and in
-ice_devlink_misc_irq_rate_set()) assume 2 us granularity before
-GLINT_CTL has been programmed?
-
-On 25G-class hardware (ICE_MAX_AGG_BW_25G), GLINT_CTL defaults to 4 us
-granularity at power-on and after core/global/EMP resets until
-ice_cfg_itr_gran() overrides it via ice_vsi_cfg_msix().  If
-ice_init_fdir() fails during probe or the device resets while the
-netdev is down, set() programs double the requested interval and get()
-reports half the actual hardware interval; in safe mode, validate()
-blocks set() but get() still misreports the value.
-
-[ ... ]
-
-> +static int ice_devlink_misc_irq_rate_set(struct devlink *devlink, u32 id,
-> +					 struct devlink_param_gset_ctx *ctx,
-> +					 struct netlink_ext_ack *extack)
-> +{
-> +	struct ice_pf *pf =3D devlink_priv(devlink);
-> +	struct ice_hw *hw =3D &pf->hw;
-> +
-> +	if (!ice_pf_state_is_nominal(pf)) {
-> +		NL_SET_ERR_MSG_MOD(extack, "The device is not ready");
-> +		return -EPERM;
-> +	}
-
-[Severity: Medium]
-Is ice_pf_state_is_nominal(pf) synchronized against concurrent state
-transitions in ice_devlink_misc_irq_rate_get() and
-ice_devlink_misc_irq_rate_set()?
-
-Devlink param callbacks hold only devl_lock, while ethtool self-tests
-hold rtnl_lock and reset/suspend paths run without devl_lock:
-
-CPU0                                  CPU1
-ice_devlink_misc_irq_rate_set()
-  devl_lock()
-  ice_pf_state_is_nominal(pf) =3D=3D true
-                                      ice_self_test()
-                                        rtnl_lock()
-                                        set_bit(ICE_TESTING, pf->state)
-                                        ice_reg_pattern_test()
-                                          orig_val =3D rd32(GLINT_ITR)
-                                          wr32(GLINT_ITR, pattern)
-  wr32(GLINT_ITR, new_val)
-                                          rd32(GLINT_ITR) !=3D pattern
-                                            <-- test fails, orig_val lost
-
-The same TOCTOU window races with ice_reset_subtask() and ice_suspend(),
-allowing BAR0 MMIO during an active reset or D3hot transition and
-letting concurrent rebuilds overwrite the new rate or cause spurious
--E2BIG / 0 us reads.
-
-> +
-> +	wr32(hw, GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index),
-> +	     ITR_REG_ALIGN(ctx->val.vu8) >> ICE_ITR_GRAN_S);
-> +	ice_flush(hw);
-
-[Severity: Medium]
-Should the configured misc_interrupt_rate be saved in struct ice_pf so
-it survives resets and suspend/resume?
-
-ice_req_irq_msix_misc() unconditionally reprograms
-GLINT_ITR(ICE_RX_ITR, pf->oicr_irq.index) to ICE_ITR_20K (50 us) during
-ice_rebuild() and ice_reinit_interrupt_scheme(), silently discarding
-the runtime setting without notifying userspace and reintroducing the
-Tx timestamp rate cap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218144846.3040=
-308-1-vadim.fedorenko@linux.dev?part=3D1
