@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456CB606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Sat, 19 Dec 2026 00:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D455606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Sat, 19 Dec 2026 00:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=J53ZPHt3;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WM8fXglr
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=aVDi0T6i;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G1ZySrSd
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 220BD6104C;
-	Sat, 19 Dec 2026 00:24:18 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5D51560FF5;
+	Sat, 19 Dec 2026 00:24:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SCY_rjw99qHK; Sat, 19 Dec 2026 00:24:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 87A0C6104F
+ id if1xG3pDJ4DO; Sat, 19 Dec 2026 00:24:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6D1706101D
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797639857;
-	b=MmBnfcF2oTXKfR/sNVsE1eQedFj/ingQTc5ng9NtjPm+ExpHnj8madhHKYdKlMNU/QlU
-	 DCd6PsP5SovownvcHNQVOWExIrkvj3HbUfRfiWLJXHPASVJ7sryul2Gyrtwp7XhixYyK0
-	 v/c6889kU3szSRHFtbQ8AYPBzHw8m2uaxZxgHgh1SGGlydz4nRgqJTS+mTAJmZBjmQ+c0
-	 YinxtupqCx2xCAjIxt5QZ00g54enYCsBV1G8m/Q09JGNCWFL+DRltLBBW9lsXhFvFmCY4
-	 jUxr4uTEOrlGWOmqD74e6KIymzBPkwjhn63BIeIU/OeZNc/p5SHmwYJWTdqdR30Iy5A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797639859;
+	b=HUF4/JRKa0NjruN8YVWOtzOtCDXKi6LlsBx24kogEks/tnx1YAiP5VhsS+Uw7gbBtuxQ
+	 jP+pnQDzhQy8GUlN4Sffn2dT8gxgvPKpRO6khHxyAxy9uwqYbQMT0qqgepH6+wFW0jwyZ
+	 wnXDYB6Sm/Z/fktnZmZeg414mnRo5dquLpT6VPUsFac/sK7wH3p10VsNcNZprefxSlBrz
+	 3U48/0YRWgVr8nIiMbRez9/blQ7FPUfoB3j45gMb5FXuSI0u0/aUOxUQq3udHnZLYPUR/
+	 I2LiDxbJIG/+I/icTRytbBhPYp3FDF5XI9547E2draP5Dpa7Shc75LGI0oC43xI+nZA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797639857;
+	c=relaxed/relaxed; t=1797639859;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -33,42 +33,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=OSGiW+IFfeK9pdCIrGTIOKv6ZrsGSxyFjUEteuxT5EM=;
-	b=fmrP6A7oDL8kXwajp92M/mY4p/Y183hU/sjaNXpbQ4NhHJX3hqZdG2mRPfavipHayHLP
-	 FvlE8F+ii4RtXitwXxljyyu1KVpkc5d0TeYXeHyTaKXsvXbMWQIiyiUIOhHHIJ71J17tn
-	 nFZBIJWX5zx+S//KOa2FQi+Y2L7Opjg8AOsSK5sPIyzXDoh8wfg3LhrpiotDxE8UJaRfZ
-	 Ji8p4nxmAo+4CK8+J8ugcj2lVOtS1gOLwANzXZaH12CBYsusBEhwGeA0Z5+yr3MqykXSC
-	 3P43AL8XmUUt4/g+MVRfXjjtWO0c5x1b6MMT8p2CqNQe+gUWpUISonplvibXTTodwbw==
+	bh=CBAfARN9Nabdw4CCMtUS2di0Os8omHkPX0uJvLbnoDw=;
+	b=apxYpKDApr0FZzBPV/+F7MFgaL1/NW3DTshck/EM9esbpJL7uEpatSEjjJi66GB2QJHX
+	 JlZSi/8h7ODgZTeLZR03/NOFCthwhzdFg0t+B/DY/95QJ3QU84m7mIZA89dTcZXrJcTnV
+	 hHHHMjXfi3UP6XuVP2EdZ2GLIRYu6Vsl0CQoOQ9g8494nhIIBXpruAKt3oRsaxxZ/cG9B
+	 yo8U9IPZA6wGU0KXFR10MYLQHBrXzrJSNi0yaU9oPxEMShHSIBS15dEztqSwkoEHAJdCG
+	 m/2Vl/s3SWEGlGKLa9bwWG4tV4wF6jiOW/623I635Ljqg0QIkt8E8ahMl9kRoXsR1uw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797639857;
-	bh=OSGiW+IFfeK9pdCIrGTIOKv6ZrsGSxyFjUEteuxT5EM=;
+	s=default; t=1797639859;
+	bh=CBAfARN9Nabdw4CCMtUS2di0Os8omHkPX0uJvLbnoDw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=J53ZPHt3/A/qZya3xScHH2QiukUPa640MDVQhvu/PMI7BtvIXJJZATJb0ucnKv0Wz
-	 08fJB2/Fzx7P/81+gk8gP/nIuFaoFi28IpIhs03V1J8Yb6N0bNNDsez1kdGRsIdlvA
-	 VzfCxr8aHkfYjbcpk417rvkWIVy1eitbh5CtlS2c9GNa8C2RLporkOV/XzWjxRRaFq
-	 /CcFrz7bAnqGn/ER/B44QVjtm6LGr56n3oTcGIZcGaUnYGuR8Yxyki6T4FXag+os7z
-	 iUcvgoHCpuZyZxewlNAOxEhUw45OhysaHJIacjDrtycoyKm0RaOR8eDIvuOUS3O+oX
-	 kMfJWl3UkYFjA==
+	b=aVDi0T6ieOcuKl9nGYwnzqPpZF2Mkxb8NwSwOsgBoPuqc/BFzCwgzZn+cvcPBsAK5
+	 mAbmbvOwuY3Cq8O5Q7CfaRq4Y4AcFf5vF9GGL0BjkKzwKlOZGr2eXcq/aw1y/FTcIs
+	 JkR3vD4j1pWATK6/6WrLKYilFessHM2FeEsrcmsO6N6pLxOuzanv09+EyzYVl7v9Ok
+	 QDAvvSNk6tYLR2wbVaoowAoUgpoNcYyTtzawsF5XHC7T2RteSmREd6r/FzJaPhRNm5
+	 LGLRzZYN/HdEsSUaB1ZWeaDy+E3FFxQih9ebdgLG/gopTo0NXexn5DpaLhoQJw9pr+
+	 11O4wqH7k7AZw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 87A0C6104F;
-	Sat, 19 Dec 2026 00:24:17 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 3CEB8364
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:16 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6D1706101D;
+	Sat, 19 Dec 2026 00:24:19 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2FB2730A
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 2DE7B402B0
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:16 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 2105E402B0
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vfes5oAiwsqY for <intel-wired-lan@lists.osuosl.org>;
- Sat, 19 Dec 2026 00:24:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7F16C40070
+ id fl7_1NhJZMQe for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 19 Dec 2026 00:24:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 6FD5040070
 Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=198.175.65.20
 Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.20;
  helo=mgamail.intel.com; envelope-from=konstantin.ilichev@intel.com;
@@ -77,46 +77,46 @@ Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=WM8fXglr
+ header.a=rsa-sha256 header.s=Intel header.b=G1ZySrSd
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 7F16C40070
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:15 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 6FD5040070
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797639855; x=1829175855;
+ t=1797639857; x=1829175857;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=OSGiW+IFfeK9pdCIrGTIOKv6ZrsGSxyFjUEteuxT5EM=;
- b=WM8fXglr3miZCWj0o74wTbfTGNVziLESmyi1PQHH75RIW1LOTN/AeYGA
- jqPAWwDiUED0zTagXzbuiYZWhnBVqSO9zsEQSTG72EpF8cPcU7ik+YPOJ
- /DV94WAkyefxJHWMvSpUbKXqbKXLTablZuZm+SabHtVKVHyxwUSNfYzAt
- 14lcQsAxyVwkNchb8hhxGubDfckmuArQ3qp9h/HCRm2LgtZQG81ZRG39O
- tsy5HLd2VGD0RgmyFTzruvO5O4rd1Wh4+UCQ1g/nhDKuz1dyO5hRwnflT
- lwHb+0aqehuH31+wWylbMrScqHHPOZ9YFT7HEL4CWdB4vwfpulL6JxNq9 Q==;
-X-CSE-ConnectionGUID: yPH+L95CQy+FzF3EsS3YPQ==
-X-CSE-MsgGUID: GybZe0GKQZGU6tQXCs4OrQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6854837"
+ bh=CBAfARN9Nabdw4CCMtUS2di0Os8omHkPX0uJvLbnoDw=;
+ b=G1ZySrSd3v0CWlLaPM9xaDFo04zywy9PXIMjvprhH/o5gOD8vEGANVVX
+ 1kWbRz7ONxLg6/RBmmnq4t5z+J/hnfzK/aEQYMhK9R02C1Aoi6/hTNIHM
+ B4A5vjx3pDTkTisvQaPsT1/h8IJDlSwZZ+UmhdAOyKmvjFgsrmnHm92JX
+ NnVpoNZkSm9y9Fn1rv7Z8JNIzji7pmqG59/N8xqsIA8bTSoYlnhTIMR3F
+ VyNFpZbRQ2EX3WsLJzvhPIEaV7aRhrOa5+G0IJEX3BpmuzmoIUxi9KuuK
+ fMLKTQ3pYUjQWK57poUuiBpZ4sMh7u/IdV9SQUhu60n20OD0sqpQket+I Q==;
+X-CSE-ConnectionGUID: 7GiqnIeTSZ2IPTmw6etfCg==
+X-CSE-MsgGUID: jtLQprcnSgOF//Iv7vofsQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6854840"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6854837"
+   d="scan'208";a="6854840"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 16:24:15 -0800
-X-CSE-ConnectionGUID: /VB6hPLAQKeeo7kayBoVtw==
-X-CSE-MsgGUID: lhkvV6KGSBCEaZKe8cJW8w==
+ 18 Dec 2026 16:24:17 -0800
+X-CSE-ConnectionGUID: jBwk0vCITWWr8ypwYJf/mg==
+X-CSE-MsgGUID: iVudVDL7SHiQLD6m2I1tJw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="18665795"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="18665806"
 Received: from gklab-003-005.igk.intel.com ([10.91.173.16])
- by fmviesa006.fm.intel.com with ESMTP; 18 Dec 2026 16:24:13 -0800
+ by fmviesa006.fm.intel.com with ESMTP; 18 Dec 2026 16:24:15 -0800
 From: Konstantin Ilichev <konstantin.ilichev@intel.com>
 To: intel-wired-lan@lists.osuosl.org
 Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
  aleksander.lobakin@intel.com, przemyslaw.korba@intel.com,
  aleksandr.loktionov@intel.com, samuel.salin@intel.com,
  Konstantin Ilichev <konstantin.ilichev@intel.com>
-Subject: [PATCH iwl-net 4/5] idpf: order splitq Tx completion reads in
- idpf_tx_clean_complq()
-Date: Sat, 19 Dec 2026 01:23:58 +0100
-Message-ID: <20261219002359.3255522-5-konstantin.ilichev@intel.com>
+Subject: [PATCH iwl-net 5/5] idpf: read XDP Tx completion descriptor as one
+ word on big-endian
+Date: Sat, 19 Dec 2026 01:23:59 +0100
+Message-ID: <20261219002359.3255522-6-konstantin.ilichev@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261219002359.3255522-1-konstantin.ilichev@intel.com>
 References: <20261219002359.3255522-1-konstantin.ilichev@intel.com>
@@ -136,47 +136,52 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In idpf_tx_clean_complq(), the driver checks the completion descriptor
-generation bit before reading the queue head or completion tag. On weakly
-ordered systems, those reads can be observed before the generation check,
-allowing data from the previous descriptor generation to be used for Tx
-completion processing. A stale queue head or completion tag can cause the
-driver to unmap and free Tx buffers that are still in use by the device,
-potentially resulting in DMA accesses to freed or reused memory.
+On big-endian systems, idpf_xdp_parse_cqe() accesses the queue head and
+generation bit as separate 16-bit fields. The compiler may generate
+separate loads for these fields. If the device updates the descriptor
+between those loads, the driver can combine fields from different
+generations and use an incorrect queue head for Tx cleanup.
 
-Add dma_rmb() after the generation check to order subsequent descriptor
-reads, as already done in the Rx cleanup path. This assumes that the
-device publishes completion data no later than the generation bit.
+Read the entire 4-byte completion descriptor with READ_ONCE() and
+convert it from little-endian before checking the generation bit and
+extracting the queue head. Keep the existing optimized little-endian
+path unchanged.
 
-The issue was identified by GitHub Copilot through AI-assisted static
-code analysis. It has not been observed on hardware, and the fix has
-not been tested on real hardware.
+This assumes that the device and platform provide a consistent 32-bit
+descriptor value when the new generation bit is observed.
 
-Fixes: c2d548cad150 ("idpf: add TX splitq napi poll support")
+GitHub Copilot identified this potential issue through AI-assisted static
+code analysis. It has not been observed on hardware, and the change has
+not been tested on real hardware. A powerpc64 big-endian object build
+with Clang 20 generated the same polling instructions before and after
+the change. The change guards against separate loads that a compiler
+could emit.
+
+Fixes: cba102cd7190 ("idpf: add support for XDP on Rx")
 Signed-off-by: Konstantin Ilichev <konstantin.ilichev@intel.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_txrx.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/ethernet/intel/idpf/xdp.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-index d87f2a3d17ee..45a22147fc23 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-@@ -2250,6 +2250,9 @@ static bool idpf_tx_clean_complq(struct idpf_compl_queue *complq, int budget,
- 		if (idpf_queue_has(GEN_CHK, complq) != gen)
- 			break;
- 
-+		/* Keep descriptor field reads ordered after ownership check. */
-+		dma_rmb();
-+
- 		/* Find necessary info of TX queue to clean buffers */
- 		rel_tx_qid = le16_get_bits(tx_desc->qid_comptype_gen,
- 					   IDPF_TXD_COMPLQ_QID_M);
+diff --git a/drivers/net/ethernet/intel/idpf/xdp.c b/drivers/net/ethernet/intel/idpf/xdp.c
+index bd342de35c2e..c6e147b38a70 100644
+--- a/drivers/net/ethernet/intel/idpf/xdp.c
++++ b/drivers/net/ethernet/intel/idpf/xdp.c
+@@ -236,8 +236,7 @@ static int idpf_xdp_parse_cqe(const struct idpf_splitq_4b_tx_compl_desc *desc,
+ #ifdef __LIBETH_WORD_ACCESS
+ 	val = *(const u32 *)desc;
+ #else
+-	val = ((u32)le16_to_cpu(desc->q_head_compl_tag.q_head) << 16) |
+-	      le16_to_cpu(desc->qid_comptype_gen);
++	val = le32_to_cpu(READ_ONCE(*(const __le32 *)desc));
+ #endif
+ 	if (!!(val & IDPF_TXD_COMPLQ_GEN_M) != gen)
+ 		return -ENODATA;
 -- 
 2.47.3
 
