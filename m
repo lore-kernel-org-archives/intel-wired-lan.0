@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953DA606A32D
-	for <intel-wired-lan@archiver.kernel.org>; Sat, 19 Dec 2026 00:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81AA606A32D
+	for <intel-wired-lan@archiver.kernel.org>; Sat, 19 Dec 2026 00:24:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=OvbMqXqG;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ot8hK5zQ
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=KqRDetwl;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ifuikeXB
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 73FF36101B;
-	Sat, 19 Dec 2026 00:24:14 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A242F61045;
+	Sat, 19 Dec 2026 00:24:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BSL48tdKt374; Sat, 19 Dec 2026 00:24:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DDCAA6103A
+ id BT2Xv3nFPteM; Sat, 19 Dec 2026 00:24:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B18F96104A
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797639854;
-	b=kswnP9uWA8tZJm45Ni2V42iOWJRLMHrybgZRzo4ZXmRif34kYZavs6jcH7Pptup9HwsT
-	 DajNDnS0vqN8UjMl+vWu7nr8I3hQTnKyRyTk8PFUfYSHPBKQKvHt7H9WiR/sQyXP7Qeuf
-	 wGdckFVpy56VFApVrRH+GToCNhVSXP2C8UrhICLjnHCa6u9narx/VRTuFbgnywcxBLj5D
-	 zKMRviIY8X657/9a3GbUTNANjbju+TOjiJPAgWfc1XH5As4NvMFmnUqHhkFZqEHKJT7PD
-	 4l2+sR01y9BC82KXwozgECoGh5eWv7CHtHHRBVfoh7nh31kXWXzSPN7dBmcX3C3b+Gw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797639855;
+	b=HphoT202VGWte75qCqB825pV+T8jJOrbNWLwrbHuNhl8KuCs26mU1ThVkOVPP4SUO0KB
+	 Ci8aYMJGVvv5Zg5Hn9Ez/UjqCibp0Kr7+QCZe8yyZvRFJg1zvE26i4pd71MyJAtftzqaj
+	 1a70B2PVd6tgPRcQbJvY6QemNN/WOPmJfshICEvHg4YSP3T9VzKxnF41xXD85eCo5HrdY
+	 n+GciUbfhcErboWTViGeBMM18tscZkodvpTyEu3hbdgCLBgfT+eGgz36mcV8DZZFpXK8x
+	 nb84KFz/k25iCaF2Ypv+KJ/tABj6rwPdWqE8794L4xYMcgmPOqBQMu9Z9aTN5sH5gbg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797639854;
+	c=relaxed/relaxed; t=1797639855;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -33,42 +33,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Rs9RJ7vhYQaEeumqzsO453owrmi8HURa0zneDe5/YcQ=;
-	b=VCJo+r5IhN2GTG401IyXlw0SLXM3He6WVqXYV0BiNatPwvtdi7644RGy1L6WAIZhqOQe
-	 94Vj0gnOTJ6csLrunoD0+bwowjpEkcSKe4TZGf7dk39KH9o7PgVPmjgefDV1CEEyATahC
-	 UZoXed1d+/4NC3rOtbpMYu75tEIJfj5prHrYTNUM9QgNv8ZI0XtAIXXWqwHfQvW+F8rmg
-	 oDEdXqsfd0UKGYgce0S378mRICIyAuAegR8/veczN8DckAYJ5c0y7IdmnxYWEnawF9EC6
-	 y//iffbjukyMO/b7nqAGt7mWUgQA5k1PUiWs/yQzKHFY93ZWObpO1WHnKqOx3a2jXtQ==
+	bh=2up1IYxH1BVU9KOjICnGNM+G0oGp/rdZ53wPgBfluOQ=;
+	b=VtEbBDzNOIuBL8ZhsJ9M+fdpqPd6z0y+OFK8uHxveHaDvSYQNsLGk5apRxcEE+9wpzFM
+	 75r1W0lqOwXUboF8Orf3focL1uWiWea0poP22Ad6UpJ7rzbT8D/Rev7wl7WtpJIN11xYB
+	 dAJ4uWHOqJCsn0okPfm03d8WpAebg6YYBD25Uzcq1VcgimqJU9vyKragh+0xd97MkObVk
+	 QQOFnBOoPnIPY0SstyrUQM9I+HFE1JoSAw3+nlDb5EQSyb29JpxEAqHvA4FDSti2igyYd
+	 DMe/ttiKowvXjeAnK/F+DUAOj/eu2qMVtB8dpTgq/wX5s4u8xekRxVGYNJb8jFgvN9w==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797639853;
-	bh=Rs9RJ7vhYQaEeumqzsO453owrmi8HURa0zneDe5/YcQ=;
+	s=default; t=1797639855;
+	bh=2up1IYxH1BVU9KOjICnGNM+G0oGp/rdZ53wPgBfluOQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=OvbMqXqGT9WF422S2YMqiTOs0TEBpCz/+cxadpUUMpco9ecS82AKEbIdlxsWZ4Wo5
-	 K1x1Y3c9fA0uUxfRwXahXS6D5jR1fHXoG+gybuJ8aR004VRwkRQrP1ivJ48gB+iuNG
-	 tMVS2SD+nNyGJQnaNim7T8iAYDXQ05OneF1pWe2d/lPqhmOzYz8GLLB/gb0ClhCHeP
-	 ur8kXzk49kKViewwOSc4gndgEx52ayK0e3jIyq5cua3etbGaM1FQVVE549AEgHo5XB
-	 nHY9QscbV9lfQ0LsMcgIaCzBzbHUk3bbE+Q49ngv2mVzvzGlrwSwVT0I2j0HWMebSA
-	 1avbjVDMMCFnw==
+	b=KqRDetwl6ggLjQyyZU5tood1SFnwwV2EncVTX+wwdxTjOzTcFz7ZtiPWznHzxbOMl
+	 7yW+mLDjAd8aHRogNhsVDE277aqZXPOSo0eUVDM0fzGJbJOhH4fXu3fB4PRpOXhpBR
+	 dCzLXzmxlg8WjrpZSpBbZV0PKyl6KXhjxfFjWaOk552HtlwTVU/xuJBHo1pPgK+ZOY
+	 wBnTAuEPZTbswaz/mgkTQ6x+PGVJUbBsBFUtcIyzU8PR6BNaIvBBQQX98O/HUWUyK9
+	 Hpc3vNtJc8sE6jlK7yMGlKTCgL0yBPTQbk4HB4L8YHEDeFA47R3axGfbvvXMxeD8uc
+	 RI4nMWyv99VHw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DDCAA6103A;
-	Sat, 19 Dec 2026 00:24:13 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B18F96104A;
+	Sat, 19 Dec 2026 00:24:15 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 6B75B30A
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:12 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id D985E364
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 5144E402B0
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:12 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id BF004402B0
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7I0AiWpdVGAj for <intel-wired-lan@lists.osuosl.org>;
- Sat, 19 Dec 2026 00:24:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 3FA5D40070
+ id 5g902SSDtdGC for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 19 Dec 2026 00:24:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 8729640070
 Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=198.175.65.20
 Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.20;
  helo=mgamail.intel.com; envelope-from=konstantin.ilichev@intel.com;
@@ -77,46 +77,46 @@ Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=Ot8hK5zQ
+ header.a=rsa-sha256 header.s=Intel header.b=ifuikeXB
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 3FA5D40070
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:11 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 8729640070
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 00:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797639851; x=1829175851;
+ t=1797639853; x=1829175853;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Rs9RJ7vhYQaEeumqzsO453owrmi8HURa0zneDe5/YcQ=;
- b=Ot8hK5zQZQnSyYItVJ6mDxrb4mrJzrvxOctXAPrLaev7FSH7bsuz2wr0
- dHn98E9Xf5620179PD+Fzm0fVZPl3d08O7JcJLxyxDgSa0VEbDXLehAQE
- H/yXCdmfjORsZSRA9DX30FDROEc4+eIaaX2gjn1/ipMCcY4nt5cqqxIR4
- OZQL51xKAihEE1EmmYEXMXuNxLEZRPGtjJ8KV4bUoPZeEMDTOnLCkdmXW
- ROAQixD9/ilPmHbn5l40y+cXPXbhbNQ8F6fqIQpvKBJvnZy+4OHjWTD+F
- KoLCWXKxuuaTzezlpL277rsRNRuEEui7wreFLHcCkBa2H6pB3FRY8wRlq A==;
-X-CSE-ConnectionGUID: 8i/K7BW9RrS2St11+I1Z7g==
-X-CSE-MsgGUID: ScqLdBxAScOeuAhy/JCNjg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6854830"
+ bh=2up1IYxH1BVU9KOjICnGNM+G0oGp/rdZ53wPgBfluOQ=;
+ b=ifuikeXBnpRKVK70Yc1/5vyZ8zBAz5vRrwzLuc/urv5S2o5Pe6FZLZGn
+ H6O1awuWsayECjVliw4qXcLM3wC6Pfhwkue2dmJzW6BG2AnEBSugMoTGf
+ 0RcsN68ZHNlz533tPrxsLuh7sQ3qMv3w22x2HLZbyZkD5PovWBkr0ZsZJ
+ kbxgTNYtmbRWPgcSx1oHThKFBzp2yb4IitUgIHeKdi5V1YZq9U0UCn9V+
+ Hvo8Wc2p1SoXrQlVvUJ5UdQzsKwwNBJVtRHR+maEl2pjQ6t4HYSL0T/qc
+ ObvvRHHayRDlhvl5gPtqTSHqo66JrrFMN5wSsjb8IoMZN4RDeyZexEQ5o Q==;
+X-CSE-ConnectionGUID: iHKiWlqfSBq1iwXB3LGgRw==
+X-CSE-MsgGUID: 1YcRiAEUSmK4lukX3I8MZQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6854836"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6854830"
+   d="scan'208";a="6854836"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 16:24:11 -0800
-X-CSE-ConnectionGUID: zIryQWL9Rr2vRUjXd3i2fQ==
-X-CSE-MsgGUID: eAnf3bCzR0GKU8fEktAJGA==
+ 18 Dec 2026 16:24:13 -0800
+X-CSE-ConnectionGUID: hlDnri54TsKU9dH2HAmDdQ==
+X-CSE-MsgGUID: 80nre4yKToeq/6bolnbXww==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="18665781"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="18665788"
 Received: from gklab-003-005.igk.intel.com ([10.91.173.16])
- by fmviesa006.fm.intel.com with ESMTP; 18 Dec 2026 16:24:09 -0800
+ by fmviesa006.fm.intel.com with ESMTP; 18 Dec 2026 16:24:11 -0800
 From: Konstantin Ilichev <konstantin.ilichev@intel.com>
 To: intel-wired-lan@lists.osuosl.org
 Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
  aleksander.lobakin@intel.com, przemyslaw.korba@intel.com,
  aleksandr.loktionov@intel.com, samuel.salin@intel.com,
  Konstantin Ilichev <konstantin.ilichev@intel.com>
-Subject: [PATCH iwl-net 2/5] idpf: fix stale Tx queue array pointer after soft
- reset
-Date: Sat, 19 Dec 2026 01:23:56 +0100
-Message-ID: <20261219002359.3255522-3-konstantin.ilichev@intel.com>
+Subject: [PATCH iwl-net 3/5] idpf: serialize PHC cache updates with clock
+ changes
+Date: Sat, 19 Dec 2026 01:23:57 +0100
+Message-ID: <20261219002359.3255522-4-konstantin.ilichev@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261219002359.3255522-1-konstantin.ilichev@intel.com>
 References: <20261219002359.3255522-1-konstantin.ilichev@intel.com>
@@ -141,64 +141,285 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When resetting an up vport, idpf_initiate_soft_reset() copies the
-vport before idpf_vport_stop() frees its Tx queue pointer array.
-The copy retains the freed pointer, which is then copied back to
-the original vport.
+The PTP auxiliary worker can read the PHC before a settime or adjtime
+operation and publish that value after the operation has changed the
+clock and refreshed the cache. The old value is then published in the
+adapter cache with a recent jiffies value and propagated to Rx queues.
 
-If queue group allocation fails during reopen, before a new Tx queue
-array is allocated, cleanup operates on the stale pointer. This can
-result in a double free or, with XDP enabled, a use-after-free in
-idpf_xdpsqs_put().
+Tx and Rx timestamp extension uses the cached PHC time to reconstruct
+64-bit timestamps from 32-bit hardware values. If the cached time is
+more than approximately 2.147 seconds from the captured timestamp, the
+extension can select the wrong 32-bit wrap. The Tx freshness check can
+accept the stale value because its jiffies value was just updated.
 
-Clear the pointer in the copy after stopping the vport. Also skip
-XDP queue cleanup when the array is NULL. This prevents a NULL
-dereference if allocation fails before the array is available,
-including when allocation of the array itself fails.
+Serialize clock changes and cache updates with a mutex, which can be
+held across mailbox operations. Hold it across both the PHC read and the
+cache publication so that an older read cannot overwrite a newer cache
+update. Use a separate spinlock to publish and read the Tx cached PHC
+time and jiffies as a consistent pair without waiting for the mailbox
+under that lock.
 
-The issue was identified by GitHub Copilot through AI-assisted
-static code analysis. It has not been observed on hardware, and
-the fix has not been tested on real hardware.
+A slow settime or adjtime mailbox transaction can delay the periodic
+refresh even when PHC reads use MMIO. The design relies on timely
+control-plane replies: a prolonged stall can cause Tx timestamps to be
+discarded and Rx timestamps to be extended from a stale cache.
 
-Fixes: f01032a2ca09 ("idpf: fix memory leaks and crashes while performing a soft reset")
-Fixes: ac8a861f632e ("idpf: prepare structures to support XDP")
+This does not synchronize packet timestamp capture with clock changes
+or change the handling of slow or failed PHC reads or lockless per-queue
+Rx cache access.
+
+The issue was identified by GitHub Copilot through AI-assisted static
+code analysis. It has not been observed on hardware, and the fix has not
+been tested on real hardware.
+
+Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
 Signed-off-by: Konstantin Ilichev <konstantin.ilichev@intel.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_lib.c | 5 +++--
- drivers/net/ethernet/intel/idpf/xdp.c      | 2 +-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/intel/idpf/idpf_ptp.c | 83 ++++++++++++++++++----
+ drivers/net/ethernet/intel/idpf/idpf_ptp.h |  4 ++
+ 2 files changed, 73 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index f0ebc0f18620..c0fbf5789fff 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -2104,10 +2104,11 @@ int idpf_initiate_soft_reset(struct idpf_vport *vport,
- 		set_bit(IDPF_VPORT_DEL_QUEUES, vport->flags);
- 		idpf_vport_stop(vport, false);
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+index 9b15973d2f7e..07c028766418 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_ptp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+@@ -367,6 +367,8 @@ idpf_ptp_update_phctime_rxq_grp(const struct idpf_rxq_group *grp, bool split,
+  * This function must be called periodically to ensure that the cached value
+  * is never more than 2 seconds old.
+  *
++ * The caller must hold cached_phc_update_lock.
++ *
+  * Return: 0 on success, -errno otherwise.
+  */
+ static int idpf_ptp_update_cached_phctime(struct idpf_adapter *adapter)
+@@ -374,6 +376,8 @@ static int idpf_ptp_update_cached_phctime(struct idpf_adapter *adapter)
+ 	u64 systime;
+ 	int err;
  
--		/* Drop the stale pointer in the clone, as rxq_grps was freed
--		 * by idpf_vport_stop().
-+		/* Drop the stale rxq_grps and txqs pointers from the clone,
-+		 * as they were freed by idpf_vport_stop().
- 		 */
- 		new_rsrc->rxq_grps = NULL;
-+		new_vport->txqs = NULL;
++	lockdep_assert_held(&adapter->ptp->cached_phc_update_lock);
++
+ 	err = idpf_ptp_read_src_clk_reg(adapter, &systime, NULL);
+ 	if (err)
+ 		return -EACCES;
+@@ -382,8 +386,10 @@ static int idpf_ptp_update_cached_phctime(struct idpf_adapter *adapter)
+ 	 * These values are used to extend Tx timestamp values to 64 bit
+ 	 * expected by the stack.
+ 	 */
+-	WRITE_ONCE(adapter->ptp->cached_phc_time, systime);
+-	WRITE_ONCE(adapter->ptp->cached_phc_jiffies, jiffies);
++	spin_lock_bh(&adapter->ptp->cached_phc_snapshot_lock);
++	adapter->ptp->cached_phc_time = systime;
++	adapter->ptp->cached_phc_jiffies = jiffies;
++	spin_unlock_bh(&adapter->ptp->cached_phc_snapshot_lock);
+ 
+ 	idpf_for_each_vport(adapter, vport) {
+ 		struct idpf_q_vec_rsrc *rsrc;
+@@ -414,23 +420,27 @@ static int idpf_ptp_update_cached_phctime(struct idpf_adapter *adapter)
+ }
+ 
+ /**
+- * idpf_ptp_settime64 - Set the time of the clock
++ * __idpf_ptp_settime64 - Set the clock time with the update lock held
+  * @info: the driver's PTP info structure
+  * @ts: timespec64 structure that holds the new time value
+  *
+  * Set the device clock to the user input value. The conversion from timespec
+  * to ns happens in the write function.
+  *
++ * The caller must hold cached_phc_update_lock.
++ *
+  * Return: 0 on success, -errno otherwise.
+  */
+-static int idpf_ptp_settime64(struct ptp_clock_info *info,
+-			      const struct timespec64 *ts)
++static int __idpf_ptp_settime64(struct ptp_clock_info *info,
++				const struct timespec64 *ts)
+ {
+ 	struct idpf_adapter *adapter = idpf_ptp_info_to_adapter(info);
+ 	enum idpf_ptp_access access;
+ 	int err;
+ 	u64 ns;
+ 
++	lockdep_assert_held(&adapter->ptp->cached_phc_update_lock);
++
+ 	access = adapter->ptp->set_dev_clk_time_access;
+ 	if (access != IDPF_PTP_MAILBOX)
+ 		return -EOPNOTSUPP;
+@@ -452,11 +462,33 @@ static int idpf_ptp_settime64(struct ptp_clock_info *info,
+ 	return 0;
+ }
+ 
++/**
++ * idpf_ptp_settime64 - Set the time of the clock
++ * @info: the driver's PTP info structure
++ * @ts: timespec64 structure that holds the new time value
++ *
++ * Return: 0 on success, -errno otherwise.
++ */
++static int idpf_ptp_settime64(struct ptp_clock_info *info,
++			      const struct timespec64 *ts)
++{
++	struct idpf_adapter *adapter = idpf_ptp_info_to_adapter(info);
++	int err;
++
++	mutex_lock(&adapter->ptp->cached_phc_update_lock);
++	err = __idpf_ptp_settime64(info, ts);
++	mutex_unlock(&adapter->ptp->cached_phc_update_lock);
++
++	return err;
++}
++
+ /**
+  * idpf_ptp_adjtime_nonatomic - Do a non-atomic clock adjustment
+  * @info: the driver's PTP info structure
+  * @delta: Offset in nanoseconds to adjust the time by
+  *
++ * The caller must hold cached_phc_update_lock.
++ *
+  * Return: 0 on success, -errno otherwise.
+  */
+ static int idpf_ptp_adjtime_nonatomic(struct ptp_clock_info *info, s64 delta)
+@@ -471,7 +503,7 @@ static int idpf_ptp_adjtime_nonatomic(struct ptp_clock_info *info, s64 delta)
+ 	then = ns_to_timespec64(delta);
+ 	now = timespec64_add(now, then);
+ 
+-	return idpf_ptp_settime64(info, &now);
++	return __idpf_ptp_settime64(info, &now);
+ }
+ 
+ /**
+@@ -491,18 +523,22 @@ static int idpf_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
+ 	if (access != IDPF_PTP_MAILBOX)
+ 		return -EOPNOTSUPP;
+ 
++	mutex_lock(&adapter->ptp->cached_phc_update_lock);
++
+ 	/* Hardware only supports atomic adjustments using signed 32-bit
+ 	 * integers. For any adjustment outside this range, perform
+ 	 * a non-atomic get->adjust->set flow.
+ 	 */
+-	if (delta > S32_MAX || delta < S32_MIN)
+-		return idpf_ptp_adjtime_nonatomic(info, delta);
++	if (delta > S32_MAX || delta < S32_MIN) {
++		err = idpf_ptp_adjtime_nonatomic(info, delta);
++		goto unlock;
++	}
+ 
+ 	err = idpf_ptp_adj_dev_clk_time(adapter, delta);
+ 	if (err) {
+ 		pci_err(adapter->pdev, "Failed to adjust the clock with delta %lld err: %pe\n",
+ 			delta, ERR_PTR(err));
+-		return err;
++		goto unlock;
  	}
  
- 	err = idpf_send_add_queues_msg(adapter, vport_config, new_rsrc,
-diff --git a/drivers/net/ethernet/intel/idpf/xdp.c b/drivers/net/ethernet/intel/idpf/xdp.c
-index cbccd4546768..bd342de35c2e 100644
---- a/drivers/net/ethernet/intel/idpf/xdp.c
-+++ b/drivers/net/ethernet/intel/idpf/xdp.c
-@@ -207,7 +207,7 @@ void idpf_xdpsqs_put(const struct idpf_vport *vport)
- 	struct net_device *dev;
- 	u32 sqs;
+ 	err = idpf_ptp_update_cached_phctime(adapter);
+@@ -510,7 +546,12 @@ static int idpf_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
+ 		pci_warn(adapter->pdev,
+ 			 "Unable to immediately update cached PHC time\n");
  
--	if (!idpf_xdp_enabled(vport))
-+	if (!idpf_xdp_enabled(vport) || !vport->txqs)
- 		return;
+-	return 0;
++	err = 0;
++
++unlock:
++	mutex_unlock(&adapter->ptp->cached_phc_update_lock);
++
++	return err;
+ }
  
- 	dev = vport->netdev;
+ /**
+@@ -625,10 +666,16 @@ u64 idpf_ptp_tstamp_extend_32b_to_64b(u64 cached_phc_time, u32 in_timestamp)
+  */
+ u64 idpf_ptp_extend_ts(struct idpf_vport *vport, u64 in_tstamp)
+ {
++	unsigned long cached_phc_jiffies, discard_time;
+ 	struct idpf_ptp *ptp = vport->adapter->ptp;
+-	unsigned long discard_time;
++	u64 cached_phc_time;
++
++	spin_lock(&ptp->cached_phc_snapshot_lock);
++	cached_phc_time = ptp->cached_phc_time;
++	cached_phc_jiffies = ptp->cached_phc_jiffies;
++	spin_unlock(&ptp->cached_phc_snapshot_lock);
+ 
+-	discard_time = ptp->cached_phc_jiffies + 2 * HZ;
++	discard_time = cached_phc_jiffies + 2 * HZ;
+ 
+ 	if (time_is_before_jiffies(discard_time)) {
+ 		u64_stats_update_begin(&vport->tstamp_stats.stats_sync);
+@@ -638,7 +685,7 @@ u64 idpf_ptp_extend_ts(struct idpf_vport *vport, u64 in_tstamp)
+ 		return 0;
+ 	}
+ 
+-	return idpf_ptp_tstamp_extend_32b_to_64b(ptp->cached_phc_time,
++	return idpf_ptp_tstamp_extend_32b_to_64b(cached_phc_time,
+ 						 lower_32_bits(in_tstamp));
+ }
+ 
+@@ -780,7 +827,9 @@ static long idpf_ptp_do_aux_work(struct ptp_clock_info *info)
+ {
+ 	struct idpf_adapter *adapter = idpf_ptp_info_to_adapter(info);
+ 
++	mutex_lock(&adapter->ptp->cached_phc_update_lock);
+ 	idpf_ptp_update_cached_phctime(adapter);
++	mutex_unlock(&adapter->ptp->cached_phc_update_lock);
+ 
+ 	return msecs_to_jiffies(500);
+ }
+@@ -963,10 +1012,12 @@ int idpf_ptp_init(struct idpf_adapter *adapter)
+ 	}
+ 
+ 	spin_lock_init(&adapter->ptp->read_dev_clk_lock);
++	spin_lock_init(&adapter->ptp->cached_phc_snapshot_lock);
++	mutex_init(&adapter->ptp->cached_phc_update_lock);
+ 
+ 	err = idpf_ptp_create_clock(adapter);
+ 	if (err)
+-		goto free_ptp;
++		goto destroy_mutex;
+ 
+ 	if (adapter->ptp->get_dev_clk_time_access != IDPF_PTP_NONE)
+ 		ptp_schedule_worker(adapter->ptp->clock, 0);
+@@ -1000,6 +1051,9 @@ int idpf_ptp_init(struct idpf_adapter *adapter)
+ 	ptp_clock_unregister(adapter->ptp->clock);
+ 	adapter->ptp->clock = NULL;
+ 
++destroy_mutex:
++	mutex_destroy(&adapter->ptp->cached_phc_update_lock);
++
+ free_ptp:
+ 	kfree(adapter->ptp);
+ 	adapter->ptp = NULL;
+@@ -1029,6 +1083,7 @@ void idpf_ptp_release(struct idpf_adapter *adapter)
+ 		ptp_clock_unregister(ptp->clock);
+ 	}
+ 
++	mutex_destroy(&ptp->cached_phc_update_lock);
+ 	kfree(ptp);
+ 	adapter->ptp = NULL;
+ }
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_ptp.h b/drivers/net/ethernet/intel/idpf/idpf_ptp.h
+index 785da03e4cf5..0cf3c50bfec1 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_ptp.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_ptp.h
+@@ -165,6 +165,8 @@ struct idpf_ptp_vport_tx_tstamp_caps {
+  * @cmd: HW specific command masks
+  * @cached_phc_time: a cached copy of the PHC time for timestamp extension
+  * @cached_phc_jiffies: jiffies when cached_phc_time was last updated
++ * @cached_phc_update_lock: serializes PHC changes and cached time updates
++ * @cached_phc_snapshot_lock: protects the cached PHC time and its jiffies
+  * @dev_clk_regs: the set of registers to access the device clock
+  * @caps: PTP capabilities negotiated with the Control Plane
+  * @get_dev_clk_time_access: access type for getting the device clock time
+@@ -186,6 +188,8 @@ struct idpf_ptp {
+ 	struct idpf_ptp_cmd cmd;
+ 	u64 cached_phc_time;
+ 	unsigned long cached_phc_jiffies;
++	struct mutex cached_phc_update_lock;
++	spinlock_t cached_phc_snapshot_lock;
+ 	struct idpf_ptp_dev_clk_regs dev_clk_regs;
+ 	u32 caps;
+ 	enum idpf_ptp_access get_dev_clk_time_access:2;
 -- 
 2.47.3
 
