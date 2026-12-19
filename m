@@ -1,115 +1,145 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AAA606A32F
-	for <intel-wired-lan@archiver.kernel.org>; Sat, 19 Dec 2026 09:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55FAF606A32F
+	for <intel-wired-lan@archiver.kernel.org>; Sat, 19 Dec 2026 11:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=9nsxuI+9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzRCTAjx
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=a6cwE6I2;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmL3+k4Q
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 03F8E60690;
-	Sat, 19 Dec 2026 09:44:22 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2ADC040D08;
+	Sat, 19 Dec 2026 11:40:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8D93AK4CRs76; Sat, 19 Dec 2026 09:44:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3B327606F8
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673461;
-	b=aHjqYb73GmGLmO49MyEf8SqNaBg7tYSPTdhe4f8adns1XmcWACo7ckqgO0COi3K9hTiH
-	 k9YDFxH+XPVqAbWXijHKttkHtN/O+ENqdqRCHqyj+ALq7HkjEVm+pKz/4OD7YNEw2rGMA
-	 a3EKIm/mBo9bTvwtGcpulN1mWISb5fpAXH2iJeRFEcfsG3K3Nvt1bRBeIbBHTcm0xdGY+
-	 RhuTpp6MzdrLB5PCZ0oz8rjv8cqHqWYzBFzN9TZHq9BkeFXZQI3i1VFvW6VeaF6Z/suC+
-	 DJb/3o9e4gqlV/xaAukDt6DYCZY9vV02xgap0BJ2HQEwMIAFrDIYv8RhHO2QXdWkogg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id i1XaT6qrZEEI; Sat, 19 Dec 2026 11:40:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5FD6740D04
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797680403;
+	b=OzaSC7vr6HotRVvs/ZM2OpiL0kYVvh8oqa5w3Z0hrQ0Xu4RCsZBKXdZUHw4/YbyL1GXJ
+	 BO+rzn9FPJeS+lOPnCgQwBSYCv917PuMaN3PtoYfYYpbGWw+skVSWKFRZnLd3X7900WRK
+	 a141d2bEOHrjc6PNFpZsYAeZLgVNG+/FBsW6AUevQhkPUoNUqT5aovxSqlNde/VSzQkgf
+	 f22uHT+S5ObZk+eqVZT8Yi6XJhrEcR6aFjdSIrQghtDaHfKkX71JCfLCMRiMI9u2ECL4L
+	 4W6Fjh4wHrbAwLQri6clZFt4vXn7HF6dUm6s3ADpSaZnZT/ymvzSyboa1lgX01HdEmg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797673461;
+	c=relaxed/relaxed; t=1797680403;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=PoROGZNMRioXLvZm1/mf4v5OegI3b2x2MuajxkvXpGs=;
-	b=bQ/+aFO+F6Vk8EyItEJzUKJy7dbiG9+9eCprHtY+ZiQ27+hEI+r8Rf9g7JocQu9QS22Y
-	 38nH1UkUfDdtWgEmZf54DaxFeMVV2F/WOoqb0BuwdwZq2jSfPvfHQps0qkjLsDRYQsli0
-	 nqZhz0/JUmyzNCd9oMQtbU6JvbIqcA7HGm8SKigMPgtQLHwjOkwflPhlmsdEDA88Yur31
-	 kx67eIMvhg4NKu4LYUHdSqyls4cgCOdFD2XUhTU3cg8Cz7bCFyyxyxQBhyXBTxrKiSNaV
-	 7l11YhcD1k6ENC3NZ+FD6Av1vLY+FT0J2dv3nsatFCCSaYrzeeDLdU5ELrXDi0j081Q==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzRCTAjx;
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=xZjA7sCCQoK8+LPzwZHz1GPoHM24dR0YhbS8ri9SoMA=;
+	b=i2WbJ0P/vipizY1oYnOfnD/Fs56Ree0/Z9U/knYru0Y6iwJi+8dcX0xSeh0762kVx0g4
+	 HVE3isQtXv2S/qeR10WvatGPUxMV/IMDZr45PY05qp3suiehfA4uHz1gsB81MiDZILwhH
+	 siY4lvX5ikT92a/To92YxPV5Pa6oz4MN/hRdMAnVTNKeTujaj90H0xHlU6rnAzO8IUB3p
+	 LBu/YvmL/kWtlN7NGSkcQGtE0AeFmUU1qG5Z9yNoVw7OPXBJlaecnYlsX82QChWD1MOf4
+	 95/Ly5pd1onHz3D9i5J1oWiznRHQ3HEPoKmlDSgCoPF21nvE1m8NCnEotooRTDOR89A==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmL3+k4Q;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797673461;
-	bh=PoROGZNMRioXLvZm1/mf4v5OegI3b2x2MuajxkvXpGs=;
-	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=9nsxuI+9kl+LadFeXx7RskwlJ8X8xqlRwXf8NLPRkkp4tDvEmBizjE1Hd2nzKi0hD
-	 0DgBNCMsJHipzT0W3jK6lPu+nhRmrOHUCHW9jaUDGqj8QWEdRrbamQiuzp064m9Xpr
-	 0hbh8UUikWZLjzB9FKe5s/syQDzMUVlG7WnY/Li7WjvJu6w3sg4YWPzuPmqLONDWTQ
-	 oPp0D7O+JL2UWC7TjilGyR9IJnIt8xpMTpI9P+crMSEuGs0PEGL/PVyQl2K+BCbcXc
-	 778BfD2RVlkAB/wZ4TFHGpAufw06atBEHkFZKW5XmC8Qid7joIZKuS65z5HM0aBich
-	 Zx3pBB+qfS2jA==
+	s=default; t=1797680403;
+	bh=xZjA7sCCQoK8+LPzwZHz1GPoHM24dR0YhbS8ri9SoMA=;
+	h=From:To:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=a6cwE6I2Ff/an7bSv4X8APwHMPBpDyEzwPcnFNHWJgvxSyHSr4PBJMdY0KMo+heY4
+	 CWM8Y7USrTndjnrn/cio+jepqoOsfyKK7/Ezzb9v7SYQju3O9nt4YKEjNiz3Wqj9t2
+	 PB3Tt/FsGWbBuBx7ofB/FQU9r9N81f48hnHi2Hy1BrqfTrXtWBRHxXHkxR0hhNckGT
+	 0ZA+fDMv2SnHNZfBLa3grF2kCD+vk8G3FIhJnrOl20wmJ2SW5wQpCtOg8Hcmk4a3bU
+	 9J+W0a0C/9UhkXYRYdGc4REGqCR3KHryMXf6GnteouX1OS1A+CGXvEJOvVduMO9Emc
+	 7EenKfxh2vh8A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3B327606F8;
-	Sat, 19 Dec 2026 09:44:21 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id D2AEEF3
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 09:44:18 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5FD6740D04;
+	Sat, 19 Dec 2026 11:40:03 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id A7BE5C6
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 11:40:02 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id B8C356103C
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 09:44:18 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 9990540D05
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 11:40:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vt7mgxw6mfpN for <intel-wired-lan@lists.osuosl.org>;
- Sat, 19 Dec 2026 09:44:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B171A60690
-Authentication-Results: smtp3.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id x2hallFdmR9H for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 19 Dec 2026 11:40:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7164A40CF5
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::335"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=LzRCTAjx
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id B171A60690
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 09:44:17 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BA91A43482
- for <intel-wired-lan@lists.osuosl.org>; Sat, 19 Dec 2026 09:44:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82DBA1F000D9;
- Sat, 19 Dec 2026 09:44:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797673456;
- bh=PoROGZNMRioXLvZm1/mf4v5OegI3b2x2MuajxkvXpGs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LzRCTAjxDxfU4Y5LHiht0Z8LMea2KzbqZnseIosNh0gQpB+FwzCboycrIQ+ECrPo9
- LUBi+9+eo/+CXFIguuCU3XN8ZZspCg+GNiLoYinefg3qAo9i15m6vdD+p7vZEnJuCa
- i98MqYV6PlFZHp603dfUtcUMzpgF8jVNqo5e9050MPyi4DLqLFBFwJ1Q7uDrnCCWuC
- fSNwPb+h3t0RwY0X7q8G9MhTtgZU+biNGckYIG7O1etaazSD3Ao8AWSatnaNiO1xc9
- ENFiivON18bN2bDKif+irhmR5QlsqCnaLUzKh+nsyLC45O7AhfXnL5h5sS6TNg5YkO
- VMomju1U/sCjw==
-Message-ID: <sashiko-outbox-279287@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3] xsk: use pinned UMEM pages for zero-copy Rx frags
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, bpf@vger.kernel.org
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261218094350.962097-1-bjorn@kernel.org>
-References: <20261218094350.962097-1-bjorn@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ client-ip=2a00:1450:4864:20::335; helo=mail-wm1-x335.google.com;
+ envelope-from=sashaneftin@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=PmL3+k4Q
+Received: from mail-wm1-x335.google.com (mail-wm1-x335.google.com
+ [IPv6:2a00:1450:4864:20::335])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 7164A40CF5
+ for <intel-wired-lan@osuosl.org>; Sat, 19 Dec 2026 11:40:01 +0000 (UTC)
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-4bc1c346855so25694155e9.1
+ for <intel-wired-lan@osuosl.org>; Sat, 19 Dec 2026 03:40:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797680399; x=1798285199; darn=osuosl.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=xZjA7sCCQoK8+LPzwZHz1GPoHM24dR0YhbS8ri9SoMA=;
+ b=PmL3+k4QuxZMvXbwGWT9L6TVRKBmpPUM0kCi33Rw6o3g5E1QdMsnXxjTWUBXuVOGqL
+ pJHqm7UrB5yECjOwd/ozROXcAVHst92it8nycBVMdh3Ck1alTKwmGd7seWN8nplhMwrI
+ MT9UaN1YXlqEua2Dlzs52Qcoss+qyNFFx5uYnfE1joaDnOrDxYuODkbMLmnLhEPO/Hw2
+ jpeQuugrafo0Lnkj78LNk4JOkpPQVokvzq158RMdAnGoJDUUsPIv2qJlMuDa9pW1K9dk
+ 62TsBux5UdvLqgQj6YCZAwuVvLS/APL1ge1uTqWrzLfX+ETzyLpWwCdHN+JT7trHDy+8
+ 0fEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797680399; x=1798285199;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=xZjA7sCCQoK8+LPzwZHz1GPoHM24dR0YhbS8ri9SoMA=;
+ b=AoRXm1J9BXyja5e+LJi+Vzv3w0ftlESrbjviYqkN7+CiF+AuIvZOzesrKZP3NoweZj
+ sTV3h9lWOvO5mDhJDU/l1CeuBdW2MEYy3+Cua694EZCf71gtmKxm4OusDUe5jCjRFUq6
+ fSM++ex0qXr+qg00tjYuENdjOIQKgWcp+Xeuz8QHfO6LgAYrtrSW8A1lBC0eavQ0Z+Rw
+ Xc3tJ8TqB8EU9GpRXy4+PtWcCvV98PbChZ86d1eHLYLKhepFJyIfVpHwsxZuY6JBQkbc
+ hPwOEpQ+SjRX5gxaVy+o1AHFICFllRxrSp1jj31q/qzuLTs7cCd+fwzm+2MEiGWRWC5B
+ VMeA==
+X-Gm-Message-State: AB4q+uG4okqV17pvxGaalru2nPJc2LgIOFHYEc//iwv5RRyFcLGXvzdT
+ Z2doRcaEiXrAwenNVcvi7770tKfY5F42xL0vvD6G3AfuXv1cmAu84kc9RcgmMSO4
+X-Gm-Gg: AZFdTZckaGDmpuI6hzNlQtmHbQgzASLZ9RPGZ8e85ITpFBYpXWFg6DGbMs9qgfYDHJB
+ 0+5P4an1+fVSzxoMzH2encdRzS8BQ7EJYievqxl2SzYWjN//iBVTCfnRBBXl/IQUHwSMaV3aIwu
+ JXYl5ULb1a7B0onBasjP4t2k51q/cmT4Rd+8TFhbfLrew58O8aYbCnp6uQUfOiIS8QNgt9lM5lQ
+ GWta5T37/FrF12W57FDRiTbangIdVrUYZVyVXUTPf+Yy/NxoNz2Ja+h1QDdVIPP7kBUusUz2em7
+ +oe0zRo+52N7zXpIa7kdOWUMNKrAqfpMvLVWEIjw5uuKVw+tNNKlEIw06Aq7y9TLzd36NEusWL6
+ 7lZS6rOpHRqmXbS6FsHhJ26RL4yJpRSD8/2D46mdNh2HXV4fHoKjwkQf/x8o9qTmPGOyFdjejN3
+ Q5Bw5VGvWigvPFRgY9cUSJeoY2AEk0YGkWSpmjfJGNIDS9PayCmU4Hh1azAFRVZh64HwrwF7h8D
+ 31k1IMglW7hoV0nGrRhWoj9MMsuYowmPnErLkomPPyexSidN3rV8yVQvSAKIpD8MpQMTJiUZ/qi
+ Fo/kR+JGX/wPbmQKW7qA0dn0GsN/WuolpJiI+R29Q/QD1/T8k+Mz4758cGrsCgPUMsCV1BX85WQ
+ tHUCUCtW+QVDzKEINP7BWNp+2kwTO9g2l3wmbJ31w
+X-Received: by 2002:a05:600c:3f0f:b0:4bd:acdd:b37e with SMTP id
+ 5b1f17b1804b1-4bdb257cc34mr22168085e9.35.1797680398831; 
+ Sat, 19 Dec 2026 03:39:58 -0800 (PST)
+Received: from sashaneftin-pc-GB-BSi5-1135G7.home ([185.175.35.55])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ef405b942dsm1623918f8f.20.2026.12.19.03.39.57
+ for <intel-wired-lan@osuosl.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 19 Dec 2026 03:39:58 -0800 (PST)
+From: Sasha Neftin <sashaneftin@gmail.com>
+To: intel-wired-lan@osuosl.org
+Subject: [PATCH iwl-next v3] igc: add support for standard ethtool RMON
+ statistics
+Date: Sat, 19 Dec 2026 13:39:55 +0200
+Message-ID: <20261219113956.32049-1-sashaneftin@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 09:44:16 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,59 +150,131 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] libeth: stale Return kernel-doc on libeth_xsk_process_buff()
---
+Implement the .get_rmon_stats callback so the adapter statistics are also
+reported through the standard ethtool statistics groups.
 
-commit ba35523a213b20cb95a2d4520e11ffacc1a77512
-Author: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+The RMON group reports undersize, oversize, fragment and jabber counters,
+plus Rx and Tx frame size histograms built from the packet size counters
+(PRC64...PRC1522 and PTC64...PTC1522). The hardware has no separate jumbo
+frame counters: PRC1522 and PTC1522 count all frames from 1024 bytes up to
+the maximum frame size, so the last bucket spans 1024 to
+MAX_JUMBO_FRAME_SIZE.
 
-xsk: use pinned UMEM pages for zero-copy Rx frags
+Only the aggregate MAC statistics source is reported.
 
-This commit looks up pinned pages from umem->pgs[] instead of calling
-virt_to_netmem() on the UMEM vmap() address in xsk_buff_add_frag(), adds
-lowmem and linear-map contiguity checks for zero-copy Rx frags, and updates
-the Return kernel-doc for libeth_xsk_buff_add_frag().
+The groups can be retrieved with:
 
-> diff --git a/drivers/net/ethernet/intel/libeth/xsk.c b/drivers/net/ethern=
-et/intel/libeth/xsk.c
-> index 4882951d5c9c4..1cb5bddbc252c 100644
-> --- a/drivers/net/ethernet/intel/libeth/xsk.c
-> +++ b/drivers/net/ethernet/intel/libeth/xsk.c
-> @@ -47,8 +47,8 @@ EXPORT_SYMBOL_GPL(libeth_xsk_buff_free_slow);
->   * External helper used by libeth_xsk_process_buff(), do not call direct=
-ly.
->   * Frees both main and frag buffers on error.
->   *
-> - * Return: main buffer with attached frag on success, %NULL on error (no=
- space
-> - * for a new frag).
-> + * Return: main buffer with attached frag on success, %NULL if the frag =
-could
-> + * not be added.
->   */
->  struct libeth_xdp_buff *libeth_xsk_buff_add_frag(struct libeth_xdp_buff =
-*head,
->  						 struct libeth_xdp_buff *xdp)
+  ethtool --statistics <ifname> --groups rmon
 
-[Severity: Low]
-Should the Return kernel-doc on libeth_xsk_process_buff() in
-include/net/libeth/xsk.h be updated to match?
+Signed-off-by: Sasha Neftin <sashaneftin@gmail.com>
+---
+v2: Remove SYMERR since register not wired in HW
+v3: Extend the last histogram bucket (1024+) to MAX_JUMBO_FRAME_SIZE, as
+    PRC1522/PTC1522 also count jumbo frames
 
-libeth_xsk_process_buff() is the public wrapper that directly returns
-libeth_xsk_buff_add_frag(head, xdp) when head is non-NULL, so its
-documentation still claiming "%NULL if there is no space for a new frag" is
-now out of sync with the helper it calls.
+ drivers/net/ethernet/intel/igc/igc_ethtool.c | 67 ++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218094350.9620=
-97-1-bjorn@kernel.org?part=3D1
+diff --git a/drivers/net/ethernet/intel/igc/igc_ethtool.c b/drivers/net/ethernet/intel/igc/igc_ethtool.c
+index dead327baa17..f3d51b694b92 100644
+--- a/drivers/net/ethernet/intel/igc/igc_ethtool.c
++++ b/drivers/net/ethernet/intel/igc/igc_ethtool.c
+@@ -72,6 +72,16 @@ static const struct igc_stats igc_gstrings_stats[] = {
+ 	IGC_STAT("qbv_config_change_errors", qbv_config_change_errors),
+ };
+ 
++static const struct ethtool_rmon_hist_range igc_rmon_ranges[] = {
++	{    0,   64 },
++	{   65,  127 },
++	{  128,  255 },
++	{  256,  511 },
++	{  512, 1023 },
++	{ 1024, MAX_JUMBO_FRAME_SIZE },
++	{}
++};
++
+ #define IGC_NETDEV_STAT(_net_stat) { \
+ 	.stat_string = __stringify(_net_stat), \
+ 	.sizeof_stat = sizeof_field(struct rtnl_link_stats64, _net_stat), \
+@@ -1921,6 +1931,62 @@ static void igc_ethtool_get_mm_stats(struct net_device *dev,
+ 	stats->MACMergeFragCountTx = rd32(IGC_PRMEVNTTCNT);
+ }
+ 
++/**
++ * igc_ethtool_get_rmon_stats - report RMON (RFC 2819) statistics
++ * @netdev: network interface device structure
++ * @rmon_stats: ethtool structure to fill with the RMON statistics
++ * @ranges: returns the frame size ranges used by the histogram buckets
++ *
++ * Refresh the adapter statistics and report the undersize and oversize
++ * frame counters through the standard ethtool RMON statistics group,
++ * so they can be read with `ethtool -S <ifname> --groups rmon`.
++ *
++ * @ranges points to igc_rmon_ranges, a static table terminated by an empty
++ * entry. Each bucket describes a frame length range, and the matching
++ * hist[] and hist_tx[] entries hold the Rx and Tx frame counts for it.
++ *
++ * Fields that are not set here are left untouched, so they stay
++ * ETHTOOL_STAT_NOT_SET and are not exposed to user space.
++ */
++static void igc_ethtool_get_rmon_stats(struct net_device *netdev,
++				       struct ethtool_rmon_stats
++				       *rmon_stats,
++				       const struct ethtool_rmon_hist_range
++				       **ranges)
++{
++	struct igc_adapter *adapter = netdev_priv(netdev);
++
++	if (rmon_stats->src != ETHTOOL_MAC_STATS_SRC_AGGREGATE)
++		return;
++
++	spin_lock(&adapter->stats64_lock);
++
++	igc_update_stats(adapter);
++
++	rmon_stats->undersize_pkts = adapter->stats.ruc;
++	rmon_stats->oversize_pkts = adapter->stats.roc;
++	rmon_stats->fragments = adapter->stats.rfc;
++	rmon_stats->jabbers = adapter->stats.rjc;
++
++	rmon_stats->hist[0] = adapter->stats.prc64;
++	rmon_stats->hist[1] = adapter->stats.prc127;
++	rmon_stats->hist[2] = adapter->stats.prc255;
++	rmon_stats->hist[3] = adapter->stats.prc511;
++	rmon_stats->hist[4] = adapter->stats.prc1023;
++	rmon_stats->hist[5] = adapter->stats.prc1522;
++
++	rmon_stats->hist_tx[0] = adapter->stats.ptc64;
++	rmon_stats->hist_tx[1] = adapter->stats.ptc127;
++	rmon_stats->hist_tx[2] = adapter->stats.ptc255;
++	rmon_stats->hist_tx[3] = adapter->stats.ptc511;
++	rmon_stats->hist_tx[4] = adapter->stats.ptc1023;
++	rmon_stats->hist_tx[5] = adapter->stats.ptc1522;
++
++	spin_unlock(&adapter->stats64_lock);
++
++	*ranges = igc_rmon_ranges;
++}
++
+ static int igc_ethtool_get_link_ksettings(struct net_device *netdev,
+ 					  struct ethtool_link_ksettings *cmd)
+ {
+@@ -2304,6 +2370,7 @@ static const struct ethtool_ops igc_ethtool_ops = {
+ 	.get_mm			= igc_ethtool_get_mm,
+ 	.get_mm_stats		= igc_ethtool_get_mm_stats,
+ 	.set_mm			= igc_ethtool_set_mm,
++	.get_rmon_stats		= igc_ethtool_get_rmon_stats,
+ };
+ 
+ void igc_ethtool_set_ops(struct net_device *netdev)
+-- 
+2.53.0
+
