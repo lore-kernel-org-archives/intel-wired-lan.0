@@ -1,243 +1,122 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8FF606A683
-	for <intel-wired-lan@archiver.kernel.org>; Sun, 20 Dec 2026 10:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61401606A337
+	for <intel-wired-lan@archiver.kernel.org>; Sun, 20 Dec 2026 11:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=8A2zY8qs;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nqSU8LD3
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=zaR2GCOQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1B8wIx9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 289778115D;
-	Sun, 20 Dec 2026 10:29:40 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 33D92409F1;
+	Sun, 20 Dec 2026 11:02:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GE6xnTH1bRQn; Sun, 20 Dec 2026 10:29:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6D9D181160
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797762579;
-	b=XrkTKq0h80oLxlc9rGuT/o4crEL4aVcINzNQtSgqX/M7NdC1PLSSgjlRFvUtG+2WgrTp
-	 9la7lvQNst4AeD5UEZv0ZiBa6QkNeZty4dBdliqOPFoqxBziC157q4oDhL9Dsf0BoXAXD
-	 vQ6ooi8Z6aMgvaAZ0nyc+13vtZB9cRu80RuBJN4j+FIWscKWpSMu5NI2TdWT4Rw+qpVng
-	 giOt7gD0iUS8aqLRbJDEbwN/Cey3U9TktKTj4y7KDZzxBARb398S1klYnektbpG/1jj9q
-	 YeIdwWUiYJ/UcDvXP8c1gufy5qKnRdQqSAZmuMYs5qtimvtM9wTdglOQLr8XwzJHk1w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id D9iJRCljA_to; Sun, 20 Dec 2026 11:02:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F147240A0F
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797764577;
+	b=UNdNefHts/7uZo5tXaRm3WTCP6jsaQtXBvPbkgNfz68MuzUByuc9/OY9MpIH8XO3CG6D
+	 FeknPZplgSmyHOs1wX7DN8orOcfj0Q3WsL4IxyUw5NhaZ3a3/4cTi80mgmb0oBFHEO7Ti
+	 G7QST/ZEz3mS3FN/omgk8Cvzb0nBO+J3ic7vIK/A+36Vf/J4QxnoeYVC9sP1eGiyb321Y
+	 LD6J2ObaGde5wswoYjSfOLi/xUmZUtyOz+V23Ny8XE6T5anYCBBdQ7ahiz2FS2APLmpVI
+	 p/20aFR2GROuSekW5RKcoMfYjw/GZi8T4dcLz7Oxg00DTRNtxFilF1fwxboGc1Cyu6g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797762579;
+	c=relaxed/relaxed; t=1797764577;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
-	 From:To:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
-	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=ByTlPmdvBRcBn24XTRMpJYmVGr/PeWp4BBic4BQeI1o=;
-	b=bTVC16Dipb5KlUt67KxpuamB+Bf6J7PJeMimUQ3xxvP8oR92ogA0He1H5u6IeLNArK3G
-	 4/6TM0CIDq9BPxbneJyECtCnyOIqIajyLO6FA7RludtpUYC8eYhSuwpvbebRQ9/oV8EjW
-	 IqO2rvOFYzG/6iGi5HNMftCse3GUO8YAJPrvKunIKpboYBRIrbG3DkCe2QS3UmGRWKbnH
-	 SFFBSnTsmw3wxAoZomkByZPWzJihLeWiJ53If2GLI6W1+c8GNdi1B/cri/E0TI+h2ou6r
-	 fZ9f0IZiHaFIMu6rSeETuPBuJByv1j1jxxolbRndhb6JiF1NBm06H9rwzoS9emcyb4w==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nqSU8LD3;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=9vYXmxAs7RS07UNPmdK527cubbBuhkGCkmPcytSlTZM=;
+	b=Vjur7KgzmRiz/OMR7GFRHjrUY6j1eLQzsJwT79RER+XFzxdknSH9ESFPVMIn8AYqImlp
+	 JKGNdrDnE0tWIIrOD4VjmMPmfRI8hNeXcyCA8tEmnWyJuJNNV7HQdB910ClFdiflL7CC8
+	 u6Wqo9aydB0qOT0icNl5HrYFaL9++VwQHNOpqSiu2kB7Kw0WL/wfXW5PSXc42xx0XACsg
+	 +Zkgu+BLRNYhZrxcxq9yk9B7PCYvB8qndD2V53aaN+f/8rnoEHHquxTtZ7aZsegYzwpEg
+	 ILfybHEwe5BIeSO78t9xUTzRghdbH7+ywVdHgMPovPT7XnGBwgK7+I62TLScFllK2jg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797762579;
-	bh=ByTlPmdvBRcBn24XTRMpJYmVGr/PeWp4BBic4BQeI1o=;
-	h=From:To:Subject:Date:References:In-Reply-To:List-Id:
+	s=default; t=1797764577;
+	bh=9vYXmxAs7RS07UNPmdK527cubbBuhkGCkmPcytSlTZM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=8A2zY8qssIxBDtGQwSAbXSLqiUqxPRznsYH7yM2F+SdIq7m1i/shgNwwxTTeWhx7Q
-	 id9b0USdlBEDyXDaX/P7cG1Uxa9+bZWDCFEQtItti8tdz3KD3/V7Dt6B/XfZ0nJcgM
-	 JFCt0soCZDCqV5QiSIQxOJLvwEzO7S6HNF3ShCRS76370VrY7wgu7nyApUgSIYg6Xx
-	 ql0ltCHIn9HjyB7Kjoy+C+jZgJkWzNLslbWHUTHbLYi6uC0uDv6frweJYFpg0tYuvA
-	 V1+UlSeZ1gXSbiyh+20bUjDDz3XHn4rYXLlGjD90/NdFCWu7BUaxx/hnXps3F+0EWs
-	 YHlwx5z5iN46Q==
+	b=zaR2GCOQtuHhWtk9H37+MRG5HS3b2KjpMzp1PvXMm3hFZBzjX0y+pEqN+e/eGlvJb
+	 whjyX9sgx547FEIPfzDBsjvk0IHcgbYynm98zi43q3fwgA5i5WcrAB1SPVeE1ZaeSr
+	 cp37xAV7LHxSckSH4244uWRDNEd5KuXVx5toV5TjgvzDheRMrwTNSPPRcigcVQOmrw
+	 35RD4p4WjGF3mPUrrU/SM0gvp8vMdSg5yf7gfbKzXH6IMnDgjR8JMWdWl1Gtot9eaI
+	 fHxKLDBwssD2b3+pZ2NN4blVSmV7dWjmPf3clEwWcb6xUtqGZJHrX2fHwqPHNojI8y
+	 gK33y4R6oRbTg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6D9D181160;
-	Sun, 20 Dec 2026 10:29:39 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id ECD9F9DF
- for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 10:29:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id F147240A0F;
+	Sun, 20 Dec 2026 11:02:56 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id BEDCF30A
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 11:02:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id D2ACB81160
- for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 10:29:37 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id BBAC860632
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 11:02:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id sXH3GBK_S99w for <intel-wired-lan@lists.osuosl.org>;
- Sun, 20 Dec 2026 10:29:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A4F858115D
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=192.198.163.5
-X-Greylist: delayed 64 seconds by postgrey-1.37 at util1.osuosl.org;
- Sun, 20 Dec 2026 10:29:36 UTC
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=nqSU8LD3
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.5;
- helo=mgamail.intel.com; envelope-from=konstantin.ilichev@intel.com;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8es2N_R416QV for <intel-wired-lan@lists.osuosl.org>;
+ Sun, 20 Dec 2026 11:02:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 75C0160629
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
  receiver=<UNKNOWN> 
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by smtp1.osuosl.org (Postfix) with ESMTPS id A4F858115D
- for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 10:29:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797762577; x=1829298577;
- h=from:to:subject:date:message-id:references:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=ByTlPmdvBRcBn24XTRMpJYmVGr/PeWp4BBic4BQeI1o=;
- b=nqSU8LD3YFDXkdbhohdAnjU2ZVe3gYDR/xDNZdAomWblfzY6eLsDX8xz
- JdKivQTpKLdKfwShIHhLgYdItKpXYQlFidN46Rz8SF1fPIZKxbLdik9xZ
- utD0Kytk/KRBWWaciaeRllzzCn+lnXvUnDKzpnMVl3PqzoXWVyh6t4D3U
- YgFgdAlT40bFvrCTQylAS+586ss256oP8oFmYeJ7JnRj831hV4/zUrgQC
- xnR506TdhKGRj92JBUBPAmp/G2NIQZvawSqGDnl0h2Dtv2MITx1yMD0aO
- 1zid9wwxdEwlstmLZt+66W63EaCb8gETtZL09a0sFUDPHi6nfCM7OE1Jt w==;
-X-CSE-ConnectionGUID: jXL2y3NVSQKfnazCJ+yrPQ==
-X-CSE-MsgGUID: zut68vWsT0el+coH5IBWIw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="914853"
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="914853"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 20 Dec 2026 02:28:32 -0800
-X-CSE-ConnectionGUID: E0sjjLFBQsuXcN8WqrAiTQ==
-X-CSE-MsgGUID: FV2S6W6tRxG3lX7eOq48PA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; d="scan'208";a="18321437"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 20 Dec 2026 02:28:31 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 02:28:31 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Sun, 20 Dec 2026 02:28:31 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.68) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 02:28:30 -0800
-Received: from SA1PR11MB6613.namprd11.prod.outlook.com (2603:10b6:806:254::9)
- by DS0PR11MB6496.namprd11.prod.outlook.com (2603:10b6:8:c0::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Sun, 20 Dec
- 2026 10:28:21 +0000
-Received: from SA1PR11MB6613.namprd11.prod.outlook.com
- ([fe80::d915:2165:a5a8:9106]) by SA1PR11MB6613.namprd11.prod.outlook.com
- ([fe80::d915:2165:a5a8:9106%5]) with mapi id 15.21.0731.005; Sun, 20 Dec 2026
- 10:28:21 +0000
-From: "Ilichev, Konstantin" <konstantin.ilichev@intel.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
-Subject: RE: [PATCH iwl-net 5/5] idpf: read XDP Tx completion descriptor as
- one word on big-endian
-Thread-Topic: [PATCH iwl-net 5/5] idpf: read XDP Tx completion descriptor as
- one word on big-endian
-Thread-Index: AQHdj09QRKtqWbyMLE6vYn5uKRzvJLdjgouAgAI3pUA=
-Date: Sun, 20 Dec 2026 10:28:21 +0000
-Message-ID: <SA1PR11MB66136DA5CA56144130AFF0A4845A2@SA1PR11MB6613.namprd11.prod.outlook.com>
-References: <20261219002359.3255522-1-konstantin.ilichev@intel.com>
- <20261219002359.3255522-6-konstantin.ilichev@intel.com>
- <sashiko-outbox-278858@kernel.org>
-In-Reply-To: <sashiko-outbox-278858@kernel.org>
-Accept-Language: en-US, ru-RU
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SA1PR11MB6613:EE_|DS0PR11MB6496:EE_
-x-ms-office365-filtering-correlation-id: fe6c38c0-8148-471c-affe-08df5e83f880
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|376014|1800799024|23010399003|261021123027099003|261009223027099003|10067099003|261022105027099003|56012099006|261026121527099003|261026140227099003|261022075727099003|261022113327099003|261028144727099003|4143699003|11063799006|38070700021|22082099003|18002099003;
-x-microsoft-antispam-message-info: phySUZfQwabnFdgshsgyE/MM/MWiRe4yrxW17iInGF3KdflF7VQh6JR+mjcwfvARU/LaNoeKhd/1eI8si1MUl1EGXamBhSuBUQ+FUWmum1ej74wjU4qurIDf8IoMuWfRts/cfNV0LDDcohpS7Gb4WplNsQHPS135ewGaw0eFaerqHnWuGhiYka6D9B+RG/oA7rhfgi/+fSqM9nUShmEgYYglx/Zngxh6TirZiFAvtLsxYbYBRMS7hBLRKLAKCSIBYCwNOL0sErRUvfMREtmOTau4AVUgGlkYt8XXeq64VuzJ3hMpcuAaNUfgZDGUetO72yQ1neQeWlh1T2pznvuEca4xVsU+HiFAjNBX208DTuO4wKCkhEzxCFlWb+pkYFMMmq9uRBP3rKCHhBaHs4qfYLAIeruv1XkKpdNeZkAJGQTVlf8or7bXlopvJiWIUd1kFGREX+C1OPpxMDdIknPbqPfaymh2DyPAPfjgaAn7LvB8Hz4wmxwmFTlCPmUZcivhKIzNjYzHm9xPxflrffpkhJ+55y4XkpA5Y2+lBJSpE04kKmqeKrzQQKCVOmTxleZPpdCBAFtY4flzHcRpt5HJPvAeIz3BHrVGj7HlTPpiUUJDws+r59jAQhxJwBJwojhvY9P2AC378gT3sLpJpTL52w8feZI9PpNmEpxuM+8n//66Z1+T+RShtrSzB+QEI4UOlBR7IIflF5MNlGx0A/nLWQ==
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA1PR11MB6613.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(261021123027099003)(261009223027099003)(10067099003)(261022105027099003)(56012099006)(261026121527099003)(261026140227099003)(261022075727099003)(261022113327099003)(261028144727099003)(4143699003)(11063799006)(38070700021)(22082099003)(18002099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?MWxXU3cxZXlZbTdYbHhRcXFkNUVvQXlOdE53SmZnNFhxR3VUYkpYSXQrLzU2?=
- =?utf-8?B?M0hBM2NRWWNaN3k2VkxhZmhNTHc2Y1BIRUV5TDdSRDcyVFA3cXRnaDNLeVBK?=
- =?utf-8?B?c0Vxbk81Vm9rN3BYMTNYbVEwUURNc2lScDY3aUFvWWIyR0paaTA3QUxmK2JV?=
- =?utf-8?B?Y2JNUFdwRFJnVmtFRldNS2c2WU5XaGR6TWtUbHNZZUoydVBkWnBLRzhBbGkz?=
- =?utf-8?B?YVMyMno1eDBvOHFWYklwYTJxUEEydzBKbS9mMnNTRGN6TVlZbWVwNEFncWRz?=
- =?utf-8?B?N0thNmg3c1F0WWRkaUhIRGJYZCs0aE1XQmJxUGNjQmE3dTNTK0NLREVDYzU1?=
- =?utf-8?B?c1RWL1IyNkN4WXZUR01GRmtrZStiYkJKVnAyS0pUQnhqakF1UUNUZG00cjFP?=
- =?utf-8?B?RkphTllNR2RlYTFaTVAxN1NLR0dmTmphMDdkQW42UWFWaXN6WTdONGw5MGh2?=
- =?utf-8?B?RjhxdURVQ0NIdVo2Z0RrQXlyamlKYzUyMDlldm1oYmx1Qngrd1dvdCt6ZXJi?=
- =?utf-8?B?SlZ5cTR4T0FYNVNPOU00VUlrMkNPR1Y0QzBrTHN6bG9VRzNUb2RFS21PcnhD?=
- =?utf-8?B?dE9sdExPb1BSWmtuZE9jSUltWGprblNzMUtUdEJZSzFja0VCdDZiTGIzNWQv?=
- =?utf-8?B?dGQvaWNDNXhIbW51dEEzdWcxeWRCaGpEYitOUVZ1eGhNZjBLSk8waW8vK01D?=
- =?utf-8?B?ODl6SnpYeDN2RGJiTHhyRkNDd2o0eXlwM0tUYW1ZYys3L3FuM1BCMVVsZGUv?=
- =?utf-8?B?NHlIY0pjUXFOemgwanl3Z3dGbXZCUUFZSXdXQzZPQ1VHSzFYajNBR2NSbzlB?=
- =?utf-8?B?ODdUNVhrTU4yRmhtN2VJNS91ejBtVm1GOXlHd1VEanZRcXk3T0t4c2l2WHFB?=
- =?utf-8?B?U1ZrSTFjUFF5MjJXdXFnV3Q3UmlrNFRQeG9CQUl1amxHcll3UUM4T3d5ZG56?=
- =?utf-8?B?QU9ZVnNDRGJFbXNxd0luMTFNMmwyU2R5Mk80MUlNSWtTNFV4REtVbnpLbmlL?=
- =?utf-8?B?eis2NzBFVndRN21ReTBYdW1QQzNkOFozd0czRklqczhuUEhjRDVYMTRzNTNF?=
- =?utf-8?B?UjZHS3BnSDlQQ2dJdlB6WERVSFJlWit3Zldxb3Q5R2hXMldJRXZXcFdLdVMv?=
- =?utf-8?B?eVRIN1FFVFdhMjloRi8zMFdkL1dvc0VXaXBBS0dSWm1HdmtzcHBNeCtBQ3hi?=
- =?utf-8?B?SFphSVdLM1dmWXdNeWRXSDExWHQzT2FqdGsxQ0RQYXlMWWEvdUlhYWlWUGVt?=
- =?utf-8?B?b1djbFNNYzlSYmo3RFRPelVxaFlHbHR5dVRXL1I5am1DRUFKU3pnZHV2OXhX?=
- =?utf-8?B?NG4zU3ZlWlAvSzNERThTWEFBa0JKSjlGaHBKYkJIYnczSmNBc2FHeWFERjlo?=
- =?utf-8?B?Yko1ZGE4eW5DcVcrRTMzbnZpZURFSktJOFBsNUFUWUJ4VTdseCtwelhQT2NP?=
- =?utf-8?B?Y1hQRmVlMkV1cnFWVXAwQm5Pb1JVb0p3em9vaWVSVXUrSmFMNUNmbHoyMUgv?=
- =?utf-8?B?WjlJc3BKL2JMZmM0cU5yaGxDU25WcWpoU0psbFBBSC8wbm1XS2JBbWl4Q0k5?=
- =?utf-8?B?bE9NOURNTGFBQzkzSzFHWVE0SUd4TzZKNW16MDkvaVV6WTZjejgrS0lvL0lO?=
- =?utf-8?B?U3JCaVVsSU9ua0Vneitqd0RERExTZFVDaG5RSi9lQmkwY3dSNjU4OEVKeHlY?=
- =?utf-8?B?N3Z1NFhUeG5wcXA2N3hwZ3RwTWJNNGQ5SUJaakFSZ0lPRWdlOSsyUTVSQ2Ns?=
- =?utf-8?B?OHZYLzRiOHFVekxLVGNVVTdiSTFKVHBURnc5Z09SUDdQeFFsQ01PNk9Za0x1?=
- =?utf-8?B?bVIxc3NudjFTUnZWQkwxZzlHcGdyVHRXRTRBK1p6YitSMFlhZnJ3TzBNdG1h?=
- =?utf-8?B?YzJla1VGNHJ5NzNEdVBQRXMwbXVDQjRkNzBnamI5TTBsOEsvM2N6azBHWkpT?=
- =?utf-8?B?Z3dmU0MwYmdpTmxGc0E3K29sYmxPZXQ1N2NEL3dyNWFWWE56UW1yM0ljS3cv?=
- =?utf-8?B?OWNGbUN6M0dXWVNEZ0QvSjdhZExFcmREdDBBZHA4Z1FFUlhqZEtaY2VvSUJL?=
- =?utf-8?B?Ynd5SkVlSm44aWx6U2J1bnJCMTZuejIvWDdhYWJNU0xqUU9QdXNod1RvZUpj?=
- =?utf-8?B?NWtnL1MrMGcweUo2bHg0NzJPbytwYm1mdlBzejhVSUN6R3BJZmNzYmNYcmJ1?=
- =?utf-8?B?cjkyS24wb0o2MHR5ZGgrVlVPdzhvS0ZqekJSdGI0RlBGemNtcko1Y1AxQjFS?=
- =?utf-8?B?bkN3c1ErbFNiK1EvVjF3dVhXTFF2bGx2cCtDZ0t5Q3FlNUNlT1lBS1JMZkpR?=
- =?utf-8?B?N0JUSDBnME5lVHpHSUM5TWZBeDcrNEdJUFlQOVA5UVRVQXQ4SFhudz09?=
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=a1B8wIx9
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 75C0160629
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 11:02:53 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 1FABD600BA;
+ Sun, 20 Dec 2026 11:02:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 605F11F000D9;
+ Sun, 20 Dec 2026 11:02:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797764571;
+ bh=9vYXmxAs7RS07UNPmdK527cubbBuhkGCkmPcytSlTZM=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=a1B8wIx9GGxB3el640uhVu+yNoe4Mg/t4I6rdYp8akoDkghXk6UhJF052Z5Zk+W3X
+ 5DFbw/WFfoCEVpUNWr1CXK9dsOWIMiM1lqpgmn/3Z9Nqv4nVnQkZUeBCdvVE1nNxBD
+ C1wGTQdI5l+EX0T2W9K+SgZT7JqOxJvQ9VnuR3lAdE7rXRyhfItaeMuQq4eQjrCYGL
+ VVzZHTTcXDQrjMnbaDcymN9e5GR3Fu1Rfnt0po+N75y4oi9DKUUqzAAx4FW8s6d54x
+ LnVIYsh+iZ9bf0ucvMwYV9uk3bNvskTt1GRTHNqvpPjyNAnTSM4k8nydIvW5dNb6YS
+ naTGOkBIHF47A==
+Subject: Re: [PATCH net v9 2/6] igb: resume the device before changing XDP or
+ XSK settings
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
+ john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
+ kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
+ joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
+ netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Sun, 20 Dec 2026 11:02:49 +0000
+Message-ID: <179776456990.3147.15288317823745213595@kernel.org>
+In-Reply-To: <20261216102346.2580138-3-antonio@mandelbit.com>
+References: <20261216102346.2580138-3-antonio@mandelbit.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: dSJhoUB5ZGioucACgYV7NdAVRnfQV4ASF/GSaeWh6lWsnkjBkqOqpRAijY8kJtCL+572Wi5bT7znmmA7zoGhIg8Y5Bmnynn5Gvy0Cb0QcC4hBD0rvFelQthXX8Qe5yKR4Na7FLzC6npFeG4rGc/K/PLIdRb9+OSA2sz2czK4nVozZgEMgE+OuUaQyTY62D7LjDN0FvxJeGVy4VROqPGvAAKBqmRV7Q/Y174dIgBo/CKa+bnxlENKN1X8oONTBcfVQxvUrMxMzhj5aGnKR4giFYflcrcTRLVshXVZZ0dt7EyINHYKGqjaVlTetyLZeedfWBASpN/YVPgSNKlr0LcnyQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR11MB6613.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fe6c38c0-8148-471c-affe-08df5e83f880
-X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Dec 2026 10:28:21.2586 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: m6AsN24lXSss3sZceaGjgW7qCscLHjA7wLVijFsyuQXIE3bSwZT3nc86dpXaqf9h7JN0/0bdXSndShMKx13EEIMFF62CPjRTlYmtXNZTz68=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB6496
-X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -251,70 +130,246 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_NONE autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IHNhc2hpa28tYm90QGtlcm5l
-bC5vcmcgPHNhc2hpa28tYm90QGtlcm5lbC5vcmc+DQo+IFNlbnQ6IFNhdHVyZGF5LCBEZWNlbWJl
-ciAxOSwgMjAyNiAxOjM0IEFNDQo+IFRvOiBJbGljaGV2LCBLb25zdGFudGluIDxrb25zdGFudGlu
-LmlsaWNoZXZAaW50ZWwuY29tPjsgaW50ZWwtd2lyZWQtDQo+IGxhbkBsaXN0cy5vc3Vvc2wub3Jn
-DQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggaXdsLW5ldCA1LzVdIGlkcGY6IHJlYWQgWERQIFR4IGNv
-bXBsZXRpb24gZGVzY3JpcHRvciBhcyBvbmUNCj4gd29yZCBvbiBiaWctZW5kaWFuDQo+IA0KPiBU
-aGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3VuZCAx
-IHBvdGVudGlhbCBpc3N1ZSB0bw0KPiBjb25zaWRlcjoNCj4gLSBbTWVkaXVtXSBpZHBmOiBtaXNz
-aW5nIFJFQURfT05DRSgpIG9uIGxpdHRsZS1lbmRpYW4gcGF0aCBpbg0KPiAgIGlkcGZfeGRwX3Bh
-cnNlX2NxZSgpDQo+IC0tDQo+IA0KPiBjb21taXQgOWI1ZTI0NGUwMGFmNDY1ZjY1MzQ1NjZlYjUx
-MzkyNWNiZjA1ZjdhMg0KPiBBdXRob3I6IEtvbnN0YW50aW4gSWxpY2hldiA8a29uc3RhbnRpbi5p
-bGljaGV2QGludGVsLmNvbT4NCj4gDQo+IGlkcGY6IHJlYWQgWERQIFR4IGNvbXBsZXRpb24gZGVz
-Y3JpcHRvciBhcyBvbmUgd29yZCBvbiBiaWctZW5kaWFuDQo+IA0KPiBUaGlzIGNvbW1pdCBjaGFu
-Z2VzIHRoZSBiaWctZW5kaWFuIHBhdGggaW4gaWRwZl94ZHBfcGFyc2VfY3FlKCkgdG8gcmVhZCB0
-aGUgNC0NCj4gYnl0ZSBYRFAgVHggY29tcGxldGlvbiBkZXNjcmlwdG9yIHdpdGggUkVBRF9PTkNF
-KCkgYW5kIGxlMzJfdG9fY3B1KCkgaW5zdGVhZA0KPiBvZiB0d28gc2VwYXJhdGUgMTYtYml0IGFj
-Y2Vzc2VzLg0KPiANCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50ZWwv
-aWRwZi94ZHAuYw0KPiA+IGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50ZWwvaWRwZi94ZHAuYw0K
-PiA+IGluZGV4IGJkMzQyZGUzNWMyZTYuLmM2ZTE0N2IzOGE3MDEgMTAwNjQ0DQo+ID4gLS0tIGEv
-ZHJpdmVycy9uZXQvZXRoZXJuZXQvaW50ZWwvaWRwZi94ZHAuYw0KPiA+ICsrKyBiL2RyaXZlcnMv
-bmV0L2V0aGVybmV0L2ludGVsL2lkcGYveGRwLmMNCj4gPiBAQCAtMjM2LDggKzIzNiw3IEBAIHN0
-YXRpYyBpbnQgaWRwZl94ZHBfcGFyc2VfY3FlKGNvbnN0IHN0cnVjdA0KPiA+IGlkcGZfc3BsaXRx
-XzRiX3R4X2NvbXBsX2Rlc2MgKmRlc2MsICAjaWZkZWYgX19MSUJFVEhfV09SRF9BQ0NFU1MNCj4g
-PiAgCXZhbCA9ICooY29uc3QgdTMyICopZGVzYzsNCj4gPiAgI2Vsc2UNCj4gPiAtCXZhbCA9ICgo
-dTMyKWxlMTZfdG9fY3B1KGRlc2MtPnFfaGVhZF9jb21wbF90YWcucV9oZWFkKSA8PCAxNikgfA0K
-PiA+IC0JICAgICAgbGUxNl90b19jcHUoZGVzYy0+cWlkX2NvbXB0eXBlX2dlbik7DQo+ID4gKwl2
-YWwgPSBsZTMyX3RvX2NwdShSRUFEX09OQ0UoKihjb25zdCBfX2xlMzIgKilkZXNjKSk7DQo+ID4g
-ICNlbmRpZg0KPiA+ICAJaWYgKCEhKHZhbCAmIElEUEZfVFhEX0NPTVBMUV9HRU5fTSkgIT0gZ2Vu
-KQ0KPiA+ICAJCXJldHVybiAtRU5PREFUQTsNCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBT
-aG91bGQgdGhlIF9fTElCRVRIX1dPUkRfQUNDRVNTIGJyYW5jaCBhbHNvIHVzZSBSRUFEX09OQ0Uo
-KSB3aGVuDQo+IHJlYWRpbmcgZGVzYz8NCj4gDQo+IGlkcGZfeGRwX3BhcnNlX2NxZSgpIHJlYWRz
-IGNvaGVyZW50IERNQSBjb21wbGV0aW9uIGRlc2NyaXB0b3JzIGZyb20NCj4gaWRwZl94ZHBzcV9w
-b2xsKCkgd2l0aG91dCBhIGRtYV9ybWIoKSwgY2hlY2tpbmcgdGhlIGxvd2VyIDE2IGJpdHMgc2Vw
-YXJhdGVseQ0KPiBmcm9tIHVwcGVyXzE2X2JpdHModmFsKS4gIFdpdGhvdXQgUkVBRF9PTkNFKCks
-IHRoZSBjb21waWxlciBjYW4gc3RpbGwgc3BsaXQgb3INCj4gcmVmZXRjaCB0aGUgcGxhaW4gMzIt
-Yml0IGxvYWQgb24gbGl0dGxlLWVuZGlhbiBidWlsZHMuDQo+IA0KPiBUaGF0IGFsbG93cyB0aGUg
-c2FtZSBtaXhlZC1nZW5lcmF0aW9uIHJhY2Ugb24gbGl0dGxlLWVuZGlhbiBzeXN0ZW1zLCBwYWly
-aW5nIGENCj4gbmV3IGdlbmVyYXRpb24gYml0IHdpdGggYSBzdGFsZSBxX2hlYWQgYW5kIGNvcnJ1
-cHRpbmcgWERQIFR4IGNvbXBsZXRpb24NCj4gY2xlYW51cC4NCj4gDQo+IFNpbmNlIGxlMzJfdG9f
-Y3B1KCkgaXMgYSBuby1vcCBvbiBsaXR0bGUtZW5kaWFuLCBkcm9wcGluZyB0aGUgI2lmZGVmDQo+
-IF9fTElCRVRIX1dPUkRfQUNDRVNTIHNwbGl0IGFuZCBhbHdheXMgdXNpbmcNCj4gbGUzMl90b19j
-cHUoUkVBRF9PTkNFKCooY29uc3QgX19sZTMyICopZGVzYykpIHByb3RlY3RzIGJvdGggZW5kaWFu
-bmVzc2VzDQo+IHdpdGggbm8gb3ZlcmhlYWQuDQoNClRoYW5rcyBmb3IgdGhlIHJldmlldyEgSSBh
-Z3JlZSB0aGF0IHRoZSBwbGFpbiAzMi1iaXQgbG9hZCBpbiB0aGUNCmxpdHRsZS1lbmRpYW4gcGF0
-aCBkb2VzIG5vdCBwcm92aWRlIHRoZSBzYW1lIGNvbXBpbGVyLWxldmVsIGd1YXJhbnRlZQ0KYXMg
-UkVBRF9PTkNFKCkuDQoNClRoaXMgcGF0Y2ggaXMgZGVsaWJlcmF0ZWx5IGxpbWl0ZWQgdG8gdGhl
-IGJpZy1lbmRpYW4gcGF0aCwgd2hlcmUgdGhlDQpzb3VyY2UgY29kZSByZWFkcyB0aGUgY29tcGxl
-dGlvbiBkZXNjcmlwdG9yIHRocm91Z2ggdHdvIHNlcGFyYXRlDQoxNi1iaXQgZmllbGQgYWNjZXNz
-ZXMuIFRoZSBsaXR0bGUtZW5kaWFuIHBhdGggYWxyZWFkeSBleHByZXNzZXMgdGhlDQphY2Nlc3Mg
-YXMgYSBzaW5nbGUgMzItYml0IGxvYWQgYW5kIGlzIGFuIGV4aXN0aW5nIG9wdGltaXplZCBwYXRo
-Lg0KDQpBcHBseWluZyBSRUFEX09OQ0UoKSB0aGVyZSB3b3VsZCBiZSBhIHNlcGFyYXRlIGNoYW5n
-ZSB0byB0aGF0IGhvdA0KcGF0aC4gQWx0aG91Z2ggbGUzMl90b19jcHUoKSBpcyBhIG5vLW9wIG9u
-IGxpdHRsZS1lbmRpYW4gc3lzdGVtcywNClJFQURfT05DRSgpIHJlc3RyaWN0cyBjb21waWxlciBv
-cHRpbWl6YXRpb25zLCBzbyB0aGF0IGFsb25lIGRvZXMgbm90DQplc3RhYmxpc2ggdGhhdCB0aGUg
-Z2VuZXJhdGVkIHBvbGxpbmcgbG9vcCB3b3VsZCByZW1haW4gdW5jaGFuZ2VkLg0KDQpJIHdvdWxk
-IHRoZXJlZm9yZSBwcmVmZXIgdG8ga2VlcCB0aGlzIHBhdGNoIGZvY3VzZWQgb24gdGhlIGV4cGxp
-Y2l0DQpzZXBhcmF0ZSBmaWVsZCBhY2Nlc3NlcyBpbiB0aGUgYmlnLWVuZGlhbiBwYXRoIGFuZCBs
-ZWF2ZSB0aGUgZXhpc3RpbmcNCmxpdHRsZS1lbmRpYW4gb3B0aW1pemF0aW9uIHVuY2hhbmdlZC4g
-SWYgdGhlcmUgaXMgYSBjb25jcmV0ZQ0KY29tcGlsZXItZ2VuZXJhdGVkIGV4YW1wbGUgb3IgYSBy
-ZWFzb24gdG8gcmVxdWlyZSBSRUFEX09OQ0UoKSBvbg0KdGhlIGxpdHRsZS1lbmRpYW4gcGF0aCwg
-dGhhdCBjYW4gYmUgYXNzZXNzZWQgc2VwYXJhdGVseS4NCg0KU2luY2VyZWx5LA0KS29uc3RhbnRp
-bg0KDQo=
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] igb: RTNL deadlock and rpm_lock inversion via
+  pci_disable_sriov() on resume
+- [Medium] igb_xdp_setup() still skips the XDP frame-size check when the
+  device has no rings at all.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the new
+  detached-device checks still misread the PCI error recovery state,…
+
+--
+
+igb: resume the device before changing XDP or XSK settings
+
+This commit makes igb_xdp() resume the device for the duration of the
+call. It also adds a new rpm_lock mutex that serializes igb_xdp() with
+the ring rebuild done by a runtime resume, and makes a system resume
+take RTNL before rebuilding the rings. XDP and XSK setup now handle the
+failed-resume state, and the frame size checks fall back to the largest
+possible Rx buffer for rings that have no resources.
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index c8123f07eea47..d11bb83ff70ab 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+
+[ ... ]
+
+> @@ -2895,15 +2905,32 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+>  	bool running = netif_running(dev);
+>  	bool need_reset;
+>  
+> -	/* verify igb ring attributes are sufficient for XDP */
+> -	for (i = 0; i < adapter->num_rx_queues; i++) {
+> +	ASSERT_RTNL();
+> +	lockdep_assert_held(&adapter->rpm_lock);
+> +
+> +	/* After a failed resume the device is detached and its rings have no
+> +	 * resources, and igb_close() wouldn't close it: only update the
+> +	 * software state
+> +	 */
+> +	if (running && !netif_device_present(dev) &&
+> +	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
+> +		running = false;
+> +
+> +	/* verify igb ring attributes are sufficient for XDP when adding or
+> +	 * replacing a program. Rings without resources, e.g. allocated by a
+> +	 * resume while the device is down, aren't configured yet: they get
+> +	 * large buffers if needed then.
+> +	 */
+> +	for (i = 0; prog && i < adapter->num_rx_queues; i++) {
+
+[Severity: Medium]
+When the device has no rings at all, does this loop skip the frame size
+check completely?
+
+If igb_init_interrupt_scheme() fails during resume, the error path in
+igb_alloc_q_vectors() sets adapter->num_rx_queues to 0. __igb_resume()
+then returns with the device detached while netif_running() is still
+true.
+
+The check above treats !adapter->num_rx_queues as a failed resume and
+only updates the software state. This loop then runs zero times, so the
+program is installed whatever dev->mtu is (for example 9000).
+
+Rings without resources fall back to igb_rx_max_bufsz(), but nothing
+bounds the case where there are no rings. igb_change_mtu() has the same
+gap, although that path is blocked while the device is detached.
+
+A later resume can succeed, for example on a system suspend/resume. In
+that case __igb_open() sets rx_ring->xdp_prog from adapter->xdp_prog,
+and igb_set_rx_buffer_len() picks a buffer of at most 3072 bytes. RLPML
+still allows mtu + IGB_ETH_PKT_HDR_PAD, so large frames span several
+descriptors.
+
+In igb_clean_rx_irq(), skb stays NULL after a DROP/TX/REDIRECT verdict.
+The next non-EOP buffer is then run through igb_run_xdp() as if it were
+a new packet. On XDP_PASS it is built into its own skb and delivered to
+the stack, with its headers taken from the sender's payload.
+
+Should frame_size also be compared against igb_rx_max_bufsz(adapter)
+when num_rx_queues is 0?
+
+>  		struct igb_ring *ring = adapter->rx_ring[i];
+> +		unsigned int bufsz = ring->desc ? igb_rx_bufsz(ring) :
+> +						  igb_rx_max_bufsz(adapter);
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+> index aa00c36fe63f6..a4c0287753edc 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+
+[ ... ]
+
+> @@ -148,7 +152,12 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+>  		return -EINVAL;
+>  
+>  	rx_ring = adapter->rx_ring[qid];
+> -	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
+> +	/* After a failed resume the rings don't exist, or have no resources:
+> +	 * skip them
+> +	 */
+> +	if_running = netif_running(adapter->netdev) &&
+> +		     igb_xdp_is_enabled(adapter) &&
+> +		     qid < adapter->num_rx_queues && rx_ring->desc;
+>  	if (if_running)
+>  		igb_txrx_ring_disable(adapter, qid);
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. Still,
+can the rx_ring->desc check misread the PCI error recovery state? The
+commit message says that state isn't changed.
+
+For a non-permanent failure, igb_io_error_detected() does:
+
+    netif_device_detach(netdev);
+    ...
+    if (netif_running(netdev))
+        igb_down(adapter);
+    ...
+    pci_disable_device(pdev);
+
+igb_down() disables every q_vector NAPI but keeps the descriptor rings.
+This state lasts until igb_io_resume(). If igb_io_slot_reset() fails, it
+lasts until the device is removed.
+
+In that window, if_running here is true because rx_ring->desc is still
+set. Closing a zero-copy AF_XDP socket then goes through:
+
+igb_xdp()
+  igb_xsk_pool_setup()
+    igb_xsk_pool_disable()
+      igb_txrx_ring_disable()
+        napi_disable()
+
+The NAPI it reaches was already disabled by igb_down(). Won't
+napi_disable_locked() then spin forever while RTNL and rpm_lock are
+held?
+
+The detached-device check in igb_xdp_setup() has the same problem,
+because it only looks at rx_ring[0]->desc:
+
+	if (running && !netif_device_present(dev) &&
+	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
+		running = false;
+
+So running stays true. igb_close() does nothing on a detached device.
+igb_open() then allocates new rings over the existing ones, programs the
+ring registers of the frozen function, and requests the IRQs again.
+
+The patch fixes this napi_disable() hang and double open for the resume
+case. Should these checks also cover a detached device whose NAPIs were
+disabled by igb_down()?
+
+[ ... ]
+
+> @@ -9633,9 +9679,19 @@ static int __igb_resume(struct device *dev, bool rpm)
+>  	pci_enable_wake(pdev, PCI_D3hot, 0);
+>  	pci_enable_wake(pdev, PCI_D3cold, 0);
+>  
+> +	/* Don't let RTNL holders that use the rings (e.g. XDP and XSK changes)
+> +	 * see them being rebuilt. A runtime resume can't take RTNL, as RTNL
+> +	 * holders resume the device synchronously: it takes rpm_lock instead.
+> +	 */
+> +	if (rpm)
+> +		mutex_lock(&adapter->rpm_lock);
+> +	else
+> +		rtnl_lock();
+> +
+>  	if (igb_init_interrupt_scheme(adapter, true)) {
+>  		dev_err(&pdev->dev, "Unable to allocate memory for queues\n");
+> -		return -ENOMEM;
+> +		err = -ENOMEM;
+> +		goto unlock;
+>  	}
+>  
+>  	igb_reset(adapter);
+
+[Severity: High]
+Can this deadlock when igb_init_interrupt_scheme() falls back from
+MSI-X while SR-IOV VFs are enabled?
+
+Neither __igb_shutdown() nor the suspend paths disable SR-IOV, so
+adapter->vf_data is still set when __igb_resume() runs. If
+pci_enable_msix_range() fails in igb_set_interrupt_capability(), the
+msi_only path tears down the VFs synchronously:
+
+__igb_resume()
+  igb_init_interrupt_scheme()
+    igb_set_interrupt_capability()
+      pci_disable_sriov()
+        sriov_disable()
+          sriov_del_vfs()
+            pci_iov_remove_virtfn()
+              pci_stop_and_remove_bus_device()
+                igbvf_remove()
+                  unregister_netdev()
+                    rtnl_lock()
+
+Before this patch, a system resume took RTNL only after
+igb_init_interrupt_scheme() and igb_reset(). It now holds RTNL across
+that call. With a VF bound to igbvf in the host, unregister_netdev()
+then waits on the RTNL that __igb_resume() already holds. The resume
+never completes, and every RTNL user on the system hangs with it.
+
+A runtime resume takes rpm_lock here instead, and the same chain then
+takes RTNL under it. That is rpm_lock then RTNL, the reverse of the
+order documented in igb.h and used by igb_xdp(). Lockdep will flag
+that. The commit message also says a failed resume can be retried
+without RTNL while igb_xdp() runs. In that case igb_xdp() holds RTNL
+and waits for rpm_lock, while the retry holds rpm_lock and waits for
+RTNL.
+
+The MSI-X failure may not need a platform allocation failure either.
+If I read the retry path right, an earlier resume whose __igb_open()
+failed leaves MSI-X enabled on the PF. A retried
+igb_init_interrupt_scheme() then gets -EINVAL from
+pci_enable_msix_range() and takes the msi_only path.
+
+The ring rebuild itself needs to stay serialized, so moving
+igb_init_interrupt_scheme() out of the locked section doesn't look
+right. Would it be better to fail the resume instead of disabling
+SR-IOV from this path, or to defer the SR-IOV teardown until after
+the locks are dropped? Which do you prefer?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216102346.2580138-1-antonio%40mandelbit.com
