@@ -1,119 +1,131 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623FE606A33B
-	for <intel-wired-lan@archiver.kernel.org>; Sun, 20 Dec 2026 14:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686FA606A32F
+	for <intel-wired-lan@archiver.kernel.org>; Sun, 20 Dec 2026 19:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=xJqAAHvM;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=QW/RAisX
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=vv5mLeHq;
+	dkim=pass (2048-bit key, unprotected) header.d=steffen.cc header.i=@steffen.cc header.a=rsa-sha256 header.s=MBO0001 header.b=XibVxa8x
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3FD8860665;
-	Sun, 20 Dec 2026 14:39:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3B6D240632;
+	Sun, 20 Dec 2026 19:06:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tS2VrlTNKbFo; Sun, 20 Dec 2026 14:39:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 81A8460643
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797777576;
-	b=PIzjuzOHicl0EiI8cpXIKQTTvFeBfjkkTMEPPk9jFQG+zPaw0H/3x6qnKRhPIJYMbO2g
-	 OzUTpdYeMB4OBrU3B5dSz4gUaq1HM3bjed+RZFZLg5QiNMAhqjv6Ulg4F2DgCoavFBo+J
-	 KkjOPoE/Gga25bC2PvAXN9dBsGWCIL1JU16f11gIlxk3yZWFudpc5RMcAh4yedi2NiQe2
-	 rGfFzBiQCSzDD62aYqgjo94hxbk6m4b88A0zuwIYrwuXVhJ4XzTcMFO9WCBWMa6zWmgMk
-	 slIQT47HPlJcXHRn6nmy8kv+9PzVmokcwBz6xyU2stRfOC8M72bQSM1qoxwvdzPxo0Q==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jPQpADUeEy4r; Sun, 20 Dec 2026 19:06:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8244C40635
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797793569;
+	b=D+aErzLW3QOR7lE5rsPGydgVXoxuF+nU7bynOL2svjzOHB8tSpFAQZMZNJgWhwWAq6nk
+	 V2U8mPppziwt7Vlud89HCZwS3XIQt0sMNeYrnyF4qcBOU0H1MoCp/VGn0M0pBF6gYkflj
+	 U5JKGBgkPlP5vbnWBESsvenlKhXWgpiWfFePRx+AWGzGpgbDi8DRxq0Md1yPjEmTBS8nC
+	 PulLRBv3eaFxk+DrMgOfAOfRRYjV+JoewuST4ri28So448lGNitAlNxWXXeRPYxt2yVVo
+	 T5y25Jh2s3EIrccNF6v9+XPl/Uj/5YqVCy501r3lEyiAeAZmRPd/vgdHW3yU5PoU/nw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797777576;
+	c=relaxed/relaxed; t=1797793569;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=vA+skgM+M6lxjANks9yVgYFS0PEX1HSV+T7VkB3oIHM=;
-	b=rVbpWDsHiqlnwkFBTBCzN0qciZLR0erltL3XFJmR1RXiXvIhtAoP+k5LgzDR0ZVGiNJm
-	 l3ifWS6pBbQfWOLfK6elsRogjV1ByT7HSy6GFVB3uUo8fWa/BWxThxOLE293Rf4mSdQVS
-	 /EeC6V2J9Sh/adMK06Kl5TPv+kLenHNHpOnWz9sHU/F4GS+a4mVB97P6zgioCHWu2rQBN
-	 c+iLJZ7odpa96v1zIpgRgpFIg19J+0V6Ima5kAZYBUdGoATH7CqHBxQEI4Mw8atNZISnB
-	 LSw3lZ/8fCOnUpnbSCK4LwQXroXMZGeMQPEMblUo2hEu9FEFOUhfO6yKmrqoQQTG8kw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="QW/RAisX";
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-Rspamd-Queue-Id:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=xLCibPUQ0ykvdt+BmS5anTk8gwf6NGgzKxjORunJXPE=;
+	b=TX4Zz9EX/zYkwZagxOQcspJ85Y1do9HuKqw/9rx5+EmvNpe26nkUk3WCg823+PzPseo4
+	 onfMiafWPVEjRZahg1wIArRAjH0nfhiz6ip9XBr9EznZFD9RkFOkEkaPyx8twS5416Rpm
+	 yC+wKNSDzkK3OafaT2pwOVNGCNG2DMHp65vla09P48NTxbBEl/QjTm/2CYq81jfdgdaEm
+	 gqgxjrJgbaQeYwil0ICne33E0wwH5MWz0YNAZZl5BvKP/O6Ne/Xqv1867KpOkL0RNOI1z
+	 yn1m9ZAbMDtR9pwhmAjP2SBLPQV/pLX/twuV1mV17ojgQE02Y2YQ/n6H7R+jUKO+Aug==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797777576;
-	bh=vA+skgM+M6lxjANks9yVgYFS0PEX1HSV+T7VkB3oIHM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	s=default; t=1797793569;
+	bh=xLCibPUQ0ykvdt+BmS5anTk8gwf6NGgzKxjORunJXPE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=xJqAAHvMJFsBNOLeeaeHskJEgki3o2DYuMZQ/V+2csPMIHLg9jH9ynfDEzHL7CUa1
-	 GI0qwuO4JW3gD3sZFaSHgrpkpWuJT6no3Y4DZdc92zAm0eCqbtbl3qi6/m88fLCPBV
-	 dqGsBzZqpUogkEMk2zgGWdzTKmyATqdpS9YVjhVKXFt7jkLkNV/KAi9YD8k2qJjdjb
-	 L7MUNsxWu/SrAzozjhx/VvEfTsHIRMN7kqTA+Tf6ms/moW5IjkK2JJOq2q+fyQZ6qx
-	 9tEvq3CayPuL5zebQrHrJlVkfPTW4STI4vYpednrdn6qQxkx872cAxCjHpr29wXZMx
-	 RRewqYn1Tw4Gg==
+	b=vv5mLeHqEDkWkE90pgTfa4semdFNlw6eqG6T84BbGXgfX9nA6C/vdJ00NuaNV5XE4
+	 LhQq0GVzFCARrSZKgaUC+5kt4ncD8qHJ7l6qY1hYuCFKCXY0EoesC/oKWeWozvkGhm
+	 ZF7Fm1fjRH2p9SrE2JiiVRAw51AxtI6vBSl87dJPBcV994bzSgn43OEwT7dBoAqFtp
+	 yUoXKc6stpibQvTueywXBb/pFFVucJIkjLnQReNHDJik+QTcWaTWuKwEIL1k3EbIbO
+	 Vz7/Tjn/gLHFQDlMp3AefPWCKHJ1IZv20eoi0RVBXx+bSfHLlLK2Dznfyvvkf3BtXP
+	 dWY7+6d92542w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 81A8460643;
-	Sun, 20 Dec 2026 14:39:36 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 11DF2F3
- for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 14:39:35 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8244C40635;
+	Sun, 20 Dec 2026 19:06:09 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 28F7425C
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 19:06:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id EC00D60649
- for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 14:39:34 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 1A4DA80D3D
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 19:06:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id p3bGhwFkEIoT for <intel-wired-lan@lists.osuosl.org>;
- Sun, 20 Dec 2026 14:39:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C15FA60643
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=156.67.10.101
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=156.67.10.101;
- helo=vps0.lunn.ch; envelope-from=andrew@lunn.ch; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256
- header.s=20171124 header.b=QW/RAisX
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
- by smtp3.osuosl.org (Postfix) with ESMTPS id C15FA60643
- for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 14:39:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
- s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
- References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
- Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
- Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
- bh=vA+skgM+M6lxjANks9yVgYFS0PEX1HSV+T7VkB3oIHM=; b=QW/RAisXJBQGU6CdSLwZzyLkfJ
- NsSxSfgf9hTon3+SQiMzOJ+1OSkc6Blm0dgBpENUIULVrJKKmWq5F0jlBwd19FI9rvwRbRBYpsQeC
- Mt0eJKvr+IhIU0FHI2GFeVfRlikUloS+lPNToG4AezvVrsCJjm4Vn/3cNzdaV9Hli3tU=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
- (envelope-from <andrew@lunn.ch>)
- id 1xfI4F-006FLO-VJ; Sun, 20 Dec 2026 15:39:19 +0100
-Date: Sun, 20 Dec 2026 15:39:19 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: Re: [PATCH iwl-next v5 3/4] e1000: attach a CE4100 PHY through phylink
-Message-ID: <51a92ef3-4535-4bbc-8237-aa73728e00b5@lunn.ch>
-References: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
- <20261216-e1000-phylink-v5-3-61d881e9e2c7@telaak.dev>
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id SCqLbX3DY19d for <intel-wired-lan@lists.osuosl.org>;
+ Sun, 20 Dec 2026 19:06:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E699180D3C
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=80.241.56.151
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=80.241.56.151;
+ helo=mout-p-101.mailbox.org; envelope-from=lists@steffen.cc;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=steffen.cc
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=steffen.cc header.i=@steffen.cc header.a=rsa-sha256
+ header.s=MBO0001 header.b=XibVxa8x
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id E699180D3C
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 19:06:06 +0000 (UTC)
+Received: from smtp1.mailbox.org (smtp1.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jsrT70VRJz8vk4;
+ Sun, 20 Dec 2026 20:06:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=steffen.cc; s=MBO0001; 
+ t=1797793563;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=xLCibPUQ0ykvdt+BmS5anTk8gwf6NGgzKxjORunJXPE=;
+ b=XibVxa8xdwdy7P+KlyQZdnmFfbmF+Bv7SSHX+MsrSVymN5O9WOjdw1HMwnOpZbS2blVL9O
+ KH/N9VBklvJhFniKgGVHssGXT4lxeDgx+Z7aWqoYe20yvmAdBz4xh+UOtLBHcsp1yIcdu/
+ cz/AMV4r1MXHM2K69k/d5VGTT3EDu3znZQjR2WxVh1Pl8+88ElP2vW51RAAWRve/dGDhzn
+ 2OObCXwTGmyidbVAaeHA3+fAeYSDXMdJnMMPPQJaZlZDh8/d/X6daoK9NLhJHp/b4f7VWv
+ FCGTMnA9FFE49RHJE7s71LvrrlWj7/DXuzmVbR76s+ZZdGOTu8CISgOUx6wMgA==
+Authentication-Results: outgoing_mbo_mout; dkim=none;
+ spf=pass (outgoing_mbo_mout: domain of lists@steffen.cc designates
+ 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=lists@steffen.cc
+Message-ID: <d2a044bd9f47e503ff3073c40af9338931171c75.camel@dirkwinkel.cc>
+Subject: Re: [PATCH iwl-net 0/5] intel: fix a Tx hang at boot on I219 and Tx
+ hang recovery
+From: Steffen Dirkwinkel <lists@steffen.cc>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel	
+ <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, David Ertman
+ <david.m.ertman@intel.com>, Toke =?ISO-8859-1?Q?H=F8iland-J=F8rgensen?=	
+ <toke@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Curtis McBurney <cmcburney@telcobridges.com>, 
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Helge Deller <deller@kernel.org>, Kurt
+ Kanzenbach	 <kurt@linutronix.de>, Steffen Dirkwinkel
+ <s.dirkwinkel@beckhoff.com>, 	stable@vger.kernel.org
+Date: Sun, 20 Dec 2026 20:05:30 +0100
+In-Reply-To: <20261123-e1000e-tx-hang-v1-0-ecb4309942f1@beckhoff.com>
+References: <20261123-e1000e-tx-hang-v1-0-ecb4309942f1@beckhoff.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-e1000-phylink-v5-3-61d881e9e2c7@telaak.dev>
+X-Rspamd-Queue-Id: 4jsrT70VRJz8vk4
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -126,62 +138,21 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
 X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> +static int e1000_mdio_register(struct e1000_adapter *adapter)
-> +{
-> +	struct device *dev = &adapter->pdev->dev;
-> +	struct device_node *np;
-> +	struct mii_bus *bus;
-> +	int err;
-> +
-> +	np = of_get_available_child_by_name(dev->of_node, "mdio");
-> +	if (!np)
-> +		return 0;
-> +
-> +	/* Without phylink, e1000's own PHY code would drive the bus too */
-> +	if (!adapter->phylink) {
-> +		e_dev_err("an mdio node needs a phy-handle or a fixed-link\n");
-> +		err = -EINVAL;
-> +		goto out;
-> +	}
+On Mon, 2026-11-23 at 10:55 +0100, Steffen Dirkwinkel wrote:
+> Patch 2 fixes why such a hang, or any other e1000e Tx hang, never
+> recovers: since v6.12 every hang report refreshes trans_start, so
+> dev_watchdog() never calls ndo_tx_timeout.
+>
+> Patches 3 to 5 make the same change in igb, igc and e1000, which stop
+> the queue on every hang report too.
 
-I don't think this can actually happen because of:
+Curtis fixed this in the core in the meantime, with commit 593142f8baa5
+("net: keep txq->trans_start on repeated netif_tx_stop_queue()")
+So please ignore patches 2 to 5.
 
->  
->  	if (hw->mac_type == e1000_ce4100) {
->  		err = e1000_phylink_init(adapter);
->  		if (err)
->  			goto err_phylink;
-> +
-> +		err = e1000_mdio_register(adapter);
-> +		if (err)
-> +			goto err_phylink;
->  	}
-
-You only register the mdio bus if phylink was successfully
-initialised.
-
-> -		if (adapter->phylink)
-> +		if (adapter->phylink) {
-> +			struct phy_device *phydev = netdev->phydev;
-> +
-> +			/* phylib leaves the PHY's setup to us on resume; the
-> +			 * lock keeps its IRQ handler and state machine out
-> +			 */
-> +			if (phydev) {
-> +				mutex_lock(&phydev->lock);
-> +				if (phy_init_hw(phydev))
-> +					e_dev_warn("PHY setup failed on resume\n");
-> +				mutex_unlock(&phydev->lock);
-> +			}
->  			phylink_resume(adapter->phylink);
-> +		}
-
-This is probably wrong. There should not be a reason to bypass phylink
-and go direct to the PHY.
-
-    Andrew
+Patch 1 (I219 ignoring the global reset) is still relevant.
