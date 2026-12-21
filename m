@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044F4606A334
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 08:56:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3148606A33C
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 09:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=WFX9eU03;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BhUXF1CA
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=NRLN+gXO;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jfWwN2eb
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D1047405A2;
-	Mon, 21 Dec 2026 08:56:23 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7CC0A60622;
+	Mon, 21 Dec 2026 09:34:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id K9pgZuMlSJNN; Mon, 21 Dec 2026 08:56:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6E3D540520
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797843382;
-	b=HbQESXyEB0Ly3vXa5bx0iGUUquU8DhwrqAaMQ8MAYkxugIgfDa5kNzh5ls2Ce1ZhwqxL
-	 STAHrhrbvvi0HOA59yb11dWWxOwVkTleTT760Rg7dM5q/Q/1LKnCoMzS1AAcJiJRf9VPu
-	 fhyeC401icRZiqAq9M6pjJOsAUHlCfDu1pl/34SF5sSJcFuW8UoqSUiiXT5jCglOgkY8y
-	 dETl0ix3RbiH/9HcS9YCvku+WSSggaoaMbQTC6RQ9/knODXr8ov4G/Kt9RnrBQQC1dQK0
-	 73bMwIibekhlpXYIpImnmIrcarwV970Z96wbPPB9iKRdpt6mHsoMjEKKAzR7ErcQbNw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Pms-ARP4nYtX; Mon, 21 Dec 2026 09:34:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9E67E60629
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797845656;
+	b=CnpSmqwm8joEpMFrzH6vhl+fw3todBXNugGKQMUxRyFaFgB31QJCGSbGCd2cbL3HqLv6
+	 LzYiXl+BVfhDw1Qdco6xGw+B4yzldnGawhjtYWMLyI52Yzqq4E/733oZUnkHdg+djyKp5
+	 LP4lSE27P1qzj9Ee+5lrVO9xAg5UYYr3PqfMdNBHT+UV82OALYO/26zQ+I7k37U79lZIh
+	 U/uXoO3Fwv1dC20Y7g2bHmmHWESzAeLDJy7VM+CPIfVFhGEaFz9vtB3t36xlzftklwHjG
+	 L+d8dZWses7dFcjoX3d14U66hRpoEn/6OczSJXEIBgtTShqwBtaSvVq4l7JcQS2At7g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797843382;
+	c=relaxed/relaxed; t=1797845656;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -50,103 +50,103 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=kwaIGuWervCodcn+qGrZHAI679b+chcgMzg5dvuQxUk=;
-	b=eCkYEJ4ZvAG0noK6KlIAZMNAGpz9gFMH1yqNAX9dsSSSz5EUxg3ZnFFgqUV1HrlYawtP
-	 kYhP2/jibjOZfeCltUo6Vl1tZppbSJ0S1erbDaAr7YzlzRZ/OiTZisjwG8gEZFp7TDOa7
-	 2vnWM0Nc7vdfQFsWeMdDsRN4k7TJGXPiBgcMmCx7hzBk/4g1maQ0+Mh/+6lQoHh9Fvqvu
-	 s6HzGZin45TGtsEbAR0S9ZlcQV5dPKf2t9qUr5o1bJUF8FuKzhZUnzLasLJlOZYE9v7Fv
-	 XGiSwHNhJUTMN/adeOiBKiPixmvvyZNJloYIKLdKlusxenjFlno93YCwAbkNmFrDl9g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=K9efAWQAw+vXEIprHdp8RLfINKTgHQEXzP1I2lJTjQA=;
+	b=i7dX5TT9Eg87r8+DeGlkNMG9rVKzAuEDucGfVLTcQI1xvnPyQd5Vk9nHnh6aW2NOrabb
+	 nsTEPZfZDn4U/VNgvk49UtHE0+a9RMjP0NyHDcjj4nnL3TojUABJ2pd47CLeWHxujLoW0
+	 Jbz74FfJy5B+pdb8YSAhnsZBTSylaO/ZiwNCcaZp2j4SyMC0NFXOsiAS2fctXFMzny9ti
+	 JMpfcrPndGPwMFCQh58eencalQR3UGI3Ezf64hoha46zFg3HA+khefdYAuXJh2B4zoUAZ
+	 9hWodIbqcFJ9WvKxPj679WWYxV/LUUoZ2IFsDdPViskh0UhB4vM6D+lF2cYuwx3mwEg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797843382;
-	bh=kwaIGuWervCodcn+qGrZHAI679b+chcgMzg5dvuQxUk=;
+	s=default; t=1797845656;
+	bh=K9efAWQAw+vXEIprHdp8RLfINKTgHQEXzP1I2lJTjQA=;
 	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=WFX9eU03T4NajNRAfQp/4SWtdkaq3QxGmPOgj9Y7nGM6A7q5joS+6yswv7aMCviLw
-	 RzF4gf09szapXDEvLQkP0q2Xo7fBoB9wFAKqLlT6D1ksdSteh3kk+8p5hA+8UqClm2
-	 IR4Etc9JLYYhrV8ZPEtwyLOLG0O8es8L7uBETC6cGFFQB0EpB6SOy0XF/OintRN3Lx
-	 nKrDMuOfz/U1bHQUMpZVzbJXHaF7zHLvnWtlsdwSOOSdh37xx5NQN0AMvF2h0MYTTt
-	 K+RV6AjeA3g9gHAKqdvE3uHQa1DLQA6ZtmKAH/ABB/5pjYBKEq2vDUsL0vGLH/IAO0
-	 Rrkiv+8bzoHxw==
+	b=NRLN+gXO2/a/X8bdErqtEgHJy1wlTs/wkVM4iK7UjArzoP4YJL9RcczywYInsyKcj
+	 89RkgxYm3g39/afc3aYaidkY2Yyl7wf/Aj48ebNdxNMmcTPrM609LNERDE9P0h9+o0
+	 jxdtiaCk0kpXT2H+QHQmZXPhkVjFRSjvqZcjDu0XhCI0Ru1s4bksNpGYIFcn6LuDIC
+	 wyRaqzmBvp/kparXtelrzEEg9IkfCam3TqIQ//ersiUg3uGAC+QaKTidduGfAGFSAC
+	 2uSIa0Gmw8yL3Ttg0A6PHI44MxiZftPLvi6MCmkzH/c5SrKjYX8zsqYu6VXb8iQjXl
+	 E7BP47uDXd/xQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6E3D540520;
-	Mon, 21 Dec 2026 08:56:22 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 4AB1ED3
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 08:56:21 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 9E67E60629;
+	Mon, 21 Dec 2026 09:34:16 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0BA04D3
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 09:34:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 3BB60400CD
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 08:56:21 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id E5D0380C88
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 09:34:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YyLL9jnfKHgo for <intel-wired-lan@lists.osuosl.org>;
- Mon, 21 Dec 2026 08:56:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A8A8C40071
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=198.175.65.15
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.15;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id X0-w_uG0D1tF for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 21 Dec 2026 09:34:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 76ABD80CA3
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=198.175.65.9
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.9;
  helo=mgamail.intel.com; envelope-from=jedrzej.jagielski@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=BhUXF1CA
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by smtp2.osuosl.org (Postfix) with ESMTPS id A8A8C40071
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 08:56:19 +0000 (UTC)
+ header.s=Intel header.b=jfWwN2eb
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 76ABD80CA3
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 09:34:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797843380; x=1829379380;
+ t=1797845653; x=1829381653;
  h=from:to:cc:subject:date:message-id:references:
  in-reply-to:content-transfer-encoding:mime-version;
- bh=kwaIGuWervCodcn+qGrZHAI679b+chcgMzg5dvuQxUk=;
- b=BhUXF1CA380r50flDXvP5IGpvOxJVcL+PXiwrWot+sb0zgXfOiKwrozX
- 3zWzDlTZxxXOV5q/EVtMYGLzFPOZfAKT0zDuh2H1M+wfC0b6dJBBYAhWU
- ujFdukdiAsviv+L+xmHCBaZAmWSiPkl9lrmGHddal8FG62N3isKAX/Ikr
- PuTEy7OGoKNEhNlJZrZ+Sczgj1JXXvaH1shK/6PSYqLEroLM/c0VnIUNb
- ieK1iw+vpLfxwi1XcrcWYMo2M8XaCazU6HGnY9FKV6yadzf9hov/i3Xre
- +9P0kmiUmpwazZw15qm9zHzM8o0iXFUrJOBHQZC21jP7SCqYsbPtaqZXv w==;
-X-CSE-ConnectionGUID: 4RlRHcMJSFywITqgWzsi1Q==
-X-CSE-MsgGUID: A4A46vE/Sayk4RukJf9/Zw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6926441"
+ bh=K9efAWQAw+vXEIprHdp8RLfINKTgHQEXzP1I2lJTjQA=;
+ b=jfWwN2ebEGT3Ly4lt9WhtaHaNHXBWLeGWnV+rnnPzxOMTDXqlCdeRG1t
+ ZUu7ScY2q5SXrXAo2DfVUxyLBpU5YWqYmNqOIhap0S7ip+c1I8krqlfx3
+ W9piTLlQTtVdYBaVljayaN04PdBdMYvWboA6vNNc4o15pArteScZ+TWlI
+ cf+tnb856kROS1VLeNWNN60WN07jc/tIU5QlUWnVCPIqEAVj+fNCQpgXm
+ 0ij2Au/dCyMzDpGbmUdLl5Wn9vi+jBRxgkIRh3O8+WOIRJ54PBSKnixek
+ 58f3GZdWk7BWTy/Hiq4Ka5XS7htjJdBdpPr/dIObn9BdcK4qsfZffNwzI A==;
+X-CSE-ConnectionGUID: 8WZVlZN+TVqvldyKxRvaQg==
+X-CSE-MsgGUID: GQFx/iHQR/K2z6/K8IjFKQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6865746"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6926441"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 00:55:06 -0800
-X-CSE-ConnectionGUID: lvE7xya+QXC+DOov/q6cpA==
-X-CSE-MsgGUID: mEMwASnxQ4ukgAkSiD4bJA==
+   d="scan'208";a="6865746"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 01:34:12 -0800
+X-CSE-ConnectionGUID: eN8PnUQJRUCWn6cJUUlmHw==
+X-CSE-MsgGUID: HkaVtr50QuyV6H8nt+FqQA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="10220670"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="20394186"
 Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 00:55:05 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 01:34:11 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 00:55:04 -0800
+ 15.2.2562.58; Mon, 21 Dec 2026 01:34:10 -0800
 Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 00:55:04 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.48) by
+ 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 01:34:10 -0800
+Received: from DM5PR21CU001.outbound.protection.outlook.com (52.101.62.26) by
  edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 00:55:04 -0800
+ 15.2.2562.58; Mon, 21 Dec 2026 01:34:10 -0800
 Received: from PH0PR11MB5902.namprd11.prod.outlook.com (2603:10b6:510:14d::19)
- by SJ2PR11MB8404.namprd11.prod.outlook.com (2603:10b6:a03:53f::6)
+ by IA1PR11MB9496.namprd11.prod.outlook.com (2603:10b6:208:5b3::12)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 08:55:02 +0000
+ 2026 09:34:03 +0000
 Received: from PH0PR11MB5902.namprd11.prod.outlook.com
  ([fe80::f95a:602a:34d3:5d37]) by PH0PR11MB5902.namprd11.prod.outlook.com
  ([fe80::f95a:602a:34d3:5d37%5]) with mapi id 15.21.0731.005; Mon, 21 Dec 2026
- 08:55:02 +0000
+ 09:34:02 +0000
 From: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>
 To: James Widner <jameswidner2@gmail.com>, "Nguyen, Anthony L"
  <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
@@ -163,16 +163,16 @@ CC: "Lobakin, Aleksander" <aleksander.lobakin@intel.com>, "Fijalkowski,
  <przemyslawx.patynowski@intel.com>, Avinash Dayanand
  <avinash.dayanand@intel.com>, Jesse Brandeburg <jbrandeb@kernel.org>, "Mitch
  Williams" <mitch.a.williams@intel.com>
-Subject: RE: [PATCH iwl-net 1/5] i40e: restore DCB state when port Tx suspend
- fails
-Thread-Topic: [PATCH iwl-net 1/5] i40e: restore DCB state when port Tx suspend
- fails
-Thread-Index: AQHdkPi+Vg1a3CmIM0uU5EG8mfMBG7dnLMsg
-Date: Mon, 21 Dec 2026 08:55:02 +0000
-Message-ID: <PH0PR11MB5902FF582523042D9569E343F0592@PH0PR11MB5902.namprd11.prod.outlook.com>
+Subject: RE: [PATCH iwl-net 3/5] i40e: fix SCTPv6 counter when a rejected FDIR
+ filter is removed
+Thread-Topic: [PATCH iwl-net 3/5] i40e: fix SCTPv6 counter when a rejected
+ FDIR filter is removed
+Thread-Index: AQHdkPjFKFAunwN5BUKUsEZdF+rmTLdnOp6w
+Date: Mon, 21 Dec 2026 09:34:02 +0000
+Message-ID: <PH0PR11MB5902D6B3F67A9B6D458820C4F0592@PH0PR11MB5902.namprd11.prod.outlook.com>
 References: <20261221030835.2626358-1-jameswidner2@gmail.com>
- <20261221030835.2626358-2-jameswidner2@gmail.com>
-In-Reply-To: <20261221030835.2626358-2-jameswidner2@gmail.com>
+ <20261221030835.2626358-4-jameswidner2@gmail.com>
+In-Reply-To: <20261221030835.2626358-4-jameswidner2@gmail.com>
 Accept-Language: pl-PL, en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
@@ -180,62 +180,62 @@ X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|SJ2PR11MB8404:EE_
-x-ms-office365-filtering-correlation-id: 448a1eb7-d434-464c-d7cb-08df5f4019b8
+x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|IA1PR11MB9496:EE_
+x-ms-office365-filtering-correlation-id: 38adbd35-d224-470c-717f-08df5f458ccc
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|366016|376014|23010399003|6133799003|10067099003|261009223027099003|22082099003|18002099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|11063799006|4143699003|56012099006|261102123227099003|38070700021;
-x-microsoft-antispam-message-info: 2c8gvKp+FGMOMx82azdsbqjIxr8G29uFtQVeYfT4t2gDE2byVmsJ8ja73WEEBwxT4/0G09h2760G0NjaE4Yg7VzdmiZQCvO5DVXW/STt8PTZ7Qv7B0gyt1exH/zZoNrLYWIeVZBgJmckg0ebbxFZd8CI0mg6oH/hZgyfaSrwZZx+zeYda7P2IhVu1zLTNRCkkC8J6jVjQzAw7unger6Qhhmi+hfpcZ3k206GXdJTz7p0ALmRH4bDySb/VlNkx7CN6KfOdAPN6JR9d1b4Ex1oxrJ9YUGzObJSAOjGRjWq1A78cWUcQZWjGcj4Cs+1RTz8CP/gkW9ldUi2BqYd++BY5X5LDEip8/746extMbOQLgPbcl/NMGecDcZTKZI0C/AX4xJNXBLUzO03sBWHZ04RzSbPScHCQUjzl2POQbL+Fwqk8sY9GXrZtObADliyasr7HzEAt4j1DLcZ1WZFVhWNSAJ3arF1/b0JKVC+jj23oxkOjtgLxWc5qWNGBP1yBUrNNweakrOdvtZkm+QP8y9N2+Qj/vuP/+JIiWvCcyUmLGMbaXGKcdBD4SB64uqHb4qIvxnUIjX8MaQmX307DUe7S0o5uBfeEfQ/ZnPCcriMYXIsE6PoVRr79gGgUXBwrBEWYMvPDWsSLzhQjhrV+Xm3ja9lVFZ2IyickKizKCN70iewHq0MqDYJfOyc+YTwh8LjDspx7TFWQ9Je68vppnOu2K1jaxBOBlW4OeLHAFaVz30=
+ ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|6133799003|18002099003|22082099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|38070700021|10067099003;
+x-microsoft-antispam-message-info: YJTs6UL42OWGHikal0TMN+koRTuzIduR94howLnsGwTCYf72JsEo0RJ/00NjEKYCrXPWh1OkKFIlIN3LYfd5zQQXwB09kvZZcQSW++26X1mnUA7D+m2PR8OleouUYq57SfVptqp1DRj2F5Q8F9KXy0NjjPVtFf+RKaEXBfq5SkSsMfgtArZVf/SvG7Tj0lwlKfu+5hGOzRyzzLl50HVZJ1F0prniXDCs9+euTKoxjjHUaQ57A725r0BQhVtugpnsRz+kczJ6ZKhPgUIwktW/cPXtRcQjQTKuds7LVX87ytV0N4ZKva/REmk6oronoonQoavSjU7lBsN8oTC7GTrPCX1qGBld8t8eMboWgmwREYxSNWYC6BtjrnWqNImXw8oN74UnvqxIRkQU50nRs/SrgEdk6F1hGJMyDiS9AEnWDe4/VcmDIdMfOQbxf8ucvEciNK1oi4j6WsmJaUC0Wa1mkgTg8xr3xYqDxJCbC4fMSN7FoHy6QUJinLjp+DC04t6rv4BfZxS0EsWKWML6UjgRFTtiMYz2wTlj9Ze/ZkmuG0Lhrv3MGkTdusRuriVNxXW9E3lmbq5wpswJ+0lWf6sAfHR3N3JcG0FYPBFzwLb3Fb61kzBG6buF6ZiZyE4grHO4hYkA1g8mR6G/GgQ60uoyP2oFysGrHcvM40/FFTJcM+4zool88/KINtk3iaH7jZmKSkvGQ6u/83LFetlTdrZU/FAOmzbn3OVf/ol3rJn73to=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH0PR11MB5902.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(6133799003)(10067099003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(11063799006)(4143699003)(56012099006)(261102123227099003)(38070700021);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(38070700021)(10067099003);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?UdTb9ZTm8o8tcVfINRGQPyylzwN7Z3EXTzPKy4Iso/QXcl+2fZyI8oot6ICe?=
- =?us-ascii?Q?q09KbW0uHbE/4B4gyQvPDrJA0GqRsVIMmQTlMwPXWCFnUNEyLRvz0yFqtxdF?=
- =?us-ascii?Q?33KnRw/KLZC14QiA6c7jDOmR465l5A3zH11WmUmRbLPgNZ6Wh7aAcC+LLyci?=
- =?us-ascii?Q?H40HleHUN4iwwvs+/nKLySajlo+E6TkD03QhPnPg8iXZmU1cCO8qCUdk9j2J?=
- =?us-ascii?Q?D6wJmVCtIHDsW1RIQl9Dncr/WX9kniSa8P8PUSMIgKlIKfYV3A74O4Jgv7dF?=
- =?us-ascii?Q?0En3HkkVke6ehhVnQ9nBRRrj3Lh4i8xKT6cLJG9fJ0vTpEyqgH8Eo/pAJaLT?=
- =?us-ascii?Q?S+Z7/zYj0CU/bdOtkctTy+PndqGEV4EFmC/87Hdiv05dC970POW4xfDMGYAD?=
- =?us-ascii?Q?/osw8U6S4Pm4/YFashjIxSfbJQkBD7ub4vy97flAtsnjoTLr+MyOJekg3k3n?=
- =?us-ascii?Q?UQYZkpbJ0TToL7hBxDKGLCqqTYxXFXyuqXYJ6zKNYgm1fFzjCjTbKqXcJbpn?=
- =?us-ascii?Q?yuQ586XxZzIDT4tff9Et7Cl77gR9e8CiCKC9H1nGgba5gE5PRfD5oMatF9nN?=
- =?us-ascii?Q?Zm9fQQXO10rtUB330UpQ32Tuhxh6gSgrkckFAVcwxSzsiBSd2DQZ3kjIw4m8?=
- =?us-ascii?Q?DKHboz++sUCLP2Ez7OSod++ZUhEG19N6t+NxUAWc2Ca7LUCua4pwsgKQ0FDh?=
- =?us-ascii?Q?OhVMdrAJ6IMTDwqzTiQ8jZFHhoyiWBaKBZ2G0sJsYVjOYiZmr7srWWCpWUm4?=
- =?us-ascii?Q?QJue6OWEpazxxj91AFftmhP8YX8SjRww6wzlCstrsapyGiBCQvPlp2x6en/c?=
- =?us-ascii?Q?Ja6Xt+HekJBLST0uqcT6+YxLUXz7pf7wTsLsnlopVx0Pj34muynLiLDLSeg+?=
- =?us-ascii?Q?k7aoOpVjpKdzl9JxaIoVVguIaGfxuTn+3MpMH5l+jUZwbn9c0g0dw4Z5KWdA?=
- =?us-ascii?Q?Yx3rFxfANyPog8ehPPmz88k0nxLFfNFDQLwd2iSK2yLQNw/drlAJEpFnfuqm?=
- =?us-ascii?Q?KBvgCbPBeBpQgYXWXrTXaidYc/PBPJZAKjUoevcJ6g48+rSmRNEVX0ZmsMHM?=
- =?us-ascii?Q?dqkt5eMppV1OXHsWsnP/v3xIoRQ/DTPaDu9qXQt7GxTtmbzooL9ydnJEBUYP?=
- =?us-ascii?Q?Inx4qHkl0L6BO6z60GptQzRtV96u0IV8OpossD/iN9EdADFWRFSPqDIIMEu8?=
- =?us-ascii?Q?MCMGUSICWXtf8/syIYbnpKHl9dA3gJwhhzcix8bi+DIU0kplYTqPfYC4JUvj?=
- =?us-ascii?Q?LxHoP0G/LKd3aNedSNZN9oeT7VtWFGwODSk/kkZILMK1DQN9W+pKF2UiSBfC?=
- =?us-ascii?Q?Z2qmdjW6n0iIBwK5NA/GB1Jr6j617QIf8Srt0kvUO7eeEfIBMSwTNBCYOfXV?=
- =?us-ascii?Q?QBK2tm/PH/WreolDR85n/NsMF5togPXHlVPD8CNoQH2/6H/8yLjoaGQ/0sn+?=
- =?us-ascii?Q?cBhxmZdgcT0u2i+KUGzldvPRGvsMkI68jzYqHjN64yqSIgWSYrqRu4pOp+vE?=
- =?us-ascii?Q?DuGmAgCI6DhF6uOSZQN1sUuRM5/Z/Yz8fmihDIpQSCPKeaUa9PiNlgcHS8kb?=
- =?us-ascii?Q?ZUyPvq4h0zM3T5iFCngdBUSrDCG1N6zWkgZKbfle3xbXsQSCtGXCjCs4P1PJ?=
- =?us-ascii?Q?tXq9AdA4wjUbhFdw5bqie1iS6igAJHnMumKqamidgrSPD5oJbUzL5UTwKZwS?=
- =?us-ascii?Q?Yp5+0VQEb2XQ6D7LIo2h8bmi/vDS7X+vlLDNC79Tgnfca6JTF/Sd/yUVMcAq?=
- =?us-ascii?Q?PUdecdmc9A=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?JRN2R5bH+EaLpCeZ9ARMTVmTLJyukfzCRvkTMuWDK4h1LBvDtlvrPMaNiRYm?=
+ =?us-ascii?Q?XrgtVflYW66bsZ2HL8wZGDwe2M0nmuyZNhjlED1RVLh7GFSHV9GEUI+i2chV?=
+ =?us-ascii?Q?yuIlZC5Yv8VnBWn7ftPoYInf7A5aArY+9ZsdW4uA80LQbXuHWyT3avg75M+f?=
+ =?us-ascii?Q?1+yYlNbBCo4Dw07pdgeto1Rbe6wymUAKmYtu+P6V8o3P+m7ECu6MLvN+ya09?=
+ =?us-ascii?Q?av+r9KTNhX2hQezlj+myXaVYXgW7iBv+ZzdLWneCVKxBwQX3csgcD24TWADo?=
+ =?us-ascii?Q?BbuPINEHXZWaYCK3jTtLmpe0Fnvdi7YOGA79VRC893OvIl1UhbWFZXrmflyl?=
+ =?us-ascii?Q?UmRFbGmGfzwtDwkn0A8v9wC77jHjyedgaWqoS0g4XDQu6y3J4/kZk0xXFgEF?=
+ =?us-ascii?Q?PEbHn1NTCtkWji585gqB5DKpAxUenddaJIbLYUnmGtdfBF28V71n3lzToo5v?=
+ =?us-ascii?Q?6OTdPsDNXryuJ0pcJ8Mpy+q+lI3ZNgQSSd2sJ/2joc/Zrgne5r2Qny/VXMvQ?=
+ =?us-ascii?Q?C1ZH1qTXnABxiY8XQ90Wryfsj7YFC6lgCTo2Ce0PUO8/CtA5KYlGzRCD9ZN7?=
+ =?us-ascii?Q?cO1hr1WBD3OI4Sp1upJZuk7KHXJpwLhxT8Al0db+pa5R+RPNUikleTsAOSR0?=
+ =?us-ascii?Q?BXIyp82mE+rkNJKl1qi1o0puR6JuHAMFRFh3Oz/GnUOGprKqTBRz/pM6YY+2?=
+ =?us-ascii?Q?hEQPdpVywyw2R9q1xRrprBOc26fQF5XZHGFrRpZgmTwil4EELYQEw+/jHxT+?=
+ =?us-ascii?Q?h/WvaIdp4/qWeBI4nyAP6/UM2CnLeIxioJ6wp1r5MTr2feQgrECxb7UOICuZ?=
+ =?us-ascii?Q?kJ+zF+xaOO9fJTRi9JkqV+GW8U2ktpCR9dB1WtYgpnlbLVZf6OtaLKaYL7p/?=
+ =?us-ascii?Q?S/qvei5LuuW05sRP4nfWAiiLN//7dENkiHhTbuxzAnpulMnWCKxQK0eUH/m7?=
+ =?us-ascii?Q?wxN7rts05S7juEB9RNQNUoR1bRxYWn+KIcy/Z9w0K+v+MhTOpN1a4Nk2wVlg?=
+ =?us-ascii?Q?ZEULSU4Jutxqg3IXkYAstxnSzQ+LuCAn92X1Lax8/a+34XWD+a8KhMx3lkWW?=
+ =?us-ascii?Q?lpiaU3eEWMhpszu5yr6meWTfYx0/+teENYqs7s9FCKLTS00i1zGrdxVQHlmW?=
+ =?us-ascii?Q?xkrs8+ESDZkS+wDEqe1wM9a//LX/PpSc1dcHFQN09TD/Uq0s8KuLR2MAyDr3?=
+ =?us-ascii?Q?URtzUaK+ITTAWVl9kC5gZKkhoeJHbnUWmuNcNfpbrvbUXMJ+T+DDCWoz2fHI?=
+ =?us-ascii?Q?FNY2San29yoUmSNmBjGO9jqazeoeDUvj/Q812b2nAs7+49YR8BkgYKF1D6XY?=
+ =?us-ascii?Q?A9NyfxocR0f29p2CL/klbesFtER7KINtxlO+qanwBuW4wZm9NRmogDmtbgTl?=
+ =?us-ascii?Q?vwNW97k3uSgh7WE1eEJYzNlk4lJ9NRRdv+jIjAn47IW0h53TWytOizpWC6PC?=
+ =?us-ascii?Q?/SY7XYF2R4qAltm6mYQmWyXNUM6mTNZFEA32pyrpSLO+OHSUcK+Zhb19c7ll?=
+ =?us-ascii?Q?kGWIwqFfpe1vKc9d/Rj+6KE+4091BL6i/EejbL8MdRq5hBVvUdZZHjWYD/x0?=
+ =?us-ascii?Q?8fz0CLgrsR56KMGmsUAwKDKjNJsFXYar0Uw1hQGaY2tMnv7mgHqsvu+l0813?=
+ =?us-ascii?Q?AiytqjhxvUYrVg70LDQOu1+RU4+yGXvToMCEvJwydNGeKoJ/Cp6l7fjNdKKN?=
+ =?us-ascii?Q?2VAYtGlVbX54MD5MCZ7NRSxbd0VdqsNkYJRB248PGMfM2otCzC9KRO/RVdI4?=
+ =?us-ascii?Q?c4asGRgCMA=3D=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: g2E4aTfmLH97EslwotAmHJjS3qDnR+8w04QOIWCW9eEQPr2Gz6a+mgo+tod/LNtRnTfuQa3cDk2/vAKHckLgArTNBKC4kSMSgTOy58CaNArgdmGnQc8MxUGZonDn5ElqGxKn2o4d6dXlC4ab10i5zoJXkCjU+5nerhH2DA/pHpm0gGP89Au9lXbDNhJcHcJR1z0wIN1W5EwMEarwRpVAfsnJy+tbITD2qd2GA7cHxV2eTfW+i1M0C1pFib2gIKiXqlL90HLW+qgwOtz2Sg03I7MRhfiHxPP4N6nYAgYmvYQAxJE1bFZCyo7vquks9wX3IWMAqSCW1c1MfkLyLgyn8A==
+X-Exchange-RoutingPolicyChecked: LQj5mzw9mXYJiLnudN/paNcLqD+ixH6nnS4ae+E6vI2oaKZIvMdmeG8/XTSIYSgr7oXLfGuqyahoWIz5Yv5utuI23Mvr4j3x7oDvkZo5Yz1gU2ITgt+RKdtIEYCutzSmH4ODCL31NMZj7B5Rfjr1xTGFUXDjDQnRe5VJPJlVbChuwR1fGdnm8z+7aToq2Za/LMEHwpfxafbuQKJFGiJ9CHd+C8347RHPN0jdF15iiH5kk6QIHbXqT2gLwi/3Gaotr93DNhTrtM6dEj89ehWDnGdftNaIPsUuI7pfYiyDi6jUE4riJS0ftB5Ln2pimtyIVdX77MfRP01iImTIsBq8PA==
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5902.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 448a1eb7-d434-464c-d7cb-08df5f4019b8
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 08:55:02.3853 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 38adbd35-d224-470c-717f-08df5f458ccc
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 09:34:02.8864 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: pmbT7fmKg9F9Naea04MO40g4fo/Ed60iM1EBM2Dgt7TT+GNveMzN/hKHouStsr8tvmspyoZ8tG9HjcYX2NjWCg8QBh0V4lH9t9ECAHZXaN8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR11MB8404
+X-MS-Exchange-CrossTenant-userprincipalname: ztEiyTudXssjyQyHc9e9HSaBDZhksyuRWge1EqTKgHCgi7T0x9QF/ksVYt1FQk8Pg4C3S6aVIRd3SbNv1H1YhPLZA4Ymd9xOOr7I/xbKNKw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB9496
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -261,26 +261,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: James Widner <jameswidner2@gmail.com>=20
 Sent: Monday, December 21, 2026 4:09 AM
 
->i40e_hw_dcb_config() sets or clears I40E_FLAG_DCB_ENA for the new
->configuration and sets __I40E_PORT_SUSPENDED before it asks the firmware
->to suspend port Tx. If Suspend Port Tx fails, a PF reset is requested
->and the error is returned, but both changes are left in place.
+>When the hardware reports that a sideband Flow Director filter could not
+>be added because the table is full, i40e_fdir_check_and_reenable()
+>removes the filter with i40e_delete_invalid_filter(), which also drops
+>the per flow type counter. For SCTP_V6_FLOW that function decrements
+>fd_udp6_filter_cnt instead of fd_sctp6_filter_cnt.
 >
->This path is reached by a dcbnl request with the firmware LLDP agent
->disabled. A PF reset does not clear __I40E_PORT_SUSPENDED; until a later
->DCB reconfiguration does, i40e_vsi_stop_rings() does not wait for the
->queues to be disabled. I40E_FLAG_DCB_ENA keeps the rejected value until
->the requested reset has run; the rebuild normally calls
->i40e_init_pf_dcb(), which clears it.
+>The SCTPv6 count is then one too high and the UDPv6 count one too low
+>(zero wraps to 65535) until the driver next replays its filter list, for
+>example after a reset or a Flow Director table flush. Both counts gate
+>input set changes in i40e_check_fdir_input_set(): a stale non-zero count
+>can make a later sctp6 or udp6 rule that needs a different input set
+>fail with -EOPNOTSUPP, and a UDPv6 count that fell to zero can let a new
+>udp6 rule change the input set an installed udp6 rule depends on.
 >
->Save the previous flag value and, on failure, restore it and clear the
->suspended bit before requesting the reset. To do that, move the reset
->request from i40e_suspend_port_tx() into its only caller. The VSIs stay
->quiesced for the reset, as before.
+>Decrement the SCTPv6 counter.
 >
->Tested on net with a KUnit run of i40e_hw_dcb_config() in a QEMU guest,
->the firmware replaced by a stub that fails the suspend: the bit and the
->flag stay changed without this patch and are restored with it. Not
+>Tested on net with a KUnit run in a QEMU guest that passes a table-full
+>status for an sctp6 filter to the driver's Rx handler and then runs
+>i40e_fdir_check_and_reenable(): without this patch the SCTPv6 count
+>stays at 1 and the UDPv6 count wraps to 65535, with it both are 0. Not
 >tested on hardware.
 >
 >This finding was researched and validated with substantial assistance
@@ -288,81 +288,35 @@ Sent: Monday, December 21, 2026 4:09 AM
 >Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
 >and take responsibility for it.
 >
->Fixes: 4b208eaa8078 ("i40e: Add init and default config of software based =
-DCB")
+>Fixes: efca91e89b67 ("i40e: Add flow director support for IPv6")
 >Signed-off-by: James Widner <jameswidner2@gmail.com>
 >---
->The requested PF reset did not run in the test (the service task was a
->stub); that it clears the flag but not the bit was read in the code, as
->was what skipping the queue-disable wait does on a running port.
+>The -EOPNOTSUPP return of i40e_check_fdir_input_set() was read in the
+>code, not run.
 >
 >The test code and the logs are available on request.
 >
-> drivers/net/ethernet/intel/i40e/i40e_main.c | 15 ++++++++++-----
-> 1 file changed, 10 insertions(+), 5 deletions(-)
+> drivers/net/ethernet/intel/i40e/i40e_main.c | 2 +-
+> 1 file changed, 1 insertion(+), 1 deletion(-)
 >
 >diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/eth=
 ernet/intel/i40e/i40e_main.c
->index abbc71e81..4c092c6f4 100644
+>index 809ba504b..fc7db969c 100644
 >--- a/drivers/net/ethernet/intel/i40e/i40e_main.c
 >+++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
->@@ -6870,7 +6870,7 @@ static int i40e_resume_port_tx(struct i40e_pf *pf)
->  * i40e_suspend_port_tx - Suspend port Tx
->  * @pf: PF struct
->  *
->- * Suspend a port's Tx and issue a PF reset in case of failure.
->+ * Suspend a port's Tx.
->  **/
-> static int i40e_suspend_port_tx(struct i40e_pf *pf)
-> {
->@@ -6882,9 +6882,6 @@ static int 85(struct i40e_pf *pf)
-> 		dev_info(&pf->pdev->dev,
-> 			 "Suspend Port Tx failed, err %pe aq_err %s\n",
-> 			 ERR_PTR(ret), libie_aq_str(pf->hw.aq.asq_last_status));
->-		/* Schedule PF reset to recover */
->-		set_bit(__I40E_PF_RESET_REQUESTED, pf->state);
->-		i40e_service_event_schedule(pf);
-> 	}
->=20
-> 	return ret;
->@@ -7013,6 +7010,8 @@ int i40e_hw_dcb_config(struct i40e_pf *pf, struct i4=
-0e_dcbx_config *new_cfg)
-> 	 * and suspend port tx
-> 	 */
-> 	if (need_reconfig) {
->+		bool dcb_ena =3D test_bit(I40E_FLAG_DCB_ENA, pf->flags);
->+
-> 		/* Enable DCB tagging only when more than one TC */
-> 		if (new_numtc > 1)
-> 			set_bit(I40E_FLAG_DCB_ENA, pf->flags);
->@@ -7023,8 +7022,14 @@ int i40e_hw_dcb_config(struct i40e_pf *pf, struct i=
-40e_dcbx_config *new_cfg)
-> 		/* Reconfiguration needed quiesce all VSIs */
-> 		i40e_pf_quiesce_all_vsi(pf);
-> 		ret =3D i40e_suspend_port_tx(pf);
->-		if (ret)
->+		if (ret) {
->+			clear_bit(__I40E_PORT_SUSPENDED, pf->state);
->+			assign_bit(I40E_FLAG_DCB_ENA, pf->flags, dcb_ena);
->+			/* Schedule PF reset to recover */
->+			set_bit(__I40E_PF_RESET_REQUESTED, pf->state);
->+			i40e_service_event_schedule(pf);
-> 			goto err;
-
-Hi James,
-
-thanks for your patches.
-
-Fix itself looks rather fine, but i'm rather skeptical about
-making this function larger as it's already big enough.
-Why all this failure handling (but dcb state restore)
-cannot be place in i40e_suspend_port_tx?
-
->+		}
-> 	}
->=20
-> 	/* Configure Port ETS Tx Scheduler */
+>@@ -9686,7 +9686,7 @@ static void i40e_delete_invalid_filter(struct i40e_p=
+f *pf,
+> 		pf->fd_udp6_filter_cnt--;
+> 		break;
+> 	case SCTP_V6_FLOW:
+>-		pf->fd_udp6_filter_cnt--;
+>+		pf->fd_sctp6_filter_cnt--;
+> 		break;
+> 	case IP_USER_FLOW:
+> 		switch (filter->ipl4_proto) {
 >--=20
 >2.43.0
+
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 
 
