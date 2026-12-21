@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E3D60839FA
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 18:39:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 940916085E11
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 18:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=udIWvtMg;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=OrZ2jm+P
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=XSnWiFKT;
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=ZGhP2Oud
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DC7BF403B5;
-	Mon, 21 Dec 2026 18:39:57 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 76EBE40412;
+	Mon, 21 Dec 2026 18:39:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SxWXVAjQEdGM; Mon, 21 Dec 2026 18:39:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2C6184048D
+ id HmEd-RrzgZmQ; Mon, 21 Dec 2026 18:39:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C07D94054B
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797878397;
-	b=q1oC62svlsF1PKioGrpDUU1sAx1R3cEr8ib00eM9fV6G6N8IPVMHIlbveKthPSgy9Qvd
-	 +vsH+DHznpat4FdiUNfX6kl+wcrQ7X/GEJP0W+te2lWQOckqYu+7kiVVJEJ9TmC8mblcg
-	 Suncwt5ctFEIR/DniM2J9hVywq/7lqovJUiwMva6Bvxvkxx/0q+11EeWC2rPstdbwfGYo
-	 Ao/MacyOzLu5/06e2aeQgfwwMN2KFB831+wOBA0EgBplxm61QvPwe6o00gMSxyIyQ6ykU
-	 /vHuwkHM8+tKBYY/oqJ48qBQK3FrAIEOaNJde6RaPPlAMeZcmpBszLZUhK0ZGjvej7g==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797878398;
+	b=hjHrwsfTPk7Odv75Psi5E4ggYySA+FJDu8NF9B+haXifhWZG19hg6Bwc5I1uOSmLFgq+
+	 SjGDiADAy3zNGzHVNaste2AAWsWzGNtBR7viumkRdBTRnAJ3uiBJbfqiciKN8GDZ0TJut
+	 o7wePHsd3NZyGynPNNUrKvb3yBDuQScki5QxBxJW8LMUfTDH32Or79XqnLxQBs6l8+B8X
+	 HYXdT43//zWuWLco8IZ2nsQEXaVxvbdO8B9X2cEfbFuE87EGuFdMFOjct3dJUoTKiKXIX
+	 8tCxoAfuBj6IgWhFjx8m0FRojMGVPb/MuuoNCHfaVVikR4nOLNhMUoxAND5mhSA+jHQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797878397;
+	c=relaxed/relaxed; t=1797878398;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,105 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=Edk+itVqy674Q9WV0Zi4Rw5buzTJd573Yp/cQNDiBS8=;
-	b=NoT8JsKLJruqI37v1iwgll3bGqiEjypNYB84UfR40T00C8MSjS9pmFctJvnr9i+ZhSsE
-	 /R42sxd2BALsgcmh3TLSfWWxXvAF3mHBQFu5zB40cVHUMTfrwNrHGAIesgNnx5W64Kj9T
-	 HAzUMxoLsNRwxMF8QPH4QjhdYjHhT+nJkMmHxTNG4lO4l6HB2UD/mlEDfvURHV6mgvZF2
-	 uDqWWxiUUyQkOruqWZphFibaSs1q0H9X6gHpAe3yUPeR2iCdcK2SkKmPq+yyfGMGRRz8G
-	 YJe/foANX7JEkg3iL9DH4by8+d/t8KvFvIa/WvYQDjVRVXeUK9ApeBWvfwfndKUPztA==
+	bh=JwillElMA//jIe+i5YCyD03LExm+mpwBqeIrHLgLUyI=;
+	b=CDU3ysNjAwc2x3t+ye/V1ZwGXFSTTIqQr3aHxx+nGO9GpEW+1aSU6TjCnYRibDq2fYi7
+	 ZFr0NUfsDRO/gI5pVzNsN4ZnIpxOUdlO/pUZCwbkNWX1BOLgyo7G5HzV9J52uDwA6K3jK
+	 aNygkxb9iVIDtxDIJkDUEUejevkeK1HN/tw/uA8e4GWyFXh415/XEWYkXUmH73TEwmeW8
+	 Zmm10t/FN+0nCTbHRBpa5rlVlsAuItn9KuuB5fNenU/WBrtr60LbsbBhkthKELRcyg8se
+	 mxtBWdloxfakp1+jK2rOVojj+WwJUeLs3cSmJtZ/K0hYSgyscgLnDiNRMjs7Mu8V9pQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797878397;
-	bh=Edk+itVqy674Q9WV0Zi4Rw5buzTJd573Yp/cQNDiBS8=;
+	s=default; t=1797878398;
+	bh=JwillElMA//jIe+i5YCyD03LExm+mpwBqeIrHLgLUyI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=udIWvtMgyipfcy5JHruSpffKpZVdnP6hhvUpmBxC+yXbmjnAbrriy0OtFPETIq08e
-	 uqzbCXW7uXIw3QuTqstyEzSmNiWOqufytUEduE2F9yPO5f+5yXc63aqqbgSJrMH/WK
-	 Q6g1UFnd9+kJMWVQqIaLPJJQU3+326sxCZHmnF8wMwPyhnQfRpJkH574wkCGRsrlpE
-	 H25ZZH2WCSyWf2JV9cvYuTVL5b/UTWlhmSE4DPDGMqnTKYUJkTjDI6d+S9DC85RVOs
-	 cDuiF/X9bgnBLNwcSjGLE5B+klYLLbYjq4rHsn/3NfpKrFN39EpzzlUPJa6uulHxtq
-	 kOTiwoi2BN9Mg==
+	b=XSnWiFKTcsWr7RxSPIrWv4aCnnr7xkWwavBc1YcXhdNnTIbU8GU0s6yuABq1BYDgV
+	 sai/SFbAg3qtWsbIxX8mRvQctAMytJ+MJarXhjVT/nDxi7u850qbo1eDPUS0jDUmHB
+	 LB2s7GrOtbp7g5OyGiYTvB7SBsu4hYFv92p6wIWp9JPj9BYNHD26tJNO7CAatbgloY
+	 vLXYb41VUwBk9gm8nKbBa0fBd5Y4tIne03Pjt/uTt7FfEzKjnUYII9Lrm5q0a2famY
+	 k9t6yPd1z+3leUd3/DObP+NJST7I6w2Flw6gDqaRRLsmCqvsELqkKKbcPbAaF0RJd6
+	 z19zLS9VJoyNQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2C6184048D;
-	Mon, 21 Dec 2026 18:39:57 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C07D94054B;
+	Mon, 21 Dec 2026 18:39:58 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D01226C
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 18:39:54 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id F0F136C
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 18:39:57 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id B688A80C8F
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 18:39:54 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id E20FE80C8F
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 18:39:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7OnDbDj_T1v5 for <intel-wired-lan@lists.osuosl.org>;
- Mon, 21 Dec 2026 18:39:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 19C7B80C67
+ id F7w_pfetVek1 for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 21 Dec 2026 18:39:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 35F0680C67
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::430"
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::431"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::430; helo=mail-pf1-x430.google.com;
+ client-ip=2607:f8b0:4864:20::431; helo=mail-pf1-x431.google.com;
  envelope-from=gsmecher@t0.technology; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=t0.technology
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology
- header.a=rsa-sha256 header.s=google header.b=OrZ2jm+P
-Received: from mail-pf1-x430.google.com (mail-pf1-x430.google.com
- [IPv6:2607:f8b0:4864:20::430])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 19C7B80C67
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 18:39:53 +0000 (UTC)
-Received: by mail-pf1-x430.google.com with SMTP id
- d2e1a72fcca58-8eeedbd7ae3so12041b3a.2
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 10:39:53 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=ZGhP2Oud
+Received: from mail-pf1-x431.google.com (mail-pf1-x431.google.com
+ [IPv6:2607:f8b0:4864:20::431])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 35F0680C67
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 18:39:56 +0000 (UTC)
+Received: by mail-pf1-x431.google.com with SMTP id
+ d2e1a72fcca58-8e32ddf6faaso12831b3a.1
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 10:39:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=t0.technology; s=google; t=1797878393; x=1798483193; darn=lists.osuosl.org; 
+ d=t0.technology; s=google; t=1797878396; x=1798483196; darn=lists.osuosl.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Edk+itVqy674Q9WV0Zi4Rw5buzTJd573Yp/cQNDiBS8=;
- b=OrZ2jm+PKcaeAAjy+A/mEngWXtHRKUEbSCnqQAk9DxsLI/en3OI5isZu9MSwuYxR8v
- uEx9cOYfMKJ9+i2sFFOumxW0CQHNMxCZARJC6iD9UFcH2zaV/Ys9u6yVpB+QLvxJrSp6
- rs8pcT7vxJzsX3SjgeAZvjnsVlmjG1GGl4yz/9reC/cBNXqHLEU7IIIyfJvyBrKFDi90
- mp6oIxucrpMgJ18c6xVdoZKRNpX5swKD9U3TkxpKo2paFf8+0Vt5MGQOActAai09Pgc6
- iyKqdKobcJoE2JqMLNLOkvrRIoeoKs+rZ6bz3ZW70Cl9ryXTVTrE1iPhIhuRlrYJp9DB
- xN7w==
+ bh=JwillElMA//jIe+i5YCyD03LExm+mpwBqeIrHLgLUyI=;
+ b=ZGhP2Oudd8zS/TcN11QtgIOkuz4ul0ZbU6LOa29KRPp36LpXVwngiHQF5pirxoUL33
+ oIzAqHphaaKwkHNiyxASPuh9SmOboP0wfNxtVT2HZoufxL2CJUhvlBgTu4+wPv64j4jq
+ b+NpL4H4AWZ6HXG2a1aTBkp9PSbjpitMLud760S9bH5tN9hZKOYQCTbTCZWWnIctclKV
+ 70eeSO3+TX7pN0ghlEOSXVSrcXmT909E1QUlwTgUr24i3ZVvpT2EbkP+2lEKWiMFzY90
+ yJ92wUUYG61DR9Q6Ti1AjgHqfSKnpVOGzgqRk9hmioQoTxaqxTdOr8C65YL3eX6uZFVf
+ mWpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797878393; x=1798483193;
+ d=1e100.net; s=20260707; t=1797878396; x=1798483196;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Edk+itVqy674Q9WV0Zi4Rw5buzTJd573Yp/cQNDiBS8=;
- b=0sOadPNVKwnmzllDmXb20f03dbvkNaVuBL8+ovJYPqoApasS6jkrVzDz04wJfSdpwT
- M6FAqlVldmJYLwkf5dVjC/Q0lD5cythidMRhct4ukghz5i1lFTQU92uiBI7pThFP4+Vs
- 3dBd8LrVFtm7Wh5DtWVTNdAD8UyMBz3s76WyReq0TU/WtCXWfgSTjM0OrDbePuGT5HdG
- bGFOXqTPZuB5s+G6FymtMV/tIokfz8pZGVIjJ5l5YD8tMi6WpH6WIgeqMJegcjCspDr9
- KDroSe0so2Ob5VoMmuEMNHec5jx2i3bwTHwQbx/PXExJpkH9aGuuVj1ZeqxWoNxbm5Ys
- Iyeg==
+ bh=JwillElMA//jIe+i5YCyD03LExm+mpwBqeIrHLgLUyI=;
+ b=s5MOy4aOwaK6l8ZYKXWgwZB0Cov72SjLFgIv87NS8JRPKeARSQi4FH4+OMpFIYIJ0c
+ FQdRv0v6Rfv1R9mtmXXwk4Z4klRSXCPc6nq8f171ljD3qT+nU2k9daX2+EgylCoHeWk5
+ EHewCMRrJM1nMrkoKfq7OvOA+Op1wzjBoUpg870uL9QEOIBgrlFyCpfbQHLnAKanCy/c
+ YhPgKyUPNkOlH7Ph1hiNprnNbNI8wnb1A/pT6f/+LstRjnn2nFrxxL8BVYkLDOV9q/dD
+ ABTJVuY7JjvTJgkS5Ys6wdNV3GUvw9Zwx2igduBcTcWuJa8ZzbXQZ/FQ6UP6ZAkRqw8y
+ n1GQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGmQaWZPkGbpC9dNvVcqgeSmNZwzohERCgKaMILA4Dh8D1z/r92KW6iSJuU61UJ2ZI1PK9pBJhe2ZSaQ5qT6Wk=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uFdg4Me32WVswLdKulYGveqIVuGEOyUrxHRRvGtqgZSp7ivys1s
- uulkkBp0dbHl4GCDdXy5SDbxxY9ernRrp4KAolG7UA8txFQpejOaLajlJniIb/M3ZwE=
-X-Gm-Gg: AZFdTZf+ilPSIdJKnUB0I4DszUBTZeN2ljxc5zjycgq+z0qnuWkY5XLzvBV9XDBzQZJ
- AscoKzLvPYKVvb7RAlE/FVYRYQ3am8Vz7kdM9tE8n3AYUEksa402rWn/7ay8ldxp4gQmqb7kRKT
- EzVANcZFR6PcV88bPbsj86gDRZ0UyN9BwUpHWJhPEXLcuf7PNOf1NxFOujfbgiAs7n/tFbGqlw0
- UgpFlRwjSH+sBqmdVUNJVg6tzH518bkGcfW2f4obNs6idDNp3IpTkdK0PJpGADEw5OYJ/bo7Xd9
- jI/S2XVWhRZGWi6IA8mihtV5pck4RX0rt+bfgqVXjmY6/KZqPaN0IexwWGeeGYcedbOUCb/Sut9
- jer6L2QNdmuVAATjSPSHMZR8iJsGwrjXPKbvpjkdn/jHy6ZI/CE9vNw14JUWCR2Ybs81P7RdqmX
- WPVAdiklPCPqKYb61euvGXxpAyjMekV9lagi0XUG+MvMLZhsgqD9fErfLbRBOJNa49CTmWq76lw
- LZ86Rj0k49U2MaGEqtIxznnQGLaQBUUlGy6KflgN4/imXcF2FvgXbZHd9AbLlYX0QHive4bqq8J
- pckUAHWq7Jss1GVpNjg174s+XcvQ4fGpdKHDJP7mW2Wgom/KRlQunej7TNdGFTQQ6p96iSBVqH7
- Qo12W9X6Mj5OADYoJg5chedfkIWh5nHiiJXE=
-X-Received: by 2002:a05:6a00:984:b0:8e9:301c:89cb with SMTP id
- d2e1a72fcca58-8f2460ecf9fmr5841002b3a.38.1797878393155; 
- Mon, 21 Dec 2026 10:39:53 -0800 (PST)
+ AL+hErGc4BKU/XhL9SExJSAzL7TaZX1UDIjaObzhALX8Lh79Rf2yKTGVTwdz2ywHR3+/0oPMkLjtOf+haisgoE9AG+A=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uEIVdFT+8InytacN5dXw/jmWKJ2Cfn9kkZWTZmLujancNkZqG3p
+ FumBb+uR61151p216/MwwRS+pKuAouPH4kA7UYjuZsPksEyiowJ4zQPgypJ0J5uOLLc=
+X-Gm-Gg: AZFdTZcq440SCYoDD8bvnA9PCsuJFk0xS3OKBkYnWm/1/5JCIl7g5gmZMGMgUVaLy0o
+ MFDQ/K0IRWBVF7NbV0ukM0ei0Ta7lpma6MTLsCc1velZnYB85V4/bvfi4rKobs66LRRDnx090D1
+ RgHEM+EPKn6B9o2CLeTWIalEfwo/Lb8mjTiLgsp246EWcXMBHg15aiaU5FJmkx1vKzwbsxKZ+LS
+ 2E81TNEJLaPSTdv78OAEpdPe0/Gpk5gMkAj/FwEjL8sj0mqpXSnMsMMj8wDDdLbo8/tDRdAy2ix
+ NC++kZKL5Sj7Bx1ByAN9Z+eLXOzGh1uCE1hcenvjpf+k2IJwwQaGUw+09YJDylDDiCdJ2/OS8NK
+ vcXeJ+2MmUhkoMxTvXZkM8wppshhiCiOl9t7xBMGfU91MsKdHUQkGZCxP45cPg3oPjUj8x0go/b
+ 1ZLDB5Qfrl1v5lxEOIqYOM64pxAu7BdM8S4gbd5yMF/oF5s2yJ44nMjXWj7Ge4b/SomhMzdV6WG
+ /xQ2K0pBSnasy84TNa7mPsgoI56ucWRmjyB7CvTG3jWWEVQjxu3tr4iRj0iBzhlx2KOVIuWanf/
+ K3d4AbN4zcad+sryu//gu7k2RL/X+f3lPRTH0WxK8uA/RJXIbDkQuOtkjkTS4ArOskHeLwKBhSB
+ IcYpotuwU6Y6D1A==
+X-Received: by 2002:a05:6a00:a21d:b0:8f2:23d7:2cd3 with SMTP id
+ d2e1a72fcca58-8f26fc4c9bamr505114b3a.41.1797878396178; 
+ Mon, 21 Dec 2026 10:39:56 -0800 (PST)
 Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24626d04dsm6314713b3a.37.2026.12.21.10.39.51
+ d2e1a72fcca58-8f24626d04dsm6314713b3a.37.2026.12.21.10.39.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 10:39:52 -0800 (PST)
+ Mon, 21 Dec 2026 10:39:55 -0800 (PST)
 From: Graeme Smecher <gsmecher@t0.technology>
 To: netdev@vger.kernel.org
 Cc: bpf@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>,
@@ -172,10 +172,10 @@ Cc: bpf@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>,
  Philippe Schenker <philippe.schenker@impulsing.ch>,
  Sergey Temerkhanov <sergey.temerkhanov@intel.com>,
  Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH net v4 6/9] gve: free the frame copy when XSK zero-copy XDP_TX
- fails
-Date: Mon, 21 Dec 2026 11:39:34 -0700
-Message-ID: <20261221183927.15351-17-gsmecher@t0.technology>
+Subject: [PATCH net v4 8/9] net: ti: icssg-prueth: free the frame copy when
+ XSK zero-copy XDP_TX fails
+Date: Mon, 21 Dec 2026 11:39:36 -0700
+Message-ID: <20261221183927.15351-19-gsmecher@t0.technology>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221183927.15351-11-gsmecher@t0.technology>
 References: <20261221183927.15351-11-gsmecher@t0.technology>
@@ -200,75 +200,61 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new page
-and releases the original. If gve_xdp_xmit_one_dqo() then fails, the
-copy is leaked. Free it.
-
-gve_xdp_tx_dqo() serves both the zero-copy and the copy-mode path, so
-let the callers say which. Use that for the buff freed after a failed
-conversion too, instead of rx->xsk_pool, which is set before NAPI is
-stopped when a pool is enabled.
+On zero-copy XDP_TX, xdp_convert_buff_to_frame() copies the XSK buff into
+a new page and releases the buff. The copy is leaked if the frame can't be
+queued. Free it.
 
 Compile-tested only.
 
-Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path for AF_XDP zero-copy")
+Fixes: 7a64bb388df3 ("net: ti: icssg-prueth: Add AF_XDP zero copy for RX")
 Cc: stable@vger.kernel.org
 Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
 ---
- drivers/net/ethernet/google/gve/gve_rx_dqo.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/ti/icssg/icssg_common.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-index b4dbfb1ba39b0..67d1a8a2d5776 100644
---- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-@@ -649,7 +649,7 @@ static int gve_rx_append_frags(struct napi_struct *napi,
- }
- 
- static int gve_xdp_tx_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
--			  struct xdp_buff *xdp)
-+			  struct xdp_buff *xdp, bool is_zc)
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_common.c b/drivers/net/ethernet/ti/icssg/icssg_common.c
+index 4a7d1a6f470b1..b1ecdcd5d8227 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_common.c
++++ b/drivers/net/ethernet/ti/icssg/icssg_common.c
+@@ -801,7 +801,8 @@ EXPORT_SYMBOL_GPL(emac_xmit_xdp_frame);
+  *
+  * Return: XDP state
+  */
+-static u32 emac_run_xdp(struct prueth_emac *emac, struct xdp_buff *xdp, u32 *len)
++static u32 emac_run_xdp(struct prueth_emac *emac, struct xdp_buff *xdp, u32 *len,
++			bool is_zc)
  {
- 	struct gve_tx_ring *tx;
- 	struct xdp_frame *xdpf;
-@@ -658,7 +658,7 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
+ 	struct net_device *ndev = emac->ndev;
+ 	struct netdev_queue *netif_txq;
+@@ -833,6 +834,9 @@ static u32 emac_run_xdp(struct prueth_emac *emac, struct xdp_buff *xdp, u32 *len
+ 		__netif_tx_unlock(netif_txq);
+ 		if (result == ICSSG_XDP_CONSUMED) {
+ 			ndev->stats.tx_dropped++;
++			/* With zero-copy, xdpf is a copy: free it */
++			if (is_zc)
++				xdp_return_frame(xdpf);
+ 			goto drop;
+ 		}
  
- 	xdpf = xdp_convert_buff_to_frame(xdp);
- 	if (unlikely(!xdpf)) {
--		if (rx->xsk_pool)
-+		if (is_zc)
- 			xsk_buff_free(xdp);
- 		return -ENOSPC;
- 	}
-@@ -669,6 +669,10 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
- 	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
- 	spin_unlock(&tx->dqo_tx.xdp_lock);
+@@ -993,7 +997,7 @@ static int emac_rx_packet_zc(struct prueth_emac *emac, u32 flow_id,
+ 		xsk_buff_dma_sync_for_cpu(xdp);
  
-+	/* With zero-copy, xdpf is a copy: free it */
-+	if (unlikely(err) && is_zc)
-+		xdp_return_frame(xdpf);
-+
- 	return err;
- }
+ 		if (prueth_xdp_is_enabled(emac)) {
+-			ret = emac_run_xdp(emac, xdp, &pkt_len);
++			ret = emac_run_xdp(emac, xdp, &pkt_len, true);
+ 			switch (ret) {
+ 			case ICSSG_XDP_PASS:
+ 				/* prepare skb and send to n/w stack */
+@@ -1096,7 +1100,7 @@ static int emac_rx_packet(struct prueth_emac *emac, u32 flow_id, u32 *xdp_state)
+ 		xdp_init_buff(&xdp, PAGE_SIZE, &rx_chn->xdp_rxq);
+ 		xdp_prepare_buff(&xdp, pa, PRUETH_HEADROOM, pkt_len, false);
  
-@@ -683,7 +687,7 @@ static void gve_xsk_done_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
- 		xsk_buff_free(xdp);
- 		break;
- 	case XDP_TX:
--		if (unlikely(gve_xdp_tx_dqo(priv, rx, xdp)))
-+		if (unlikely(gve_xdp_tx_dqo(priv, rx, xdp, true)))
- 			goto err;
- 		break;
- 	case XDP_REDIRECT:
-@@ -720,7 +724,7 @@ static void gve_xdp_done_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
- 		gve_free_buffer(rx, buf_state);
- 		break;
- 	case XDP_TX:
--		err = gve_xdp_tx_dqo(priv, rx, xdp);
-+		err = gve_xdp_tx_dqo(priv, rx, xdp, false);
- 		if (unlikely(err))
- 			goto err;
- 		gve_reuse_buffer(rx, buf_state);
+-		*xdp_state = emac_run_xdp(emac, &xdp, &pkt_len);
++		*xdp_state = emac_run_xdp(emac, &xdp, &pkt_len, false);
+ 		if (*xdp_state == ICSSG_XDP_CONSUMED) {
+ 			page_pool_recycle_direct(pool, page);
+ 			goto requeue;
 -- 
 2.47.3
 
