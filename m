@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE5D609CB07
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2441608DAB8
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=MC1VeHuP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL/pS7p6
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=7cyLyCpt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZEbgDts
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id EAC1980984;
-	Mon, 21 Dec 2026 17:32:22 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7B306606BE;
+	Mon, 21 Dec 2026 17:49:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V3Rg8wpr9Hr4; Mon, 21 Dec 2026 17:32:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B58A980CCC
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797874341;
-	b=Q4+tJeKqsH3/pb2oTTdtO/d3Bqg32Xm5SAJ+E0tuFajXk3xQJ5Xp3N3wdWnuR2fhKY+e
-	 lQG5dj66KIfxA/+iyzy8z7VCMrYDqzkuZVH5h2YGdazGy3PNxFXN0WXXtf4gz0RIGY95g
-	 cVVKBBTHoU6pMsLvq1jPlH27RPMU6QTlXXsafnyY5NchS9bfogxpxSP1SspL/eBmE6sxG
-	 Y+BNvJ6NSacqNd+Md3OWAjFzRkC9uDhlLVuM0ZUfpjOhDJyH+wpDsZsMrKEPXA32x7bTk
-	 6BmLJOW2mav/fzGEqK5LOAwMvexbj1cfkbQ2K+8Mboyzf9HY+QLxEPlLY0Wyg/xcrHQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id j7SSS7_muQme; Mon, 21 Dec 2026 17:49:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2B4D66060C
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797875385;
+	b=GcuVN3Mwmh8CeANzomNJR7ldJQggBIg07BqUiU1V7GOCF/rogSXNr4Fba0IBi6Ip6/D1
+	 mR7E5C0OKwUMbz4JOu/dVjfv9EWLIK0OZIqcTiphrmDdfMM5KCPB060HHtMf+jharxlSz
+	 9epI4aNkahpIiUIq7NSPNGit/l4uEU5UP23UqS/ftNdt/kwoJvjtjS2Eao8ECYuqQBqbv
+	 j5fQiDFhmcUN/mLtSW9fkPVjZasG+0Xp4eMf3pXmOvAwD1c3wh3tLYhfv/sUyMyu7cfA/
+	 H0BXcLqVp95Hvhgxr2+4iSjl0wNjqVbit6hO4ormcBmHPIKJGHfDOs54TobmhEVSNrA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797874341;
+	c=relaxed/relaxed; t=1797875385;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,69 +32,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-stable-base:Content-Type:Content-Transfer-Encoding:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=KpgeRTzMblwVpyFjBzqr6V5AN7BU/whIHMMFBpgxxhM=;
-	b=bCDikl4Lzd4N9G1zhSS5iB4eFsOLqwTcTS6vr+Lq2hGm2SiAY4wCMMhF0qBQOAhjoaWc
-	 hOOm+gLFQIOdwepFFcmX2kGz0HO9Zd0vwRwUZb3YY9QOMKtfz6Vt2BYvqUmHfgGqegwaN
-	 4aWOWbJcjyc0uo+tYztrls7kvkVk/hB/dc7Bp8UhvfpgZkcZhQc5U+GpSpm41a3kCKyXh
-	 3SI8ixEAMh16z+huG152e3HxxBArGoAwwWIDMH4f7sQqC8iRYCrK6twFn6QJQzuBjArCd
-	 Wa3fl/nynCoAshWghay96A80sVsAxC7ybnGEitdrzpwEvwydh6ia4Ox9if9e/hWeNgQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=Y4+rkIXpkVlHbGfhESaekQ2rxdyVLL5H1HPxkK/AvKc=;
+	b=SIOVsabQxfy/BRdWY4IP/H7t/MkNPchH3Xq2AT5thSMELjChGnpWxl99DiZBMRK5OiGJ
+	 5gX86HVSn3Aym7Dz18vA5m3V6heq+l69naptVapP5s7EsWrrdssUzhUqj4MZSeGanO3w7
+	 y2+Q6n/PuK9maN/dKNdZYZkT9gheGL7K09gqyW2KpgJR0jIckjxgPFJCXn/YUdGE2yAPt
+	 xC3Xn6FcCUZFOa7T9HEZM1ZQR+awCFWBpoyrX/+B/M8PzePEETextjcOcgqvDt5gwrIfb
+	 waeFKvM1rYDgTlRmUCf8s7nZ+iVyPN/X2iwji/QC6WLp+mIDrH3xfZfJJQjxTVHm/mw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797874341;
-	bh=KpgeRTzMblwVpyFjBzqr6V5AN7BU/whIHMMFBpgxxhM=;
+	s=default; t=1797875385;
+	bh=Y4+rkIXpkVlHbGfhESaekQ2rxdyVLL5H1HPxkK/AvKc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=MC1VeHuPRpYifKzsrVzF7fENjJgz2NO3Im2+Bd1ZiJuxIkFstIqtfxU2WqGDNjyUE
-	 KrjkBMmFnbfZeQ2cxmPorgSUZvJLoCpzszjwziz2FbedAZRI64NWRnscZG50N8imJ8
-	 WKivLRNF7hfDEMWFnjd0Zx/4kUeVeZyGpcs03jJzVjR7r7FtL4dypxdfhvkg3Yxfdr
-	 b9laPLspLyYhOLo19+DyWVUUGUH9ehOQ+yQXj9oPqcOkXDoeCokcONsm5yjPNOCm2S
-	 wlNDaxx5asGCeWMOt/NgPdMbwdewt6ejJ5BJx0iGA+DN+t73a1yZ3DmEE/BbOOZ0B1
-	 ptDITCUJZLX4Q==
+	b=7cyLyCpt+20Ppyi97Tjcey2Op/R1Rh4oCnBKKmeoDVHnPPiqUzowEMHrymQtwD07j
+	 +D4h74pIEUmjgMi75x3618bT9R0AJ9aLKe4YIsFJhguFrTFtONgNrBNV5ImgFV6063
+	 PVwyLpQMbLnEpRLaUNTTYjFnYtHDXPCjnik7bnvw7RZ751FSJPKODNFZWz5tzGVo1e
+	 Dw/qoI0K8ApTW6EhtykK1PM1w1kZ4euF4yd7tIhw5yFL4BLadvxrcACQD+8DvtJWiH
+	 o/DbbYcTX+k4PviareAOSvCEyNi7+IBVmiJJHKmc+fqDlY2HIJf6US6w4miP9yA3NG
+	 h8NNYC1qWo2Xg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B58A980CCC;
-	Mon, 21 Dec 2026 17:32:21 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 4B68C2F5
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 17:32:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2B4D66060C;
+	Mon, 21 Dec 2026 17:49:45 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 56A2B2F5
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 17:49:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 31A994015C
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 17:32:20 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 48DFC40475
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 17:49:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V-SZ8_N0igZi for <intel-wired-lan@lists.osuosl.org>;
- Mon, 21 Dec 2026 17:32:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 9027C4004D
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id HCzjzAhpthNZ for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 21 Dec 2026 17:49:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C16C740435
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
  helo=tor.source.kernel.org; envelope-from=sashal@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=mL/pS7p6
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=HZEbgDts
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 9027C4004D
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 17:32:17 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C16C740435
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 17:49:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F0CA06235F;
- Mon, 21 Dec 2026 17:32:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425071F000DC;
- Mon, 21 Dec 2026 17:32:15 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3A8D162812;
+ Mon, 21 Dec 2026 17:49:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786781F000DA;
+ Mon, 21 Dec 2026 17:49:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874336;
- bh=KpgeRTzMblwVpyFjBzqr6V5AN7BU/whIHMMFBpgxxhM=;
+ s=k20260515; t=1797875380;
+ bh=Y4+rkIXpkVlHbGfhESaekQ2rxdyVLL5H1HPxkK/AvKc=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=mL/pS7p6KLsTO1pMLUWF66mGXG8sWAw8TD0O0aJM3XF4fU0SKA6aMHFTsrLzKEJnP
- kXxSUOyRlK4NRBcliOwROKCgI8WiMMRGBBGDllGEp75EU55Sihgl/eMz69uiebvtVR
- BD0lBlMSFRyMOOZoZky8dmNU/TrH9KMyaf1qI6ZWl5kpw7OlYWTZbwPy4efaO9Ni6L
- L8Dm1SuWZUlP4dYG4BNa9jeXnEO98m3k2TkO21Rqn9YA7fPnJleWnu/SSndx6Gn1to
- nBIB/xzGzxXgzWn0bIOGP6w2Td5oZNXz/tejO/nQ6CSVND6pv0zL9yj+kzerZ1A3dW
- t0SexVzQq16jg==
+ b=HZEbgDtsUc7G/mR53JGeGgLUDt5CVNelGqkOsGoe1ZECXwpitoclkvafayN1dsK4m
+ YdCsqwL/9A7ytmTaN8RM07wV+2qvye3phxlUU/1Qfj3l+Vo5+8Je5jALdK4f8tmcaw
+ iJ2LA9lfURHdGVCTkE75Zy3fT9DL+Jho7GVm1PZDIu/XVOQq8xIzr2mnZQUOLWsk7V
+ G26nER4elJuut/kJ5VTnYkNG+ex7/zB7XwHmqyggkoJQVgyb5kpAW6dA/KUyFvEAKG
+ nuzt7IAJQx8XM+jIwbFdz4tZsZOoNs1+pUSQxXR6Yg6KoKfSDFGjQK/NUme98uQb2p
+ Z1N3zcSh7b9Ug==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
@@ -105,9 +105,9 @@ Cc: Ayush Yaduvanshi <ayush37735@gmail.com>,
  davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
  intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ice: dpll: fix kernel-doc parameter descriptions
-Date: Mon, 21 Dec 2026 11:58:41 -0500
-Message-ID: <20261221171316.1184659-606-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] idpf: fix kernel-doc parameter descriptions
+Date: Mon, 21 Dec 2026 12:08:24 -0500
+Message-ID: <20261221171316.1184659-1189-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -138,269 +138,259 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ayush Yaduvanshi <ayush37735@gmail.com>
 
-[ Upstream commit a72690652227ef7a5031268568f178bd3eee5585 ]
+[ Upstream commit 014d795c73837ea2339a4ea8e8f82c6e959b845d ]
 
-Remove stale @count and @cgu parameter descriptions from
-ice_dpll_init_fwnode_pins() and ice_dpll_init_pins_e825().
+Remove stale @vport parameter descriptions from
+
+idpf_rx_desc_rel_all() and idpf_vport_queue_grp_rel_all().
 
 Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Link: https://patch.msgid.link/20260924232138.69492-1-ayush37735@gmail.com
+Link: https://patch.msgid.link/20260925000244.72480-1-ayush37735@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a72690652227` to the checked-out Linux v7.3.6 tree.** Both
-comments describe parameters their functions have never accepted. On the
-unmodified v7.3.6 file, `kernel-doc -none -Werror` exited **3**. With
-the two comment lines removed, the same check exited **0** with no
-diagnostics. The upstream commit applies cleanly with standard Git
-context. The benefit is specific to documentation readers and builds
-that enforce kernel-doc warnings.
+Backport `014d795c7383` to the checked-out **Linux v7.3.6** tree. Both
+comments describe a `vport` argument that the functions stopped taking.
+On the local file, `scripts/kernel-doc -none -Werror` exited **3**
+before the patch and **0** afterward. The patch applies cleanly and
+deletes exactly two comment lines.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ice: dpll`. Action `fix`. The stated intent
-is to correct kernel-doc parameter descriptions. |
-| 1.2 Tags | `Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>` ·
+| 1.1 | Subsystem `idpf`, verb `fix`. The subject identifies incorrect
+kernel-doc parameter descriptions. |
+| 1.2 | `Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>` ·
 `Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The `Link` trailer
-points to the [original submission](https://patch.msgid.link/20260924232
-138.69492-1-ayush37735@gmail.com). These are all four trailers. |
-| 1.3 Body | The author identifies stale `@count` and `@cgu` entries.
-The message specifies neither an affected release nor a runtime symptom.
-The checker failure was verified locally. |
-| 1.4 Hidden fix | The documentation correction is explicit. Inspection
-of both hunks found no executable change. |
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The fourth trailer is
+the `Link` to the [original submission](https://patch.msgid.link/2026092
+5000244.72480-1-ayush37735@gmail.com). |
+| 1.3 | The body identifies stale `@vport` entries in
+`idpf_rx_desc_rel_all()` and `idpf_vport_queue_grp_rel_all()`. It gives
+no affected version, crash report, or test result. The warning and its
+cause were verified independently below. |
+| 1.4 | This is an explicit documentation fix. Neither hunk changes
+resource cleanup or any other executable statement. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/net/ethernet/intel/ice/ice_dpll.c`,
-**0 additions and 2 deletions**. Each deletion is inside a kernel-doc
-block. |
-| 2.2 Hunk behavior | The first hunk removes `@count` from
-`ice_dpll_init_fwnode_pins(pf, pins, start_idx)`. The second removes
-`@cgu` from `ice_dpll_init_pins_e825(pf)`. All actual parameters retain
-their descriptions. [First declaration](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_dpll.c:3934) · [Second
-declaration](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_dpll.c:4037) |
-| 2.3 Mechanism | Kernel-doc diagnoses an excess parameter description
-in each block. The ordinary check emits warnings and succeeds. Promoting
-warnings to errors makes the check fail. |
-| 2.4 Quality | Each deletion corresponds exactly to a diagnostic. The
-corrected file passes the strict checker. The diff leaves both
-declarations, function bodies, and error paths intact. |
+| 2.1 | One file, `drivers/net/ethernet/intel/idpf/idpf_txrx.c`,
+**+0/−2**. Each hunk deletes one line from a function comment. |
+| 2.2 | The first hunk removes `@vport: virtual port structure` above
+`idpf_rx_desc_rel_all()`. The second removes `@vport: vport to release
+queue groups for` above `idpf_vport_queue_grp_rel_all()`. Both retain
+the description of `rsrc`, their sole argument. |
+| 2.3 | Each comment names a nonexistent parameter. Kernel-doc diagnoses
+both as an excess function parameter description. |
+| 2.4 | The fix matches both declarations exactly. It changes no
+signature, caller, control flow, or public API. The before-and-after
+check confirms that deleting those lines resolves the diagnostics. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `ad1df4f2d591e` (“ice: dpll: Support E825-C SyncE and
-dynamic pin discovery”) introduced both comments together with the
-mismatching declarations. Ancestry places the introduction in v7.0-rc1,
-first released in v7.0. The commit is an ancestor of local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes` trailer. Blame
-identified the introducing commit, and its diff directly confirmed the
-mismatch at introduction. |
-| 3.3 File history | Local history includes E825 TX clock support and
-DPLL error-path fixes. Upstream also added the neighboring TSPLL helper
-in `41dfc378867f0`. That helper explains a context difference in the
-displayed patch. |
-| 3.4 Author | A path-limited author search under
-`drivers/net/ethernet/intel` found only this patch through the candidate
-and no entry through local `HEAD`. The local Intel Ethernet maintainer
-entry lists Tony Nguyen and Przemek Kitszel.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:13104) |
-| 3.5 Dependencies | The message names no prerequisite. Applying the
-actual upstream diff to the local file confirmed that neither TSPLL
-support nor any other code change is required. |
+| 3.1 | Blame traces both `@vport` lines to `95af467d9a4e`, when the
+parameter was valid. Commit `502eccecce5f` replaced `vport` with `rsrc`
+in both signatures and added `@rsrc` while retaining `@vport`. Ancestry
+checks place the mismatch first in the v7.0 development cycle and
+confirm it is present in this checkout. |
+| 3.2 | The candidate has no `Fixes:` trailer. Inspection of
+`502eccecce5f` independently establishes the cause. |
+| 3.3 | Recent file history includes VLAN header parsing and DIM
+teardown changes. An earlier documentation fix, `7fe9c81aa24a`, predates
+the signature change. Neither hunk needs a companion patch. |
+| 3.4 | Ayush Yaduvanshi also authored `a72690652227`, a same-day
+kernel-doc fix in the separate `ice` driver. Local `MAINTAINERS` lists
+Tony Nguyen and Przemek Kitszel for Intel Ethernet. |
+| 3.5 | The signature change is the only relevant prerequisite. It is an
+ancestor of `HEAD`, and the candidate applies on its own. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID. Its revision
-search found one standalone v1. The three-message thread contains the
-submission, Loktionov’s review, and the netdev patchwork notification.
-The reviewer supplied `Reviewed-by` without an objection, change
-request, or stable nomination. [Patch thread](https://patch.msgid.link/2
-0260924232138.69492-1-ayush37735@gmail.com) |
-| 4.2 Recipients | `b4 dig -w` confirmed that both listed Intel Ethernet
-maintainers, networking maintainer Jakub Kicinski, `intel-wired-lan`,
-`netdev`, and `linux-kernel` were included. Loktionov supplied the
-review. |
-| 4.3 Bug report | The linked message is the patch submission. The
-retrieved thread contains no separate incident report, affected-user
-count, or claim of hardware failure. |
-| 4.4 Series | The revision and author searches identified a single
-patch. There are no companion patches to take. |
-| 4.5 Stable discussion | The exact-subject archive query returned the
-same three netdev messages. Broader results yielded no nomination or
-objection specific to this correction. A separate stable-list-filtered
-query returned a server error, so the absence of discussion elsewhere is
-**unverified**. |
+| 4.1 | `b4 dig` matched the submission by patch ID. `b4 dig -a` found
+one revision, v1. The three-message thread contains the submission,
+Aleksandr Loktionov’s review, and a netdev bot reply. It contains no
+objection, requested revision, or stable nomination. [Original thread](h
+ttps://lore.kernel.org/netdev/20260925000244.72480-1-
+ayush37735@gmail.com/) |
+| 4.2 | `b4 dig -w` confirms both Intel Ethernet maintainers were
+addressed and the Intel wired LAN and netdev lists were copied.
+Loktionov supplied the explicit review. [Review
+reply](https://lkml.iu.edu/2609.3/03357.html) |
+| 4.3 | The commit links to the patch submission. The thread and archive
+search yielded no separate bug report or affected-user count. |
+| 4.4 | The submission was a standalone `[PATCH net-next]`. The author’s
+`ice` change touched a different file and was submitted separately.
+[Separate `ice`
+submission](https://lists.openwall.net/netdev/2026/09/24/716) |
+| 4.5 | The stable archive mirror returned no exact-subject match. A
+function-name search returned an unrelated PTP discussion. I found no
+stable-specific technical objection or nomination. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The two documented functions are
-`ice_dpll_init_fwnode_pins()` and `ice_dpll_init_pins_e825()`. Neither
-implementation changes. |
-| 5.2 Callers | Each has one direct caller in this tree.
-`ice_dpll_init_e825()` calls `ice_dpll_init_pins_e825()`, which calls
-`ice_dpll_init_fwnode_pins()`. |
-| 5.3 Callees | The firmware-node helper creates a workqueue and
-initializes pins using `pf->dplls.rclk.num_parents` as the loop bound.
-The E825 helper calls the firmware-node, RCLK, and TX clock pin
-initialization helpers. |
-| 5.4 Reachability | Driver probe and devlink reinitialization can reach
-`ice_load()` → `ice_init_features()` → `ice_dpll_init()` →
-`ice_dpll_init_e825()`. The documentation diagnostic is independently
-reproducible from userspace by checking the source file, without loading
-the driver. [Feature initialization](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_main.c:4721) |
-| 5.5 Similar patterns | The neighboring `ice_dpll_init_pins(struct
-ice_pf *pf, bool cgu)` legitimately documents `@cgu`. The candidate
-preserves that entry. [Neighboring helper](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_dpll.c:4070) |
+| 5.1 | The two documented helpers are static and each takes `struct
+idpf_q_vec_rsrc *rsrc`. |
+| 5.2 | `idpf_vport_queues_rel()` calls both helpers during teardown. On
+allocation failure, `idpf_rx_desc_alloc_all()` calls
+`idpf_rx_desc_rel_all()`, and `idpf_vport_queue_grp_alloc_all()` calls
+`idpf_vport_queue_grp_rel_all()`. |
+| 5.3 | The RX helper calls `idpf_rx_desc_rel()` and, for split buffer
+queues, `idpf_rx_desc_rel_bufq()`. The group helper calls
+`idpf_txq_group_rel()` and `idpf_rxq_group_rel()`. |
+| 5.4 | Interface shutdown reaches both helpers through `.ndo_stop` →
+`idpf_stop()` → `idpf_vport_stop()` → `idpf_vport_queues_rel()`. The
+diagnostic itself is triggered by parsing the source. |
+| 5.5 | The sibling `idpf_tx_desc_rel_all()` documents only `rsrc`. The
+neighboring `idpf_vport_queues_rel()` legitimately documents both
+`vport` and `rsrc` because it takes both. [Local driver source](
+/home/sasha/linux-cve/drivers/net/ethernet/intel/idpf/idpf_txrx.c:1396)
+|
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138e`. Both stale entries are present at local lines 3922 and
-4028. |
-| 6.2 Application | `git apply --check` passed for the upstream commit
-with standard context. The supplied 20-line-context rendering fails on
-hunk 2 because it includes the absent TSPLL helper. The same rendering
-passes with `git apply -C3 --check`. No edit to the fix is needed. |
-| 6.3 Equivalent fix | Both comments and both checker diagnostics remain
-in the unmodified checkout. A path-limited history search found no
-equivalent correction. |
+| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
+stale entries are at lines 490 and 1397, directly above the single-
+argument declarations at lines 495 and 1400. |
+| 6.2 | `git apply --check` passed with both standard context and the
+supplied 20-line context. Applying the patch to a temporary copy of the
+exact `HEAD` file required no adjustment. |
+| 6.3 | The earlier kernel-doc change did not resolve these entries.
+Both diagnostics reproduced on the unmodified v7.3.6 file. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for the affected code path, which is
-specific to Intel ICE E825 DPLL initialization. The documentation
-checker can run independently of hardware and driver configuration. |
-| 7.2 Activity | The last 20 commits under the local ICE driver include
-timestamping, queue statistics, and teardown fixes. The two stale
-descriptions still trace to the original E825 support commit. |
+| 7.1 | **PERIPHERAL** under the requested classification. The file
+belongs to Intel’s `CONFIG_IDPF` Ethernet driver. The correction
+concerns developers and builders checking that source. |
+| 7.2 | The last 20 path-limited commits show active driver maintenance,
+including queue teardown, interrupt handling, and probe fixes. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Readers of these helper descriptions and developers
-checking or building this file with kernel-doc diagnostics enabled. |
-| 8.2 Trigger | Checking the unmodified file consistently produced two
-distinct excess-parameter diagnostics, each printed twice. An
-unprivileged source check suffices. Local Kbuild invokes the checker for
-in-tree builds with extra warnings enabled and passes `KDOCFLAGS`
-through. [Kbuild rule](/home/sasha/linux-cve/scripts/Makefile.build:170)
-|
-| 8.3 Severity | **LOW** for ordinary builds and runtime. The concrete
-failure is confined to the strict documentation check. With `-Werror`,
-its exit status changed from 3 to 0 after the patch. |
-| 8.4 Trade-off | The benefit is narrow and reproducible. Regression
-risk is very low because only the two inaccurate descriptions are
-deleted. |
+| 8.1 | The affected population is people reading the two helpers or
+running kernel-doc on this driver. The standalone check requires no IDPF
+hardware. |
+| 8.2 | Parsing this file reproduced the warnings without elevated
+privileges or timing conditions. Kbuild also invokes kernel-doc for in-
+tree extra-warning builds and passes `KDOCFLAGS` to it. [Kbuild
+rule](/home/sasha/linux-cve/scripts/Makefile.build:170) |
+| 8.3 | **LOW severity.** Ordinary checking exited 0 and printed two
+distinct warnings, each twice. With `-Werror`, the same check exited 3.
+After patching, both invocations exited 0 with no diagnostics. |
+| 8.4 | **Modest benefit, negligible runtime risk.** The patch corrects
+misleading source documentation and restores a passing strict check for
+the file. Both benefits follow from two comment deletions. |
 
 ### Phase 9 — Stable decision
 
-| Step | Record: |
+**9.1 Record:** The local mismatch, reproducible strict-check failure,
+independent review, and clean application favor backporting. The
+limiting factor is severity: the demonstrated failure affects developer
+tooling. A distribution build failure or runtime incident was not
+verified.
+
+| 9.2 Record: stable criterion | Result |
 |---|---|
-| 9.1 Evidence | **For:** both defects exist locally, the strict check
-fails before and passes after, the patch was reviewed, and it applies
-independently. **Against:** the issue has low severity and no
-demonstrated runtime impact. **Unresolved:** the number of affected
-users and any discussion outside the retrieved archive results. Neither
-is needed to establish the checker failure. |
-| 9.2 Rules | **1. PASS** — both signatures were inspected and the
-checker was run before and after. **2. PASS** — the incorrect
-descriptions cause reproducible diagnostics. **3. FAIL** — no serious
-runtime issue was established. **4. PASS** — two lines in one file. **5.
-PASS** — no feature or API change. **6. PASS** — the upstream diff
-applies to v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6) |
-| 9.3 Exception | The requested **documentation-fix exception** applies.
-The correction also resolves an observed failure when kernel-doc
-warnings are treated as errors. |
-| 9.4 Decision basis | The demonstrated strict-check failure gives this
-two-line correction a concrete benefit on the checked-out tree. |
+| Obviously correct and tested | **PASS** — both signatures agree with
+the corrected comments, and the local checker passes afterward. |
+| Real bug affecting users | **PASS** — the incorrect descriptions
+produce reproducible diagnostics for builders checking this file. |
+| Important failure | **FAIL** for runtime severity. The demonstrated
+impact is an opt-in strict-check failure. |
+| Small and contained | **PASS** — two comment lines in one driver file.
+|
+| No new feature or API | **PASS** — the diff consists entirely of
+deletions inside comments. |
+| Applies to this tree | **PASS** — clean application to v7.3.6. |
+
+**9.3 Record:** The documentation-fix exception specified in the review
+criteria applies. The local stable rules also distinguish trivial edits
+without user benefit. Here the checker demonstrates a concrete benefit.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9)
+
+**9.4 Record:** Backport the candidate to v7.3.6. It fixes the exact
+defect present in this tree with no prerequisite work or backport
+adjustment.
 
 ### Verification
 
-- **Phase 1.** Located the candidate by path-limited subject search on
-  `origin/master`. `git show` verified its author, subject, body, and
-  all four trailers. The project-specific memory location had no
-  `memory` directory.
-- **Phase 2.** `git show --numstat --patch` established the scope.
-  Reading both local declarations and bodies verified which descriptions
-  were stale.
-- **Phase 3.** Four line-limited blame checks covered both comments and
-  signatures. `git show ad1df4f2d591e` confirmed their origin. `git
-  merge-base --is-ancestor` checked local `HEAD` and the release
-  boundaries. File-, author-, and function-scoped logs checked related
-  history.
-- **Phase 4.** Ran `b4 dig` with the default, `-a`, `-w`, and `-m` modes
-  and read the saved thread. Direct web fetching failed, including HTTP
-  403 responses. The b4 archive interface recovered the thread,
-  revision, recipients, and subject-search results. Separate list-
-  filtered and exact-diagnostic queries returned server errors.
-- **Phase 5.** Semcode was unavailable. Scoped source searches and reads
-  of the ICE driver, devlink code, Kconfig, and Makefile verified the
-  call chain, configuration, loop bound, and neighboring `@cgu` entry.
-- **Phase 6.** `git describe`, the top-level Makefile, and the `HEAD`
-  decoration agreed on v7.3.6. Checked standard and extended patch
-  context separately, then applied the upstream patch to a temporary
-  copy of the `HEAD` file. The checkout’s driver file remained
-  unmodified.
-- **Phase 7.** Read the Intel Ethernet and networking-driver maintainer
-  entries and inspected the last 20 local ICE driver commits.
-- **Phase 8.** Ran the tree’s kernel-doc checker on the whole file
-  before and after, both normally and with `-Werror`. Verified Kbuild’s
-  invocation in `scripts/Makefile.build`. The test covered the checker
-  directly. A full kernel build and hardware test were not performed.
-- **Phase 9.** Compared the verified results with the local stable rules
-  and the documentation exception in the requested review criteria.
+- **Phase 1.** Located the commit by exact subject in path-limited
+  history. `git show` confirmed its identity, message, author, and four
+  trailers.
+- **Phase 2.** Inspected both complete hunks, `--numstat`, and the local
+  declarations. All changed lines are inside kernel-doc comments.
+- **Phase 3.** Blamed both regions at `HEAD` and at the candidate’s
+  parent. Inspected the original and signature-changing commits, checked
+  ancestry against release tags and `HEAD`, and searched file history,
+  author history, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` in match, revision, and recipient modes.
+  Direct web opens failed, but the lore thread downloaded as an mbox and
+  all three messages were read. Direct lore search requests returned
+  HTTP 403, so the bug-report and stable searches were checked against
+  the archive mirror. The absence of discussion outside those results is
+  unverified.
+- **Phase 5.** Semcode was unavailable. `git grep` and source inspection
+  identified the direct callers, error paths, callees, interface-stop
+  chain, and sibling comments.
+- **Phase 6.** Checked the version using both Git and the Makefile.
+  Verified the temporary test input matched the checkout, checked patch
+  application with both context sizes, and confirmed the driver source
+  had no worktree change afterward.
+- **Phase 7.** Inspected the driver Kconfig, Makefile, maintainer entry,
+  and latest 20 driver-directory commits.
+- **Phase 8.** Ran ordinary and strict kernel-doc checks before and
+  after applying the patch to the temporary copy. Read the Kbuild rule
+  and `KDOCFLAGS` documentation. A full kernel build and hardware test
+  were not performed.
+- **Phase 9.** Compared those results with the checked-out stable rules
+  and the requested documentation exception. The decision rests on the
+  reproduced local defect and the tested correction.
 
 **YES**
 
- drivers/net/ethernet/intel/ice/ice_dpll.c | 2 --
+ drivers/net/ethernet/intel/idpf/idpf_txrx.c | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
-index 887cee304452c..70e3349f7d347 100644
---- a/drivers/net/ethernet/intel/ice/ice_dpll.c
-+++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
-@@ -3925,7 +3925,6 @@ ice_dpll_init_fwnode_pin(struct ice_dpll_pin *pin, const char *name)
-  * @pf: board private structure
-  * @pins: pointer to pins array
-  * @start_idx: starting index for pins
-- * @count: number of pins to initialize
-  *
-  * Initialize input pins for E825 RCLK support. The parent pins (rclk0, rclk1)
-  * are expected to be defined by the system firmware (ACPI). This function
-@@ -4031,7 +4030,6 @@ static int ice_dpll_init_txclk_pins(struct ice_pf *pf, int start_idx)
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index 4311ffa30bb18..46d052a4f7535 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -487,7 +487,6 @@ static void idpf_rx_desc_rel_bufq(struct idpf_buf_queue *bufq,
+ 
  /**
-  * ice_dpll_init_pins_e825 - init pins and register pins with a dplls
-  * @pf: board private structure
-- * @cgu: if cgu is present and controlled by this NIC
+  * idpf_rx_desc_rel_all - Free Rx Resources for All Queues
+- * @vport: virtual port structure
+  * @rsrc: pointer to queue and vector resources
   *
-  * Initialize directly connected pf's pins within pf's dplls in a Linux dpll
-  * subsystem.
+  * Free all rx queues resources
+@@ -1394,7 +1393,6 @@ static void idpf_rxq_group_rel(struct idpf_q_vec_rsrc *rsrc)
+ 
+ /**
+  * idpf_vport_queue_grp_rel_all - Release all queue groups
+- * @vport: vport to release queue groups for
+  * @rsrc: pointer to queue and vector resources
+  */
+ static void idpf_vport_queue_grp_rel_all(struct idpf_q_vec_rsrc *rsrc)
 -- 
 2.53.0
 
