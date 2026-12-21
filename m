@@ -2,121 +2,179 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2441608DAB8
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983616081BB2
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 18:39:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=7cyLyCpt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZEbgDts
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=yzqSwoWJ;
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=WByKTc7U
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7B306606BE;
-	Mon, 21 Dec 2026 17:49:46 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 70634605FF;
+	Mon, 21 Dec 2026 18:39:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id j7SSS7_muQme; Mon, 21 Dec 2026 17:49:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2B4D66060C
+ id bEdAjOM55hzC; Mon, 21 Dec 2026 18:39:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 74C4460603
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797875385;
-	b=GcuVN3Mwmh8CeANzomNJR7ldJQggBIg07BqUiU1V7GOCF/rogSXNr4Fba0IBi6Ip6/D1
-	 mR7E5C0OKwUMbz4JOu/dVjfv9EWLIK0OZIqcTiphrmDdfMM5KCPB060HHtMf+jharxlSz
-	 9epI4aNkahpIiUIq7NSPNGit/l4uEU5UP23UqS/ftNdt/kwoJvjtjS2Eao8ECYuqQBqbv
-	 j5fQiDFhmcUN/mLtSW9fkPVjZasG+0Xp4eMf3pXmOvAwD1c3wh3tLYhfv/sUyMyu7cfA/
-	 H0BXcLqVp95Hvhgxr2+4iSjl0wNjqVbit6hO4ormcBmHPIKJGHfDOs54TobmhEVSNrA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797878388;
+	b=ATJw1MzLvt4HPpXo6DolXGj/0TIDeaHrdXtLZzP4dMoEgv746AxtbKJi2pazLSdro7YD
+	 BKj7iiiPci6djnVqV7rVE4tI1z6FrgN+g7FFYO/OXGuUffMZrFYdbjYzzfV07TMi9bu7b
+	 KHD0g9HWB8LGuUT4/J3UYPSvwLD1jY/1RcD9kx4zL1z/QOJoG6/9VnjmFz2UCB1Hoe1fA
+	 psiZHAkgVFacZMUBBfm2fWxGIrdAenxkrvesSjDhvJL9KnVeNh4tEITthJGhUjibY5G1z
+	 f+uSU9HFXLnChmYGK4XRyH7jLUvDRWKGjKl81BDVwcPPqF1h4TuMxtwc9YaR/fcVE3g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797875385;
+	c=relaxed/relaxed; t=1797878388;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Y4+rkIXpkVlHbGfhESaekQ2rxdyVLL5H1HPxkK/AvKc=;
-	b=SIOVsabQxfy/BRdWY4IP/H7t/MkNPchH3Xq2AT5thSMELjChGnpWxl99DiZBMRK5OiGJ
-	 5gX86HVSn3Aym7Dz18vA5m3V6heq+l69naptVapP5s7EsWrrdssUzhUqj4MZSeGanO3w7
-	 y2+Q6n/PuK9maN/dKNdZYZkT9gheGL7K09gqyW2KpgJR0jIckjxgPFJCXn/YUdGE2yAPt
-	 xC3Xn6FcCUZFOa7T9HEZM1ZQR+awCFWBpoyrX/+B/M8PzePEETextjcOcgqvDt5gwrIfb
-	 waeFKvM1rYDgTlRmUCf8s7nZ+iVyPN/X2iwji/QC6WLp+mIDrH3xfZfJJQjxTVHm/mw==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=vB2DUKEbfjUF1jj+tQY0LhStBvtSIGEmqctesu6MV3g=;
+	b=IQW820tDVuYNGrmggBuMqJvihNfRN2HQZiJw7oOIGFk/xEwLYV1Jl2VH/0l14KCRp1dM
+	 4vtHRx8UNRQcJUHNLNLiuH0HKDpo1heblTxafeoI3u6rasHPEmnrrS+vhN69kPRRD+yms
+	 ZG/NmYzEQk8ueg95DtMcDep9CZWgU7tgFFVkyysKevQBNh0QYCvREpOhOkd+si8cpijhh
+	 kmvbgBrPysbcDOSrffxeGCXkomOotK0YopVhfuRPjq5/RUhTt+TQlu+lcF3s4qQmqo66q
+	 9HZqoH2sx0bra2/Fk4jI3oNtZ8SNV/AMTlixxlfig57ZwBR0arbTrXvVucUcy4gU+Sw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797875385;
-	bh=Y4+rkIXpkVlHbGfhESaekQ2rxdyVLL5H1HPxkK/AvKc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=7cyLyCpt+20Ppyi97Tjcey2Op/R1Rh4oCnBKKmeoDVHnPPiqUzowEMHrymQtwD07j
-	 +D4h74pIEUmjgMi75x3618bT9R0AJ9aLKe4YIsFJhguFrTFtONgNrBNV5ImgFV6063
-	 PVwyLpQMbLnEpRLaUNTTYjFnYtHDXPCjnik7bnvw7RZ751FSJPKODNFZWz5tzGVo1e
-	 Dw/qoI0K8ApTW6EhtykK1PM1w1kZ4euF4yd7tIhw5yFL4BLadvxrcACQD+8DvtJWiH
-	 o/DbbYcTX+k4PviareAOSvCEyNi7+IBVmiJJHKmc+fqDlY2HIJf6US6w4miP9yA3NG
-	 h8NNYC1qWo2Xg==
+	s=default; t=1797878388;
+	bh=vB2DUKEbfjUF1jj+tQY0LhStBvtSIGEmqctesu6MV3g=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=yzqSwoWJ5PcUX4a1PFL4/VRHtftgix5qyePrXkAuyjKuH7uSefGZuUmjWcy/39kAG
+	 83oTKjz+35JOQkMqFYO7KM9kG3Sizbcjt9P3K02mv7FShdHmvpRygg6fYXCrbXnxBX
+	 fr/VRtnHfY0dSSnroRRLp35VWof2IZ8PuGrJ1pwUaS5/qTtVEdf0R8cSY6QWHmwZjp
+	 P/yz6x3k3/LVsNL7HTfpcfAbOzC03VdhT5zkj7pfilAe368WohnPDkEq7VjrJ6dT8E
+	 PLPERSALoyJMyoGr9SjlAOAlMYufoRW9l5XjnOJJmuGjQiOwrG9bFjdfMWq5GJtsgm
+	 6AVrPq02fkLPQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2B4D66060C;
-	Mon, 21 Dec 2026 17:49:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 74C4460603;
+	Mon, 21 Dec 2026 18:39:48 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 56A2B2F5
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 17:49:44 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id C6A902F5
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 18:39:46 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 48DFC40475
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 17:49:44 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id B8963403B5
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 18:39:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HCzjzAhpthNZ for <intel-wired-lan@lists.osuosl.org>;
- Mon, 21 Dec 2026 17:49:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C16C740435
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=sashal@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
+ id LkAmw1ZvPwga for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 21 Dec 2026 18:39:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A7EE3402BC
 Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=HZEbgDts
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp4.osuosl.org (Postfix) with ESMTPS id C16C740435
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 17:49:42 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3A8D162812;
- Mon, 21 Dec 2026 17:49:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786781F000DA;
- Mon, 21 Dec 2026 17:49:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875380;
- bh=Y4+rkIXpkVlHbGfhESaekQ2rxdyVLL5H1HPxkK/AvKc=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=HZEbgDtsUc7G/mR53JGeGgLUDt5CVNelGqkOsGoe1ZECXwpitoclkvafayN1dsK4m
- YdCsqwL/9A7ytmTaN8RM07wV+2qvye3phxlUU/1Qfj3l+Vo5+8Je5jALdK4f8tmcaw
- iJ2LA9lfURHdGVCTkE75Zy3fT9DL+Jho7GVm1PZDIu/XVOQq8xIzr2mnZQUOLWsk7V
- G26nER4elJuut/kJ5VTnYkNG+ex7/zB7XwHmqyggkoJQVgyb5kpAW6dA/KUyFvEAKG
- nuzt7IAJQx8XM+jIwbFdz4tZsZOoNs1+pUSQxXR6Yg6KoKfSDFGjQK/NUme98uQb2p
- Z1N3zcSh7b9Ug==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Ayush Yaduvanshi <ayush37735@gmail.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
- Jakub Kicinski <kuba@kernel.org>, Sasha Levin <sashal@kernel.org>,
- jesse.brandeburg@intel.com, anthony.l.nguyen@intel.com,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] idpf: fix kernel-doc parameter descriptions
-Date: Mon, 21 Dec 2026 12:08:24 -0500
-Message-ID: <20261221171316.1184659-1189-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::429"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::429; helo=mail-pf1-x429.google.com;
+ envelope-from=gsmecher@t0.technology; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=t0.technology
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=t0.technology header.i=@t0.technology
+ header.a=rsa-sha256 header.s=google header.b=WByKTc7U
+Received: from mail-pf1-x429.google.com (mail-pf1-x429.google.com
+ [IPv6:2607:f8b0:4864:20::429])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id A7EE3402BC
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 18:39:45 +0000 (UTC)
+Received: by mail-pf1-x429.google.com with SMTP id
+ d2e1a72fcca58-8d1aec63541so7534b3a.3
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 10:39:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=t0.technology; s=google; t=1797878384; x=1798483184; darn=lists.osuosl.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=vB2DUKEbfjUF1jj+tQY0LhStBvtSIGEmqctesu6MV3g=;
+ b=WByKTc7U9zxTHOTYCOZSM2a47EITxvOuYXo1pXE08TqAUPHtLlU1u1TgVwmmrvcOQx
+ ieNG1wKIxD1a9X4QFfb32nbP+35/EBb1X+jDJukjgxbs0GpKfjWBmQ20guCCT5zCo5WO
+ 7q/B0OJHnq5deDkHkF1y11j4FZCl3YdKyYKd38B9f8LbM+5BDymUlf3fbzoB2WTQb8/U
+ c2amMsxue5UOZfs1mP02JQUmn7ekCSgpMZlp7g+5+gs0huhCRiEAY5I7geVPL56D8UI9
+ T8pn8MWZkPAnxmQjNGItjK+DOlJ7BG0rN0JTHTHEZJjYdQanSzd42d4Vt8gvi0Xjy0n0
+ IU/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797878384; x=1798483184;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=vB2DUKEbfjUF1jj+tQY0LhStBvtSIGEmqctesu6MV3g=;
+ b=2Of3+sIdQEwmceHCDQxrrRlvU8ruIRV6oITAC9shXcIIl0PapRwaezOtlJLxuZWBRB
+ G2wn5kS3T7iKhkJCciIkIcv31d7TCdL1d2nfXxV1aHg4b9JXCiq1yo5QseMr33GiDu5p
+ PF6QU/Rhkd02tfOy5hyfGKeu6PQYlCojO+eKnCNyYxURPpl2SiReA2LvrFy4u669vFMp
+ IhzVPoLoQNyQz8CBNFqyi02dTomoGR47iDHzLIaZadl8PW97o9ML0QTJBNjgJTS9mYTN
+ z4/9ZxF82cx2HVU4NaVkNN1vMlFCVs+bywalkIt9VHq5qVJcMAaLGY9pYzF6wAjn7QIA
+ ssYA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEGdluXDlxfKOFoOTsBV6E9871jRSL1EbIo8YzgGZksfjq4Bj9hlZ+n6DMSTKQpd+SbOSIOQpnXxrExIcAMD2w=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uFFNwuUF/kokJP5I3mJaKuURb5NszlvMVD/1rWIYu3285faQjqj
+ XrMU6DDSlUSWvyUfVhHAqinA1iAHjzP1LQKA9tuiEgradeklxB5VOv0x1rYPJOgf9kA=
+X-Gm-Gg: AZFdTZcP28goTq0bBgkQGa4nCTgwPfCdt7P8hUAjQes+Lcwa3yL33p55tdgsA9ohE9w
+ bUzwqPV5U6XmbDs2GYtv8dHbQYYvbaMQ81Hdln5/NDSSqtKlef6FFV0gqb1jfWqJjB7AIObitva
+ +9KSnlDlVC2tGiLE2m7ig3ECiSkaTzLApcUAq9vgCpl2SQZCBaD8F+IUgwiq9vBmUIEUXnF5ml8
+ SoMxDh94p947TVVloJaFOhj7iBS4fJBYhHOcbHr4tIPHW30+xuz6t7pZifMosx7kpfE9wlXmCN9
+ 4f7xsRGz7kcNTxrZf49KUhln4HVuJtpEs/G3gVdqGzCU5eIS32WXphmZvXU3wF8k2JogablenQ7
+ gR62Ri8nnWC3vD4z1SyVoicxMaU0HSb9Qzm4LhUkgfvhRbf+UipvgL8vwtAfSTsIld5q4itbPR3
+ AW2GwUyzRowf7v3K6yM+s4qSsimqgpjiU5mkOhIVs7T0uv68PYFmBmnFFW5KnKAb3MS0Rr4vNXq
+ z5Z/PxjYZK78zDwWgfC/JGL37srBoqlVrSjcbZo5wSwRhdIIoeavh6auFbyqBs1//qLnoQtwEuF
+ bm+V4dnAvL3TCwKCxC70GoHHCsMRfF2FJqDZDjgmoD3kOMT+wGc+Ie9oPZtHrLR8Msv0OMCTVbf
+ 6DybBtwLnv7g7tQ==
+X-Received: by 2002:a05:6a00:3c95:b0:8e2:5168:2b08 with SMTP id
+ d2e1a72fcca58-8f246089d9cmr6484529b3a.12.1797878384378; 
+ Mon, 21 Dec 2026 10:39:44 -0800 (PST)
+Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8f24626d04dsm6314713b3a.37.2026.12.21.10.39.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 10:39:43 -0800 (PST)
+From: Graeme Smecher <gsmecher@t0.technology>
+To: netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Martin KaFai Lau <martin.lau@linux.dev>,
+ Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org,
+ Joshua Washington <joshwash@google.com>,
+ Harshitha Ramamurthy <hramamurthy@google.com>,
+ Gerhard Engleder <gerhard@engleder-embedded.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Dima Ruinskiy <dima.ruinskiy@intel.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Jeroen de Borst <jeroendb@google.com>,
+ Kurt Kanzenbach <kurt@linutronix.de>,
+ Praveen Kaligineedi <pkaligineedi@google.com>,
+ Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+ MD Danish Anwar <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
+ Meghana Malladi <m-malladi@ti.com>, David Carlier <devnexen@gmail.com>,
+ linux-arm-kernel@lists.infradead.org,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Ankit Garg <nktgrg@google.com>,
+ Jordan Rhee <jordanrhee@google.com>,
+ Philippe Schenker <philippe.schenker@impulsing.ch>,
+ Sergey Temerkhanov <sergey.temerkhanov@intel.com>,
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Subject: [PATCH net v4 0/9] xsk: fix leaks and Tx cleanup with zero-copy XDP_TX
+Date: Mon, 21 Dec 2026 11:39:28 -0700
+Message-ID: <20261221183927.15351-11-gsmecher@t0.technology>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -128,269 +186,91 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ayush Yaduvanshi <ayush37735@gmail.com>
+On XDP_TX, xdp_convert_buff_to_frame() copies AF_XDP zero-copy buffs into
+new pages. Several drivers leak the copy if it can't be queued (patches 2
+and 4-8). Patch 1 fixes a related double free in i40e. Patches 3 and 9
+fix the cleanup of XDP frames on Tx rings with an AF_XDP socket.
 
-[ Upstream commit 014d795c73837ea2339a4ea8e8f82c6e959b845d ]
+The ixgbe leak was reproduced on an X520 with unmodified 7.3.4, and is
+gone with its patch applied. Patch 9 was tested on an X520. The other
+patches are compile-tested only.
 
-Remove stale @vport parameter descriptions from
+ice needs a similar cleanup fix, but also a lock: ndo_xdp_xmit and the NAPI
+can use the same ring on different CPUs. I will send the ice fixes as a
+separate series. ixgbe has the race too: a socket's Tx can stall when
+another CPU redirects to its ring. i40e looks to have it as well.
 
-idpf_rx_desc_rel_all() and idpf_vport_queue_grp_rel_all().
+The icssg leak (patch 8) is separate from the DMA address bug addressed by
+David Carlier's pending patch. Both touch emac_run_xdp():
+https://lore.kernel.org/all/20260625063121.24746-1-devnexen@gmail.com/
 
-Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Link: https://patch.msgid.link/20260925000244.72480-1-ayush37735@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+AI assisted (Opus 5.5).
 
-LLM Generated explanations, may be completely bogus:
+v4:
+ - Patches 6 and 8 (gve, icssg): pass a zero-copy flag to the XDP_TX
+   helper instead of inferring it from the memory type (Joshua). gve
+   also uses it instead of rx->xsk_pool when conversion fails.
+ - Patch 9: publish next_to_clean with release semantics too, so a sender
+   on another CPU can't reuse a slot before the cleanup is done with it
+   (Sergey). The sender reads it with smp_load_acquire(), through a new
+   __ixgbe_desc_unused() helper.
+ - Patch 8: use the driver's usual "net: ti: icssg-prueth:" prefix.
 
-Backport `014d795c7383` to the checked-out **Linux v7.3.6** tree. Both
-comments describe a `vport` argument that the functions stopped taking.
-On the local file, `scripts/kernel-doc -none -Werror` exited **3**
-before the patch and **0** afterward. The patch applies cleanly and
-deletes exactly two comment lines.
+v3:
+ - Patch 3: fix the kernel-doc of the return value (netdev CI).
+ - Patch 9: publish next_to_use with release semantics, so the cleanup
+   sees next_to_watch of frames sent from another CPU, and clear
+   next_to_watch when a frame is done (Sashiko).
+ - Cc Lorenzo, Ankit, Jordan and Philippe, whom I missed in v2.
+ - Add Aleksandr's Reviewed-by to patches 1, 2 and 7.
 
-### Phase 1 — Commit message
+v2:
+ - Target net, and Cc the maintainers, whom I missed in v1.
+ - Drop the redirect leak fix, as Maciej already posted one (Alexei).
+ - Drop the igc leak fix, as Paul Moses already posted one.
+ - Split the frag copy out, to be sent after these land (Alexei).
+ - Patch 1: new, split out of the i40e leak fix (Sashiko).
+ - Patch 8: new, the same leak in icssg.
+ - Patch 9: new, the same kind of cleanup bug in ixgbe (also reported by
+   Alexei). His ice Rx buffer length bug will be fixed separately.
+ - Patch 6 (gve): check the type of the frame, not rx->xsk_pool (Sashiko).
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `idpf`, verb `fix`. The subject identifies incorrect
-kernel-doc parameter descriptions. |
-| 1.2 | `Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>` ·
-`Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The fourth trailer is
-the `Link` to the [original submission](https://patch.msgid.link/2026092
-5000244.72480-1-ayush37735@gmail.com). |
-| 1.3 | The body identifies stale `@vport` entries in
-`idpf_rx_desc_rel_all()` and `idpf_vport_queue_grp_rel_all()`. It gives
-no affected version, crash report, or test result. The warning and its
-cause were verified independently below. |
-| 1.4 | This is an explicit documentation fix. Neither hunk changes
-resource cleanup or any other executable statement. |
+v3: https://lore.kernel.org/all/20261218202953.3275-11-gsmecher@t0.technology/
+v2: https://lore.kernel.org/all/20261217184316.28888-11-gsmecher@t0.technology/
+v1: https://lore.kernel.org/all/20261216185622.5655-1-gsmecher@t0.technology/
 
-### Phase 2 — Diff
+Graeme Smecher (9):
+  i40e: fix double free when mapping an XDP frame fails
+  i40e: free the frame copy when XSK zero-copy XDP_TX fails
+  i40e: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
+  ixgbe: free the frame copy when XSK zero-copy XDP_TX fails
+  igb: free the frame copy when XSK zero-copy XDP_TX fails
+  gve: free the frame copy when XSK zero-copy XDP_TX fails
+  tsnep: free the frame copy when XSK zero-copy XDP_TX fails
+  net: ti: icssg-prueth: free the frame copy when XSK zero-copy XDP_TX
+    fails
+  ixgbe: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/net/ethernet/intel/idpf/idpf_txrx.c`,
-**+0/−2**. Each hunk deletes one line from a function comment. |
-| 2.2 | The first hunk removes `@vport: virtual port structure` above
-`idpf_rx_desc_rel_all()`. The second removes `@vport: vport to release
-queue groups for` above `idpf_vport_queue_grp_rel_all()`. Both retain
-the description of `rsrc`, their sole argument. |
-| 2.3 | Each comment names a nonexistent parameter. Kernel-doc diagnoses
-both as an excess function parameter description. |
-| 2.4 | The fix matches both declarations exactly. It changes no
-signature, caller, control flow, or public API. The before-and-after
-check confirms that deleting those lines resolves the diagnostics. |
+ drivers/net/ethernet/engleder/tsnep_main.c    |  4 +
+ drivers/net/ethernet/google/gve/gve_rx_dqo.c  | 12 ++-
+ drivers/net/ethernet/intel/i40e/i40e_txrx.c   | 12 ++-
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c    | 71 ++++++++------
+ drivers/net/ethernet/intel/igb/igb_main.c     | 12 ++-
+ drivers/net/ethernet/intel/ixgbe/ixgbe.h      |  8 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_main.c |  8 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c  | 96 +++++++++++--------
+ drivers/net/ethernet/ti/icssg/icssg_common.c  | 10 +-
+ 9 files changed, 150 insertions(+), 83 deletions(-)
 
-### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces both `@vport` lines to `95af467d9a4e`, when the
-parameter was valid. Commit `502eccecce5f` replaced `vport` with `rsrc`
-in both signatures and added `@rsrc` while retaining `@vport`. Ancestry
-checks place the mismatch first in the v7.0 development cycle and
-confirm it is present in this checkout. |
-| 3.2 | The candidate has no `Fixes:` trailer. Inspection of
-`502eccecce5f` independently establishes the cause. |
-| 3.3 | Recent file history includes VLAN header parsing and DIM
-teardown changes. An earlier documentation fix, `7fe9c81aa24a`, predates
-the signature change. Neither hunk needs a companion patch. |
-| 3.4 | Ayush Yaduvanshi also authored `a72690652227`, a same-day
-kernel-doc fix in the separate `ice` driver. Local `MAINTAINERS` lists
-Tony Nguyen and Przemek Kitszel for Intel Ethernet. |
-| 3.5 | The signature change is the only relevant prerequisite. It is an
-ancestor of `HEAD`, and the candidate applies on its own. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. `b4 dig -a` found
-one revision, v1. The three-message thread contains the submission,
-Aleksandr Loktionov’s review, and a netdev bot reply. It contains no
-objection, requested revision, or stable nomination. [Original thread](h
-ttps://lore.kernel.org/netdev/20260925000244.72480-1-
-ayush37735@gmail.com/) |
-| 4.2 | `b4 dig -w` confirms both Intel Ethernet maintainers were
-addressed and the Intel wired LAN and netdev lists were copied.
-Loktionov supplied the explicit review. [Review
-reply](https://lkml.iu.edu/2609.3/03357.html) |
-| 4.3 | The commit links to the patch submission. The thread and archive
-search yielded no separate bug report or affected-user count. |
-| 4.4 | The submission was a standalone `[PATCH net-next]`. The author’s
-`ice` change touched a different file and was submitted separately.
-[Separate `ice`
-submission](https://lists.openwall.net/netdev/2026/09/24/716) |
-| 4.5 | The stable archive mirror returned no exact-subject match. A
-function-name search returned an unrelated PTP discussion. I found no
-stable-specific technical objection or nomination. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 | The two documented helpers are static and each takes `struct
-idpf_q_vec_rsrc *rsrc`. |
-| 5.2 | `idpf_vport_queues_rel()` calls both helpers during teardown. On
-allocation failure, `idpf_rx_desc_alloc_all()` calls
-`idpf_rx_desc_rel_all()`, and `idpf_vport_queue_grp_alloc_all()` calls
-`idpf_vport_queue_grp_rel_all()`. |
-| 5.3 | The RX helper calls `idpf_rx_desc_rel()` and, for split buffer
-queues, `idpf_rx_desc_rel_bufq()`. The group helper calls
-`idpf_txq_group_rel()` and `idpf_rxq_group_rel()`. |
-| 5.4 | Interface shutdown reaches both helpers through `.ndo_stop` →
-`idpf_stop()` → `idpf_vport_stop()` → `idpf_vport_queues_rel()`. The
-diagnostic itself is triggered by parsing the source. |
-| 5.5 | The sibling `idpf_tx_desc_rel_all()` documents only `rsrc`. The
-neighboring `idpf_vport_queues_rel()` legitimately documents both
-`vport` and `rsrc` because it takes both. [Local driver source](
-/home/sasha/linux-cve/drivers/net/ethernet/intel/idpf/idpf_txrx.c:1396)
-|
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
-stale entries are at lines 490 and 1397, directly above the single-
-argument declarations at lines 495 and 1400. |
-| 6.2 | `git apply --check` passed with both standard context and the
-supplied 20-line context. Applying the patch to a temporary copy of the
-exact `HEAD` file required no adjustment. |
-| 6.3 | The earlier kernel-doc change did not resolve these entries.
-Both diagnostics reproduced on the unmodified v7.3.6 file. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** under the requested classification. The file
-belongs to Intel’s `CONFIG_IDPF` Ethernet driver. The correction
-concerns developers and builders checking that source. |
-| 7.2 | The last 20 path-limited commits show active driver maintenance,
-including queue teardown, interrupt handling, and probe fixes. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is people reading the two helpers or
-running kernel-doc on this driver. The standalone check requires no IDPF
-hardware. |
-| 8.2 | Parsing this file reproduced the warnings without elevated
-privileges or timing conditions. Kbuild also invokes kernel-doc for in-
-tree extra-warning builds and passes `KDOCFLAGS` to it. [Kbuild
-rule](/home/sasha/linux-cve/scripts/Makefile.build:170) |
-| 8.3 | **LOW severity.** Ordinary checking exited 0 and printed two
-distinct warnings, each twice. With `-Werror`, the same check exited 3.
-After patching, both invocations exited 0 with no diagnostics. |
-| 8.4 | **Modest benefit, negligible runtime risk.** The patch corrects
-misleading source documentation and restores a passing strict check for
-the file. Both benefits follow from two comment deletions. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The local mismatch, reproducible strict-check failure,
-independent review, and clean application favor backporting. The
-limiting factor is severity: the demonstrated failure affects developer
-tooling. A distribution build failure or runtime incident was not
-verified.
-
-| 9.2 Record: stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — both signatures agree with
-the corrected comments, and the local checker passes afterward. |
-| Real bug affecting users | **PASS** — the incorrect descriptions
-produce reproducible diagnostics for builders checking this file. |
-| Important failure | **FAIL** for runtime severity. The demonstrated
-impact is an opt-in strict-check failure. |
-| Small and contained | **PASS** — two comment lines in one driver file.
-|
-| No new feature or API | **PASS** — the diff consists entirely of
-deletions inside comments. |
-| Applies to this tree | **PASS** — clean application to v7.3.6. |
-
-**9.3 Record:** The documentation-fix exception specified in the review
-criteria applies. The local stable rules also distinguish trivial edits
-without user benefit. Here the checker demonstrates a concrete benefit.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9)
-
-**9.4 Record:** Backport the candidate to v7.3.6. It fixes the exact
-defect present in this tree with no prerequisite work or backport
-adjustment.
-
-### Verification
-
-- **Phase 1.** Located the commit by exact subject in path-limited
-  history. `git show` confirmed its identity, message, author, and four
-  trailers.
-- **Phase 2.** Inspected both complete hunks, `--numstat`, and the local
-  declarations. All changed lines are inside kernel-doc comments.
-- **Phase 3.** Blamed both regions at `HEAD` and at the candidate’s
-  parent. Inspected the original and signature-changing commits, checked
-  ancestry against release tags and `HEAD`, and searched file history,
-  author history, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` in match, revision, and recipient modes.
-  Direct web opens failed, but the lore thread downloaded as an mbox and
-  all three messages were read. Direct lore search requests returned
-  HTTP 403, so the bug-report and stable searches were checked against
-  the archive mirror. The absence of discussion outside those results is
-  unverified.
-- **Phase 5.** Semcode was unavailable. `git grep` and source inspection
-  identified the direct callers, error paths, callees, interface-stop
-  chain, and sibling comments.
-- **Phase 6.** Checked the version using both Git and the Makefile.
-  Verified the temporary test input matched the checkout, checked patch
-  application with both context sizes, and confirmed the driver source
-  had no worktree change afterward.
-- **Phase 7.** Inspected the driver Kconfig, Makefile, maintainer entry,
-  and latest 20 driver-directory commits.
-- **Phase 8.** Ran ordinary and strict kernel-doc checks before and
-  after applying the patch to the temporary copy. Read the Kbuild rule
-  and `KDOCFLAGS` documentation. A full kernel build and hardware test
-  were not performed.
-- **Phase 9.** Compared those results with the checked-out stable rules
-  and the requested documentation exception. The decision rests on the
-  reproduced local defect and the tested correction.
-
-**YES**
-
- drivers/net/ethernet/intel/idpf/idpf_txrx.c | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-index 4311ffa30bb18..46d052a4f7535 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-@@ -487,7 +487,6 @@ static void idpf_rx_desc_rel_bufq(struct idpf_buf_queue *bufq,
- 
- /**
-  * idpf_rx_desc_rel_all - Free Rx Resources for All Queues
-- * @vport: virtual port structure
-  * @rsrc: pointer to queue and vector resources
-  *
-  * Free all rx queues resources
-@@ -1394,7 +1393,6 @@ static void idpf_rxq_group_rel(struct idpf_q_vec_rsrc *rsrc)
- 
- /**
-  * idpf_vport_queue_grp_rel_all - Release all queue groups
-- * @vport: vport to release queue groups for
-  * @rsrc: pointer to queue and vector resources
-  */
- static void idpf_vport_queue_grp_rel_all(struct idpf_q_vec_rsrc *rsrc)
+base-commit: 484e57d2728ce26614e362891e2567e84245eab3
 -- 
-2.53.0
+2.47.3
 
