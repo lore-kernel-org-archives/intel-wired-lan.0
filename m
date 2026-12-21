@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 023C3606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 09:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCEC606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 09:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=sKIyCYic;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpNZ1mww
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=zVyi/Wkj;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RCECXTNL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id CA32D60641;
-	Mon, 21 Dec 2026 09:42:24 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4641F60613;
+	Mon, 21 Dec 2026 09:47:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Hc-N5B2YNrAi; Mon, 21 Dec 2026 09:42:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1DF0D6060E
+ id dVoKcORN_Mhr; Mon, 21 Dec 2026 09:47:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E81EF60621
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797846144;
-	b=l1YV+lw/lH/34nUofcYxuR1LHMsD7+31s7tkhiAqxv0rA/Le8tN4qFZPycGgOSmUwu2t
-	 mCvOft3qI/UDr1Bt+jso8fDqEO+ksQ5ujDhmShF6tVVCLb+X60ZDuV+N/eZppRjGjXFg5
-	 js9JV+Bm0vKBiL3duKQ1kZJI9e1xd8xZjw8on4HHKFesiYuKo6SGfDtY5M8vHCHqVKM/o
-	 6aNtGNo5iad3UTy/EehrYbZDE8zDIWvWDq3XyfWa+XSP+/YQzNUWPKigBL9qClLQlO4qT
-	 ztTkUOJqEK7Zw4kr8V+prda3sg6sUCQkGX01Fng5yAk0GtdiVyU7Iw1IswuBBs13gKg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797846465;
+	b=fZqWhQYFkgtYtT24NBRZpbZO53i4tAQZbwBhGaptxEkPU26sfkI6FHimZgFrMAJ+zg6I
+	 weewmmZfCdxVJakxqRvGYL5UxRPvogXRysFFxPA45MUCg7cBYzUYtDbpCz6L+fyz8wU2J
+	 ohXfhfhJIlPUBtXZZQ8QafGFPlC90nWIj6WeUqiQ78DMeTP7yhA77EqTfvMS9RHYWGamM
+	 KnC8ykUw38JzdfKQRLaTwF0E/qomVW9VL9VkFs9KIWoSD5eG9z55YbnUIBp2msMCsTDbR
+	 GRRp99Rb1f3MU7lpQGMy0dqEKaJ0+96qQ6WQlyGb1WWK8lzZtIBJP9zv6FyJoMPn6Tg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797846144;
+	c=relaxed/relaxed; t=1797846465;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -50,103 +50,105 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=s66nHsQ3QSqhFNPY6XW6eNS8rHmW+L6e6cG/BSRy2DE=;
-	b=MUqRDAkq7IGLD+53Dzr0N1rDeFMymZ5VGKW77P+gkKraqIO47oFREe65Xv19C5qorGVh
-	 5/NJL+DbtBD6ZVK+dUlcBfJjlbN6cWmlxcQOem7xkPTxXPC9WwYkaZYmUOjM1ziQnZiiE
-	 TxzfQ3rBbcfHlu5hJl4k1RcXmYJF2BaFaYzsiZKVjsaLFcoBmWF3qF83wzXSyiCw1JnAd
-	 U9AzgW7ak8sPoqatCNFU9a0kJ2pQbC/YeG7jmBKQJnKjJs4FA+N8k5N7XPuiNZsOQ4cvJ
-	 MxVD8etX18w/0mHCIx8cmvDe232nKcvfCcWf8YykCGGt1XjYpXAXa4zGbVxEdEyQwxQ==
+	bh=t4z0gUSe5rbXKZ6+dd/y1w92Of8SRW96ahh+6LUZaQs=;
+	b=VywnJUwhrEegy1wIeScGSJI044Eabnmj32cmWy5G+a0uTfBlfdv/gTsj83Ffm+PvkVya
+	 hM/OWdOsVHATBbAD2YWadjYGPQV3sEWvr+tQiO2nef7SQuniAjf8ZkIJw+73xCnB6slgZ
+	 1C2dpQhvlBtfs0jwHSD3arL1xzxFDX8aSuZaldiE6su4LahAG4aZtVVTtxCgIUaMEYSLp
+	 FWXOeUCNrG/b0kLLxB3peuLLUlhD8ObUTBIBXerxKDFka8Yxwq72Q8XOg1lx92CynoXC9
+	 CI0GKXBaLUFc91c9QRnA+07AogRqJnsNewOeMAo0wHtowEJVzPlqpYwtFd7U5tMq8fQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RCECXTNL;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797846144;
-	bh=s66nHsQ3QSqhFNPY6XW6eNS8rHmW+L6e6cG/BSRy2DE=;
+	s=default; t=1797846465;
+	bh=t4z0gUSe5rbXKZ6+dd/y1w92Of8SRW96ahh+6LUZaQs=;
 	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=sKIyCYicNfDm5bS2EL9pzw7hI+VwMGPjt3kTZIj5CIk3rHDduxJ6DKQl1iYN4NYO7
-	 WORJMy6Jje9mk/VAUf28C162zTKDQUt5Jkg4EBzw0cR5XpjsppamNEZscb07Fk8+k6
-	 MPn6Rb61SDx/BBWtiabvBk3bk5FnTUn/kToeKjScwdtEHrre+NB92OZx8nKWTp3UZf
-	 PurZo+mVzT/fQTYD2JLpCLEFBIDIwaPNM30LCBerEsuJ+5Zc9ajrj6xeBWXG/0orO8
-	 cLgm1bjwEZ2Y8ybJaF+lEVa4VpJN/oAlq3S07iVw1A138tn8i7nbc3y/fJcVCZ2SFl
-	 rN7tgD+bqdZYQ==
+	b=zVyi/Wkj93tLTaSqKSMNzpVvfSHBb+qXlW30oOisTf1TfzsxXAG6TNh8Nsm8xu4LI
+	 H3K3x410aDE4PkzCu1kJfPabDO0xo6bStf61uT1nHdYN7vznvr/zsZIfiL7EwBm8I/
+	 8WD0DKjlz5ivHf4lZcdt+ZJgQFpio/+9SiZIqpZEsoTmm2I5XiJh54ZMXwC6s98ZmX
+	 alzLX2QB+zVNAKj/+fROtbRQseWD6J1ccBTHffc+WVY4jX7sfWnX/0SPuYT6xIMjlB
+	 6W97i6BSrDwBrPa8T1773jJ8wQWiZdUC8n0QOpO1ht4GmtzZrTPB7P/lGORwW87MUR
+	 IN6EovwBQ/uEg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1DF0D6060E;
-	Mon, 21 Dec 2026 09:42:24 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id D240E2A8
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 09:42:22 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E81EF60621;
+	Mon, 21 Dec 2026 09:47:44 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7A2E71A6
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 09:47:43 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id C338A405BF
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 09:42:22 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 6C27F60621
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 09:47:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rsBqmEmeifny for <intel-wired-lan@lists.osuosl.org>;
- Mon, 21 Dec 2026 09:42:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B600F405BD
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=198.175.65.10
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.10;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id khJrBTf5_exo for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 21 Dec 2026 09:47:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 63ED760608
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=198.175.65.13
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=198.175.65.13;
  helo=mgamail.intel.com; envelope-from=jedrzej.jagielski@intel.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=PpNZ1mww
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by smtp4.osuosl.org (Postfix) with ESMTPS id B600F405BD
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 09:42:20 +0000 (UTC)
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=RCECXTNL
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 63ED760608
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 09:47:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797846142; x=1829382142;
+ t=1797846463; x=1829382463;
  h=from:to:cc:subject:date:message-id:references:
  in-reply-to:content-transfer-encoding:mime-version;
- bh=s66nHsQ3QSqhFNPY6XW6eNS8rHmW+L6e6cG/BSRy2DE=;
- b=PpNZ1mwwXY6iDHcr3FGAo0VZdIH0ea7d2Tq2lL0Fd40dAuOQjYWHH3eq
- 8EECDBi68viB4DGAVsCCjKpBN1F3cGtwZU07FxxHufNFm9vkmAwhCqwQ1
- Q6Bu8h4MlLPJJW07Z5GAzGY6rIKJsGoi8ytbDWTVLHAjy3twJqZCCgdko
- o43vwtvGOVClOZnvVMnq8t01W3zO3jtBByyrGAv1pX8uxQAvhrs+RzNeT
- i3+MWJjCqvJaPB75EPvQvPx0FJ/SIoxjNfcXagZYX9VamaCs1aSHA9w6K
- Ioylym10z4398XWT37Wjm/v7I7NcScPAurLZByAAKPI7oUgfgFkjHyz7p A==;
-X-CSE-ConnectionGUID: wXaHXfJ8TD+Wy7OKxH/Kbw==
-X-CSE-MsgGUID: jaQADP62R2+3M/hpVZtlAg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6891837"
+ bh=t4z0gUSe5rbXKZ6+dd/y1w92Of8SRW96ahh+6LUZaQs=;
+ b=RCECXTNLO6HVH1gDyJxAvUpFUwQUxHQ513E6gZFEIrK62vnXC1ZmLZrf
+ qgx+8Rte2oB/ALYW09FDB5Ow/Sgdjx8oTA5w3eEuhO/mKW8r4frjCuKLZ
+ LD/VzCl475GpitRicuo3IL8UrZF+q+IatLiJ+3B0AJFzsCbEnIMNRMGL0
+ 7kzT2316jFvFs+Tpxe5lAa7+q22LT+M1aNxhcLAdc4Pmf9wQofzwSegXe
+ A/f/U/eIQ9q3qXZQrNttlDaMBh8cuyKTzZdAg2rR/wIRdhCncBkEaStXf
+ v5e2VnYBXT4T+CoKSDWvlB40P8NVpKGaouTi2SvapQll+uZuPDYqcNEHZ w==;
+X-CSE-ConnectionGUID: 8whNW4nBS0ST6UnUW4oXeg==
+X-CSE-MsgGUID: 7AVJZy4IS66CvGiuSpGvqg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6850188"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6891837"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:41:29 -0800
-X-CSE-ConnectionGUID: LGIbpxBDQ02h0b3Hw1xBgw==
-X-CSE-MsgGUID: UA7/CQQATQGO1MkodObz7A==
+   d="scan'208";a="6850188"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 01:47:40 -0800
+X-CSE-ConnectionGUID: 6ft6k8sIRaebTxEbpgXWxw==
+X-CSE-MsgGUID: i91zw/TMQhOEBMLI7Kf16w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="10237624"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:41:28 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18827053"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 01:47:40 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 01:41:28 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.58; Mon, 21 Dec 2026 01:47:39 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 01:41:28 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.10) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 01:47:39 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.44) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 01:41:27 -0800
+ 15.2.2562.58; Mon, 21 Dec 2026 01:47:38 -0800
 Received: from PH0PR11MB5902.namprd11.prod.outlook.com (2603:10b6:510:14d::19)
- by IA1PR11MB9496.namprd11.prod.outlook.com (2603:10b6:208:5b3::12)
+ by DS4PPFCECA32305.namprd11.prod.outlook.com (2603:10b6:f:fc02::51)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 09:41:26 +0000
+ 2026 09:47:31 +0000
 Received: from PH0PR11MB5902.namprd11.prod.outlook.com
  ([fe80::f95a:602a:34d3:5d37]) by PH0PR11MB5902.namprd11.prod.outlook.com
  ([fe80::f95a:602a:34d3:5d37%5]) with mapi id 15.21.0731.005; Mon, 21 Dec 2026
- 09:41:25 +0000
+ 09:47:31 +0000
 From: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>
 To: James Widner <jameswidner2@gmail.com>, "Nguyen, Anthony L"
  <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
@@ -163,16 +165,16 @@ CC: "Lobakin, Aleksander" <aleksander.lobakin@intel.com>, "Fijalkowski,
  <przemyslawx.patynowski@intel.com>, Avinash Dayanand
  <avinash.dayanand@intel.com>, Jesse Brandeburg <jbrandeb@kernel.org>, "Mitch
  Williams" <mitch.a.williams@intel.com>
-Subject: RE: [PATCH iwl-net 4/5] i40e: report VF cloud filter delete failure
- to the VF
-Thread-Topic: [PATCH iwl-net 4/5] i40e: report VF cloud filter delete failure
- to the VF
-Thread-Index: AQHdkPjMJu9qTzCObUO8ldqbqlzUBrdnPOtg
-Date: Mon, 21 Dec 2026 09:41:25 +0000
-Message-ID: <PH0PR11MB590212C71371F94E5C9800C8F0592@PH0PR11MB5902.namprd11.prod.outlook.com>
+Subject: RE: [PATCH iwl-net 5/5] i40e: update the cached VF spoofchk setting
+ only on success
+Thread-Topic: [PATCH iwl-net 5/5] i40e: update the cached VF spoofchk setting
+ only on success
+Thread-Index: AQHdkPjIJUdSOPZ9N06A0ic+1zU4TbdnPkkg
+Date: Mon, 21 Dec 2026 09:47:30 +0000
+Message-ID: <PH0PR11MB590290974B92C0B2F02B01E5F0592@PH0PR11MB5902.namprd11.prod.outlook.com>
 References: <20261221030835.2626358-1-jameswidner2@gmail.com>
- <20261221030835.2626358-5-jameswidner2@gmail.com>
-In-Reply-To: <20261221030835.2626358-5-jameswidner2@gmail.com>
+ <20261221030835.2626358-6-jameswidner2@gmail.com>
+In-Reply-To: <20261221030835.2626358-6-jameswidner2@gmail.com>
 Accept-Language: pl-PL, en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
@@ -180,62 +182,62 @@ X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|IA1PR11MB9496:EE_
-x-ms-office365-filtering-correlation-id: 72b408f8-beda-49ea-18a6-08df5f4694c0
+x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|DS4PPFCECA32305:EE_
+x-ms-office365-filtering-correlation-id: bcbda67c-b396-4ff8-69cd-08df5f476e70
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|5023799004|6133799003|18002099003|22082099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261026121527099003|38070700021|10067099003;
-x-microsoft-antispam-message-info: wA3uqbygWaqUlD6hK4oY9T+vflL86Pafnjuyqh6Q8nTN9iCa4uwEwRHaY+OWpHk9TBMbY28w3PfOvCi3iToLX+FPu9LDFnnlBTSpMSyOkdO90pHLchhmDE8o2Ld9s1SiAFbNEuRwr2TFPmZ/71QFCD1kBrCvkKLhGnZnvJem3mS1+6Q4iEjuNuixN87NletYB8OR3hgdeXFqCCsfad6XM+drZWHN2DhEY+QteH97RbyHiuE3TePTefEwRK7oROxLKoNQVYgD+lDx9UueGhKTpvJ+by5xRCXz8oXOkxynZj7j49rfKh01mCbmrRF/kI9DE6q+GWWK1q+LwGVY7PET1MqWxd9VrwUf/yIf7kmQdaHDzvzlZ3j9aPH02l4MxjZ7b116I2amDxdAdJKlaAOpgioFktwbRCCT5eA82azkM1XtVtgHSxWBTVOZzo16K20FN8QSR5yoOhhr1N88si2iLueB8AQbrZQgF5uoAEDYnCWSMGS28iARPqKO0DsSWh5Som09oX+YNhPUXNWk06VbAgCeY5/trsLRAupY05APU+AJ4CKFhhnwbG236FWu/rBlKeNstkdqtllk/AWLKNdvYtkjizfMujypr8NZBKBsUJQ5AiGahCG19QQkXCyU6xV4jhLcT1MUkd5ltUrRNEAwceIyfpMIdc+9H1NJnpY/4f4i4ot+ZRmIzMufV4rFVwGP3dor5lTWD0g9N2i7SKdDLcjmBQFUJj/iQZDrLDPneag=
+ ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|38070700021|261102123227099003|10067099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003|6133799003|56012099006|4143699003|11063799006|3023799007;
+x-microsoft-antispam-message-info: Z+hN401NxlTFGQNnHBGO/tt0qQQUSxjrOEVlEMTQS8WX1CYOq6WTXOp5qCmMcYrco0HxNyi0PHmgwcCEmXWI21Jh4c4/6NULzV2BZWT39hcaUCk+LBsFRqjivC801g3XN0QyTF+W7nUQ2Rxn7cFuDZ68GesaVVba0kuvnFWjlXdZXNWLgCBNvi9ueQlWZEKoUOxudGhZxqwkX2SmUqYtwvAl5bbxrp5j+1bb1PpCWU/+ig4h7SdTYTquEbPzDJhkIRvF0gb6eTCLXy91Wc4wLWcLWS/26glDuKIsiF3MeaxcLBZfZ8HRvbjv0pJRpcGyJF8md5IqRG4+mXG66POFgaxoh9TM8CkrDCNDtvtV9rxfB8NOWGMS4Ug9x+GNZhRl6cAsu4L/NDZD+1NZxFVGLqtAI1PIZjP1pKPD2wo5tK9UDE759T6LAPK+iLx8MJpk63f1sBGzAquNF7Y4kVCKQGvOaekKoz8T/CMC5hph9bShDMchXvthrK4gYNC33WI058FR2QDv16ofU4Bb5H45RijXpovzDXspkykmAV/krCqWRdx0L/hBq19qh4/2LW0So1zhrVG/7JXgCXM/W1kjOdnYcIBBGb6g4kMMMLZgNtfefPI1BZQyl8qHq8UPoko/Hv/x1t+XzJdq9eqTDPw1eRV+fFwwNQ+J7itbY3bjzrgLdoBYO2GnS9QnCv1NjAbYEwAklYFv/KpL8RNZfPNzRRsAenEGigRXM9v2/lZENWk=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH0PR11MB5902.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(5023799004)(6133799003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261026121527099003)(38070700021)(10067099003);
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(38070700021)(261102123227099003)(10067099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003)(6133799003)(56012099006)(4143699003)(11063799006)(3023799007);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?saIJgmfnFHBG8ntsXa/n8Ln2kju28jxi7MtXG5/xgCc6SdDmkPuNsjhrIJJ7?=
- =?us-ascii?Q?OQ+aR+BeGyAvc/zixpQa07/DgS9A80ijYppwouxDhNrKAGnEHOC8II4yrEU1?=
- =?us-ascii?Q?AHhZo5lZuexYVEo10yiWEhZfUDF3MlPbP/sBMGIrtNnkuNc7285TG/WvKfUV?=
- =?us-ascii?Q?i2md/tTi6Orm8UGe61GhYhP3ACXzhMRAXEydmtamvGTdUBbVYuGU5DGlEdlv?=
- =?us-ascii?Q?6LpdSZc35/+g9W58EWMieMyTeZgIOst61zcT7DJlawciLL5Oku2GFAqQCXao?=
- =?us-ascii?Q?I1F8rRS4XKnDhsDm5Z1T0QzSpl+UTMFumvIn+U0JVLPBUoux2K++JLTdmbvA?=
- =?us-ascii?Q?akc4XrnuIqM/a06puJvyhCCoxfzAZ7HmWY3ApWq6YxwP0zd7WegZoK1Aq4bA?=
- =?us-ascii?Q?3doLHw9kuJPokK8h/cx8u6h3SdahtT3MSLqoW01NlAE9o+pD9yJ6DGLEdSCn?=
- =?us-ascii?Q?Ew8tKNeP5XoYj6wstd2oFCxaQjzaNWgQFtqtHItM6boq1Q5zitZt8TViMZ9t?=
- =?us-ascii?Q?lTnaQDumO39H9upSqf8JrKUG6bKeBeee8CG7S/vHkpXI2Qmh6P/DA9lkmich?=
- =?us-ascii?Q?sVyeEiw8eTWKk0opGamJn9E+kICKQYZG8dsQ0jo+FYt7D7x+1kLu2YhfDVff?=
- =?us-ascii?Q?39O8rlpU2w5WE4zbpPwDvCJw84vfJ7gL55yNPIVeu8kSsKPqSP8eNJENVy21?=
- =?us-ascii?Q?DyX/UzdCsExgrv4tfvZh1Hh8i6YqEWrhUNOVCgNtWMvUl8nG/TaXxT0G7I+9?=
- =?us-ascii?Q?umaRh4eUJRLS/iiNKQ7jSodhD/mA7NBcrgPBt0xKythswt8sb22DXTQZ/Zhk?=
- =?us-ascii?Q?00BF46CUIkRBaFfhxxcN7icoQPXsR1wkjTZayCO3SkkGw5ULyYIef0ADhRDo?=
- =?us-ascii?Q?auSvk/MZXJ3QNjYOhwjFdAyO7+fH3kRJ7eydcptcoUg7RT2PBpyiDaa42Pb6?=
- =?us-ascii?Q?mqPauJ13snHeQuNZZbQ89WAwqwPQZXmJtKrUGCypz5YuZqOJoWW/muB/fJU+?=
- =?us-ascii?Q?uvMt4ccRjOzHhHdwEL441IWp6aJXVmofE2TYsBfvQlz6k0uy+992ns0jF+kX?=
- =?us-ascii?Q?/VU0bscvrvyP/SrAsbBFHSZyjU7TYsE844OcnZcjy87WQ7sFFDSfRFTMoHGC?=
- =?us-ascii?Q?G5c6DipbQxfzx8uLlZOiChsWYMRth8UbWj36s7ZZwTfd80Ps277hiXLtlizs?=
- =?us-ascii?Q?H2vStzHfEwDPAfWTXLnoIrq1yFBMxuG45BtTZ2pMBou/MgJ3PMamFqzybrRJ?=
- =?us-ascii?Q?rsrZmuoh2QAJory+SQhuLo079Txg9XmQ585g2kdOGRkvE5k0Yut6GTnjzVrK?=
- =?us-ascii?Q?G+ha+rJ22IUphfRIeWc3KY4qrCFRDvDBHsy+P0enOUBKS3Fd5iBBuRYDkg76?=
- =?us-ascii?Q?DfkyEnBf2fJPe2xczBb0+QYK0SJhrnIOxx7ydqw1ZXAV/5ZqloGbgo3YqXUQ?=
- =?us-ascii?Q?gVyJvTstFrB8LwLaerpBINt8CggW7/NHnnIjq62OPmfH8n2eRSV+ze8HkRge?=
- =?us-ascii?Q?SGjJhBGUb45hPgWCsR2wG8fvpG70ilcPvjf42pNGy7njDPJY2ncCrUXAVp9d?=
- =?us-ascii?Q?MdDQvwe72CEaFPCrRbamQAil8GBq+5ONEDbTFzD4yvlFIPqb5tnI0YrWSljA?=
- =?us-ascii?Q?A9wgsoaZ4zNiv8chSW2Q7HLguY8ncbZyoiEzichbJKAjNjhUjMqTeor3yFO3?=
- =?us-ascii?Q?7ydDynQxdpp34M9vdOwvjKGqXxiCS7N30/Amch+AwFAgY0cG4Hfe5LO/sYkI?=
- =?us-ascii?Q?hmNvJRVctw=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?5qb94fAVLDVaiaGysCyPSUjOQe7+bZzreMGFWqJJhfeN+zBg2YEpAhqZNjNq?=
+ =?us-ascii?Q?pCrafjUxp+lVSGtgveLwgtZRjxqDQpQxcG5bcTO34eHuH237pC6iWU0zB1Yg?=
+ =?us-ascii?Q?14v2cbP76jHS9pT11qWUiuc5864YSogQbReM51D00+OP8PQ363PrBpePIPXC?=
+ =?us-ascii?Q?/xpKmhCAOxFCX02rLuSN5MUEcLG1EBh1gCQRw4ouA5CLLMOJZxgB9n/hoMWS?=
+ =?us-ascii?Q?wmjUEbZuTuaj7hvFPjhPO7c7DQBTMN7w+rwIImtj4oJYA4ONpP2SOSwO/mhU?=
+ =?us-ascii?Q?5XpbnfcBEPzMBqCy+UjlEunISHfm70qfl9r1MO0SsvpISz74nZn0CYQmniR/?=
+ =?us-ascii?Q?lj2MjuRDb6peo8B0TbXM3CWbD8+US0z/Tp0aJg93V7SKpBoPrSyi3EUW/q4M?=
+ =?us-ascii?Q?tki8wjmziPxAptPYxNoEIcyZ3AFYX8nXt2lP/e8OpHbImeJ0MWDObcmrVxwY?=
+ =?us-ascii?Q?NUf235SFiNg9xMNMx6m96O29wQao4WNVIBYslORQ3UqtBM6ym3Y9hYcdx1Bf?=
+ =?us-ascii?Q?g/D4ePG/yaijhJVBiH7k7YbMPykT7ANf+oFGcPxxJGzCdN3zQQDQT844/qTy?=
+ =?us-ascii?Q?1bDeU/qUxzBWtm0dMrB1/H48YVAiTivAUiFETkg29SLd30XWB9edUmz0Oiq6?=
+ =?us-ascii?Q?/YImQxmkDf7EE+/4Y1NrgEkb8BmoqCrQ9MaXn+wa+RZ4oQKSX7TE7Ua3LXEK?=
+ =?us-ascii?Q?j6bKww4KWmhJAsw2mQz8GEqJL7kcTsL58pypC1F1Obm21BLPOqLULV2bGBSi?=
+ =?us-ascii?Q?arlEfAfhYESypPthBwEKpTaQnI89y++HMY1jQEZxzV62OiikKQ9k52Ve+c3+?=
+ =?us-ascii?Q?vZx1zIhxq+3vu0tEeolD5dgMVq4VM+TKthAitzs+Zv7TJ5qRy6jbLbxAK8+t?=
+ =?us-ascii?Q?yCcXENHDGhHmeHrOxomb6SgW101GOLQ3kcOU8TZv7OIFTi9kAbVNS3lRGPc5?=
+ =?us-ascii?Q?y3FZMwn6aXbCsGBD2k9lWm7rE3uo++jpDUF5qN2Fko/9zWba3gfMXc8sYZdD?=
+ =?us-ascii?Q?u2po4OJa6MXivjI4oYC9jLUNaHLk2dNkQ2yTwwk+WCOHgsGUtNnaK8Oz9sSi?=
+ =?us-ascii?Q?CpjOd0NGV1YHYrUshzaoGH2xaI+/KTC+Y1n/Iiy1s6xtTE9b/J4RStN9Rkte?=
+ =?us-ascii?Q?a6bTg/BSvrYXKi4CApJcNY8sFKfD3vmYRE2p6fpYLulA1plBJYE9L6rrZhsf?=
+ =?us-ascii?Q?wcAoLXCNO8egX8RUPurpKY8jZkv8PFoszGnC2YZxlbqbduQ2oUBq4w5npimt?=
+ =?us-ascii?Q?NgnABkmobx0kCCQ6/udnNYTBlS4duZH/hEFosFIr8pElvZzojAt0BbzLi9MK?=
+ =?us-ascii?Q?Zj1RJLZOn5XMFEoBbWuDoW2YqvCd9Nr/0Iui9kyWOnKX+4ev8LIXWY0HpIcJ?=
+ =?us-ascii?Q?d6h4tGRRBS6a0H7Btzm9qwelahoFbgcwXxEot5liFNjmJLEopQ1DT65S/B9U?=
+ =?us-ascii?Q?Um04iJEdYHKY1FY1BmsDmKr/JcxWd4FtSj2mSaM+4wa+Kk7Xxl8KTW74drJ4?=
+ =?us-ascii?Q?t7OmX9mFx+usuBDE3k5jxVyuo3ewFwhtBxrJqJVu1HblP869jSSx3le/XDZu?=
+ =?us-ascii?Q?DpPliBI6MNXHfbidj3NwxRDDhaW0ch6r17afwhtWWqIpD5DaIKrAK+64uKVR?=
+ =?us-ascii?Q?Gto7NSxXieiTzL3whljzojsQUy7kOvCywFuZrf8K4X1YZb0/75K5lANQnECk?=
+ =?us-ascii?Q?16ckzE5zRYQX9cJBbpAWPKnyhaiUymPU76EiKwrYaQFO2phSCjzDGRu3lYvj?=
+ =?us-ascii?Q?d1bAIFjFxg=3D=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: OgxtcZRL13u4rCqoizR5Gywi7QC2M0SWmhmJDhRqur+yasHdOyJvBxC1v0PGW4Lzjn1hnlj+ppJyx50kINitujeLKOirOpVc/aQTv80B24GHB4FwrFod3YTQtSjWOdKq7Z9BMprQv4z9oXqltbMJ2QtkSEPd/SG4MHwTTZE6bEpX8c4dEKx0uG11Fl+lMOOFZrvR/dGBjiFKLuSk5C3f3NGf3mqrPrm23Ocd5hSgb6ZRoj+887OrS2uzmc9u7fJkvWG1GI1ZDZyRAE2qz7GcZbBuU3GIpgmqWJLpm3+rTqTPJwazgArwdIWYLOY03neFL5UlevwQlCaq9fv1H2PgFg==
+X-Exchange-RoutingPolicyChecked: TY+hudcOMK3WDGiXqjbYxK0L7GaxSeplGiOr0n27qIQi9dB1TKH3TkZNUXdIDb2gdHAgLL7cw85EBAFSbEjl1Y2cLhkPsUwzu+6+aF2lQa1X6UFfE74ztv0YO0Um9uDw4cCS7gc48tlAT5z4x/TUKtTgs/SL8L+b4enWZ4qtE0DHBhDnB/SxtnWl69JkDbyVDmSpSk7qNrIWJYULOMUBTtOT/aGR0pG7xaz6WazcbxaMXTh0u+Nx+SeY4A8jEeKKKqIOU5yy7UDldgdNSHfzO1IyJWb2SYnilTcmbe/y2jCG618KNyIPymrpu9MfTBMzZz/UuhFTUBwHhVlC2s7cPg==
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5902.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 72b408f8-beda-49ea-18a6-08df5f4694c0
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 09:41:25.7500 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: bcbda67c-b396-4ff8-69cd-08df5f476e70
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 09:47:30.9691 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: nUHZDj/zwAG0/6cMy4J3Y/5Q6rRCWCE/kjyeuuN3uPWmSKOx6AKM77Fucqafk95WRVCfF0rD51Eb5Dw3W7U1ZS3ejBSvZ/ikA2Qy5ECtY+0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB9496
+X-MS-Exchange-CrossTenant-userprincipalname: 2irEgfK4Zz+2rmRkWT4zDkTOOhaTz/sCH1btCM2Oi5EfT9kly0Z0b5+uOE0Y7dHbIJemb/EubFsccqgFp3Mhr4jn69nY5lxnjsiipldmhBQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPFCECA32305
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -250,7 +252,7 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
@@ -258,81 +260,68 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: James Widner <jameswidner2@gmail.com>=20
 Sent: Monday, December 21, 2026 4:09 AM
 
->i40e_vc_del_cloud_filter() stores the result of the delete in 'ret' but
->answers the VF with 'aq_ret', which is still zero. If either delete
->helper fails, the PF logs the error and keeps the filter in
->vf->cloud_filter_list, yet tells the VF that
->VIRTCHNL_OP_DEL_CLOUD_FILTER succeeded. With one delete pending, iavf
->then frees its copy of the filter, so the PF still has the filter while
->the VF has dropped it, and the VF logs nothing.
+>i40e_ndo_set_vf_spoofchk() writes the requested value to vf->spoofchk
+>before it asks the firmware to change the security flags of the VF's
+>VSI. When that AdminQ command fails, the function returns -EIO, but the
+>cached value already holds the requested setting.
 >
->The handler does not look the filter up before sending the delete, so a
->VF can also ask to delete a filter that the PF does not have. Whether
->the firmware fails such a delete was not checked; if it does, the VF now
->gets an error where it got success before.
+>After a failed attempt to turn spoof checking on, "ip link show" reports
+>it as on, and repeating the request returns 0 without sending the
+>command again; the same holds for "off". The check in
+>i40e_vc_add_qch_msg() that refuses ADq while spoof checking is on reads
+>the same value. This lasts until the VF's VSI is set up again, for
+>example on a VF reset.
 >
->Use aq_ret for the result of the delete, as i40e_vc_add_cloud_filter()
->already does for the add.
+>Update vf->spoofchk only after the firmware reported success.
 >
->Tested on net with a KUnit run of i40e_vc_del_cloud_filter() in a QEMU
->guest, the firmware replaced by a stub that fails the delete: the VF is
->sent 0 without this patch and -EIO with it. Not tested on hardware or
->with a VF.
+>Tested on net with a KUnit run of i40e_ndo_set_vf_spoofchk() in a QEMU
+>guest, the firmware replaced by a stub that fails the update: without
+>this patch the cached value changes and a repeated request sends no
+>command; with it neither happens. Not tested on hardware or with a VF.
 >
 >This finding was researched and validated with substantial assistance
 >from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
 >Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
 >and take responsibility for it.
 >
->Fixes: e284fc280473 ("i40e: Add and delete cloud filter")
+>Fixes: c674d1250bfc ("i40e: implement anti-spoofing for VFs")
 >Signed-off-by: James Widner <jameswidner2@gmail.com>
 >---
->How iavf handles the reply was read, not run. The reply carries the
->helper's return value, as the add path and the other handlers in this
->file do; the add path got the same change in commit 4e20655e503e ("i40e:
->Fix adding unsupported cloud filters").
+>What the hardware applied after a failed command is not known; an AdminQ
+>timeout also returns an error. The ndo was called directly in the test,
+>not through ip link.
 >
 >The test code and the logs are available on request.
 >
-> drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c | 10 +++++-----
-> 1 file changed, 5 insertions(+), 5 deletions(-)
+> drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c | 3 ++-
+> 1 file changed, 2 insertions(+), 1 deletion(-)
 >
 >diff --git a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c b/drivers/=
 net/ethernet/intel/i40e/i40e_virtchnl_pf.c
->index 74b6c0ed8..a5b8cb9b4 100644
+>index a5b8cb9b4..3591e642e 100644
 >--- a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
 >+++ b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
->@@ -3789,7 +3789,7 @@ static int i40e_vc_del_cloud_filter(struct i40e_vf *=
-vf, u8 *msg)
-> 	struct i40e_vsi *vsi =3D NULL;
-> 	struct hlist_node *node;
-> 	int aq_ret =3D 0;
->-	int i, ret;
->+	int i;
+>@@ -4921,7 +4921,6 @@ int i40e_ndo_set_vf_spoofchk(struct net_device *netd=
+ev, int vf_id, bool enable)
+> 	if (enable =3D=3D vf->spoofchk)
+> 		goto out;
 >=20
-> 	if (!i40e_sync_vf_state(vf, I40E_VF_STATE_ACTIVE)) {
-> 		aq_ret =3D -EINVAL;
->@@ -3859,13 +3859,13 @@ static int i40e_vc_del_cloud_filter(struct i40e_vf=
- *vf, u8 *msg)
->=20
-> 	/* Deleting TC filter */
-> 	if (tcf.dst_port)
->-		ret =3D i40e_add_del_cloud_filter_big_buf(vsi, &cfilter, false);
->+		aq_ret =3D i40e_add_del_cloud_filter_big_buf(vsi, &cfilter, false);
-> 	else
->-		ret =3D i40e_add_del_cloud_filter(vsi, &cfilter, false);
->-	if (ret) {
->+		aq_ret =3D i40e_add_del_cloud_filter(vsi, &cfilter, false);
->+	if (aq_ret) {
-> 		dev_err(&pf->pdev->dev,
-> 			"VF %d: Failed to delete cloud filter, err %pe aq_err %s\n",
->-			vf->vf_id, ERR_PTR(ret),
->+			vf->vf_id, ERR_PTR(aq_ret),
-> 			libie_aq_str(pf->hw.aq.asq_last_status));
-> 		goto err;
+>-	vf->spoofchk =3D enable;
+> 	memset(&ctxt, 0, sizeof(ctxt));
+> 	ctxt.seid =3D pf->vsi[vf->lan_vsi_idx]->seid;
+> 	ctxt.pf_num =3D pf->hw.pf_id;
+>@@ -4934,7 +4933,9 @@ int i40e_ndo_set_vf_spoofchk(struct net_device *netd=
+ev, int vf_id, bool enable)
+> 		dev_err(&pf->pdev->dev, "Error %d updating VSI parameters\n",
+> 			ret);
+> 		ret =3D -EIO;
+>+		goto out;
 > 	}
+>+	vf->spoofchk =3D enable;
+> out:
+> 	clear_bit(__I40E_VIRTCHNL_OP_PENDING, pf->state);
+> 	return ret;
 >--=20
 >2.43.0
 
 Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
-
