@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D1F606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 14:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F348606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 14:02:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=CU2/p5Un;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nazal8Uz
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=JF6jGe8e;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VkD9niRi
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B92954055F;
-	Mon, 21 Dec 2026 14:02:55 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4831940555;
+	Mon, 21 Dec 2026 14:02:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RBD_o5EliiKP; Mon, 21 Dec 2026 14:02:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9F15D40574
+ id ALmzEXTduIjD; Mon, 21 Dec 2026 14:02:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6CF5B40563
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797861774;
-	b=Th19xqO0R/F8hahyQY+uC73fSHpvbmETL++5pG1nFocBuBTGFh8b0PoWBOJrXE1QpimQ
-	 +H1HpSosez1O3jUIN0TNoqWfWxQJrRVlSTCB7kdZMNArghn+DT4uavMxZTWtuorzXbOjM
-	 nUGUdEdIp73rgkEIPkpajSS77Miwz4bWdF6cjTEUOMCTT8ovuhl23H09rURyrvRStUne3
-	 BbIYEOcM+I526HkPQNfL3iH9whDLjiE0ytMIucROQwTFZVFwFwI/G9XG1cXw31Xv/tVmM
-	 oB7jAAWBN/hxPeXyGSV4V1KMeeE/lb6g/lL1K/HCIpopr/xVgr4IJiB/+rXh2W3GJXA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797861775;
+	b=ErgFe+PJC3hILPC5ugAoVL71pgL3TsbMVhICZthcqMUck+07oPxAUhVl8hCGUXQI7/hp
+	 cL01vJSB4S6z9sicAFHrVBItW1E5wIwTalPWknjsD3EJQNHaUBYuQOvUsqiOSYYES5Pff
+	 fCNJ74d/NbAUSmy+f0c9mz69l7aFNTACnAcVWUYStIeIlFN9K3YUXIc8FXJGDhQg5gdVc
+	 bzQ3UxcJhVHuVQe+SgKuT5U8Ar5UNJKFzbji/HjLNk92T9c+W712GQfgxTB10MieUlLcU
+	 XexMAY3IU3G/TNAU444oMXnoftzA+J9SRvAwuZjP9wxz/29DiqbhIIeyBdpF5SKdv9A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797861774;
+	c=relaxed/relaxed; t=1797861775;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,104 +33,104 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=CtcBiLRO9+wGrQnNJHnO6bSph+rbQxwcykHlus5hImM=;
-	b=JoITJiXYdwank+/Ll1vLq6bLsWsTkzj7zqiwsR331u7jWO548tNYmFJX4b3cxFGUuKY9
-	 dQWPYeLktoVTrwMUyuv2D33eiua0ySE5/lxuuBJAzqOGaKOVqJ+OhNIXzvw34ghJDVJcE
-	 Sme8MhYx6Q41awZbvQG8hfPNjn16CmzGj0ETpLxK+JdW7LlBBKFHF4dEnEYnS6VNMtyJ/
-	 T1MAULiK62vm0aEisAtsKrb9goo0V21idIE4tgquN2Laky209VrToVyHRfn2ZfzfGk1OK
-	 ilMqEp2Q9mammCF7OHLdKBhKxPy4RyWnSYAUeXb5tPIGA9IJ18XrVkidMBsT9ZoGUuA==
+	bh=Hc+nV8khEK39ZmDEE61yYdFSsBHJMsxQe3PNKqzCQ68=;
+	b=hJGGOHvei5nlZyWWgv4NzYzsOEmPlitTDO4Xd/WOeBcYex1/0+MNlL0Pbqu8S0xCMVnN
+	 vF87FYGFpmLnbcQzWV0m1YPiG2qXtzrverpYi3cl2SUPV117a15roWM/4Y6/cTt6xGDG5
+	 rkQxlfnv1Y+wZmKzoI+HERBA/UtVDT/OA/WUxJK0E9EesEheGyGHWSE3u/XPdS+x96yQv
+	 qiiOGMR3ARt0x1NISrUBIjt9XbB0Y/k3NibuuhvnZIpTnbTAhy5JX3kZHhDzFFtITexVh
+	 ygpyRsHlFF4zEZcReEj42p/zLqfwXlvQ/2UdlFGg4t8URrl/sNJOblYLtBDz0afIDKw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797861774;
-	bh=CtcBiLRO9+wGrQnNJHnO6bSph+rbQxwcykHlus5hImM=;
+	s=default; t=1797861775;
+	bh=Hc+nV8khEK39ZmDEE61yYdFSsBHJMsxQe3PNKqzCQ68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=CU2/p5UnJVYVX8fxY4FQ7kbptjdWrmaGs+Da7NdnUcJiKJIi59lpKlCRhiCA8ZbDh
-	 N+wBQLm+Ii5uN7bmsojoPp2gDCQw/XWyoh/oxEgzkZ4zhY3wWGYWYXRpMSSuhw0on2
-	 xfAyaMW/MluKxnq4UNZyBaQrVz72KUjKtyyB2Xsp3/LNwem59v0aFFQCINKRfsig9n
-	 sjAZSev3fFouF5tsC+gH++RhMtcykvQQUbQJVYX7TSpBhFX+r2/utQXFdm+C/qYrnr
-	 4v8/ABmHSIpAHPs8Pk2nb4LWlxBqlATsShQSwuRgUHePs9lA0hY6RUAq3gRqesUqsV
-	 UwjFzwMPJ4wkA==
+	b=JF6jGe8eCJ0PJc79SChpv2NxXKEduBiKgqz65YiHDTlsG+ZGvcahkieCAXN/z0zfq
+	 USRyGvqiaOrB63oHFLPWY/Jn8ogYyAEx+jHI8UocTDH7HfB/KxSXs0sqAO8oEI3uFg
+	 ruB9VSSuqVlR3nDNprzqXc+b3UON/UGCGy9wr+8QhE1UiFRmn45zNQZ6wvQKBR+hSZ
+	 jAb9wdy4eBMggiGsrTG8lfU47MP7kujgGwZYZ0Du/PsovYWAIpj+LOkttu50NoKRn5
+	 qIUTTGHAynGVqKGv3XaOli3GCtIRvpiCoTWqY22/mDnzeLdFsuENr6nHvAhoSkOrZr
+	 tWB/JBVcCKkuw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9F15D40574;
-	Mon, 21 Dec 2026 14:02:54 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 9F218330
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 03:08:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6CF5B40563;
+	Mon, 21 Dec 2026 14:02:55 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 62BC8105
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 03:08:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 9147780D3F
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 03:08:41 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 49224605FD
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 03:08:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1XdkAgDm8XYj for <intel-wired-lan@lists.osuosl.org>;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9KXsqHo7Fr84 for <intel-wired-lan@lists.osuosl.org>;
  Mon, 21 Dec 2026 03:08:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C224780C84
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1131"
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6414160613
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1135"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1131; helo=mail-yw1-x1131.google.com;
+ client-ip=2607:f8b0:4864:20::1135; helo=mail-yw1-x1135.google.com;
  envelope-from=jameswidner2@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=Nazal8Uz
-Received: from mail-yw1-x1131.google.com (mail-yw1-x1131.google.com
- [IPv6:2607:f8b0:4864:20::1131])
- by smtp1.osuosl.org (Postfix) with ESMTPS id C224780C84
+ header.a=rsa-sha256 header.s=20260707 header.b=VkD9niRi
+Received: from mail-yw1-x1135.google.com (mail-yw1-x1135.google.com
+ [IPv6:2607:f8b0:4864:20::1135])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 6414160613
  for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 03:08:40 +0000 (UTC)
-Received: by mail-yw1-x1131.google.com with SMTP id
- 00721157ae682-8b4e04eda5aso27022057b3.1
+Received: by mail-yw1-x1135.google.com with SMTP id
+ 00721157ae682-8b8fbef93d8so4094487b3.3
  for <intel-wired-lan@lists.osuosl.org>; Sun, 20 Dec 2026 19:08:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797822519; x=1798427319; darn=lists.osuosl.org;
+ d=gmail.com; s=20260707; t=1797822520; x=1798427320; darn=lists.osuosl.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=CtcBiLRO9+wGrQnNJHnO6bSph+rbQxwcykHlus5hImM=;
- b=Nazal8Uz0ctdaCq0R9ZYENu7ex1OysvkyHS3DlXgV9yhztxOxISmCZaOBAyYOPwKSj
- FMnQjit0iuFDXI0SEuw3bv5JdRcjgD317kdX33Mza3qLTyG/fDcyUHPS9WEibrootqNW
- sVneTOep4gIRBAPky8icoxVi/m1Fyki/DUsLa7yrRnWQ713SOEiBgWwY65H85gjPVEHW
- gK4RDyK7XBk+FTyygaZpO+2UUWo0eu7dyg/M18NPBRCKdqvaCr4yMNR24ECP7m3mcfsG
- BeWQ0NUtxZ0d5RGzqoWpXczoEwvplFIYpaBp+qiDlJve98Wbm0Y8ELevF8yaKqRlyC5D
- Xxvg==
+ bh=Hc+nV8khEK39ZmDEE61yYdFSsBHJMsxQe3PNKqzCQ68=;
+ b=VkD9niRiI/c9TCPEwIGsFW8r/pyjTqNzyTYi9m5S8ua2wlkujKmx6ABgbFMmRFrPQu
+ zuXT3Go5HUTthWnULydmp9/xchrF3X4OhNNRe/xjOTj/hrDzRj5rfVUDEM5P9iLHC/l4
+ lVJEKiO1YA3Qjcr2/V67AMf4+dIbbcOuffgGdX8grsrg5wfBuBSZKRRCSgwGwSVnUkEO
+ GPCEpVSd6UUlGzzWVaZoc7jjNLo36oHIUCjCrF5r+fohmTIu73yTzRhibPUwRF53YYiX
+ Cvq1U6AncP0xtOysaMgGTKYA8AWo/j7JulkJg/qiQlajL0a1Tb+47vFo8JCKEYX0xgLw
+ zmAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797822519; x=1798427319;
+ d=1e100.net; s=20260707; t=1797822520; x=1798427320;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=CtcBiLRO9+wGrQnNJHnO6bSph+rbQxwcykHlus5hImM=;
- b=mFKZfTLA10jM3GuhTm/x9v+MII45LJdyX+OLvvwYcyRaHM74xwxGrBvC3oUZSk8bvk
- B+IGS37oBUUmWtUU/9EAQ3+kzjraDPOakYTNnlJk0hP4s0e9KSwscF6fdagixRxK2HI5
- IpdwQEPO/AdHi5puipn3eB7rTB/SItNi5ORCQgMU2gDY0BzO6ZWCit4xTqWnENSku0LH
- 8SVdofvepq4FshKaOM7LwBfyVpdxRuke+vYC4OGwEMMAFT2IwGhivjfNBTbgRJ4gcAyh
- oKVlCzKhqEmL28DURwTp/BptiFQSnXUU+LRPACfdVzt1GvexDGEG117Bvfr0xZ4j4MmB
- 5upQ==
+ bh=Hc+nV8khEK39ZmDEE61yYdFSsBHJMsxQe3PNKqzCQ68=;
+ b=Q1WCSngHkk89+2Ibi+DkdEENbQs8LGYGRle/hXE7xnVuvSxjGh9Y2xmoj7Uo4wQKZ0
+ Is2McXtvapE+g4rlqTIKPUTHRmcvV7QsrMOSibxqrLnsDC4dpVKEYz0a/iGV/IayY8xO
+ LCrTb0er3Lu0jwhyclOF+gBozI7Uc5QY3E+inBJpwNFIHVmBGD+7sG9s1hH8dQ+VQ10R
+ kPpi9BEmWsEdF/gFWEPRc1lkZNWocpGzSjrEDpoGm3Ci3/uEspERQ26XsawhsT/9xcjK
+ WudPYivGkl/u9wB5UD7Jy3HMbLZHxXdxRUatUpdCDJnsnB9Tt5FCZ2I0xHlUvcMHcnR3
+ +RnQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFruudOuySltM4/MDzC2CBW3CeEFKpAXtkdjTW0/TkeVzjpBYacp5aOzWIyNQ2cRVguAiJXvePc4Qdql2OiEsg=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uEGD4vCUVzF/Y/Wjux8tsJUJ822xAiVUSRZePadZwYV/Ps3qvVf
- rzGn0V/ebTfJMCLwhXAxBARFwQ8I0L0d9DkulJlr/UKtA9pBmIDWKWqi
-X-Gm-Gg: AZFdTZc7jjUzQNEstzEpXivJ69C+0DtIw61ktf9Efx2jz1/RtQXlAiN5u3+WoJNzszn
- M6yuUWz3tnZOXH0a81oPJV/ObV499dz2kmplJA4ucK+Y+SrXIEf+O0TvkNGIl9y3nZHrsP/Ln6m
- HxdJExzuztBSaYdslY2n9GjNFahwNNaYMBMk7PQIAC1PZ9yIu1BNkPL2hQ90WNJSvl3Nbt6UiOn
- wlIzEhoUEj11z/dCBSkFG2743kfc/fhkmjD91hTDRCwRx4TCsoFzS6ghSaD/4xc/hmEZqoapYzG
- crjPs/w4TB4WEHkHgLOeW4Fq01nzI6UhTnUH0ZLMFU/Ly+oSs++ryKqQXa7o9ldHgRNDrOzGZQv
- +OGStCVb85MGCB/AV2tZgHihSrf8uceezMFVKOv72edGrsmzzBvfIPDGTXg5hBsnDNlpgOSAUJE
- LRifyp8vcvbMc+Z6+unhMjKz8C04AvHhoUIhzjJPNOmgi7xfid2TsHexAUG82yBVGMcWgIkPWzh
- Uv1U1EblyPiZPCD4MgeavXJHQss8UVscJKnr9vv5g+pHhERA4TKVAVm92ERLrmBqu5pofpqvBL7
- sUeTMeNopqanDt3OxcYObyxMS3LdljN3sBo72jp2XPJr5cCj5rdhhkmdwB0JrwwpJ3Cmah3s5wI
- 5T+7qOg==
-X-Received: by 2002:a05:690c:6893:b0:8b8:fd41:7420 with SMTP id
- 00721157ae682-8b8fd418793mr7081187b3.22.1797822519201; 
+ AL+hErFKUBKKNuaKSl9uwXj4vFZ2lvXVa7g2JTUf6YeNyNXG/5Tg6cXNG56Fq6op/1Wuj+RtRKtMla6hgJ5H42e8ka0=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uH/JWgCbmqc/DCIN3jOmIthckdGc5BdL7AZfVpJ6q8fHh44GqOs
+ KzhYGASCTcBbkDVP0Ui4nXjPC4ZqKoY9oj2u0+f+XZ/3owNAchS3ZzoM
+X-Gm-Gg: AZFdTZdKx7f2c+RmPvlunwY16CHiSuk5nJaXHQeJb1u2OnOBUuIW1l9AOQEu1v8s8uI
+ 2oJ5Wlfqka0+2a5s5oEKIYtoEaqpzDrS0Y1A+gq4zv53uYS6hbyrjTDGjpYfnemgwWvNkfxbTPw
+ lkVSx0YNRW/mroda3sCGwQ6Rva4ooF/s27U/1XaNew7RjPp1+FlC/uH7Vop8rlRQLmumgqgalVh
+ 5rb196UzQIDjVhw3XVw+Cb5eXaNN0552HX8acagEsiWIMRBXszmyeFa8mCturWQNg/rAaCEk/vj
+ n1M3NAl2fsMM9DjqP6OnN8yeOiYtHApNDEbMM9/lDOBXfsQsZrf/mMeaY7Bie/tnR2d0uBTkZS4
+ BMz2G41pCStl87Ul0oP1f+Bi0BaokMqCCImOwcZ33PpLd835wzzvzPVVrb4RHp4gAkhJ15Qwy8N
+ siuBKObroKf/Nt7vQaK9evFxMyNxeEKl1esjcrPeDgAAUzPcdG3GAOqUdm160h8Fr3cbp8Ss7FJ
+ /JyOPPakXn0af8PRR5v9PWnS0OESSdEYwm7uNG0rE4idcXVHbu68x3xkWcEmFnLLDhdDtgEqwfv
+ 1ZdBGsIQxNe6uva53yHz7ZF/MNgav/BoEeeHvMk3EwpMEql/kvtC43y/IOpT/fDCkGBPIIEjsSv
+ Yg+hUhQ==
+X-Received: by 2002:a05:690c:a618:b0:8b3:500a:99e4 with SMTP id
+ 00721157ae682-8b8e4d9a2afmr13788867b3.16.1797822519899; 
  Sun, 20 Dec 2026 19:08:39 -0800 (PST)
 Received: from mm-saas.. ([162.142.111.32]) by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b8f6cbab58sm15724897b3.8.2026.12.20.19.08.36
+ 00721157ae682-8b8f6cbab58sm15724897b3.8.2026.12.20.19.08.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 19:08:37 -0800 (PST)
+ Sun, 20 Dec 2026 19:08:39 -0800 (PST)
 From: James Widner <jameswidner2@gmail.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>,
  Przemek Kitszel <przemyslaw.kitszel@intel.com>,
@@ -149,9 +149,10 @@ Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
  Avinash Dayanand <avinash.dayanand@intel.com>,
  Jesse Brandeburg <jbrandeb@kernel.org>,
  Mitch Williams <mitch.a.williams@intel.com>
-Subject: [PATCH iwl-net 1/5] i40e: restore DCB state when port Tx suspend fails
-Date: Mon, 21 Dec 2026 03:08:31 +0000
-Message-ID: <20261221030835.2626358-2-jameswidner2@gmail.com>
+Subject: [PATCH iwl-net 2/5] i40e: clear ring channel pointers when macvlan
+ setup fails
+Date: Mon, 21 Dec 2026 03:08:32 +0000
+Message-ID: <20261221030835.2626358-3-jameswidner2@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221030835.2626358-1-jameswidner2@gmail.com>
 References: <20261221030835.2626358-1-jameswidner2@gmail.com>
@@ -172,98 +173,65 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-i40e_hw_dcb_config() sets or clears I40E_FLAG_DCB_ENA for the new
-configuration and sets __I40E_PORT_SUSPENDED before it asks the firmware
-to suspend port Tx. If Suspend Port Tx fails, a PF reset is requested
-and the error is returned, but both changes are left in place.
+When the first macvlan with L2 forwarding offload is added,
+i40e_setup_macvlans() sets up a pool of channels and stores each one in
+the ->ch pointer of its Tx and Rx rings. If a later channel cannot be
+set up, i40e_free_macvlan_channels() frees every channel created so far
+but resets the ring pointers only for channels with a macvlan bound.
+None is bound yet, as i40e_fwd_add() binds one only after the setup
+succeeded, so all those rings keep a pointer to a freed channel.
 
-This path is reached by a dcbnl request with the firmware LLDP agent
-disabled. A PF reset does not clear __I40E_PORT_SUSPENDED; until a later
-DCB reconfiguration does, i40e_vsi_stop_rings() does not wait for the
-queues to be disabled. I40E_FLAG_DCB_ENA keeps the rejected value until
-the requested reset has run; the rebuild normally calls
-i40e_init_pf_dcb(), which clears it.
+The next time one of these Tx rings is configured, for instance when the
+interface is brought up again, i40e_configure_tx_ring() reads the queue
+set handle, the channel type and, for a VMDQ2 channel, the VSI number
+from freed memory.
 
-Save the previous flag value and, on failure, restore it and clear the
-suspended bit before requesting the reset. To do that, move the reset
-request from i40e_suspend_port_tx() into its only caller. The VSIs stay
-quiesced for the reset, as before.
+Reset the ring pointers of every channel before it is freed.
 
-Tested on net with a KUnit run of i40e_hw_dcb_config() in a QEMU guest,
-the firmware replaced by a stub that fails the suspend: the bit and the
-flag stay changed without this patch and are restored with it. Not
-tested on hardware.
+Tested on net with a KUnit run of i40e_setup_macvlans() in a QEMU guest
+with KASAN, the firmware replaced by a stub that fails the second
+channel: without this patch the rings of the first channel still point
+at it after it is freed, and KASAN reports a read through them by the
+test; with it they are cleared. The kernel's own read in
+i40e_configure_tx_ring() was not observed. Not tested on hardware.
 
 This finding was researched and validated with substantial assistance
 from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
 Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
 and take responsibility for it.
 
-Fixes: 4b208eaa8078 ("i40e: Add init and default config of software based DCB")
+Fixes: 1d8d80b4e4ff ("i40e: Add macvlan support on i40e")
+Cc: stable@vger.kernel.org
 Signed-off-by: James Widner <jameswidner2@gmail.com>
 ---
-The requested PF reset did not run in the test (the service task was a
-stub); that it clears the flag but not the bit was read in the code, as
-was what skipping the queue-disable wait does on a running port.
+The failed setup also leaves the main VSI stopped, because
+i40e_fwd_add() returns before i40e_unquiesce_vsi(); this patch does not
+change that.
 
 The test code and the logs are available on request.
 
- drivers/net/ethernet/intel/i40e/i40e_main.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index abbc71e81..4c092c6f4 100644
+index 4c092c6f4..809ba504b 100644
 --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
 +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -6870,7 +6870,7 @@ static int i40e_resume_port_tx(struct i40e_pf *pf)
-  * i40e_suspend_port_tx - Suspend port Tx
-  * @pf: PF struct
-  *
-- * Suspend a port's Tx and issue a PF reset in case of failure.
-+ * Suspend a port's Tx.
-  **/
- static int i40e_suspend_port_tx(struct i40e_pf *pf)
- {
-@@ -6882,9 +6882,6 @@ static int i40e_suspend_port_tx(struct i40e_pf *pf)
- 		dev_info(&pf->pdev->dev,
- 			 "Suspend Port Tx failed, err %pe aq_err %s\n",
- 			 ERR_PTR(ret), libie_aq_str(pf->hw.aq.asq_last_status));
--		/* Schedule PF reset to recover */
--		set_bit(__I40E_PF_RESET_REQUESTED, pf->state);
--		i40e_service_event_schedule(pf);
- 	}
+@@ -7799,8 +7799,8 @@ static void i40e_free_macvlan_channels(struct i40e_vsi *vsi)
+ 	list_for_each_entry_safe(ch, ch_tmp, &vsi->macvlan_list, list) {
+ 		struct i40e_vsi *parent_vsi;
  
- 	return ret;
-@@ -7013,6 +7010,8 @@ int i40e_hw_dcb_config(struct i40e_pf *pf, struct i40e_dcbx_config *new_cfg)
- 	 * and suspend port tx
- 	 */
- 	if (need_reconfig) {
-+		bool dcb_ena = test_bit(I40E_FLAG_DCB_ENA, pf->flags);
-+
- 		/* Enable DCB tagging only when more than one TC */
- 		if (new_numtc > 1)
- 			set_bit(I40E_FLAG_DCB_ENA, pf->flags);
-@@ -7023,8 +7022,14 @@ int i40e_hw_dcb_config(struct i40e_pf *pf, struct i40e_dcbx_config *new_cfg)
- 		/* Reconfiguration needed quiesce all VSIs */
- 		i40e_pf_quiesce_all_vsi(pf);
- 		ret = i40e_suspend_port_tx(pf);
--		if (ret)
-+		if (ret) {
-+			clear_bit(__I40E_PORT_SUSPENDED, pf->state);
-+			assign_bit(I40E_FLAG_DCB_ENA, pf->flags, dcb_ena);
-+			/* Schedule PF reset to recover */
-+			set_bit(__I40E_PF_RESET_REQUESTED, pf->state);
-+			i40e_service_event_schedule(pf);
- 			goto err;
-+		}
- 	}
- 
- 	/* Configure Port ETS Tx Scheduler */
++		i40e_reset_ch_rings(vsi, ch);
+ 		if (i40e_is_channel_macvlan(ch)) {
+-			i40e_reset_ch_rings(vsi, ch);
+ 			clear_bit(ch->fwd->bit_no, vsi->fwd_bitmask);
+ 			netdev_unbind_sb_channel(vsi->netdev, ch->fwd->netdev);
+ 			netdev_set_sb_channel(ch->fwd->netdev, 0);
 -- 
 2.43.0
 
