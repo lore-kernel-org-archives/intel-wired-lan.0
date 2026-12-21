@@ -2,127 +2,134 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F14606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 14:21:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620F9606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 14:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=El1sokdE;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VVAx7Qm7
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=f0+q9AqN;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xw+Nydxb
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 02ABE4055C;
-	Mon, 21 Dec 2026 14:21:14 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 360BF405B5;
+	Mon, 21 Dec 2026 14:52:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fmWC7bqdDSLy; Mon, 21 Dec 2026 14:21:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 138DA40526
+ id Rwit1Uqam0iQ; Mon, 21 Dec 2026 14:52:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9515B405B6
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797862873;
-	b=sJeUVb6xuM86N6DgHOcNByyX85DQJU87LJcsN7NzxvH+a4NwsOmRAHqHdwBImDjbU7eB
-	 IJr5o43r4eJ7xnyIh0R22ylfHhtG28mJHYL+mlHZVU0cwTFf9CTEvlSIE5auPTj6dMi9y
-	 a9RmPXs7OksRJvXGTe3cPrIzL0g1CamK2XWjFF42H6aBIBKKFxd2V2aoZLq3ySIcBNTkn
-	 dcDT6bSsNrM5kte9ygS5O5YsySHvnA/Pgtum9yhqppXHY2xIAPv3+I/nvkklo2Ta6/422
-	 P5i+qEqi9jsrhsQdIhZrBllywjsBTo1UqG9ItIVgI1YTKdUK7JwNCtmK3CDfTfclhzA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797864769;
+	b=cCIZjIcRDRdNj00DE6LhVepyk7WJcZdIxJFncz/ZsXKQ+dhoO1uWXxZL90ZT3J2ZMQav
+	 bwOHLRJr5GOoLe2cgg5vq9GmcQdrdrrQX2EKxYxCD63Qlu6bCVqm5JMg4uFfqn7LeyP7F
+	 3z4QX2Pv2PDuUddaxOdcGzkfmn8qHyZ7xBLCJi9CuEsOH3BNlp2OO23doXwYpU+XEcElp
+	 Dwy+kMqVqGnFSS1XozWharF99sGsfi+idjF/k9x/y7zzLOgajV4JxIuQVTckDDTBZz+4d
+	 P4YuiOPLSkGUgS/pJPZhlG5yQzf/olAVxGqEVm0ijyr8TBn01FNbHcfzmAE8k2Z0pbw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797862873;
+	c=relaxed/relaxed; t=1797864769;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:X-Envelope-To:
-	 DKIM-Signature:X-Envelope-To:Received:X-Mizu-Trace-ID:X-Migadu-Flow:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=RseiOP2L1SToL9i83oLpyEhtmvxHrrUjsThJoPqfw7I=;
-	b=BjvmhMtmCEGMg/+AyHcWXw3zTgDkEl2DVAVvjzu6jgn7QTMEz4nEQLKr6MRplFYb0qXy
-	 zlUujdHKK7iSq5Nxfr3vlEf3gMDV9CeVOSU/K+NIxkwF0XX0w7EA94+gekxrHMgzTpe4N
-	 AW7dZIwMmA1c6kwxUoOVy9Pv33DPusuw85Ta38aQM/WNWBgfjnWPUbDbb5Tb1x0122+zG
-	 fnyLpKsrWB2R8CeHSaII+8hF4S495PoG0ABEmu/uwAAyl1ahNV1XxDlMor/ezJtYFcJkK
-	 8YujpY8Q93yLgEbSe5aHxo72aqLH7T17pkWsMjiSOtoK97uhkvuZHF2PPJ6okXhMuKw==
+	bh=ID3NWMrBoW1ZzRIdO0XROU+9YK+XDA0VdRg6Dz01++o=;
+	b=jeYnXLVYzCVTr4ieHF/UZlr+7uMgUpTPoVWThw3zxtTHV3lp8GLuhe4z7cGASK8yVT+2
+	 +GyfTS3ZYmyQdn22InvfEOrX+jXcwLdxPUA4lDtMAoMLhHUycyHNjk6CvT4aIpCLXdDUO
+	 zWs+/0yf24ZLvq21K13CLozA78eTZmaqNG4NH4EBVnUeNUrVYslkBNMMYYp4kg+DCHUCz
+	 /Wm4Y2v9/Z26iB8EqOSuhD5G0E0RlFf3lLQAguuNVzmkFAtkIevMK5qFk9aBqR/laJAs9
+	 equ3QdAdw0h0qEbEXtaDE5g/tbplFR2AhZ0JwpwuSp/OS2b7Khd+P2x1ZGgWzM3bIBw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VVAx7Qm7;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797862873;
-	bh=RseiOP2L1SToL9i83oLpyEhtmvxHrrUjsThJoPqfw7I=;
+	s=default; t=1797864769;
+	bh=ID3NWMrBoW1ZzRIdO0XROU+9YK+XDA0VdRg6Dz01++o=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=El1sokdEjG10mFljsQJcrwCYDGeQofsiuf2nTWBEYa2GsEwNAk17RkO09Cx7lhKnQ
-	 29gWXh8KbC9WwvU3MHq45+73BaWQS5aAWd1C9HQ8eVw9BlrfM8H19uSniyM6LNIONU
-	 6VVWF/6f113woWbfzGPwzxAJFAR/FniNOcc6WRx6Cz52rTTGYh2NL+6CtkeOWCDtJz
-	 a0yTBklLXhfSUmpBkZU97B7VZittIsTbp9q3drJK5/zSWAem7wVSQuZMJOjd85gEM6
-	 akG2YHLemujBKEPI9GXy9DDAAcKGL6VLEx+WnMmeb0Zh5VnTH50sLNE3ufjpDxFGLm
-	 +pqIq9FG1mDUw==
+	b=f0+q9AqNXOHhNjdn5hcYbPLBMThTh92G+1M77jpD3fTWzeCICYpzgJ+pKYsVQNljR
+	 nxXLeZrQdoteIcAQfmIgVWraiIxpMPlbxQid8YL7tVCOa8bpHA5kOP+ZEN7vXVUqto
+	 uuPUFkmEuGu/DUXX0fAyGm0vepwQwzcfg8SpBbYdXCCF/4SI32HhhNb5lkk60Je9oK
+	 XO46IbDQFD4moQw9ueUitpTjgbAUJ73NI7jw1r8XsN2/NFACeN2aW1Vn/Cds9r0yOl
+	 8G2gxIkTwWxA/n4igLlYLNFHd9FNTesN657ramCneXGX5AXQfUP9alEIFobm4osFF5
+	 +uO6cly9BjVVw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 138DA40526;
-	Mon, 21 Dec 2026 14:21:13 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id C971AF3
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 14:21:11 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9515B405B6;
+	Mon, 21 Dec 2026 14:52:49 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5174F6C
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 14:52:47 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id BAA6D40523
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 14:21:11 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 2E79B40103
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 14:52:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rnuJvcN6rsue for <intel-wired-lan@lists.osuosl.org>;
- Mon, 21 Dec 2026 14:21:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1A0F140531
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2001:41d0:203:375::49"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:41d0:203:375::49; helo=mta1.migadu.com;
- envelope-from=vadim.fedorenko@linux.dev; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256
- header.s=key1 header.b=VVAx7Qm7
-Received: from mta1.migadu.com (out-73.mta1.migadu.com
- [IPv6:2001:41d0:203:375::49])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1A0F140531
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 14:21:06 +0000 (UTC)
-X-Envelope-To: intel-wired-lan@lists.osuosl.org
-DKIM-Signature: a=rsa-sha256; bh=C3r4J6uofI7U+QK5eO0dSDMx0XPTjcDuDq0JvNLi4Qw=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797862864; v=1; x=1798467664;
- b=VVAx7Qm78FQSyhJAtm4Nu2x4uxdIvUrhb1cy6N5YVytHoBXdSYxg4nCeshslnoq3Hrme02m9
- R+kdVtYkVYwtGa/bVdbA+c/t7L1+1hXs4k3L7XAqJ5VjePW4EOWpUlaaWP97DQBWg3inL6776G7
- NXOeX4dCq+/wxjjOgwvrt0Bw=
-X-Envelope-To: intel-wired-lan@lists.osuosl.org
-Received: by smtp.migadu.com with ESMTPS id 5b30f99ce61237fb;
- Mon, 21 Dec 2026 14:21:03 +0000
-X-Mizu-Trace-ID: 5b30f99ce61237fb
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <44582a1f-2710-4b6b-9bab-b9f19d5b44b8@linux.dev>
-Date: Mon, 21 Dec 2026 14:21:03 +0000
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id AJLFFjZc3AqK for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 21 Dec 2026 14:52:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org C4F984009B
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=192.198.163.14
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=192.198.163.14;
+ helo=mgamail.intel.com; envelope-from=tomasz.lichwala@linux.intel.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=linux.intel.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=Xw+Nydxb
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id C4F984009B
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 14:52:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797864766; x=1829400766;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=ID3NWMrBoW1ZzRIdO0XROU+9YK+XDA0VdRg6Dz01++o=;
+ b=Xw+NydxbLZ22GzNj0qD+/oQ9T5orQyX9iuozO7BoLJjdvftmeS1UTceK
+ BCfo0vYeERVVnEwEGrSoJPYUyZRaScjztq3a0wfmNBMZpMVu8FQog/29R
+ kulwhAuOWhWkelPsTwCSt3G2AaQKzVj9S+P2OXFtoUuwEQ13monsHMKpE
+ glEhwwD7OxK04hQEnfjbodQUA8DZT+tEN76LTjzFdsuV5SJr9v0alLbIA
+ Tr5bYhaztYNNny+cCYoYHAxD3LxAHjjvHpr6YTyVxF4yqRmQvreMlyohN
+ LhOsl59tvWmwdojkEc9S8/AhiKe0ws23MiVXnesTLFWBvr+Afk4hh6Y2T A==;
+X-CSE-ConnectionGUID: 7YMpCMIORaqnuJ/7wDBiTA==
+X-CSE-MsgGUID: yPOkMIAISTKuYQ9fe3XP1w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6928495"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6928495"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 06:52:45 -0800
+X-CSE-ConnectionGUID: GX/ZQ/98Sd+ibX2ybLJUbA==
+X-CSE-MsgGUID: 1zCTyQikToCM23XVw38IRw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="19058187"
+Received: from linux.intel.com ([10.54.29.200])
+ by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 06:52:45 -0800
+Received: from [10.102.88.235] (soc-5CG4396XFD.clients.intel.com
+ [10.102.88.235])
+ by linux.intel.com (Postfix) with ESMTP id 9E4FB20B8CEE;
+ Mon, 21 Dec 2026 06:52:43 -0800 (PST)
+Message-ID: <5627c36e-7666-4831-b152-68db963a94d9@linux.intel.com>
+Date: Mon, 21 Dec 2026 15:52:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net 3/5] idpf: serialize PHC cache updates with clock
- changes
-To: "Ilichev, Konstantin" <konstantin.ilichev@intel.com>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
-Cc: "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
- "Korba, Przemyslaw" <przemyslaw.korba@intel.com>,
- "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>,
- "Salin, Samuel" <samuel.salin@intel.com>
-References: <20261219002359.3255522-1-konstantin.ilichev@intel.com>
- <20261219002359.3255522-4-konstantin.ilichev@intel.com>
- <e77687bc-f333-4342-b85c-39e63071d8f3@linux.dev>
- <SA1PR11MB661319739B937FA03773A914845A2@SA1PR11MB6613.namprd11.prod.outlook.com>
- <b4eef4e6-b7b3-447c-993c-1dfd6d95cb8a@linux.dev>
- <SA1PR11MB6613A80BF988B7468AA1C8D884592@SA1PR11MB6613.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <SA1PR11MB6613A80BF988B7468AA1C8D884592@SA1PR11MB6613.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH iwl-next v5] ixgbe: E610: force phy link to get down when
+ interface is down
+To: Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+ intel-wired-lan@lists.osuosl.org
+Cc: anthony.l.nguyen@intel.com,
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+References: <20261221121708.1124760-1-jedrzej.jagielski@intel.com>
+Content-Language: pl
+From: Tomasz Lichwala <tomasz.lichwala@linux.intel.com>
+In-Reply-To: <20261221121708.1124760-1-jedrzej.jagielski@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -134,171 +141,57 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 21/12/2026 09:37, Ilichev, Konstantin wrote:
+
+
+On 21.12.2026 13:17, Jedrzej Jagielski wrote:
+> For the E610 family, similarly to the E8xx adapters, the default behavior
+> is for the PHY link to remain up even when the corresponding OS interface
+> is down.
 > 
->>>>> The PTP auxiliary worker can read the PHC before a settime or
->>>>> adjtime operation and publish that value after the operation has
->>>>> changed the clock and refreshed the cache. The old value is then
->>>>> published in the adapter cache with a recent jiffies value and propagated to
->> Rx queues.
->>>>>
->>>>> Tx and Rx timestamp extension uses the cached PHC time to
->>>>> reconstruct 64-bit timestamps from 32-bit hardware values. If the
->>>>> cached time is more than approximately 2.147 seconds from the
->>>>> captured timestamp, the extension can select the wrong 32-bit wrap.
->>>>> The Tx freshness check can accept the stale value because its jiffies value
->> was just updated.
->>>>>
->>>>> Serialize clock changes and cache updates with a mutex, which can be
->>>>> held across mailbox operations. Hold it across both the PHC read and
->>>>> the cache publication so that an older read cannot overwrite a newer
->>>>> cache update. Use a separate spinlock to publish and read the Tx
->>>>> cached PHC time and jiffies as a consistent pair without waiting for
->>>>> the mailbox under that lock.
->>>>>
->>>>> A slow settime or adjtime mailbox transaction can delay the periodic
->>>>> refresh even when PHC reads use MMIO. The design relies on timely
->>>>> control-plane replies: a prolonged stall can cause Tx timestamps to
->>>>> be discarded and Rx timestamps to be extended from a stale cache.
->>>>>
->>>>> This does not synchronize packet timestamp capture with clock
->>>>> changes or change the handling of slow or failed PHC reads or
->>>>> lockless per-queue Rx cache access.
->>>>>
->>>>> The issue was identified by GitHub Copilot through AI-assisted
->>>>> static code analysis. It has not been observed on hardware, and the
->>>>> fix has not been tested on real hardware.
->>>>>
->>>>> Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
->>>>> Signed-off-by: Konstantin Ilichev <konstantin.ilichev@intel.com>
->>>>> ---
->>>>>     drivers/net/ethernet/intel/idpf/idpf_ptp.c | 83 ++++++++++++++++++----
->>>>>     drivers/net/ethernet/intel/idpf/idpf_ptp.h |  4 ++
->>>>>     2 files changed, 73 insertions(+), 14 deletions(-)
->>>>
->>>> [...]
->>>>
->>>>> @@ -382,8 +386,10 @@ static int
->>>>> idpf_ptp_update_cached_phctime(struct
->>>> idpf_adapter *adapter)
->>>>>     	 * These values are used to extend Tx timestamp values to 64 bit
->>>>>     	 * expected by the stack.
->>>>>     	 */
->>>>> -	WRITE_ONCE(adapter->ptp->cached_phc_time, systime);
->>>>> -	WRITE_ONCE(adapter->ptp->cached_phc_jiffies, jiffies);
->>>>> +	spin_lock_bh(&adapter->ptp->cached_phc_snapshot_lock);
->>>>> +	adapter->ptp->cached_phc_time = systime;
->>>>> +	adapter->ptp->cached_phc_jiffies = jiffies;
->>>>> +	spin_unlock_bh(&adapter->ptp->cached_phc_snapshot_lock);
->>>>>
->>>>>     	idpf_for_each_vport(adapter, vport) {
->>>>>     		struct idpf_q_vec_rsrc *rsrc;
->>>>
->>>> [...]
->>>>
->>>>> @@ -625,10 +666,16 @@ u64 idpf_ptp_tstamp_extend_32b_to_64b(u64
->>>> cached_phc_time, u32 in_timestamp)
->>>>>      */
->>>>>     u64 idpf_ptp_extend_ts(struct idpf_vport *vport, u64 in_tstamp)
->>>>>     {
->>>>> +	unsigned long cached_phc_jiffies, discard_time;
->>>>>     	struct idpf_ptp *ptp = vport->adapter->ptp;
->>>>> -	unsigned long discard_time;
->>>>> +	u64 cached_phc_time;
->>>>> +
->>>>> +	spin_lock(&ptp->cached_phc_snapshot_lock);
->>>>> +	cached_phc_time = ptp->cached_phc_time;
->>>>> +	cached_phc_jiffies = ptp->cached_phc_jiffies;
->>>>> +	spin_unlock(&ptp->cached_phc_snapshot_lock);
->>>>
->>>> so now every txq worker will fight for a adapter-wide spin lock per
->>>> each TX timestamp? this lock will be contended on any meaningful amount of
->> traffic.
->>>> please, consider using seqlock to not starve readers.
->>>
->>> Thank you for the review! I agree that an adapter-wide lock would be
->>> concerning if the Tx queues took it independently on the completion
->>> path. However, I don't think that is the case for this patch.
->>>
->>> The only reader is idpf_ptp_extend_ts(), which is called when a Tx
->>> timestamp mailbox response is processed. Those responses are handled
->>> by the adapter's mbx_task, rather than by individual Tx queue workers.
->>> Consequently, the Tx queues do not concurrently acquire this lock to
->>> read the snapshot.
->>>
->>> The lock protects only the copy of the cached PHC time and its jiffies.
->>> It is not held across the PHC read or any mailbox operation. It can
->>> still contend with a cache update, but the periodic update runs every
->>> 500 ms, with additional updates on clock changes. The lock is also
->>> taken only when processing a returned hardware Tx timestamp, not for
->>> every transmitted packet.
->>>
->>> A seqlock would also be a valid way to read the pair consistently.
->>> Given the existing serialization of the readers and the short critical
->>> section, though, I'd prefer to keep the spinlock for this fix rather
->>> than introduce a retry loop.
->>>
->>> Would you be OK with keeping it as is? Please let me know if I missed
->>> another path that calls idpf_ptp_extend_ts() concurrently.
->>
->> If I read code properly, idpf_ptp_extend_ts() is called in a callback for message
->> processing, the messages can be sent by multiple vports in parallel, because each
->> vport sets up its own tstamp_task. Do all the responses end up in a single
->> mbx_task then? If yes, what is the performance of this design in terms of Tx
->> timestamps pps? I believe it's quite low with huge variance in latency of
->> delivering timestamps back to socket's queue...
+> Add function setting down the PHY config IXGBE_ACI_PHY_ENA_LINK bit
+> what leads to disabling PHY link. Make setting IXGBE_ACI_PHY_ENA_LINK
+> by other function dependent on link-down-on-close state which is disabled
+> by default and able to be toggled only for E610 devices.
 > 
-> Yes, that's correct. Each vport has its own tstamp_task and can
-> initiate requests independently, but the responses for a given adapter
-> are processed by its single mbx_task. The timestamp callback runs
-> as part of that mailbox processing, so the vport tasks do not
-> concurrently call idpf_ptp_extend_ts().
+> Now ixgbe_close() needs to share some of the ixgbe_watchdog_link_is_down
+> code so move the common part into the separate function.
 > 
-> The mailbox round trip and serialized response processing can indeed
-> limit the Tx timestamp rate and introduce variability in delivery
-> latency. The rate and latency depend on factors including control-plane
-> response time, batching, workqueue scheduling and the number of
-> available timestamp latches.
+> Align functionality with the implementation of the ice driver.
 > 
-> This patch does not change the existing mailbox processing. It adds a
-> lock only around the copy of the cached PHC time and its jiffies. The
-> lock is not held across a mailbox operation. Since the timestamp
-> readers are already serialized in the current path, I'd prefer to
-> keep the spinlock for this correctness fix.
-Ok, basically spinlock covers two u64 writes and reads, but it adds
-4-bytes structure on a different cacheline. Let's combine spinlock
-and cached values on the same cache line:
+> Let user to configure link-down-on-close enablement through ethtool.
+> Toggling link-down-on-close on a running interface intentionally triggers
+> a reinit so that the new PHY link configuration takes effect immediately.
 
-struct idpf_ptp {
-         struct ptp_clock_info      info;                 /*     0   208 */
+Nit: the commit message says that toggling link-down-on-close on a running interface triggers a reinit so the new PHY link configuration takes effect immediately. While the interface is running ixgbe_is_phy_link_down() is false, so the reinit does not change the PHY link for this flag, and the flag takes effect at the next close. Not blocking, just pointing it out.
 
-         /* XXX last struct has 1 hole */
+> As WoL and link-down-on-close are 2 contradictory features ensure
+> they both cannot be enabled at same time.
+> 
+> Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+> Signed-off-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+> ---
+> v2: apply Paul's notes
+> v3: use e_err
+> v4: mutual exclusion with wol; do not reconf on link toggling.
+> v5: move setting IXGBE_ACI_PHY_ENA_LINK; add helper
+> ---
+> ---
+>  drivers/net/ethernet/intel/ixgbe/ixgbe.h      |  1 +
+>  drivers/net/ethernet/intel/ixgbe/ixgbe_e610.c | 88 +++++++++++++++++--
+>  drivers/net/ethernet/intel/ixgbe/ixgbe_e610.h |  3 +
+>  .../net/ethernet/intel/ixgbe/ixgbe_ethtool.c  | 30 +++++++
+>  drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 37 ++++++--
+>  5 files changed, 146 insertions(+), 13 deletions(-)
+> 
+Thanks,
+Tomasz
 
-         /* --- cacheline 3 boundary (192 bytes) was 16 bytes ago --- */
-         struct ptp_clock *         clock;                /*   208     8 */
-         struct idpf_adapter *      adapter;              /*   216     8 */
-         u64                        base_incval;          /*   224     8 */
-         u64                        max_adj;              /*   232     8 */
-         struct idpf_ptp_cmd        cmd;                  /*   240     8 */
-         u64                        cached_phc_time;      /*   248     8 */
-         /* --- cacheline 4 boundary (256 bytes) --- */
-         long unsigned int          cached_phc_jiffies;   /*   256     8 */
-         struct mutex               cached_phc_update_lock 
-__attribute__((__aligned__(8))); /*   264    24 */
-         spinlock_t                 cached_phc_snapshot_lock 
-__attribute__((__aligned__(4))); /*   288     4 */
-
-         /* XXX 4 bytes hole, try to pack */
-
-         struct idpf_ptp_dev_clk_regs dev_clk_regs;       /*   296   136 */
-         /* --- cacheline 6 boundary (384 bytes) was 48 bytes ago --- */
-
-
+Reviewed-by: Tomasz Lichwala <tomasz.lichwala@linux.intel.com>
