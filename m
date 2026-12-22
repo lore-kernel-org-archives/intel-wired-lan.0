@@ -2,233 +2,121 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1283B606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 21 Dec 2026 22:51:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77051606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 22 Dec 2026 00:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=YSNb1UMr;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bpe05tta
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=5oU8SwwF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eun6c6pC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DEE3040534;
-	Mon, 21 Dec 2026 22:51:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5444F40540;
+	Tue, 22 Dec 2026 00:31:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HhZtEUJDT7eW; Mon, 21 Dec 2026 22:51:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0DEE840540
+ id OWbkiKST18V0; Tue, 22 Dec 2026 00:31:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 38C9440543
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797893501;
-	b=G1u+gyAD8iiQqEC34/H+v3EH0I+YiNiMIiYTL89Wf7JbWELkB6bv/+rsseYGTcjU91mU
-	 91+4+C0Dtw6XCKf8ngF5tn8gj4bzrn2bH7FBVPXd9J9B9qkTm4xwDC5fNNBsQH8I1wC2E
-	 6WlMP6/v2iStcQjacnIrFt1p426URGcVy/6ytM0tqF2JrzP9KbwFEmg0awkzJGqynmnP9
-	 wrlxSaL1T63ppHeBfEj7kjIDgG0XgjmpizVHDoVac1ZMPNNCAaBlpb/db2oeWi5ZHiMVT
-	 nm0BOsVM6p7X0nzqE96W8Aqg6iS7DYusnqkgMsxN8rGjjxPv21H0wB5BM/BpoOlT5gg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797899483;
+	b=PGbzb4a0MwhWmP1pEAFogoBWSnDyBAJ68dB4iS+SilIYSKIeQ9OQKwf+giJupm15MZsA
+	 YPr+MzVl7n47qA0Jh2k/mH/soefSoymsiLIGzUr/R5GXe+N+ogL2LxEZkk34mj6PXfBCS
+	 w/4K5pG9ZIVBSw1vtSoqN3ueCvMqy1FlW41qp7Ul5Hqg8BI1lDahom+r2iOz3OP3SRrWY
+	 P4o9lSIa7+7u0jp1o/yonkTSy5MVhcZdf/wRV1YSpFHrNPHR5uaF2rbKBLWrsI1KS11w0
+	 h/o+2WgrtTQUgS8xf7rnjvU0F3TcylNNucNsO/xjw31kpCh/4aJdpu2YqYDQYGyEjiQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797893501;
+	c=relaxed/relaxed; t=1797899483;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:Received:Received:Received:Received:Received:
-	 Message-ID:Date:User-Agent:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=kdMdJrhg5a8gaGI/H4+nu7bip7xeR4lcvj+CqezXWXE=;
-	b=HcbrAZhhXDvFljugZ4Ae5oFeDtU7rZCEXDvvuMaYcl2ebw/hMJt0b+3PxDYPqIMCsfDd
-	 HcZjq3LCN7NRdfmUANwzCNaJ01N+OEAcqDJpSXAV4afTb0gpkcyxAy1sFI2lZLBHRgejj
-	 EfuaI54TRZRgAtlWPtIa+Nc+ocoX5VWnwmqIOGYpfTD6K8h+40briVBsxwf0y4ziKYzLZ
-	 5txeOCoZLUwxwxzrT1qE9+EPjAuwesLyg9cp28paxuWTuwvN5878YQPUYw/N1lDB7NTak
-	 rhWgG85Y4d3N9Bqfw88IobUtejndy02kBGoAdJ4PWLdBNQE42b9ciD0cCvoO/XHDNVg==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=unyJF3yxXYaXsTxi0jRcmyGea5Z44zr2044vdpApHrY=;
+	b=oM1TAYM59k+Lv6LdB2uQ2Vc4yKtqvu3SqhSg1z0HHa+GN858dtHm5AsK9yqtoHg6CaQj
+	 0LNqRAAMg7zll9hknK+BDKx+xoKr01hA2K38aSVWCDRspyJZglP/pgS4uWA/e4XSGdgwo
+	 G09Vp9K7vll5JPmaKqfOkmYYjhbqlH66YN5LFNWiMqLnChuUk2zlDUrZvI1eyMNfEW4Sm
+	 gc7/wj8GAuZeLIuAY3uGGuO2UFB/SeRsLlodywJMvTrvTUAujoUN/WhE2bRr7EozFNS4F
+	 ZDYsCxHlqBNvxtj8FZCs/FZEPfXYf8LOvYY88teCXFk86ZmZA+45XYX1uaUbFCeH7KQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eun6c6pC;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797893501;
-	bh=kdMdJrhg5a8gaGI/H4+nu7bip7xeR4lcvj+CqezXWXE=;
-	h=Date:Subject:To:References:From:In-Reply-To:List-Id:
+	s=default; t=1797899483;
+	bh=unyJF3yxXYaXsTxi0jRcmyGea5Z44zr2044vdpApHrY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=YSNb1UMruGDqw5cF8kqt6Vs2BHgxh8ond7sMX1GTRmvcdiRk2a0Gftwzb9/C7xPzm
-	 hpJhcgB7IJ5TrUrN+XY/YxxFukl9KQc3RK9cxISrmnq9bv37kasqyfMGVOXp21o9Fi
-	 DZZ+1+ZtE+vC416Nq9rfQ7qAdZsgvbFp0PyfeG6e+fpv3gijocMjFkL+IceVMxOD8O
-	 Koy3AY29y1mrrRzrrJ42lOgA0QCKWJCFxnp6BRt6h0gCOFXIDWAvbXhITHSI3KuShq
-	 OuD845JvG1+jITKdCvCIqdYCtrVyBqPhtkmdG0qCNdn6io/QB5BRqF297143M3lrhp
-	 DOLRPvXAITTaA==
+	b=5oU8SwwF7IDANNqyj7WrzMlFBG4Pko6f9gvy3SusCWgD7+EFujAaIPz/7XrW/wjIw
+	 zWdYEH7kZCHPJGpeG6+Nczi28RYV0ETZD+iSgCWADR6umCT9djVvCHPyCWC3wRde10
+	 xs9m5G5xjb4/QIouQiN9pivYV8uzQ10e2Ft86ViRezgNm4TRJqJjcW7Q1pCfkCOpcg
+	 BkiFiWIWCU2DEMuXlHLZ/UqDJCYC7vO8o+vKXYHjU2fLnxVBHvw+jIfWj8ttLACKG3
+	 vRmgTV9m3bgMNY+MfXPBMFWtkMRNGEwlVCRsYToH9HTHH1kzv8BPjuhgLlG/krrFR/
+	 AtmMYQYWlzUkA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0DEE840540;
-	Mon, 21 Dec 2026 22:51:41 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id EE0A0330
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 22:51:39 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 38C9440543;
+	Tue, 22 Dec 2026 00:31:23 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id CF155D3
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 00:31:21 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id DFA09400D7
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 22:51:39 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id C42AC40543
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 00:31:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id byLaLdhFWc1O for <intel-wired-lan@lists.osuosl.org>;
- Mon, 21 Dec 2026 22:51:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org CAE144008C
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=192.198.163.8
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.8;
- helo=mgamail.intel.com; envelope-from=emil.s.tantilov@intel.com;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id oACNwyvhnp2e for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 22 Dec 2026 00:31:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 829EB40540
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
- header.s=Intel header.b=Bpe05tta
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by smtp2.osuosl.org (Postfix) with ESMTPS id CAE144008C
- for <intel-wired-lan@lists.osuosl.org>; Mon, 21 Dec 2026 22:51:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797893499; x=1829429499;
- h=message-id:date:subject:to:references:from:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=kdMdJrhg5a8gaGI/H4+nu7bip7xeR4lcvj+CqezXWXE=;
- b=Bpe05ttaOV77IqgMI3VihlH9AzTH3V8bKtbzOFya1yCO/5Nj8VQErbOV
- yI1K/0lRwYbhnfPljJbFYbmri0gar58xgGwvGYKUFnY1/vUnCKJalm0ps
- BUy9yZNJ773FjdNWXixl+sy9kwaSb1GOZXEyCAt4mLQz6ZCfqu/v3UScR
- yaMLBsSVmqxnBvSJbk7HVcXVz+wB2c3k1i18B7cNkp5/uD29mT6DGwrBt
- cU/XtZObnFTj1ik/Tq/mDGM31zthFa/ZWu+wZm93s0k6KKxwYcaDPVhGZ
- NTYsBTdVFG1g84nbICq862oaYyop1zEmSKQr4Knfl5gYprnUT3p7dmtzK g==;
-X-CSE-ConnectionGUID: sKMp8Rd/T+aeK9QTeRyAEg==
-X-CSE-MsgGUID: MrC8MAFnSzSx0QQ4WIyD7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6877581"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6877581"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 14:51:27 -0800
-X-CSE-ConnectionGUID: qBIsGqbfSiiuUbJ8gG2cgQ==
-X-CSE-MsgGUID: TnqV5+IRThm2aKgwAZRBxQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="19178790"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 14:51:27 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 14:51:26 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 14:51:26 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.51) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 14:51:26 -0800
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from BL4SPRMB0036.namprd11.prod.outlook.com (2603:10b6:208:624::9)
- by LVXPR11MB9729.namprd11.prod.outlook.com (2603:10b6:408:387::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 22:51:24 +0000
-Received: from BL4SPRMB0036.namprd11.prod.outlook.com
- ([fe80::dd0d:6ff4:8091:d853]) by BL4SPRMB0036.namprd11.prod.outlook.com
- ([fe80::dd0d:6ff4:8091:d853%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 22:51:24 +0000
-Message-ID: <850df7f2-4692-48a5-9061-cfdbeaadb01c@intel.com>
-Date: Mon, 21 Dec 2026 14:51:22 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net] idpf: quiesce completion queue cleaners before
- the SW marker poll
-To: <sashiko-reviews@lists.linux.dev>, <intel-wired-lan@lists.osuosl.org>
-References: <20261218160855.38591-1-emil.s.tantilov@intel.com>
- <sashiko-outbox-278200@kernel.org>
-Content-Language: en-US
-From: "Tantilov, Emil S" <emil.s.tantilov@intel.com>
-In-Reply-To: <sashiko-outbox-278200@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR03CA0278.namprd03.prod.outlook.com
- (2603:10b6:303:b5::13) To BL4SPRMB0036.namprd11.prod.outlook.com
- (2603:10b6:208:624::9)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=Eun6c6pC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 829EB40540
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 00:31:19 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 60B304113D;
+ Tue, 22 Dec 2026 00:31:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EEC21F000D9;
+ Tue, 22 Dec 2026 00:31:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797899479;
+ bh=unyJF3yxXYaXsTxi0jRcmyGea5Z44zr2044vdpApHrY=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=Eun6c6pC2JQya73nltXv9NRLzvw77OZcXdGnWF2AafKOnMbnW1eO8BqqG7BVGSBtP
+ zDHcBU1kCkiheHJafSJHmXTWY4J+Nacc9hQDSphx1fNekTy1zcltNBRdBLBvVmYpVW
+ +OqJDe9nooBXKTiiaaY8vBDoayKduUrc5xO+9gccmYUenxR+0dtIvR+z7Fy9GdxxJd
+ ts/cw5sMRMQhRn/jdHht1N5WshDm8sc4fRFzJ93KU8MWHYJ0+aIP6yfhgljWOwycG/
+ fb5HxWaHtj12XJacv/diFBsdYWXYAeZ0WajtlZepyZmHvgPHSwFSW5oEM8gcc9oqzL
+ zM0dPVZ5nw++A==
+Subject: Re: [PATCH net] i40e: free the armed xdp_buff when cleaning the Rx
+ ring
+From: netdev-bot+sashiko@kernel.org
+To: mschmidt@redhat.com
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com, aleksander.lobakin@intel.com,
+ maciej.fijalkowski@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ tirthendu.sarkar@intel.com
+Date: Tue, 22 Dec 2026 00:31:18 +0000
+Message-ID: <179789947811.3133.8315875101410980025@kernel.org>
+In-Reply-To: <20261218001350.424270-1-mschmidt@redhat.com>
+References: <20261218001350.424270-1-mschmidt@redhat.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4SPRMB0036:EE_|LVXPR11MB9729:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5f59cbfa-01b9-4614-f142-08df5fb4f0a1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|5023799004|6133799003|18002099003|22082099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: AJmMWAiMaiQBbdeqcuQIJcCryigDYvABrnSwStmha3uyHcgm3lSDo3kJDAFgy/mQm+jE7oFdDKWDw9OAMdGVLVIZXw08BQ15+dBbsl8bX5HRHSObqyvqfO8q1X7e7bMumsgUx2wNlhRl4mkP9R9Lhb+P9IGnD9lg0IkkRENgxXWvhVJhUbP+8z59JcPuDN/wzrpfOXnSJ/ZemX4rdTCJnM62m1eOqj6NZW+qk6tyi9p8rT/0Lu/wzDG2mLWz9/m9JgNHa/y/+30sFlsjHIPzzMbWT41fNYWCjUsWNcSipqt2++6K/vx7qDDdzXkqnIIARbugdQChxlZsdScoftaswyUu9GqRqipIsf0FhONOeTwBhk4h/qMLyxwBwZe7mDE8N7nUuQkQdUaTNao99wTN3UMvyf+E5iB/PfnvCcQBdp27lwHaFA1QulF1XS8Pt8E3gbGRNMw6eWHQHRKMbuRJUp0qLfosQPxCvoY+LwInZ2HAxmPFPZlf/OV9suniJ9HSGTVyEDa3p45IYxalFyjGQmfc97g//lRslrCFAfrXAhGypZvMoHWWceIuZllG9yavK18REMOA6z4/V2Qc87BxHc22RvvX5uUKlksYlXe373dUscPD18iLVhgsbyKYELTRCq8W3cXf55WrB+hvBgGpuxDetgALbag74c2qr6/JZys=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BL4SPRMB0036.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(5023799004)(6133799003)(18002099003)(22082099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261009223027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZDVGVmhpaW1GRFQyS21pRDViTVlRcFVmQW9OSlpSVm1WeW9aSW5YZHpaNlBs?=
- =?utf-8?B?eitLU0VNZ1kvYUwrR3JReGxkVytaUWpNRld5Y1RGQVQwM2tVbXk2cTEyRjVl?=
- =?utf-8?B?T1k3UURDWURXcGdza2FTdUdaWFRKVXdnSkY5WVdJSm9kZ0RJR2ZCem1aaTNa?=
- =?utf-8?B?RWZOaUE3MGs1Z1NEbGI2Sy9YQUp5OGplcE44YzVFemw3YmtnRE4yMURmZ0x3?=
- =?utf-8?B?Uy90ekhIV3dQS1FlUzFHblRVNU1WU1NrREo2T01HYXoxbUNpbUQwYnlFQVdu?=
- =?utf-8?B?dTgvYzZWbkY1V3A4V0x1S3BpYitiUFMyenVOS0tlRUJRKzB1M3dtMno3aStQ?=
- =?utf-8?B?NmpKekRlWERnYlpBVjY0cjBHYmUyZkpmUTNXYjlFMFB0aTE4UkdneWRWVCtl?=
- =?utf-8?B?TEpCZFdlVWI2U3pyK0JlV3VXWjF1am9vbk45QUtjMjdLME5henFJNEpnQmxE?=
- =?utf-8?B?ZU03d202Y3lZaUtTdHNGY0tjQkg4cFRwc3NUUjcvSjJ5UkJEQ25yamJhTDFW?=
- =?utf-8?B?NE1ua3E4dWRFeFhTVWN4TnZYVGVTVnIwNVFSM3NIOTBTWXVLamtTZFFEd0RB?=
- =?utf-8?B?UkVMWUpkZVJTVlMvSGZ5WFd3cWlDVEMvZ095cTNCRUJzUHpLZVpobElOSG85?=
- =?utf-8?B?eWFHYjY4UUJxUy9Bdml3dmNuSjlYT0gwZEo2dktYaTZxK1k0eVp5RGR0eXls?=
- =?utf-8?B?dklHbnNjQjdjU1I0bHhkSGJTQWhNMGZQOGFXTW1RbDR5eURhTksxaCtzOS81?=
- =?utf-8?B?Q1FEWU1JUWNJZEtNYkVabWM0bE1mL1hSaDUvS2ZINjFCZm16dFVwQWpVbzhl?=
- =?utf-8?B?cThEMzJqZGFvZGIrY2pvY2NrNE01VTlhUzFRRnJPUG15bUVYRHVnUGNSQnN3?=
- =?utf-8?B?aWdBNnJ3VE0yVElxNzhodVdZd0Y0ODVEUGNkMkQzblJPK3haZG5tem56NzRE?=
- =?utf-8?B?TDFoUmpLVzNxbEYxOFB4UjNxTTJCVG1xTUpMbGNXREFVT0liYUJKejNaVHIy?=
- =?utf-8?B?QThsN2NLUnFicld2dkQyazB4ZVBVYTM3cUlVZUVzdk5rTEZzT0U4WEpCOUc2?=
- =?utf-8?B?c2VPZW5iMnYzOHdPNkVXR1RTS1hkWmk2UlhYVnltNDRsZ3F0bENCajdpZWJV?=
- =?utf-8?B?R2t2QnptRklNYWVoc2JkTDQxakczYnB1Q0Y3anFKN2thOHRBVm1hSi9uaVcx?=
- =?utf-8?B?ekR2dERRYlFVNUVPNWQ2c0xNYUdTQ0pzY2NpbHc2R0RpQy93ck9BVXJGM0NC?=
- =?utf-8?B?TS85L1RZaU5iWVc5eFI0Z0h2ZThMZ0VKUXhRaGNmRytEYlMvVEExcTh2UHFl?=
- =?utf-8?B?WVZJOW0vT3NuTFR6Mi9USG44L0YyMk05NDM0TVpnRlgxYlhOdDlRU3VqTXdz?=
- =?utf-8?B?OHkzdWFqcWxtWklHbkxKZ2xxci8wbm9RWm1yY1FFYWI5cDdqK3MzNWFoOXFs?=
- =?utf-8?B?Zk10dzFXZTFCOUE4azNqbjRpWEh5a1FXSWdrNGEvNXI1cUxYRkRjQVNCbytZ?=
- =?utf-8?B?TUl2UHJIY2wxYTdQaW14a2syaUhvcUlkZW1SeXl0OW50Um4vWG5kN0JQMW1n?=
- =?utf-8?B?Q3pRV2ZuN2JIYXlSUEI4VnBoY294SnJiM25iRy8rbElxZHNnd3c2ZHFocmds?=
- =?utf-8?B?YVE0eDlCQ1lMdTRicVZGOGY0dVczamFaVG05c2RxZFIyVzM3TlNTY3cvdUVa?=
- =?utf-8?B?azd3em9KMFpIc0Z2RzArOVRTQzQ4YWdzRzRNVE5RWnZ1aHk3R3FDUjhhOVYv?=
- =?utf-8?B?b05GYmhNRW53bWdHWFRjdXVmVXdZbURsNitGOU9EOHI4aWVzbFozWGFuVnFP?=
- =?utf-8?B?YzVIbkt2UWdDdHlrWDl1Y0wwT3N1K3gwd0JlQlBWYnk1V0wyMnVEUUZtQzRK?=
- =?utf-8?B?cXVPNU14WnExeWNBNGd1OURNU2VWOFRwK1hhSnFWelIyWTFmRktsaFdzclo3?=
- =?utf-8?B?V1o0U0l4RUNkbWFaY0JGSzFyOVNOeXBTLytOWldiRURCT2JWZXZRZkYrRUMy?=
- =?utf-8?B?OWg2N01xYlVJcGZlMWlXYzBnQnNqcjFKNHc4U2JTaXhyRUZ4M1lTbXVGcWdF?=
- =?utf-8?B?a2o2VWkvRkJ3MmFjbTZlNVhQNVR4VmVpRnVnTjEwNFV4RzUvM1NFS3ZWcnJw?=
- =?utf-8?B?SnpRZVdaS2RPeW9WSE9FRXJzbEhTS05NbjFnV2xpNWluVDE4d3RhcUJQRzVp?=
- =?utf-8?B?c1E4c0tHUlkwZDVYOTVpQk15RnBEaWh0Y3A5OVZOUUp4ZVl1Y1picGNGNnJJ?=
- =?utf-8?B?Vmc5VWJ5TVFyU1hUZnVUSG1OYVBwL0g1TmlyMHlpSWFhUXozcXlCaWo0aXNR?=
- =?utf-8?B?MUovZGZHekgzQkRjU2JjOHE1TXNCWTRWcEFqTVE4Y2JIWis1MVlxc1AxSG5H?=
- =?utf-8?Q?OFPsrh4gONc1FOUU=3D?=
-X-Exchange-RoutingPolicyChecked: jRFdz4HSjQw6n2Bg3nJ/WC77Q5mkAwX038iJuK5lEO2zE9Cj5u3vVVh6YwDB4P0ouqDeeWq7DrxSXlZYyEo561hR0OjSZ83dO2hemkRBYgWZQQQt1QisxllOQIoS3LCbDyQ9CBQ6ZsH/K3ICzrzt7ifP90RshcMHBGpahHD8qQiIAZVpbsCjLDUKlXsaPNUvVK+lDwn4MJJIeqJmCPch1LXBAQ7+TLo/jjj38/XFRu8BEuAGnwpd7QkjOiF6pW/pmhSUih9hQmnFnSJMM7+O2QefOFascOIRImW4pt2+CCP1vB5IJV+bUEmbqKel7Eel++OdHJ8m58ByIa9j44ZjGQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5f59cbfa-01b9-4614-f142-08df5fb4f0a1
-X-MS-Exchange-CrossTenant-AuthSource: BL4SPRMB0036.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 22:51:24.6675 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FGgV66tvqqqjW5+KvJlkaUBVlYkXMoRUGBcssqf7QrVRnfMTls7sypCGX0j2RK6h970ZqQmkddKuxrlHkTXGp97H0zXKfsmfAAudqI8tuxw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVXPR11MB9729
-X-OriginatorOrg: intel.com
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -239,205 +127,198 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
+Critical: 1 · High: 1 · Medium: 1 · Low: 0
 
-On 12/18/2026 8:45 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] idpf: early IDPF_VPORT_UP clear races idpf_set_rx_mode() on
->    soft reset
-> - [Medium] idpf: napi_disable() before dyn_ctl zero races NAPI poll tail
->    re-arm
-> - [Medium] idpf: idpf_xdpsqs_quiesce() skipped if XDP detached during
->    remove
-> --
-> 
-> commit afa52c9cdec95210a18ebae309bc799ecd00dc39
-> Author: Emil Tantilov <emil.s.tantilov@intel.com>
-> 
-> idpf: quiesce completion queue cleaners before the SW marker poll
-> 
-> This commit introduces idpf_vport_intr_dis() and idpf_xdpsqs_quiesce() to
-> disable NAPI, mask vector interrupts, disable DIM, and stop XDPSQ cleanup
-> timers before sending DISABLE_QUEUES in idpf_vport_stop(), the
-> idpf_vport_open() unwind, and idpf_qp_disable().  It also clears
-> IDPF_VPORT_UP at the start of idpf_vport_stop() and checks it in
-> idpf_xdp_xmit().
-> 
->> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
->> index f0ebc0f186204..0332ffd41d5ac 100644
->> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
->> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
->> @@ -1017,8 +1017,13 @@ static void idpf_vport_stop(struct idpf_vport *vport, bool rtnl)
->>   	if (!test_bit(IDPF_VPORT_UP, np->state))
->>   		goto unlock;
->>   
->> +	/* Link events and ndo_xdp_xmit() now see the vport as down */
->> +	clear_bit(IDPF_VPORT_UP, np->state);
->>   	netif_carrier_off(vport->netdev);
->>   	netif_tx_disable(vport->netdev);
->> +	/* The SW marker poll in DISABLE_QUEUES must not race other cleaners */
->> +	idpf_vport_intr_dis(rsrc);
->> +	idpf_xdpsqs_quiesce(vport);
->>   
->>   	chunks = &adapter->vport_config[vport->idx]->qid_reg_info;
-> 
-> [Severity: Medium]
-> Can clearing IDPF_VPORT_UP here leak hardware MAC filters during a soft
-> reset?
-> 
-> During idpf_initiate_soft_reset(), IFF_UP remains set, so __dev_mc_del()
-> can invoke idpf_set_rx_mode() under netif_addr_lock_bh() without
-> rtnl_lock or vport_ctrl_lock while idpf_vport_stop() is running:
-> 
-> CPU0 (soft reset)                 CPU1 (multicast del)
-> idpf_initiate_soft_reset()
->    idpf_vport_stop()
->      clear_bit(IDPF_VPORT_UP, ...)
->                                    __dev_mc_del()
->                                      ... -> idpf_del_mac_filter()
->                                        IDPF_VPORT_UP clear, skip HW del
->                                        __idpf_del_mac_filter()
->      idpf_remove_features()
->        idpf_remove_mac_filters()   <-- entry gone, filter leaked in HW
-> 
-> Because idpf_del_mac_filter() skips the virtchnl delete when
-> IDPF_VPORT_UP is clear but still removes the entry from mac_filter_list,
-> idpf_remove_mac_filters() never deletes it from hardware and the soft
-> reset reopens the same vport with the filter leaked.  A concurrent
-> idpf_add_mac_filter() in the same window inserts an entry without
-> programming hardware, so idpf_remove_mac_filters() then sends a spurious
-> VIRTCHNL2_OP_DEL_MAC_ADDR for it.
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
->> index e3a68b4e97d59..7b4c5d00d46c1 100644
->> --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
->> +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-> 
-> [ ... ]
-> 
->> @@ -4271,17 +4280,31 @@ static void idpf_vport_intr_dis_dim_all(struct idpf_q_vec_rsrc *rsrc)
->>   	}
->>   }
->>   
->> +/**
->> + * idpf_vport_intr_dis - Disable NAPI, the interrupts and DIM of the vport
->> + * @rsrc: pointer to queue and vector resources
->> + */
->> +void idpf_vport_intr_dis(struct idpf_q_vec_rsrc *rsrc)
->> +{
->> +	idpf_vport_intr_napi_dis_all(rsrc);
->> +
->> +	for (u16 v_idx = 0; v_idx < rsrc->num_q_vectors; v_idx++)
->> +		writel(0, rsrc->q_vectors[v_idx].intr_reg.dyn_ctl);
->> +
->> +	idpf_vport_intr_dis_dim_all(rsrc);
->> +}
-> 
-> [Severity: Medium]
-> Can a NAPI poll tail still overwrite writel(0, ...dyn_ctl) and re-arm
-> the vector interrupt after idpf_vport_intr_napi_dis_all() returns?
-> 
-> napi_complete_done() clears NAPIF_STATE_SCHED before returning to
-> idpf_vport_splitq_napi_poll() (and idpf_vport_singleq_napi_poll()),
-> which then calls idpf_vport_intr_update_itr_ena_irq() or
-> idpf_vport_intr_set_wb_on_itr():
-> 
-> CPU0 (vport stop / qp disable)    CPU1 (NAPI poll)
->                                    idpf_vport_splitq_napi_poll()
->                                      napi_complete_done()
->                                        clears NAPIF_STATE_SCHED
-> napi_disable() returns
-> writel(0, ...dyn_ctl)
->                                      idpf_vport_intr_update_itr_ena_irq()
->                                        idpf_net_dim()
->                                        writel(intval, ...dyn_ctl)
->                                          <-- re-arms vector interrupt
-> 
-> Because idpf_net_dim() runs across all queues before the register write,
-> the poll tail can re-enable the vector interrupt (and set
-> dyn_ctl_swint_trig_m) during DISABLE_QUEUES.  idpf_qp_disable() has the
-> same napi_disable() before writel(0, dyn_ctl) ordering, and never calls
-> idpf_vport_intr_deinit() afterward.  Waiting for in-flight poll tails
-> with synchronize_net() before zeroing dyn_ctl would prevent this race.
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/net/ethernet/intel/idpf/xdp.c b/drivers/net/ethernet/intel/idpf/xdp.c
->> index cbccd45467681..fc206909cd92f 100644
->> --- a/drivers/net/ethernet/intel/idpf/xdp.c
->> +++ b/drivers/net/ethernet/intel/idpf/xdp.c
->> @@ -228,6 +228,32 @@ void idpf_xdpsqs_put(const struct idpf_vport *vport)
->>   	}
->>   }
->>   
->> +/**
->> + * idpf_xdpsqs_quiesce - stop the cleaners of the XDPSQs before disabling them
->> + * @vport: vport whose XDPSQs are about to be disabled
->> + *
->> + * Must be called with IDPF_VPORT_UP clear and NAPI disabled, so that neither
->> + * ndo_xdp_xmit() nor XDP_TX can queue the cleanup timers again.
->> + */
->> +void idpf_xdpsqs_quiesce(const struct idpf_vport *vport)
->> +{
->> +	u32 sqs;
->> +
->> +	if (!idpf_xdp_enabled(vport))
->> +		return;
->> +
->> +	/* Wait for ndo_xdp_xmit() calls that saw the vport up */
->> +	synchronize_net();
->> +
->> +	sqs = vport->dflt_qv_rsrc.xdp_txq_offset;
->> +	for (u32 i = sqs; i < vport->num_txq; i++) {
->> +		struct idpf_tx_queue *xdpsq = vport->txqs[i];
->> +
->> +		if (idpf_queue_has(XDP, xdpsq))
->> +			libeth_xdpsq_deinit_timer(xdpsq->timer);
->> +	}
->> +}
-> 
-> [Severity: Medium]
-> Can idpf_xdpsqs_quiesce() be skipped if an XDP program is detached while
-> device removal or shutdown is in progress?
-> 
-> idpf_remove() and idpf_shutdown() set IDPF_REMOVE_IN_PROG before
-> acquiring rtnl_lock or vport_ctrl_lock:
-> 
-> CPU0 (remove / shutdown)          CPU1 (XDP detach)
-> idpf_remove()
->    set_bit(IDPF_REMOVE_IN_PROG, ...)
->                                    idpf_xdp_setup_prog(..., NULL)
->                                      sees IDPF_REMOVE_IN_PROG
->                                      vport->xdp_prog = NULL
->                                      returns without teardown
->    ... -> idpf_vport_stop()
->      idpf_xdpsqs_quiesce()
->        !idpf_xdp_enabled(vport)    <-- returns early, timers stay live
-> 
-> With vport->xdp_prog cleared while vport->num_xdp_txq is still non-zero,
-> idpf_xdpsqs_quiesce() skips synchronize_net() and timer cancellation, so
-> in-flight ndo_xdp_xmit() and XDPSQ timers can still race the SW marker
-> poll in idpf_send_disable_queues_msg().  idpf_xdpsqs_put() then returns
-> early on the same check, leaking each xdpsq->timer and skipping
-> libeth_xdpsq_put().  Checking vport->num_xdp_txq instead of
-> idpf_xdp_enabled(vport) in both helpers would avoid this.
-> 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-All appear valid. Will address in v2.
+- [Critical] The fix is incomplete on the ethtool -G path that the commit
+  message names, and on that path it now frees a page that is still…
+- [High] This patch adds a new premature page free on the error-unwind
+  path of i40e_set_ringparam().
+- [Medium] The commit message and the new code comment in
+  i40e_clean_rx_ring() misstate the pre-patch behaviour.
 
-pr-bot: cr
+--
 
-Thanks,
-Emil
+i40e: free the armed xdp_buff when cleaning the Rx ring
 
+This patch makes i40e_clean_rx_ring() return a pending multi-buffer
+rx_ring->xdp_ctx.xdp with xdp_return_buff() before it drains the Rx ring
+slots, and then clears xdp.data. The goal is to stop a stale armed
+xdp_buff from surviving ring teardown and causing a use-after-free on the
+first frame received afterwards.
+
+> diff --git a/drivers/net/ethernet/intel/i40e/i40e_txrx.c b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
+> index 7f68adb5109b0..0fa7b0ce66a61 100644
+> --- a/drivers/net/ethernet/intel/i40e/i40e_txrx.c
+> +++ b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
+> @@ -1470,6 +1470,19 @@ void i40e_clean_rx_ring(struct i40e_ring *rx_ring)
+>  	if (!rx_ring->rx_bi)
+>  		return;
+>  
+> +	/* Return the buffer of a multi-buffer packet whose remaining
+> +	 * descriptors were never processed.  i40e_clean_rx_irq() can exit
+> +	 * mid-packet ("if (!size) break") and keeps the state across polls
+> +	 * by design; after this function frees the ring buffers the armed
+> +	 * xdp_buff would point into freed memory, so drop it first.
+> +	 * xdp_return_buff() consumes the pending handoff references so the
+> +	 * slot drain below returns the pages exactly once.
+> +	 */
+
+[Severity: Medium]
+Is this an accurate description of the code before this patch? The commit
+message says:
+
+  "i40e_clean_rx_ring() frees every Rx buffer page - including the first
+  buffer of the pending packet - but leaves the armed xdp_buff pointing
+  into the freed page."
+
+The comment above also says the armed xdp_buff "would point into freed
+memory".
+
+For every buffer of a pending packet, i40e_get_rx_buffer() does:
+
+	rx_buffer->pagecnt_bias--;
+
+The bias is only restored or flipped at the end-of-packet descriptor, in
+i40e_process_rx_buffs()/i40e_put_rx_buffer(). So the drain in
+i40e_clean_rx_ring():
+
+		__page_frag_cache_drain(rx_bi->page, rx_bi->pagecnt_bias);
+
+leaves one reference on the head page and on each registered frag page.
+Before this patch those pages look leaked rather than freed. The
+use-after-free seen before the patch would then come from the later
+misprocessing on the reset ring, or from the ethtool -G copy-back. It
+would not come from i40e_clean_rx_ring() freeing the head page.
+
+The last sentence of the new comment ("consumes the pending handoff
+references so the slot drain below returns the pages exactly once") also
+describes a leak, not a free.
+
+Could the commit message and the comment describe the page leak this patch
+also fixes? Could they also mention that the patch now frees pages that
+other copies of the armed xdp_buff may still reference, such as the
+i40e_set_ringparam() clones?
+
+> +	if (rx_ring->xdp_ctx.xdp.data) {
+> +		xdp_return_buff(&rx_ring->xdp_ctx.xdp);
+> +		rx_ring->xdp_ctx.xdp.data = NULL;
+> +	}
+
+[Severity: Critical]
+Does this fully handle the ethtool -G case that the commit message names?
+In i40e_set_ringparam(), each live Rx ring is struct-copied into a clone
+while the netdev and NAPI are still running:
+
+drivers/net/ethernet/intel/i40e/i40e_ethtool.c:i40e_set_ringparam() {
+    ...
+			/* clone ring and setup updated count */
+			rx_rings[i] = *vsi->rx_rings[i];
+			rx_rings[i].count = new_rx_count;
+			...
+			rx_rings[i].desc = NULL;
+			rx_rings[i].rx_bi = NULL;
+			/* Clear cloned XDP RX-queue info before setup call */
+			memset(&rx_rings[i].xdp_rxq, 0, sizeof(rx_rings[i].xdp_rxq));
+    ...
+}
+
+xdp_ctx is copied as-is. If the live ring is in the middle of a chained
+frame, the clone keeps xdp_ctx.xdp.data and data_hard_start pointing at
+the live ring's pending head page. Then:
+
+i40e_set_ringparam()
+  i40e_down(vsi)
+    i40e_clean_rx_ring(vsi->rx_rings[i])
+      xdp_return_buff(&rx_ring->xdp_ctx.xdp)    <- drops handoff refs
+      __page_frag_cache_drain(rx_bi->page, rx_bi->pagecnt_bias)
+
+With this patch, the pending head page and frag pages now go back to the
+allocator. After that, the copy-back puts the clone's stale pointer back on
+the live ring:
+
+			/* do a struct copy */
+			*vsi->rx_rings[i] = rx_rings[i];
+
+i40e_up()->i40e_configure_rx_ring()->xdp_init_buff() only rewrites rxq,
+frame_sz and flags, so data and data_hard_start survive.
+
+Two outcomes seem possible:
+
+First, on the first received frame, the "if (!xdp->data)" check in
+i40e_clean_rx_irq() is false. i40e_add_xdp_frag() then writes
+skb_shared_info into the freed page, and i40e_build_skb() builds an skb
+over it at end of packet. That matches the KASAN signature in the commit
+message.
+
+Second, if no frame arrives before the next i40e_clean_rx_ring() (ifdown,
+another ethtool -G, or a PF reset), the new xdp_return_buff() runs on the
+restored stale pointer. It then calls page_frag_free() a second time on a
+page that may already have been reallocated.
+
+Before this patch, the same case left the page leaked but still allocated,
+because the drain kept the handoff reference.
+
+Would it make sense to clear ring->xdp_ctx.xdp.data in
+i40e_configure_rx_ring(), or in the clone before the copy-back?
+
+[Severity: High]
+Can the error unwind in i40e_set_ringparam() now drop page references that
+the clone does not own?
+
+The clone's xdp_ctx.xdp is a copy of the live ring's. That includes data,
+the frags flag, and the rxq pointer. The rxq pointer still refers to the
+live ring's registered MEM_TYPE_PAGE_SHARED xdp_rxq, because the memset
+only clears the clone's embedded xdp_rxq.
+
+i40e_setup_rx_descriptors() gives the clone a non-NULL rx_bi. If
+i40e_alloc_rx_buffers() fails for a clone, or descriptor setup fails for a
+later clone, the unwind runs:
+
+rx_unwind:
+			if (err) {
+				do {
+					i40e_free_rx_resources(&rx_rings[i]);
+				} while (i--);
+
+i40e_free_rx_resources(&rx_rings[i])
+  i40e_clean_rx_ring(&rx_rings[i])
+    xdp_return_buff(&rx_ring->xdp_ctx.xdp)
+      __xdp_return(..., MEM_TYPE_PAGE_SHARED, ...)
+        page_frag_free()
+
+Those pages belong to the pending packet of the live ring, which is still
+running. If NAPI finished the packet after the snapshot, they belong to
+the skb built from it.
+
+Wouldn't this leave the page refcount one lower than the driver's
+pagecnt_bias accounting expects? That could free the page early while the
+live ring or the stack still uses it, or underflow the refcount in a later
+__page_frag_cache_drain() or page_frag_free().
+
+Before this patch, i40e_clean_rx_ring() never touched xdp_ctx, so this
+path is new.
+
+> +
+>  	if (xdp_rxq_info_is_reg(&rx_ring->xdp_rxq))
+>  		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218001350.424270-1-mschmidt%40redhat.com
