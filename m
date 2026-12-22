@@ -1,114 +1,132 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EC4606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 22 Dec 2026 17:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D947B606A339
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 22 Dec 2026 17:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=LEi/hS5E;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VY+C5jOS
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=1ngew4MF;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QSxAD8jW
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0808A80986;
-	Tue, 22 Dec 2026 17:07:05 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Gd_FCL00LAAQ; Tue, 22 Dec 2026 17:07:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1B7C8809A7
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797959224;
-	b=NTI3KtteqYq7E3lsJWRJoRHmwpTbSDs+Ii+X4EmPtOiClMXFqkncArJq4ZYv8d0SgdzR
-	 cmp2/EolDbxiqA6gdz1EfWf3LnAsB1deUhroGURko+nKpwz9eyDzPxWD6DnPz04vUPCIX
-	 LHdsnwuHZyszjdFnS8R8mTDzhzW4IDdID+AMa7MLWaVsOVuS+xpiJDPH8EeopD+O0Rrmc
-	 Q8hKJObON/5+GxrIRVeH0+gBwKOL7XZjpVNseDFPkp1CtKbz5bvC5V66eP5Ghu2Bxyut3
-	 e3MOsLuC6yEy9eNGR+nu7nVeaGlUSFJelybyX8+ALinRlTWOqaOwaRia/NeOvKLIvKw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797959224;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=QvNbdKkz3aNS4WCAleR30Biu3/KLqQPpR21ALpTW3k0=;
-	b=R+b693UlY6F2DoqlucLHqXGJCP+PmSW0XHwphSAbl0/ntDlkfv5nQtceUSWxXrU79Y7Q
-	 706UyNCKORdMzyK6Y5xaYINSP4GHnkEjLYnMpvGWgHyaZ7iqvsWm8m4Lc6acqWB+GmTew
-	 r/vxRH8N+Vrx6CVlaqmT0OHZ8cfSSmqfkz5myj3PxmtAWBypGqaFC0WOV+zoL3qvktg4t
-	 ZukIVQvGwvvBsCQpVayOuBIUyFj2qXqg84x2pMSlxyuOPWkl3iIOEtORUgfWKWBJQxP/A
-	 8vJPUC08nhYkv1FHtXYsfFueyW4lFp/n8bwXw93lv3byVvF7MjZ/omnkjEMtLw2DfYQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797959224;
-	bh=QvNbdKkz3aNS4WCAleR30Biu3/KLqQPpR21ALpTW3k0=;
-	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=LEi/hS5E+DabZA5qNS6EqqqY8V1fnFeeFQKKHKPX1cR7uSSdLzhqZp3GiokqUJj4U
-	 0TF7N7LI5t1/YqP7qVaZbgCfy4m87TlXRL+YGFN0NUPIn9M3bq0Yu3PTDZWEE4ZbkG
-	 lPipDBLREvLvjjyOSQBqRDuefEB+G6TurwtUfrOcps76M8hNi0kRcAdnrgE4HxzSh5
-	 kgO0QjqMfIKLr9P6ELHL/Opomo26nm953N3EC77Hhqax6QCXoZnOlVcu9MhYqwqNkI
-	 kjiWjpdRFh8H67DrNwpfu8v3SteBy/JjlTI3mHbPOfjksW4G4AFY2uneKp+bL/16PU
-	 v6fK0Sy5Gj0AA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1B7C8809A7;
-	Tue, 22 Dec 2026 17:07:04 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 4669C105
- for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 17:07:03 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 2C401608F0
- for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 17:07:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B2B9060816;
+	Tue, 22 Dec 2026 17:21:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id N-iI4U0jxOmV for <intel-wired-lan@lists.osuosl.org>;
- Tue, 22 Dec 2026 17:07:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2DAD660821
-Authentication-Results: smtp3.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=VY+C5jOS
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 2DAD660821
- for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 17:07:01 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E61B841123;
- Tue, 22 Dec 2026 17:07:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B70AF1F000D9;
- Tue, 22 Dec 2026 17:07:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797959220;
- bh=QvNbdKkz3aNS4WCAleR30Biu3/KLqQPpR21ALpTW3k0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=VY+C5jOSWYDJhNNz7d+bpckB1qxH7ssx/WVJsGRsEQ95bVrCxOzjUCOkgk55szuNg
- N7v2YhMpA2npElWWutIqJbKRZmRrzW3QkdAjPRTfCFwvy3Gp4JpuWVRsBYwd1QUziE
- +aSktji81sGnwWiqSXkxyI+qH03wO4WB0QwAFihVTTcxxjtAA1LCMFURZBalUPkigY
- baRgkCaDv6+oL6pChie9TmLQjONZM9zvMGE+/qDHzq1vWvW9BipZGYAT8P/aITqv+U
- PNGY+VQo44dVCKFLc7U6xLBxX0G7jbKqYJjW0wSkBoBOTDFeJWTsKSGJJAg6k1UQGq
- FGVoSiRS0STUQ==
-Message-ID: <sashiko-outbox-284675@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-net] ice: fix MSI-X max capped by the default queue
- count
-To: "Damien Claisse" <d.claisse@criteo.com>, =?utf-8?b?aW50ZWwtd2lyZWQt?=
- =?utf-8?b?bGFuQGxpc3RzLm9zdW9zbC5vcmc=?= <intel-wired-lan@lists.osuosl.org>
-In-Reply-To: <20261221170052.1434785-1-d.claisse@criteo.com>
-References: <20261221170052.1434785-1-d.claisse@criteo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ id y238qw5U0fBR; Tue, 22 Dec 2026 17:21:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1791B608D2
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797960093;
+	b=kEv4HPvABwiZkxBCjMAiSL+l8vkR3e0aHM5qM7r1JjQx2WV3+O8fhFarxUCGsIk8VoN0
+	 rmDqt9mlltE6OFkTm0UaDWtV060cHEBO8FkNeOdcp4NtHFJj0Wh04zCwXbDdcLlvhhqcL
+	 C25qYK5mNx2Rw/+XY/nN9HQ1Ti3iNGua2AAM8h0GhcW77tOCJrqjQbWFfeEVASlCgVjTs
+	 fRP5wLhTDKeQA/qPGQiZd4TiGMX2kIc8+fkTny/SOtaNM/RYhyUZHJnGJ557J+vBesHxO
+	 gxwBRbk+wRNpIWgoBGLkBlK0sIHVGdzkigoNTN9V+pJ7+IacEwxhUjITqmTtloYdXFA==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797960093;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
+	 X-IronPort-AV:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=1s70dHEnAcgQ6wNWEPo8wI3hr1hYZLAQ3/LyB5XVTPQ=;
+	b=GoP+IN7FAcNATOPHEjJyVaSrWLYihZPqwV3Gc9ZoXVlS+/wGsLZaJJU6WKG/Tbr//q7D
+	 hMeojQE18/zDIeeMMHEpgIiPgTI56Ru/aGLZ6BIVxQk7jZM02tIQVPOdoYWoJ37N2KFod
+	 l0tHnvIn7yrK00BIwZhLB5KdzkU2J1BXbdIuw+utoRCSGu+VbBEBFPrB4ATL3fcPyO6uE
+	 LylTNbtCL6BCtpTs73jKx+tTxXJ4oaSRdjmwPtpNDKrkeUwUqLe5uhj7pYjszCP1A7zK2
+	 xVcivj0GhC6x4Q+W79kcPXcFaRz5hlZ6azv8UEuj1knqb11xVc7vZkBH92/cB4R9pLA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1797960093;
+	bh=1s70dHEnAcgQ6wNWEPo8wI3hr1hYZLAQ3/LyB5XVTPQ=;
+	h=Date:Subject:To:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=1ngew4MFhwA5ef5j+koUThQWtIEP75WrcTQFfsocCTbAmW4i4hOhmAcKob2fkvhw2
+	 ratgBhZTZgVU35N4wBqkhV/bkqC0OcMb14XBdjIM8LkSXx5bDMH79sI6P9crH0U1Oe
+	 RjnlaTad87ErC6zS8toUxPYsk3hMPi2dqCLInZpPCHPCQ3Ky7S6Wr6KO6DBjCpwm80
+	 A+KIzvh7kGVTMpAKPbvEATOklVpyhF6EtPpFXWeweVQHXCphP5bTawkjTbQZEAF5Xt
+	 ehJcmdMDbrQ6xJKK9/XXlkca/6N04r3XfiDInrLmd4B4Q9JpS0lIV5rsmZ+pl3pjou
+	 lUmfvfVlnpikQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1791B608D2;
+	Tue, 22 Dec 2026 17:21:33 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id F308F6C
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 17:21:30 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id D8B7E40149
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 17:21:30 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XYN9Ag7Oy6B2 for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 22 Dec 2026 17:21:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4C74B400C8
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=192.198.163.19
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=192.198.163.19;
+ helo=mgamail.intel.com; envelope-from=marcin.szycik@linux.intel.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=linux.intel.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=QSxAD8jW
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 4C74B400C8
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 17:21:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797960090; x=1829496090;
+ h=message-id:date:mime-version:subject:to:references:from:
+ in-reply-to:content-transfer-encoding;
+ bh=1s70dHEnAcgQ6wNWEPo8wI3hr1hYZLAQ3/LyB5XVTPQ=;
+ b=QSxAD8jW03PMyjqt/TNa36jVRA1RNuK+kV5Y5vAAWLfiOwHhLsHFvVf+
+ zJ07ASEPPNG2oGhwLgdWSbUXTJMmhgsTTJX29rNDZ6f9oRfoz+jzpgOEL
+ 04RENcILGr8/B62ZPYHwhib+6axEfrdLF/Rwl3+K3ULBS+VkiGFriRHxb
+ W8NXfD3EgBYkGMn5g5Yps4BmHhURPcfy9R3PbMa3EZ68Q/ahffpZcEV7R
+ KN7dTDHzoGWpwRNxnqfJOfOxGj0tDGtuXP1EYylznRjJlEVya9LEAtUHk
+ qJUR+MOC78Z/Ygl1cB8ziQ6WKAHk8nnVZk+oisxXEjeqMvaiJzhTyzMAT A==;
+X-CSE-ConnectionGUID: CY5XRHDYSaCkK18s3b0KuQ==
+X-CSE-MsgGUID: naCAChN4RoqOXLa7ELaibQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7093196"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7093196"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 09:21:24 -0800
+X-CSE-ConnectionGUID: MPZ4jyrFQAqpUukeolJc3w==
+X-CSE-MsgGUID: x4lOkdSqQquJF14vYXNqjw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="19805643"
+Received: from mszycik-mobl1.ger.corp.intel.com (HELO [10.94.249.113])
+ ([10.94.249.113])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 09:21:23 -0800
+Message-ID: <aa49a120-b908-4818-8df7-8c852f59a1d9@linux.intel.com>
+Date: Tue, 22 Dec 2026 18:21:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 17:07:00 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-next v7 01/13] ice: fix aRFS being disabled by a
+ rejected ntuple rule
+To: sashiko-reviews@lists.linux.dev, intel-wired-lan@lists.osuosl.org
+References: <20261218140021.20529-1-marcin.szycik@linux.intel.com>
+ <20261218140021.20529-2-marcin.szycik@linux.intel.com>
+ <sashiko-outbox-277875@kernel.org>
+Content-Language: en-US
+From: Marcin Szycik <marcin.szycik@linux.intel.com>
+In-Reply-To: <sashiko-outbox-277875@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,104 +137,89 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ice: ice_get_max_msix_amount() starves SR-IOV pool and exceeds
-  HW queue limits
-- [Low] ice: commit message misstates probe-time MSI-X allocation and
-  SR-IOV impact
---
+On 18.12.2026 15:12, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ice: delayed fdir_perfect_fltr clear widens aRFS race in
+>   ice_fdir_rem_flow()
+> --
+> 
+> commit 6060720aafdbaa3cd19f4ffa0fe9a118bab8caf1
+> Author: Marcin Szycik <marcin.szycik@linux.intel.com>
+> 
+> ice: fix aRFS being disabled by a rejected ntuple rule
+> 
+> This commit moves ice_cfg_fdir_xtrct_seq() in ice_add_ntuple_ethtool()
+> under fdir_fltr_lock after the location, capacity, and duplicate checks.
+> It also defers updating hw->fdir_perfect_fltr until after
+> ice_fdir_set_hw_fltr_rule() succeeds or returns -EEXIST, and clears the
+> bit in ice_fdir_rem_flow().
+> 
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+>> index 8805f0efe9773..4ed1889a877d8 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+>> @@ -400,6 +400,7 @@ ice_fdir_rem_flow(struct ice_hw *hw, enum ice_block blk,
+>>  		prof->fdir_seg[tun] = NULL;
+>>  	}
+>>  	prof->cnt = 0;
+>> +	clear_bit(flow, hw->fdir_perfect_fltr);
+>>  }
+> 
+> [Severity: Medium]
+> Can clearing hw->fdir_perfect_fltr at the end of ice_fdir_rem_flow()
+> widen a race with softirq aRFS steering?
+> 
+> Because ice_cfg_fdir_xtrct_seq() now defers assign_bit() until after
+> ice_fdir_set_hw_fltr_rule(), replacing a default 4-tuple input set with a
+> non-perfect rule leaves hw->fdir_perfect_fltr set while
+> ice_fdir_erase_flow_from_hw() sleeps on AdminQ calls:
+> 
+> CPU0 (ethtool -N)               CPU1 (<softirq> / kworker)
+> ice_cfg_fdir_xtrct_seq()
+>   ice_fdir_set_hw_fltr_rule()
+>     ice_fdir_rem_flow()
+>       ice_fdir_erase_flow_from_hw()
+>         [sleeps in AdminQ]
+>                                 ice_rx_flow_steer()
+>                                   ice_arfs_is_perfect_flow_set() == true
+>                                   queue 4-tuple aRFS entry
+>       clear_bit(flow, ...)
+>     install non-perfect profile
+>                                 ice_sync_arfs_fltrs()
+>                                   ice_arfs_add_flow_rules()
+>                                     ice_fdir_write_fltr() <-- wrong profile
+> 
+> ice_sync_arfs_fltrs() neither holds hw->fdir_fltr_lock nor re-checks
+> hw->fdir_perfect_fltr, so it programs the queued 4-tuple aRFS rule against
+> the newly installed non-perfect profile.  Traffic matching the reduced key
+> is then mis-steered to the aRFS queue and the active aRFS filter count
+> remains non-zero after hw->fdir_perfect_fltr is cleared.
+> 
+> Moving clear_bit(flow, hw->fdir_perfect_fltr) before
+> ice_fdir_erase_flow_from_hw() would stop ice_rx_flow_steer() from
+> observing the flow as perfect during profile teardown.
 
-commit adf21c3a308631103c08b12eb3e10e2d060ea40c
-Author: Damien Claisse <d.claisse@criteo.com>
+Valid. with assign_bit() deferred until after ice_fdir_set_hw_fltr_rule(), the
+bit stays set across the sleeping teardown in ice_fdir_erase_flow_from_hw(),
+whereas before this patch it was already clear at that point. Nothing in the
+teardown path reads the bit, so moving the clear_bit() to the top of
+ice_fdir_rem_flow() (after the !prof early return) is safe and keeps the intent
+of the current change.
 
-ice: fix MSI-X max capped by the default queue count
+However, I don't think the issue is significant enough to respin the whole
+series. Will fix if there are more versions.
 
-This patch changes ice_get_default_msix_amount() (renamed to
-ice_get_max_msix_amount()) to size pf->msix.max from num_online_cpus()
-instead of netif_get_num_default_rss_queues().
+The remaining part of the race (entries queued before the clear, and re-queued
+entries written later by ice_sync_arfs_fltrs() without a re-check) is
+independent of where the bit is cleared and predates this series. Closing it
+needs aRFS/FDir serialization and is out of scope here.
 
-> With dynamic MSI-X allocation, only pf->msix.min
-> vectors are allocated at probe and the others only when queues are
-> added.
-
-[Severity: Low]
-Is this description of probe-time behavior accurate?
-
-Even with dynamic MSI-X enabled, ice_init_interrupt_scheme() statically
-subtracts pf->msix.max from total_vectors to size pf->virt_irq_tracker,
-immediately shrinking the SR-IOV vector pool at probe.
-
-When RDMA is enabled, icrdma_init_interrupts() also eagerly allocates up
-to num_online_cpus() + IRDMA_NUM_AEQ_MSIX dynamic vectors during
-auxiliary device probe via ice_alloc_rdma_qvector().
-
-Raising pf->msix.max also changes the default msix_vec_per_pf_max
-devlink parameter initialized in ice_devlink_register_params().
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_irq.c b/drivers/net/ether=
-net/intel/ice/ice_irq.c
-> index cd59579568b7e..fb48d326dc693 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_irq.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_irq.c
-> @@ -104,11 +104,11 @@ static struct ice_irq_entry *ice_get_irq_res(struct=
- ice_pf *pf,
->  }
-> =20
->  #define ICE_RDMA_AEQ_MSIX 1
-> -static int ice_get_default_msix_amount(struct ice_pf *pf)
-> +static int ice_get_max_msix_amount(struct ice_pf *pf)
->  {
-> -	return ICE_MIN_LAN_OICR_MSIX + netif_get_num_default_rss_queues() +
-> +	return ICE_MIN_LAN_OICR_MSIX + num_online_cpus() +
->  	       (test_bit(ICE_FLAG_FD_ENA, pf->flags) ? ICE_FDIR_MSIX : 0) +
-> -	       (ice_is_rdma_ena(pf) ? netif_get_num_default_rss_queues() +
-> +	       (ice_is_rdma_ena(pf) ? num_online_cpus() +
->  				      ICE_RDMA_AEQ_MSIX : 0);
->  }
-> =20
-> @@ -138,7 +138,7 @@ int ice_init_interrupt_scheme(struct ice_pf *pf)
-> =20
->  	if (!pf->msix.max)
->  		pf->msix.max =3D min(total_vectors,
-> -				   ice_get_default_msix_amount(pf));
-> +				   ice_get_max_msix_amount(pf));
-> =20
->  	pf->msix.total =3D total_vectors;
->  	pf->msix.rest =3D total_vectors - pf->msix.max;
-
-[Severity: High]
-Does raising pf->msix.max back to 2 * num_online_cpus() + 4 starve the
-SR-IOV vector pool and reintroduce the regression that commit
-ee13aa1a2c5a ("ice: use netif_get_num_default_rss_queues()") fixed?
-
-ice_init_interrupt_scheme() statically reserves pf->msix.max from
-total_vectors before sizing pf->virt_irq_tracker with pf->msix.rest,
-even with dynamic MSI-X enabled.  On a 128-core/256-thread host with
-RDMA and Flow Director enabled, pf->msix.max jumps from 132 to 516.
-
-On a 4-port E810 (512 vectors/PF), this clamps pf->msix.rest to 0, so
-ice_set_per_vf_res() fails SR-IOV enablement with -ENOSPC even for one
-VF.
-
-Two additional over-reservations compound this: ice_set_channels()
-returns -EBUSY whenever RDMA is active, so LAN queues cannot grow past
-netif_get_num_default_rss_queues() while RDMA is bound, yet both LAN
-and RDMA reserve num_online_cpus().
-
-The LAN term also uses unbounded num_online_cpus() instead of capping
-at the hardware queue limit from ice_get_max_txq() and
-ice_get_max_rxq(), reserving unreachable vectors when num_online_cpus()
-exceeds hardware queues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221170052.1434=
-785-1-d.claisse@criteo.com?part=3D1
+Marcin
