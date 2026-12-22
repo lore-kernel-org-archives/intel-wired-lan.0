@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89E1606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 22 Dec 2026 03:08:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A75606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 22 Dec 2026 03:09:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=d0ZbBNxJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLxU2wLX
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=lVYCUOc7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m42ZQPXw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 892B06074F;
-	Tue, 22 Dec 2026 03:08:58 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C085580A9A;
+	Tue, 22 Dec 2026 03:09:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id d2OmRUZTV_zz; Tue, 22 Dec 2026 03:08:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0C8D06072A
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797908937;
-	b=BrmguXv03NXB6zmV1erCiLKrtLW9leh/Er9BHiwa7WLTXKYTnhrV7jwlXVTvmTybitpt
-	 97rCJTbdYJbBW5u6YUTFnSS0z7aQe+iQ1velkTmhLMtjx2J7F8q3Ep6BVz8GvXYTDVj3p
-	 6lqCKCsGpKgvx8dWf7WjP2HFWd9VVeCMx+0X53JJPho0jyjWlDmx5M38w3bg07OMIkxRm
-	 D9PxTzPiP4G/2ZIb0oOyio8Pcg30SelmisedtlcoYUKF6C+jxk2utNEIAINsVMN9rb8im
-	 9DGcmeDNBLVDJ8Erp3X+4ZZW+l0SPi8znjhPF1SAKyd1wpMgLbuUgdB+CipdWJ5GbJw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rCV1gYeJ-NgI; Tue, 22 Dec 2026 03:09:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 013C380B7D
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797908943;
+	b=FkmvcRTACvv6zaiNfEKPYMp3wn7GqBlDMWOa89PZAm7fzcioVj6AQ3ULLWcJNZwTBgU/
+	 2XnW1GOYEgF6HKxWxfIU8xM5naIzDsNzjVrDLc7sfUD9T/h5MQCqGrR8XnQyXWih9Nmg/
+	 mfa/eu75vI5JK4ZEYcwrglovlSYGVW86qfInvHB1K5e6154f94eTJuM4+cFkPlRqvmQbO
+	 TnzeyzHm2x7rab9YxMEFpe6eSe7ERlCgQlpjuGD5YILw6RjZZ8l1iP/DV2hQFtWxe/5Pw
+	 OD8M7toY2RFyu476xugb94KhFEPvIPCQ4kCddJ8FxqCI03Zut7z6N51ehd303GoBYWQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797908937;
+	c=relaxed/relaxed; t=1797908943;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,83 +31,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=SsmWc/jGtIFZiu1Y86Lf7Ut3EF7MPKp578YG+LKleeQ=;
-	b=LyjhUFtTzALNnafvxwE3/8jnQ+hJE6gfIZlWF+VYaP4znd5z1Dh3yzcoRtj866n8RoeY
-	 rZXTqwJujB2KmAx4q+Gr+hGK3pnW/V9pDisfVQt/8kvR6V3Z2x88hZV5bDmXE4sjI312V
-	 lHZU9k9vqG0QmSpFwPLKTUqOkb1fv8m/igjg/JkfQh8fvW1/rCuaR9JuZRWRbZbdfuYjY
-	 bxpCriDRKNJY1cYT54m+h08SasuTpiIzVOay0soTMbRyHXlMYw49n4XoVGGoWR5lR8QeT
-	 rv4j5U2wlAReJkXo7Pk2xeEFa6I4zCs6pEYJPDO+8MN9MbSqag45v5vwD5MQZ0A5HCA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=LWkJVUVnpMjOOeDLXzQxUes4aO7rNdMqQfHD4V4lSOg=;
+	b=glLiFSAyyNEeXDkywPz5efXk8uX/nR13C13b9OI5vuDqWVMycU80ikkFQjHbdPGTXw0I
+	 udPkRNzHqGJ9cS7E1KwdROch81uhJJ/e3dC/Daj0nTOirv3MK7EipGB5PT+t3AwWwL03m
+	 V+JyAmInax6C7caXTt6SWxKxdFt5xGl5o2HnHrg9Sc1t3MgcSaxxuY5aKpkeL9mZgUfkx
+	 vSSn3/LivQNigqF8N9F5Co6rOG+PbVsT1+OUbbNQTinn8bZoE8QclyUoGGFdwz4GipcGo
+	 WFVAieyRbdiLurEqHSxdbLYNqYiRh48ChRs2G2z1SvzsRvqimlJCpBIaM3Un+BBKG9A==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m42ZQPXw;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1797908937;
-	bh=SsmWc/jGtIFZiu1Y86Lf7Ut3EF7MPKp578YG+LKleeQ=;
+	s=default; t=1797908943;
+	bh=LWkJVUVnpMjOOeDLXzQxUes4aO7rNdMqQfHD4V4lSOg=;
 	h=From:Subject:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=d0ZbBNxJb3NpbPypVxksERGqoTnyrqOBLJpZEFoyGa5osEyPDo4HmhUcxcVEBIVOr
-	 G5mVLBxOHsGLMklcDCuA+VkOaxwhZn2gEMYHiaQ+j9f4wZfPRYMNW+vG+5stz/YKMa
-	 KlExZkJoDGN8m7JpELPEu/S7JBAgUVq+wYXhOFkByc4SjV7Njmj/uxzSpkZ2GUtaog
-	 O4Loe/q4YnxEaHy3P93OQhGsTCtfQqFNHGhZE/otxX7I+3yjcztvHxO5oEQrMBCdCt
-	 k1ncxtUl51i44XFPeXJs8twCyiEHt1bb2Xe2fdCJQIi6caac/5TPMai0/GIy0ij9x2
-	 MNRjyEcWIujUQ==
+	b=lVYCUOc7znejw0VKXIqEPvU17GtpH75olWv+VYdsOM9xfJ5c5K8kUEXvRk+dW8XWw
+	 LaEQ3IZZ2ZsnXFeeTnc69WiiqpIG3vjiTYBLRfdqPPQlBaqQ0PZUprWamf192Yj9bB
+	 4kS2tOPFI7gGjSZhlJNUuYaoq9/KGCyL6PTwRMSaiP/K1MXs7pgPT57f82UqarRg9k
+	 8wmeD0i2qI3AWfEWtp9QsMdS5k0m0n9bgB2tsUxe7d/oeFEnGN0vGBC5/1YmG7fXQR
+	 sdFhB/j9MqSG9lAGS4euyJZgYke6wRfjozFtBAzqM2XolvU9z0FvHpe8mu3TIgU1S9
+	 PQtBSPFU81w2g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0C8D06072A;
-	Tue, 22 Dec 2026 03:08:57 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id E9280EC9
- for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 03:08:55 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 013C380B7D;
+	Tue, 22 Dec 2026 03:09:02 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 863D6D3
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 03:09:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id C6544403F8
- for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 03:08:55 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 6C15280B7D
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 03:09:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uor7ThHCUhNg for <intel-wired-lan@lists.osuosl.org>;
- Tue, 22 Dec 2026 03:08:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7E5C3403F6
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sY0c0qfa43Wi for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 22 Dec 2026 03:09:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 64B1F80A9A
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
  helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=TLxU2wLX
+ header.s=k20260515 header.b=m42ZQPXw
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 7E5C3403F6
- for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 03:08:53 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 64B1F80A9A
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 22 Dec 2026 03:09:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AEB3F613B2;
- Tue, 22 Dec 2026 03:08:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51EC01F000DA;
- Tue, 22 Dec 2026 03:08:52 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 503F0612CF;
+ Tue, 22 Dec 2026 03:08:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80AC1F000D9;
+ Tue, 22 Dec 2026 03:08:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797908932;
- bh=SsmWc/jGtIFZiu1Y86Lf7Ut3EF7MPKp578YG+LKleeQ=;
+ s=k20260515; t=1797908939;
+ bh=LWkJVUVnpMjOOeDLXzQxUes4aO7rNdMqQfHD4V4lSOg=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=TLxU2wLX+hnxkfAoXlNczZpqiEdSYbKcAlngp6JdoTYVe7pUU/0QIeCu1meqinvwC
- SOd9GrimIueQlj3GsCxTGyPs/gbb5E5PhHsS0xykQuI5kED906CvpHhZq2nfm0SlL8
- 9/E5g7lyU4YJq0YTafyyojLfTA0LsecPrXzJBcD+7nAg72aARfUxeqxkCedTjZpXWR
- 0NhqIrkC0NBSDM3xDHKlNWSFuBNT3bCnrE26DY3FS0mjcgBwRjQ0B09MAFej/RnJU8
- zcygjPP6Oa24AmHTSJBXpvNuQbcbnPaxqpLGO8Kt4fq10afpYR5R97y4vl/HRDKNzw
- gPSmIrP/oN9Ow==
-Message-ID: <sashiko-outbox-283667@kernel.org>
+ b=m42ZQPXwIcLvemSo3w9al6chygplGNhWvMWo3/DJPo3ZTAwDdxUCjjRXE0YVpL7oq
+ M9c8TtAnc7fHHELrXtdXb/t1QrImXw6Oz3EWoYuvGZ1hl0xpI2iTGJ66+5+q00v+Uq
+ u72Kjy8rK+rr1oH5gS8VzOB1ENpXZ0XAp/SgMbELu44rqA6GcT2z5C3K4nlLvaenyh
+ 5QcNwiYpfac7ljhvIv2etWO/gTV1eItbwSYtxBCu0bObIyzCbM9OWZ7btgzuarIYdb
+ ZcmzJ2YEzIN6BlWpSBM9YcSII3G85A369/yICzoZTwjYPvoVtcmqDV/k40mEEsdk94
+ vv+T/8HsHhMJw==
+Message-ID: <sashiko-outbox-283671@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-net 1/5] i40e: restore DCB state when port Tx
- suspend fails
+Subject: Re: [PATCH iwl-net 5/5] i40e: update the cached VF spoofchk setting
+ only on success
 To: "James Widner" <jameswidner2@gmail.com>
 Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261221030835.2626358-2-jameswidner2@gmail.com>
+In-Reply-To: <20261221030835.2626358-6-jameswidner2@gmail.com>
 References: <20261221030835.2626358-1-jameswidner2@gmail.com>
- <20261221030835.2626358-2-jameswidner2@gmail.com>
+ <20261221030835.2626358-6-jameswidner2@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 03:08:51 +0000
+Date: Tue, 22 Dec 2026 03:08:58 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,84 +130,77 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] i40e: i40e_hw_dcb_config() DCB flag restore races with
-  rebuild and link down
+- [Medium] i40e: deferred vf->spoofchk update races with VF reset in
+  i40e_add_vsi()
 --
 
-commit cd08232f7278993e99f6ec496b33570ac7ae3a6a
+commit 5bbbff7a26ebf4c2b1de1b4cea2a596123ee0549
 Author: James Widner <jameswidner2@gmail.com>
 
-i40e: restore DCB state when port Tx suspend fails
+i40e: update the cached VF spoofchk setting only on success
 
-This commit moves the PF reset request out of i40e_suspend_port_tx() into
-i40e_hw_dcb_config(), clearing __I40E_PORT_SUSPENDED and restoring the
-previous I40E_FLAG_DCB_ENA value when suspending port Tx fails.
+This commit moves the update of vf->spoofchk in i40e_ndo_set_vf_spoofchk()
+to after i40e_aq_update_vsi_params() succeeds so that a failed AdminQ
+update does not change the cached setting.
 
-> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/et=
-hernet/intel/i40e/i40e_main.c
-> index abbc71e815ae3..4c092c6f450a2 100644
-> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-
-[ ... ]
-
-> @@ -7013,6 +7010,8 @@ int i40e_hw_dcb_config(struct i40e_pf *pf, struct i=
-40e_dcbx_config *new_cfg)
->  	 * and suspend port tx
->  	 */
->  	if (need_reconfig) {
-> +		bool dcb_ena =3D test_bit(I40E_FLAG_DCB_ENA, pf->flags);
-> +
->  		/* Enable DCB tagging only when more than one TC */
->  		if (new_numtc > 1)
->  			set_bit(I40E_FLAG_DCB_ENA, pf->flags);
-> @@ -7023,8 +7022,14 @@ int i40e_hw_dcb_config(struct i40e_pf *pf, struct =
-i40e_dcbx_config *new_cfg)
->  		/* Reconfiguration needed quiesce all VSIs */
->  		i40e_pf_quiesce_all_vsi(pf);
->  		ret =3D i40e_suspend_port_tx(pf);
-> -		if (ret)
-> +		if (ret) {
-> +			clear_bit(__I40E_PORT_SUSPENDED, pf->state);
-> +			assign_bit(I40E_FLAG_DCB_ENA, pf->flags, dcb_ena);
-> +			/* Schedule PF reset to recover */
-> +			set_bit(__I40E_PF_RESET_REQUESTED, pf->state);
-> +			i40e_service_event_schedule(pf);
->  			goto err;
-> +		}
+> diff --git a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c b/drivers=
+/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
+> index a5b8cb9b4d91b..3591e642ed3fe 100644
+> --- a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
+> +++ b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
+> @@ -4921,7 +4921,6 @@ int i40e_ndo_set_vf_spoofchk(struct net_device *net=
+dev, int vf_id, bool enable)
+>  	if (enable =3D=3D vf->spoofchk)
+>  		goto out;
+> =20
+> -	vf->spoofchk =3D enable;
+>  	memset(&ctxt, 0, sizeof(ctxt));
+>  	ctxt.seid =3D pf->vsi[vf->lan_vsi_idx]->seid;
+>  	ctxt.pf_num =3D pf->hw.pf_id;
+> @@ -4934,7 +4933,9 @@ int i40e_ndo_set_vf_spoofchk(struct net_device *net=
+dev, int vf_id, bool enable)
+>  		dev_err(&pf->pdev->dev, "Error %d updating VSI parameters\n",
+>  			ret);
+>  		ret =3D -EIO;
+> +		goto out;
 >  	}
+> +	vf->spoofchk =3D enable;
+>  out:
+>  	clear_bit(__I40E_VIRTCHNL_OP_PENDING, pf->state);
+>  	return ret;
 
 [Severity: Medium]
-Can restoring I40E_FLAG_DCB_ENA here overwrite a concurrent clear from a
-PF reset?
+Can moving the vf->spoofchk update after i40e_aq_update_vsi_params() race
+with a concurrent VF reset and leave hardware and vf->spoofchk out of sync?
 
-i40e_hw_dcb_config() runs under rtnl_lock() without checking
-__I40E_RESET_RECOVERY_PENDING or __I40E_CONFIG_BUSY.  When multi-TC SW DCB
-is active, a concurrent PF reset shuts down the admin queue, failing
-i40e_suspend_port_tx() while i40e_rebuild() clears I40E_FLAG_DCB_ENA:
+i40e_reset_vf() runs from i40e_service_task() (for example on a
+VF-triggered VFLR) without rtnl_lock() or __I40E_VIRTCHNL_OP_PENDING, and
+recreates the VF's VSI in i40e_add_vsi() using pf->vf[vsi->vf_id].spoofchk:
 
-CPU0 (rtnl_lock held)             CPU1 (i40e_service_task)
-i40e_hw_dcb_config()
-  dcb_ena =3D true
-  i40e_suspend_port_tx()
-                                  i40e_reset_subtask()
-                                    i40e_prep_for_reset()
-                                      set __I40E_RESET_RECOVERY_PENDING
-                                      i40e_shutdown_adminq()
-  (suspend fails)
-                                    i40e_rebuild()
-                                      i40e_init_pf_dcb()
-                                        clear I40E_FLAG_DCB_ENA
-                                      rtnl_lock() (blocks)
-  assign_bit(..., dcb_ena)  <-- clobbers I40E_FLAG_DCB_ENA back to 1
-  rtnl_unlock()
-                                      i40e_setup_pf_switch()
+CPU0                              CPU1
+i40e_ndo_set_vf_spoofchk(..., 1)
+  i40e_aq_update_vsi_params()
+    /* updates old VSI,
+       unlocks hw->aq.asq_mutex */
+                                  i40e_service_task()
+                                    ... -> i40e_reset_vf()
+                                      i40e_cleanup_reset_vf()
+                                        i40e_free_vf_res()
+                                        ... -> i40e_add_vsi()
+                                          reads vf->spoofchk =3D=3D false
+                                          /* new VSI: spoofchk off */
+  vf->spoofchk =3D true;  <-- diverges from hardware
+  return 0;
 
-Because __I40E_RESET_RECOVERY_PENDING is set, i40e_service_event_schedule()
-is suppressed.  CPU1 then finishes the rebuild with I40E_FLAG_DCB_ENA set
-against a single-TC configuration, causing spurious 802.1p VLAN tagging in
-i40e_tx_prepare_vlan_flags() until the next service timer PF reset.
+When this happens, i40e_ndo_set_vf_spoofchk() returns 0 and ip link show
+reports spoofchk on, so later enable requests return early as no-ops while
+the new VSI has MAC and VLAN anti-spoofing disabled until another VF reset.
+
+Before this patch, writing vf->spoofchk before i40e_aq_update_vsi_params()
+relied on hw->aq.asq_mutex release-acquire ordering so i40e_add_vsi()
+observed the new value whenever the update finished before the old VSI was
+freed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221030835.2626=
-358-1-jameswidner2@gmail.com?part=3D1
+358-1-jameswidner2@gmail.com?part=3D5
