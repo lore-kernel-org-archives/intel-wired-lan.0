@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 141A3606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Wed, 23 Dec 2026 20:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADFD606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Wed, 23 Dec 2026 20:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=WlYe4XWj;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=crg8GdcM
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=CSu12ifY;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FQeG48be
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E6B4440B8F;
-	Wed, 23 Dec 2026 20:24:23 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0EB2240B76;
+	Wed, 23 Dec 2026 20:27:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Hbc3itDem6hU; Wed, 23 Dec 2026 20:24:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 7BEC740B08
+ id lqy6bzUlPtq7; Wed, 23 Dec 2026 20:27:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 8ED8740B8F
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798057462;
-	b=m6WcrbFp8GnL/nxafFFSSaVLDxVYw0hGNirAJqy53wBdhjP3oBnMEF0ADMqvuVXMP66L
-	 elLz859Zo+AgvLXeNSpSUAaPP7nnDJBCoVeWCnLFNtzCNovLG/t9E1ag7pP5WAHToazYU
-	 TGcFHQlLUk+C4bQ6hgp56/tkZcOryCI9t8rR+CBXrUgAiJqBYCsFon3O65kqWKhwPfgzG
-	 Gk3htwfvRRNFLUEQtQGIySTkFU7mFuG3Cr/2YjkXZqSUX/5TDNtsrvxkXjpDS05gxx9mA
-	 qfbpOl0IPL2DAyZZJGb6/X3Ls2isIiXZYp9dFO4sez9zsXabiMGu9p6nnNvoKMRFxlw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798057642;
+	b=A4BEz3xk9NaSeUWi1ME2vhT7WJqWyNdq6GHjTf7kO4nKpyavpGCpKmIE0uadYFyRO6RC
+	 35lXic6e8myV9mo/Y3ZbMVdMpu5REbHM6puvScss+4T1levcntz6SzulQbqylczHsrZYM
+	 Bt4NosW6PQe+Wh2uEOvX6y9Ar59ao2L/KrDlv/nQrodGSbytUFJ+ZFa7bzoHu/m3YY6X9
+	 s3YrKz4mHThTNtP7i//5BmaUT7sEf9SUpY7WgWd1ybx/MDX7K3Eyr9CKZiotiyzXJ4Crr
+	 KNB8JEXj0AMm+cTjsGyh4bL/N5gc5Nkt3uF/k79Qzive4mp4l7/d9u94h2U2KY0CMIQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798057462;
+	c=relaxed/relaxed; t=1798057642;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -33,85 +33,88 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 User-Agent:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=iUKpm1yB7rtYsCdr9x7UZEvHlJZmcJaKppI52Gj1r3Q=;
-	b=Gr5h2HG0EtTltFZ0qjBZyccrfB/+phkl6Xla8KoEDGy8R3IgCdbbLKkqM9F79gzXsud/
-	 E9E/RPsiVJ4VpUHoiNtB1M3kpi6GV77srpE5s7jlRJNFt2WiXpJCEkTIrruJFpcIb5vwO
-	 mXyHq+ULvzBMkc6y2YNS2Vv5lPcxcE92a+jWfKshN97N5nJpKsoMeLG5+BrF4P5E7riDe
-	 PHPGQ03JBTPBsM3DbjiczR4vGP853pP00fJw0/CgBkzA31LJ4yhp5OcCGxddqDZWLMUai
-	 mAqU1rEZ4Ki+bD/vxXqJwPRwjn4VV0jJJeLMd/HRIbFV+1KYx9WlKLVvsjGzdxogtHg==
+	bh=jBUJAJrOLjMSKJ2P1gCnb7n8hPebXuZAycJiV1jQViY=;
+	b=di4UUa5+X9snnd7OGcwOiDnqBa9rfdpj54gIuvcYbCvwZrSKypKeD8CPKvqxSgMpJ7gw
+	 /SHgd3Vtc6ANNYWSiB4wMR7jqmoTsin3FjkcDiLpS38eMjhP/eS6JRCuB70mYUCK5Aaz5
+	 teLKH9qGMWfnQ/eGaFa1zWo8mdul7j0R1ejlbhIDqaPrIuOpuBPi5AACVAY87x8gJli1E
+	 TNJdu663AEzLLnFYsRKc4rEkZ1dAvCTzQewGg+y7gClzGRTk8k5zgQ+L/AUQWPIDiAxua
+	 wT85P/jV/zKMHd715+NNraO9lgPxhDvdokrDPvNrvVaTpOeS9aRaFuAzQJfHNoWOtLw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FQeG48be;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798057462;
-	bh=iUKpm1yB7rtYsCdr9x7UZEvHlJZmcJaKppI52Gj1r3Q=;
+	s=default; t=1798057642;
+	bh=jBUJAJrOLjMSKJ2P1gCnb7n8hPebXuZAycJiV1jQViY=;
 	h=Date:From:To:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=WlYe4XWjJVERjx4E44PnFB27NCC0X9OuyU7OdLcrlPXj5oDxblqykS0kwqxRiA2n2
-	 C+OAAwPYxQeGpIdordZaBnj+GpozpFdhRT8vGMbMBHE2UrCwaJ1uuQvSTst+T7BTlG
-	 94KziGartjOAUDXzYZzqLVxqJJkPMPpdeAtduD34Zoz1bunmVD0xVuABYRSO9v0SlV
-	 NPD6wRKGP1eaqu/SdLOHXcXVZWStWwDD1antqwYzU7yUR42hmnK6PgR7iViyhDpAE+
-	 xj9mHA81HI5W2yoGgejIqzSu3Zz9lwPqxYE6ZxdGCYJncqrVj0e5ONiBtoiQBT10/2
-	 8Mls5LJ5OT3lQ==
+	b=CSu12ifYHBl50pNLvV0ZYdGUfZVtpwnUs2daJrUIMFuwDl1Y0LJiGEVP5pHJZHuxD
+	 /i6CVsV48JuhxBJXvZ2LxO2X3TmGUizyQBGeTkvW++OkpFmGW+3WLRckimbEYydJ19
+	 Tp+hpIH9Kr8YYObNYB6uS0BWZgWvWwNWM3AlxUyHlnF2sb6NK8MXftzmIhme9Xe2Uc
+	 z5TELu/9svCoteU6dRTOaIxpgY0y6hSluraTXXSQ7f+UFQpPIaTElqbsUXfQ3pZ1ou
+	 vuhjBeBumGE/wiyNai8l1hzFO1QuUi3xoL53yn2wgOr6TDWkqbGJXt4J5XNmH847Pv
+	 7qM5lj5cG7I/w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7BEC740B08;
-	Wed, 23 Dec 2026 20:24:22 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id A0F50345
- for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 20:24:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8ED8740B8F;
+	Wed, 23 Dec 2026 20:27:22 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id E6EC0389
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 20:27:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 86CA9810BE
- for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 20:24:20 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id E472740B8F
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 20:27:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id DetltCiA3kdr for <intel-wired-lan@lists.osuosl.org>;
- Wed, 23 Dec 2026 20:24:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 29300810BD
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=192.198.163.7
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.7;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id n3qHr1s3-zd9 for <intel-wired-lan@lists.osuosl.org>;
+ Wed, 23 Dec 2026 20:27:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 6FF9840B76
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=192.198.163.17
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.17;
  helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=crg8GdcM
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 29300810BD
- for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 20:24:18 +0000 (UTC)
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256
+ header.s=Intel header.b=FQeG48be
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 6FF9840B76
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 20:27:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798057460; x=1829593460; h=date:from:to:subject:message-id;
- bh=iUKpm1yB7rtYsCdr9x7UZEvHlJZmcJaKppI52Gj1r3Q=;
- b=crg8GdcMgo/BneN2LXpa4HpMuTcIxmvFLRNSSCoMbpy7K+aR+FwXs42e
- 7d2nmw45rOr4jEmgRZsVCj2sqXE9gc5DBkANE5a41kePekQQx6TFL4v7i
- BLOVEIcn/QRZ2/oBZgpjXBkNY1KwggE4n1fyGQAr7IkanUEIwSDJYidyL
- aVOF9bHa9NTb02rEUnnjf6dgei4ObPVCErBzxfBBbChGNj47GlZr7ikhU
- 2cPiRtsY0V/UC4sMvR4qM7GwLHR94/gSnbd/rJnsaWllHwCx3m89HFhxA
- y2En8bOE3BBheerfSAfnj4eziiY3HFD7XsFRSiIObK3oqbL07sBlYmNRC A==;
-X-CSE-ConnectionGUID: QOvxei26Skyd/69p9VzfuA==
-X-CSE-MsgGUID: UYMV0cz4R1u/AaiBxj/tdg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7039649"
+ t=1798057640; x=1829593640; h=date:from:to:subject:message-id;
+ bh=jBUJAJrOLjMSKJ2P1gCnb7n8hPebXuZAycJiV1jQViY=;
+ b=FQeG48beIL2Fr/d9i/8jgdg5nU8IaWDyE0F+ZbmbJPH0z9y0505uUZg9
+ mc5QP7AucXzUkCE0iUjKg8ZcZ7em6+Cdu2rCQ4S1JNDCAFNLpNurhTO6H
+ WxUTSBDIGJVc01xa77YIxd6HN4zRDGVHAmUQsJQ3vHms2mTdyr5djDpgV
+ wtgrG0ib0kIHxu1YXq80Gnlvg1JVYWnjVg9NSdJwCsfoy4d8WUnKoxyag
+ NzCHztOviDDRk/sJ5A2WKytq51pkcRrBKDB+ttGhz01P6DTUHcQIghy+L
+ gOBjTMbMKGFtQj07WMzaOAb/RKVT5Jjbgv5ioD901aKjv4GxgFyOb04bB w==;
+X-CSE-ConnectionGUID: nbHtEKzzTOecWF4bQicD9A==
+X-CSE-MsgGUID: 1wrsdtLZSFutPExp/NutWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="6784309"
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7039649"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 12:24:18 -0800
-X-CSE-ConnectionGUID: JphASO2AQRyTs4JIHdK9/Q==
-X-CSE-MsgGUID: 6bOGj5t8T5KJEe7eldFcmA==
+   d="scan'208";a="6784309"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 23 Dec 2026 12:27:19 -0800
+X-CSE-ConnectionGUID: eY8onhl2SnWaQzSK+mXHeQ==
+X-CSE-MsgGUID: bRlphko3Q8a+L+5kcnFlIQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; d="scan'208";a="19282047"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; d="scan'208";a="16532107"
 Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
- by orviesa006.jf.intel.com with ESMTP; 23 Dec 2026 12:24:17 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 23 Dec 2026 12:27:17 -0800
 Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xgSsg-000000006yl-1eD2;
- Wed, 23 Dec 2026 20:24:14 +0000
-Date: Thu, 24 Dec 2026 04:23:27 +0800
+ (envelope-from <lkp@intel.com>) id 1xgSva-000000006zg-3nzU;
+ Wed, 23 Dec 2026 20:27:14 +0000
+Date: Thu, 24 Dec 2026 04:26:55 +0800
 From: kernel test robot <lkp@intel.com>
 To: Intel Wired LAN <intel-wired-lan@lists.osuosl.org>
-Subject: [tnguy-net-queue:1GbE] BUILD SUCCESS
- e3ba1b41f2106c0d8a37958c2a235464d14d19ce
-Message-ID: <20261224042326.C1p8PJup-lkp@intel.com>
+Subject: [tnguy-net-queue:100GbE] BUILD SUCCESS
+ d9f2789180d50e18e7a07016e31d552df74081eb
+Message-ID: <20261224042655.p7px7o4r-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -126,18 +129,18 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_NONE autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/tnguy/net-queue.git 1GbE
-branch HEAD: e3ba1b41f2106c0d8a37958c2a235464d14d19ce  e1000e: remove K1 workaround from Nova Lake
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/tnguy/net-queue.git 100GbE
+branch HEAD: d9f2789180d50e18e7a07016e31d552df74081eb  ice: fix slow signal rise on SDPs
 
-elapsed time: 1511m
+elapsed time: 1485m
 
-configs tested: 400
-configs skipped: 14
+configs tested: 385
+configs skipped: 10
 
 The following configs have been built successfully.
 More configs may be tested in the coming days.
@@ -175,7 +178,6 @@ arm                       allnoconfig    gcc-16.2.0
 arm                      allyesconfig    clang-24
 arm                         defconfig    clang-22
 arm                  gemini_defconfig    clang-24
-arm                multi_v7_defconfig    gcc-16.2.0
 arm          randconfig-2000-20261223    clang-23
 arm          randconfig-2001-20261223    clang-23
 arm          randconfig-2002-20261223    clang-23
@@ -261,9 +263,7 @@ i386         randconfig-2300-20261223    gcc-14     sparse
 i386         randconfig-2301-20261223    gcc-14     sparse
 i386         randconfig-2302-20261223    gcc-14     sparse
 i386        randconfig-r2105-20261223    clang-24   cocci
-i386        randconfig-r2106-20261223    gcc-12.5.0 cocci
 i386        randconfig-r2108-20261223    gcc-12.5.0 cocci
-i386        randconfig-r2110-20261223    gcc-8.5.0  cocci
 i386        randconfig-r2111-20261223    gcc-12.5.0 cocci
 i386        randconfig-r2301-20261223    gcc-16.2.0 sparse
 loongarch                alldefconfig    gcc-16.2.0
@@ -278,7 +278,6 @@ loongarch    randconfig-2003-20261223    gcc-9.5.0
 loongarch    randconfig-2200-20261223    clang-24   smatch
 loongarch   randconfig-r2106-20261223    gcc-12.5.0 cocci
 loongarch   randconfig-r2109-20261223    gcc-15.3.0 cocci
-loongarch   randconfig-r2109-20261223    gcc-8.5.0  cocci
 loongarch   randconfig-r2304-20261223    gcc-16.2.0 sparse
 loongarch   randconfig-r2307-20261223    gcc-8.5.0  sparse
 m68k                     allmodconfig    gcc-16.2.0
@@ -292,10 +291,8 @@ m68k                    q40_defconfig    gcc-16.2.0
 m68k         randconfig-2000-20261223    gcc-9.5.0
 m68k         randconfig-2001-20261223    gcc-9.5.0
 m68k         randconfig-2200-20261223    gcc-16.2.0 smatch
-m68k        randconfig-r2109-20261223    gcc-12.5.0 cocci
 m68k        randconfig-r2110-20261223    gcc-16.2.0 cocci
 m68k        randconfig-r2309-20261223    clang-24   sparse
-m68k                  sun3x_defconfig    gcc-16.2.0
 microblaze                allnoconfig    gcc-16.2.0
 microblaze               allyesconfig    gcc-16.2.0
 microblaze                  defconfig    gcc-16.2.0
@@ -345,7 +342,6 @@ openrisc     randconfig-2001-20261223    gcc-15.3.0
 openrisc     randconfig-2002-20261223    gcc-15.3.0
 openrisc     randconfig-2200-20261223    gcc-16.2.0 smatch
 openrisc    randconfig-r2106-20261223    gcc-15.3.0 cocci
-openrisc    randconfig-r2107-20261223    gcc-8.5.0  cocci
 openrisc    randconfig-r2302-20261223    gcc-16.2.0 sparse
 parisc                   allmodconfig    gcc-16.2.0
 parisc                    allnoconfig    gcc-16.2.0
@@ -356,12 +352,10 @@ parisc       randconfig-2001-20261223    gcc-11.5.0
 parisc       randconfig-2002-20261223    clang-17
 parisc       randconfig-2003-20261223    clang-17
 parisc       randconfig-2200-20261223    gcc-11.5.0 smatch
-parisc      randconfig-r2106-20261223    gcc-8.5.0  cocci
 parisc      randconfig-r2305-20261223    gcc-16.2.0 sparse
 parisc64                    defconfig    gcc-16.2.0
 powerpc                  allmodconfig    gcc-16.2.0
 powerpc                   allnoconfig    gcc-16.2.0
-powerpc              arches_defconfig    gcc-16.2.0
 powerpc           bluestone_defconfig    gcc-16.2.0
 powerpc           currituck_defconfig    gcc-16.2.0
 powerpc                  g5_defconfig    clang-24
@@ -380,15 +374,12 @@ powerpc      randconfig-2004-20261223    clang-17
 powerpc      randconfig-2200-20261223    gcc-8.5.0  smatch
 powerpc     randconfig-r2100-20261223    clang-24   cocci
 powerpc     randconfig-r2101-20261223    clang-17   cocci
-powerpc     randconfig-r2108-20261223    gcc-12.5.0 cocci
-powerpc     randconfig-r2111-20261223    gcc-12.5.0 cocci
 powerpc     randconfig-r2300-20261223    gcc-8.5.0  sparse
 powerpc     randconfig-r2311-20261223    clang-24   sparse
 powerpc     randconfig-r2311-20261223    gcc-8.5.0  sparse
 powerpc             skiroot_defconfig    gcc-16.2.0
 powerpc            socrates_defconfig    gcc-16.2.0
 powerpc             tqm8541_defconfig    gcc-16.2.0
-powerpc         xes_mpc85xx_defconfig    gcc-16.2.0
 powerpc64    randconfig-2000-20261223    gcc-8.5.0
 powerpc64    randconfig-2001-20261223    gcc-8.5.0
 powerpc64    randconfig-2002-20261223    gcc-8.5.0
@@ -396,7 +387,6 @@ powerpc64    randconfig-2003-20261223    clang-17
 powerpc64    randconfig-2004-20261223    clang-17
 powerpc64   randconfig-r2100-20261223    gcc-12.5.0 cocci
 powerpc64   randconfig-r2101-20261223    gcc-12.5.0 cocci
-powerpc64   randconfig-r2111-20261223    gcc-8.5.0  cocci
 riscv                    allmodconfig    clang-24
 riscv                     allnoconfig    gcc-16.2.0
 riscv                    allyesconfig    clang-24
@@ -410,7 +400,6 @@ riscv        randconfig-2005-20261223    gcc-8.5.0
 riscv        randconfig-2006-20261223    gcc-13.5.0
 riscv        randconfig-2007-20261223    gcc-13.5.0
 riscv        randconfig-2200-20261223    clang-24   smatch
-riscv       randconfig-r2107-20261223    gcc-12.5.0 cocci
 riscv       randconfig-r2310-20261223    gcc-8.5.0  sparse
 s390                     allmodconfig    clang-24
 s390                      allnoconfig    gcc-16.2.0
@@ -517,7 +506,6 @@ x86_64       randconfig-2302-20261223    gcc-14     sparse
 x86_64      randconfig-r2102-20261223    clang-17   cocci
 x86_64      randconfig-r2102-20261223    clang-24   cocci
 x86_64      randconfig-r2102-20261223    gcc-12.5.0 cocci
-x86_64      randconfig-r2108-20261223    gcc-8.5.0  cocci
 x86_64      randconfig-r2306-20261223    clang-24   sparse
 x86_64                   rhel-9.4-bpf    clang-23
 x86_64                 rhel-9.4-kunit    clang-23
