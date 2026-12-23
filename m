@@ -1,125 +1,113 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82421606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Wed, 23 Dec 2026 12:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2DB606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Wed, 23 Dec 2026 13:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=EjBKtpfW;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ma/jf4m1
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=LCLYYbdD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9Sc68Gn
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6438B60B04;
-	Wed, 23 Dec 2026 12:55:33 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uBQQcnqYOA16; Wed, 23 Dec 2026 12:55:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B7B6D60B15
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798030532;
-	b=r06Hx5EUbDAKicP244YPNl+zdk4T9gm0eUM5JRCLkIcelPyEu4T0KMFgDi3T2Ko6Pm7H
-	 wuXrq5iEthM6TUuJOpiN4SnoxbYtrvFzm9qwK2R5u6kqfKlRyUeyX8kUceqF3cNRzdcIj
-	 /LvRONHhTMarkVZUc5nYbcbMVMwVqeLOQIyOySiuDbxQHp+8C/YT1U4H3gGFKoAJTauig
-	 vIFGzajk4AEL1/pCdwcMN8qM6dSPaBYQMu/rQPYHw0PlSKWVd4GtkhOTNz4NSjYgE+V95
-	 1QDHU2wq/f3t0P0i83wXMEMD9Q16MA1tqKoZs8+yTJgtNZ7xDDyCkdv8O/Q+CaJg9Yg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798030532;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-ExtLoop1:
-	 X-IronPort-AV:Received:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=D8Y2JA9q3kdtz4eoR7YlcSFNIuJU5bef42SleJsQtf8=;
-	b=GtPlhvXolS4klNCRMrBnThRLNYUd1+AkecRorsDmJf1m/jKjXK+iB6QbKtvMM++bV5pT
-	 hUxA319/XztxvToxgxC04TJHIcK9MjNk16ni9xi8zs9cqjhzFshpOGR+nkuTLbp3sMrCL
-	 6ypc9cx4+VOGobQl2s4Eqfas1FR4e3jwJV6aqVG+6cUQvEDxXdrnNinteuKth/IuUWvet
-	 ObHRliUxeCL4C8KrnYu4+UqWc07f1cn8AUtQ0GeGtWoWl3s1q1tmDgvilfTSNvP7POueA
-	 NsvGv3RQZzb7KOhby3LrxIJPs312LN6sHRlADH5xiHXSTsDY4ibO8w9BVrC/RW34EsQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798030532;
-	bh=D8Y2JA9q3kdtz4eoR7YlcSFNIuJU5bef42SleJsQtf8=;
-	h=From:To:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=EjBKtpfWiGk6SmC1qcPTJFXQtrH74EDw+NRoXkzueZU7gwJ9eogX7Eu7h0aNHff33
-	 sr6mnm3cLpYZHGoBALZj/iMogwXe6DBFgIrYms0d17SrxEXpGY/x2zLtA1Wannvm4K
-	 Crk+J4p0dubejs5WuadXcflHq81KCjMl8EuHe4b/Kcg+1ltnupYSpRNwu0z8gTljI9
-	 8oG3GhLMZjqjlHYDVwhDZl5RQ2DfZdiGPwNUoqy7sxHgMCil/z5jsvacNHoysV4DoQ
-	 VjsaCY02jLkOpPQdWH0jEtwy1Uvynpc+naTXGbrLhrX6ReZUlMhTfwUlG/dYXc5bB8
-	 RiSHiJcMi9nZQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B7B6D60B15;
-	Wed, 23 Dec 2026 12:55:32 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id CA12F352
- for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 12:55:30 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C7B3580F33
- for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 12:55:30 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4020080EE7;
+	Wed, 23 Dec 2026 13:06:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gZfKcmcbNPsA for <intel-wired-lan@lists.osuosl.org>;
- Wed, 23 Dec 2026 12:55:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 239C380EC7
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=192.198.163.13
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=192.198.163.13;
- helo=mgamail.intel.com; envelope-from=aleksandr.loktionov@intel.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com
- header.a=rsa-sha256 header.s=Intel header.b=Ma/jf4m1
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 239C380EC7
- for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 12:55:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798030530; x=1829566530;
- h=from:to:subject:date:message-id:in-reply-to:references:
- mime-version:content-transfer-encoding;
- bh=D8Y2JA9q3kdtz4eoR7YlcSFNIuJU5bef42SleJsQtf8=;
- b=Ma/jf4m1E8wSIfo/HbrQYHJJOvZOE/ht1QzIrf8Jb1j+kHWeDO1pJWSr
- ZvJq20/NEKCcUjbSWUGHnuG0eYx1mhZxyIfCtg9bavZCO8WBIFHguB3AG
- FwTAakA6RdiYQeZTSeT2oOK0A2ORMV+VjvgbbwO6K030JgNWkv34A9tXl
- Y0USr/JIVWjjqPRkaGZJK4PhT3Y5A4xVymvMynOHBrZRk6h2x6IjkrgFR
- vjTI4xoWsOCQzQBTFaBH72sdCvgVC5ifyzarhCH8pZRX44MCuKvQQaZzp
- qxv+aaBKVAalEUtJlBM19mg15CaAIOlxsEcOw0KZ3fRjtjwmAKnM224OA g==;
-X-CSE-ConnectionGUID: RrqVOSiDRsy8aVRc1cnHuA==
-X-CSE-MsgGUID: UhpwglEHRP2qNgwjk9OoWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7143016"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7143016"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 04:55:30 -0800
-X-CSE-ConnectionGUID: APdmqVD0Qa6eUGJucL/0sQ==
-X-CSE-MsgGUID: XdWxf80ISBuR4u8uTOY6Mw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21012393"
-Received: from amlin-019-225.igk.intel.com ([10.102.19.225])
- by fmviesa011.fm.intel.com with ESMTP; 23 Dec 2026 04:55:29 -0800
-From: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- aleksandr.loktionov@intel.com
-Subject: [PATCH iwl-net v4 3/3] ice: validate VF FDIR queue region action
-Date: Wed, 23 Dec 2026 13:55:25 +0100
-Message-ID: <20261223125525.331565-4-aleksandr.loktionov@intel.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261223125525.331565-1-aleksandr.loktionov@intel.com>
-References: <20261223125525.331565-1-aleksandr.loktionov@intel.com>
+ id NueR39HKzgQ9; Wed, 23 Dec 2026 13:05:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5FD8A80F07
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798031159;
+	b=NzkMHf2d9Hhbd3XE1CvIMOilxV8CtvGatBncCMOQaWwk/djlUxQNHfbdxQmPKgfrvIgh
+	 R92FdFhXu1RM/IJs5V0pFK7S+BiJEMZpKoDxmGYvalsNVeCqWsmqxTKRVEWXPxw8S64ut
+	 g51CQGwtf0GRPBgWGhPtXA9uCoo/41kkJ697tF4TFuWQ+xr1NML8cifoEnDY98mFkOwSN
+	 Ui3xW2YePWgo8batoRey1FOS19cVARuzalrx3DRkw8O+0UU3xnAwCvbPOojYCWOwFceDX
+	 Zl55i6mJfNy7x3q8nEiGGkLhNVsxDy3d7o0gJj6s2HP/lmYzxYiMwcNW0HuTkl8nn/w==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798031159;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=d25W4n6Lb4MgytgdpKM+gyQm/Q2Ccj/d1UNhVpTbvKE=;
+	b=FShYTGusW8MiIjsdDyF5Td7YGk+4sqyw5pA7+ZfzepO+rI+m3Vf0pIRCcEn1kWlQoiQR
+	 qI3vppkS0OUnBwHvnROBd7VHgqTLJFj2WKuWEelXRRsdklDB+jBwbuRzx02Fx6M7SIfHl
+	 I3chmx1muks9hupmGX/YnzNmCvfVur2uaH+ZhUIih5SCok8wuJMIuuFGYpqAHTktAAh40
+	 ocJFovQSJW9trBglQRKyzaa0HaIyGUvzVNsr9zn8DzKZe1R6pKNTWuBJZPDM+fCHx5m0Y
+	 98u/7hP0L2qXI7g8TZ/pb2Lre7qtDxw09cJM6MdgGnb8Cl//q1FEMUUHVcxQT9zuSoA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1798031159;
+	bh=d25W4n6Lb4MgytgdpKM+gyQm/Q2Ccj/d1UNhVpTbvKE=;
+	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Reply-To:From;
+	b=LCLYYbdD+XM6sjt1zs4mLsJr54s5fjM3JiEEwe1j8hb+4waCCqAwxElda64zAhGW7
+	 gPHwQyckMD3vMYaFXFzBn1XRsE31OV2fjia4jh6isArF7dpucHi9Z9H58GT9HqfSNf
+	 ekB9FYKHnrdq5NdRkiB3YFkX44W/sVV0q1t0mvuJyPH1jNUtzEtbmGvmsQa7O6X02d
+	 eZDOO7zhE20J5Yw3GhfnZHi22JUCbTFMcgR3vIYQvBSpWE3/V98yVlyJFeEAHYBtsH
+	 R3Gt2LdoJeNUK/C+3ml5SCHiDF9kr/WiDidbStWw/si+58uiJjb3h1sj9ZEGm9OhuI
+	 kBbxu9yABh0DQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5FD8A80F07;
+	Wed, 23 Dec 2026 13:05:59 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id ACF481A6
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 13:05:57 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 9E4A0402E0
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 13:05:57 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id weIXrgsawnBT for <intel-wired-lan@lists.osuosl.org>;
+ Wed, 23 Dec 2026 13:05:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A331840198
+Authentication-Results: smtp2.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=Z9Sc68Gn
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A331840198
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 23 Dec 2026 13:05:55 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 8E2D440BDC;
+ Wed, 23 Dec 2026 13:05:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED0F1F000DB;
+ Wed, 23 Dec 2026 13:05:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798031155;
+ bh=d25W4n6Lb4MgytgdpKM+gyQm/Q2Ccj/d1UNhVpTbvKE=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Z9Sc68GnJSk/15mGuQKaUTUAOCZ6Mow5HrcZi+sn4SedYxqSaGWTcO87naWSuBTQx
+ EMlUXOykBTktsUlIO4iHXM4SnjnegQzeW81k9FMaDxQ4MlPbRpZvf6XP6DDGMEyLmc
+ GpNmmwKseooombNKkUQzeOgPeDKx6bW+q7/piSt4JhffbxsWy/TeB0wj+wg+zqqB/o
+ m7BgLyg4DALgFRK7XhhpRUnVE99QJ/+HOEJPIn1HJotap+hLYnLQv/yPQ5jjDT6+Gt
+ 7si5VOBY2F2rRfUqEmwVKStow2Q9LY9dCue0tL+FjQ0S3n384rUmiKW3DNB3/A5ynx
+ eSWNhOMm4CCoQ==
+Message-ID: <sashiko-outbox-286209@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ice: cancel FDIR program timer on VF exit
+To: "Aleksandr Loktionov" <aleksandr.loktionov@intel.com>,
+ intel-wired-lan@lists.osuosl.org
+In-Reply-To: <20261223125359.329471-1-aleksandr.loktionov@intel.com>
+References: <20261223125359.329471-1-aleksandr.loktionov@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 13:05:55 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -130,56 +118,96 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The VIRTCHNL_ACTION_Q_REGION filter covers 2^region queues starting at
-the index the VF supplies.  The index and the region go into the
-programming descriptor (QINDEX and TO_Q), which the hardware
-interprets relative to the VF's VSI, so a region extending past the
-VSI's Rx queues lets the VF steer matched packets to queues belonging
-to another VF or to the PF.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ice: wrong teardown order and missing ctx_done clear in
+  ice_vf_fdir_exit()
+--
 
-Reject a region that does not fit the 3-bit TO_Q field (it would be
-silently truncated) and require the whole range to fit within the
-VSI's Rx queues.  No alignment of the index is required for this to
-hold: however the hardware combines the index with the hash bits, no
-queue it selects from the region is at or above index + 2^region.
-The rejected action fails the whole add request.
+commit da160c5eb217cad0a7311018794047c6b1b5e1c5
+Author: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 
-Fixes: 346bf2504397 ("ice: Add new actions support for VF FDIR")
-Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
----
- drivers/net/ethernet/intel/ice/virt/fdir.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ice: cancel FDIR program timer on VF exit
 
-diff --git a/drivers/net/ethernet/intel/ice/virt/fdir.c b/drivers/net/ethernet/intel/ice/virt/fdir.c
-index f3af7de..244da64 100644
---- a/drivers/net/ethernet/intel/ice/virt/fdir.c
-+++ b/drivers/net/ethernet/intel/ice/virt/fdir.c
-@@ -1192,6 +1192,17 @@ ice_vc_fdir_parse_action(struct ice_vf *vf, struct virtchnl_fdir_add *fltr,
- 			break;
- 		case VIRTCHNL_ACTION_Q_REGION:
- 			dest_num++;
-+			if (action->act_conf.queue.region >
-+			    FIELD_MAX(ICE_FXD_FLTR_QW0_TO_Q_M) ||
-+			    action->act_conf.queue.index +
-+			    BIT(action->act_conf.queue.region) > vsi->num_rxq) {
-+				dev_dbg(dev,
-+					"Invalid queue region %u/%u for VF %d\n",
-+					action->act_conf.queue.index,
-+					action->act_conf.queue.region,
-+					vf->vf_id);
-+				return -EINVAL;
-+			}
- 			input->dest_ctl = ICE_FLTR_PRGM_DESC_DEST_DIRECT_PKT_QGROUP;
- 			input->q_index = action->act_conf.queue.index;
- 			input->q_region = action->act_conf.queue.region;
--- 
-2.56.0
+This commit moves rx_tmr setup out of ice_vc_fdir_set_irq_ctx() into a
+one-time initialization in ice_vf_fdir_init(), cancels the timer and clears
+ctx_irq.flags in ice_vf_fdir_exit(), and downgrades the stale-interrupt
+WARN_ON_ONCE() to dev_dbg().
 
+> diff --git a/drivers/net/ethernet/intel/ice/virt/fdir.c b/drivers/net/eth=
+ernet/intel/ice/virt/fdir.c
+> index aeddb91528224..6372cc89d243c 100644
+> --- a/drivers/net/ethernet/intel/ice/virt/fdir.c
+> +++ b/drivers/net/ethernet/intel/ice/virt/fdir.c
+
+[ ... ]
+
+> @@ -2425,6 +2430,14 @@ void ice_vf_fdir_init(struct ice_vf *vf)
+>   */
+>  void ice_vf_fdir_exit(struct ice_vf *vf)
+>  {
+> +	unsigned long flags;
+> +
+> +	timer_delete_sync(&vf->fdir.ctx_irq.rx_tmr);
+> +
+> +	spin_lock_irqsave(&vf->fdir.ctx_lock, flags);
+> +	vf->fdir.ctx_irq.flags &=3D ~ICE_VF_FDIR_CTX_VALID;
+> +	spin_unlock_irqrestore(&vf->fdir.ctx_lock, flags);
+> +
+>  	ice_vc_fdir_flush_entry(vf);
+>  	idr_destroy(&vf->fdir.fdir_rule_idr);
+>  	ice_vc_fdir_rem_prof_all(vf);
+
+[Severity: High]
+Can this teardown order leave ctx_done pointing at a freed conf while
+ice_flush_fdir_ctx() is running?
+
+ice_reset_vf() calls ice_vf_fdir_exit() before ice_vf_ctrl_vsi_release(), so
+ctrl_vsi interrupts are still active.  Deleting rx_tmr before clearing
+ctx_irq.flags leaves a window where ice_vc_fdir_irq_handler() still sees
+ctx_irq valid, promotes conf to ctx_done, and logs a spurious error:
+
+CPU0                            CPU1
+ice_reset_vf()
+  ice_vf_fdir_exit()
+    timer_delete_sync(rx_tmr)
+                                ice_vc_fdir_irq_handler()
+                                  lock(&fdir->ctx_lock)
+                                  promote ctx_irq to ctx_done
+                                  unlock(&fdir->ctx_lock)
+                                  timer_delete(rx_tmr) -> 0
+                                  ice_service_task_schedule()
+    lock(&fdir->ctx_lock)
+    clear ctx_irq.flags
+    unlock(&fdir->ctx_lock)
+    ice_vc_fdir_flush_entry()
+      devm_kfree(conf)
+                                ice_flush_fdir_ctx()
+                                  sees ctx_done valid
+                                  accesses conf  <-- use-after-free
+
+The same promotion happens if ice_vf_fdir_timer() is already running when
+timer_delete_sync() waits for it, and ice_vf_fdir_exit() never clears
+ctx_done.flags.
+
+Because ice_reset_vf() does not hold pf->vfs.table_lock while
+ice_flush_fdir_ctx() does not hold vf->cfg_lock, a concurrent
+ice_flush_fdir_ctx() can dereference or double free conf after
+ice_vc_fdir_flush_entry() frees it, or access the destroyed fdir_rule_idr.
+
+Clearing ctx_irq.flags and ctx_done.flags under ctx_lock before
+timer_delete_sync() and synchronizing against ice_flush_fdir_ctx() would
+avoid the race.  If ctx_irq.flags is cleared first, ice_vf_fdir_timer() will
+also need its WARN_ON_ONCE(1) relaxed to match ice_vc_fdir_irq_handler().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223125359.3294=
+71-1-aleksandr.loktionov@intel.com?part=3D1
