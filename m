@@ -1,116 +1,156 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAC5606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 24 Dec 2026 13:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC54606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 24 Dec 2026 13:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=esju5ZTY;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mEv2uf/z
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=NcyZdELg;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aplEj8ry
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EDBC56082C;
-	Thu, 24 Dec 2026 13:57:16 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5FECC8091C;
+	Thu, 24 Dec 2026 13:57:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 34RLEy-E3wov; Thu, 24 Dec 2026 13:57:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 81726606E5
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798120634;
-	b=mfAmoVoOw2hunVsRY+46huag33Q7oC+QyPbn/X44d2I0PiiphIBdtzNCyrbl1W8OhXAt
-	 e55GNIgQiGNbKfaAOCcF8DpkUlIzo9GgwIMemrei5psenvPrQ/yxDjlEzH1TNgBBcxWQw
-	 V6HbwuOAqm8AlrgbktwyMSjod37cogHYJKa+JCgDNztmJhk7FI3M7A29ov1C8i7ELq64G
-	 78c2TgrpEbidqxLhx5jVm/wXzNW5c8Z0DqC/WzeCm67kT9rMZ7eHun/w/F30CHp26R9EO
-	 wvRtBqqZelBc82RI/y1UHi7tppmC7FSVkDAAltrs6nInE/qg2yf4EgNLMJMNaOJm+OQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5ih4Hpbe3keh; Thu, 24 Dec 2026 13:57:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 2262980F2B
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798120636;
+	b=PYFuZVYILSI2XEi0r0fMPVl5W6XsA/2y51MfLrqMEyk8nPNIvKB+uVkKqIrnrWBjt6pY
+	 MCCHJIOnYMMtz8/Ykm0toK+nHeMtXfw0fm/8yPDy5PnbKfMihpZxPwdq4M/TRUMbn56yS
+	 BXhklUUIuaFljdQjTn+GfGYTBy07QMzv8RDNyLtD6KYavhzgVEf8/MkMJbbyiwD6t26aw
+	 3oW3/oYhSqAn5aZn4c+O7OVlW+rzZZurJcbQmoUF8Z7A64DUclVct9TqXAjRz7yB7cAN3
+	 nvoar6pKwRGVr9My5AK7YpXTo4uLnHoUFXx7w+nI97AP0PCeaBJLzBzgoWzQGc6biug==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798120634;
+	c=relaxed/relaxed; t=1798120636;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=HQHJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=;
-	b=UklSg4oNRWNowLFPOIlF0mKkRZP6ar5BUFKgqSY9b/fITSHhRyCnYtmp5X4xCS0hljTV
-	 K/u25Bc1GTdDtWxJN0ISbdCSHILSFedTsqalplPeVbb1te3PsnUjKVg9ftig0OZ3IvfPT
-	 A/maEKv0R7vzeW95n3LDwPIRueDg6jJXo1mTXOP/C6WDJgRKvmI29OzbEykY1mryVUJBe
-	 2e0NT0hk17lElle29yKgFx256suaokHAQwica1emAq9aNUaEe9Yk1Wi/nJ3xnccEbtaK/
-	 HwBxl/oe7yUq+VcdrlLMJ+uhhhLRdRu6XqrBjMLFZ3PukNUiBPZ0iObgs6aHntLCCGg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
+	b=h7pLkksPAZ2AazrYcAZkq8WHeJP84nAqTWH3tEq0n7jMcH9XoiXfxYh1/Tosnhp43mXK
+	 7lMJch+9B97SCZtNo01tEBDoII6+GgC3dZPbtoPTBCRF8jj8p4DgW5n9s+WR9REz8ZW2R
+	 Q5IFS5IgXoGN7TSHnbR0ka4pKzijyaJU6/AXvy8BwONLW9EZMoVC72cEAS4TU2/e6IMDH
+	 sx+iwRFaVjbM7mjloDXrjEv7bKEPzIfh0Or1Gqzt8Bomq31xC1EMZPfdJmrDHfV0B1LDf
+	 Hjh0yjIlLY8G9gVjVM22Bwal7t5yTy+BpqdkyLf1RWu8PbfegSn61jq5NZ9esGgixkg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798120634;
-	bh=HQHJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=;
+	s=default; t=1798120636;
+	bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
 	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=esju5ZTY4HduALKUYj6TTsPFSY72B+BYCN+EuxTA3fNuVCo6sZZsmzsao1EFpuEO7
-	 qJ/Nu3PVCdXbrIf3Kg4HHTLmKu1Br51+9Rk74VTNWfmCV26yA4b+p/kIUGAhsAfxMb
-	 xRmdet6rMgCdQL6vVDA0wvE4CfF95KCjwu93wpObfWFEmhNWEkZ/kKicYVjmKBqNiH
-	 +CFS++fQMR0/kxmwimT5vg5WWkHhVXe+EgBkf2HN8QhAwqksWl+Ze/KwZyqT4Kdpdq
-	 lR6kOq26ygHOc5VwyKyBz+StPw5/ijQtrFNY7FSS3MbTam79lVqAbBdUpN7tb3gXVt
-	 NZLo81kGtbyRw==
+	b=NcyZdELgWRtZfn4sftdAR0EJC1DqR/DJ9p+ZwUZiNhAF8rvO5aScv80JuyLW2jQsg
+	 6KX5BtxFmMxJByIlaTrFRshhmezDdnXtv53H6J4llV9EUbOiWGH038NfXZqzdCl4kR
+	 MBhM5ftywhKFAAwMOskujiytySveWRLambIVtTwOJxXuCthqrke0uIO2y82R//b6Vb
+	 /Imq8J03mVRVcw219gRyfxk6y1fQdM2SUT09Ef8Ewbz9rZxKA4ZxatUTbUBQ+x5k56
+	 m+ioBXTPGXpbxyTy9xW3OMwjfXmTZ+PAqR4I/LW79yOLHBdv0blKdaXPnQEF3IplAR
+	 igm14Iu++XPUw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 81726606E5;
-	Thu, 24 Dec 2026 13:57:14 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 31C8B330
- for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 09:06:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2262980F2B;
+	Thu, 24 Dec 2026 13:57:16 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id CD693330
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 10:58:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 2361940CFA
- for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 09:06:15 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id BEF374008B
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 10:58:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Kg55cHgfB_Zr for <intel-wired-lan@lists.osuosl.org>;
- Thu, 24 Dec 2026 09:06:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 4FBAE40C84
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=220.197.31.4
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=220.197.31.4;
- helo=m16.mail.163.com; envelope-from=junlin_0118@163.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256
- header.s=s110527 header.b=mEv2uf/z
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 4FBAE40C84
- for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 09:06:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HQ
- HJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=; b=mEv2uf/zT61vpb/032
- xgqxlxU1iDioZHBizvqzEgMHvX4vlgY5/AOSqBWzQVkCBvuAI0wcnDMhzHcmPc9D
- Gm6FfAj5AE1ctVy+UQAX9I9rotKX+j4kMobdowTdcZDdbunp24zPEbybro3YIs3y
- xg8CSPjNkkLWl6MnqNq9t5TfQ=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
- by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id
- _____wD338Np4CxrE8FBQA--.2511S2; 
- Thu, 24 Dec 2026 17:05:46 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Aleksander Lobakin <aleksander.lobakin@intel.com>,
- "Anthony L. Nguyen" <anthony.l.nguyen@intel.com>,
- Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>,
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2se7DFfFJZx4 for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 24 Dec 2026 10:58:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org C08AC405D4
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::52d"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::52d; helo=mail-pg1-x52d.google.com;
+ envelope-from=danishkhateeb03@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=aplEj8ry
+Received: from mail-pg1-x52d.google.com (mail-pg1-x52d.google.com
+ [IPv6:2607:f8b0:4864:20::52d])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id C08AC405D4
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 10:58:38 +0000 (UTC)
+Received: by mail-pg1-x52d.google.com with SMTP id
+ 41be03b00d2f7-ce4444892a7so1110780a12.2
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 02:58:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798109918; x=1798714718; darn=lists.osuosl.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
+ b=aplEj8ry7LVNeHJFVntGzqebg57cb61Xwwk3ictlJX40cu+kopbVdff+0LUAFI3dvD
+ EyAIzMyS9Bqs/kN3tXF4nZrLAsIiXv3knbnJ3EtAtPzqGray9pcHIykcXUHxDxFdhLd+
+ L3je2SBo+Hy4pEdzKapTVtYTYTHVq6eOBaarpSF+6TiACE0bAWvibMRomOrinsrQHKxg
+ L5PFf3bBbY6iGoaHz1X2UJojPf7ZqsvhoJNH0cgeaekhUCmG6X2XVuDNok8Fo/GxkA/W
+ 9g2qvuMZoaqr0gHd53KR6lRnlK2kAFrKQLetyIx6CdxwjYWzI0qlzciZ6ieaehoQx6bd
+ nYbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798109918; x=1798714718;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
+ b=Aw6/FmedagvwDifYsYE7QRReTmBnBxt/8HrzO92Qj8VlLOfyPl6iYW9YUNaZyGH5Bc
+ vtchLqeU0V73XxUfwsHosfXPyWNl3yDX6ojz8+KGNxCSIHnMNmkbQg33vflhi8ohin+F
+ g3SkUvL7ku5RKLQivkITNF1UMb4ywG//qk1ned5vjooupu67S8bKE6gPfF7pY/VXXsiu
+ NHVslASQ2+kAPYDN/NONLPrAtlYlGFJnbniorW1yinJcXNPf8OtBztKzjrmDaK5AtZ+y
+ pDT5rjchEd5mOir5CC+Vg/GNSAOJSNn+jWQ1sfXi6iRtXw9t6f2r3Nn2xbdkm/+2Gtio
+ EHHA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFcqjlZHL0jQwbsylIOEMyQ6udob3mFLaeqUKyq6yFo2XQTmxn5syWXKZuyj20XAdJEWCdPPYMCZxJaFAn1GUM=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uEaJFCqZkx30XQ8UdVOIHD5py3p/IyiYBNG7K6elb1bngvT5MBt
+ v3YlGq6xs5anQJ2xQDN0C40TgKWAYR0jaHZIpDVFhKyW0108kqzAdYJq
+X-Gm-Gg: AZFdTZcBH2mCEa6pcD35EKTMcV5jIC8s1/KbPX9VRCmeOTxNufRpzLtfAgVrP1JgtzM
+ ntkkyneqOtc7qBb01xWkPH40FVHtmvtgXAjV3TqQ/PiVbIdDZpIYtJ6bRW8kgIaAJJMPnAVV4bC
+ VZ9zkGeg2UrvSj2vqTiWwwZ/UeUEn6ThnvhmcBXH6glQSThmQH5fbwuVraYRF85fmimGSRZM6dZ
+ AvyXB+8J+0wLx3dJGvVGtQIF7npUAREHrfxkSqLaJn+yYx7JFTGHQsld8Ruc7V76S0PfOVjJHr9
+ 8PHmJArGGCraeCV3xGdE4vU7KD2c2ZjwjEMvgypamB2nCv0t+02vDthLxkgm5mANo880nJ6g6U+
+ OFI16kQCnNTmGHZ38xgg/UpOA5rT22X3AQTmPnFzvDu8cIvrjeWdIavbMkLCvDhRdF7lTpukIsr
+ oKIeOX0A6yODvHH0UXSZLQ2cye5OYi9eKjaTB+2fpVXr8rLzUxTMUGoDQ/WaZzu6DVybeah713g
+ 6a+aprHYzdT3khQgatfN9wanGMX+n34kVvUQ5T2zmG8vPCyV8HypZ4A+BOrf2sU+QSVl0Z4L7N1
+ THPDSw3xjFmOdFgewwsNrxJjSbhGo0TIa/AKqZAgCx8XkyWtoMtcvl6GQ7Vz+jzezxLjqXSdJgF
+ uV7LcT0Mn4iif
+X-Received: by 2002:a17:90b:1809:b0:3bb:47bc:e88a with SMTP id
+ 98e67ed59e1d1-3bbbb6b6092mr6830123a91.52.1798109917564; 
+ Thu, 24 Dec 2026 02:58:37 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bba0b0f367sm18322200a91.4.2026.12.24.02.58.29
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 02:58:36 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Willem de Bruijn <willemb@google.com>,
+ "David S . Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] libie: clear FW log state on init failure and deinit
-Date: Thu, 24 Dec 2026 17:05:43 +0800
-Message-ID: <20261224090543.230473-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Gal Pressman <gal@nvidia.com>,
+ Alice Mikityanska <alice.kernel@fastmail.im>,
+ Alexander Duyck <alexanderduyck@fb.com>,
+ Daniel Zahka <daniel.zahka@gmail.com>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>, Phan Son <sonunix@gmail.com>,
+ kernel-team@meta.com, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
+ Danish Khateeb <danishkhateeb03@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH net] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+Date: Thu, 24 Dec 2026 16:28:26 +0530
+Message-ID: <20261224105826.501365-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD338Np4CxrE8FBQA--.2511S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKF4kXw13GFyftw4UKF18AFb_yoW7Cr45pa
- yrKrWUGr98Zr4xKF1DJF45AFyYyas8Wr4jgF4fA3y5Cr12kayUZa15t3W3CFykZFsxKFya
- vF1kuryUurn5Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jX9N3UUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9ws4y2ss4GvhTgAA3s
 X-Mailman-Approved-At: Thu, 24 Dec 2026 13:57:12 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -126,131 +166,154 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In libie_fwlog_init(), if libie_aq_fwlog_get() fails, fwlog->supported
-remains true while fwlog->cfg has been zeroed. If
-libie_fwlog_alloc_ring_buffs() fails, the error path frees
-fwlog->ring.rings without clearing the pointer or fwlog->ring.size.
+UDP GSO packets sent through a tunnel such as VXLAN can arrive with a
+wrong checksum and get dropped. The reporter sees this with QUIC from a
+VM on a host with an ixgbe NIC.
 
-Both ice_init_hw() and ixgbe_probe() continue after a
-libie_fwlog_init() failure and later call libie_fwlog_deinit(). On a
-buffer-allocation failure, deinit sees the dangling rings pointer and
-frees it again; on a libie_aq_fwlog_get() failure, leaving
-fwlog->supported true allows deinit to send FW teardown commands for
-an uninitialized cfg. In addition, libie_fwlog_deinit() frees
-fwlog->ring.rings without clearing rings, size, head, tail, or
-supported, so a deinit -> failed re-init -> deinit sequence (via
-ice_cfg_tx_topo() or devlink reload) can still double-free rings and
-issue FW commands on destroyed control queues. libie_get_fwlog_data()
-also indexes fwlog->ring.rings and computes (item + 1) & (size - 1)
-without checking that the ring is initialized.
+The tunnel code and the drivers expect the checksum of a GSO_PARTIAL skb
+to cover the whole skb, like for TCP. Since the commits below it only
+covers one segment. Intel NICs and fbnic then send a wrong inner
+checksum. For NICs that calculate that one themselves, the outer
+checksum is wrong.
 
-Clear fwlog->supported when libie_aq_fwlog_get() fails, leaving it set
-when ring allocation fails after libie_aq_fwlog_get() succeeded so
-deinit still disables ARQ_ENA and unregisters FW logging. Clear
-fwlog->ring.rings and fwlog->ring.size on the buffer-allocation
-failure path. In libie_fwlog_deinit(), clear rings, size, head, and
-tail after freeing the rings and clear fwlog->supported unconditionally
-at the end. Finally, return early in libie_get_fwlog_data() when rings
-is NULL or size is zero.
+Cover the whole skb again, and keep only uh->len at one segment. mpnic
+relies on the changed checksum, so adjust it too.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
-runtime-tested in QEMU (x86_64, KASAN + lockdep) with a mock send_cmd()
-selftest; not tested on real Intel hardware.
-
-Fixes: 96a9a9341cda ("ice: configure FW logging")
-Fixes: 9d3535e71985 ("ice: add ability to read and configure FW log data")
+Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
+Fixes: 78effd896eee ("udp: Fix UDP length on last GSO_PARTIAL segment")
+Reported-by: Phan Son <sonunix@gmail.com>
+Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
-Changes in v2:
-- Clear fwlog->ring.rings, size, head, tail, and fwlog->supported in
-  libie_fwlog_deinit() so deinit -> failed re-init -> deinit sequences
-  cannot double-free rings or send FW commands to destroyed queues
-  (reported by netdev-bot+sashiko [High]).
-- Keep fwlog->supported true on the two post-libie_aq_fwlog_get()
-  allocation-failure paths in libie_fwlog_init() so deinit still
-  disables ARQ_ENA and unregisters FW logging, and tighten the commit
-  message accordingly (reported by netdev-bot+sashiko [Low]).
-- Drop Reviewed-by: Sergey Temerkhanov from v1 because
-  libie_fwlog_deinit() changed substantially.
-- Add Fixes: 96a9a9341cda ("ice: configure FW logging") alongside
-  9d3535e71985 to cover the second libie_aq_fwlog_get() failure path.
-- v1: https://lore.kernel.org/r/20261220093448.183432-1-junlin_0118@163.com
 
-QEMU (x86_64, KASAN + lockdep) runtime selftest details (temporary
-in-module selftest calling libie_fwlog_init(), libie_get_fwlog_data(),
-and libie_fwlog_deinit() against a mock send_cmd()). All 5 cases
-passed with zero KASAN or lockdep reports:
-- libie_aq_fwlog_get() failure (ret=-5, sup=0, rings_null=1,
-  deinit_cmds=0)
-- libie_fwlog_alloc_ring_buffs() -ENOMEM (ret=-12, sup=1,
-  rings_null=1, size=0; deinit disabled ARQ_ENA, unregistered, sup=0,
-  cmds=2)
-- Normal init -> 2 events -> deinit (ret=0, sup=0, rings_null=1,
-  size=0, head=0, tail=0)
-- Second deinit + event after deinit (sup=0, cmds=0, no double-free)
-- Non-zero head/tail -> deinit -> re-init (ret=0, head=0, tail=0,
-  size=256)
+Notes:
+    b10b446ce7ad, which the report names, still works. It breaks with
+    5f17ae0f595a.
+    
+    Tested with KASAN and igb in QEMU, changed to segment like the 82576
+    datasheet describes. UDP GSO with 1200 byte segments, 2490 packets each
+    over VXLAN (IPv4 and IPv6), GRE with checksum, and from a bridged netns
+    over VXLAN:
+    - Before: only the 120 packets that are not segmented by the NIC arrive.
+      Same when the NIC ignores the inner checksum from the driver, because
+      then the outer one is wrong.
+    - After: all arrive in both cases. TCP over VXLAN and plain UDP work
+      before and after.
+    
+    I also ran the TSO functions of ixgbe, i40e, ice, fbnic and mpnic on such
+    skbs, and the inner checksum they prepare is now correct in all five.
+    udpgso.sh passes.
+    
+    Not tested on real hardware. Son, could you try it on your ixgbe host?
+    
+    VXLAN packets that are segmented a second time in software, after
+    GSO_PARTIAL, have a wrong outer checksum with and without this patch.
+    
+    The mpnic part is only needed since its UDP segmentation offload was
+    added (6617d7ba6ea8), so stable kernels don't need it.
+    
+    An LLM was used to help with this patch.
 
- drivers/net/ethernet/intel/libie/fwlog.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/meta/mpnic/mpnic_txrx.c |  7 +++----
+ net/ipv4/udp_offload.c                       | 20 +++++++++++++++++---
+ 2 files changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
-index 96bba57c8a5b..66c3a74a1ea2 100644
---- a/drivers/net/ethernet/intel/libie/fwlog.c
-+++ b/drivers/net/ethernet/intel/libie/fwlog.c
-@@ -1032,8 +1032,10 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+index c5b606e39090..b3ec16421b80 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+@@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
+ 	struct skb_shared_info *shinfo;
+ 	unsigned int l4len, hdrlen;
+ 	unsigned char *l4hdr;
++	__be16 payload_len;
  
- 		/* read the current config from the FW and store it */
- 		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
--		if (status)
-+		if (status) {
-+			fwlog->supported = false;
- 			return status;
-+		}
+ 	if (skb_cow_head(skb, 0))
+ 		return true;
  
- 		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
- 						 LIBIE_FWLOG_RING_SIZE_DFLT);
-@@ -1050,6 +1052,8 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
- 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
- 			libie_fwlog_free_ring_buffs(&fwlog->ring);
- 			kfree(fwlog->ring.rings);
-+			fwlog->ring.rings = NULL;
-+			fwlog->ring.size = 0;
- 			return status;
- 		}
+ 	shinfo = skb_shinfo(skb);
+ 	l4hdr = skb_checksum_start(skb);
++	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
  
-@@ -1097,7 +1101,13 @@ void libie_fwlog_deinit(struct libie_fwlog *fwlog)
- 	if (fwlog->ring.rings) {
- 		libie_fwlog_free_ring_buffs(&fwlog->ring);
- 		kfree(fwlog->ring.rings);
-+		fwlog->ring.rings = NULL;
-+		fwlog->ring.size = 0;
-+		fwlog->ring.head = 0;
-+		fwlog->ring.tail = 0;
+ 	if (hdrs->l4_type == MPNIC_TWD_L4_TYPE_TCP) {
+ 		struct tcphdr *tcph = (struct tcphdr *)l4hdr;
+-		__be16 payload_len;
+ 
+ 		l4len = __tcp_hdrlen(tcph);
+-		payload_len = cpu_to_be16(skb->len -
+-					  skb_checksum_start_offset(skb));
+ 		csum_replace_by_diff(&tcph->check, (__force __wsum)payload_len);
+ 	} else {
+ 		struct udphdr *udph = (struct udphdr *)l4hdr;
+ 
+ 		l4len = sizeof(*udph);
+-		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
++		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
  	}
+ 
+ 	*meta |= cpu_to_le64(FIELD_PREP(MPNIC_TWD_L4_HLEN, l4len / 4) |
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8c77f6f95fb1..5823a8f768f8 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -488,8 +488,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	unsigned int mss;
+ 	bool copy_dtor;
+ 	__sum16 check;
++	__be16 oldlen;
+ 	int ret = 0;
+ 	u16 newlen;
++	u16 len;
+ 
+ 	mss = skb_shinfo(gso_skb)->gso_size;
+ 	if (gso_skb->len <= sizeof(*uh) + mss)
+@@ -545,6 +547,14 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 						  ip_hdr(gso_skb)->daddr, 0);
+ 	}
+ 
++	/* With GSO_PARTIAL, uh->len is the length of one segment, but the
++	 * checksum covers the whole skb.
++	 */
++	if (skb_shinfo(gso_skb)->gso_type & SKB_GSO_PARTIAL)
++		oldlen = htons(gso_skb->len);
++	else
++		oldlen = udp_hdr(gso_skb)->len;
 +
-+	fwlog->supported = false;
- }
- EXPORT_SYMBOL_GPL(libie_fwlog_deinit);
+ 	skb_pull(gso_skb, sizeof(*uh));
  
-@@ -1111,6 +1121,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
- {
- 	struct libie_fwlog_data *log;
+ 	/* clear destructor to avoid skb_segment assigning it to tail */
+@@ -573,7 +583,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
  
-+	if (!fwlog->ring.rings || !fwlog->ring.size)
-+		return;
-+
- 	log = &fwlog->ring.rings[fwlog->ring.tail];
+ 	/* compute checksum adjustment based on old length versus new */
+ 	newlen = sizeof(*uh) + mss;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++	if (skb_is_gso(segs))
++		mss *= skb_shinfo(segs)->gso_segs;
++	check = csum16_add(csum16_sub(uh->check, oldlen),
++			   htons(sizeof(*uh) + mss));
  
- 	memset(log->data, 0, PAGE_SIZE);
--- 
-2.43.0
+ 	for (;;) {
+ 		if (copy_dtor) {
+@@ -601,9 +614,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
+ 	 * segment may not be full MSS, account for that in the checksum
+ 	 */
++	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+ 	if (!skb_is_gso(seg))
+-		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++		newlen = len;
++	check = csum16_add(csum16_sub(uh->check, oldlen), htons(len));
+ 
+ 	udp_set_len_short(uh, newlen);
+ 	uh->check = check;
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+-- 
+2.98.0
 
