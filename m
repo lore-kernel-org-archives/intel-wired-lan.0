@@ -1,118 +1,116 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7897D606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 24 Dec 2026 13:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAC5606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 24 Dec 2026 13:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=jtCYb0V2;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MrVI2KvC
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=esju5ZTY;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mEv2uf/z
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 57D3740B44;
+	by smtp3.osuosl.org (Postfix) with ESMTP id EDBC56082C;
 	Thu, 24 Dec 2026 13:57:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5ezdjcObfyjw; Thu, 24 Dec 2026 13:57:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 456FF40B31
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798120635;
-	b=flI0cHeifotoqIRvy68EoTAmsaqAPwWRgZd3EeRJ61r3Ca7lvC+C5qIn0rihKGPuKpET
-	 AQN7FdjCpDJPGdmrE4F/yPoSL/UlLHuEXNO8UY7tyWeVpdiqJ8v1zvH5cPaA2lYxF7GpR
-	 f5ZpdOAu4nC7rMBtWVQpMrPnlRIDsUcaKBbCG33RxruM71QN4RYc/64daVys3JkjSk75I
-	 hiNW6VXePojBvape1aVFMFBdNk49Oqa9JofPmDHpBN58CfAKoVgj4oLXR+LL4N6/xwhfA
-	 7RjXIQuAijn4D411c4hbaXOXPVKaEGrDygEO1nYD2NhdOF7NPfm864VQ9kOuE6N6i0A==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 34RLEy-E3wov; Thu, 24 Dec 2026 13:57:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 81726606E5
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798120634;
+	b=mfAmoVoOw2hunVsRY+46huag33Q7oC+QyPbn/X44d2I0PiiphIBdtzNCyrbl1W8OhXAt
+	 e55GNIgQiGNbKfaAOCcF8DpkUlIzo9GgwIMemrei5psenvPrQ/yxDjlEzH1TNgBBcxWQw
+	 V6HbwuOAqm8AlrgbktwyMSjod37cogHYJKa+JCgDNztmJhk7FI3M7A29ov1C8i7ELq64G
+	 78c2TgrpEbidqxLhx5jVm/wXzNW5c8Z0DqC/WzeCm67kT9rMZ7eHun/w/F30CHp26R9EO
+	 wvRtBqqZelBc82RI/y1UHi7tppmC7FSVkDAAltrs6nInE/qg2yf4EgNLMJMNaOJm+OQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798120635;
+	c=relaxed/relaxed; t=1798120634;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo:X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=qHAEJdyW9SLkD8nOR26M6AxNisZY4hnDll8NU1OwShM=;
-	b=fKLdka55xsV4ONRNmb24/f8V0TjWa4bgYcj8Jz8TroeYAsx96Sy83Dxx4QqLnTirmAw+
-	 pF74qLFmtepkNAwmHyx5dNnSJh1N6e87g5VJ/hGVy8Ps/7Z9aL7nH2cNJQS+fCoMyX/ZT
-	 +U/jTAj43uryCttm8plgkAljAxZVr6UjpQUTu4Oma21GruacmjyZuSn5FcrZkN81DCuUq
-	 1+2NPib789ubdL0bLixmgVuFSVzpa9eGVx8W5f6+Pb0MdqJTQ8gBv7HnTtl91Fj0Ii7vY
-	 1YqMpD5DokejsnLgWO5x5QVHiHxejhNzpxz2iiEp1ZLhYIEjpz5e/qDBe5gCS/o8I8g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=HQHJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=;
+	b=UklSg4oNRWNowLFPOIlF0mKkRZP6ar5BUFKgqSY9b/fITSHhRyCnYtmp5X4xCS0hljTV
+	 K/u25Bc1GTdDtWxJN0ISbdCSHILSFedTsqalplPeVbb1te3PsnUjKVg9ftig0OZ3IvfPT
+	 A/maEKv0R7vzeW95n3LDwPIRueDg6jJXo1mTXOP/C6WDJgRKvmI29OzbEykY1mryVUJBe
+	 2e0NT0hk17lElle29yKgFx256suaokHAQwica1emAq9aNUaEe9Yk1Wi/nJ3xnccEbtaK/
+	 HwBxl/oe7yUq+VcdrlLMJ+uhhhLRdRu6XqrBjMLFZ3PukNUiBPZ0iObgs6aHntLCCGg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798120635;
-	bh=qHAEJdyW9SLkD8nOR26M6AxNisZY4hnDll8NU1OwShM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=jtCYb0V2Gw+I/CqD3aouShrXEPZNHxpYkjLv/nJN45n4QVyUx41k+C0P2QhaW7e78
-	 6WhwVV0OBMjFdR+vQZCeMe5A0OMFapMvH7y4CmkciCJ0p+5VVtkqUvkTk1iif69gAn
-	 fhzqxkaQPuUEP4Fs27ieFXcPXXx53ofZoOmN28ieZH9ZaWRU1VwO4ollm9a1+bYxhA
-	 1hO6mzO294sYhZsSZVUIu8AdXet7yuHQOrZA1GHtHWglFM/Le07teekVZYTvB9as4v
-	 6SdqUWP+4obvhJbjoR01+Ri3EibrOpf2VN/uu+emnuFI2JZB4Fe7j2siXzbMHdKT46
-	 VwuO/4IgngNWw==
+	s=default; t=1798120634;
+	bh=HQHJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=esju5ZTY4HduALKUYj6TTsPFSY72B+BYCN+EuxTA3fNuVCo6sZZsmzsao1EFpuEO7
+	 qJ/Nu3PVCdXbrIf3Kg4HHTLmKu1Br51+9Rk74VTNWfmCV26yA4b+p/kIUGAhsAfxMb
+	 xRmdet6rMgCdQL6vVDA0wvE4CfF95KCjwu93wpObfWFEmhNWEkZ/kKicYVjmKBqNiH
+	 +CFS++fQMR0/kxmwimT5vg5WWkHhVXe+EgBkf2HN8QhAwqksWl+Ze/KwZyqT4Kdpdq
+	 lR6kOq26ygHOc5VwyKyBz+StPw5/ijQtrFNY7FSS3MbTam79lVqAbBdUpN7tb3gXVt
+	 NZLo81kGtbyRw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 456FF40B31;
-	Thu, 24 Dec 2026 13:57:15 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 18A9E330
- for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 09:08:53 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 81726606E5;
+	Thu, 24 Dec 2026 13:57:14 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 31C8B330
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 09:06:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id F2142400B3
- for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 09:08:52 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 2361940CFA
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 09:06:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8uav4-_0dz0O for <intel-wired-lan@lists.osuosl.org>;
- Thu, 24 Dec 2026 09:08:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org B49C64008F
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=220.197.31.3
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=220.197.31.3;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Kg55cHgfB_Zr for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 24 Dec 2026 09:06:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 4FBAE40C84
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=220.197.31.4
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=220.197.31.4;
  helo=m16.mail.163.com; envelope-from=junlin_0118@163.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
  unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256
- header.s=s110527 header.b=MrVI2KvC
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
- by smtp2.osuosl.org (Postfix) with ESMTPS id B49C64008F
- for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 09:08:49 +0000 (UTC)
+ header.s=s110527 header.b=mEv2uf/z
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 4FBAE40C84
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 24 Dec 2026 09:06:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
- Content-Type; bh=qHAEJdyW9SLkD8nOR26M6AxNisZY4hnDll8NU1OwShM=;
- b=MrVI2KvCLrK0P9VHmob5JnQWYCDDNgSY8f4RhgjuFwVgUhn7gXkavfBw1iMdL5
- WjPYSs24gBmwl7k7w1XglTsk2CpH95U3vcICXf59ATLo4YrAeyLX1WN9EnAYrY/X
- 1kpn9FhV3m3fNsQdwnuiD90IguKpugm3pDnLx1skQc930=
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HQ
+ HJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=; b=mEv2uf/zT61vpb/032
+ xgqxlxU1iDioZHBizvqzEgMHvX4vlgY5/AOSqBWzQVkCBvuAI0wcnDMhzHcmPc9D
+ Gm6FfAj5AE1ctVy+UQAX9I9rotKX+j4kMobdowTdcZDdbunp24zPEbybro3YIs3y
+ xg8CSPjNkkLWl6MnqNq9t5TfQ=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
- by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id
- _____wD3P3d_4CxrEdhZRQ--.52922S2; 
- Thu, 24 Dec 2026 17:06:08 +0800 (CST)
+ by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id
+ _____wD338Np4CxrE8FBQA--.2511S2; 
+ Thu, 24 Dec 2026 17:05:46 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: aleksander.lobakin@intel.com, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+To: Aleksander Lobakin <aleksander.lobakin@intel.com>,
+ "Anthony L. Nguyen" <anthony.l.nguyen@intel.com>,
+ Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] libie: clear FW log state and guard data path on init
- failure
-Date: Thu, 24 Dec 2026 17:06:07 +0800
-Message-ID: <20261224090607.230612-1-junlin_0118@163.com>
+Subject: [PATCH net v2] libie: clear FW log state on init failure and deinit
+Date: Thu, 24 Dec 2026 17:05:43 +0800
+Message-ID: <20261224090543.230473-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179799696702.179043.9579507087947767031@kernel.org>
-References: <20261220093448.183432-1-junlin_0118@163.com>
- <179799696702.179043.9579507087947767031@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3P3d_4CxrEdhZRQ--.52922S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
- VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUa2Q6UUUUU
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+AA+0Wss4IDxIQAA3g
+X-CM-TRANSID: _____wD338Np4CxrE8FBQA--.2511S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKF4kXw13GFyftw4UKF18AFb_yoW7Cr45pa
+ yrKrWUGr98Zr4xKF1DJF45AFyYyas8Wr4jgF4fA3y5Cr12kayUZa15t3W3CFykZFsxKFya
+ vF1kuryUurn5Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jX9N3UUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9ws4y2ss4GvhTgAA3s
 X-Mailman-Approved-At: Thu, 24 Dec 2026 13:57:12 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -124,23 +122,135 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 23 Dec 2026 03:36:07 +0000, netdev-bot+sashiko@kernel.org wrote:
-> - [High] The fix is incomplete.
-> - [Low] The patch now sets fwlog->supported = false on the two
->   allocation-failure paths of libie_fwlog_init(): the rings…
+In libie_fwlog_init(), if libie_aq_fwlog_get() fails, fwlog->supported
+remains true while fwlog->cfg has been zeroed. If
+libie_fwlog_alloc_ring_buffs() fails, the error path frees
+fwlog->ring.rings without clearing the pointer or fwlog->ring.size.
 
-Thanks for the review. Both issues are valid: I have sent v2 as a new
-thread to also clear fwlog->ring.{rings,size,head,tail} and
-fwlog->supported in libie_fwlog_deinit() and keep fwlog->supported true
-on the post-libie_aq_fwlog_get() allocation-failure paths.
+Both ice_init_hw() and ixgbe_probe() continue after a
+libie_fwlog_init() failure and later call libie_fwlog_deinit(). On a
+buffer-allocation failure, deinit sees the dangling rings pointer and
+frees it again; on a libie_aq_fwlog_get() failure, leaving
+fwlog->supported true allows deinit to send FW teardown commands for
+an uninitialized cfg. In addition, libie_fwlog_deinit() frees
+fwlog->ring.rings without clearing rings, size, head, tail, or
+supported, so a deinit -> failed re-init -> deinit sequence (via
+ice_cfg_tx_topo() or devlink reload) can still double-free rings and
+issue FW commands on destroyed control queues. libie_get_fwlog_data()
+also indexes fwlog->ring.rings and computes (item + 1) & (size - 1)
+without checking that the ring is initialized.
 
-pw-bot: cr
+Clear fwlog->supported when libie_aq_fwlog_get() fails, leaving it set
+when ring allocation fails after libie_aq_fwlog_get() succeeded so
+deinit still disables ARQ_ENA and unregisters FW logging. Clear
+fwlog->ring.rings and fwlog->ring.size on the buffer-allocation
+failure path. In libie_fwlog_deinit(), clear rings, size, head, and
+tail after freeing the rings and clear fwlog->supported unconditionally
+at the end. Finally, return early in libie_get_fwlog_data() when rings
+is NULL or size is zero.
+
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
+runtime-tested in QEMU (x86_64, KASAN + lockdep) with a mock send_cmd()
+selftest; not tested on real Intel hardware.
+
+Fixes: 96a9a9341cda ("ice: configure FW logging")
+Fixes: 9d3535e71985 ("ice: add ability to read and configure FW log data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+Changes in v2:
+- Clear fwlog->ring.rings, size, head, tail, and fwlog->supported in
+  libie_fwlog_deinit() so deinit -> failed re-init -> deinit sequences
+  cannot double-free rings or send FW commands to destroyed queues
+  (reported by netdev-bot+sashiko [High]).
+- Keep fwlog->supported true on the two post-libie_aq_fwlog_get()
+  allocation-failure paths in libie_fwlog_init() so deinit still
+  disables ARQ_ENA and unregisters FW logging, and tighten the commit
+  message accordingly (reported by netdev-bot+sashiko [Low]).
+- Drop Reviewed-by: Sergey Temerkhanov from v1 because
+  libie_fwlog_deinit() changed substantially.
+- Add Fixes: 96a9a9341cda ("ice: configure FW logging") alongside
+  9d3535e71985 to cover the second libie_aq_fwlog_get() failure path.
+- v1: https://lore.kernel.org/r/20261220093448.183432-1-junlin_0118@163.com
+
+QEMU (x86_64, KASAN + lockdep) runtime selftest details (temporary
+in-module selftest calling libie_fwlog_init(), libie_get_fwlog_data(),
+and libie_fwlog_deinit() against a mock send_cmd()). All 5 cases
+passed with zero KASAN or lockdep reports:
+- libie_aq_fwlog_get() failure (ret=-5, sup=0, rings_null=1,
+  deinit_cmds=0)
+- libie_fwlog_alloc_ring_buffs() -ENOMEM (ret=-12, sup=1,
+  rings_null=1, size=0; deinit disabled ARQ_ENA, unregistered, sup=0,
+  cmds=2)
+- Normal init -> 2 events -> deinit (ret=0, sup=0, rings_null=1,
+  size=0, head=0, tail=0)
+- Second deinit + event after deinit (sup=0, cmds=0, no double-free)
+- Non-zero head/tail -> deinit -> re-init (ret=0, head=0, tail=0,
+  size=256)
+
+ drivers/net/ethernet/intel/libie/fwlog.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
+index 96bba57c8a5b..66c3a74a1ea2 100644
+--- a/drivers/net/ethernet/intel/libie/fwlog.c
++++ b/drivers/net/ethernet/intel/libie/fwlog.c
+@@ -1032,8 +1032,10 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+ 
+ 		/* read the current config from the FW and store it */
+ 		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
+-		if (status)
++		if (status) {
++			fwlog->supported = false;
+ 			return status;
++		}
+ 
+ 		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
+ 						 LIBIE_FWLOG_RING_SIZE_DFLT);
+@@ -1050,6 +1052,8 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+ 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
+ 			libie_fwlog_free_ring_buffs(&fwlog->ring);
+ 			kfree(fwlog->ring.rings);
++			fwlog->ring.rings = NULL;
++			fwlog->ring.size = 0;
+ 			return status;
+ 		}
+ 
+@@ -1097,7 +1101,13 @@ void libie_fwlog_deinit(struct libie_fwlog *fwlog)
+ 	if (fwlog->ring.rings) {
+ 		libie_fwlog_free_ring_buffs(&fwlog->ring);
+ 		kfree(fwlog->ring.rings);
++		fwlog->ring.rings = NULL;
++		fwlog->ring.size = 0;
++		fwlog->ring.head = 0;
++		fwlog->ring.tail = 0;
+ 	}
++
++	fwlog->supported = false;
+ }
+ EXPORT_SYMBOL_GPL(libie_fwlog_deinit);
+ 
+@@ -1111,6 +1121,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
+ {
+ 	struct libie_fwlog_data *log;
+ 
++	if (!fwlog->ring.rings || !fwlog->ring.size)
++		return;
++
+ 	log = &fwlog->ring.rings[fwlog->ring.tail];
+ 
+ 	memset(log->data, 0, PAGE_SIZE);
+-- 
+2.43.0
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
