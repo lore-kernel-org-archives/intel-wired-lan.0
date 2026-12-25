@@ -2,112 +2,119 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0A8606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 25 Dec 2026 06:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 577D0606A324
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 25 Dec 2026 06:58:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=XkMU2gLg;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldnivk5S
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=NAH3cavG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIFn/wVo
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0B9A16090B;
-	Fri, 25 Dec 2026 06:32:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 31214605E0;
+	Fri, 25 Dec 2026 06:58:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id DI7DnK4y7pvb; Fri, 25 Dec 2026 06:32:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 1B50360868
+ id XlZ_J0qCNGmd; Fri, 25 Dec 2026 06:58:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 32F3660601
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798180322;
-	b=a9353VByXpWfJ1hbEi9qGB2kFApsFwpmbF1nR9gEM1v37Y57lzC5MnQc8+ACafvytIDb
-	 +CA8YPSfinD+dk5jtl0XrBJbJVr7mcdNR+f66XhXFyLXMEV27BWvNqINr7MU/ZkbOOkKQ
-	 p//9P7G6ZMqHW+bpjcAJgMR4YbfoSat1pZ8Ja4t7i51rSwBDbP0jXUiCWWOhVDgowR90q
-	 5GB+hfLNHW4D2+EWnnMmn66ui+b8cW8xaYadxhTE9iislUG6By4icP27nfvq2gecYARW4
-	 JloQjE3wSy9pzx+4T+0kvircjmXz37Qgp2ohkXim5qaZKCzpbdWzLSL7SIlAkiGJrmA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798181897;
+	b=c1PHWMmuk3hzc/oOCXjdTvxgZbRLplntBPb3zs85o5VcEJ3uOADWgGPn9TgVYxXEoQ+l
+	 Og1sxukdfKRxRdgBvfqHZt1NekCNjyPw+3x3TV7bcO9892tbSe1kWyZ7fgfgZBrCE/ltD
+	 d0f5Rz/jlvBvZeOuI7qJbX6/RHlSfB7+uAtkI5mM5n6teNmXZOk2UlxzLgaK4edHwyokR
+	 Eg1vQYKPBFSWTZCgDR6R550yoTXacVBjHIhgykhWhnkD6ZOawbsH3L7rq4vKDlvPZy0xN
+	 bc/LEaNOrVldTCMWB+rjjdADGCY9gJcQvwcqpO2b73iaQ19xupQFvA1dEUj3Ra638WQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798180322;
+	c=relaxed/relaxed; t=1798181897;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=GMgh6E1+KLMm7mJps1suMHM6sQUNwYqQFiBBnSAlr0Q=;
-	b=rtor1slhmwBC0K4illytopxjgUvwpaD8kaaITOVbhJPcu0I7jWYhnW+opXk/KMfrDQ/z
-	 BRUh/AhXKC0dGDSFqYK9Ob9WBXSLiewlZS16ylF2uvoV92jYKaal4VscnJS/c1+zUUrC7
-	 sPHzrwbyXrR/A9eR06ky/cY/eK1rs07h6FppYSm3eZsgjGyowLi4NwSIqR9Q/RVOofpOE
-	 kpqPi4+Yg/RtLBG8WLR9xa9cxlmrLlz28X9aOZbJL13yrOVqpIiON3YZ41y8sB0CqvE5P
-	 lJxOkRMBcmAXsw776KnsAawc7vZ09fyy80tYWQKI+qQRzpAG08Xr7okpK7bEPlya+Ng==
+	 Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=rQWpRuT3mBbJmDpGt2cUhA6gc3/uD+1D4HTcbiuD1YM=;
+	b=QZZFlxFqaD1hLRzgXB5RhdxXHK5fR1Xe20+gYDYXU+LQ9oM2FiiRRgGzinb2kw2oKpEU
+	 agkIDhktPIXX2jgNrrs66c1puarA9Dhl1a4RZX/y2PwQ4k/fZtl7GSa3feiDRxdRYuleS
+	 Dzkx0epEiBfu/wiW70XlrGquCqJ8Wss95k1Ti/X8XjivFh3lPIRjiwzODFHmI614ph8Nn
+	 1UL2h9x08DFr1ThjBarJdiyfsl52S9MYYPgWMNLzDRLt1Daga9+bj0ZQB/oJZA54iQaXo
+	 j6VqzS1m3g+LHr2FUmlBAcoRgwS75/TuSDRvZz7VCkrxMvzCQ5SSfZKxuptVhPBsr4g==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798180322;
-	bh=GMgh6E1+KLMm7mJps1suMHM6sQUNwYqQFiBBnSAlr0Q=;
-	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
+	s=default; t=1798181897;
+	bh=rQWpRuT3mBbJmDpGt2cUhA6gc3/uD+1D4HTcbiuD1YM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=XkMU2gLgwBImJj9PGFGGlB8epj+YzlhgKwNi37Ntz/z5TKbXytuePeVeIkc6kRzeh
-	 qCksTwumL8Zsbwp9O4Z0WpGurSMqlwz48EL3AIBpjguWWUqAdvTQCyWqR1Y4MJ+cNt
-	 RV2Zi0K+zvYjykHKWrxHShy+X9AIP8x1nm5oN8GgUvO7WskFQrBViN2C5PE4NwgJRd
-	 OlMN2onW97sMXOc+JfhohOZGtSZqcZxnnJAJB9IfpklA22nSfWjrZoeB9xQoLsd9Ae
-	 Vxgv/owQsHMn5WfJVR/qTDtiRn9sZ3sDzpk0YaHAALvKkkezeyLWq9suWyeBwtRevp
-	 UkM2Gn6sqUTpw==
+	 From;
+	b=NAH3cavGb3FyC8dOUQ7/y9fssj8QTM+y+yS8ONI+mnEPULnk6k/DCYNU2LW69oOuu
+	 EI+u65y/0dRTqjFh4cfdYENd+xCf98cukCmjovo529qzsqWmvVRDGAu+4zv0i4Lq1d
+	 e3yxlbV5l89vRek2AZ0449So3S1wVjg4eTKWdbYA4UZGtTx/pYy3biumzbgGVa6cP0
+	 4YQEGppk/ebJc4NIGEowBhFyIEaDaSlBkscvTzLAWrI0IXb4lOwcxVc8TSvesHztzE
+	 wXp13n+C5tZZlCYZ+W3ngvmcEB7yQ+vndt8KPBDs4koptFAujZf2sZ7x8sQPJretec
+	 WwfT+WiyWDa3g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1B50360868;
-	Fri, 25 Dec 2026 06:32:02 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 20F8DD3
- for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 06:32:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 32F3660601;
+	Fri, 25 Dec 2026 06:58:17 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 47B6A3C4
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 06:58:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 12D5840AAB
- for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 06:32:00 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 2D3A680E1F
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 06:58:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Y-BMSMnJaWVA for <intel-wired-lan@lists.osuosl.org>;
- Fri, 25 Dec 2026 06:31:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org D814C40659
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id StbxKLsG07tC for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 25 Dec 2026 06:58:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org F40A880DA2
+Authentication-Results: smtp1.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=ldnivk5S
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp4.osuosl.org (Postfix) with ESMTPS id D814C40659
- for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 06:31:58 +0000 (UTC)
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=XIFn/wVo
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id F40A880DA2
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 06:58:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2CB9B600F0;
- Fri, 25 Dec 2026 06:31:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75211F000D9;
- Fri, 25 Dec 2026 06:31:56 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3256B600F3;
+ Fri, 25 Dec 2026 06:58:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E1491F000D9;
+ Fri, 25 Dec 2026 06:58:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798180316;
- bh=GMgh6E1+KLMm7mJps1suMHM6sQUNwYqQFiBBnSAlr0Q=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ldnivk5SFq3Hx8rOXzZi4Ek7I3+hphHj+8egpIOzctpQJFfpQWYCtBpkWx9H9Viag
- 3lbevOO+7dZJU8pWcuXURy0xRvFgnyZHSFPBLCy0GR7NvXTy3zozYG1rv6UT2j6Apa
- lWecwSa5eevIDn6ss5E2kTPtovdlmabq9st+jlqlm6tHmzRwCRlCQGYEUsHVp85kAO
- 2Px3qoedASRMrV4Zp6UsQj9vAcsUr7NyuA6cP90JXfIDlA4AT956sXYMRNtzj12L64
- lm8Qv9rkcJ2d9SeB8wBYmzSTJeIpFaqGh9cJ7nVr7a0Ua+lABUJQzGi3MP4r9Bw5X3
- PSsmVq9bohTCA==
-Message-ID: <sashiko-outbox-287949@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-net 2/3] igc: return -EBUSY from getcrosststamp
- during a reset
-To: "Chwee-Lin Choong" <chwee.lin.choong@intel.com>,
- intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261224131856.2169324-3-chwee.lin.choong@intel.com>
-References: <20261224131856.2169324-1-chwee.lin.choong@intel.com>
- <20261224131856.2169324-3-chwee.lin.choong@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798181891;
+ bh=rQWpRuT3mBbJmDpGt2cUhA6gc3/uD+1D4HTcbiuD1YM=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=XIFn/wVoF8det+F8k9ipAiuw2E6x18L2+K3BhEGpOajJ9zp4zM24KUrKbGIHgazeD
+ dcgDElCzaiCh1nD4F7xHoUiIUeTOi2M3R31HOJ45pjnMBCK9bU6Cv3LNPR/2KeDT3j
+ 1AT2N0HqY7SlSB8zCXy6wX0UA6xk1a5GyhFPKXzH99onofQIXEvtOYRkeyCqsH8xCV
+ Dkm5YQ4jiPxUUFsuMVtxeRZ9lRz0ualbh6GTo3+l1Szw/xlh1tVJDHYxbQ3z5cxPm/
+ d/jRCmvnQeg5nxxO1juwXuLqqGz6VnIrvHSC3Uyjntx5oqGnOYgLpB2IIsbJEY6GXr
+ BEvtiHCUNFcjQ==
+Subject: Re: [PATCH net v3] ice: handle 200G PHY types in media type and PHY
+ type dump
+From: netdev-bot+sashiko@kernel.org
+To: alexguo1023@gmail.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, aleksandr.loktionov@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 25 Dec 2026 06:58:10 +0000
+Message-ID: <179818189086.179043.16583790172317675141@kernel.org>
+In-Reply-To: <179800897210.3075337.13439309658448023989@gmail.com>
+References: <179800897210.3075337.13439309658448023989@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 06:31:56 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,127 +125,219 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] igc: ptp_blocked left false on PCI error, offline, and
-  disconnect paths
-- [Medium] igc: igc_ptp_reset() clears ptp_blocked when called during
-  runtime suspend
-- [Low] igc: ptp_blocked left false in igc_ptp_init() before probe
-  igc_reset()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 (1) · Medium: 0 (1) · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete: advertised modes that include 200G still
+  cannot be set on a 200G link.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  ice_set_link_ksettings() can release the ICE_CFG_BUSY bit lock while…
+- [Medium] This problem wasn't introduced by this patch, but
+  ice_aq_get_link_info() updates pi->phy.link_info and…
+
 --
 
-commit 6e8c1bae2bb05c6e16f639846b57934303c41577
-Author: Chwee-Lin Choong <chwee.lin.choong@intel.com>
+ice: handle 200G PHY types in media type and PHY type dump
 
-igc: return -EBUSY from getcrosststamp during a reset
+This commit adds the 200G phy_type_high values to ice_get_media_type() so
+that E830 200G links no longer report ICE_MEDIA_UNKNOWN. It also adds the
+200G names to ice_link_mode_str_high[] so that ice_dump_phy_type() does not
+read past the end of that array.
 
-This commit adds a ptp_blocked flag set before hardware resets and when
-PTM is stopped, and cleared in igc_ptp_reset(), so
-igc_ptp_getcrosststamp() returns -EBUSY instead of timing out while the
-PHC is unusable.
-
-> diff --git a/drivers/net/ethernet/intel/igc/igc_ptp.c b/drivers/net/ether=
-net/intel/igc/igc_ptp.c
-> index 986295323fb58..35eb30f2b4c81 100644
-> --- a/drivers/net/ethernet/intel/igc/igc_ptp.c
-> +++ b/drivers/net/ethernet/intel/igc/igc_ptp.c
-> @@ -1107,10 +1107,17 @@ static int igc_ptp_getcrosststamp(struct ptp_cloc=
-k_info *ptp,
->  	/* This blocks until any in progress PTM transactions complete */
->  	mutex_lock(&adapter->ptm_lock);
-> =20
-> +	/* Let the caller retry until igc_ptp_reset() has restored the PHC */
-> +	if (adapter->ptp_blocked) {
-> +		ret =3D -EBUSY;
-> +		goto unlock;
-> +	}
-> +
-
-[Severity: Low]
-Is adapter->ptp_blocked left false during igc_probe() between
-ptp_clock_register() and the initial igc_reset()?
-
-igc_probe() resets the controller, then calls igc_ptp_init() to register
-the PHC device before calling igc_reset().  Since adapter->ptp_blocked
-starts out false, a PTP_SYS_OFFSET_PRECISE call arriving in that window
-triggers PTM while IGC_PTM_CTRL_EN is still clear and fails with
--ETIMEDOUT instead of -EBUSY.
-
-Initializing adapter->ptp_blocked =3D true in igc_ptp_init() before
-ptp_clock_register() would close this window until igc_ptp_reset()
-completes.
+> diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
+> index 90e01eb49ea21..f49197a3b7ba8 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_common.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_common.c
 
 [ ... ]
 
-> @@ -1263,6 +1271,10 @@ static void igc_ptm_stop(struct igc_adapter *adapt=
-er)
->  	ctrl &=3D ~IGC_PTM_CTRL_EN;
-> =20
->  	wr32(IGC_PTM_CTRL, ctrl);
-> +	/* PTM stays off until igc_ptp_reset() re-enables it */
-> +	spin_lock_irqsave(&adapter->tmreg_lock, flags);
-> +	adapter->ptp_blocked =3D true;
-> +	spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
->  	mutex_unlock(&adapter->ptm_lock);
->  }
+> @@ -605,14 +613,23 @@ static enum ice_media_type ice_get_media_type(struct ice_port_info *pi)
+>  		switch (hw_link_info->phy_type_high) {
+>  		case ICE_PHY_TYPE_HIGH_100G_AUI2:
+>  		case ICE_PHY_TYPE_HIGH_100G_CAUI2:
+> +		case ICE_PHY_TYPE_HIGH_200G_AUI4:
+>  			if (ice_is_media_cage_present(pi))
+>  				return ICE_MEDIA_DA;
 
 [Severity: Medium]
-Can adapter->ptp_blocked remain false on PCI disconnect and error paths
-because it is only set inside igc_ptm_stop()?
+This is a pre-existing issue, but can concurrent link info refreshes leave
+pi->phy.media_type wrong here?
 
-igc_ptp_suspend() skips igc_ptm_stop() when pci_device_is_present() is
-false, leaving adapter->ptp_blocked false on hot-unplug.  It also stays
-false in igc_io_error_detected() on permanent PCI failure or when
-disabling a downed device, and igc_ptp_reset() clears it even if detached.
+ice_aq_get_link_info() in ice_common.c stores the firmware response into the
+shared port structure one field at a time without a lock, and
+ice_get_media_type() then reads those shared fields back:
 
-While adapter->ptp_blocked is false on an offline or disabled device,
-igc_phc_get_syncdevicetime() reads 0xffffffff from IGC_PTM_STAT, which
-satisfies IGC_PTM_STAT_VALID and returns bogus all-ones timestamps
-instead of -EBUSY.
+	li->phy_type_low = le64_to_cpu(link_data.phy_type_low);
+	li->phy_type_high = le64_to_cpu(link_data.phy_type_high);
+	*hw_media_type = ice_get_media_type(pi);
+	li->link_info = link_data.link_info;
 
-Setting adapter->ptp_blocked =3D true unconditionally in igc_ptp_suspend()
-and igc_io_error_detected(), and keeping it set in igc_ptp_reset() when
-the device is not present or detached, would prevent offline MMIO reads.
+The service task reaches this through ice_link_event() without RTNL, while
+ice_set_link_ksettings() and ice_open_internal() reach it from their own
+contexts.
 
-[ ... ]
+If a link changes from a phy_type_low mode to a 200G mode, could the stores
+from an older and a newer response interleave like this?
 
-> @@ -1386,6 +1419,7 @@ void igc_ptp_reset(struct igc_adapter *adapter)
->  				 ktime_to_ns(ktime_get_real()));
+CPU1 (older response)            CPU2 (newer response)
+                                 li->phy_type_low = 0
+li->phy_type_low = X
+li->phy_type_high = 0
+                                 li->phy_type_high = Y
+
+Both fields are then non-zero and ice_get_media_type() returns
+ICE_MEDIA_UNKNOWN. With the link up, ice_set_link_ksettings() would return
+-EOPNOTSUPP until the next refresh corrects the value.
+
+The new ICE_PHY_TYPE_HIGH_200G_AUI4 case also calls
+ice_is_media_cage_present(), which sends a sleeping admin queue command
+between the phy_type stores and the media_type store. That widens the window
+for this PHY type, as already happens for 100G AUI2 and CAUI2.
+
+Would it be better to derive the media type from the local link_data and
+publish the result under a lock?
+
+>  			fallthrough;
+>  		case ICE_PHY_TYPE_HIGH_100GBASE_KR2_PAM4:
+> +		case ICE_PHY_TYPE_HIGH_200G_KR4_PAM4:
+>  			return ICE_MEDIA_BACKPLANE;
+>  		case ICE_PHY_TYPE_HIGH_100G_CAUI2_AOC_ACC:
+>  		case ICE_PHY_TYPE_HIGH_100G_AUI2_AOC_ACC:
+> +		case ICE_PHY_TYPE_HIGH_200G_SR4:
+> +		case ICE_PHY_TYPE_HIGH_200G_FR4:
+> +		case ICE_PHY_TYPE_HIGH_200G_LR4:
+> +		case ICE_PHY_TYPE_HIGH_200G_DR4:
+> +		case ICE_PHY_TYPE_HIGH_200G_AUI4_AOC_ACC:
+>  			return ICE_MEDIA_FIBER;
+
+[Severity: High]
+Is this enough to make advertised modes that include 200G settable? The
+commit message says:
+
+    ice_set_link_ksettings() returns -EOPNOTSUPP while the link is
+    up, so the speed and advertised modes cannot be changed.
+
+These new cases let an up 200G link pass the media_type check in
+ice_set_link_ksettings(), but ice_speed_to_aq_link() in ice_ethtool.c still
+has no SPEED_200000 case:
+
+	case SPEED_100000:
+		aq_speed = ICE_AQ_LINK_SPEED_100GB;
+		break;
+	default:
+		aq_speed = ICE_AQ_LINK_SPEED_UNKNOWN;
+		break;
+
+ice_adv_lnk_speed_maps[] does have a 200000 entry, so
+ice_ksettings_find_adv_link_speed() turns it into ICE_AQ_LINK_SPEED_UNKNOWN,
+BIT(15), instead of ICE_AQ_LINK_SPEED_200GB, BIT(11). ice_update_phy_type()
+then never selects a 200G PHY type.
+
+On an up 200G link, doesn't that give the following results?
+
+- Advertising only 200G modes still fails with -EOPNOTSUPP, because
+  phy_type_low and phy_type_high are both 0. link_info.req_speeds has already
+  been overwritten with BIT(15) at that point, so ethtool then reports no
+  advertised speed modes.
+
+- Advertising 200G plus a lower speed supported by the media, such as 100G,
+  returns success. However, it takes the carrier down and calls
+  ice_aq_set_phy_cfg() with all of the 200G PHY types removed.
+
+- Advertising only 100G now succeeds, but no later ethtool request can select
+  200G again.
+
+In the two successful cases the mask without the 200G bit is also saved:
+
+	pi->phy.curr_user_speed_req = adv_link_speed;
+
+ice_phy_cfg() in ice_main.c later rebuilds the PHY types from that value, so
+200G stays excluded across later PHY reconfiguration.
+
+Before this patch the media_type check rejected all of these requests while
+the link was up.
+
+Should ice_speed_to_aq_link() also gain this case?
+
+	case SPEED_200000:
+		aq_speed = ICE_AQ_LINK_SPEED_200GB;
+		break;
+
+> +		case ICE_PHY_TYPE_HIGH_200G_CR4_PAM4:
+> +			return ICE_MEDIA_DA;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can ice_set_link_ksettings()
+in ice_ethtool.c release ICE_CFG_BUSY while another context holds it? With
+the media types added here, up 200G links now get past the media_type check
+and can reach the error paths below.
+
+Several failures jump to done before the bit is acquired: a failing
+ice_aq_get_phy_caps(), an unsupported advertised mode, and a mismatch in the
+base settings. The acquisition timeout does the same when another context is
+known to own the bit:
+
+	while (test_and_set_bit(ICE_CFG_BUSY, pf->state)) {
+		timeout--;
+		if (!timeout) {
+			err = -EBUSY;
+			goto done;
+		}
+	...
+done:
+	kfree(phy_caps);
+	clear_bit(ICE_CFG_BUSY, pf->state);
+
+ice_ptp_update_cached_phctime() in ice_ptp.c relies only on this bit while it
+walks vsi->rx_rings[], and it does not hold rcu_read_lock().
+
+Could this sequence lead to a use-after-free write or a NULL pointer
+dereference of a ring?
+
+PTP kworker
+ice_ptp_update_cached_phctime()
+    test_and_set_bit(ICE_CFG_BUSY)
+    starts walking vsi->rx_rings[]
+
+ethtool, unsupported link mode
+ice_set_link_ksettings()
+    goto done
+    clear_bit(ICE_CFG_BUSY)
+
+ethtool, channel change
+ice_set_channels()->ice_vsi_recfg_qs()
+    test_and_set_bit(ICE_CFG_BUSY)
+    ice_vsi_rebuild()->ice_vsi_decfg()
+        ice_vsi_clear_rings()
+            kfree_rcu(vsi->rx_rings[i], rcu)
+
+PTP kworker resumes
+    WRITE_ONCE(vsi->rx_rings[j]->cached_phctime, systime)
+
+Could the failures where the bit is not owned jump to a label that only frees
+phy_caps? Replacing the bit with a real mutex would be preferable in the
+longer term.
+
+>  		}
 >  	}
->  out:
-> +	adapter->ptp_blocked =3D false;
->  	spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
-> =20
->  	mutex_unlock(&adapter->ptm_lock);
+>  	return ICE_MEDIA_UNKNOWN;
 
-[Severity: Medium]
-Can igc_ptp_reset() clear adapter->ptp_blocked while the device is still
-runtime suspended?
-
-If a downed igc interface is enslaved to a bond and runtime-suspends,
-__igc_shutdown() detaches the netdev, sets adapter->ptp_blocked =3D true,
-and disables the PCI device.  Deleting the bond then calls
-bond_uninit() -> __bond_release_one() -> __netif_set_mtu().
-
-__netif_set_mtu() bypasses netif_set_mtu_ext()'s netif_device_present()
-check and invokes igc_change_mtu(), which calls igc_reset() without
-resuming the device.  igc_ptp_reset() then clears adapter->ptp_blocked
-while the NIC remains in D3.
-
-Subsequent igc_ptp_getcrosststamp() calls bypass -EBUSY; if igc_rd32()
-has nulled hw->hw_addr on 0xffffffff reads in D3,
-igc_phc_get_syncdevicetime() reads 0xffffffff from IGC_PTM_STAT
-(satisfying IGC_PTM_STAT_VALID) and returns bogus timestamps.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224131856.2169=
-324-1-chwee.lin.choong@intel.com?part=3D2
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179800897210.3075337.13439309658448023989%40gmail.com
