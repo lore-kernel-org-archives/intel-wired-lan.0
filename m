@@ -2,207 +2,144 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F5C606A682
-	for <intel-wired-lan@archiver.kernel.org>; Fri, 25 Dec 2026 07:08:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEB7606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Fri, 25 Dec 2026 10:23:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=KJsd+7fd;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rpkceRx5
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=bMnpnJUT;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AwZnAKf4
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 89A9C605C7;
-	Fri, 25 Dec 2026 07:08:40 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C0DA660640;
+	Fri, 25 Dec 2026 10:23:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TSnqChy091SC; Fri, 25 Dec 2026 07:08:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org DA90A60649
+ id 7TdxMko0IMgA; Fri, 25 Dec 2026 10:23:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 1A0376064D
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798182519;
-	b=tIgsGfaqka1tL84Auwafqi5EqnpXXnCz/KK+LoWyLebmahfsY1I/cP+TVrLmKKNEkoke
-	 lu2uu69H/k0ELJqer4N7sA3KhJZMG/HR3uYIQyldCtX3Zr3vDuekccCNpNB2hwpwF74yc
-	 tra5o83nlnR5TMkr+VGnco25MnS1xUfR/BkKoLZtMB6Dqdohk362x/yOy8qL41NcslOf7
-	 frR4OD4IbgNem9LyzDS1bK0jDaQOaef9Usxm7zfn4qcbISCcVcMMJCysvh0DxwjEEakgr
-	 tHWU1DjWszg6IHRy2lGLdbrgIxPYxVErXHeMVaZOVxk7pAe3Sl5Obsag/WWlNy1UhlQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798194217;
+	b=pNInz2RKrnEWOOmFwmSY4f2SX5E7J+jNT5jED1D27hcAxuv2af2oJTJk+lxpa45Gt/T1
+	 qK+xvf2CVu5iFMx72dte1izqbS8XrSIsdvg2LlreTlZ7aNE9pQyhm09l7LBgL27Fz2+Br
+	 dNKVEPqqzYw+Ha9px9KToeJ5kxL6gbNJlVDQnmkNYDkPq0s8T3LQEzA8J58MZi9sC5cWM
+	 vsqnPzhgiz/UWpxiNAAk9RbjByrnMO5jPNvgykyNQuTGGpPuYvrD/MLx1FeI3AeKBhF3x
+	 HEfesM2ToDhHUwFgMdocEc8b8f+MhLNBs7W/lgXQFqFZeYDqukPtPa6SfrIspjtxFJg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798182519;
+	c=relaxed/relaxed; t=1798194217;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 To:Cc:References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=J2z9Prd9doMX2dalHy8GXlAGlI888EyIALbaZ7yt6FE=;
-	b=Y0BOYhTysQrhmkr5CAb6jg8Lq8hF/hE5Tkh9+1jOgpj76dxC9og9HvEPX+wOxktAa+ig
-	 u2+p/thubqkfT1pkfBJvpLoK2I/9enwL7peJ16fRSzx8EwlXcnkI9++vOwOTkvoXCvCry
-	 Rvcl7zzfn2xgTRu6MVGkJZweGsN8IcJn6V6GEA5N31xXG4xx6r5wZC9Mb3IOl6DqPmDzG
-	 6lU94r3UFLBwoNqHAZ5l6HCxEir++3GrA0oscfOu2pEdHUzkBpjEbXRq4xwAj6Mno96W4
-	 XN3E/dG2bGwunKNl4xGcSAWjTrqzXtoqXwPnThV2ow0GdXcGIOZG6BCrkjcIwiGwXvA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=4M4mas+fMiWySx7ZVnmiga17bTZkGsW/DWIf0SX5Tr4=;
+	b=UN8rRYnI62vUHUQfUZqXkHQjrlq/bCKb4mxmaKxECSGpxg441tSBqHUD9B3YLNF6r7tn
+	 DduixXPqos0i2BtfZlnWYt8y24zg9rMw7qs8IdYn6m5gJngjlrljvYZcYdbZF1VZtnpOd
+	 uYmxY4RY9RO0Ys4qKB3C7WSgW9RU9Tip6vN8j4LOeg+YePiR2SeKNdUfTSE7YRusHiAbq
+	 8oGrZRcnsr1pjWuQ0ZqhDHJSLMjdnacbh+j6dJN8FrDYMnsv8jvsia4B+ek9wNnZRZfUu
+	 OjR6HVp0IQiRvt5+VOtrXdB0IAN7ZwY92ECjyKZ8fdAub6GBFnm/LjXyMWrhZzju+Cg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rpkceRx5;
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AwZnAKf4;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798182519;
-	bh=J2z9Prd9doMX2dalHy8GXlAGlI888EyIALbaZ7yt6FE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=KJsd+7fdxmwhDDOpbAWZPRL3/eE70zJSmkimfoCtmuNR3vP+aL1hpr0PXYypLyWw+
-	 JZNwivpFZoBvcLzVx3GQARg5/+41LrNdRoXhXGiepyS9RUBAsQZavm/xP2ufQO+/gg
-	 Q0g9KYq52iMOkO1BmoFXi+WgDwqsuqE0Cau1VfRHLHQ8ZDIQ+rvGFU/ICGaMOmjOPh
-	 awRym0AE5jaZQtPYuK02wvwE2iimOSOII3EUYwgTwBa5kCx7OPkss0qxtGaUqHWWBg
-	 DJYfIGdag2qz+DDMPIkeg0BJ3c5CJzG6bFD0lsg+yY1xgOZBYZsX0chcw6BthmoW0/
-	 +iauJXoujwi2Q==
+	s=default; t=1798194217;
+	bh=4M4mas+fMiWySx7ZVnmiga17bTZkGsW/DWIf0SX5Tr4=;
+	h=From:To:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=bMnpnJUT2qijfZGfUrFjXbuyaPWwwDCrCtLbLVOHR6bb8oO40wMMaeXrqugp22z5r
+	 bGr0sOuhd2bxM18W0hzamh1R2mcJk1v3+gkdAPFwEeIqrGxxh8dbBrBKOHF28S5kwk
+	 dOjzxqLitEPlN4dUg+xsQo6VKS6DqQF/M7zOKRv7b9ryIugr26ZyYL6SjRql0TdFQh
+	 DzeF2JUS1lWNX3PupCH2DJqyeJT56PabqjYaxcpXteWjdzSY+rP6DNA3TbS8I5DAnh
+	 8Nad1Bog+tDQGwvZMbg51qEASkc9wHwuQDFJdnBKdoPTtiXj9Pv3o76k6IAdZkK+ES
+	 6qIHAjcTtGMDw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DA90A60649;
-	Fri, 25 Dec 2026 07:08:39 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1A0376064D;
+	Fri, 25 Dec 2026 10:23:37 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id F07E12FE
- for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 07:08:37 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id C8B5E2A8
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 10:23:35 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E26CC60649
- for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 07:08:37 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id AE9FB60651
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 10:23:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pmYuQf9sCM2k for <intel-wired-lan@lists.osuosl.org>;
- Fri, 25 Dec 2026 07:08:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org AC4D0605C7
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=40.107.209.49
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=40.107.209.49;
- helo=ph8pr06cu001.outbound.protection.outlook.com;
- envelope-from=gal@nvidia.com; receiver=<UNKNOWN> 
+ id pr_l-Ntp88Ar for <intel-wired-lan@lists.osuosl.org>;
+ Fri, 25 Dec 2026 10:23:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org B5FF760640
 Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256
- header.s=selector2 header.b=rpkceRx5
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012049.outbound.protection.outlook.com [40.107.209.49])
- by smtp3.osuosl.org (Postfix) with ESMTPS id AC4D0605C7
- for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 07:08:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J2z9Prd9doMX2dalHy8GXlAGlI888EyIALbaZ7yt6FE=;
- b=rpkceRx5qKMA25I0RFOA8WwUqkEJ3jpmrGYX/H8T8dxnFaEmZS7A8mBop4lBcSKekFL13VrIFtme+Cj+HD2tfsPulVF43CrAmf4n582b7fiZ5mBTWK62ndAUGzKA9yTeQYzwCJlOFWAIcOK6Vex70fYWCuIC43h/dGFhKT0YUuZAa9ZcgKPFsTJy6e7AoIH73qBaxCZRso9y9GGVL5OT5k1vna+SalFp85ciNvfXBGgBY4yHzNXAbR8MMN8kchIGNVyxjVA0Nd/B2VA8amiq97nYVQE9hmndiA/ZbgP/Om2gs32tYA3pjEpFqrw9y9NC7bgba2xh06716CaQf8GeCw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DM4PR12MB5248.namprd12.prod.outlook.com (2603:10b6:5:39c::15)
- by BL1PR12MB5706.namprd12.prod.outlook.com (2603:10b6:208:385::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Fri, 25 Dec
- 2026 07:08:32 +0000
-Received: from DM4PR12MB5248.namprd12.prod.outlook.com
- ([fe80::92d8:797b:4db0:d385]) by DM4PR12MB5248.namprd12.prod.outlook.com
- ([fe80::92d8:797b:4db0:d385%5]) with mapi id 15.21.0755.011; Fri, 25 Dec 2026
- 07:08:31 +0000
-Message-ID: <2e5c75f7-0db2-4676-bf38-711298ade0e0@nvidia.com>
-Date: Fri, 25 Dec 2026 09:08:24 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] udp: gso: Fix checksums of tunneled GSO_PARTIAL
- packets
-To: Danish Khateeb <danishkhateeb03@gmail.com>,
- Willem de Bruijn <willemb@google.com>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- Alice Mikityanska <alice.kernel@fastmail.im>,
- Alexander Duyck <alexanderduyck@fb.com>,
- Daniel Zahka <daniel.zahka@gmail.com>,
- Tony Nguyen <anthony.l.nguyen@intel.com>, Phan Son <sonunix@gmail.com>,
- kernel-team@meta.com, netdev@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
- stable@vger.kernel.org
-References: <20261224105826.501365-1-danishkhateeb03@gmail.com>
-From: Gal Pressman <gal@nvidia.com>
-Content-Language: en-US
-In-Reply-To: <20261224105826.501365-1-danishkhateeb03@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TL2P290CA0013.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:2::7)
- To DM4PR12MB5248.namprd12.prod.outlook.com
- (2603:10b6:5:39c::15)
+ arc=none smtp.remote-ip="2a00:1450:4864:20::430"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::430; helo=mail-wr1-x430.google.com;
+ envelope-from=sashaneftin@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=AwZnAKf4
+Received: from mail-wr1-x430.google.com (mail-wr1-x430.google.com
+ [IPv6:2a00:1450:4864:20::430])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id B5FF760640
+ for <intel-wired-lan@osuosl.org>; Fri, 25 Dec 2026 10:23:34 +0000 (UTC)
+Received: by mail-wr1-x430.google.com with SMTP id
+ ffacd0b85a97d-4f1416dd8a2so1264176f8f.3
+ for <intel-wired-lan@osuosl.org>; Fri, 25 Dec 2026 02:23:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798194212; x=1798799012; darn=osuosl.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=4M4mas+fMiWySx7ZVnmiga17bTZkGsW/DWIf0SX5Tr4=;
+ b=AwZnAKf42MUi4PPs/wFSnU8OWMYbIARtI8gpWCgWRJEyOFByeoz3SP9DTAOPYgJkLM
+ aTF62wW1V6zeiu3dVhc7XI1xEhcDZr0HcHj9Xe758/hqnJfzYfE7fnFJTm1jjFv3eLX4
+ nlPQaVVYwxRTJdAdYlt2Pvsp6t9+D3AQUIp/8ezQIEW5yef/5GPB2/LylS91BW+Nl9De
+ k5kwiQGz+3xWytguRPeiJ694YBqAQap77wcGeywVtUBMRc8YU6SdKX1VEMnpA83ju3Tj
+ qUbdjctFPaMp8+ujdnuNw03hvgPQil4UOP+zm62yUV/9d8CWJ7eJwxoJ9Wwritj1KdkV
+ z9eA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798194212; x=1798799012;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=4M4mas+fMiWySx7ZVnmiga17bTZkGsW/DWIf0SX5Tr4=;
+ b=X6glikMgR+KCiYpnnF5Sn6vRGGRnGeLnXhtxywEzk3/EB1KfUXjyn0uHfAj3vnQtul
+ V7VB1G8Zb5Ervq6+Hx1TJC8KYvflJy7nT8Fu75QebRHQciNjDiltyM1mgQrYz7ez7EY8
+ kjukteogFnfSTu38zbgRCP4gJo3TPfHqcrxNdqUXvv32eO85JCwHiEOjdGV9yKe2JL16
+ YrrViZLbl7IjCgdpFbtbNhtS4ODKRYU3BRDvQi10QqquiRPz/DioJ8pOz2pc6bgqTyPY
+ 7dg3l8xt7vYx7/5roZLuvzrKPtAiDNjM8AYXD0MxNqBebVl18s7lZ40oK9+wvi+776Ls
+ bfWg==
+X-Gm-Message-State: AB4q+uHNW0toslm7lOptGQF0Lpbk+Xh66W/jhFUjnuU2dAcD6+KyHFp6
+ WK7+4bxkHEa3G3LEh0aFI6vsAn1cU6AKBBySktk4obWw2puuF5uPC6Uj9t9yHA==
+X-Gm-Gg: AZFdTZdg4+ajNai2p/UJiWa3yZpEYVwAo3KwjnF8RZfKuKGUXLqFBKhLYGWt65YSVbR
+ 2pI0Y5qd9+2t1pQuNxQuFA93MPHLlCeMPN2r7zWNYDdWlTi2IH2QfIOzO6ThuUpoKmSO3ll02VV
+ 3eeNBbBVo3DiHX8Wa4D5uNPPzZ+v8RgWKqc4a33iqmlEAKxQqJrgo3Gt5kcHSxS5GKJi0oCD4/R
+ 7B4OHqKl0CqMZ2ikTDlJK/Voq3zMkWTK5jx2gdQ1MWQCmqzIzxMMtDYTvX8jcJ2s57VIPcnSZBw
+ JPFe/imf2iGpNFLoZVQHaQ6TTZ5etbWsDakSLiAFf5WSjomJxwc2I1JIRIBj8a75dniqO/1OzGW
+ ieJpynEA0NuLGYBTbYYot30It/9hHJxhXLshMchg2yDnULLOSZMk86SltX+A6H5Ub2A0tAzN1/Z
+ eYlo42SLzbENofCPhYWIOU50EsIZj9V/p8XOjpcliTBD7lrzhZxMoOXk/y8QuM2Cs3UmVnQINyh
+ EYUz1TRAYRnh/INJQTp2mx/+nxxhCBeedFWGEWdpnClE4e5z0NgbRTAC4S37t2XfXNEWJt9RVSJ
+ j2H9TzqoNO2YD49fAhsEZ3eKgp/apY4KDtnzzpKY9uTQ7+BFze+0hEZcZyVaTPQ2YuLuXk/TNxt
+ BO5ifEFYoQWDvTE05PGAPTzy85b2FapsiRhikTHzA9YF6boNwu1badPBEJTAMwA==
+X-Received: by 2002:a05:6000:40de:b0:4ef:d98b:c09b with SMTP id
+ ffacd0b85a97d-4f00e0e0ac6mr18306551f8f.40.1798194211819; 
+ Fri, 25 Dec 2026 02:23:31 -0800 (PST)
+Received: from sashaneftin-pc-GB-BSi5-1135G7.home ([185.175.35.55])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4eff8187493sm24288531f8f.33.2026.12.25.02.23.30
+ for <intel-wired-lan@osuosl.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 25 Dec 2026 02:23:31 -0800 (PST)
+From: Sasha Neftin <sashaneftin@gmail.com>
+To: intel-wired-lan@osuosl.org
+Subject: [PATCH iwl-next v3] igb: add support for standard ethtool PHY
+ statistics
+Date: Fri, 25 Dec 2026 12:23:28 +0200
+Message-ID: <20261225102328.73405-1-sashaneftin@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5248:EE_|BL1PR12MB5706:EE_
-X-MS-Office365-Filtering-Correlation-Id: b91eeced-8b79-49e0-a62e-08df6255e229
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|261223233116899003|376014|18002099003|22082099003|261026121527099003|261022105027099003|10067099003|261026140227099003|261028144727099003|261009223027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: 0rLZZB1Fak++of7LWOKTMJ8FNAPawKx5Nq/XoahTWmqJLsQiHi3W/kyWH980zPou6d6MlqVx4G2Fsccv9d692vsOSWFmxsEMaF99ghiRmC086lkufETncUXraxFbcVeYcp3SoFh1RpbG4C/Nc8+bB/cyxx4KhCykfna6532CXMUeh3Q3lRX7O5dNWH998VLSetpRQrjr/GZi+rPdeeM7j6zXK3aPtx3tX/B+lNpnQlU7ZnQgf2ggk/OZBO27JlK1+sTG3D8/Yj3Qfbvjes+T9fjzyeG5V8OMZ9sJqfpxQUc5LO+EDDKdBock1WxaM07e9mDAyYhGFB6vlUpl5hSqtUHXhlMA2lAwJE2Ujojmxs5MzITMlz/Mv4eMLE9wYWzpgtkobC4DWyUNwCBSlBth+UouEIiCxW/IgecCFjasVrfgTlXqQKEBzZsJRtE15ofFyNTWcX+thBMy53SvEMZlWKJ1xbzPRoibAGbLnUeejuLeAy9rdcaH+X04YSlB/cUodn49hDKp/29nV+i3NfuMYbGmixI8gGHJ1oen6u0Se1JoTGwaO5O8iGhaS4nxgLXTQvug7OQ1myVzlCSBKZIPDEq/YasTBoSzX5HevKR/JxVNJ5UclO/el0dSDZ/Malov3qA+bMNWdlctCJNA/dK0AqpZooqwrl5cIO4i5YVkLxc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DM4PR12MB5248.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(261223233116899003)(376014)(18002099003)(22082099003)(261026121527099003)(261022105027099003)(10067099003)(261026140227099003)(261028144727099003)(261009223027099003)(11063799006)(56012099006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WDlPYmNLcytSNnMxcitzWmxIblVpeC9DTHhXU1pRNW5jVWNMTUlJOHY0UXJw?=
- =?utf-8?B?bkJiaDkzRXRxWHVKVmxzOHN2MjZHN3pqRHQvUjF5WWNzRTBuOXc3ZlZteGFH?=
- =?utf-8?B?UDdpVEgwTHlxM0xpS3Mwc3V3QTlqWmFWVndKaXk1QU05YWIzUWc5RnNWVlV0?=
- =?utf-8?B?RENOdHFhYnJaQmNZK0QydlJrUEJRdkNBS3JZejh2cUNJTVdSb3ozUVdPWi9K?=
- =?utf-8?B?WFc5czczZDNEQW1TSmVmbTNtOGVtQVhsWkp2bUx1UCtKeWtTVE1kVnJJWWRV?=
- =?utf-8?B?aGwxdlFLbTBuUUpvNmF0bnRXazVhWEFHZk1HMFBFVUFKc3Rjck0zWmkvcERB?=
- =?utf-8?B?S3NOc2cwdk1uWUdyYWFXdUg1em1pYlpVQlk0aHljblpnOUxndXNOaDFQb2xE?=
- =?utf-8?B?WnBaSGhMYmduNGdNMGd4VU55M0N4bXk4L1hONU5SWGRWbUlMZisyeEJSNEF3?=
- =?utf-8?B?UkxYZG5UMjAwU2hVTkFRbFdWVTBrMVVFbXJnVXVIc1Nsbmk3ZGpJenR5d2s1?=
- =?utf-8?B?ZG1RL25qUDJwUGxNT0tldnJ4MFprUmVzWXFXZVJieUVjS2VHaHdPUmUzcDFH?=
- =?utf-8?B?L1QvL3pZbStsaDh4KzFqTU0yQ2tBZVR2aFNZdHBYcHVjWURReGJCelZvaTlh?=
- =?utf-8?B?MjBCSDVmZE1YamZ2THJYZlN2Q0YyRVNPSTJQSkRGcTljOFQwUXdmM1Awd0hW?=
- =?utf-8?B?NFlRSHZkMWIvd0J3a1NMWi92WjNvdFlBVWNJWkJPVVgwNGpWODRNNkpVblVZ?=
- =?utf-8?B?VjcwZmdweXdXbFhVcm84TXI3ZDl1TnpQa0dodUxrTnlwOXd2Y2VmOVdRYVM1?=
- =?utf-8?B?OGExSkpmZlAxMnpVQXhnR2Q4OXNFcktJT0twcDhSNnZOK3pEdGtvVitGSG1X?=
- =?utf-8?B?T1g2RzdnV0lkbS93RjQ5bndGL1N0T2t5K3VoelQ0aGdYOSsxYTZkZ0hFVWw5?=
- =?utf-8?B?UnhBa0dyRDc4RzRjeUFDdXZScVJEa2hwYWpCakdmanNVd3B1UVppRWRrY2hW?=
- =?utf-8?B?SDlmNWVmbTJVR0dxRlpWMUR5VDU5bHhMLytEVnVyT0xHY05iRGxadnJwUXlz?=
- =?utf-8?B?emtYUnlzUGpWa1czQzZ2czVHZVVCUW83eU5vTElyUlpsbUptQkwxTjM3ZmVS?=
- =?utf-8?B?QU1BMnpEenhhcHV2TjhOcjQwOHR0QUlvbFNUblRWN2hSWFI1ejgvQTU3bUN6?=
- =?utf-8?B?YUpDZGVHTzgwR011QzJabVRiMUg4WWV3M29qK2Q1M3Yxd1ZKU201elNCRXI0?=
- =?utf-8?B?R1krRjBrYmM1TmE3YnMxVGFuUzMva2ZSWjdYTEI2UVZQMklzRlp0UkEyQW1a?=
- =?utf-8?B?OFRuaXZIYlJDWXgyUkVtclZlMTF2L01XbTZGRXNJdFZtTHVBUDFrL01uWi9v?=
- =?utf-8?B?Z3Z3cnBDSUMzVEhIWjM0NmtBbVJHTkFIQUhlZ0FDMEdUMUlBT1krRWgvSVdZ?=
- =?utf-8?B?a1B4SlVQbFZrZkEyZzhiZk5aSUVKdW5Sd1VTYU44Q3h1OXl3Vnp2Q2ZFd0RX?=
- =?utf-8?B?MklJTExLQ210ZTR4S0xTSEw0Rkl3RzI5V3J0UEVMVitkMjR0WmU3NHFMV3U1?=
- =?utf-8?B?MnFWajdZVkQ0UEJxbDlqZVRnUEN4ZTJ2WWdCRE5kSzdsZkQyQWx1U3ZBLzZK?=
- =?utf-8?B?d0NJNFJqZTNTR1VOYVhUYzhva29Oc2ZpMDVIbHpwNllXZ2hMK0NkMWxzWGtl?=
- =?utf-8?B?NjlqOWM4bmtDbTFyQVF6TE1oNlpTNGN2RlZOb09RSXR6N1FUQ1hHMTArMXRM?=
- =?utf-8?B?aDZ4Um9qSW9nSnBEUDBoR0JwYzhwMGd1Z3RzQlBBcGgxaDM0WGVyU1M1M1Fy?=
- =?utf-8?B?dHUzUlV1RlF5d3lDQVpRajdzZ3pxQ25CTERxdC9pM0xWNkZnUU1QYmFCK3ho?=
- =?utf-8?B?QzZ5d1EvWjVmVzJ4T01SQWUwaktqU3ZkOTJXd1lyOTQyRHVjM1c1aFBjbzdU?=
- =?utf-8?B?THJXV2NTSjl1MXQwenc0cElXY0M4cFpPdjU3OTNyRmJQYnJ5OExyMGFlemRG?=
- =?utf-8?B?djZaUE1hdnlBZ0RUTzFOcnhIZU1XTU44YUpRbHVFQ2VLUUN6MGx6YUM0TkdN?=
- =?utf-8?B?ZStyM2Q1Rkd3VjYzbjhSS3R1MDJnV0VWOFk4NU9MbHg4aTdkOWdGKzlqWDJR?=
- =?utf-8?B?KzlwWlE1cVRpVnFYSDNpS2tTUnUzN1JkWmVXeVJNcTZXaUpYdzNXR3lMaG8v?=
- =?utf-8?B?eHVqRmVQMk43YlBxUk44QnpLVE15cE10WTZ3aHJuNDVURVZ2SWVyZHFKQmxN?=
- =?utf-8?B?anFscFQwMFpvbWpSeUFyelE0bllGSjluR21ZNWNDeFlxZDEyU1FGc241aHkz?=
- =?utf-8?Q?HaDsHgZvxDSD0sCGhE?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b91eeced-8b79-49e0-a62e-08df6255e229
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5248.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 07:08:31.7467 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WH6cLoSKNxuUIobe1nAGzjTQK4Dj2qQZ0KmT8Nc7joEVrnDQ879tpf8V5+2HtJtu
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5706
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -213,65 +150,117 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Danish,
+Implement the .get_eth_phy_stats ethtool callback to report the SYMERRS
+counter as SymbolErrorDuringCarrier in the standard eth-phy statistics
+group, instead of adding a driver-private counter to ethtool -S.
 
-I started reviewing Phan's report but haven't had enough time to make
-much progress, thanks for submitting a fix.
+The counter is reported only for the internal copper PHY and only for
+the aggregate MAC statistics source. It can be retrieved with:
 
-On 24/12/2026 12:58, Danish Khateeb wrote:
-> Notes:
->     VXLAN packets that are segmented a second time in software, after
->     GSO_PARTIAL, have a wrong outer checksum with and without this patch.
+  ethtool --statistics <ifname> --groups eth-phy
 
-You mean nested tunnels?
-See my comment below.
+The callback relies on media_type and sgmii_active, which are
+temporarily overwritten while igb_watchdog_task() resets the adapter
+after a media swap. Take rtnl_lock around that reset so the callback
+cannot observe the intermediate values.
 
-> @@ -488,8 +488,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
->  	unsigned int mss;
->  	bool copy_dtor;
->  	__sum16 check;
-> +	__be16 oldlen;
->  	int ret = 0;
->  	u16 newlen;
-> +	u16 len;
->  
->  	mss = skb_shinfo(gso_skb)->gso_size;
->  	if (gso_skb->len <= sizeof(*uh) + mss)
-> @@ -545,6 +547,14 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
->  						  ip_hdr(gso_skb)->daddr, 0);
->  	}
->  
-> +	/* With GSO_PARTIAL, uh->len is the length of one segment, but the
-> +	 * checksum covers the whole skb.
-> +	 */
-> +	if (skb_shinfo(gso_skb)->gso_type & SKB_GSO_PARTIAL)
-> +		oldlen = htons(gso_skb->len);
-> +	else
-> +		oldlen = udp_hdr(gso_skb)->len;
+Signed-off-by: Sasha Neftin <sashaneftin@gmail.com>
+---
+v2: Report symbol errors through get_eth_phy_stats() instead of a
+    driver-private "rx_symbol_errors" ethtool -S counter. Report the
+    counter only for the internal copper PHY (not SerDes/SGMII), per
+    i210 datasheet section 8.18.3.
+v3: Address a race reported by Sashiko: take rtnl_lock around the media
+    swap reset in igb_watchdog_task(), so igb_get_eth_phy_stats() cannot
+    observe the temporary media_type and sgmii_active values.
 
-My agent tells me the nested tunnel issue (because of
-udp_tunnel_handle_partial()) can be resolved by always doing:
+ drivers/net/ethernet/intel/igb/igb_ethtool.c | 35 ++++++++++++++++++++
+ drivers/net/ethernet/intel/igb/igb_main.c    | 11 ++++--
+ 2 files changed, 43 insertions(+), 3 deletions(-)
 
-oldlen = htons(gso_skb->len);
+diff --git a/drivers/net/ethernet/intel/igb/igb_ethtool.c b/drivers/net/ethernet/intel/igb/igb_ethtool.c
+index 91b13aca0e45..6836697d1c41 100644
+--- a/drivers/net/ethernet/intel/igb/igb_ethtool.c
++++ b/drivers/net/ethernet/intel/igb/igb_ethtool.c
+@@ -3488,6 +3488,40 @@ static int igb_set_priv_flags(struct net_device *netdev, u32 priv_flags)
+ 	return 0;
+ }
+ 
++/**
++ * igb_get_eth_phy_stats - report standard PHY statistics
++ * @netdev: network interface device structure
++ * @phy_stats: ethtool structure to fill with the PHY statistics
++ *
++ * Refresh the adapter statistics and report the symbol error counter
++ * through the standard ethtool PHY statistics group, so it can be read
++ * with `ethtool --statistics <ifname> --groups eth-phy`.
++ *
++ * Fields that are not set here are left untouched, so they stay
++ * ETHTOOL_STAT_NOT_SET and are not exposed to user space.
++ */
++static void igb_get_eth_phy_stats(struct net_device *netdev,
++				  struct ethtool_eth_phy_stats *phy_stats)
++{
++	struct igb_adapter *adapter = netdev_priv(netdev);
++	struct e1000_hw *hw = &adapter->hw;
++
++	if (phy_stats->src != ETHTOOL_MAC_STATS_SRC_AGGREGATE)
++		return;
++
++	/* SYMERRS is only valid with the internal copper PHY. In
++	 * SerDes/SGMII/1000BASE-KX modes the statistics are in SCVPC.
++	 */
++	if (hw->phy.media_type != e1000_media_type_copper ||
++	    hw->dev_spec._82575.sgmii_active)
++		return;
++
++	spin_lock(&adapter->stats64_lock);
++	igb_update_stats(adapter);
++	phy_stats->SymbolErrorDuringCarrier = adapter->stats.symerrs;
++	spin_unlock(&adapter->stats64_lock);
++}
++
+ static const struct ethtool_ops igb_ethtool_ops = {
+ 	.supported_coalesce_params = ETHTOOL_COALESCE_USECS,
+ 	.get_drvinfo		= igb_get_drvinfo,
+@@ -3533,6 +3567,7 @@ static const struct ethtool_ops igb_ethtool_ops = {
+ 	.set_priv_flags		= igb_set_priv_flags,
+ 	.get_link_ksettings	= igb_get_link_ksettings,
+ 	.set_link_ksettings	= igb_set_link_ksettings,
++	.get_eth_phy_stats	= igb_get_eth_phy_stats,
+ };
+ 
+ void igb_set_ethtool_ops(struct net_device *netdev)
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index 23968e642d21..bc5e3a5ddd7c 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -5719,9 +5719,14 @@ static void igb_watchdog_task(struct work_struct *work)
+ 	if (link) {
+ 		/* Perform a reset if the media type changed. */
+ 		if (hw->dev_spec._82575.media_changed) {
+-			hw->dev_spec._82575.media_changed = false;
+-			adapter->flags |= IGB_FLAG_MEDIA_RESET;
+-			igb_reset(adapter);
++			rtnl_lock();
++			if (!test_bit(__IGB_DOWN, &adapter->state) &&
++			    !test_bit(__IGB_RESETTING, &adapter->state)) {
++				hw->dev_spec._82575.media_changed = false;
++				adapter->flags |= IGB_FLAG_MEDIA_RESET;
++				igb_reset(adapter);
++			}
++			rtnl_unlock();
+ 		}
+ 		/* Cancel scheduled suspend requests. */
+ 		pm_runtime_resume(netdev->dev.parent);
+-- 
+2.53.0
 
-> +
->  	skb_pull(gso_skb, sizeof(*uh));
->  
->  	/* clear destructor to avoid skb_segment assigning it to tail */
-> @@ -573,7 +583,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
->  
->  	/* compute checksum adjustment based on old length versus new */
->  	newlen = sizeof(*uh) + mss;
-> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-> +	if (skb_is_gso(segs))
-> +		mss *= skb_shinfo(segs)->gso_segs;
-> +	check = csum16_add(csum16_sub(uh->check, oldlen),
-> +			   htons(sizeof(*uh) + mss));
