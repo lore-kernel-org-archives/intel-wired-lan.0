@@ -1,141 +1,157 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05A8606A31A
-	for <intel-wired-lan@archiver.kernel.org>; Sun, 27 Dec 2026 08:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1842606A31A
+	for <intel-wired-lan@archiver.kernel.org>; Sun, 27 Dec 2026 13:31:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=cST2WEE8;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLpyh+gl
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=XD1CAK84;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WL0JI8Ch
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id AEEF780A55;
-	Sun, 27 Dec 2026 08:11:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id AE099404DC;
+	Sun, 27 Dec 2026 13:31:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y1eCdtd-_yUW; Sun, 27 Dec 2026 08:11:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org E389780AEA
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798359064;
-	b=LIHrUpRqI5GmctpyVthy6dzxsMCg7U0z208iu5Jxri07/LXwk0nnrc8FTr417+krUoaS
-	 C6kTxZdg37p3G8iVPFAAWO3oQ8jK3EH4CYcUUgJQ4/ypYE24+LQtgewxnhrdQKV/QxgNT
-	 NWhNci/9splHShAu4X6ikesHMRpityTGDveQUCB57Irzv+nyq1zIvZ0TIA4eWm64HJa//
-	 iFEJi+UWlp1cxaLKU9DJVu6IyjrO0dsecCuMEO2P3VL3gTBiKIskvv6p/J8LgxH7Jt4nw
-	 Mn/J4D6A4JGpHo6irG3ZK30SRysTFsOMw4f+stIcdlFar2nXmZc3moQgBIV7EaDnyZg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ewRLDGYvLM-L; Sun, 27 Dec 2026 13:31:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 9E7CF404DE
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798378310;
+	b=IfDpf5r7RKdUiXTD7vGPCGi/YkBzjWwZ7azn6MZuebRDiWu4Np6fNfd30rCC/8Cysg9r
+	 KSdgsPOTUMu4meWC+Dm9ITpMZpB7RHpNM5olbNcZkDpYZCom+lmFWp8UvFmYIETUe33UB
+	 LVH13dq+nXdJ4XECA80z98tkrpOn0q97eqgo6c5whjEgAWmCUiPttN4kdrXlASVpkLElP
+	 rbSuTaXRDhWUxfscTK/w6UHlChoVakoPSQWnWtab60EAUIh463RNgMki+KwcxCbvar7Zt
+	 BtD2jW7MMNKfFUrcR5bRnOwuaHuqKM/8qkE15LpIncLNCplDMFCZbCxYu1E+k47FOIg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798359064;
+	c=relaxed/relaxed; t=1798378310;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Subject:From:To:Cc:Date:Message-ID:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=W+NlfpUcqF8d/AQTyhjrhhNh3kyYC5W2kWPYN4ZGgc8=;
-	b=JCbG1+wiJ2jV98XkcFGL+/xPb6RDLuDcNdjG9jMLSqEsUk7XNRUI4/jrWXLURdMW56qw
-	 QcuM0cJAMFktx2IamekTx2J0pOxerzMwFhlBGQP6JUJG1PxN7oVxJ3gXE7gR/zh64eS0p
-	 ocyzrv0J0pt4nt279OtTHZgez+0mFDU337ZfRXGAbTGWTgzfEajm/zuThyQPy6JQSSQ4g
-	 yM0VhcczauIw+Xt4Jl3nQIaZ6XYrAlFvA3IXB1XbJ/TKsO6RcwzFsc1Sot/zDsYSQMN2W
-	 xMIpiKnoYRPPEJ8kcGJJOgCfL90TtPrIuTZcPPBfXyIqwFiopvkYkEXjJ6qQYkUPW7Q==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
+	b=s1F45dqyoux9hi2VeLhU/6YKxvsBeqDzQtkxqOEUwlqilesYpQe0ZBRqmZ/t9bO5ln1W
+	 CazBYc5F6cg5Rw6oLvUifqZC2xcvUTTqJd6YjHljI/CvVkIRik+C+oMdxkjzr2Op9JqIy
+	 /ZtOKzXMKuLMgNbCMoFpiQgtrZz9YwAylcIbYMhjHb6vnwkQa7+SMDHq6QdGqc5YJ+hH/
+	 6/ynv5scm/lLGBSgSG9pZFxn1nqI9laFc+MvSKs669TskZMOLyRBUi0Ku4NN5YvOosQA5
+	 PIh3uUcwyElfArMguwhSfe6KPa3zWPRvMGWTHrYpJ/EZPVVPYA5Eago7asqiRvs8R6Q==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798359063;
-	bh=W+NlfpUcqF8d/AQTyhjrhhNh3kyYC5W2kWPYN4ZGgc8=;
-	h=Subject:From:To:Cc:Date:List-Id:List-Unsubscribe:List-Archive:
+	s=default; t=1798378310;
+	bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=cST2WEE8sc+XwOlYmgwUCuggd69dn2WTxJJIBBJn1Uy3dx4HkExtSTwoQyi203b0l
-	 X2mJXYyL35JJw0B+3l82N3NPZZk3+7UpbONtbyqiCKHVcVVOOXpinNZarIXNMTPQv9
-	 /queoGGLTUHp3/vcZisBZd0gCFdMFaIlOMzMH0ncUCTvF737R2W/gklQfc3pjrhaNJ
-	 sWvb/BcA12YpHQBmpPTVFf5BAtctF5z9/k2B0iDd6kXg/OMayzoM23oivC1Scog5yn
-	 KpK9FbriWYLcjyrc6+SwRXjvQsNSgGPA9JdGs+UTMTzHEjL1j7Z4B+D/MkiTxXOJ62
-	 7xXHfN1XEeqPg==
+	b=XD1CAK8468oKV8ed6jTSvS+gclp2GOE0hIRE3dwpyNzeWAESPV3kAR7opH0l/49xG
+	 +O8htv++t6+clViQHKyUgUvJX00jzdtkP8e46DCzMGSeFtD1FbV5u5mNKxAAr6qyT5
+	 AWBpYX+g7DwRvWhxB5px65dNiy16WnQ44Q+85guDoGxKCxQopGodIfcDxHgvJ8FeVc
+	 XfBj5V9lFZDAaPuafE/9b36mDmPIAoJyilXsOVoyrGIJSxaPVdNDuPPtLoaHkNA+P8
+	 oPZbG1FMWGpaoEddSVqBby/lJZTaozK0+OL6zvvDbU5Lj2T9Y50EGGtr9IoOSZr6U9
+	 7b+0Y5b7GlJLQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E389780AEA;
-	Sun, 27 Dec 2026 08:11:03 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 94F252A8
- for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 08:11:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9E7CF404DE;
+	Sun, 27 Dec 2026 13:31:50 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id BF400345
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 26 Dec 2026 03:26:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 86B83605ED
- for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 08:11:01 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9923C80A8C
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 26 Dec 2026 03:26:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YSdYkuzphyhy for <intel-wired-lan@lists.osuosl.org>;
- Sun, 27 Dec 2026 08:11:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org A6ACD605C9
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::435"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id u_Il32DG7-5v for <intel-wired-lan@lists.osuosl.org>;
+ Sat, 26 Dec 2026 03:26:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 81E8F80A89
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::631"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::435; helo=mail-pf1-x435.google.com;
- envelope-from=alexguo1023@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+ client-ip=2607:f8b0:4864:20::631; helo=mail-pl1-x631.google.com;
+ envelope-from=danishkhateeb03@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=VLpyh+gl
-Received: from mail-pf1-x435.google.com (mail-pf1-x435.google.com
- [IPv6:2607:f8b0:4864:20::435])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A6ACD605C9
- for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 08:11:00 +0000 (UTC)
-Received: by mail-pf1-x435.google.com with SMTP id
- d2e1a72fcca58-8b4c8b51b58so2964240b3a.1
- for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 00:11:00 -0800 (PST)
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=WL0JI8Ch
+Received: from mail-pl1-x631.google.com (mail-pl1-x631.google.com
+ [IPv6:2607:f8b0:4864:20::631])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 81E8F80A89
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 26 Dec 2026 03:26:13 +0000 (UTC)
+Received: by mail-pl1-x631.google.com with SMTP id
+ d9443c01a7336-2f776e574d7so33913755ad.2
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 25 Dec 2026 19:26:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798359060; x=1798963860; darn=lists.osuosl.org;
- h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=W+NlfpUcqF8d/AQTyhjrhhNh3kyYC5W2kWPYN4ZGgc8=;
- b=VLpyh+glHOP/sE9SSvTijQpetCUDI4u2XumpKW0bNrEZB+wPJKEIjX2HDIF6RqtRDG
- WiDwPpbynXpRxtQZxIasHoPTQuqKThpnSUH0wYJ2JbE7eOalDSVIcYz0FG2FNW7bfUpf
- erbKxD+vpvwc0R0P04tL0A9XtvmQRonjW9ccb+WIPAf/Tb6rlZPKOjnFLvyfA+tpkjM+
- mBdjUYUJVk9PW+PhF+sXe+Fr3iRFlyLoyjnBn0I5aUpBzajYmx6tnOsbTNAJSCZeC6jR
- Nazcv6jA6vF6QY9CCG4EPrprYwe8uc4G+n+dMJ/Wf7Sq4fVtm8X3bVxcrjY/7Af3AvtZ
- 403g==
+ d=gmail.com; s=20260707; t=1798255573; x=1798860373; darn=lists.osuosl.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
+ b=WL0JI8ChvkSt6JdTJ/sN84r84OqvXWeP1ZxPn2LP+A7s7GHfQ7paKBmRchTC00Zoer
+ b/32Hexqi9ZjfImVVnHe2HmxsbgMakd0DinTLLHtTQDB/VaCiabtp9dNX0MV2LuKPeIb
+ OW7txJl3RztPQ5zRFwJN5hbzv0eodh3UCzAPvw8ZpbYPfgsxKutzcA3hSr5BYl3UG0S3
+ i/ujgK31HeJjAxe5etf/K21KKXEXTibcitHP1mc/Nc577YFh4d9QKsd+9BPA3JwrJndz
+ v/oh4k3CkAh4ehHgCaQnGxY2B616oJqPcy1IlzLDJQzfy++7GnDtAqnR+GGXuELndKPP
+ albQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798359060; x=1798963860;
- h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=W+NlfpUcqF8d/AQTyhjrhhNh3kyYC5W2kWPYN4ZGgc8=;
- b=kGtMJxTsb7kfhh5gtlTW2/RbsT7YntqTlBbjrZc+aE02fx+U2DMAlyRWeRcgkuQzN2
- I9jvcE1ylIa4IX2oMhit808fr38V9gGluQEwU0OEqW0gxYriEmbIhnEYV4wEXYAYdCb/
- jVdU5oOVZWmGpjxMXMR0Q0BiHufxmHZj+W9f9bd4CBXLRS8k+PQoZhO1WnjZZH3Cned2
- Qi9Mm8JcPv27ZbN4DMO3RvMKiKpxQyhuOecvM8MrkSIsTgxKsHWWeSN2znYWq3V47Rus
- duiHHkqLnjv5GzU2A0LhEEtr1UUXaRwv6nfhNYWy0ndIgajpprUyaqeMFXKzKDpXHLHp
- FhHw==
-X-Gm-Message-State: AB4q+uF3YvtPhkjdPpueimo/2IfD7IttAYU/AT1SZKL8OpRqtbJTdfrc
- NxbYlAAgpSHgvbwy0CbNBy6h0PW1xcVzRkyK/35tevWE7G6JffuwCyFI
-X-Gm-Gg: AZFdTZd53AV2dRZIJ7x7TtrzeOqjphKkZjJ4OpWLHo/KB3Gonci4T2yAOik7GOOBJiZ
- jHHicSssKV7PGCs/Bg6DfvdnfsCyE3shhQDwglEi+V5K6CTxcXL7d+YGfVTLoIQ0SS7lPRfp9Jh
- a30C3xi4zAJgajM/8xD4qt4oGnTuDXNLQYDSEnVpNBma3JdWvBqj/NK71s4LXpYqJ+P0VOMEEhY
- MZeB9D8ceHuSCM3h1TYW0Bjwsg1p/xsDsob53jK2Yqbc3A5vcheYprnwejHDm8/LX2HuaEm+kPy
- uXeid/+BZFBemhipqp59d1+WNGOEGCjIAZmyPHVCgSRAxjarMh5Qz4VdHDs6EhlB3E0cACO4zGi
- q99CTj5gZYBFXW7rAU9Cyxw5Cr1KfC/FezN4iIH8MDmIeQj/ei6n+X4+7QImHMmCB7TiZFAlz54
- B2S0KinW48rOOJvRdh1gdF7cuNatm1hSV5/WrffLZjXvxWqmdDTdbxVzV7yNxSYzPVZEyU+JIX5
- j/M8APaHWuHW7IrX8K8xR/6vVoXQ2Gh6eMabWE/5/DkbaBIWhgO5zc9RpuzIYooRDsH6wUWJy+c
- 5rGKBQ58+5r5Hsvq9voMFoupQ9yeryPsBysYAgBAglBHIlZuDUN1kj7aQgNKPLPuZtQQgQeZusk
- qlit/hD4=
-X-Received: by 2002:a05:6a00:2e07:b0:8e9:6a4f:6974 with SMTP id
- d2e1a72fcca58-8f274dcae96mr12749031b3a.20.1798359059624; 
- Sun, 27 Dec 2026 00:10:59 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+ d=1e100.net; s=20260707; t=1798255573; x=1798860373;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
+ b=c368IYs7WCSNiPDZXAp6WjUJF7d3xFWYf+LUbNdCTywTDYYlV3RHG11kpWR2eMUEgK
+ Yz1rJU4+hbvzE62Yy42YXkpDiAh59ccQzgtJEymPZevSRtNINRrHiTYULfQqnjVeW6x3
+ Tsp8s+Q+kc7i59sbV3/kHe9X0uH9/dPss0hDco1ZKAluSke6eFXTH9qAVvKjIiwl9Fxu
+ uJ1TRMz2YZFPXuiBd1A4Eotimx7uL1ydykGRBHAxn7BCdRS1amzBCnLDzooSlZ97Gjb0
+ VNvrBAkQ94BjWcfiR2faHUUbbEeul9K9YLZt1h18yj7GlgSf34KPQYlEWY4loECfB+h2
+ J8vg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHKJOIaB14uplKpiaJTXxfYlTZzc1x2pGwh7woPfRqcAp+QOqrdvyszNycxknPLmmQtID8YKz72Tg472K+/bmg=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uGROEtPri0pQbwtSCY1RIMYgcKmuRASBvkRvTnaXA9NCG0BvJze
+ hqNfWvuH1l8Ne8zewELGAYodfdPXUYQMDQbb7O84sAneYCky/s0mOYzd
+X-Gm-Gg: AZFdTZeS0mGFKCvTWgzrd4pkfatDNm84fjmxXTrpwk08r9lC517VF4A0F+nvexAABpB
+ fwYEaOTGLoTVD7Pktdha+0huobbmodXhuxIMn9tczpVPf5+uCgnlveh5zkNq4H+ixPJaygrM/OW
+ mxp5+4ScCQ2hf7o2hFoh3wquTo9teMVkZqpeboruU7oq4vhtmiVpBrVMuZd4vsMQ3bGmhS9tQcX
+ Pb58B2ymiCzXMae04xhZaeAqiuT/gky7/L/HnTQxV6To27ntzwnCDwHbjzXJjQ6ejLqr+fbVpTW
+ nOkoN+RCZ1/KYdxMj6iCbTEKLHtuzhA+3gHS0JIomckciHeKWOd4o7iMd3Tm+Vsz5Ed92yFcZ3e
+ 4uoOMfvpG3s1VxIrTcPyWcbmdvMMb/NccHWyT0XmbyAsqsvX2TvpXixGPLcKRaI6fbSZ4mkX+2A
+ wsC+7iL6GniZMFbWtMnPI4kD1P0HeQFGSSaIa/n2vgAqBt00O04mFiUHS//C1rDud5mA6Q8onVX
+ NetJxi4l6TgC65yZ1id/GnJHhliLja6XEb3+AoMGSdKDRskavVFLxy8+Qdr13YdPNG2iU3F7hxT
+ PzpnS03ZzDOwzP32k12+gm6jB0Jg2nYdSpa2znX4rg6Oxf/d8MgusqxYE7YpifpTwnFRFO+Y6yk
+ +HmA+1hU8jbkYNHvR8ogYEu2U/RF9ToBByw==
+X-Received: by 2002:a17:902:f550:b0:2f7:1c9f:1318 with SMTP id
+ d9443c01a7336-2f77210de00mr128502215ad.16.1798255573242; 
+ Fri, 25 Dec 2026 19:26:13 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24626801bsm17752242b3a.31.2026.12.27.00.10.56
+ d9443c01a7336-2f7882f4b09sm69666125ad.33.2026.12.25.19.26.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 00:10:59 -0800 (PST)
-Subject: [PATCH net v2] i40e: use 5000baseT in the 5G entry of i40e_speed_lut
-From: Alex Guo <alexguo1023@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+ Fri, 25 Dec 2026 19:26:12 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Willem de Bruijn <willemb@google.com>,
+ "David S . Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 27 Dec 2026 08:10:52 +0000
-Message-ID: <179835905255.1311005.16515500901737978747@gmail.com>
+Cc: Simon Horman <horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Gal Pressman <gal@nvidia.com>,
+ Alice Mikityanska <alice.kernel@fastmail.im>,
+ Alexander Duyck <alexanderduyck@fb.com>,
+ Daniel Zahka <daniel.zahka@gmail.com>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>, Phan Son <sonunix@gmail.com>,
+ kernel-team@meta.com, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
+ Danish Khateeb <danishkhateeb03@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH net v2] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+Date: Sat, 26 Dec 2026 08:56:03 +0530
+Message-ID: <20261226032603.36997-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Sun, 27 Dec 2026 13:31:48 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -146,57 +162,174 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-In i40e_speed_to_link_speed(), the SPEED_5000 row of i40e_speed_lut checks
-for ETHTOOL_LINK_MODE_2500baseT_Full_BIT, a copy-paste slip from the
-SPEED_2500 row. When a user forces 5000 Mb/s with autonegotiation off, a
-port that supports 5000baseT_Full but not 2500baseT_Full gets
-I40E_LINK_SPEED_UNKNOWN, i40e_set_link_ksettings() logs 'Given speed is
-not supported' and returns -EOPNOTSUPP. Conversely, a port that only
-supports 2500baseT would wrongly pass the 5G check.
+UDP GSO packets sent through a tunnel such as VXLAN can arrive with a
+wrong checksum and get dropped. The reporter sees this with QUIC from a
+VM on a host with an ixgbe NIC.
 
-Check for 5000baseT_Full in the 5G row.
+The tunnel code and the drivers expect the checksum of a GSO_PARTIAL skb
+to cover the whole skb, like for TCP. Since the commits below it only
+covers one segment. Intel NICs and fbnic then send a wrong inner
+checksum. For NICs that calculate that one themselves, the outer
+checksum is wrong.
 
-Fixes: 7f72d923149c ("i40e: Add support for ethtool -s <interface> speed <speed in Mb>")
-Reviewed-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+Cover the whole skb again, and use skb->len for the old length, since
+uh->len can be the length of one segment. This also fixes nested
+tunnels, and packets over 64K.
+
+Only GSO_PARTIAL needs uh->len to be one segment, so go back to the full
+length for other GSO skbs. mpnic relies on the changed checksum, so
+adjust it too.
+
+Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
+Fixes: 78effd896eee ("udp: Fix UDP length on last GSO_PARTIAL segment")
+Reported-by: Phan Son <sonunix@gmail.com>
+Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
 
-    Changes in v2:
-    - No code change. Resend targeting net instead of iwl-net, as requested
-      by Tony Nguyen, and collect the Reviewed-by tag.
-    - v1: https://lore.kernel.org/r/179682517631.1752025.8370989447810280025@gmail.com
+Notes:
+    v2:
+    - Always use skb->len for the old length, as suggested by Gal. This fixes
+      nested tunnels.
+    - Only set uh->len to one segment with GSO_PARTIAL. v1 broke the checksums
+      of packets that are split because of their frag_list and then segmented
+      again in software. Found by Sashiko.
+    - Use 32 bit lengths for the checksum, for packets over 64K. Found by
+      Sashiko.
     
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code.
-    It has not been reproduced at runtime. Compile-tested only (x86_64
-    allmodconfig); not tested on real hardware.
+    v1: https://lore.kernel.org/netdev/20261224105826.501365-1-danishkhateeb03@gmail.com/
+    
+    Gal: I didn't mean nested tunnels in the v1 notes, but VXLAN packets that
+    a device passes on after GSO_PARTIAL, and that are then segmented again in
+    software. Their outer checksum is still wrong, with and without this
+    patch. I only saw that with a test driver.
+    
+    Son: Thanks for testing v1. The code has changed, so I didn't add your
+    Tested-by. Could you test this version too?
+    
+    Tested with KASAN and igb in QEMU, changed to segment like the 82576
+    datasheet describes. UDP GSO with 1200 byte segments, 2490 packets each:
+    - VXLAN (IPv4 and IPv6), GRE with checksum, and from a bridged netns over
+      VXLAN: all arrive, also when the NIC ignores the inner checksum from the
+      driver.
+    - VXLAN in VXLAN over veth, with tx-gso-partial on: 120 arrive before, all
+      after.
+    TCP over VXLAN and plain UDP still work, and udpgso.sh passes.
+    
+    The inner checksum that the TSO functions of ixgbe, i40e, ice, fbnic and
+    mpnic prepare is correct in all five. I tested the frag_list and over 64K
+    cases with skbs built in a test module.
+    
+    The mpnic part is only needed since its UDP segmentation offload was
+    added (6617d7ba6ea8), so stable kernels don't need it.
+    
+    An LLM was used to help with this patch.
 
- drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/meta/mpnic/mpnic_txrx.c |  7 +++---
+ net/ipv4/udp_offload.c                       | 23 +++++++++++++++-----
+ 2 files changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-index 6a992df06fa1..5a4d3dea3f2c 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-@@ -1185,7 +1185,7 @@ i40e_speed_to_link_speed(__u32 speed, const struct ethtool_link_ksettings *ks)
- 		{SPEED_20000, I40E_LINK_SPEED_20GB,
- 		 {I40E_LBIT(20000baseKR2)} },
- 		{SPEED_2500, I40E_LINK_SPEED_2_5GB, {I40E_LBIT(2500baseT)} },
--		{SPEED_5000, I40E_LINK_SPEED_5GB, {I40E_LBIT(2500baseT)} }
-+		{SPEED_5000, I40E_LINK_SPEED_5GB, {I40E_LBIT(5000baseT)} }
- #undef I40E_LBIT
- };
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+index c5b606e39090..b3ec16421b80 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+@@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
+ 	struct skb_shared_info *shinfo;
+ 	unsigned int l4len, hdrlen;
+ 	unsigned char *l4hdr;
++	__be16 payload_len;
  
+ 	if (skb_cow_head(skb, 0))
+ 		return true;
+ 
+ 	shinfo = skb_shinfo(skb);
+ 	l4hdr = skb_checksum_start(skb);
++	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
+ 
+ 	if (hdrs->l4_type == MPNIC_TWD_L4_TYPE_TCP) {
+ 		struct tcphdr *tcph = (struct tcphdr *)l4hdr;
+-		__be16 payload_len;
+ 
+ 		l4len = __tcp_hdrlen(tcph);
+-		payload_len = cpu_to_be16(skb->len -
+-					  skb_checksum_start_offset(skb));
+ 		csum_replace_by_diff(&tcph->check, (__force __wsum)payload_len);
+ 	} else {
+ 		struct udphdr *udph = (struct udphdr *)l4hdr;
+ 
+ 		l4len = sizeof(*udph);
+-		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
++		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
+ 	}
+ 
+ 	*meta |= cpu_to_le64(FIELD_PREP(MPNIC_TWD_L4_HLEN, l4len / 4) |
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8c77f6f95fb1..efd69bf2836a 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -485,8 +485,9 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	unsigned int sum_truesize = 0;
+ 	struct sk_buff *segs, *seg;
+ 	struct udphdr *uh;
+-	unsigned int mss;
++	unsigned int mss, len;
+ 	bool copy_dtor;
++	__wsum partial;
+ 	__sum16 check;
+ 	int ret = 0;
+ 	u16 newlen;
+@@ -545,6 +546,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 						  ip_hdr(gso_skb)->daddr, 0);
+ 	}
+ 
++	/* The checksum covers the whole skb, but after GSO_PARTIAL, uh->len is
++	 * the length of one segment.
++	 */
++	partial = csum_sub(csum_unfold(udp_hdr(gso_skb)->check),
++			   (__force __wsum)htonl(gso_skb->len));
++
+ 	skb_pull(gso_skb, sizeof(*uh));
+ 
+ 	/* clear destructor to avoid skb_segment assigning it to tail */
+@@ -573,7 +580,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 
+ 	/* compute checksum adjustment based on old length versus new */
+ 	newlen = sizeof(*uh) + mss;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++	if (skb_is_gso(segs))
++		mss *= skb_shinfo(segs)->gso_segs;
++	len = sizeof(*uh) + mss;
++	if (!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL))
++		newlen = len;
++	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
+ 
+ 	for (;;) {
+ 		if (copy_dtor) {
+@@ -601,9 +613,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
+ 	 * segment may not be full MSS, account for that in the checksum
+ 	 */
+-	if (!skb_is_gso(seg))
+-		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
++	if (!(skb_shinfo(seg)->gso_type & SKB_GSO_PARTIAL))
++		newlen = len;
++	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
+ 
+ 	udp_set_len_short(uh, newlen);
+ 	uh->check = check;
+
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
 -- 
-2.43.0
+2.98.0
 
