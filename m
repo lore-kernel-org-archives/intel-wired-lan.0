@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EA0606A323
-	for <intel-wired-lan@archiver.kernel.org>; Sun, 27 Dec 2026 07:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44ACF606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Sun, 27 Dec 2026 07:25:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=HaPC1W4p;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=klwm3T8P
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=sAsjDtrU;
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=E/mEvV4I
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3645B80BA6;
-	Sun, 27 Dec 2026 07:24:59 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 14DCA40578;
+	Sun, 27 Dec 2026 07:25:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id t6wkXI09VlqB; Sun, 27 Dec 2026 07:24:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org ECFB480B49
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798356298;
-	b=mEOG38uhbj/AEjLbhSVJvzdrUelI5WrNeTuyx6YVlc1cd9nlL2qfdysuHGmqpdpPVWjg
-	 OWBflKAjCEuL63mag+itdqLkgh6Qfxst+jBA3tlKyAuHs5qnnp5EEG9JAwIeOvYjP2ZmM
-	 LGMuiflGih1/uYn+LVs13E6qiKYcGnSLa+I5CSn8jIK9zTwMu91NzahncK84hNcrfnAyw
-	 wdqu2o8aZn410P85FRi5yRarRXaPDqvx0tjXliJ6Pr5wenAsI+k9Uac45emKnFak5OgKK
-	 E8BA/6WLn8WR5D7cYeyijJzz4osmaYSBg2gnpyXJFlXrUYHD3l7ARRIQqIcQv2zf6pg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id PnAgYcXj-S3O; Sun, 27 Dec 2026 07:25:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org BA10F4054E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798356307;
+	b=fOzOHkr0iLURcESiWcdOn2rNuvDwl4KdL2kZUzEIkwghm49s3pk034ez98wyhMF6NhKP
+	 i/K+x3aYQrtLXs+wykV23d/l+9pFa8ytlpO853UevjsEQEKlsjjQpPKAI1pkvsHbpF0OI
+	 goq30uavUTC/jfMxKp4CFcdUr3mawSt2kV8pkg7zsKD3lxhXc3JS4kwIkgUaKLWoqzCJv
+	 SYamnoukFbWWoB2qdmN9gdD7hdKaml5GzfdCZ8q+WnVPmukq7uNKQV14CLDQPuJKvn3Cq
+	 1nbb9bwIEnHFaJkxQnJnb7UdDOn2OZeNSlmLStLmn86qJgYsP9upHI2UPt+Rmlieumw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798356298;
+	c=relaxed/relaxed; t=1798356307;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -31,67 +31,65 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Pm-Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=+OQ48OL91yjz5NKYNEPAFvGUi/5EDFpO/x5Wz3QgGM0=;
-	b=NLrz582WG9VEe+/f6s3FqWuLo56XxQ2vpDgABf0rjBlKUCN/ABQdmAlitrE/dilGGt31
-	 Fe0Dt4pnSXBLqd1t1RG0JSVKbH2EHeyN7rahxdSKhGYs+NAlvf9/qDTZSKK9Qn7HBvYHm
-	 WZA0aus1fhoMs60LnZtzBOUN1H+vNxvonmgY4wnq9Z9MoE4jdgqQhTFYwWHs/JgnrCizt
-	 ZBRGMY5jcFUfPc8beqrvLfmDbeBL45o9CKttMxfdVHnSzko73BbuTbl/NZpryoEM5w0m4
-	 b8W3XFiXDb9DA5x/ppr2NtspYYst2q8/XoSx/rgbg+6Fn+WK8a5+p8dqQ1WgrDZf2lg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=XloQHNdthTVgytDsBNb43MoxizSZwCYRCvAGbybXUlY=;
+	b=TAF2Dgdk1EE/oDOoa4ubdViyj73BAFTA0lCqMe/y2rzLRx0qhfiYX32GkQDHdmxcsjA2
+	 Bn5rQhpxLJS3xeO2JPt1JzG2G8GFugvrF/k3RBMsb/zy5MpQyJ+vXSH1rO8ALq/9NoYxD
+	 U7l0m7Ok13lpdtwD/mstYQ0B3bQ3BFFGwEAiLnFrhcFgjTetYwhvdeb3kzcMVcQFGst81
+	 8ZX5I9v05I+VLdOGp4NrtfBepyFfR80pAKI7AXNZcO2XoRLlnGVDkE1nP4cKEBK8MIqvX
+	 3CiYy//AXleGu4q6Y560yZFIABeXtXxKaAfQSRByGDZddnZ+B+a8SNkrsc2THNXheYQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798356298;
-	bh=+OQ48OL91yjz5NKYNEPAFvGUi/5EDFpO/x5Wz3QgGM0=;
+	s=default; t=1798356307;
+	bh=XloQHNdthTVgytDsBNb43MoxizSZwCYRCvAGbybXUlY=;
 	h=Date:To:From:Cc:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=HaPC1W4pTixpDsGFessi2P7zbkBMySwvSuOX77M/CV7G/fc279gT4LlDNZ/vhtmH2
-	 +J+rRKQa6HbM8wHY+udSmSXBlYVFd2rpy3wnDZ24a99aZqoctMjxKaeORYMg0vgb5c
-	 0NEtUGHDRFL2Ujhr4iQhpgzztv6HtCVHf8kZxyWafjN+9UM0BThq4/Gsc/+YjwgfC2
-	 FPZ0emxNaeNgOKpTFm42sD/yvsKf0rAUbsHciUSm7/pYroUp7tmUNGOxBVazTDJFOj
-	 4BVkAuFrG23gdQdibgppVbpd97T5ASHY1kLolVr6BXNbCLt4KbciyCD9jsJGaHliy0
-	 xxg13brCd26Sg==
+	b=sAsjDtrUihLWa0zHCSUUKFk0XK4laqtIaJopQM6SXTqqIj9ODahO0Mfkz/r781gyu
+	 Wd/ubiMN5I92t0RQ2nHA9FrzvrA/tcLuo6s3q7EtPsfxqyaIG/mUszsCy5jzzGoitr
+	 lFtJpI5PuIGtWDfC9Tq/h64oR62Iel34HNBCKoSaOgGCU6ycBNZwX2O23NBCJea5ne
+	 zIx1g868ae1UTjL7GDVOruhcezksyXZFdjmdj3TmHKOggPnOYgJUNuefVlZLMYz55/
+	 U1Rw5aVKdjT+ZbAGEUbPLZxGYXi7CILn9MZAc7lXNtcfYWlQdOvzczeZ9RCWwZRKd+
+	 Uv8yLp/uW8e/Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id ECFB480B49;
-	Sun, 27 Dec 2026 07:24:57 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 9D5BCA0F
- for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 07:24:56 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id BA10F4054E;
+	Sun, 27 Dec 2026 07:25:07 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0BCE62A8
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 07:25:07 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 8D9274054E
- for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 07:24:56 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id E57254009D
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 07:25:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id H51l8F85pi2J for <intel-wired-lan@lists.osuosl.org>;
- Sun, 27 Dec 2026 07:24:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org CE6E04052A
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=79.135.106.109
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=79.135.106.109;
- helo=mail-106109.protonmail.ch; envelope-from=lee@jaeyeong.cc;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5PoPhMAJcBcU for <intel-wired-lan@lists.osuosl.org>;
+ Sun, 27 Dec 2026 07:25:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 589AB40055
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=85.9.206.169
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.9.206.169;
+ helo=mail-05.mail-europe.com; envelope-from=lee@jaeyeong.cc;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=jaeyeong.cc
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256
- header.s=protonmail2 header.b=klwm3T8P
-Received: from mail-106109.protonmail.ch (mail-106109.protonmail.ch
- [79.135.106.109])
- by smtp4.osuosl.org (Postfix) with ESMTPS id CE6E04052A
- for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 07:24:53 +0000 (UTC)
+ header.s=protonmail2 header.b=E/mEvV4I
+Received: from mail-05.mail-europe.com (mail-05.mail-europe.com [85.9.206.169])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 589AB40055
+ for <intel-wired-lan@lists.osuosl.org>; Sun, 27 Dec 2026 07:25:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
- s=protonmail2; t=1798356280; x=1798615480;
- bh=+OQ48OL91yjz5NKYNEPAFvGUi/5EDFpO/x5Wz3QgGM0=;
+ s=protonmail2; t=1798356295; x=1798615495;
+ bh=XloQHNdthTVgytDsBNb43MoxizSZwCYRCvAGbybXUlY=;
  h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
  Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=klwm3T8PEiu4jBpkavEf9GkIu+s0rNyWWJBnNAmxCmPZYfRkXxMV2zclemn1B2WuG
- KCKY+QrpG/hdRiPWsdVdraRmaIhbCy2VfL4qilH6xP4wgbOZg9Skm4Q02RViddRLBT
- 1YAgn7bOm7j0WIZpq0itsLzpUg1I0g5j6ww4HbVFfxorooPftg8Uzsfc641a11Eola
- jWiVwhRr7uMlCynHIlC1OvxVdeAO005tBuZtGHuZ/Hq68bRNT079PII+fCzEJ7BSx6
- lNC2BLT0UfJLL+qYRiZpvpECTxqePk40CzBJCoLf6U394h87RG+k8DMLA9PWo0d/9L
- x4wahePSC0S5w==
-Date: Sun, 27 Dec 2026 07:24:32 +0000
+ b=E/mEvV4Io2gvsJ7HthBS6NdO3GEwYQLaaAheVeOCwq4PjZe1MU83XT94y9NDRjtFf
+ DVV207Mz10sqgbZSryPV2DCFUPHfuzaNF6MGYQ0Ol8fkUaED6UqFX7b9aoJt9xLZm3
+ saFwd529/9M2KZudi7iz75EEvmDP2PWPzzAGS4hJu8njoz06H1CbMnVAfQus5RYQtI
+ cCUuw1Jsvh88ZjkwlHrsxW3ANbOPfkaioN247qYS65SaqCsgZYKg4BCjAvZPyhB1Bf
+ qYsr5pkDuJp9z0Nh9qovhrKaxgdTZ6qFI7tscThv49CgRHUtY5wKzNTmnxjpg9H5qj
+ LMOWZGJhSmlwA==
+Date: Sun, 27 Dec 2026 07:24:51 +0000
 To: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
 From: Jaeyeong Lee <lee@jaeyeong.cc>
 Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
@@ -102,10 +100,10 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
  Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net] ixgbe: match redirect targets by net_device identity
-Message-ID: <20261227.bug110.abb9718387bc16c1@jaeyeong.cc>
+Subject: [PATCH net] ice: identify the eswitch bridge by its net_device
+Message-ID: <20261227.bug111.29bea53652b66aca@jaeyeong.cc>
 Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: a3d491b580cf3c981dea2792d79b30e5c3dca510
+X-Pm-Message-ID: e06d6506b40bd1e238c9ca5ef0d8dad802c55e69
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -122,107 +120,185 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-parse_tc_actions() obtains the redirect target net_device, but passes
-only its ifindex to handle_redirect_action(). The latter compares that
-number with the driver's VF devices and offloaded macvlan devices.
+The eswitch bridge code stores the bridge ifindex and uses it to enforce
+the one-bridge-per-eswitch restriction. Interface indices are local to
+a network namespace. Two distinct bridges in different namespaces can
+therefore pass this check if their indices match, allowing their ports
+to share one driver bridge and its offloaded forwarding state.
 
-A VF moved to another network namespace can have the same ifindex as
-an unrelated redirect target. The comparison can then select that VF's
-hardware queue for traffic intended for the target device.
+Store the bridge net_device and compare it directly when linking or
+unlinking ports. Hold a tracked device reference for the lifetime of
+the driver bridge and release it during bridge destruction.
 
-Pass the target net_device through the lookup and compare device
-pointers in both the VF and macvlan paths. This also avoids dereferencing
-a NULL driver-data pointer when a VF has no bound driver. The pointer
-is used only during the existing action lookup and is not retained.
+Also discard an empty driver bridge when a link request has no eligible
+uplink device. That early return otherwise leaves the newly acquired
+device reference behind without a port whose removal would release it.
 
 This issue was found with static analysis.
 
-Fixes: 947f8a455232 ("ixgbe: Add support for redirect action to cls_u32 off=
-loads")
+Fixes: f6e8fb55e5af ("ice: Implement basic eswitch bridge setup")
 ---
 LLM assistance was used for the patch and commit message.
 
- drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../net/ethernet/intel/ice/ice_eswitch_br.c   | 32 ++++++++++++-------
+ .../net/ethernet/intel/ice/ice_eswitch_br.h   |  4 ++-
+ 2 files changed, 23 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/et=
-hernet/intel/ixgbe/ixgbe_main.c
-index 9ab5336..3143ec7 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-@@ -10058,8 +10058,8 @@ static int ixgbe_configure_clsu32_del_hnode(struct =
-ixgbe_adapter *adapter,
- #ifdef CONFIG_NET_CLS_ACT
- struct upper_walk_data {
- =09struct ixgbe_adapter *adapter;
-+=09struct net_device *target;
- =09u64 action;
--=09int ifindex;
- =09u8 queue;
- };
+diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch_br.c b/drivers/net/=
+ethernet/intel/ice/ice_eswitch_br.c
+index 1d8a6b9..6aa635d 100644
+--- a/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
++++ b/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
+@@ -1004,11 +1004,13 @@ ice_eswitch_br_deinit(struct ice_esw_br_offloads *b=
+r_offloads,
+ =09rhashtable_destroy(&bridge->fdb_ht);
 =20
-@@ -10070,12 +10070,10 @@ static int get_macvlan_queue(struct net_device *u=
-pper,
- =09=09struct ixgbe_fwd_adapter *vadapter =3D macvlan_accel_priv(upper);
- =09=09struct ixgbe_adapter *adapter;
- =09=09struct upper_walk_data *data;
--=09=09int ifindex;
-=20
- =09=09data =3D (struct upper_walk_data *)priv->data;
--=09=09ifindex =3D data->ifindex;
- =09=09adapter =3D data->adapter;
--=09=09if (vadapter && upper->ifindex =3D=3D ifindex) {
-+=09=09if (vadapter && upper =3D=3D data->target) {
- =09=09=09data->queue =3D adapter->rx_ring[vadapter->rx_base_queue]->reg_id=
-x;
- =09=09=09data->action =3D data->queue;
- =09=09=09return 1;
-@@ -10085,7 +10083,8 @@ static int get_macvlan_queue(struct net_device *upp=
-er,
- =09return 0;
+ =09br_offloads->bridge =3D NULL;
++=09netdev_put(bridge->netdev, &bridge->netdev_tracker);
+ =09kfree(bridge);
  }
 =20
--static int handle_redirect_action(struct ixgbe_adapter *adapter, int ifind=
-ex,
-+static int handle_redirect_action(struct ixgbe_adapter *adapter,
-+=09=09=09=09  struct net_device *target,
- =09=09=09=09  u8 *queue, u64 *action)
+ static struct ice_esw_br *
+-ice_eswitch_br_init(struct ice_esw_br_offloads *br_offloads, int ifindex)
++ice_eswitch_br_init(struct ice_esw_br_offloads *br_offloads,
++=09=09    struct net_device *br_netdev)
  {
- =09struct ixgbe_ring_feature *vmdq =3D &adapter->ring_feature[RING_F_VMDQ]=
-;
-@@ -10097,7 +10096,7 @@ static int handle_redirect_action(struct ixgbe_adap=
-ter *adapter, int ifindex,
- =09/* redirect to a SRIOV VF */
- =09for (vf =3D 0; vf < num_vfs; ++vf) {
- =09=09upper =3D pci_get_drvdata(adapter->vfinfo[vf].vfdev);
--=09=09if (upper->ifindex =3D=3D ifindex) {
-+=09=09if (upper =3D=3D target) {
- =09=09=09*queue =3D vf * __ALIGN_MASK(1, ~vmdq->mask);
- =09=09=09*action =3D vf + 1;
- =09=09=09*action <<=3D ETHTOOL_RX_FLOW_SPEC_RING_VF_OFF;
-@@ -10107,7 +10106,7 @@ static int handle_redirect_action(struct ixgbe_adap=
-ter *adapter, int ifindex,
+ =09struct ice_esw_br *bridge;
+ =09int err;
+@@ -1025,7 +1027,8 @@ ice_eswitch_br_init(struct ice_esw_br_offloads *br_of=
+floads, int ifindex)
 =20
- =09/* redirect to a offloaded macvlan netdev */
- =09data.adapter =3D adapter;
--=09data.ifindex =3D ifindex;
-+=09data.target =3D target;
- =09data.action =3D 0;
- =09data.queue =3D 0;
- =09priv.data =3D (void *)&data;
-@@ -10145,7 +10144,7 @@ static int parse_tc_actions(struct ixgbe_adapter *a=
-dapter,
+ =09INIT_LIST_HEAD(&bridge->fdb_list);
+ =09bridge->br_offloads =3D br_offloads;
+-=09bridge->ifindex =3D ifindex;
++=09bridge->netdev =3D br_netdev;
++=09netdev_hold(br_netdev, &bridge->netdev_tracker, GFP_KERNEL);
+ =09bridge->ageing_time =3D clock_t_to_jiffies(BR_DEFAULT_AGEING_TIME);
+ =09xa_init(&bridge->ports);
+ =09br_offloads->bridge =3D bridge;
+@@ -1034,13 +1037,14 @@ ice_eswitch_br_init(struct ice_esw_br_offloads *br_=
+offloads, int ifindex)
+ }
 =20
- =09=09=09if (!dev)
- =09=09=09=09return -EINVAL;
--=09=09=09return handle_redirect_action(adapter, dev->ifindex,
-+=09=09=09return handle_redirect_action(adapter, dev,
- =09=09=09=09=09=09      queue, action);
- =09=09}
+ static struct ice_esw_br *
+-ice_eswitch_br_get(struct ice_esw_br_offloads *br_offloads, int ifindex,
++ice_eswitch_br_get(struct ice_esw_br_offloads *br_offloads,
++=09=09   struct net_device *br_netdev,
+ =09=09   struct netlink_ext_ack *extack)
+ {
+ =09struct ice_esw_br *bridge =3D br_offloads->bridge;
 =20
+ =09if (bridge) {
+-=09=09if (bridge->ifindex !=3D ifindex) {
++=09=09if (bridge->netdev !=3D br_netdev) {
+ =09=09=09NL_SET_ERR_MSG_MOD(extack,
+ =09=09=09=09=09   "Only one bridge is supported per eswitch");
+ =09=09=09return ERR_PTR(-EOPNOTSUPP);
+@@ -1049,7 +1053,7 @@ ice_eswitch_br_get(struct ice_esw_br_offloads *br_off=
+loads, int ifindex,
+ =09}
+=20
+ =09/* Create the bridge if it doesn't exist yet */
+-=09bridge =3D ice_eswitch_br_init(br_offloads, ifindex);
++=09bridge =3D ice_eswitch_br_init(br_offloads, br_netdev);
+ =09if (IS_ERR(bridge))
+ =09=09NL_SET_ERR_MSG_MOD(extack, "Failed to init the bridge");
+=20
+@@ -1069,7 +1073,8 @@ ice_eswitch_br_verify_deinit(struct ice_esw_br_offloa=
+ds *br_offloads,
+=20
+ static int
+ ice_eswitch_br_port_unlink(struct ice_esw_br_offloads *br_offloads,
+-=09=09=09   struct net_device *dev, int ifindex,
++=09=09=09   struct net_device *dev,
++=09=09=09   struct net_device *br_netdev,
+ =09=09=09   struct netlink_ext_ack *extack)
+ {
+ =09struct ice_esw_br_port *br_port =3D ice_eswitch_br_netdev_to_port(dev);
+@@ -1081,7 +1086,7 @@ ice_eswitch_br_port_unlink(struct ice_esw_br_offloads=
+ *br_offloads,
+ =09=09return -EINVAL;
+ =09}
+=20
+-=09if (br_port->bridge->ifindex !=3D ifindex) {
++=09if (br_port->bridge->netdev !=3D br_netdev) {
+ =09=09NL_SET_ERR_MSG_MOD(extack,
+ =09=09=09=09   "Port representor is attached to another bridge");
+ =09=09return -EINVAL;
+@@ -1098,7 +1103,8 @@ ice_eswitch_br_port_unlink(struct ice_esw_br_offloads=
+ *br_offloads,
+=20
+ static int
+ ice_eswitch_br_port_link(struct ice_esw_br_offloads *br_offloads,
+-=09=09=09 struct net_device *dev, int ifindex,
++=09=09=09 struct net_device *dev,
++=09=09=09 struct net_device *br_netdev,
+ =09=09=09 struct netlink_ext_ack *extack)
+ {
+ =09struct ice_esw_br *bridge;
+@@ -1110,7 +1116,7 @@ ice_eswitch_br_port_link(struct ice_esw_br_offloads *=
+br_offloads,
+ =09=09return -EINVAL;
+ =09}
+=20
+-=09bridge =3D ice_eswitch_br_get(br_offloads, ifindex, extack);
++=09bridge =3D ice_eswitch_br_get(br_offloads, br_netdev, extack);
+ =09if (IS_ERR(bridge))
+ =09=09return PTR_ERR(bridge);
+=20
+@@ -1128,8 +1134,10 @@ ice_eswitch_br_port_link(struct ice_esw_br_offloads =
+*br_offloads,
+ =09=09else
+ =09=09=09ice_dev =3D dev;
+=20
+-=09=09if (!ice_dev)
++=09=09if (!ice_dev) {
++=09=09=09ice_eswitch_br_verify_deinit(br_offloads, bridge);
+ =09=09=09return 0;
++=09=09}
+=20
+ =09=09pf =3D ice_netdev_to_pf(ice_dev);
+=20
+@@ -1170,10 +1178,10 @@ ice_eswitch_br_port_changeupper(struct notifier_blo=
+ck *nb, void *ptr)
+=20
+ =09if (info->linking)
+ =09=09return ice_eswitch_br_port_link(br_offloads, dev,
+-=09=09=09=09=09=09upper->ifindex, extack);
++=09=09=09=09=09=09upper, extack);
+ =09else
+ =09=09return ice_eswitch_br_port_unlink(br_offloads, dev,
+-=09=09=09=09=09=09  upper->ifindex, extack);
++=09=09=09=09=09=09  upper, extack);
+ }
+=20
+ static int
+diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch_br.h b/drivers/net/=
+ethernet/intel/ice/ice_eswitch_br.h
+index 66a2c80..d832634 100644
+--- a/drivers/net/ethernet/intel/ice/ice_eswitch_br.h
++++ b/drivers/net/ethernet/intel/ice/ice_eswitch_br.h
+@@ -4,6 +4,7 @@
+ #ifndef _ICE_ESWITCH_BR_H_
+ #define _ICE_ESWITCH_BR_H_
+=20
++#include <linux/netdevice.h>
+ #include <linux/rhashtable.h>
+ #include <linux/workqueue.h>
+=20
+@@ -61,7 +62,8 @@ struct ice_esw_br {
+ =09struct rhashtable fdb_ht;
+ =09struct list_head fdb_list;
+=20
+-=09int ifindex;
++=09struct net_device *netdev;
++=09netdevice_tracker netdev_tracker;
+ =09u32 flags;
+ =09unsigned long ageing_time;
+ };
 
