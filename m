@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CD9606A689
-	for <intel-wired-lan@archiver.kernel.org>; Mon, 28 Dec 2026 09:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248FB606A682
+	for <intel-wired-lan@archiver.kernel.org>; Mon, 28 Dec 2026 11:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ozEF2F6O;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMiZTEeD
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=1K1iTWim;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYWa8xJK
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id AEEA980AD0;
-	Mon, 28 Dec 2026 09:18:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E3F4080BB8;
+	Mon, 28 Dec 2026 11:19:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0jUiqHsy8OlD; Mon, 28 Dec 2026 09:18:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 62C6080AD6
+ id BIuxbFf84nZV; Mon, 28 Dec 2026 11:19:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org BB35080BB2
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798449533;
-	b=UOpkPHR539uuVq7MxsSBg3BL2MeFxCCMXFIx2Hfobo8fer/QiGjMcvn4as8EEQvM21U1
-	 47Bx40fCwEgiYHIsIwI2zvJQiDy27aek2hBqzBwErBSjsE6avkylp/7uL52hRTOHblUHV
-	 qf0ZvkwGAehbi1LmX5HOxIAhommmyqCbibrW1rxylQ28tmleNgd8Njp47PLVOpz+fmiyu
-	 zRrODtyGV8cQWPVGMzmzWchcoAxBwdmmGYuQYUbRdx2PEXzFeE64SfYq8J8uPFVhedWsj
-	 oTHzauDK3fD0LUpCztGSKkzpEiMMsVq6QgsyEONA2bqZ9DJiq5/KdIcA6dr28Ta2YVw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798456755;
+	b=hd6rBBvseUqWHaIEHf0wbHPhMJPiG5CLgUWlP2dHBJhJ0YstGbDxSdlmYuPxjrWpit+A
+	 PsYieJDpXSGhib4+vFdrfjhyMLceqrB1lRrXpL1dEej/VtRm8FCOZvStNd7nrpz93OW7U
+	 EJGr2ym52cuhcSYmByb1iNVM0LfTDR2f+s4St4f5wJWQRnxNV0sJL4hLCAlSZY1Pvq3Ed
+	 K8Uq57jWStrWOD3g+I6z71titVEfPqyB5PdBd30jkqYy9YQx3OSrXUce3+iGfPmlxE061
+	 FyTqz2Tbc0lj8yDRbdU4pG52w4w+ZTuphMl0310GJs+q6ruD1Cum3koI1o8/AdgDd8A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798449533;
+	c=relaxed/relaxed; t=1798456755;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,81 +32,86 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=oRh23F6Qx3N18i+Ib2rN9JAYXq8hbjTYhm8busNaJE8=;
-	b=I7t8L6ZMs2/JRktspiPw5cx+BV4akAqXps8jLjz08RadIO8pYfgDT46TyW+9z4W49v/K
-	 7q0U82BwufSWSwH6zrDrPZZcmpckKPg0S1vbWskPdRE+3zxXTgYcgM0eYojcD+IO0kKRT
-	 D04MP1lfvEe3tdrhZufDUN+7fqZQ9y5PKTb1vIeyD6b9IGz/uoNNe7Nmo0+QkSpqA7JBj
-	 uh1nvDIzGSFJ7a7yjrUBuXVQ013/FG5ZeLgWeL1GxI1oz4rkgmGqNXPMbteDSeoiAyDeH
-	 NUeYaJKAjsbEAlyxfoBEeYsEdOk0jHGR8oPYUD8yqJ4FWnPsqRnWXofPZn6dOzice9w==
+	bh=gxpfu8V6NCxBFJpRTNZtEEiEvewcV2a9d7jdGPRrYQ8=;
+	b=G2N+7R8SlOnNalXauaSRjlp3zkKHNBVLINvW8ru01pWKPHmCWHYchCkAWNqCDSC0ZG/C
+	 ebqmdFyZ0sDqz/92iHTFQR1QjKN5pVrktaQKqLi1kYds9NDiscUFx85PX77cnZArixwlx
+	 xgSUKyr175b7nxAEJzhcX5QRrFTiH3BM6bOHQdaVKhoCwXvnqTmo0DaNeo7kZJFMj6pt8
+	 h9Y+8yBJ40EejhrO531lTOVuxMvQZw+CfeWCSeGFckxkO/2ydDzJTcJxcFCpgvv/LNmU0
+	 pYaiuCUaCEwmO6pChkR3FV3PzYf4JLFA18U+GuIJOYgi+aGDKOiyyqpYS6GXOr4qE1g==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798449533;
-	bh=oRh23F6Qx3N18i+Ib2rN9JAYXq8hbjTYhm8busNaJE8=;
+	s=default; t=1798456755;
+	bh=gxpfu8V6NCxBFJpRTNZtEEiEvewcV2a9d7jdGPRrYQ8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ozEF2F6Ocg+rWhxgbbizGQ8n2kmR00k5xHlJFIFcrCoAm2C5bZhjK+AV+h+i6rw8u
-	 DybK4eK6jaJm3M6gbGeD9dEEvQAjD3prXn4kGeTEjjjmGpXydkbLhU6R6t9m7Cw5JR
-	 /wLGfyTXnJpb6QqLLRJSSETqHEJwhxULiCU3D4RWydgBD8A3LA9toqyufNzeDFnvHU
-	 VxR3dhM7jq7BmUbOKxXmckjk1ygJ4TVWfnn1LLC+2NXRi7P8R5owbDcuOeE634sSro
-	 PDm7aXo5ALDZZXkWXwMPzLdD75OiF2MZKUa49ZhC96kL5OktT263+uXdbpPoC5rFBZ
-	 ZhpW3qjr7UyMw==
+	b=1K1iTWim+ETquPk70l+7YlO20AGdDzmqQQE9EH6MvQAP1KBE3iWmkAgX4/QJIy8EI
+	 4pPJOJKCtRc8OqIOdIgJR96xIJdaRnf2ZFABVxk7KR9PXGkRs24UceojANdk/o6I9S
+	 oo+Qj3H+YShAP3ARYIybcjTsSm0Wo3tLHbtz/lreS5OyCt6TC/OWHInSl4kDu4aEVt
+	 dh2v+KXpnRXfLs3Ishrs1Nd8TyNDHutCUnFlCkBJ9hxT2Tb/RViENVZvs3+Q7KZJXP
+	 Ivyt7Liq37l+j+7F23GiOwM5Jk549qIg60/Qe32ELCkSKpB8wvPkEgqKfWJ1hJEZbx
+	 zds7RAw4E+u6Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 62C6080AD6;
-	Mon, 28 Dec 2026 09:18:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BB35080BB2;
+	Mon, 28 Dec 2026 11:19:15 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id E956443
- for <intel-wired-lan@lists.osuosl.org>; Mon, 28 Dec 2026 09:18:51 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 2AC6C49E
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 28 Dec 2026 11:19:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id CECA5400CE
- for <intel-wired-lan@lists.osuosl.org>; Mon, 28 Dec 2026 09:18:51 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 1C4F9400A9
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 28 Dec 2026 11:19:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WVTLzVHqvobe for <intel-wired-lan@lists.osuosl.org>;
- Mon, 28 Dec 2026 09:18:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 7B62C4008D
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org;
- receiver=<UNKNOWN> 
+ id 6AXHAmIrFi7q for <intel-wired-lan@lists.osuosl.org>;
+ Mon, 28 Dec 2026 11:19:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org AC5FD4008D
+Authentication-Results: smtp2.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=netdev-bot+sashiko@kernel.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=JMiZTEeD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 7B62C4008D
- for <intel-wired-lan@lists.osuosl.org>; Mon, 28 Dec 2026 09:18:50 +0000 (UTC)
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=VYWa8xJK
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id AC5FD4008D
+ for <intel-wired-lan@lists.osuosl.org>; Mon, 28 Dec 2026 11:19:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 810C360145;
- Mon, 28 Dec 2026 09:18:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F77D1F000D9;
- Mon, 28 Dec 2026 09:18:47 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2C051609E0;
+ Mon, 28 Dec 2026 11:19:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAACD1F000DA;
+ Mon, 28 Dec 2026 11:19:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798449528;
- bh=oRh23F6Qx3N18i+Ib2rN9JAYXq8hbjTYhm8busNaJE8=;
+ s=k20260515; t=1798456750;
+ bh=gxpfu8V6NCxBFJpRTNZtEEiEvewcV2a9d7jdGPRrYQ8=;
  h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=JMiZTEeDYkStB686vYkRNsJdw+83CztzIvwXsa2WdWi+KNf1g8q8/BYm/WtdzxDLi
- tx2zPDZNIjB+tfaBRSs32NI+LiZS2TjB9F8fbEVFBbfeaoqZqchk0fTzp9gMfSuY8M
- HAPDjCvlKOe3ixwwxrPhFtPxUJsuvy7Wy/z/MD9vxzN8pLfkVCFUtbmWwGnC+9yH9y
- s8mlHJIl/j055CXCiaYDQDd/OGqMHfKGoktsTfUQsI/JraC6zWV1TbE0q6JIbnTXUj
- bq4tQGWCBVz7OyHpkSSCZatcOLD2Kvy/QB7igyTy+BgS3XbedO6obBgFKEjZuXs90i
- SIbJGbSxWkVgw==
-Subject: Re: [PATCH net v3] e1000e: close interface if reopen fails after
- offline self-test
+ b=VYWa8xJKBOZMk0m5INsqUTG473GB95HvmxDjRCjxxby/LOEyBH1KXVld7XIdVZ0iM
+ b/yA/pZvbRleHBMDea2/Sm4wtGos4/EdVP0q+6eb4H3+hq6EcBGjLTPJenZsATThSs
+ gLKG0oivg3SMjlXJYDfBLyiI1VJ75tXnfyYO6u2Quof2DsFCfwfe8myEOIsZgYF+wR
+ REGiKK1Csjh7Lwjml6tVRfB5eQ5ycCNGi17yTabABdN50g+lG+GsuUHjLp/sHHFMHf
+ 2r5bH4R0QquVxtX4oN4kk/yTOWjCNPusj8HF0pggtNzPl4iLt5o+tltj1nOW2uuoow
+ WR2ViNU9zsUvw==
+Subject: Re: [PATCH net] udp: gso: Fix checksums of tunneled GSO_PARTIAL
+ packets
 From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 28 Dec 2026 09:18:47 +0000
-Message-ID: <179844952703.179043.13689451272054271353@kernel.org>
-In-Reply-To: <20261224090628.230682-1-zihengw03@163.com>
-References: <20261224090628.230682-1-zihengw03@163.com>
+To: danishkhateeb03@gmail.com
+Cc: willemb@google.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ gal@nvidia.com, alice.kernel@fastmail.im, alexanderduyck@fb.com,
+ daniel.zahka@gmail.com, anthony.l.nguyen@intel.com, sonunix@gmail.com,
+ kernel-team@meta.com, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 11:19:09 +0000
+Message-ID: <179845674950.179043.11924261072270977344@kernel.org>
+In-Reply-To: <20261224105826.501365-1-danishkhateeb03@gmail.com>
+References: <20261224105826.501365-1-danishkhateeb03@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -129,10 +134,10 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 (1) · High: 1 (4) · Medium: 0 (2) · Low: 2
+Critical: 0 · High: 1 · Medium: 1 (1) · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -140,344 +145,248 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] After a failed reopen, there is still a window in which netpoll
-  can enter the torn-down adapter, and the patch prints a new e_err()…
-- [Low] The patch is tagged `Cc: stable@vger.kernel.org` with `Fixes:
-  d5ea45da1f04` (2016), so it will be selected for stable trees that do…
-- [Low] The kernel-doc for e1000e_close() still says that a global MAC
-  reset is issued and all transmit and receive resources are freed.
+- [High] __udp_gso_segment() in net/ipv4/udp_offload.c now writes a one-
+  segment uh->len together with a whole-skb uh->check for every GSO…
+- [Medium] mpnic_tx_lso() in drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+  now computes the UDP length to remove from the checksum as skb->len…
+- [Low] The commit message does not mention a known remaining failure.
+- [Low] The patch is tagged Cc: stable, but the information needed for
+  backports is only in the notes below '---' and will be lost when the…
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the
-  err_req_irq unwind in e1000e_open() frees the Rx buffers and both…
-- [High] This problem wasn't introduced by this patch, but the same
-  unchecked reopen after an offline self-test exists in the sibling…
-- [High] This problem wasn't introduced by this patch, but on
-  e1000_pch_spt and newer MACs (i219) the err_req_irq unwind in…
-- [High] This problem wasn't introduced by this patch, but
-  e1000_print_hw_hang() can run after the Tx ring has been freed.
-- [High] This problem wasn't introduced by this patch, but the offline
-  self-test closes the adapter with a direct e1000e_close() call while…
 - [Medium] This problem wasn't introduced by this patch, but
-  e1000_diag_test() compares the whole flags field with…
-- [Medium] This problem wasn't introduced by this patch, but the
-  err_req_irq unwind in e1000e_open() calls e1000e_release_hw_control()…
+  __skb_udp_tunnel_segment() in net/ipv4/udp_offload.c computes wrong…
 
 --
 
-e1000e: close interface if reopen fails after offline self-test
+udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
 
-This commit checks the return value of e1000e_open() after the offline
-self-test in e1000_diag_test() and calls netif_close() when the reopen fails.
-It adds an __E1000_OPEN state bit so that e1000e_close() becomes a no-op on an
-adapter that was already unwound. It also clears buffer_info in the ring setup
-error paths.
+This commit makes __udp_gso_segment() compute the UDP checksum of a
+GSO_PARTIAL skb over the whole skb again, while uh->len stays at one
+segment. It also changes mpnic_tx_lso() to remove the whole UDP length from
+the checksum instead of udph->len.
 
->     Check the return value of e1000e_open() in e1000_diag_test(). On
->     failure, log the error, mark ETH_TEST_FL_FAILED, call netif_close()
->     under the RTNL lock already held by dev_ethtool() (rather than
->     dev_close(), since dev_ethtool() already calls netdev_lock_ops()) so
->     IFF_UP and netif_running() are cleared, and set if_running = false.
+Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
+
+> udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+
+[Severity: Low]
+This isn't a runtime bug, but could the commit message mention the case that
+remains broken?
+
+The notes below the --- line say that VXLAN packets segmented a second time
+in software, after GSO_PARTIAL, have a wrong outer checksum with and without
+this patch. That text is dropped when the patch is applied, so the git
+history would suggest that all tunneled GSO_PARTIAL checksums are now
+correct.
+
+One sentence about the remaining case in __skb_udp_tunnel_segment() would be
+enough.
+
+> Cover the whole skb again, and keep only uh->len at one segment. mpnic
+> relies on the changed checksum, so adjust it too.
 
 [ ... ]
 
->     Fixes: d5ea45da1f04 ("e1000e: call ndo_stop() instead of dev_close() when running offline selftest")
->     Cc: stable@vger.kernel.org
+> Cc: stable@vger.kernel.org
 
 [Severity: Low]
-Could the stable backport note be moved into the permanent commit message?
+This isn't a runtime bug either, but could the backport information move into
+the commit message, or into a comment on the Cc: stable line?
 
-The new failure path in e1000_diag_test() calls netif_close(), which does not
-exist in v6.12 or older, so applying the patch there would fail to build. The
-note that dev_close() is the equivalent on those trees is only in the v3
-changelog below the --- separator, and is dropped when the patch is applied.
+The notes say that the mpnic_tx_lso() change is needed only since
+6617d7ba6ea8 ("eth: mpnic: UDP segmentation offload"), and that stable
+kernels don't need it. This is also lost when the patch is applied.
 
-The text that remains says netif_close() was chosen "rather than dev_close()",
-which points a backporter away from the right substitution. Would moving the
-note above ---, or annotating the Cc: stable line, work here?
+A stable tree with the Fixes: commits but without 6617d7ba6ea8 doesn't have
+the UDP branch that this hunk changes, so the patch won't apply cleanly
+there. A tree that has 6617d7ba6ea8 needs both parts together.
 
-> diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
-> index 6f45a37b17d4c..41b86564b8ca0 100644
-> --- a/drivers/net/ethernet/intel/e1000e/ethtool.c
-> +++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
-> @@ -1854,8 +1854,17 @@ static void e1000_diag_test(struct net_device *netdev,
->  		e1000e_reset(adapter);
->  
->  		clear_bit(__E1000_TESTING, &adapter->state);
-
-[Severity: Medium]
-This is a pre-existing issue, but can e1000_diag_test() skip this whole
-offline branch when offline tests were requested? The branch is selected by
-comparing the entire flags field:
-
-drivers/net/ethernet/intel/e1000e/ethtool.c:e1000_diag_test() {
-    ...
-	if (eth_test->flags == ETH_TEST_FL_OFFLINE) {
-    ...
-}
-
-ethtool_self_test() passes the user-supplied flags to ops->self_test() without
-masking. A request with ETH_TEST_FL_OFFLINE | ETH_TEST_FL_EXTERNAL_LB would
-then take the online branch.
-
-The register, EEPROM, interrupt and loopback tests are skipped in that case,
-and data[0] to data[3] are set to 0, which userspace reads as a pass. Should
-this test the ETH_TEST_FL_OFFLINE bit instead?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but what keeps netpoll out of the
-adapter while the offline tests are running?
-
-e1000_diag_test() calls e1000e_close() directly, which bypasses the
-netpoll_poll_disable() call in __dev_close_many() and leaves netif_running()
-true. The rings are freed and buffer_info is NULL until the reopen.
-
-If netconsole is bound to this interface in MSI-X mode, a kernel message
-printed during the tests can take this path:
-
-netpoll_poll_dev()
-  e1000_netpoll()
-    e1000_intr_msix()
-      e1000_intr_msix_tx()
-        e1000_clean_tx_irq()
-          eop = tx_ring->buffer_info[i].next_to_watch;
-
-e1000_intr_msix_tx() only tests __E1000_DOWN after e1000_clean_tx_irq() has
-returned, and e1000_netpoll() does not check the new __E1000_OPEN bit.
-
-Can this dereference the NULL buffer_info, or freed memory if it overlaps the
-free in e1000e_close(), even when the self-test and the reopen both succeed?
-
-> -		if (if_running)
-> -			e1000e_open(netdev);
-> +		if (if_running) {
-> +			int err = e1000e_open(netdev);
-
-[Severity: High]
-This is a pre-existing issue in other drivers and not something this patch
-introduced, but are the same unchecked reopens in e1000, igb and igc going to
-be handled separately?
-
-drivers/net/ethernet/intel/e1000/e1000_ethtool.c:e1000_diag_test()
-		if (if_running)
-			e1000_open(netdev);
-
-drivers/net/ethernet/intel/igb/igb_ethtool.c:igb_diag_test()
-		if (if_running)
-			igb_open(netdev);
-
-drivers/net/ethernet/intel/igc/igc_ethtool.c:igc_ethtool_diag_test()
-		if (if_running)
-			igc_open(netdev);
-
-If one of these opens fails on a ring allocation or IRQ request, NAPI stays
-disabled and the rings are freed while IFF_UP and netif_running() stay set.
-
-The next ifdown, unregister or offline self-test then calls napi_disable() on
-an already disabled instance. The wait in napi_disable_locked() has no
-timeout:
-
-	while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
-
-Would that block forever while holding RTNL? The commit message doesn't
-mention these drivers, so could it say whether they were considered?
-
-> +
-> +			if (err) {
-> +				e_err("Failed to reopen interface after offline test: %d\n",
-> +				      err);
-> +				eth_test->flags |= ETH_TEST_FL_FAILED;
-> +				netif_close(netdev);
-
-[Severity: High]
-Can netpoll still enter the torn-down adapter between the e1000e_open() unwind
-and this netif_close() call?
-
-In that window netif_running() is still true, netpoll has not been disabled,
-and tx_ring->buffer_info is NULL. The new e_err() is printed inside it.
-
-With netconsole bound to this interface and the adapter in MSI-X mode (82574),
-its output can reach the ring:
-
-netpoll_poll_dev()
-  e1000_netpoll()
-    e1000_intr_msix()
-      e1000_intr_msix_tx()
-        e1000_clean_tx_irq()
-          eop = tx_ring->buffer_info[i].next_to_watch;
-
-None of these functions check __E1000_OPEN before touching the ring, so would
-this dereference the NULL buffer_info?
-
-Moving the e_err() after netif_close() would only narrow the window. The
-allocation failure messages in e1000e_setup_tx_resources() and
-e1000e_setup_rx_resources() are printed in the same state, before the lengthy
-e1000e_reset() in the unwind.
-
-Should e1000_netpoll() bail out when the adapter is not open, with the close
-path synchronizing against netpoll callers already in flight?
-
-> +				if_running = false;
-> +			}
-> +		}
->  	} else {
->  		/* Online tests */
->  
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-> index 6f85dab5c55c5..c4955da298303 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+> index c5b606e390901..b3ec16421b805 100644
+> --- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+> @@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
 
 [ ... ]
 
-> @@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
+>  	shinfo = skb_shinfo(skb);
+>  	l4hdr = skb_checksum_start(skb);
+> +	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
+
+[ ... ]
+
+>  		struct udphdr *udph = (struct udphdr *)l4hdr;
 >  
->  	e1000e_trigger_lsc(adapter);
->  
-> +	set_bit(__E1000_OPEN, &adapter->state);
-> +
->  	return 0;
->  
->  err_req_irq:
-
-[Severity: Critical]
-This is a pre-existing issue, and the changelog already defers it to a
-separate patch, but can the NIC write received frames into freed pages during
-this unwind?
-
-e1000_configure() has already set E1000_RCTL_EN and posted DMA-mapped Rx
-buffers by the time e1000_request_irq() or e1000_test_msi() can fail. The
-error path then frees the rings before the MAC is reset:
-
-drivers/net/ethernet/intel/e1000e/netdev.c:e1000e_open() {
-    ...
-err_req_irq:
-	cpu_latency_qos_remove_request(&adapter->pm_qos_req);
-	e1000e_release_hw_control(adapter);
-	e1000_power_down_phy(adapter);
-	e1000e_free_rx_resources(adapter->rx_ring);
-err_setup_rx:
-	e1000e_free_tx_resources(adapter->tx_ring);
-err_setup_tx:
-	e1000e_reset(adapter);
-    ...
-}
-
-Nothing clears E1000_RCTL_EN before the frees. A frame arriving in that window
-could be written by DMA into pages already returned to the allocator, and
-descriptor write-back could hit the freed coherent ring.
-
-e1000_power_down_phy() doesn't reliably close the window, because the 82571
-and ich8lan callbacks skip the power-down when manageability is active or PHY
-reset is blocked.
-
-The reopen in e1000_diag_test() goes through this unwind when IRQ setup fails.
-Should Rx and Tx be disabled, flushed and waited for as in e1000e_down(), or
-the MAC reset, before the rings are freed?
-
-[Severity: High]
-This is also a pre-existing issue, but on e1000_pch_spt and newer MACs (i219),
-can the same err_req_irq unwind oops before the new error handling in
-e1000_diag_test() is reached?
-
-e1000e_free_tx_resources() sets tx_ring->desc to NULL, and e1000e_reset() then
-calls e1000_flush_desc_rings(). That function decides whether to flush from
-hardware state only:
-
-drivers/net/ethernet/intel/e1000e/netdev.c:e1000_flush_desc_rings() {
-    ...
-	if (!(hang_state & FLUSH_DESC_REQUIRED) || !tdlen)
-		return;
-	e1000_flush_tx_ring(adapter);
-    ...
-}
-
-TDLEN(0) is still non-zero from e1000_configure_tx(). If the hardware reports
-FLUSH_DESC_REQUIRED at this point, e1000_flush_tx_ring() writes through the
-NULL descriptor pointer:
-
-	tx_desc =  E1000_TX_DESC(*tx_ring, tx_ring->next_to_use);
-	tx_desc->buffer_addr = cpu_to_le64(tx_ring->dma);
-
-Even with a valid pointer, bumping TDT would make the MAC fetch from the freed
-ring, since TDBA still points to it. The QEMU e1000e model emulates an 82574,
-so the runtime testing would not have exercised this path.
-
-Does the flush and reset need to happen before the rings are freed?
+>  		l4len = sizeof(*udph);
+> -		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
+> +		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
 
 [Severity: Medium]
-This is a pre-existing issue as well, and the commit message notes the
-release, but should the e1000e_release_hw_control() call under err_req_irq be
-conditional on FLAG_HAS_AMT?
+Can payload_len include Ethernet padding here?
 
-On non-AMT parts such as 82571 and 82572, DRV_LOAD is set once in
-e1000_probe() and is meant to stay set until remove:
+mpnic_xmit_frame_ring() pads short frames before mpnic_tx_lso() runs:
 
-	if (!(adapter->flags & FLAG_HAS_AMT))
-		e1000e_get_hw_control(adapter);
+	if (skb_put_padto(skb, MPNIC_MIN_FRAME_LEN))
+		goto err_drop;
 
-After an IRQ setup failure in e1000e_open() the bit is cleared. These paths
-set it again only when FLAG_HAS_AMT is set:
+For a UDP GSO skb shorter than 60 bytes, skb->len then includes the padding,
+but the checksum seed doesn't. The old code used udph->len, which matched the
+seed and didn't depend on padding.
 
-  - e1000e_reset()
-  - a later successful e1000e_open()
+mpnic_features_check() rejects GSO skbs below MPNIC_MIN_FRAME_LEN, but it
+only sees the original skb. validate_xmit_skb() doesn't repeat the feature
+check for the skbs returned by __skb_gso_segment().
 
-The if (!if_running) block now used after a failed reopen in
-e1000_diag_test() doesn't restore it on non-AMT parts either.
+If skb_segment() splits a UDP GRO skb with a frag_list, the last output stays
+GSO whenever its payload is larger than gso_size. For example, with two
+8-byte datagrams left over on untagged IPv4:
 
-Does this leave ASF or pass-through firmware believing the driver is gone,
-even with the interface back up, until a resume or AER recovery sets the bit?
+	frame length:  14 + 20 + 8 + 16 = 58, padded to 60
+	checksum seed: UDP length 8 + 16 = 24
+	payload_len:   60 - 34 = 26
 
-> @@ -4767,6 +4771,9 @@ int e1000e_close(struct net_device *netdev)
->  	struct pci_dev *pdev = adapter->pdev;
->  	int count = E1000_CHECK_RESET_COUNT;
+Would the hardware then start from a value that is off by 2, and send both
+datagrams with a wrong UDP checksum?
+
+Could the length be taken before padding, or could such short GSO skbs be
+fully segmented before they reach the driver?
+
+> diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+> index 8c77f6f95fb1a..5823a8f768f81 100644
+> --- a/net/ipv4/udp_offload.c
+> +++ b/net/ipv4/udp_offload.c
+
+[ ... ]
+
+> @@ -545,6 +547,14 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  						  ip_hdr(gso_skb)->daddr, 0);
+>  	}
 >  
-> +	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
-> +		return 0;
+> +	/* With GSO_PARTIAL, uh->len is the length of one segment, but the
+> +	 * checksum covers the whole skb.
+> +	 */
+> +	if (skb_shinfo(gso_skb)->gso_type & SKB_GSO_PARTIAL)
+> +		oldlen = htons(gso_skb->len);
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but does
+the outer UDP header need similar second-pass handling in
+__skb_udp_tunnel_segment()?
+
+On the first pass, a GSO_PARTIAL output skb gets a one-segment outer uh->len.
+For encapsulated skbs with an outer checksum, the whole-length seed in
+uh->check is then replaced with a finished checksum:
+
+	uh->check = gso_make_checksum(skb, ~uh->check);
+
+If that skb is segmented again with SKB_GSO_PARTIAL still set, the function
+reads both fields back as if uh->check were still a pseudo-header seed:
+
+	if (skb_shinfo(skb)->gso_type & SKB_GSO_PARTIAL)
+		partial = (__force __wsum)uh->len;
+	else
+		partial = (__force __wsum)htonl(skb->len);
+	partial = csum_sub(csum_unfold(uh->check), partial);
+
+Wouldn't every output segment then get a wrong outer UDP checksum?
+
+The common tunnel stackings don't seem to reach this, because vxlan and
+geneve clear SKB_GSO_PARTIAL in udp_tunnel_handle_partial(). One path that
+might is a UDP tunnel with outer checksum over IPsec crypto offload, on a
+sequence number wrap:
+
+validate_xmit_skb()              <- creates the GSO_PARTIAL skb
+validate_xmit_xfrm()
+  xmit_xfrm_check_overflow()     <- reports the wrap
+  skb_gso_segment()              <- segments it again
+
+This path comes from reading the code and was not tested. The notes report
+the same symptom with and without this patch.
+
+> +	else
+> +		oldlen = udp_hdr(gso_skb)->len;
 > +
-
-[Severity: Low]
-This isn't a functional problem, but could the kernel-doc for e1000e_close()
-be updated for the new early return? It still says:
-
- * needs to be disabled.  A global MAC reset is issued to stop the
- * hardware, and all transmit and receive resources are freed.
-
-With __E1000_OPEN clear, the function now returns 0 without doing either, and
-the failed-reopen path in e1000_diag_test() relies on that when netif_close()
-invokes ndo_stop. A sentence in the kernel-doc, or a comment at the check,
-would cover the already-closed case.
-
->  	while (test_bit(__E1000_RESETTING, &adapter->state) && count--)
->  		usleep_range(10000, 11000);
+>  	skb_pull(gso_skb, sizeof(*uh));
 >  
+>  	/* clear destructor to avoid skb_segment assigning it to tail */
+> @@ -573,7 +583,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  
+>  	/* compute checksum adjustment based on old length versus new */
+>  	newlen = sizeof(*uh) + mss;
+> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+> +	if (skb_is_gso(segs))
+> +		mss *= skb_shinfo(segs)->gso_segs;
+> +	check = csum16_add(csum16_sub(uh->check, oldlen),
+> +			   htons(sizeof(*uh) + mss));
 
 [Severity: High]
-This is a pre-existing issue, but can e1000_print_hw_hang() run after
-e1000e_close() has freed the Tx ring?
+Can this produce skbs that a second pass through __udp_gso_segment() no
+longer handles correctly?
 
-e1000_clean_tx_irq() queues print_hang_task when it detects a possible Tx
-hang. e1000e_close() frees the ring without cancelling or flushing that work,
-and the only cancel_work_sync() for it is in e1000_remove().
+The checksum is widened to the whole skb for any GSO output, while uh->len
+stays at one segment. The oldlen code above recognises that format only when
+SKB_GSO_PARTIAL is set. Two kinds of skb seem to have the format without the
+flag.
 
-The work reads buffer_info in its initializers, ahead of the __E1000_DOWN
-check:
+The first is the frag_list split in skb_segment(), which is only taken
+without NETIF_F_GSO_PARTIAL:
 
-drivers/net/ethernet/intel/e1000e/netdev.c:e1000_print_hw_hang() {
-    ...
-	unsigned int eop = tx_ring->buffer_info[i].next_to_watch;
-    ...
-	if (test_bit(__E1000_DOWN, &adapter->state))
-		return;
-    ...
-}
+	if (!max_segs && !(features & NETIF_F_GSO_PARTIAL)) {
 
-If the work is queued just before an ifdown or the self-test close, would this
-dereference a NULL or freed buffer_info?
+The outputs can still be GSO skbs, but the flag is added only if the feature
+is present:
 
-Moving the check first would not be enough, since close could still free the
-ring after the check. Should e1000e_close() also cancel print_hang_task before
-freeing the rings?
+	type |= (features & NETIF_F_GSO_PARTIAL) / NETIF_F_GSO_PARTIAL * SKB_GSO_PARTIAL;
+
+An example is UDP GRO forwarding (NETIF_F_GRO_UDP_FWD) out of a VLAN device
+whose real device has SG and checksum offload, but neither NETIF_F_FRAGLIST
+nor NETIF_F_GSO_UDP_L4. The VLAN device splits the skb, then the real device
+needs software segmentation again.
+
+With 17 segments of 1200 bytes per output skb:
+
+	first pass:   uh->len = 1208, uh->check covers 20408
+	second pass:  oldlen = 1208, so uh->check stays off by 19200
+
+The second is nested UDP tunnels. A vxlan or geneve device with
+tx-gso-partial enabled (off by default) partially segments an already
+tunneled UDP GSO skb. The flag is then removed before the second header is
+added:
+
+vxlan_build_skb()
+  udp_tunnel_handle_partial()
+	if (double_encap)
+		skb_shinfo(skb)->gso_type &= ~UDP_TUNNEL_STRIPPED_GSO_TYPES;
+
+The inner UDP header keeps the one-segment uh->len and the whole-skb
+checksum. If the NIC can't fully offload the result, the stack calls
+__udp_gso_segment() again and oldlen comes from uh->len.
+
+In both cases, wouldn't the segments go out with a wrong UDP checksum and be
+dropped by the receiver? Before this patch, uh->len and uh->check of these
+skbs both used one segment, so the second pass adjusted the checksum
+correctly.
+
+Could oldlen be derived from gso_skb->len for every skb whose checksum covers
+the whole skb, or could uh->len and uh->check be kept consistent whenever
+SKB_GSO_PARTIAL is not set? The nested tunnel case would need handling too,
+because there the flag is removed after segmentation.
+
+> @@ -601,9 +614,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
+>  	 * segment may not be full MSS, account for that in the checksum
+>  	 */
+> +	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+>  	if (!skb_is_gso(seg))
+> -		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+> +		newlen = len;
+> +	check = csum16_add(csum16_sub(uh->check, oldlen), htons(len));
+
+The last output skb gets the same mix of a one-segment uh->len and a
+whole-skb checksum here when it is still a GSO skb, so the question above
+applies to it as well.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224090628.230682-1-zihengw03%40163.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224105826.501365-1-danishkhateeb03%40gmail.com
