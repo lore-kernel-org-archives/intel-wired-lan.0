@@ -2,112 +2,114 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA870606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Tue, 29 Dec 2026 16:18:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E0E606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Tue, 29 Dec 2026 19:16:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=GxzO9mLm;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH7ZVCKy
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=g4Tj5aVu;
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=wX0Bm2wz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A7C3840354;
-	Tue, 29 Dec 2026 16:18:22 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4916B40311;
+	Tue, 29 Dec 2026 19:16:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zOXgz1N6uSKY; Tue, 29 Dec 2026 16:18:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org CC76640359
+ id jXKuYlm1egN3; Tue, 29 Dec 2026 19:16:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org BCBEB40357
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798561101;
-	b=g1ORiTdijLpNpplU7/7k/L0UI+HsIzyeXW1/qV0ceCByi4QbbuyfwvOptygJnM50kjvv
-	 iRV05cFncGPo45HbIJiQIgFx9AWEln8SW5Q6w0662FrpOHDVXsJHJshnCIH50xok4mZ3D
-	 L/vxdwcWz6WztvXByktij6hLmpvavTdF6e7lJY1o7cCl/Rfeg5mBf62iJWzCnQInpjM3U
-	 08dFk4nCx6t/jZ1mnECJ+RVmJY+24q8Bdb0AeJw4mz3V/vdEBjLI0oMt9X8J/ncS7oAVf
-	 T1dm0I8qQpwMnZGbgcf1iA4tAJc+9os6ktTnakZDXWFcxz+uCpfPIhNg6pnVOQ4iQyg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798571794;
+	b=dT+Tj51VF3Fg4wC/O97VlP2mWQi3HpCB2J1+8O4VrhyY9ytDTC6nhQm/JLR2slgeTxaZ
+	 PSbn4UeFNQW3HLpxokptnb4mefyyaa9XSCPCe1scVBS4KCvWM6hv4wjCF2c6dYuoKU7mk
+	 acPhdn/Jspb6LlN0i3oRitJ11Hcc01i+szHi9Dd+7qJ4lYENelljZp+PhOXRgw/hVEnPl
+	 TbBXiJFWcV4igbLWIHNyCxCKvrjv8nXCiMKuSu2O+9CM0A3FPG92fJ4NRS9ijg3vyem9w
+	 yIz+yyeVA9t9HfE3NssFCk5zvvQU3bYWcpM2sCSHzsDgLZOOs3Hes937FM/1Yvn6ltw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561101;
+	c=relaxed/relaxed; t=1798571794;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=pNk5kOXi7GmA3NbRd9iQ0yrMZST4sC66zLlr8grBS6Q=;
-	b=SQmK+eqiClTK34ChWf3tCsHN3ca7cxIqLA4fSjPglBj6dGpmqsaKxlruuvTHFnt+e3Ve
-	 n7Ee0nmAx1pL8tym4zYyUrnczXuLLaR8llrnIUWknu0s/F8YIFifdC9Gsb9KTC1T7i/IW
-	 g35HT2cVjYALeLhqTmt+OetHYLgPGm9oEVrc01hw4b/0XU1a+pe89fi/tJkqPL+K528sm
-	 VxIXzbSKDjaHeQt5ZZTSRqIdoSzuTQwMLQY4ns/g5k+I8zEhxoO70WsyULI60dkCTKqFf
-	 8PhaSRcPzHuyxwMgGWeoJyqgwni3MX4225A6DzaeGf7hZUpak5WAP2xVVP9by5BaCaA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=PV9JDfhQ0xvFLQFahBIFOHlWCqLg+4jMULONjEr9Bec=;
+	b=E3pR4rpDgoq6BTyMrZkIDH7Ep/25V8lmrT2XMHXCLnL1OKIF9G5dao9mWV66dJr2+C6h
+	 oBg0+aOb625VC70kF5Jwr0kS0R9bSMdICCKsLepcMgMyAdJQ6lxTFUwNp+i/5qCR+qYXO
+	 Wi/JYV+EmGmsevHxiV45GYRJpuYKB8+GysDl0llAhFFY8uj529E6UKQZsCSKqRoTvHZ7r
+	 L1GTiJJ80OD++hie46SvmOXTGAuEBd/ydtUwKEURXras5cJ6FiPkyzFABc/bX7+KM850F
+	 3eHAPmqHgYKTV1jCJHuitTYHcBscwqxdcNTJrn9dVsn+++CipJTDv6oQcEJIE8BqdQQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798561101;
-	bh=pNk5kOXi7GmA3NbRd9iQ0yrMZST4sC66zLlr8grBS6Q=;
-	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
+	s=default; t=1798571794;
+	bh=PV9JDfhQ0xvFLQFahBIFOHlWCqLg+4jMULONjEr9Bec=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=GxzO9mLmeXmexpWBLe5haAU44c43tp/6x253wSBJirSpQXng/jrk+Sr+7zVXjiqqu
-	 BpUIXqUU0JrJ/xf/qcSd9L67SAIyQmtPAFhA6UazZQCkJgtWTPiRG68owOX9kKHd++
-	 sBN5/614DTzFvLfPp8ewANLeQbraiQiQx1oxftbv+zYAutRo9nqayk6vp6W8/v4WPx
-	 QWAXt5gS84v8h77yP26EflflhEbzdpsYHXTlQWz0SB6KbMUsNQ+1jh1cveMqAV2rXo
-	 U04i9twqLudWIuO/b1h290fDJdeK/jNtCwx1/nAPnigaYZwBeflt+hP0mbXqf/g7vD
-	 r8uwRRbASoNvg==
+	 From;
+	b=g4Tj5aVulNNkWws66+XhW9SFkwDPen9x99m8L+JCKhnDzndPjDYkbKU4Hip9y1B5S
+	 rjUJOsV8F/zkWAKJUIO4tvmlVit1dwRYLGlAaBbWbg7AXG29dAxQgYKvCxOK1zJCJk
+	 bE9RuZ3rDeposoUixm+CT4SOKr0MMPy91geTI5jWPIARzw0JssrbpT8IMLl4KAIJJs
+	 bo+oqIM02b3WyIoMamF01/65jd/o4DcmrP/KOYghQ+5EZElu0gF2w7C+ovTUtrLBDq
+	 CNBjuUvzb3qBXSgnkgC+8M9qZN7KNnVY5BkkrrAv9pEZrVDQ+3qzabldu7RkJhrjDc
+	 xHz6Z6mbUQgsA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id CC76640359;
-	Tue, 29 Dec 2026 16:18:21 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5EA5043
- for <intel-wired-lan@lists.osuosl.org>; Tue, 29 Dec 2026 16:18:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id BCBEB40357;
+	Tue, 29 Dec 2026 19:16:34 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7A7C943
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 29 Dec 2026 19:16:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 507CB606D5
- for <intel-wired-lan@lists.osuosl.org>; Tue, 29 Dec 2026 16:18:20 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 6C8D6606A8
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 29 Dec 2026 19:16:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y6uJ6yPMw_Xp for <intel-wired-lan@lists.osuosl.org>;
- Tue, 29 Dec 2026 16:18:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5551C606D0
-Authentication-Results: smtp3.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=sashiko-bot@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DH7ZVCKy
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 5551C606D0
- for <intel-wired-lan@lists.osuosl.org>; Tue, 29 Dec 2026 16:18:18 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id EDA6B416E0;
- Tue, 29 Dec 2026 16:18:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF9231F000D9;
- Tue, 29 Dec 2026 16:18:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798561097;
- bh=pNk5kOXi7GmA3NbRd9iQ0yrMZST4sC66zLlr8grBS6Q=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=DH7ZVCKykD4vDtwCdtSw7DXRh8KP8oR2cl856eZy8idvEHvU6L68oQyzaJ0Surzb9
- QmW4IH+Cy/wM+UrodRiTgx9R/V5Z2/ukwIAdjWsGuZOkh+GVVBA2SuTofD6wZKGptS
- a2YS4jMoVKDA8upJYqJ+W2SrBGpm2Bn08S1YSE8HNY3/PmUZBWv7UiUqGSzLIlZ5KL
- lz5Bu/a82hZHrN2e0zAPfQaRENuGdBuMI5Xs2/zWkL+6ckhSxl3B3Qmwn9krlpluGK
- igS0NIGf3/0zEEzttUq6a5PBlWlf3JnpR2/IjSDtszv/JmHrZh4XbDkvY/LuEXF6V0
- C3cFPMpguX3uw==
-Message-ID: <sashiko-outbox-291761@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next] igc: enable 100Mbps link in D3 if partner is
- not 10Mbps-capable
-To: "Dima Ruinskiy" <dima.ruinskiy@intel.com>, intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261229160757.1146914-1-dima.ruinskiy@intel.com>
-References: <20261229160757.1146914-1-dima.ruinskiy@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ id 5XYTk2MMdyRA for <intel-wired-lan@lists.osuosl.org>;
+ Tue, 29 Dec 2026 19:16:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org ADC23606A3
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=156.67.10.101
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=156.67.10.101;
+ helo=vps0.lunn.ch; envelope-from=andrew@lunn.ch; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256
+ header.s=20171124 header.b=wX0Bm2wz
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id ADC23606A3
+ for <intel-wired-lan@lists.osuosl.org>; Tue, 29 Dec 2026 19:16:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+ s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+ References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+ Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+ Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+ bh=PV9JDfhQ0xvFLQFahBIFOHlWCqLg+4jMULONjEr9Bec=; b=wX0Bm2wzcRuztb0k4ohUP5ZWrP
+ 4eBxgfsDE4LBq5xbL/xw3bNM8SFcHCE7Ph7a4VKl9hjax4Dmr73/8SISQyh0f70SFN2Ed1vzeE03i
+ DiEbEA5obzqBHh8Yx+rK+Ao0+9LEQM20/qqVO6ODGkNpICCpAdGTn5TKACBhJUDnqYoE=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+ (envelope-from <andrew@lunn.ch>)
+ id 1xicgB-007Uyn-0C; Tue, 29 Dec 2026 20:16:15 +0100
+Date: Tue, 29 Dec 2026 20:16:14 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
+Subject: Re: [PATCH iwl-net] e1000: fix RTL8201N 100 Mb/s detection on CE4100
+Message-ID: <153132a2-fd3c-4760-a38a-f8a2b1899e73@lunn.ch>
+References: <20261228-e1000-rtl8201n-100mbit-v1-1-824037771309@telaak.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:18:17 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228-e1000-rtl8201n-100mbit-v1-1-824037771309@telaak.dev>
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,84 +120,50 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] igc: igc_phy_supports_10mbps() called before rtnl_lock() in
-  __igc_shutdown()
---
+On Mon, Dec 28, 2026 at 05:58:00PM -0500, Joseph Telaak wrote:
+> e1000_config_mac_to_phy() reads the RTL8201N's BMCR into a u16 and
+> tests it against RTL_PHY_CTRL_SPD_100, which is 0x200000. No bit of a
+> 16-bit register matches, so the MAC is always forced to 10 Mb/s. When
+> the PHY negotiates 100 Mb/s, the MAC and PHY disagree on the speed and
+> no frame gets through, though the link is reported up at 10 Mb/s.
+> 
+> The RTL8201N updates the speed and duplex bits of BMCR with the
+> negotiated result: it reads 0x3101 at 100 Mb/s full duplex, 0x3001 at
+> 100 Mb/s half duplex and 0x1101 at 10 Mb/s full duplex. The duplex test
+> already uses bit 8. Test bit 13 (BMCR_SPEED100) for the speed.
+> 
+> Tested on a CE4100 board with an RTL8201N: the link comes up at
+> 100 Mb/s full duplex and passes traffic.
+> 
+> Fixes: 5377a4160bb6 ("e1000: Add support for the CE4100 reference platform")
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+>  drivers/net/ethernet/intel/e1000/e1000_hw.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.h b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+> index 95cdd17134e5e..278233e3fded7 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000_hw.h
+> +++ b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+> @@ -2902,7 +2902,7 @@ struct e1000_host_command_info {
+>  #define RTL8211B_PHY_ID    0x001CC910
+>  #define RTL8201N_PHY_ID    0x8200
+>  #define RTL_PHY_CTRL_FD    0x0100 /* Full duplex.0=half; 1=full */
+> -#define RTL_PHY_CTRL_SPD_100    0x200000 /* Force 100Mb */
+> +#define RTL_PHY_CTRL_SPD_100    0x2000 /* Speed.0=10Mb; 1=100Mb */
 
-commit 1470485e23e430c0f28ebd24a24aa6fe99d35f0f
-Author: Dima Ruinskiy <dima.ruinskiy@intel.com>
+I know these old intel drivers like to be a world of their own, but
+can you try using the defines from mii.h. That will avoid silly errors
+like this.
 
-igc: enable 100Mbps link in D3 if partner is not 10Mbps-capable
+    Andrew
 
-This commit queries whether both ends of the link support 10 Mbps during
-__igc_shutdown() and clears IGC_I225_PHPM_DIS_100_D3 when they do not so
-Wake-on-LAN can establish a 100 Mbps link in D3.
-
-Link: https://lists.osuosl.org/pipermail/intel-wired-lan/Week-of-Mon-202610=
-12/057767.html
-Link: https://lists.osuosl.org/pipermail/intel-wired-lan/Week-of-Mon-202612=
-21/060219.html
-
-> diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethe=
-rnet/intel/igc/igc_main.c
-> index 53f76aedc1333..1566e36c8151d 100644
-> --- a/drivers/net/ethernet/intel/igc/igc_main.c
-> +++ b/drivers/net/ethernet/intel/igc/igc_main.c
-
-[ ... ]
-
-> @@ -7478,7 +7494,12 @@ static int __igc_shutdown(struct pci_dev *pdev, bo=
-ol *enable_wake,
->  	u32 wufc =3D runtime ? IGC_WUFC_LNKC : adapter->wol;
->  	struct igc_hw *hw =3D &adapter->hw;
->  	u32 ctrl, rctl, status;
-> -	bool wake;
-> +	bool wake, supports_10m;
-> +
-> +	/* Check if both ends of the link support 10 Mbps mode.
-> +	 * Needs to be done before possible PHY reset in __igc_close().
-> +	 */
-> +	supports_10m =3D igc_phy_supports_10mbps(hw);
-> =20
->  	rtnl_lock();
->  	netif_device_detach(netdev);
-
-[Severity: Medium]
-Can igc_phy_supports_10mbps() race with concurrent RTNL-protected resets
-here?
-
-igc_phy_supports_10mbps() does four separate MDIO reads, each acquiring
-IGC_SWFW_PHY0_SM on its own.  Because it runs before rtnl_lock(),
-igc_reset_task() on system_wq can run igc_reset_hw_base() concurrently,
-writing IGC_CTRL_RST without holding IGC_SWFW_PHY0_SM:
-
-CPU0                              CPU1 (system_wq)
-__igc_shutdown()                  igc_reset_task()
-  igc_phy_supports_10mbps()         rtnl_lock()
-    read_reg(PHY_STATUS)            ... -> igc_reset_hw_base()
-                                      wr32(IGC_CTRL, ctrl | IGC_CTRL_RST)
-    read_reg(PHY_AUTONEG_ADV)       rtnl_unlock()
-      <-- races with global reset
-  rtnl_lock()
-
-This can disrupt the MDIO reads or yield a stale autonegotiation result,
-causing igc_configure_low_power_link_up() to misprogram
-IGC_I225_PHPM_DIS_100_D3.
-
-Moving igc_phy_supports_10mbps() inside rtnl_lock() after
-netif_device_detach() and before __igc_close() still queries the PHY before
-any reset in __igc_close() while serializing against RTNL paths.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229160757.1146=
-914-1-dima.ruinskiy@intel.com?part=3D1
+---
+pw-bot: cr
