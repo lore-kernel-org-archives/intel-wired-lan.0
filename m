@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4683606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Wed, 30 Dec 2026 18:06:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C85606A683
+	for <intel-wired-lan@archiver.kernel.org>; Wed, 30 Dec 2026 18:06:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=41R77eeO;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kKPSjfFT
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=9sCNDEUD;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VkFx9mgC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 974FC6067D;
-	Wed, 30 Dec 2026 18:06:33 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5680A40525;
+	Wed, 30 Dec 2026 18:06:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ycjkkciTPdNT; Wed, 30 Dec 2026 18:06:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 0401A606CE
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798653993;
-	b=MNLERURlu3hdDMvvcg1cN19Rpc4uyfRDR7tSZDnMjzxjA8f064jFxRIfh0Q5Rk0+XxLh
-	 Glp6gJvT86fdr5epb0WhiR5sykpoLyXYxl2XAGbsA4fXhvRIeMSh2k8yqOSWgmoTmy/ng
-	 Kd2JuxPamoUIdPYwVCEMSwRxZEM530IRK6TLwz2XTjw5Kr44RcvXvJgfvTAQVYGmLmXd7
-	 gjQ07M9I9yPeFtEEdXnw+8xflYfZFYrSGx9hiRVlAoIOPu5D7czBArLPqKvmw21i9kGT3
-	 oNpwQ+EYbHCcwc60EKPZNygm9W+dL/FpVi8cgYSbe0s9ZvZNL0dYSV7/SIoCXTs49NQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sTpH5SsxuGfV; Wed, 30 Dec 2026 18:06:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org B585540583
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798653997;
+	b=IW/VRN9soVP+L0x+kFBwO+YvPWzFfAgYCFI5leoh80Pg7c9xVdbcLQE0V+xKHPcbo7Or
+	 JpBi0CWWAuGMm8XRwiwnq45MU4WFcsycE3PDkarGR0dl62RvW0pfP6flL3m7Wp9HO4rMu
+	 TvWFsFQ0DcQ4Qsr9Tnxy/32DJ5+poXFM58yqsM92hKldipHbRZrvugH9muIBF35eGk0x9
+	 CA9ALctZO7n106sseEx5yW4X4Yk99K5gn6zas75WfTec3oe47qM4Tvau5KJjM/D9GdbWn
+	 FQ6UzNMe/D0XjImfNAFGWSyDdRjQLrTQbQDfvBqdFXent8ITMAG8UtTR8xiq09m1IVA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798653993;
+	c=relaxed/relaxed; t=1798653997;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,100 +32,102 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 From:To:Cc:Content-Type:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=sEX+6K07K46n42qF9U6a2kF2KwTOBoWeajeQOgSwesI=;
-	b=K2eOI8wuGjFQhbqupVT+HIweBI7JIeCOKuzR0K/qvf+W/zFC9hWnH27aTLtPHGQF9QRD
-	 76gRqDptt0b5Jb7L2ZznN9SSUHFtg6OmHOuArkN5eYkfcAi46pRERuCHUh51n+dUzRYsc
-	 S3Gu1a8HgyFt7DZs/AAWXThGnQ56wS+mtImcpQ2tjy96Z5vWF5dr6ev+k6euSegSsjHzY
-	 WXMR3ZGmpcSd+vOV3kyI46+duriHDeHx/tDrhekVxwThvIIeHcyxwpZr7ZvQeoyG3Y4Zj
-	 wwHPGNvzmZjxe3sz1pdTmJ9YdOxo0Pl/O9Nw8tGrieWNCH2kS4vFKk/+0UfGeUZhI/A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=KkknIdGUSUk12n4cmU3ueR3zyQvBC1YEMtDH4Et8hL8=;
+	b=o9Jk3SSrHhYOMZOh1vwqOVuy02UdgiMRLDH35pbGyVFaXbnNUhJOU0Y7g7DilmwaS6AV
+	 axz1d+ae7zB3BkPTBj+iCKKJQrjtquUFEIzJ8k9kuNGy20h7af9XQD5cBV2oBAahLh+yl
+	 IaxNuCu3XAKkgG/MQvsX3/aoZBIVSu8VhhV2S47mgu7JVrgXp90n0EUTn9xHJo/YP92nU
+	 zu8NLX8Y8qCfvHyz05eq3adI5rx2pYA99qUzkjS405Ldctri46Os07E2QR8vHmUgKLHHZ
+	 7GUXKv1tlHQD3/p99eMwKFCEs1Hbv1OzJQIi0F2zzgkCvCAcEFW7eptO2luaPjXFk+w==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798653993;
-	bh=sEX+6K07K46n42qF9U6a2kF2KwTOBoWeajeQOgSwesI=;
+	s=default; t=1798653997;
+	bh=KkknIdGUSUk12n4cmU3ueR3zyQvBC1YEMtDH4Et8hL8=;
 	h=Date:In-Reply-To:References:Subject:From:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=41R77eeOBLeGtAWY6ZVm04EoG++wRbpK8VYWypcZirvrQqXODDqktzbVo1PmGCunO
-	 8TveapDO4Hf83/SFRlLTqxnpuYMpJ/bhNAe+4yqUynBlFUxdYApXaswxfZXZ9eTY8S
-	 0ukBUPk7QToJmkaX4yWLYAJdRHYXsOPW37+vsF2DWACN2G4sekypAEtLnY8rI475NH
-	 LhlUPRvfopD5xfA4+Smj6jX1RaeHPgeU/PFebRNjoIVjYtHuWjO9qsztRWJdFGhNtV
-	 FP6VZd65rvUxe6fMNQissz7ElLkLYw+szcywfiKYCEHSdonXFDc0X5dvHkADxN94I7
-	 LFd3/hPP8uDyA==
+	b=9sCNDEUDU++AZ9AP5dTINo9aaAKwy//Jp+OAPuFaDiHXiXGXq7oYuasHveyGPBVy6
+	 Q178tQ8jH8R0WVGRsA2x1CWAjmlKUGLrQZFABIYfMRiSSFTz4iTATPnq+J22VJ+cDE
+	 j7MrzxzMAGoTz1r3tP96ZsUlMwY90tnrEZIpaYhY7eKKzQsRNgQRDgG6R3dTrenzqL
+	 0gBotW0jjnvgnCKEjuhfSxrJLpreVXlNVEx4SnP7rNZkFVuavybu943lcoVR8VEhVD
+	 n0fORyDqFP0n8cvgXm+Ekb90272Ob3O/WdMHRV/XrfzEoag3SYBlhvUNpZOnDAw6Dj
+	 zrI46p6Zd/VCA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0401A606CE;
-	Wed, 30 Dec 2026 18:06:33 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id CEF15760
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:06:31 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id B585540583;
+	Wed, 30 Dec 2026 18:06:37 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 15A4CD7
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:06:37 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C0B5680B21
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:06:31 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 0F5C0805AC
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:06:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id f03KYtyYBS3Y for <intel-wired-lan@lists.osuosl.org>;
- Wed, 30 Dec 2026 18:06:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org E8939808C1
+ id 3CuCfpWN17ke for <intel-wired-lan@lists.osuosl.org>;
+ Wed, 30 Dec 2026 18:06:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 4097E80440
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::745"
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::847"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::745; helo=mail-qk1-x745.google.com;
- envelope-from=3jug1awckd-ovyadazusaasxq.oayuzfqx-iudqp-xmzxuefe.aegaex.ads@flex--jmoroni.bounces.google.com;
+ client-ip=2607:f8b0:4864:20::847; helo=mail-qt1-x847.google.com;
+ envelope-from=3kkg1awckd-8adfifezxffxcv.tfdzekvc-nzivu-creczjkj.fjlfjc.fix@flex--jmoroni.bounces.google.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
- header.a=rsa-sha256 header.s=20260707 header.b=kKPSjfFT
-Received: from mail-qk1-x745.google.com (mail-qk1-x745.google.com
- [IPv6:2607:f8b0:4864:20::745])
- by smtp1.osuosl.org (Postfix) with ESMTPS id E8939808C1
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:06:30 +0000 (UTC)
-Received: by mail-qk1-x745.google.com with SMTP id
- af79cd13be357-953fd87160fso678593785a.3
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 10:06:30 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=VkFx9mgC
+Received: from mail-qt1-x847.google.com (mail-qt1-x847.google.com
+ [IPv6:2607:f8b0:4864:20::847])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 4097E80440
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:06:35 +0000 (UTC)
+Received: by mail-qt1-x847.google.com with SMTP id
+ d75a77b69052e-5624770b853so21672351cf.1
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 10:06:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1798653989; x=1799258789; darn=lists.osuosl.org;
+ d=google.com; s=20260707; t=1798653995; x=1799258795; darn=lists.osuosl.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=sEX+6K07K46n42qF9U6a2kF2KwTOBoWeajeQOgSwesI=;
- b=kKPSjfFTJPGIL+gVDNiTWyvdM/UsCuY6EtTHe0nBd4aGlAAA/scX7WNlT8i7HRV+NH
- 4bslFBDbKHkGQc2RFrW97VefX5263kzQ4jmC7d5H79s3roZMNpfjNFJg0wdVdtz/kCLh
- JZvh52x+kf31Uf/PX4lBNNjqOKWn9y9jXmumqqTKRMIRqToFhcEOpWIExI1t3nljHJjw
- tF2Cp8vDOSwvmFXzb4aSzGfNiUcV/bp6bLQ/09U3xl3Df26kP2v/15u/86ghaPpqetzB
- 6fvXDbttoIn5Wo4x3HGjJU4Qi8jeAozZ/qQizO0p+fqmsuSGLuQKUBMNqiIp11hWtPt+
- pKUA==
+ :content-type; bh=KkknIdGUSUk12n4cmU3ueR3zyQvBC1YEMtDH4Et8hL8=;
+ b=VkFx9mgCTi6o+H/F9zThgRAoFXCj5UM/SK20RGZ3AeCm9R2tLv1CuaqpFbqqSfxwNt
+ EsHsyfbNoKfrO7EdESU//lc35fH/5uYcE1YFqmC7z6PTElzSBBZ/SNHweL3skECBb10t
+ VmCQFs2l6iazzWDV35RisxB7F7oxa2gRaxQKrUIHSSPKEu2kl54TEFANmsdOAtlHtNMR
+ oDH2sAYp8G92W2vvhjZ1k6skTfl8LFwz5Gr2C3hivfT+bVnlO4NnDhiQIUf/bAvXoimA
+ 82lIpkMLoj+oRAplKcBwTBwdpYUnA6Yk2jB7cdZ0PNZY7m8zpQnOoBDzSOrlrfigCYKi
+ PKDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798653989; x=1799258789;
+ d=1e100.net; s=20260707; t=1798653995; x=1799258795;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=sEX+6K07K46n42qF9U6a2kF2KwTOBoWeajeQOgSwesI=;
- b=HHfolHpm1SyfMMTyJ5CybvvgMiDjZKl/SnGOH/ea0EBfLUd40H+sVOBip2m+wDYMlP
- wlRsvJLGQhlo+7mxTQDGGGB5JXiW5ySBjv+kc2UmN7Ugi+SeF4MD96xtIMVtg7XB8Qd9
- jRqQK5MSZ2b5ANPgmGyUVeZz2uQ05la7Q1Je9M1PMt45vhAydwaGSYppF0dzpUk7FXL7
- 9oO/OXx7jml9/j+9XHxQIsP1gTynqVpmW5UodQO+/Gs3vpDmBKMY07z9QFdQW7IQSH9i
- HZrefMKs+WQodPsQKQL3+zS3yHouAvpiCGE6TvkjX0xb8+D9VRvaJSEe3+sTxjLf92Ix
- 3C4g==
-X-Gm-Message-State: AB4q+uG3p5/tn931yhEEbqQLASgUJt4nz6fshzr8Rgt5DiurauRfwmLd
- maHDeHLdhN+vMqGtn0SfzDt1xB/sFT1rW3f9DAeAPWZjyjjzF61pqFTodRf45t/A9E6nyu7gcYq
- j77f7uHVk/NwwvUr61mpiX7G9UsZzIM5FK+hUOxJ1H1m5zYlzPykp0XwjyiucJCVuZXlE433jCi
- DUgF9DeTf722i5UdHf8YTgDmX9jF3777bZG4wZ5XziNE3yfRHasvZPb70=
-X-Received: from qkhm10.prod.google.com ([2002:a05:620a:220a:b0:953:5f8b:3403])
+ bh=KkknIdGUSUk12n4cmU3ueR3zyQvBC1YEMtDH4Et8hL8=;
+ b=R6anYhIGxJKxZFXIm7emN+Oj1u3XLaC9uOuRdcAmyAsLQOHBWo2C+9G9frQC9OTxKl
+ AHVi2eDuQQdwGBxvk0WlcKy0LJ7qh4S/ha7pJjKn1J4zzSKe3La21gADEn+c0vNFUEUv
+ 8sFwPOVrSy3U0teHKi8VLt5ulbTaWpyNR0+pbudV1HuJQ+xMnbigEkTGBnG2XzLsg8oL
+ xdM2/1RN8fhS7BlvYswIMjrjRDb1PCz7E8PiY9hYaRIqrGQZ/e5w1HU7HwY+s6ZTt2cg
+ D2zJAFBg0ZxG/CzLsMR6d+3Vzy+8DDhrT3prARj0/Nl38aNwXbVjLlA9LFqsaCaD19Vi
+ AHlQ==
+X-Gm-Message-State: AB4q+uGondaG9o28kHxLNUpvpnMvvmPccEKix3koYtjmq/N0c4Hneci8
+ fTd0gQrZxyiDagW6tFGCy5b8YLG2Utnh5x/oGQVdq+mlFfH5O8OT8e0G+PTU5E3GKPGprY7ySCn
+ WNUdE4yR14hz1WWl+WPK12oykOEyk4zZgJHlwMUEZHPdCXF7KBoU8Lk27hj8EQiUoM/cEhgQtLI
+ x19ge6h3cLit6baTBe8i2xp0AdTgE1l6HjGsGGx25panIGTKXipU75naY=
+X-Received: from qvbt11-n2.prod.google.com
+ ([2002:a05:6214:854b:20b0:921:117d:e10e])
  (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:a28d:b0:94c:b660:d28f
- with SMTP id af79cd13be357-9562b554921mr3418809085a.18.1798653989097; Wed, 30
- Dec 2026 10:06:29 -0800 (PST)
-Date: Wed, 30 Dec 2026 18:06:17 +0000
+ 2002:ac8:5f0d:0:b0:560:940b:7380
+ with SMTP id d75a77b69052e-560940b7c40mr456421271cf.46.1798653994076; Wed, 30
+ Dec 2026 10:06:34 -0800 (PST)
+Date: Wed, 30 Dec 2026 18:06:18 +0000
 In-Reply-To: <20261230180619.3046891-1-jmoroni@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261230180619.3046891-1-jmoroni@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230180619.3046891-2-jmoroni@google.com>
-Subject: [PATCH iwl-net 1/3] ice: Set DMA max segment size and segment boundary
+Message-ID: <20261230180619.3046891-3-jmoroni@google.com>
+Subject: [PATCH iwl-net 2/3] i40e: Set DMA max segment size and segment
+ boundary
 From: Jacob Moroni <jmoroni@google.com>
 To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com, 
  przemyslaw.kitszel@intel.com, jacob.e.keller@intel.com
@@ -151,15 +153,15 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 The PCI core sets a default 64K max DMA segment size and 4G segment
-boundary for every device. irdma shares this PCI device with ice and
+boundary for every device. irdma shares this PCI device with i40e and
 maps user memory SG lists against it. Currently, irdma sets the max
-segment size to UINT_MAX when it registers the IB device, while ice
+segment size to UINT_MAX when it registers the IB device, while i40e
 may already be doing DMA, and leaves the segment boundary at the 4G
 default even though it does not require it.
 
@@ -175,41 +177,41 @@ ib_umem_is_contiguous() returns false and the MR uses PBLEs when it
 would otherwise not need any.
 
 Fix this by setting the max segment size to UINT_MAX and the segment
-boundary mask to ULONG_MAX in ice_probe(), before any DMA can start.
-This avoids changing dma_parms while ice is already active, and allows
+boundary mask to ULONG_MAX in i40e_probe(), before any DMA can start.
+This avoids changing dma_parms while i40e is already active, and allows
 the existing dma_set_max_seg_size() call to be removed from irdma once
 all of the parent LAN drivers set it.
 
-ice does not map SG lists, so the segment boundary mask only applies
+i40e does not map SG lists, so the segment boundary mask only applies
 to it when a buffer is bounced through swiotlb or with some arch
 specific IOMMUs.
 
 This was identified by inspecting the other irdma parent drivers after
 encountering the -EINVAL MR registration failure on idpf. Compile
-tested only (W=1); not runtime tested on ice hardware. AI was used
+tested only (W=1); not runtime tested on i40e hardware. AI was used
 to assist with auditing the LAN DMA paths and drafting this commit
 message.
 
-Fixes: f9f5301e7e2d ("ice: Register auxiliary device to provide RDMA")
+Fixes: f4370a85d62e ("i40e: Register auxiliary devices to provide RDMA")
 Signed-off-by: Jacob Moroni <jmoroni@google.com>
 ---
- drivers/net/ethernet/intel/ice/ice_main.c | 3 +++
+ drivers/net/ethernet/intel/i40e/i40e_main.c | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 01f535abf897..7612b553955b 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -5178,6 +5178,9 @@ ice_probe(struct pci_dev *pdev, const struct pci_device_id __always_unused *ent)
- 		return err;
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+index ccf0df80165f..68988e1b9808 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_main.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+@@ -15619,6 +15619,9 @@ static int i40e_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		goto err_dma;
  	}
  
-+	dma_set_max_seg_size(dev, UINT_MAX);
-+	dma_set_seg_boundary(dev, ULONG_MAX);
++	dma_set_max_seg_size(&pdev->dev, UINT_MAX);
++	dma_set_seg_boundary(&pdev->dev, ULONG_MAX);
 +
- 	pci_set_master(pdev);
- 	pf->pdev = pdev;
- 	pci_set_drvdata(pdev, pf);
+ 	/* set up pci connections */
+ 	err = pci_request_mem_regions(pdev, i40e_driver_name);
+ 	if (err) {
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
