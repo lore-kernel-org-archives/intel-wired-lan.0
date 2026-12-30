@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48641606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Wed, 30 Dec 2026 18:25:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0F4606A683
+	for <intel-wired-lan@archiver.kernel.org>; Wed, 30 Dec 2026 18:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=brQafBPu;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k6tZAzYM
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=4mQA3St9;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zrp3twA0
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2080B4034A;
-	Wed, 30 Dec 2026 18:25:24 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 58ADA4034A;
+	Wed, 30 Dec 2026 18:25:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nEfRZDeAWydS; Wed, 30 Dec 2026 18:25:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org C7A794054E
+ id qDVMIJfD7tyt; Wed, 30 Dec 2026 18:25:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 05C994054E
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798655122;
-	b=drvpSIu0wqhbLkoKuKYHyM1/bv0C1gkz0E89HzKpeW2R6jXTw1mUmFyYQGbndHpKczqD
-	 MTLz2zr0cLoXWc0YuQ8yqctp+oFiNSbf6IYZ2/pkd18kUFRgmcxd5R0LH2ZuCVTADrJwS
-	 D9/P/UDQjZ3tyY3CMlMThP3swxQkoMp1Q9tLwfbarHe4AahbGvSuUo5jcihHSNYIwK2fd
-	 HpCyTEiHyxbKjyM2zVbj+GZ2EzcQCPkqKrA+DRaZn2XFFha6haQB4LSxsknU/G/EtryD7
-	 Yj1p3AIuy6AGexeylgL1FmjfdMy/+LBtLSV6vnsFZyR/FmIhwHzo8J1T7XtbQVgDLEQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798655136;
+	b=qS9V/+BLAW92Eu4GZO5PH6WzMJy3Emutu9rOWX6BU4ZO9aniAL6tTSIvTEOY1jVg9dG0
+	 NHb+G8mq2DCTcomrQf8K/Fd10G/GDzZI6XNN1Bi5lj0yc9W3LKKqcwPpsXvh/rsBTtluk
+	 r472UzmyyNgf4a1iaHjaj6SmBwSsFEN3o0mntfAAgd15oFqcDgZS05wzmZLw0n+rVYd1S
+	 fw0GdAMG59jrQi1yMw00iae0g6yXq47ZD44IPxNsmR+LRqxcnjhI73GJ/rPScnv0xLiJ2
+	 QVXdNrobd5ANuG6U73TtJYRh3cIRtiBPXfTlco0fT1saiygv5ekug8myPCHIVC7QaSw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798655122;
+	c=relaxed/relaxed; t=1798655136;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,99 +32,99 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Subject:From:To:Cc:Content-Type:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=clTI7Wg3NN0uB6lgP/1N8Lcu2zcWlKXe8BuF2NyR6x0=;
-	b=pbjzW35Z+P8/ADz1jkqzYFMp1BNGYRbsHwmxBJIBZU1h7WKdSW9busRM0oaaVl4EEDyI
-	 P3cyjx2Zqlfi5KIuZUhI+fzgztvEfkJdtSAvU/GeI4N2CGb8XXs588zWmm6kD/s7IaP7C
-	 0mTrGc00/aBcsw8FixjahbLoDn6c4uIcxVTTQ0RlAKDDDYZ8JiZwUnGokSvQo3Wa5RgfE
-	 ck34nubRpfTfZrFBFnmDaHhWbAAwUkTYxDvqOXhiY72w/LiKydBGHWADqN4AD9Md3k3+X
-	 zqh2Epo4E3FEyWb1KhCrbY+fWV4Tijd+fpujB0AM+V/lFPHJaC5iEYx79BYf9xWMv5w==
+	bh=JH6fq+TBmlyMOxd/ha5lEex5On6siP40ytoGs7p456Q=;
+	b=QeYKED10uibKckiNT2dHiMat7SsQ7f7iD+iQ21KiztTYJuLZifeXC5I5dJBupijoaF6s
+	 Ml8p9EPaG5jBcIFGMHHE5qup0wq2JSLMR/wCtuidcnIknh8rXAeyZG22n1feRM/5A7np4
+	 3ZDWAvZZYAr30bBYNItjDIwIb5EM42eOWYNwJC3H5sBEZUjBEs+o3jWR8EbwfI6mwvJZl
+	 TgNOulJddmWe26adSVW9BedSaHZ+6frjD2edtnCTzXarWnE/+NKhYkY9xgmBRK2b2x3Xi
+	 9DhNb9clJrKiV3T+Jx287WWHq8nvOig12O+PTX6HerYCDpjMyXD7VByH+ekYj1a/Wmg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798655122;
-	bh=clTI7Wg3NN0uB6lgP/1N8Lcu2zcWlKXe8BuF2NyR6x0=;
+	s=default; t=1798655136;
+	bh=JH6fq+TBmlyMOxd/ha5lEex5On6siP40ytoGs7p456Q=;
 	h=Date:Subject:From:To:Cc:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=brQafBPuxFgeTwtTDz5y2L2ba+vri8WhKiEnQuPLzmDjQzyaWAAACqYQlxd+GcBtR
-	 NBmoD1BvHfzvB58R9MtVj9mCv1B3aUTnIsisD+yWZ/Yq6ibD5iGoDv3ljQe2FRMEj5
-	 BEaSyQx9zedA1FLwS8gzNVYw14JomfyO70ADG6hMrKWk6lcoIOOLhD3sW0qvPAslOq
-	 HArRdTo1lKemuTQ3eFvC8PCKy6T/2eOMwvOGdDwKQdb/FIGS9Fmy+xfKvIISEodiiM
-	 iHHBwPXV7xs8ScJeAe4+aTlWXI+tf018ZSFw2MX+lJDaE13puSXY+VcgFSME7ScX2g
-	 B95oBSY8nDV8g==
+	b=4mQA3St9AheFm0XVHxME7TFLqlb7uP6ZL2ylFKjzI8pvRG8HDip3Fsu/QH1q7tRDw
+	 mYSYMJukLRcJAiJiiUMAlsYzhlwtxIZcKI0IoLlEXRBMLw1aPBVolpX5d9+TR+HW0u
+	 xitPEvLKniG40/JatPYN8IOVrpa7NZxWwQLCW5wr7ueTB9BgHsqU5PiJ0JOlkKG3li
+	 wevPUsKDjiwLtRK3+zD83JBBtafYBAKLdpLDLdLmYfYFJJNKZ4YQLGK6Z6ndqptgV1
+	 qeWupwP0m6VyG1uxVRjOXtrofcxyChOht5hbPRPYiQ9uXAByvsxlJXfETwjLtiar3L
+	 x2nl3YL9faIGQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C7A794054E;
-	Wed, 30 Dec 2026 18:25:22 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 05C994054E;
+	Wed, 30 Dec 2026 18:25:36 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 0FC5D760
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:25:21 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 2D9D3760
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:25:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 013724005B
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:25:21 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 1267540079
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:25:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8z3hTNj02cT1 for <intel-wired-lan@lists.osuosl.org>;
- Wed, 30 Dec 2026 18:25:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org C691D40079
+ id PXu1M3XQCgGy for <intel-wired-lan@lists.osuosl.org>;
+ Wed, 30 Dec 2026 18:25:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org DE2F04005B
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1248"
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1345"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1248; helo=mail-dl1-x1248.google.com;
- envelope-from=3juw1awskafwleif6bg8s8laiiaf8.6ig@flex--rkolchmeyer.bounces.google.com;
+ client-ip=2607:f8b0:4864:20::1345; helo=mail-dy1-x1345.google.com;
+ envelope-from=3mkw1awskagkyrvsjotlflynvvnsl.jvt@flex--rkolchmeyer.bounces.google.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=google.com header.i=@google.com
- header.a=rsa-sha256 header.s=20260707 header.b=k6tZAzYM
-Received: from mail-dl1-x1248.google.com (mail-dl1-x1248.google.com
- [IPv6:2607:f8b0:4864:20::1248])
- by smtp2.osuosl.org (Postfix) with ESMTPS id C691D40079
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:25:19 +0000 (UTC)
-Received: by mail-dl1-x1248.google.com with SMTP id
- a92af1059eb24-1b5fdc87a7eso7599488c88.1
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 10:25:19 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=Zrp3twA0
+Received: from mail-dy1-x1345.google.com (mail-dy1-x1345.google.com
+ [IPv6:2607:f8b0:4864:20::1345])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id DE2F04005B
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 18:25:32 +0000 (UTC)
+Received: by mail-dy1-x1345.google.com with SMTP id
+ 5a478bee46e88-38aa7b42477so1488047eec.1
+ for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 10:25:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1798655119; x=1799259919; darn=lists.osuosl.org;
+ d=google.com; s=20260707; t=1798655132; x=1799259932; darn=lists.osuosl.org;
  h=content-type:cc:to:from:subject:message-id:mime-version:date:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=clTI7Wg3NN0uB6lgP/1N8Lcu2zcWlKXe8BuF2NyR6x0=;
- b=k6tZAzYMPLkRE7U3rNjml+Y6wzOKvjpsgWrpAyczZoL1yJzvvTxy05qUR9X9bvpr96
- F+WK43Y5NsCJCb287UOWLl/+ieWqr4EhF0cs6yEaPZbbOOqCEPzXL23Vi+CC8YvilyDF
- UDHO8OC09CXj/hVo8aVbPpQyZdkAUNIbf7Oiph9bWbwm8BBA+h5O8qZVAmfjxakvDQ/f
- 87kELvowQ9KzepSYzHuBiiXF4Byguu4E4tM2yCJ3QHm6J3wLv2uBTIk3caQhzMoySnYw
- I3kkbG0MChOpMxAIGBq+c9dE/nU6+RbTdLiWtkL8euyoWS2roKJAGJeTrIJSd4v7tVHs
- Sntg==
+ bh=JH6fq+TBmlyMOxd/ha5lEex5On6siP40ytoGs7p456Q=;
+ b=Zrp3twA0InpgTqYdvBZsRFMjXldCm2Ambz6VfoHhbnEWXkE+AZxn9pM6K7GWZxvoi2
+ Vadhg0oQhwASMgxx4/FMl45j7Jj2NgLr6agELokAPXOGOGm3/IdXeu059WT5AwzIvmGj
+ nFumx6pGM+5h/jy4QboJx/ceBSQ+DmX7hDIYX29Tx/zzXn5iN7n4X9qEKKsgJyVNK/E+
+ 9DaELxWXfvlrxQP4QDa+j3i1yntXNsN736vJVvN1KrvdxYPM/NZ9ZZYEC0yFc2zpqiVr
+ 7dX5Vz72Et7nR+K+fVg+6z0Xz+aF34LFa9+3k3aroFOG3EHlGER1QYlxsq9BoPhPCq3Q
+ B0Bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798655119; x=1799259919;
+ d=1e100.net; s=20260707; t=1798655132; x=1799259932;
  h=content-type:cc:to:from:subject:message-id:mime-version:date
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=clTI7Wg3NN0uB6lgP/1N8Lcu2zcWlKXe8BuF2NyR6x0=;
- b=ZDn/l2gmfE+Okpu1wpnwtYFyfp2T3JdjsPV+8z8SH8tMZL5QBTfnQeKfp29MqH17Gm
- mEUzAPO0Yb+gCS9N89UvlFsUGQEPypkKJbT7XjKl7GYAOT2TNsLuzQMau3QYt5OLitCO
- oViPcm28FqT7dblkZRUrqbCbvr3V8RrkcqEU2JyT9uPE7CCMjb2ZnebLcqODaYeD1/SE
- M9QeCZrLL7x2yHV2wkOI+jkTzEdUjo/a0AqC1t35hGeRcIw6kheVfEcn9FqnwG9F/hIV
- Hf88+t+GX7cc3iWICegKigUQqqy8WwPhERMAqW6xNTAhUgRY/sWq6fvMjZ76qM1zHkJn
- SZ1g==
+ bh=JH6fq+TBmlyMOxd/ha5lEex5On6siP40ytoGs7p456Q=;
+ b=FUe2yqa9gr0jCT9sg0rnJf7zv631MaXGhd6AgX+ZRIE82CXmg2fAKNZqYi3Y8f4jf1
+ MrjpZd3OAsPW2v6Ssk3XsLK0HjBN77Ov7tZirCBd0+45AI+ZyVTxY8doSuXgz/mG1tEf
+ 7In2sHoEiNXAZncOUu2l7M7JxkxEPsJ/9YIYL9QfTBqLAHRPLF2AIz2n8NqsT5WM3oQK
+ Ub94PinNpD8HSCZh8XQoYqQCXIifAzGzNofSvQLFjg5Hwytxo3I7uSSGL1eVxWFXPl7K
+ UU0hk49m85CwWwUNze/UWkYXYiXPpVL+ezhgBkepsSMmGdkde5gbf2igX+Zx+Uc6uFcc
+ wgZw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHclnr/y3Lop9LrR7L4DlyETMfcVx99D28X58JBKFTeekIW7ztddazCsWWKcDL5zGsYmPpPW2zZo9mt6dTbYzU=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uFdTyecNOXHIMhsBeBm2NC051sG4DorN9quYS7PXlBolXkf64KU
- 43iem7GXrsKLAxf9vM9hEq7YCcTo6x4XouiY+MWfh4eEeGDkQpit7V60nJDkCAnTqYGaDEVwkn9
- SzFEAyYDu8MdgcT4Wnx8ipkjM
-X-Received: from dlgu32-n1.prod.google.com
- ([2002:a05:701a:cc20:10b0:1b6:2474:edbf])
+ AL+hErH4j4aWw0n6aWjPjsI05b/S+ApmJODJFbHn3oeU5LF99xP84H3Tw/fMKbS7BfE7u2+SmG20CS465cu+ely5DGo=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uElY3rr/ydf6dudTJLxTMlLfDugllwCe1dRMonWhEAfoQiOBOUp
+ 8K5Sy1ssOFsJPvb80NruwP++9Wk1M1iWgw6XPs9uU2lB3D/olnqjCIJjBv4knPSmts4TWFxppsf
+ 5EwIE+NVijNJJes2hGCnBzeNJ
+X-Received: from dldyr27-n1.prod.google.com
+ ([2002:a05:701b:451b:10b0:1c6:431:4d81])
  (user=rkolchmeyer job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:b150:20b0:1c4:b62b:d6df with SMTP id
- a92af1059eb24-1c9b893f53cmr25953251c88.31.1798655117982; 
- Wed, 30 Dec 2026 10:25:17 -0800 (PST)
-Date: Wed, 30 Dec 2026 10:25:02 -0800
+ 2002:a05:701a:695d:20b0:1b4:fa58:9d3 with SMTP id
+ a92af1059eb24-1c9b731b834mr24169589c88.24.1798655130238; 
+ Wed, 30 Dec 2026 10:25:30 -0800 (PST)
+Date: Wed, 30 Dec 2026 10:25:25 -0800
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230182504.1117948-1-rkolchmeyer@google.com>
-Subject: [PATCH 6.18] idpf: avoid calling get_rx_ptypes for each vport
+Message-ID: <20261230182527.1119071-1-rkolchmeyer@google.com>
+Subject: [PATCH 6.12] idpf: avoid calling get_rx_ptypes for each vport
 From: Robert Kolchmeyer <rkolchmeyer@google.com>
 To: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Sasha Levin <sashal@kernel.org>
@@ -181,41 +181,42 @@ Signed-off-by: Joshua Hay <joshua.a.hay@intel.com>
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Tested-by: Samuel Salin <Samuel.salin@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-[ rkolchmeyer: Backported to 6.18.y to fix a double-free of
+[ rkolchmeyer: Backported to 6.12.y to fix a double-free of
   vport->rx_ptype_lkup introduced by f6242b354605 ("idpf: fix memory
   leak in idpf_vport_rel()") when idpf_decfg_netdev() races with
-  idpf_initiate_soft_reset(). Resolved context conflicts in
-  idpf.h, idpf_txrx.c, idpf_virtchnl.c, and idpf_virtchnl.h. ]
+  idpf_initiate_soft_reset(). Resolved context conflicts in idpf.h,
+  idpf_lib.c, idpf_txrx.c, idpf_virtchnl.c, and idpf_virtchnl.h (no
+  idpf_ptp_init() or idpf_idc_deinit_core_aux_device() in 6.12.y). ]
 Signed-off-by: Robert Kolchmeyer <rkolchmeyer@google.com>
 ---
  drivers/net/ethernet/intel/idpf/idpf.h        |   7 +-
- drivers/net/ethernet/intel/idpf/idpf_lib.c    |   9 -
+ drivers/net/ethernet/intel/idpf/idpf_lib.c    |  10 +-
  drivers/net/ethernet/intel/idpf/idpf_txrx.c   |   4 +-
- .../net/ethernet/intel/idpf/idpf_virtchnl.c   | 314 ++++++++++--------
+ .../net/ethernet/intel/idpf/idpf_virtchnl.c   | 312 ++++++++++--------
  .../net/ethernet/intel/idpf/idpf_virtchnl.h   |   1 -
- 5 files changed, 178 insertions(+), 157 deletions(-)
+ 5 files changed, 178 insertions(+), 156 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/idpf/idpf.h b/drivers/net/ethernet/intel/idpf/idpf.h
-index 562fe26ae4629..5123a8db15dfd 100644
+index 55b43a27f106d..db1684352b08a 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf.h
 +++ b/drivers/net/ethernet/intel/idpf/idpf.h
-@@ -336,7 +336,6 @@ struct idpf_q_vec_rsrc {
+@@ -288,7 +288,6 @@ struct idpf_q_vec_rsrc {
   * @rxq_grps: Total number of RX groups. Number of groups * number of RX per
   *	      group will yield total number of RX queues.
   * @rxq_model: Splitq queue or single queue queuing model
 - * @rx_ptype_lkup: Lookup table for ptypes on RX
-  * @vdev_info: IDC vport device info pointer
   * @adapter: back pointer to associated adapter
   * @netdev: Associated net_device. Each vport should have one and only one
-@@ -384,7 +383,6 @@ struct idpf_vport {
+  *	    associated netdev.
+@@ -327,7 +326,6 @@ struct idpf_vport {
  	u16 num_rxq_grp;
  	struct idpf_rxq_group *rxq_grps;
  	u32 rxq_model;
 -	struct libeth_rx_pt *rx_ptype_lkup;
  
- 	struct iidc_rdma_vport_dev_info *vdev_info;
- 
-@@ -639,6 +637,8 @@ struct idpf_vc_xn_manager;
+ 	struct idpf_adapter *adapter;
+ 	struct net_device *netdev;
+@@ -535,6 +533,8 @@ struct idpf_vc_xn_manager;
   * @vport_params_reqd: Vport params requested
   * @vport_params_recvd: Vport params received
   * @vport_ids: Array of device given vport identifiers
@@ -224,7 +225,7 @@ index 562fe26ae4629..5123a8db15dfd 100644
   * @vport_config: Vport config parameters
   * @max_vports: Maximum vports that can be allocated
   * @num_alloc_vports: Current number of vports allocated
-@@ -697,6 +697,9 @@ struct idpf_adapter {
+@@ -590,6 +590,9 @@ struct idpf_adapter {
  	struct virtchnl2_create_vport **vport_params_recvd;
  	u32 *vport_ids;
  
@@ -235,10 +236,10 @@ index 562fe26ae4629..5123a8db15dfd 100644
  	u16 max_vports;
  	u16 num_alloc_vports;
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index fd41d4bba8e7a..bdd128a88086b 100644
+index b7da39ba06169..fc9d8a9d6f9b5 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -1050,9 +1050,6 @@ static void idpf_decfg_netdev(struct idpf_vport *vport)
+@@ -973,9 +973,6 @@ static void idpf_decfg_netdev(struct idpf_vport *vport)
  	struct idpf_adapter *adapter = vport->adapter;
  	u16 idx = vport->idx;
  
@@ -248,16 +249,17 @@ index fd41d4bba8e7a..bdd128a88086b 100644
  	if (test_and_clear_bit(IDPF_VPORT_REG_NETDEV,
  			       adapter->vport_config[idx]->flags)) {
  		unregister_netdev(vport->netdev);
-@@ -1108,8 +1105,6 @@ static void idpf_vport_rel(struct idpf_vport *vport)
- 	adapter->vport_params_recvd[idx] = NULL;
- 	kfree(adapter->vport_params_reqd[idx]);
- 	adapter->vport_params_reqd[idx] = NULL;
+@@ -1033,8 +1030,7 @@ static void idpf_vport_rel(struct idpf_vport *vport)
+ 		kfree(adapter->vport_config[idx]->req_qs_chunks);
+ 		adapter->vport_config[idx]->req_qs_chunks = NULL;
+ 	}
 -	kfree(vport->rx_ptype_lkup);
 -	vport->rx_ptype_lkup = NULL;
- 
++
  	kfree(vport);
  	adapter->num_alloc_vports--;
-@@ -1683,10 +1678,6 @@ void idpf_init_task(struct work_struct *work)
+ }
+@@ -1573,10 +1569,6 @@ void idpf_init_task(struct work_struct *work)
  		goto unwind_vports;
  	}
  
@@ -269,10 +271,10 @@ index fd41d4bba8e7a..bdd128a88086b 100644
  	vport_config = adapter->vport_config[index];
  
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-index 8042254f08856..29c57322a7af8 100644
+index f085d3d9eb541..6f4723a7db793 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-@@ -1792,6 +1792,7 @@ static int idpf_txq_group_alloc(struct idpf_vport *vport, u16 num_txq)
+@@ -1371,6 +1371,7 @@ static int idpf_txq_group_alloc(struct idpf_vport *vport, u16 num_txq)
   */
  static int idpf_rxq_group_alloc(struct idpf_vport *vport, u16 num_rxq)
  {
@@ -280,7 +282,7 @@ index 8042254f08856..29c57322a7af8 100644
  	int i, k, err = 0;
  	bool hs;
  
-@@ -1883,6 +1884,7 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport, u16 num_rxq)
+@@ -1462,6 +1463,7 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport, u16 num_rxq)
  
  			if (!idpf_is_queue_model_split(vport->rxq_model)) {
  				q = rx_qgrp->singleq.rxqs[j];
@@ -288,7 +290,7 @@ index 8042254f08856..29c57322a7af8 100644
  				goto setup_rxq;
  			}
  			q = &rx_qgrp->splitq.rxq_sets[j]->rxq;
-@@ -1893,10 +1895,10 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport, u16 num_rxq)
+@@ -1472,10 +1474,10 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport, u16 num_rxq)
  				      &rx_qgrp->splitq.bufq_sets[1].refillqs[j];
  
  			idpf_queue_assign(HSPLIT_EN, q, hs);
@@ -297,14 +299,14 @@ index 8042254f08856..29c57322a7af8 100644
  setup_rxq:
  			q->desc_count = vport->rxq_desc_count;
 -			q->rx_ptype_lkup = vport->rx_ptype_lkup;
+ 			q->netdev = vport->netdev;
  			q->bufq_sets = rx_qgrp->splitq.bufq_sets;
  			q->idx = (i * num_rxq) + j;
- 			q->rx_buffer_low_watermark = IDPF_LOW_WATERMARK;
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index 7d9c46ab0ca5f..3bd2dadf02944 100644
+index a4c04a7bac975..1215dbb11b8a2 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -3025,34 +3025,143 @@ static void idpf_finalize_ptype_lookup(struct libeth_rx_pt *ptype)
+@@ -2552,34 +2552,143 @@ static void idpf_finalize_ptype_lookup(struct libeth_rx_pt *ptype)
  	libeth_rx_pt_gen_hash_type(ptype);
  }
  
@@ -464,7 +466,7 @@ index 7d9c46ab0ca5f..3bd2dadf02944 100644
  		return -ENOMEM;
  
  	get_ptype_info = kzalloc(sizeof(*get_ptype_info), GFP_KERNEL);
-@@ -3093,154 +3202,61 @@ int idpf_send_get_rx_ptype_msg(struct idpf_vport *vport)
+@@ -2620,154 +2729,61 @@ int idpf_send_get_rx_ptype_msg(struct idpf_vport *vport)
  
  		ptype_offset = IDPF_RX_PTYPE_HDR_SZ;
  
@@ -614,11 +616,10 @@ index 7d9c46ab0ca5f..3bd2dadf02944 100644
 -					break;
 -				}
 -			}
--
--			idpf_finalize_ptype_lookup(&ptype_lkup[k]);
 +			idpf_parse_protocol_ids(ptype, &rx_pt);
 +			idpf_finalize_ptype_lookup(&rx_pt);
-+
+ 
+-			idpf_finalize_ptype_lookup(&ptype_lkup[k]);
 +			/* For a given protocol ID stack, the ptype value might
 +			 * vary between ptype_id_10 and ptype_id_8. So store
 +			 * them separately for splitq and singleq. Also skip
@@ -654,7 +655,7 @@ index 7d9c46ab0ca5f..3bd2dadf02944 100644
  /**
   * idpf_send_ena_dis_loopback_msg - Send virtchnl enable/disable loopback
   *				    message
-@@ -3540,6 +3556,13 @@ int idpf_vc_core_init(struct idpf_adapter *adapter)
+@@ -3043,6 +3059,13 @@ int idpf_vc_core_init(struct idpf_adapter *adapter)
  		goto err_intr_req;
  	}
  
@@ -665,10 +666,10 @@ index 7d9c46ab0ca5f..3bd2dadf02944 100644
 +		goto intr_rel;
 +	}
 +
- 	err = idpf_ptp_init(adapter);
- 	if (err)
- 		pci_err(adapter->pdev, "PTP init failed, err=%pe\n",
-@@ -3557,6 +3580,8 @@ int idpf_vc_core_init(struct idpf_adapter *adapter)
+ 	idpf_init_avail_queues(adapter);
+ 
+ 	/* Skew the delay for init tasks for each function based on fn number
+@@ -3055,6 +3078,8 @@ int idpf_vc_core_init(struct idpf_adapter *adapter)
  
  	return 0;
  
@@ -677,19 +678,19 @@ index 7d9c46ab0ca5f..3bd2dadf02944 100644
  err_intr_req:
  	cancel_delayed_work_sync(&adapter->serv_task);
  	cancel_delayed_work_sync(&adapter->mbx_task);
-@@ -3611,6 +3636,7 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
- 	idpf_ptp_release(adapter);
+@@ -3106,6 +3131,7 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
+ 		idpf_vc_xn_shutdown(adapter->vcxn_mngr);
+ 
  	idpf_deinit_task(adapter);
- 	idpf_idc_deinit_core_aux_device(adapter->cdev_info);
 +	idpf_rel_rx_pt_lkup(adapter);
  	idpf_intr_rel(adapter);
  
  	if (remove_in_prog)
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-index f58be7329a4fa..6ea5532803317 100644
+index 83068c65f9511..b317b3c3724da 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
 +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-@@ -190,7 +190,6 @@ int idpf_set_promiscuous(struct idpf_adapter *adapter,
+@@ -61,7 +61,6 @@ int idpf_set_promiscuous(struct idpf_adapter *adapter,
  			 struct idpf_vport_user_config_data *config_data,
  			 u32 vport_id);
  int idpf_check_supported_desc_ids(struct idpf_vport *vport);
