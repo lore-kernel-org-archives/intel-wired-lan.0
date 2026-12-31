@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390DA606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Thu, 31 Dec 2026 05:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F352F606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Thu, 31 Dec 2026 05:10:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=PJHOcXan;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3ikD5Hg
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=JhvcWbOu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0qslkkN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 178A460712;
-	Thu, 31 Dec 2026 05:10:21 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D3867605A9;
+	Thu, 31 Dec 2026 05:10:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ln8qoVX5tN5F; Thu, 31 Dec 2026 05:10:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7E37F606F7
+ id wjANi4qfjDHt; Thu, 31 Dec 2026 05:10:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 4BA0E60702
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798693820;
-	b=Nk3acMHY8s6e0kxE3Qkexnh/wprKhKeIjge3k1Gq+T72XH8U19uMME3LF6X2qKzqwfPO
-	 KHQIYVpFHTIcrxrdbSmN7s36owe8sHznbqdnh51LNSnsY2P4hR3BJ/FqVqOQw5kOUNVwq
-	 OQwODEA7+X2wty17HFEihvVoo0BuxMHaz15Ul+anKf+FuwniEaW0+eMfiSyXaxkPeFgaH
-	 eK/3kHj1HuJNwQjeV2CSCH0USAiZ0ZKPX67PkJFvPNV/Itt2bt3t2jhYP7Hhj3XZvtR/C
-	 lABfghmbO0GZKHDI8LoHDcOhpaUY8SSnNQdzwX8ignT6BZWBpZD7yhmYWxurk37kEMg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798693829;
+	b=OXXdRC2jYe5iCBB4I+DJAt3/Z17hmhR8SE7bAUQsTDOTh18g96rD/9FwwID/27C4mblk
+	 /BM9N9y4+npqr1ldQJC6gU4n0yVeOBCmqYi7vpJw9F4m7wp2MVYlx80aNaYVDWFeZHQ1N
+	 zCnvPk0fC2l1OJP9yWISL4kfaeZYKpjXFxK4uVnsLLiGtHLCz3TntSoCO2GiScXAL1INF
+	 n4eStyYkoHXJF8K7rGSGNvy1KFpb4uHFMzD7wBpPURBdO1bXfLWWBeKOUDNyjMsNWb9d+
+	 8bmciRYOul67G7flI2szEDv24/VkyQR5s43DGtSxqOKogTvist2nw+rIHDCrNxXN1UA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798693820;
+	c=relaxed/relaxed; t=1798693829;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,72 +33,70 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
 	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
-	b=hvtRI7zTziwPk7YiZcNuqa1fV0cVTDA7LJghSV67UMSevwuQbxpdEOhqeQ8nFxpct/NZ
-	 NOD/nWdrGkoXdEC+hAWS3gFQSDiUXnkeayDm2H9aMqZKwmbvXZmjLLWqn+leTxUYcEGBf
-	 rpRPIz/GWbddv3+Y2SLTAl+ELfB8WE5/I17x4Fp+4Pr2XASkonytmIxa669ua1QLQ+s9S
-	 vjcsSnRo8muN6P7cCIRrSPDxmKNi6A2nEsoJYpyaxxFZ6FEaJB7faIx0qR1FmcRJhejAg
-	 QmMiFSQWl3MJLTs3D3lXzulXf2+31O6HsS6hQ3U74LiJklWh3VapCBShVQXDVL/BT+g==
+	b=OHQlsIA+TLfs7OZKDKThO/d7M7bkI56lxuiVXwXxnq1BBFc8f2+KrzwGkBLxWfgkMwHI
+	 WYXU9pYbhHxiFAtuh8VpmyWOcODTlgHI/7avPMFbAoJyF9jG5dXiXApjHdWbgfY1X0TPA
+	 v9HYGe4iXSVhvM8rZsHPSgnO/DjoI/csrNKS98KJFwUxuk0RpnoMtceCsOdME8eKOxDSn
+	 MRDTtutwdODzPR4eUuk8VgTQpCGAGHBLxAp+i1R1vsOcr+uKbaV4L7i9ifa3pbSkWfnMG
+	 BxbzaLPJOpkh1/t8qdhTp8yx7zVL/daKm+CrFosXf8koFnq0eeoZJt7vD8aL80+SSaQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3ikD5Hg;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798693820;
+	s=default; t=1798693829;
 	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=PJHOcXanPn0TmsfHYK60mPZ3SbhlK06ylpiUtyg3ISWTb/DRqFzgLwu0wNMEZteOL
-	 FVs+ZE2g6wsqvhyDYRpjJIfPBkHSzNPxsS22X9NVpGnIt+VeLKBOK4ZG1Ym+9pTpUU
-	 khPcJNdRxPE9QxgoALvJZrZQgqMJxNjdp6kWq6u4KkGJpSLUcGP+HCCDnd/bsrkc3H
-	 adh3C5oT0QRmGZ+P+mEae65gHzCJvozOQP53IVuMcr60dDnRp7AJuO1YRoSWbQYezB
-	 kjRjj1ADIEZsSdmmeqOSZDDfoOzS7mrk7DAFHBoDQ4Dj4gfCKbMp7r820M4vlAZuT2
-	 okNFowLsQx5xg==
+	b=JhvcWbOu8fMCnOr+GLRo0x1JnGMxhFuDzuG7jc41JK8O+5T01CeBQX0xTrSpBEqNK
+	 GgezA2a+lHduMd3AZ4ySHxuvIvZtXaqWhJt3HBC5ylW/upxtJ3jekhF3d0mD7olSI+
+	 7So4qI2bFPhOc/g18Iu5ATUdvHvSqt1BKo3tw6t2cvwHPNTSKuRIP0sgu1Fyaikh0O
+	 0E3VQbocU+7G319B2nPz9LLuJ+YSqfq3ptl9RuqwghjCWEXi5AU/aBj5eHvWIH55CH
+	 tOSu73gRY7kHVA8OJI0FfKdRkr3WwSNm3uNlGufFC+Eubwc3FoXCLRRKRL4ItpQivs
+	 Blxp8AoYdZSdQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7E37F606F7;
-	Thu, 31 Dec 2026 05:10:20 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id DF58A448
- for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 05:10:18 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4BA0E60702;
+	Thu, 31 Dec 2026 05:10:29 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0E5943D9
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 05:10:28 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C542C606F7
- for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 05:10:18 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 0BC4C40149
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 05:10:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vZGC7DozeT39 for <intel-wired-lan@lists.osuosl.org>;
- Thu, 31 Dec 2026 05:10:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 0CBF4605A9
-Authentication-Results: smtp3.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id NnSWRzbKWLiH for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 31 Dec 2026 05:10:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 568D94007C
+Authentication-Results: smtp2.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
  envelope-from=netdev-bot+sinfo@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=R3ikD5Hg
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 0CBF4605A9
- for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 05:10:17 +0000 (UTC)
+ header.s=k20260515 header.b=T0qslkkN
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 568D94007C
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 05:10:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 983D540237;
- Thu, 31 Dec 2026 05:10:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53AE1F000DB;
- Thu, 31 Dec 2026 05:10:15 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id EE7CB60CB8;
+ Thu, 31 Dec 2026 05:10:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB6F1F000DA;
+ Thu, 31 Dec 2026 05:10:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798693816;
+ s=k20260515; t=1798693824;
  bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=R3ikD5HgKQpxQsiJ/Mvh2ESg+l4EjWgEaE0DbDfJ0PRXzmry/9ArAsWYb9EV0nFNI
- V0fEkrUn0kUXG9DGKUxviqjBAjLyMnFiWHbBZ4mJ5gxXqqN8j/tkONYy+Ag8yObp2w
- G5mkXuuJ/gVHynZtYEktwZ7YBgeI3lJYQfroTBMAJTCijOv0vY7B4zgD7dR1uNuPKR
- u/FUUMciaTX5mPAMhHKeks7NRhMv96IRmvH1KdvrtinJzhiNpMy7gzK39A4YoK5ncJ
- /2AHJNlw8c4SDtxUHbcFugffWLheRJFUprpZ70mSH4AzJIp3pQknO7tOtH8NgL+xVF
- KwYOpcLFQ/Aiw==
+ b=T0qslkkNqTXX26IxWmguPEv90096W1u/hzKEEDggPNWMGmYpp/TuMODg9TTYu+myp
+ tTaIuFZjbdOcQ6zryt6uRmPUmVDbVu4G8Y1/IyZa2qo/n5J6T1xCczW9vL/Z69gNMp
+ BUuhihe+F94240jSCOPeBIyEKyzM3yp5TIQ0RBViCvwR1KbrJWX0M+SaF45Em0QMgl
+ mK9flcMsUkSMZd8GMHlHwXgMt8U6speOXymkIfPHNFMbqD80u1po5L9V3+uh0pZWm0
+ o5ql6L7LCvAi5wTPpc/aYV4z7fz9PRpHNEwKWsCXTfEDi1tXIHiUVFS1lOk7JuqR3F
+ rxMmsgbfxJmZA==
 From: netdev-bot+sinfo@kernel.org
 To: Jaeyeong Lee <lee@jaeyeong.cc>
 Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
@@ -110,13 +108,12 @@ Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
  Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net v2] ixgbe: match redirect targets by net_device
- identity
-Date: Thu, 31 Dec 2026 05:10:15 +0000
-Message-ID: <179869381545.3287.11901277389902523634@kernel.org>
-In-Reply-To: <20261231.bug110.v2.signoff.5944b21b86de798d@jaeyeong.cc>
-References: <20261227.bug110.abb9718387bc16c1@jaeyeong.cc>
- <20261231.bug110.v2.signoff.5944b21b86de798d@jaeyeong.cc>
+Subject: Re: [PATCH net v2] ice: identify the eswitch bridge by its net_device
+Date: Thu, 31 Dec 2026 05:10:23 +0000
+Message-ID: <179869382363.3287.7093314743148017495@kernel.org>
+In-Reply-To: <20261231.bug111.v2.signoff.c9cfbdb65dc6e0df@jaeyeong.cc>
+References: <20261227.bug111.29bea53652b66aca@jaeyeong.cc>
+ <20261231.bug111.v2.signoff.c9cfbdb65dc6e0df@jaeyeong.cc>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -134,8 +131,8 @@ List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
 X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS
-	autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
