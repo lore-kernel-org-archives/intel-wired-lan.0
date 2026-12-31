@@ -2,139 +2,155 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F8A2606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Sat,  2 Jan 2027 14:11:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7A5606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Sat,  2 Jan 2027 14:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=K6IWUidv;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FNsGsG4f
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Xl1B5Thp;
+	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=bokS7rR5
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 632DB808AD;
+	by smtp1.osuosl.org (Postfix) with ESMTP id EE765808AF;
 	Sat,  2 Jan 2027 14:11:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LC1Mx2mVnhfs; Sat,  2 Jan 2027 14:11:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org EB20580838
+ id ooi2JpVoNnIY; Sat,  2 Jan 2027 14:11:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 62E1780887
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798899107;
-	b=G9yhET8SRWrnQyCCvH9cL2KSKW8IFxNA5fnbFNOlVw83qqqknZFb/mW0vMcBXJT/gblq
-	 Fa/grMbqIIl0zvdujlCv4TFC1TZ97BwaD5eBS6XRqyPTLYcrQn2r5gFWeydvYN06ZAiyV
-	 EqGlt8vUvCSCfaWH6+D4qgdLm1TI5flSnr107XNj8cd0jh6aEETTdanN2yHeWHF85UC/8
-	 2u/kCV1NoC8hC/i+9K2iwMr9rn34wFwXsWWR9KUR70dl+m7DWDmhv4VDyoT/gi/aNHjOB
-	 l7uRwdNGbGudVxPjBx6Chxh/MnfziwZocB1fgBKb5/dU4iMnwxh2xcNaFnxFmninEQA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798899108;
+	b=EF7otrErJn1Z8WIkEi9fgKFrAz+W+Q9pcl5vkGh4K/SI0oRHxnmEmDgXJ5noK+9vXv61
+	 Mj4/jSXQq2tozqcvhshfTVsa9Fs8D8kZObaFrEKcD2OpD5DGX1WJlfXLr0KbMwVNf5X5Z
+	 7u80HnXglDjXVVvgCdV6StNO2ohEOwx5YxLVvE1d4yO8iO/uu+M7DoWnYRgHQOc+lryfs
+	 fyj3RJDsO2lMs1gl8PqXCbsHxO7iwn97oZ8g46glR7W/mTsgpjQ6ldGiEKFbK8W1LEL+B
+	 tEI1XFWoEBXO7OaRJSIhUwwj72BNKaB7ChhpVUnu/wJMsaRlxccr0fcMVSf+z8QMRxQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798899107;
+	c=relaxed/relaxed; t=1798899108;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=qUEaodrxL24NXRK55lpzrUxJw8ny5I+BaaN825goTbg=;
-	b=DEFvTqylVE9FyvpS1U5YhNiQXx7XCwKeJVuxfy8WvgLm0o+Z3yxEUH2G1stbe9D7nI9L
-	 GEL5lQynS+/cJtWeYKIX3IG7haeRGQqKjfVIerxUokq98FLdExyw37Bybl142r9U5tvMH
-	 tL6Dfv0f8FT9oyKIVNgiH465UC90QQMFu1863RGmPks3RVLJDg1lip+d/9hEUqbi0066i
-	 XA/6M2DseYZCJPfdsz9j0BSXUrMvMDKnU/IAMkP7Sg62QbpAXwYI64osCHKrh7YMmVEnU
-	 kRA/TlVNzLR/gVtIhkqoL+8JePDwOyXluJ60PVYxP+7I4oYagHCq+Vv5RVW7UkO+ByQ==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=+ot5GsO6oCJCOE40WyDwn+wxBkbkaol1EoRUWRAwZuo=;
+	b=gWx3nUCQRCSxwjTEBIEzYXUHg6Nsb8WeSGdEhTDfZtaodyGgLL2Lqulw2bCSWIFgmwFy
+	 hEO4EORKcaaklhQjAH8s/vlpgyF9MyNdwlK33oIisKDF95OJOB00SI3FgXAq4SjgmOyYR
+	 QlxytM1vCpZH9yUYQboScwDp9dgghLeUdGwfg5rPG22WIk4UAlYpzXmCSwdyb5u9Z3YhO
+	 ZkHItuVkkU1nKLAx4tdRaYPCvV1IsQ6/JcObkeaJOTp662i7FxgWJlgslPSkcEE8RZwvO
+	 OhdoV12EIUaD6ynZLEX+t7rSijiv8ehvRPcB/v1uKEkq2RuSSIyjw+VxDczyxrWmxZA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798899107;
-	bh=qUEaodrxL24NXRK55lpzrUxJw8ny5I+BaaN825goTbg=;
-	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	s=default; t=1798899108;
+	bh=+ot5GsO6oCJCOE40WyDwn+wxBkbkaol1EoRUWRAwZuo=;
+	h=Date:From:To:Cc:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=K6IWUidvmbotNY7Idk0Bmo1g3asUjQenzORX9YGVWTARVfOV9NfFJ7JJoNTxx8QNG
-	 6XOnlXBhH1Tx2MGB5qu6OwG3Ywz/DFoPRjw7Ujq2IwKZKJgCNbea5tc6w/RuI78yiM
-	 1E2nXuR0Qx/KctiyUg5k34y3kvvcLEGETD/7f16GUaHl/qXozrTBcF163SzR6K1jf5
-	 AdwuKOZLEVV3feVxVo9ZwTW9pFWuYb5auWVdCZw1qnkWBcT/7RtkfTIRL0KnOe4tyg
-	 BB4zt/4GWPe0luYVQXwtqiDkPXw5fS8Rg+ErQo+9ZJ7y/xDA0JQl+AFYcsei7XhMSO
-	 JOBHbrKOCw/lA==
+	b=Xl1B5ThptHutNKf1j0X/Fxbr/8KQ4/J1povxruWtfu1VwAq3bvpybRSEzGAGWl+Qs
+	 BGEKmU1d0tVy68c61GXvT/iVV6b6oKhoriVZrlPHN48OCOnRQFLcQTHg5o7RcNLkEK
+	 4Mxw1yUjk6GsFHx+tK51NvYlfdE51bhlqnmqA8u0ee9iwlR2aNJzNzq3prt7v0gV3u
+	 ntWXS5rVbWpdjQun5aAm79yadcav/LlUhdLbwiY3HgDinVdUpiFPxJ+dghtIhBs1iP
+	 CLEBZosa1CCvbCfHiq2hI7ZnkG3eNLZsTxBqCQRj94V3UUDYpvTkqT6ZU74eCoadmr
+	 MnfTU+LyDa0wA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id EB20580838;
-	Sat,  2 Jan 2027 14:11:46 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 1DE8DD3
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 15:52:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 62E1780887;
+	Sat,  2 Jan 2027 14:11:48 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id BDC693D9
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 09:33:47 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 0FD0340583
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 15:52:54 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id AF55C60707
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 09:33:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7Z8FbiZZBnmz for <intel-wired-lan@lists.osuosl.org>;
- Wed, 30 Dec 2026 15:52:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 93F2B40576
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::231"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KbVN-xOxlOcj for <intel-wired-lan@lists.osuosl.org>;
+ Thu, 31 Dec 2026 09:33:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org E6F40606EC
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::231; helo=mail-lj1-x231.google.com;
- envelope-from=barto.gabriel@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=FNsGsG4f
-Received: from mail-lj1-x231.google.com (mail-lj1-x231.google.com
- [IPv6:2a00:1450:4864:20::231])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 93F2B40576
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 15:52:52 +0000 (UTC)
-Received: by mail-lj1-x231.google.com with SMTP id
- 38308e7fff4ca-3c2b7c03566so52175731fa.0
- for <intel-wired-lan@lists.osuosl.org>; Wed, 30 Dec 2026 07:52:52 -0800 (PST)
+ client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com;
+ envelope-from=dan@cryspen.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=pereq.eu
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256
+ header.s=google header.b=bokS7rR5
+Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com
+ [IPv6:2a00:1450:4864:20::32e])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id E6F40606EC
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 09:33:45 +0000 (UTC)
+Received: by mail-wm1-x32e.google.com with SMTP id
+ 5b1f17b1804b1-4bf34cbec06so27051995e9.1
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 01:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798645970; x=1799250770; darn=lists.osuosl.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=qUEaodrxL24NXRK55lpzrUxJw8ny5I+BaaN825goTbg=;
- b=FNsGsG4fNOvN6WrCgFomnS2jskSGfofLN3TOwEJh6qTxtGJYul4Xjxr+vZWtxewDa+
- U7lLwbIem/TypEcWNuJsnIoM67Ap3H+RZ0DLVqkLPlGOGhk+pjsM6BvDIsvl4io6UzwM
- FnU4LOurKQGCqdFBkzOPyHb1Rd2RIaQ4PdNzmOUMg0DKhig6AHGJL0PWufGuwORLEgdZ
- EJnGxl/JiEgZmiknfdl7UiP6J3SNrhq5FmNq8DPRskPrXnBAz+sZ5jx7M+MeuY5hfSyt
- PM+6aNdR5z+Sms/lZzmEDREr9f0dblmtMrSfqvpiozi2DwI0HNhoKO5RMEmX0EZvTe3l
- esMA==
+ d=pereq.eu; s=google; t=1798709624; x=1799314424; darn=lists.osuosl.org;
+ h=content-disposition:content-type:mime-version:message-id:subject:cc
+ :to:from:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=+ot5GsO6oCJCOE40WyDwn+wxBkbkaol1EoRUWRAwZuo=;
+ b=bokS7rR5ChTdb1Zs6l53Sn8QN0KIhJLT8suwUNAi1oU7Kgf9x/q5Kz/CVI9TfqtLcT
+ ryh29ml4k4mF01EaIjMcCeDQH4iv0VnmmTZqb8ortX397FVhdB/ZN7SirpFuModjZWna
+ Egb+QglG+9Qu05Yas6zMFV6mjDO38hm++SSGzQvouA02fqlBvxCWhPOeiOx1rT7w3CQu
+ EBQIK2qlh5L88K/w638aqszuAhaMfr+3JvQe0OTXTWU2mY3PjfaQLRXPfdJdgUBXD08J
+ FX803RK3IWTmt67EAYDux7wjwHBSK27XZvXaHKRmWxRD2ksGbFBw0IkobJ+kItAa+VFv
+ Pi3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798645970; x=1799250770;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=qUEaodrxL24NXRK55lpzrUxJw8ny5I+BaaN825goTbg=;
- b=g2vQWlkfDxUgSI8jNWGTKFShJAB1Bdoa5RkjU5yLV0FMhqUocbBpGevJwB3HB2VBNr
- J/Obyl0k/jVHWcrrs93cUrnn012V4A4MnoiEtA4zrm+3fRsQuvFawyMQJCErEU9GC805
- LVPpKMwtwK4GXLLLXA6mCgYh4LotBuroCpFXCBwYnjwfZM5zjFnTSx0vVFhFy7EsAR4M
- zUZHeNChO2VpbGjXH/7YF9jAEfXH1YI8Vh+FP+MMZaQI6e3YqGD76nFFkfd7BQlpYXQ0
- f9pQ8Ec636JlPYa5jZxfjilw51rhWxuuY3Ryh5Nwb2ROQQQ8XlQNk2P4uts/zo5FRXnm
- hPHg==
-X-Gm-Message-State: AB4q+uGf0pSyUbX2jX+zn/J9i0+0ptl+UhCGolzr5aryLM119FrkCbY9
- ZSqNaoPpVRmIDY4cVbpoT+0fiLKhj0yKmUfqZVopzkk6Yihtu44kd8VNM/6v8b4jKH45Wlkfk4F
- diR/noTyzMdaLMzEoe3SOFHrjMoRgwV3Utw==
-X-Gm-Gg: AZFdTZfUSqVsHNmV7yqA3gLc0plyfi/8NsJ9ejU5Lb3wCrjbd7td8cKFdX0rtNkECLk
- wChLZbTcrfSeSvfezg+8iv5NlID8QHFYse3SnrmsTnnhjAfPkYqkQ4VG2o9e3XC/XpHHeTzRe3u
- 06ky64bW6G5UOP8gt7mHrcXqF8D211YG2whXj38dQMbFvHrdc4keA+z4Ybf6I2ImBblzNFwH/5h
- R8x/qhRxSmWlnZGlBuyiwHrbaCc3VNq8OFfFs91xTZUcmbLMxAZNTWm7VdVoKMYYCP2AcB4vsaR
- P+61cVdNnS3I+ykAwWUzAB/5C3+WSgHECREGwxjCQ/8/5L6nEG3De0seoXDQC9YpU3PFCKVAk2S
- fJG2d/2IYp6ebnVmUQc/ld1rYn/Jwo62+bD/Dfj9Usj5w+sWdG+mdKyJUNTjbk9GFqAawI9vkZ3
- 7GvpbLX3vziF7j3xNDOt19/N/g4qWuU8hk2u4lPCc02KGki9Nv6/IVxwDCMLeOUKNMinvWkA==
-X-Received: by 2002:a05:651c:a1b0:b0:3b0:4264:9886 with SMTP id
- 38308e7fff4ca-3c25367f6e6mr58411881fa.6.1798645969606; Wed, 30 Dec 2026
- 07:52:49 -0800 (PST)
-Received: from 101988054943 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 30 Dec 2026 07:52:48 -0800
+ d=1e100.net; s=20260707; t=1798709624; x=1799314424;
+ h=content-disposition:content-type:mime-version:message-id:subject:cc
+ :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+ot5GsO6oCJCOE40WyDwn+wxBkbkaol1EoRUWRAwZuo=;
+ b=cOC42aoVl1WMCwyF9oguN1hR9g7lNBC8TNrcNMTleRNAGgniPGISdrVjWcMdGeaTxb
+ tg3Mpq46vEG7/lG97eOkmoyfB0fb99nX2BmBOMuZTVhOEKe0ndZDadJm6i1waxLBqziB
+ 8R6tyjszgpLkKbEZ7UA8skLHntv6C87uDlthiFlJ1I4jlsuEqLO7FoIpzpJnBh+7k6Em
+ x6Fm8pcvPEhlbWPPzD+xBzBfyEPZtOFgY5ASJXbNLtfYxhjmtsKZM/gPHl3xryZybtcR
+ 0I0T0MivOcl0w8aoU38Y9EL1Xrd8zDQZ+U4SX/5EBddrfi93Bi6LwFl8BMJxxWkxyoMK
+ EIlQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEaCGdUAfFy8jR/cFMWiHSs8/zAVf/SWBCVtMQALtFzcq4uqz8U/Eq78VsAtZQ5ZYxG5Hu15nEJVV86LSLqww0=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uFAzwOnKPtu1Ep2+RId3rd2FNz0GgACvjr3ieTm5kBJA/MbIPzP
+ YrECHmzQjt+ZOPmpVyEb5YiedmY57lMk3DkqcAN1125RFDBYo1QJhonFBbGjfYHPB/E=
+X-Gm-Gg: AZFdTZdvu56Ak1ZFgwGTH2TebhN7fGBhHnMKTE4QzRUMZjlTWmPQdlGmzhe1sZ8vDsC
+ vMQP1I5flaBQThZRyTKAiDdJn+aqVdbBYZ7n56CTY5lpRXbKmQ/lbaRMgpjg0H9L/E+7nR/9Kqc
+ fAMDRetvSg3iRfwNICV+f/WYZG84a/tsaHLCdeCAT6Vn+v9+RPH9kvjhbNRtAgfTB1dbAK/NhnM
+ Da78FiEENYayTh8kN+OUAxh1uZvI8FlDvYg3cEWZmGRN7OnwkFXCHCOW2am6Zbcnx8DGfmHjzRI
+ pictdZ0yb6sMMQvV9f9DbVvcH86eMXzVsyRle8fjbnaRK8YgJhyf1OTCHDqF0o+Phmp24JFccJ0
+ YAy/Lppc5oFf1IAlGiEAAj2xFyaAV6rikQNXeUTeBKLYYUgpg+Ozb08YXaLqqRjg9dXsgrXgeew
+ wSb/hUDAUf49SXX5XWH9eA4fu7x9UrINaQKYikc89mi09+gO3gt778YlGXdXYBM7CTD1SLoupG/
+ gioCVlxQV7KFLvAddwrsGsB3Cy8yIUdDiTCYcNuDJfzRR8xWOSK3NwbbjmYDxqrgndT7o6I4Tdo
+ CGwFXKc2BACJYdseV74r8gg3D3zq9emO7gf/fSbm
+X-Received: by 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id
+ 5b1f17b1804b1-4bdcf8bd5f0mr472643875e9.7.1798709623647; 
+ Thu, 31 Dec 2026 01:33:43 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdae4fe89esm870012065e9.15.2026.12.31.01.33.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 31 Dec 2026 01:33:42 -0800 (PST)
+Date: Thu, 31 Dec 2026 12:33:37 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Joshua Hay <joshua.a.hay@intel.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Emil Tantilov <emil.s.tantilov@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+ Madhu Chittim <madhu.chittim@intel.com>,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
+Subject: [PATCH net] idpf: fix NULL dereference in idpf_idc_vdev_mtu_event()
+Message-ID: <azYhcfY6DUqgFQ3l@stanley.mountain>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Gabriel Bartolazzi <barto.gabriel@gmail.com>
-Date: Wed, 30 Dec 2026 07:52:48 -0800
-X-Gm-Features: Aa3M54q52mGEisueGakPY3yqBhXFnmARsO8NNbPNrkBi3DWdlZNWUSESOEf-T7s
-Message-ID: <CAHq_mU72GxWSV2Ms7kdKZtjGzxq+1Z-Qvzzts9sKmyBr+nG5PA@mail.gmail.com>
-Subject: [BUG] e1000e: I219-LM (8086:15bd) stuck in DMoff after cable replug:
- 10 Mbps link, repeated Tx hangs
-To: intel-wired-lan@lists.osuosl.org
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com, 
- jacob.e.keller@intel.com, vitaly.lifshits@intel.com, 
- alexander.usyskin@intel.com, netdev@vger.kernel.org
-Content-Type: multipart/alternative; boundary="000000000000185f460663dbe61b"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-Mailman-Approved-At: Sat, 02 Jan 2027 14:11:45 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
@@ -146,176 +162,55 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000185f460663dbe61b
-Content-Type: text/plain; charset="UTF-8"
+The idpf_idc_vport_dev_down() function sets vdev_info->adev to NULL but
+keeps vdev_info.  A later MTU change calls idpf_idc_vdev_mtu_event(),
+which does device_lock(&vdev_info->adev->dev) before it checks adev
+for NULL.  Check for NULL first and use the local adev pointer.
 
-Hi,
+Fixes: ed6e1c8796a4 ("idpf: implement IDC vport aux driver MTU change handler")
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+ drivers/net/ethernet/intel/idpf/idpf_idc.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-On an HP EliteBook 840 G6, replugging the Ethernet cable after it has been
-unplugged for more than ~20 minutes sometimes leaves the MAC in DMoff. The
-driver then reports link up at 10 Mbps on a gigabit link and every transmit
-hangs. The watchdog resets the adapter about every 12 s, usually without
-recovering it.
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_idc.c b/drivers/net/ethernet/intel/idpf/idpf_idc.c
+index b6cd1c25ae5..bba595b994e 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_idc.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_idc.c
+@@ -160,11 +160,14 @@ void idpf_idc_vdev_mtu_event(struct iidc_rdma_vport_dev_info *vdev_info,
+ 		/* RDMA is not enabled */
+ 		return;
+ 
++	adev = vdev_info->adev;
++	if (!adev)
++		return;
++
+ 	set_bit(event_type, event.type);
+ 
+-	device_lock(&vdev_info->adev->dev);
+-	adev = vdev_info->adev;
+-	if (!adev || !adev->dev.driver)
++	device_lock(&adev->dev);
++	if (!adev->dev.driver)
+ 		goto unlock;
+ 	iadrv = container_of(adev->dev.driver,
+ 			     struct iidc_rdma_vport_auxiliary_drv,
+@@ -172,7 +175,7 @@ void idpf_idc_vdev_mtu_event(struct iidc_rdma_vport_dev_info *vdev_info,
+ 	if (iadrv->event_handler)
+ 		iadrv->event_handler(vdev_info, &event);
+ unlock:
+-	device_unlock(&vdev_info->adev->dev);
++	device_unlock(&adev->dev);
+ }
+ 
+ /**
+-- 
+2.55.0
 
-Waking the ME (power/control=on for mei_me) makes the MAC leave DMoff and
-the
-link comes back at 1000 Mbps within seconds.
-
-This looks like the case that def4ec6dce39 ("e1000e: PCIm function state
-support") was meant to handle, but the wait for DMoff exit times out.
-
-Hardware / software
-NIC: Intel I219-LM (6) [8086:15bd] rev 11, subsystem 103c:8549
-BIOS: R70 Ver. 01.33.00 (07/03/2025), ME firmware 12.0.97.2608
-Kernel: 7.3.11-300.fc45.x86_64, not tainted
-ich8lan.c is identical in current mainline (7.4), and the
-watchdog code in netdev.c is unchanged.
-
-Log
-11:40:46 NIC Link is Down
-12:05:44 NIC Link is Up 10 Mbps Full Duplex, Flow Control: Rx/Tx
-12:06:00 Detected Hardware Unit Hang:
-MAC Status <40080003>
-PHY Status <796d>
-PHY 1000BASE-T Status <3c00>
-PHY Extended Status <3000>
-PCI Status <10>
-12:06:05 NETDEV WATCHDOG: transmit queue 0 timed out 5001 ms
-12:06:05 Reset adapter unexpectedly
-12:06:11 NIC Link is Up 10 Mbps Full Duplex, Flow Control: Rx/Tx
-(repeats, 160 resets in the first 31 minutes)
-
-Analysis
-- MAC Status 0x40080003 has E1000_STATUS_PCIM_STATE (bit 30) set and speed
-bits 00 (10 Mbps). The PHY reports a good 1000BASE-T link: local and
-remote receiver OK, partner 1000FD. MAC and PHY disagree.
-- In e1000_watchdog_task(), when PCIM_STATE does not clear within
-dmoff_exit_timeout, the driver only does e_dbg("Error in exiting dmoff")
-and continues. e1000_phy_hw_reset() runs only if the bit clears. The
-link is then announced with the speed read from STATUS.
-- e1000_reset_task() goes through e1000e_reinit_locked(), which does not
-call e1000_init_phy_workarounds_pchlan(); probe and resume do.
-- mei_me is runtime suspended 99.98% of the time on this system.
-def4ec6dce39 names MEI runtime PM (5d8682588605) as the trigger.
-
-History on this machine (journal, 500 boots since 2026-03-02)
-- 5 failures with this signature, all with MAC Status 0x40080003:
-2026-04-27 6.19.13 unplugged 7405 s
-2026-05-06 6.19.14 unplugged 2207 s
-2026-05-13 7.0.4 unplugged 2387 s
-2026-10-26 7.2.11 unplugged 1437 s
-2026-12-30 7.3.11 unplugged 1498 s
-- Replugs with no suspend in between: 5 of 13 failed after >= 20 min
-unplugged, 0 of 15 after 5 s to 20 min.
-- Recovery varied:
-2026-04-27 replug came back at 10 Mbps; reboot fixed it
-2026-05-06 replug came back at 1000 Mbps
-2026-05-13 replug came back at 10 Mbps, next adapter reset fixed it
-2026-10-26 replug came back at 10 Mbps, 494 resets in 95 min did not
-help; reboot fixed it
-2026-12-30 still failing after 160 resets
-- Seen with two different link partners (1000BASE-T Status 3c00 / 3800).
-- On 2026-05-13 bit 30 cleared between two hang dumps 2 s apart
-(0x40080003 -> 0x00080083) and the MAC speed changed to 1000 with it.
-
-Live test
-Done while the NIC was failing, with e1000e dynamic debug enabled. Cable and
-driver were not touched in steps A and B.
-
-A. mei_me power/control=auto, runtime suspended, 30 s:
-STATUS 0x40080003 with link, 0x40080000 without; 10 Mbps
-"Error in exiting dmoff" on each of the 3 link-up attempts
-"PCI-E Master disable polling has failed." on each of the 3 resets
-B. echo on > /sys/bus/pci/devices/0000:00:16.0/power/control
-next sample, 3 s later: STATUS 0x00080083, 1000 Mbps
-stable for the remaining 36 s, no further resets
-C. power/control back to auto, e1000e reloaded: still 1000 Mbps. This does
-not show whether a reload alone would recover, as B already had.
-
-Questions
-- Is the ME expected to need waking by the host for the MAC to leave DMoff,
-or is this an ME firmware problem?
-- When DMoff exit times out, should e1000e still report link up? Logging the
-timeout at warning level would also make this much easier to diagnose.
-
-The full debug log is available on request. I can test patches on this
-machine.
-
---000000000000185f460663dbe61b
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<html><body><div dir=3D"auto">Hi,<br><br>On an HP EliteBook 840 G6, replugg=
-ing the Ethernet cable after it has been<br>unplugged for more than ~20 min=
-utes sometimes leaves the MAC in DMoff. The<br>driver then reports link up =
-at 10 Mbps on a gigabit link and every transmit<br>hangs. The watchdog rese=
-ts the adapter about every 12 s, usually without<br>recovering it.<br><br>W=
-aking the ME (power/control=3Don for mei_me) makes the MAC leave DMoff and =
-the<br>link comes back at 1000 Mbps within seconds.<br><br>This looks like =
-the case that def4ec6dce39 (&quot;e1000e: PCIm function state<br>support&qu=
-ot;) was meant to handle, but the wait for DMoff exit times out.<br><br>Har=
-dware / software<br>  NIC:     Intel I219-LM (6) [8086:15bd] rev 11, subsys=
-tem 103c:8549<br>  BIOS:    R70 Ver. 01.33.00 (07/03/2025), ME firmware 12.=
-0.97.2608<br>  Kernel:  7.3.11-300.fc45.x86_64, not tainted<br>           i=
-ch8lan.c is identical in current mainline (7.4), and the<br>           watc=
-hdog code in netdev.c is unchanged.<br><br>Log<br>  11:40:46 NIC Link is Do=
-wn<br>  12:05:44 NIC Link is Up 10 Mbps Full Duplex, Flow Control: Rx/Tx<br=
->  12:06:00 Detected Hardware Unit Hang:<br>             MAC Status        =
-     &lt;40080003&gt;<br>             PHY Status             &lt;796d&gt;<b=
-r>             PHY 1000BASE-T Status  &lt;3c00&gt;<br>             PHY Exte=
-nded Status    &lt;3000&gt;<br>             PCI Status             &lt;10&g=
-t;<br>  12:06:05 NETDEV WATCHDOG: transmit queue 0 timed out 5001 ms<br>  1=
-2:06:05 Reset adapter unexpectedly<br>  12:06:11 NIC Link is Up 10 Mbps Ful=
-l Duplex, Flow Control: Rx/Tx<br>  (repeats, 160 resets in the first 31 min=
-utes)<br><br>Analysis<br>  - MAC Status 0x40080003 has E1000_STATUS_PCIM_ST=
-ATE (bit 30) set and speed<br>    bits 00 (10 Mbps). The PHY reports a good=
- 1000BASE-T link: local and<br>    remote receiver OK, partner 1000FD. MAC =
-and PHY disagree.<br>  - In e1000_watchdog_task(), when PCIM_STATE does not=
- clear within<br>    dmoff_exit_timeout, the driver only does e_dbg(&quot;E=
-rror in exiting dmoff&quot;)<br>    and continues. e1000_phy_hw_reset() run=
-s only if the bit clears. The<br>    link is then announced with the speed =
-read from STATUS.<br>  - e1000_reset_task() goes through e1000e_reinit_lock=
-ed(), which does not<br>    call e1000_init_phy_workarounds_pchlan(); probe=
- and resume do.<br>  - mei_me is runtime suspended 99.98% of the time on th=
-is system.<br>    def4ec6dce39 names MEI runtime PM (5d8682588605) as the t=
-rigger.<br><br>History on this machine (journal, 500 boots since 2026-03-02=
-)<br>  - 5 failures with this signature, all with MAC Status 0x40080003:<br=
->      2026-04-27  6.19.13  unplugged 7405 s<br>      2026-05-06  6.19.14  =
-unplugged 2207 s<br>      2026-05-13  7.0.4    unplugged 2387 s<br>      20=
-26-10-26  7.2.11   unplugged 1437 s<br>      2026-12-30  7.3.11   unplugged=
- 1498 s<br>  - Replugs with no suspend in between: 5 of 13 failed after &gt=
-;=3D 20 min<br>    unplugged, 0 of 15 after 5 s to 20 min.<br>  - Recovery =
-varied:<br>      2026-04-27  replug came back at 10 Mbps; reboot fixed it<b=
-r>      2026-05-06  replug came back at 1000 Mbps<br>      2026-05-13  repl=
-ug came back at 10 Mbps, next adapter reset fixed it<br>      2026-10-26  r=
-eplug came back at 10 Mbps, 494 resets in 95 min did not<br>               =
-   help; reboot fixed it<br>      2026-12-30  still failing after 160 reset=
-s<br>  - Seen with two different link partners (1000BASE-T Status 3c00 / 38=
-00).<br>  - On 2026-05-13 bit 30 cleared between two hang dumps 2 s apart<b=
-r>    (0x40080003 -&gt; 0x00080083) and the MAC speed changed to 1000 with =
-it.<br><br>Live test<br>  Done while the NIC was failing, with e1000e dynam=
-ic debug enabled. Cable and<br>  driver were not touched in steps A and B.<=
-br><br>  A. mei_me power/control=3Dauto, runtime suspended, 30 s:<br>      =
- STATUS 0x40080003 with link, 0x40080000 without; 10 Mbps<br>       &quot;E=
-rror in exiting dmoff&quot; on each of the 3 link-up attempts<br>       &qu=
-ot;PCI-E Master disable polling has failed.&quot; on each of the 3 resets<b=
-r>  B. echo on &gt; /sys/bus/pci/devices/0000:00:16.0/power/control<br>    =
-   next sample, 3 s later: STATUS 0x00080083, 1000 Mbps<br>       stable fo=
-r the remaining 36 s, no further resets<br>  C. power/control back to auto,=
- e1000e reloaded: still 1000 Mbps. This does<br>     not show whether a rel=
-oad alone would recover, as B already had.<br><br>Questions<br>  - Is the M=
-E expected to need waking by the host for the MAC to leave DMoff,<br>    or=
- is this an ME firmware problem?<br>  - When DMoff exit times out, should e=
-1000e still report link up? Logging the<br>    timeout at warning level wou=
-ld also make this much easier to diagnose.<br><br>The full debug log is ava=
-ilable on request. I can test patches on this machine.</div></body></html>
-
---000000000000185f460663dbe61b--
