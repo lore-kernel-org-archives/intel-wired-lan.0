@@ -1,118 +1,162 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C5E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD6F606A684
 	for <intel-wired-lan@archiver.kernel.org>; Sat,  2 Jan 2027 14:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=9Vozn2NX;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=dmaoDQcG
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=UHaaIGxc;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XeEe/G1k
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 45A9660616;
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6069D80879;
 	Sat,  2 Jan 2027 14:12:04 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EquPBke35myG; Sat,  2 Jan 2027 14:12:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 2535B6060B
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798899122;
-	b=qD5RaPI8ua5Yry4VKId0JX1h2ZwteGgTtVlWDxhnAiKkC78R69oRR9ASeiKF/RVJpAmB
-	 T71L/+laK957Dm7fVEse41GSjG9PljkRqbQEplgVuHYRbrKyemf2lzMP3eDEsXAxS8aBn
-	 BrlUMGrEKVxeYdbxW1bsWXN50Eh4Q8/iEX864UJ93T2qkoz1c4DlwW7k1ubA8NeQLj5ts
-	 9c6HCBgixjoWdI/UWegc++XK9yrDXe3G23SfUO6HtglsHGo87O0oPgSnj4x4s7RrOxWR4
-	 6j2iQSIPUmtEv/JNucitBsg9MtLSMeFopVr9tjADk0KYYHCfVHJjbykJn86jk409UOA==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798899122;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=Agx4dmF1rD0uK9XFrRpcP2T0dRDaVsRZ2enexiteqaA=;
-	b=iz6cC9Lo5MPf2rT14vsPYNqBChcHsvng+6jNB2Kb4tVxxuxhzcfkng+fFMrePRKxoAAM
-	 gf9BAFpVPcfXKmTBYcqfI7IrlrqxOsTKJR3M6UaftLds7i3VVf7atg7z+fSKsF51i8pg2
-	 85mVwZqN6ZbeGEzVhob23m0Sw4je1xWkkCj3Jh5vOuyFRnfkI5lPJ2js/Ks4CQR2usT3H
-	 3vi8S09q0X4C7vFqz3+aX+pq1A5O+OTQZjArn9Xapv64FznHpiww9zcm86OM1jbczyjA3
-	 kIBLf6yu9N3mJ5YTcno/Rja50+n12GTMOV1bINVZqUzK/r37NvFLHGUWzvP16M4xJRg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798899122;
-	bh=Agx4dmF1rD0uK9XFrRpcP2T0dRDaVsRZ2enexiteqaA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=9Vozn2NXhXV8VKD1tLVa15NoVVgadkM1L+FOS/UeSOpRQKGR4oe+BqVVCXiVns2yj
-	 b3V5lhPi6MOdK827EgAH6gM+V+2JrsHyhRDOM3QN2p64zZ6pR0qrqCQX8GasI63rLY
-	 04uGXmX6L1+dW/K3umIi0zTEUx+xAJ3bPkW/XSYr2o/VEKbi3Mfh+YINyr7AolaIfv
-	 KLqyb9eqbdO0PYPOJjrowNiWMFwqRB69gGklkiSVXs6HaZADeFPreG5iKFNwjg1CaU
-	 PjNzd6iyeGiPCn8fvESXM1SaaEEU/w0S0aXekN+ohgiVPHcVIp++ktH5rCx3PzHiPz
-	 jHKjnR8nqPgmg==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2535B6060B;
-	Sat,  2 Jan 2027 14:12:02 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id C7C9876B
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 12:04:43 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id AD71180BB8
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 12:04:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ehvwP9mdCPgA for <intel-wired-lan@lists.osuosl.org>;
- Fri,  1 Jan 2027 12:04:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org ED9CE80BB0
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=185.67.36.66
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.67.36.66;
- helo=mout02.posteo.de; envelope-from=nick.hainke@posteo.de;
- receiver=<UNKNOWN> 
+ id ylcFIPrjq849; Sat,  2 Jan 2027 14:12:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org A683880882
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798899123;
+	b=Klo5s+0Gc216RGzM0jyAT+u5ZEvlPgqpXfKAYpCy3zhl2EtTdefR/9uqgvI8jAw5vg8w
+	 m6sAoB6mYuCeYCWHUNiv5b2Ro3BPx5bRQ70btsZYgOFhEBT2zQfCkpu7tgm66CBuYL4w9
+	 WC2Iu3ysO7mCimKuIBZTVLDb3z3UyEwUNFNDrr0ddqHqgnPRqKJkEEESzMehyNUlUXGDz
+	 tUc4zh2W31A9NtKpKf6zWJ1k+PZoTtszgpYxHdGaDtVDYE7QkJpge86yZux9tsVBI9wff
+	 ceQUAImotx/srv6QZDgh9FaHXCgPQDFAH0yqWKIeQXa3ot/SPPr0YnF+UlBfhKvfZsg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798899123;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
+	b=mJneqFnUxvFLuB//Tf7iWKCJt3Dr9XbGO3iA3mfOXbIHXakYBqTsmXt3DlViNDTJ0Wn3
+	 JWcuYzZN3c6q7RqtSJhgay9cd9WOdto7iUpNVjsHYVkYDKFezfhI5OHl2hy4fcN7bYlpW
+	 4dBSpeNZErueDmsTrTkCJf5EOcukS/7Id2ZNIo9getlUI5BLxbjY5+yE0dC4etjaNgxx6
+	 g5zrYLkaVAaviruxGkx5zg6sXmFqaJ+RnWjj23wHr3LZBzDP+s2LcF0UOejDUn1PNWmS+
+	 PI9qSj8oN8iVEd8Wf2TpA0T7Duf5S2qNk60RIdv2jtTpKK75d/reyiJ3FcnYZYuA7sA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XeEe/G1k";
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
+	s=default; t=1798899123;
+	bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=UHaaIGxcge43jJ2ok44OpR3MHh0Y0AOzBDZNLGgJNBWr/fjEy251rcn76CTGnanSI
+	 uQaY4aJoF6fCmlwgZtU7H/LM9hQfwRGg+WSSR8tA89jkK0KEcmaMQljr9qmCOWoWEk
+	 KVsuGQBHjEcg9JEqh2rWATXuX/aZtNKWi8wnnGiLtzlCr/OeV59junWtN1KH45LjQp
+	 OxgE0MUyrQcypSOp12Kr6REtNhTgRm/5WfTJvMf6HTaeNyeAUTZt6Ilv19lr4stehM
+	 sbA8pKO8Z/nY1Y2cGYrBQyxqQ7HDcBdHkZNllRKH0SLKsdIRoOuzy2ms1v6NOx4AA7
+	 FSeX1RIxgpEBA==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id A683880882;
+	Sat,  2 Jan 2027 14:12:03 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 74C13D7
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 15:28:22 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 6648480827
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 15:28:22 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xhMTKgbLz9hW for <intel-wired-lan@lists.osuosl.org>;
+ Fri,  1 Jan 2027 15:28:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 72D3E80807
 Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256
- header.s=1984.8680eb header.b=dmaoDQcG
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
- by smtp1.osuosl.org (Postfix) with ESMTPS id ED9CE80BB0
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 12:04:41 +0000 (UTC)
-Received: from submission (posteo.de [185.67.36.169]) 
- by mout02.posteo.de (Postfix) with ESMTPS id 5EC1D240108
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 13:04:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
- s=1984.8680eb; t=1798805078;
- bh=Agx4dmF1rD0uK9XFrRpcP2T0dRDaVsRZ2enexiteqaA=;
- h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
- Content-Transfer-Encoding:From;
- b=dmaoDQcGR+wu+X5OQFVBabUOPtFZAGd3gel2hB3vH9dJo6GCNVIotSuDaGSaVZ00m
- wRwO/HkuAA6wFQCJayRBn7ZGp8dDpNk+RBDEmdE0a3D09iCOilY1crWOyLgkkK2YtL
- v0YVNWzlLh1FPZ0X10JylbB1anb+ak1eXxNFjyWDapaoQKx/5zzVlhpAJm+64uACx2
- qNACuyC4Ek0j0i32w4AeIFUYb242JFM9Tp1IXOxFnU8eb7Pi5Hh7rog8f2BL+yUx06
- yjzJr0t0OQAbtu4GX1IJc0/ZyqtiS2SJK/C0Q5xMjxtjjxMRjlxYv5y1hp5unwv0aQ
- HRrxQC54is5Gg==
-Received: from customer (localhost [127.0.0.1])
- by submission (posteo.de) with ESMTPSA id 4k12YJ5qxLz9rxL;
- Fri,  1 Jan 2027 13:04:36 +0100 (CET)
-From: Nick Hainke <nick.hainke@posteo.de>
-To: intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Richard Cochran <richardcochran@gmail.com>,
- Vinicius Costa Gomes <vinicius.gomes@intel.com>
-Subject: [PATCH iwl-net 1/2] igb: keep the time of the i210 clock over a reset
-Date: Fri, 01 Jan 2027 12:04:37 +0000
-Message-ID: <20270101120406.77840-2-nick.hainke@posteo.de>
-In-Reply-To: <20270101120406.77840-1-nick.hainke@posteo.de>
-References: <20270101120406.77840-1-nick.hainke@posteo.de>
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32b"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com;
+ envelope-from=omermetekaya0@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=XeEe/G1k
+Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
+ [IPv6:2a00:1450:4864:20::32b])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 72D3E80807
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 15:28:20 +0000 (UTC)
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4ba013938d7so74643835e9.2
+ for <intel-wired-lan@lists.osuosl.org>; Fri, 01 Jan 2027 07:28:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798817299; x=1799422099; darn=lists.osuosl.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
+ b=XeEe/G1k7QJO/UI/qXBQoCEwQnwyvM3gLCRW/vSMQAT1YJjSb8dS63JRteSy/WdqvX
+ lmUkzWKofg/LNtmRotECbBLemruYHXMpPufjDgfTQ0D/VsODANGo/bWdOydtcIxZI22w
+ PnIUyf8KGQQ8ocQkSWGPDZD6Onbgc/M9gV5X2qJPTffhyzCUsKW9b8rlrf9zX7go+ZVm
+ LZLS+uaiwvGSycplC2cjB2DO9nXsC+AobNNR8A8vyNOoSvs0KefVWXFcUpmABnCWidjW
+ QccVKr7ZZvGcjX65jTcFhOtKdavyjntofJC9SFUK1t8JjH4oyV5WPqFlM1ddE5wJLv3J
+ AnXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798817299; x=1799422099;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
+ b=as1uRR1Bsz6zNkF8zZ9y40YXWc/YdSxV6WxlvIOJBAwUznTIHS5mMX6gt9Sh/KOAX8
+ FnWjc9o+7kjhNs0N57vo6/RZ2JQNZSowc6CtS0XcYFonQpiPhnHBUsflUEvwjqwS7fw/
+ onDgn7rdVlUgdpiVB2s4JmJGq8/5k2TqvD4sBNu/um5ifAh35PqXHVNwlG9YEyHnLWLg
+ hlx2Ml3cJLjT6vrwbfX43i7XIfcmMluC5Meyg3HP8x4B+giSOTZcD7nk6G1Twb0QSpwb
+ nTUDrUUb+4q+okYytiBVGW39cb0rf55OHSbsHnmfstQKxWyUY0OLZbMEzL6xQuezWMWY
+ 9/0Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEbF3j59m8/PbihGv1FdCJ9rSxGMmFrcqi7qF4idwUBIH6dO8bRoDoTsJcMG1H0zfA+bejlTK86BCQVqALsc/Y=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uENLXaubnlT5g3AOVD9cu7kuuCCjCEXoQDdSZr10vFAvOewnekK
+ bxzhEsDLGcOIvwXrGhyZxauQwRjBqQd522HSx1WNTmebCElR/+Mnwy7Q
+X-Gm-Gg: AZFdTZff+jGWr6aLIDmQkoDwbFDPyHZi92v6sId3VlP5YIcVX7zdX5S83na1FQHlOst
+ +jowL9N5ml/Mc35XvLXfTcMsxQzETWC7K9466304Fre8lY8oDEVUbqyU0KnjqPj9pca2ip01eCq
+ cY9TAdjnzZXOAVCWMq/0fzS/JmNFg2c9f7xxEormoF3QKSjooGbC5ss2JuQFRl2aSdduYMJbplf
+ EZcpTWNICYVbvtx1h1yzKPJrd/TRtuRFEXNj5qxr9kYPFTv9eVlQRX/Y+HwMrLprXmIr2uT4Maz
+ Y8O5YdipObDLyoQY1CzhHfTD2+589247U0McRB9fu9GV8OtzgUaNDbDfuFfNBQ86AJMNcGO6DCE
+ hTtXekL1neLA/xRMYKvQA1Q4KaFZxyWvwpu5HWN/Bv1+c3/SWloas0M1hUC8yLvs6xrUPpHwH+o
+ qK/h4kWzB2Y/oaz6t5FjoqXXJ3wQIoo6BwKkxbxL8qymsec5WNGYUF7h/FaPpffT404CJhpad6b
+ RGPZSJvoPaOn/CtrqbUpKrUG1B2qIUq3asSFxJCkIhe/6Pku0ASy77G4UqVk1yjnGcYFihd2PZz
+ bfuoFXIcdT1pXMd7SGCeRDrxEAVjtKGTb+QotJagMDtmsx5xyYuc5RpdaLWN
+X-Received: by 2002:a05:600c:628f:b0:4a1:6992:f861 with SMTP id
+ 5b1f17b1804b1-4bdcf85c8e6mr546811945e9.1.1798817298683; 
+ Fri, 01 Jan 2027 07:28:18 -0800 (PST)
+Received: from [192.168.18.21] ([46.197.184.18])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdb4d445bdsm1033321335e9.4.2027.01.01.07.28.17
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 01 Jan 2027 07:28:18 -0800 (PST)
+Message-ID: <f01c9994-b9e1-4a3e-90f8-b6a021f5f37d@gmail.com>
+Date: Fri, 1 Jan 2027 18:28:16 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-net] ixgbe: do not handle VF IPsec requests without
+ IPsec support
+To: Shannon Nelson <sln@onemain.com>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Jacob Keller <jacob.e.keller@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
+References: <20261231230849.516139-1-omermetekaya0@gmail.com>
+ <656a091b-97e3-4ee6-9da0-f536e099adfd@onemain.com>
+Content-Language: en-US
+From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
+In-Reply-To: <656a091b-97e3-4ee6-9da0-f536e099adfd@onemain.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sat, 02 Jan 2027 14:11:45 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
@@ -125,171 +169,79 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-igb_ptp_reset() sets the clock of an i210 or i211 to the system time
-after every reset of the adapter, for example when the MTU or the ring
-sizes change, when the interface goes down, or after a Tx hang. A clock
-that ptp4l keeps on TAI is 37 s off afterwards.
 
-Read the clock before the hardware is reset and write back that time
-plus the time the reset took, as igc does. After a resume and after a
-PCI slot reset the clock is treated as lost and restarts at the system
-time as before.
 
-On an i210 with the clock set 1000 s ahead of the system time, an MTU
-change put it back to the system time. With the patch it was 1 to 4 us
-behind where it would have been without the reset, over 30 MTU changes
-and three down/up cycles.
+On 1/1/27 02:32, Shannon Nelson wrote:
+> On 12/31/26 15:07, Ömer Mete Kaya wrote:
+>> adapter->ipsec is NULL if the security engine is disabled in the device
+>> or if its tables could not be allocated. The VF SA requests do not check
+>> that, so a trusted VF can crash the PF by sending IXGBE_VF_IPSEC_DEL.
+>>
+>> Reject the requests in this case.
+>>
+>> Found by Sashiko. Compile tested only.
+>>
+>> Fixes: eda0333ac293 ("ixgbe: add VF IPsec management")
+>> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+>> ---
+>> How to test: send IXGBE_VF_IPSEC_DEL from a trusted VF with adapter-
+>> >ipsec == NULL
+>>
+>>   drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c | 4 ++--
+>>   1 file changed, 2 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c b/drivers/
+>> net/ethernet/intel/ixgbe/ixgbe_ipsec.c
+>> index bd397b3d7dea..a1ffb4530f17 100644
+>> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c
+>> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c
+>> @@ -883,7 +883,7 @@ int ixgbe_ipsec_vf_add_sa(struct ixgbe_adapter
+>> *adapter, u32 *msgbuf, u32 vf)
+>>       int err;
+>>         sam = (struct sa_mbx_msg *)(&msgbuf[1]);
+>> -    if (!adapter->vfinfo[vf].trusted ||
+>> +    if (!ipsec || !adapter->vfinfo[vf].trusted ||
+>>           !(adapter->flags2 & IXGBE_FLAG2_VF_IPSEC_ENABLED)) {
+>>           e_warn(drv, "VF %d attempted to add an IPsec SA\n", vf);
+>>           err = -EACCES;
+>> @@ -988,7 +988,7 @@ int ixgbe_ipsec_vf_del_sa(struct ixgbe_adapter
+>> *adapter, u32 *msgbuf, u32 vf)
+>>       u32 pfsa = msgbuf[1];
+>>       u16 sa_idx;
+>>   -    if (!adapter->vfinfo[vf].trusted) {
+>> +    if (!ipsec || !adapter->vfinfo[vf].trusted) {
+>>           e_err(drv, "vf %d attempted to delete an SA\n", vf);
+>>           return -EPERM;
+>>       }
+> 
+> Much of this was written assuming that the only way particular functions
+> were called was through a path that had already checked for the validity
+> of adaptor->ipsec so as to not have a lot of pointless "check for NULL"
+> instructions.  If this is a miss, are there any other misses that should
+> be addressed?
+> 
+> You might look at how this is checked in other functions, such as the
+> top of ixgbe_ipsec_vf_clear() which gets called by something that
+> doesn't know if the ipsec field has been set up, and keep with the
+> existing code style.
+> 
+> sln
 
-An AI coding assistant (Claude) helped to find the cause and to write
-the patch.
+Checked the other users of adapter->ipsec. They are
+only reached after an SA was added or with the engine running, so the
+two VF requests are the only ones I found. v2 will check at the top of
+both functions, like ixgbe_ipsec_vf_clear(). BTW noticed that
+IXGBE_VF_IPSEC_ADD always fails with -EINVAL, because xso.type is not
+set. I will add a fix for that to v2.
 
-Fixes: e57b8bdb4833 ("igb: Add 1588 support to I210/I211.")
-Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
----
-The chips that keep the time in a timecounter (82576, 82580, i350,
-i354) are reinitialised with the system time in the same place. They
-are not changed here, I have none to test.
-
-__igb_resume() and igb_io_slot_reset() mark the clock as lost before
-they reset the adapter. The resume path is tested (runtime resume, 3
-of 3: clock at the system time afterwards). The slot reset path is
-not: I have no way to inject a PCI error on this board.
-
-A clock_settime() or a time step that arrives while the adapter is
-being reset is overwritten when the reset ends, as before (then with
-the system time).
-
-Test: clock set to CLOCK_REALTIME + 1000 s with phc_ctl, read against
-CLOCK_MONOTONIC_RAW before and after "ip link set mtu" (30 runs, 20 of
-them with the interface down) or "ip link set down; ip link set up"
-(3 runs), with frequency adjustments of 0 and 100000 ppb. The step is
-the clock after the reset minus the clock before it, extrapolated at
-the rate measured before: -0.9 to -4.2 us with both patches of the
-series, -1000 s without them.
-
- drivers/net/ethernet/intel/igb/igb.h      |  5 +++
- drivers/net/ethernet/intel/igb/igb_main.c |  4 +++
- drivers/net/ethernet/intel/igb/igb_ptp.c  | 41 +++++++++++++++++++++--
- 3 files changed, 48 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
-index c49cb94d9ef0..ae852164fcbc 100644
---- a/drivers/net/ethernet/intel/igb/igb.h
-+++ b/drivers/net/ethernet/intel/igb/igb.h
-@@ -652,6 +652,10 @@ struct igb_adapter {
- 	u32 tx_hwtstamp_skipped;
- 	u32 rx_hwtstamp_cleared;
- 	bool pps_sys_wrap_on;
-+	struct timespec64 prev_ptp_time;
-+	ktime_t ptp_reset_start;
-+	bool ptp_time_saved;
-+	bool ptp_time_lost;
- 
- 	struct ptp_pin_desc sdp_config[IGB_N_SDP];
- 	struct {
-@@ -781,6 +785,7 @@ void igb_set_fw_version(struct igb_adapter *);
- void igb_ptp_init(struct igb_adapter *adapter);
- void igb_ptp_stop(struct igb_adapter *adapter);
- void igb_ptp_reset(struct igb_adapter *adapter);
-+void igb_ptp_time_save(struct igb_adapter *adapter);
- void igb_ptp_suspend(struct igb_adapter *adapter);
- void igb_ptp_rx_hang(struct igb_adapter *adapter);
- void igb_ptp_tx_hang(struct igb_adapter *adapter);
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 3ebbedbbb2d1..32c8f1081b30 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -2449,6 +2449,8 @@ void igb_reset(struct igb_adapter *adapter)
- 		wr32(E1000_VFTE, 0);
- 	}
- 
-+	igb_ptp_time_save(adapter);
-+
- 	/* Allow time for pending master requests to run */
- 	hw->mac.ops.reset_hw(hw);
- 	wr32(E1000_WUC, 0);
-@@ -9773,6 +9775,7 @@ static int __igb_resume(struct device *dev, bool rpm)
- 		return -ENOMEM;
- 	}
- 
-+	adapter->ptp_time_lost = true;
- 	igb_reset(adapter);
- 
- 	/* let the f/w know that the h/w is now under the control of the
-@@ -9917,6 +9920,7 @@ static pci_ers_result_t igb_io_slot_reset(struct pci_dev *pdev)
- 		 */
- 		hw->hw_addr = adapter->io_addr;
- 
-+		adapter->ptp_time_lost = true;
- 		igb_reset(adapter);
- 		wr32(E1000_WUS, ~0);
- 		result = PCI_ERS_RESULT_RECOVERED;
-diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
-index b5adc1d1fe06..5d30267ff33e 100644
---- a/drivers/net/ethernet/intel/igb/igb_ptp.c
-+++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
-@@ -1484,6 +1484,34 @@ void igb_ptp_stop(struct igb_adapter *adapter)
- 	}
- }
- 
-+/**
-+ * igb_ptp_time_save - Read the clock that a reset is about to clear.
-+ * @adapter: Board private structure.
-+ **/
-+void igb_ptp_time_save(struct igb_adapter *adapter)
-+{
-+	struct e1000_hw *hw = &adapter->hw;
-+	unsigned long flags;
-+
-+	/* After a suspend or a PCI slot reset the clock counts as lost. */
-+	if (adapter->ptp_time_lost) {
-+		adapter->ptp_time_lost = false;
-+		return;
-+	}
-+
-+	if (!(adapter->ptp_flags & IGB_PTP_ENABLED))
-+		return;
-+
-+	if (hw->mac.type != e1000_i210 && hw->mac.type != e1000_i211)
-+		return;
-+
-+	spin_lock_irqsave(&adapter->tmreg_lock, flags);
-+	adapter->ptp_reset_start = ktime_get();
-+	igb_ptp_read_i210(adapter, &adapter->prev_ptp_time);
-+	adapter->ptp_time_saved = true;
-+	spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
-+}
-+
- /**
-  * igb_ptp_reset - Re-enable the adapter for PTP following a reset.
-  * @adapter: Board private structure.
-@@ -1525,8 +1553,17 @@ void igb_ptp_reset(struct igb_adapter *adapter)
- 	/* Re-initialize the timer. */
- 	if ((hw->mac.type == e1000_i210) || (hw->mac.type == e1000_i211)) {
- 		struct timespec64 ts;
--
--		ktime_get_real_ts64(&ts);
-+		ktime_t delta;
-+
-+		if (adapter->ptp_time_saved) {
-+			delta = ktime_sub(ktime_get(),
-+					  adapter->ptp_reset_start);
-+			ts = adapter->prev_ptp_time;
-+			timespec64_add_ns(&ts, ktime_to_ns(delta));
-+			adapter->ptp_time_saved = false;
-+		} else {
-+			ktime_get_real_ts64(&ts);
-+		}
- 		igb_ptp_write_i210(adapter, &ts);
- 	} else {
- 		timecounter_init(&adapter->tc, &adapter->cc,
--- 
-2.98.0
+regards,
+Mete
 
