@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C0F606A683
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  1 Jan 2027 03:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AD9606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Fri,  1 Jan 2027 03:25:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=pDyEyHhk;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJNYUwio
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=ZnqAhEKt;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BjaTOXbn
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id CFC71405D0;
-	Fri,  1 Jan 2027 03:25:51 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 75C8A80B99;
+	Fri,  1 Jan 2027 03:25:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zZR1U-V8VgNZ; Fri,  1 Jan 2027 03:25:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 13C49405D7
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798773951;
-	b=Mz7ZtQ+u878ZzxGd9D923oomu7kGpUGpJVdz5mdwzEzJCP9dcE8mhbR5YN4j4KxHazdW
-	 YMKADixeQRwYNFhGTWU945e/mVbxrzUfpVQS9IL5S6JjgJjNeztEaLsmTBvqdDlqOghrw
-	 HQZDZvwfUshSnDa0ZC74ymIlhx4gwDfMhM9kOUByf/VREPPmRhtLgutlvMfITfrLCs1rR
-	 C+W5GIe4plDhWD2j58r1OUnXZF3VcRYbjtY9AAKhWdePj9itwd404RieOIMHVt3Kf3I/s
-	 a1O6ycyymyo/VnhUjCEYizGMHlBP6l0yjviBZAr/AYbSKIJ4aGJVI/xlwkQczChDh/w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bIgFQ6eztL2q; Fri,  1 Jan 2027 03:25:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org D2BB480B9A
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798773954;
+	b=G31GM6r+COUal9/tC036T2bHjVeN37v16AUWwN25TMYw9uYTbGFBPQqnQIS+dRmzxUwP
+	 RMKifaEO+rfU+K755hG7CvTgTCZZgaf8N2VfKA5x5WpDcJplUSAWMLqCmepM9dN838giG
+	 JY6HB1D8WC5fpDtB/9UUdytUVsJYBuzY1JpA8hEAGWHrOSOXzLTL8QIR9Ja01CcJc0hY/
+	 ftyCv1T4yluYycAWAs8TO5ZHnA+v5WMw3oqjygMDut+IhePKWPimwIK/rKUSBtgFzBj/O
+	 XLNQRTQz625anefE+XSD3UrRGWvfOnbZEDTi0SZ4leGUimTHV3FysolTobBsaEe6HJQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798773951;
+	c=relaxed/relaxed; t=1798773954;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,106 +33,106 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=bohECiEgrJgRHrgEjo8A01ufniiSvEzGxjUQ08g5BcM=;
-	b=M5BBczi1ce/WHaKNXXCz3jxryWul38/f+B6LnSjdpGtdetL8rOr8LtY00ENt9DqXuTXH
-	 y3lRacPy9KE3Y/zalvXJ35ohmHHfd6uYOxJycdccWAQBodsFgOPKGyR2gym2gSRzN774e
-	 DE6WgY1Yt9kmuCXQZyRBxUN+tuF7hKszBxNZKpBQlTJ6+Tmrv6zvH8HgORKSpNmXU0SaR
-	 Vf6lfIUflysEICLdpoz34PhMyiR1dBkEtDv5PaoSZGxI6aErssThS6Jw2ESLE3tsjXBO/
-	 i8f3E/DEzsPNJsPpoh7LkmiKVwrq9YiOOqWXZME6+kMh6Y14ct4r/bAXctEEBbTV/jw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=ANZ3aChw1D/tJTXqUr12WvaOvMjT3h0YlhgR94r2kg0=;
+	b=jfAlXaOAw+xo2ZGn+NYYW9qq2BtQFHrKCRz/zB76zGMSJOVS+lc3CwSBpHRoSKL72Q3e
+	 BWLsTENADoESCgdbapmfiPRs+lul426zXFscAfY57arRSM1wu4w/bKIC8aSWv4MKiDRme
+	 r8npjsRSny6RoTzLSSb97w5Fbyik6A+pZwd5ULroSzMNqJX9Uy816X9MWfRuteym2Fx+6
+	 2ZRWt0d+qzmDasIfIJiSQKbMXlHCzgFx7CqKp9duuSrtqQO76NloZAX5nu2UszY8FLG4b
+	 vG2ZXx7NmtCXZHWgloGNk00cajMWF/DH3QyqTA9bKoz/9SrDAWbN2hbLgv9K+eMzTpA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798773951;
-	bh=bohECiEgrJgRHrgEjo8A01ufniiSvEzGxjUQ08g5BcM=;
+	s=default; t=1798773954;
+	bh=ANZ3aChw1D/tJTXqUr12WvaOvMjT3h0YlhgR94r2kg0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=pDyEyHhkgxYLbBXHhb9/MG2Cukxdkof7s41fAb04wKqC5nDHLpJZQpxKSJjY2thIO
-	 nRDKFoS1ULJMX2gIuZkFp5K8lgWEPZacvuJpnFbFTVT8wAwGGahs6edfoEhytykdkk
-	 mRIOeYV4n5I9oGqaUg/o2uuk4YHckCtluuhgAOXFi9ovGcUaLvCtaEoVrmkseTPjWu
-	 X3tAoy00E/bP+XZN8E2qGxDe87K8JPr2v9g8qt7FvPAhTbaog8e01CE71iO/SZudzA
-	 oNIpn/9/KGJgGDUl2ySGrYk4v2uCLqOcWOMeiatlYSP8Ng0J75TseduHdqf/kXhptu
-	 r9Na6AmJtCmxg==
+	b=ZnqAhEKt8lOCG8kLrMTsK0QWrxUgMikgTl8FLPYNTCdUjwZQkRRZho4YpvhWVgNbC
+	 7WGmhMP0FUiaoCh4HYk1e0mo5Qs4cEHStZ454Q1B6eTdVAM13Q4O2WrfLoUq1kByed
+	 QjvwF97UmFOuh7cMEwxCxe9cyui1G8nLy6l/ylVLWsDAkIh4HcKgmLFRKpcv42/NXX
+	 Fxa4m7AJhHlzVZnkyeNuzu/20puj6VYnbYqwu9ViRvnG4UKbVUj9HoMti/uMYbByUs
+	 0azHMHi+tKR/GXZMN08ifOa/cG9lHdCnJ5j+jxWp8vL70CuV1c13CEx6I2FYnbsnrf
+	 AESt5g3df1eTQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 13C49405D7;
-	Fri,  1 Jan 2027 03:25:51 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id BE9061184
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 03:25:49 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D2BB480B9A;
+	Fri,  1 Jan 2027 03:25:54 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2354476B
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 03:25:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id B028E400E2
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 03:25:49 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 14C9C405DC
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 03:25:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y_teYFK1iwZA for <intel-wired-lan@lists.osuosl.org>;
- Fri,  1 Jan 2027 03:25:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org E945B4007C
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::122e"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YldofgiLYRHV for <intel-wired-lan@lists.osuosl.org>;
+ Fri,  1 Jan 2027 03:25:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 66A8A405D9
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::122f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::122e; helo=mail-dl1-x122e.google.com;
+ client-ip=2607:f8b0:4864:20::122f; helo=mail-dl1-x122f.google.com;
  envelope-from=kerneljasonxing@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=kJNYUwio
-Received: from mail-dl1-x122e.google.com (mail-dl1-x122e.google.com
- [IPv6:2607:f8b0:4864:20::122e])
- by smtp2.osuosl.org (Postfix) with ESMTPS id E945B4007C
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 03:25:47 +0000 (UTC)
-Received: by mail-dl1-x122e.google.com with SMTP id
- a92af1059eb24-1a2761c69fbso17185304c88.0
- for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 19:25:47 -0800 (PST)
+ header.s=20260707 header.b=BjaTOXbn
+Received: from mail-dl1-x122f.google.com (mail-dl1-x122f.google.com
+ [IPv6:2607:f8b0:4864:20::122f])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 66A8A405D9
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 03:25:51 +0000 (UTC)
+Received: by mail-dl1-x122f.google.com with SMTP id
+ a92af1059eb24-1a2761c69fbso17185380c88.0
+ for <intel-wired-lan@lists.osuosl.org>; Thu, 31 Dec 2026 19:25:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798773947; x=1799378747; darn=lists.osuosl.org;
+ d=gmail.com; s=20260707; t=1798773951; x=1799378751; darn=lists.osuosl.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=bohECiEgrJgRHrgEjo8A01ufniiSvEzGxjUQ08g5BcM=;
- b=kJNYUwioKJxTGOAqYb9JqkZCl+TMdHkl2UaLcaXEtvtFCTXTt+2XdoO0mSB60Wdok5
- 9WR2zp2ovfgiNLmUNgg4hAIJ1a47Noopo9SiEVvONAIvT5dbgmpA+ohVOR5zuxv69QqR
- vVmHBKj1IUsDmCnLga44q57o6sJSJzwpJGdtcL5WZYHjUY8DhSVuX8fQ3Nbyqno9rTIG
- HVUxphhRxKxQpjZVrtMw8V7ELcf1BuAkhUvnHn/yAhspsdU9ToBCdL5JjmiDx1attT+n
- wyOqt1TQH0ya+xPrrfJHWod3FQ2ffKVtjgcmeCxL9qwWoQDc6bLkEkM19QR0Eumyybxw
- J8rg==
+ bh=ANZ3aChw1D/tJTXqUr12WvaOvMjT3h0YlhgR94r2kg0=;
+ b=BjaTOXbnyeODqH7XdNsMqP9YMFo6FZCrPW3ZeSKrtxDwgnS42nG93Yd3ri1tTnrf8Z
+ 0L2z9z1uBK9ct0u/scssu45N3VDZx9ZVWfCwclN3iFrBEf/lrjGZ/Lmmmy6Rkt+IeEFA
+ 5dEaW2fsnvDTRxd6e+wAVKwvGuPs1XQUT+wZgihj/hTsfdUk5Lj6DWpmvawL8XGLo3Sy
+ hs8Qtx6yv3aYHQMS4dmGhkJfgRVQG6sGFOp/8QRfTVUaciv5SHGaxJj69eTAwY6/PFhD
+ Qp1UmFwoKZZ3wWNrIDZ7lbD7Vfr9tBqxIfI2fItfu6YZVPUnh4Mji1M/kqmWyX56B5F6
+ P38g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798773947; x=1799378747;
+ d=1e100.net; s=20260707; t=1798773951; x=1799378751;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=bohECiEgrJgRHrgEjo8A01ufniiSvEzGxjUQ08g5BcM=;
- b=osJ1pGABOSXlSaBUSdhtJOdi9rX7nuQ3y01gwTN7b15kaJtk5o9QvJQsvZqVoBLxdr
- kc8btAlSxpN6ipZJlD/Y/4MeInwe5LdcNlomj5Uj1zWdE0ITR9tdRGjHY76VoaJ0Whie
- mtfVdEM7BO02jVD/sDpu/9ezU4Z1Fo1KtDlYQES8XFf2LiPIq1sKHUDj/S4jlmVzUEHp
- gCXsuVsoUUTmtUXBbPvLE5aWMIh9CfurVN96KqsmIe123JKw2xqlDXwueRI2QS7Icjhu
- FyZK/yQ7U3Zh6p0mLpoHU2F8W46tQ4ICo/lz2zv5oH45yT9iNZAC/aFeclS0GbXCohUJ
- 1v7g==
+ bh=ANZ3aChw1D/tJTXqUr12WvaOvMjT3h0YlhgR94r2kg0=;
+ b=uMenDTfNDLBN6zHr8THzFFtdBHVou3GM0MITr7fnB8FPAW44Jejt+ES8TREXsScUdH
+ TQnbHJO00yRkG6im5svVvgm9oPNAlKDpUMCwTxQBtSTyTrSGEJ8EJ8hR/eYk0xh3Z4wU
+ Fgi1AO9UG9d15hNRrldgNn5iy0MJMF4XXebi4j36nKepCnwZFotiW2YJPrSUjblt3y1c
+ vMf+a4/fZKSltKwAnkgSeru/fmc5V0fftfCPgt4KohMQyFEcOqLX8dGAZa9a/6D+o5M2
+ mcw23CqeHc7sNx8FWzkpSbXgKXlp735CfCMNJfaxL3xiHQEkwLh4QrXyyp41+Yr3iCqu
+ SwGw==
 X-Forwarded-Encrypted: i=1;
- AL+hErE7/dBV2n+ZKA6qYEr+c/aSaaWhY1h4EGC/L/j3aLF46n4UB0UoChbs1w+jLIsQR9XCZUH4idOxApNEwvkaIdA=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uFDF82Bv2AFrDYTMjHbGeh//6dkWQD0JVGIGVE0HtHvu59zdU5z
- 4hSMs6peuTuaNy1eeiwITryGbdyci0+hi8zGDt1P6Cti66z1kEZfeEdO
-X-Gm-Gg: AZFdTZdGaxyFKMCX5u/1Z7tNzVkXPqxAy+YTZhW1saWdIw5MwxWeOXFmEMk3iYVg1du
- dgZg1EYHwgYvT2XRlWYIP2c0cOUTgHT65LaskRr+kKNb44nYvwsp3pmS5fmbBvNpI3ptWwww4lZ
- O4qiWyp1VZHQofQ7WTadceufJFt8+w8XOUCsNi1HyZTQMiEzzupcUOG7E3iYIZmTdL2ncv55J1T
- 58m8ohz5+DgXIKMM/npUiC3aLeimOzSEltq9PnhYaMOwrlsVtcSW1hjZhOwvCZosJI9ceOiF0kj
- CDWan3XE0gr+He3FqWDFs2c/zmeYoFJFPQiDxLlieSLGg+EOpWhMPBSU6rOh+lKBC7M2I8jdOvs
- wFQ8ISOYivcfQPVBGhw9N/kzZYLBWsVfjt92x/raWOAjo0LdAjDdCfDJ1oZt1PE2MUyG/pl0xAo
- W8AJb5OMuIolD7zvlvfq3ie3IdcvnGljvsm27FGqV30/XBBF488vTuyfCyy5cCVAwV8qPpBt/0q
- P6oGNDe7lauFy/SgDvLNQgZcp7DsDGiOcWtegllVAHV28bBnVFfpzFtSii2DJbh01d2UfHjNZnk
- d8ukUNysjgtFMabGt1Kf1z7hV7v9bhSUJtZnS66MKBaVKAx1aTu2NfEP/1EG7EzbotTWkGw+2gm
- cKRyRmy/3kxWC9XmoVuIOYQlGfgFM+ApzrpcDWjarBPLUlzksuYMSEunF5wwxJa0xaFu/uETiNw
- vSp+NwfpBvd089GE7Lg9g=
-X-Received: by 2002:a05:7023:e47:20b0:1bb:4ee3:95cb with SMTP id
- a92af1059eb24-1c9b731ba07mr31921134c88.12.1798773946858; 
- Thu, 31 Dec 2026 19:25:46 -0800 (PST)
+ AL+hErGcNayukVgHGL/1rLzUAa5DVdlP4f56oS1KEHD48FzuzG/MPR4g7LQNpzkIlqMjBr77wGy8PS2YGgwhoBpOc4c=@lists.osuosl.org
+X-Gm-Message-State: AB4q+uEWVPDoUxNcnq3JpnmYzIWxlnc73MnPWySUZ5H9l2gZ1RBhVp/C
+ KRUfB6k8Ybd2dntkNnOjHg2CPhJUCpRb/EomnWKWd/uW1KXq5oaaWl8w
+X-Gm-Gg: AZFdTZc+z1AOkA7rRmFLdq7108WeCRM/9zgyHOH+i0A0WD1mkip4jUHRdsmROfyejlH
+ fk80vjgvR0AStSf8EZO3FQs0FyIJepRsoWHJ82LV+uOIYsDVX0nW1AwPABZ97Wq5CHu4Y+yZNJm
+ 1EvoWuR8IZpG7m4mmzJRPZI4nnBzXvAQlHl/OfJLwokYBzdLr4djmD2ve4laHy6tIvqa1oTmGR+
+ tVOeojIxKdbvJxM1kI8t3GMJj9dIs0ZzepmTI+5AH5f05+3iS28pLsXo0iGYRDGaggqzAi5sR6W
+ B/vuO9YC1ejU+bRKQRVEy9ThzrpVTzMAq2PtKVeC0/FamO3Jh/AEBOZs+tGdj92AT60jU4uVNxJ
+ ay/j+usB5rDff0yVaeYLhEmAWHBe90keYLYKKu1l/NV0CIlkBQiNwBwNLfqEteTFuS2OHJ0PQnM
+ 1GZumZ5nsWXODhxfh5a0hZ31YovI39b7AL745sMEsqbYquvuwoyPENe7AK/FDuygzmA98keQ8xn
+ DgrIrDz2BJBqu1R9VcIbYSEh9+VO+kUZz6DKA7zR6nSeqblALxH8LsX/9/GxeZSKUbIi1aVY1hi
+ pVWo7JAETJfhcXeV1GyNh82OCicWcgDytOXynvQXpyM/5MQuiRXnO3UXqhgz8TqWGz6DxmhRaEw
+ BSIfODnrZGuyaiGFmrpklJaTVVDH1FGUsH65smiPlkUDRhtTKHq4aAS0hTGLbBkP+KJMncRKUW9
+ Ro27Ldfh0ScLehk4tIXWniu2HvQ5EiE2CeJ2VeoShs
+X-Received: by 2002:a05:701a:cc4c:10b0:1dd:cca0:f921 with SMTP id
+ a92af1059eb24-1ddcca0faaemr9955765c88.21.1798773950920; 
+ Thu, 31 Dec 2026 19:25:50 -0800 (PST)
 Received: from localhost.localdomain ([38.114.108.154])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15e18dd03sm115605096c88.5.2026.12.31.19.25.42
+ a92af1059eb24-1c15e18dd03sm115605096c88.5.2026.12.31.19.25.47
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 31 Dec 2026 19:25:46 -0800 (PST)
+ Thu, 31 Dec 2026 19:25:50 -0800 (PST)
 From: Jason Xing <kerneljasonxing@gmail.com>
 To: willemb@google.com, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
@@ -143,10 +143,10 @@ To: willemb@google.com, davem@davemloft.net, edumazet@kernel.org,
  gerhard@engleder-embedded.com
 Cc: netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
  Jason Xing <kerneljasonxing@gmail.com>
-Subject: [PATCH net 1/4] net: store RX hardware cycle timestamps in
- skb_shared_info
-Date: Fri,  1 Jan 2027 11:24:28 +0800
-Message-ID: <20270101032431.31469-2-kerneljasonxing@gmail.com>
+Subject: [PATCH net 2/4] tsnep: convert RX hardware timestamps in NAPI instead
+ of netdev_data
+Date: Fri,  1 Jan 2027 11:24:29 +0800
+Message-ID: <20270101032431.31469-3-kerneljasonxing@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20270101032431.31469-1-kerneljasonxing@gmail.com>
 References: <20270101032431.31469-1-kerneljasonxing@gmail.com>
@@ -171,128 +171,76 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 97dc7cd92ac6 ("ptp: Support late timestamp determination") added
-void *netdev_data and ndo_get_tstamp() so dual-timer drivers could defer
-RX timestamp conversion until __sock_recv_timestamp(). Passing a raw
-driver buffer pointer up to the socket layer causes Use-After-Free when
-RX buffers or skb->head are recycled/reallocated before recvmsg(), and
-leaks kernel pointers on paths reading skb_hwtstamps(skb)->hwtstamp
-directly.
+Commit 0abb62b68252 ("tsnep: Add free running cycle counter support")
+stored a pointer into skb->head (hwtstamps->netdev_data = rx_inline) in
+tsnep_build_skb() for deferred lookup in tsnep_netdev_get_tstamp().
 
-Union RX-only u32 hwcycles directly with TX-only u32 tskey in struct
-skb_shared_info to avoid adding extra space in skb.
+If pskb_expand_head() reallocates skb->head before recvmsg(), the old
+skb->head is freed via skb_free_head() while skb_shared_info is copied
+verbatim, leaving netdev_data dangling. Paths reading
+skb_hwtstamps(skb)->hwtstamp directly (TCP, AF_PACKET, BPF, or
+!CONFIG_NET_RX_BUSY_POLL) also leak the raw kernel pointer to userspace.
 
-Add skb_hwtstamp_cycles() to convert cycles. ptp_vclock_cc masks cycle
-counters to 32 bits (CYCLECOUNTER_MASK(32)) in timecounter_cyc2time(),
-only the lower 32 bits of an RX free-running cycle timestamp are needed
-by ptp_convert_timestamp().
+Populate hwtstamp and hwcycles directly in NAPI to avoid socket layer
+calling the driver callback.
 
-Update get_timestamp() to fall back to it as the following two
-patches/drivers removes ndo_get_tstamp().
+Remove tsnep_netdev_get_tstamp() callback.
 
-Remove netdev_get_tstamp() since it's no longer used.
-
+Fixes: 0abb62b68252 ("tsnep: Add free running cycle counter support")
 Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
 ---
- include/linux/netdevice.h | 12 ------------
- include/linux/skbuff.h    | 14 +++++++++++++-
- net/socket.c              | 19 ++++++++++++++++---
- 3 files changed, 29 insertions(+), 16 deletions(-)
+ drivers/net/ethernet/engleder/tsnep_main.c | 23 ++++------------------
+ 1 file changed, 4 insertions(+), 19 deletions(-)
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index fa95ce92fab0..6e560cede2b2 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -5459,18 +5459,6 @@ static inline void netdev_rx_csum_fault(struct net_device *dev,
- void net_enable_timestamp(void);
- void net_disable_timestamp(void);
+diff --git a/drivers/net/ethernet/engleder/tsnep_main.c b/drivers/net/ethernet/engleder/tsnep_main.c
+index 5db04e209dc6..7cf46c426e15 100644
+--- a/drivers/net/ethernet/engleder/tsnep_main.c
++++ b/drivers/net/ethernet/engleder/tsnep_main.c
+@@ -1397,10 +1397,11 @@ static struct sk_buff *tsnep_build_skb(struct tsnep_rx *rx, struct page *page,
+ 			(struct tsnep_rx_inline *)(page_address(page) +
+ 						   TSNEP_RX_OFFSET);
  
--static inline ktime_t netdev_get_tstamp(struct net_device *dev,
--					const struct skb_shared_hwtstamps *hwtstamps,
--					bool cycles)
+-		skb_shinfo(skb)->tx_flags |=
+-			SKBTX_HW_TSTAMP_NETDEV;
+ 		memset(hwtstamps, 0, sizeof(*hwtstamps));
+-		hwtstamps->netdev_data = rx_inline;
++		hwtstamps->hwtstamp =
++			ns_to_ktime(__le64_to_cpu(rx_inline->timestamp));
++		skb_hwtstamp_cycles_set(skb,
++					ns_to_ktime(__le64_to_cpu(rx_inline->counter)));
+ 	}
+ 
+ 	skb_record_rx_queue(skb, rx->queue_index);
+@@ -2271,21 +2272,6 @@ static int tsnep_netdev_set_features(struct net_device *netdev,
+ 	return retval;
+ }
+ 
+-static ktime_t tsnep_netdev_get_tstamp(struct net_device *netdev,
+-				       const struct skb_shared_hwtstamps *hwtstamps,
+-				       bool cycles)
 -{
--	const struct net_device_ops *ops = dev->netdev_ops;
+-	struct tsnep_rx_inline *rx_inline = hwtstamps->netdev_data;
+-	u64 timestamp;
 -
--	if (ops->ndo_get_tstamp)
--		return ops->ndo_get_tstamp(dev, hwtstamps, cycles);
+-	if (cycles)
+-		timestamp = __le64_to_cpu(rx_inline->counter);
+-	else
+-		timestamp = __le64_to_cpu(rx_inline->timestamp);
 -
--	return hwtstamps->hwtstamp;
+-	return ns_to_ktime(timestamp);
 -}
 -
- #ifndef CONFIG_PREEMPT_RT
- static inline void netdev_xmit_set_more(bool more)
+ static int tsnep_netdev_bpf(struct net_device *dev, struct netdev_bpf *bpf)
  {
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 4ad79de78f03..93c3759afdb5 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -618,7 +618,10 @@ struct skb_shared_info {
- 		struct xsk_tx_metadata_compl xsk_meta;
- 	};
- 	unsigned int	gso_type;
--	u32		tskey;
-+	union {
-+		u32	tskey;
-+		u32	hwcycles;
-+	};
- 
- 	/*
- 	 * Warning : all fields before dataref are cleared in __alloc_skb()
-@@ -1819,6 +1822,15 @@ static inline struct skb_shared_hwtstamps *skb_hwtstamps(struct sk_buff *skb)
- 	return &skb_shinfo(skb)->hwtstamps;
- }
- 
-+static inline void skb_hwtstamp_cycles_set(struct sk_buff *skb,
-+					   ktime_t hwcycles)
-+{
-+	struct skb_shared_info *shinfo = skb_shinfo(skb);
-+
-+	shinfo->hwcycles = (u32)ktime_to_ns(hwcycles);
-+	shinfo->tx_flags |= SKBTX_HW_TSTAMP_NETDEV;
-+}
-+
- static inline struct ubuf_info *skb_zcopy(struct sk_buff *skb)
- {
- 	bool is_zcopy = skb && skb_shinfo(skb)->flags & SKBFL_ZEROCOPY_ENABLE;
-diff --git a/net/socket.c b/net/socket.c
-index 2f2c89abd23d..7c4856c1b029 100644
---- a/net/socket.c
-+++ b/net/socket.c
-@@ -888,6 +888,17 @@ static bool skb_is_swtx_tstamp(const struct sk_buff *skb, int false_tstamp)
- 	return skb->tstamp && !false_tstamp && skb_is_err_queue(skb);
- }
- 
-+static ktime_t skb_hwtstamp_cycles(const struct sk_buff *skb, bool cycles)
-+{
-+	const struct skb_shared_info *shinfo = skb_shinfo(skb);
-+
-+	/* ptp_vclock_cc masks cycles to 32 bits; BIT_ULL(32) keeps 0 valid. */
-+	if (cycles && (shinfo->tx_flags & SKBTX_HW_TSTAMP_NETDEV))
-+		return ns_to_ktime(BIT_ULL(32) | shinfo->hwcycles);
-+
-+	return shinfo->hwtstamps.hwtstamp;
-+}
-+
- static ktime_t get_timestamp(struct sock *sk, struct sk_buff *skb, int *if_index)
- {
- 	bool cycles = READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_PHC;
-@@ -897,11 +908,13 @@ static ktime_t get_timestamp(struct sock *sk, struct sk_buff *skb, int *if_index
- 
- 	rcu_read_lock();
- 	orig_dev = dev_get_by_napi_id(skb_napi_id(skb));
--	if (orig_dev) {
-+	if (orig_dev && orig_dev->netdev_ops->ndo_get_tstamp) {
- 		*if_index = orig_dev->ifindex;
--		hwtstamp = netdev_get_tstamp(orig_dev, shhwtstamps, cycles);
-+		hwtstamp = orig_dev->netdev_ops->ndo_get_tstamp(orig_dev,
-+								shhwtstamps,
-+								cycles);
- 	} else {
--		hwtstamp = shhwtstamps->hwtstamp;
-+		hwtstamp = skb_hwtstamp_cycles(skb, cycles);
- 	}
- 	rcu_read_unlock();
- 
+ 	struct tsnep_adapter *adapter = netdev_priv(dev);
+@@ -2377,7 +2363,6 @@ static const struct net_device_ops tsnep_netdev_ops = {
+ 	.ndo_get_stats64 = tsnep_netdev_get_stats64,
+ 	.ndo_set_mac_address = tsnep_netdev_set_mac_address,
+ 	.ndo_set_features = tsnep_netdev_set_features,
+-	.ndo_get_tstamp = tsnep_netdev_get_tstamp,
+ 	.ndo_setup_tc = tsnep_tc_setup,
+ 	.ndo_bpf = tsnep_netdev_bpf,
+ 	.ndo_xdp_xmit = tsnep_netdev_xdp_xmit,
 -- 
 2.43.7
 
