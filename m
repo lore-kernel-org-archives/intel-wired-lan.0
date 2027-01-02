@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72156606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Sat,  2 Jan 2027 13:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38B2606A688
+	for <intel-wired-lan@archiver.kernel.org>; Sat,  2 Jan 2027 13:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FITgeJ0f;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZlwFiGhg
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=FQ3oujwl;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xF4IV/wr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 47630405B0;
-	Sat,  2 Jan 2027 13:25:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 98D48807A3;
+	Sat,  2 Jan 2027 13:32:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CoojnQMAjMi3; Sat,  2 Jan 2027 13:25:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 2CF4E40624
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798896311;
-	b=oZkbPQ2ndiJZ8r/SaTEmXt363mmH3XFSeh+7iKTqVtR1TZDGuLMbI5n7WTSdSjHG8SRe
-	 GwHW9qd5y4ic2sEmtSqR2oFA9KCz3dLqq8iW1WbJtdP+nXhovMmGO1SMFyNN1BpFkgWN/
-	 4YFsqt+1kiJ6NvpcQoiCF6MDG6jxLwcLghClezUPEHOf2+12XAdIDR7R8Nb0Voawcbc/F
-	 gacGWc5ul00aOmIeQMmIFsaLRseqrb0hqONkL/tWrvkIaF3pGM0jFvzHMo7w8bFzipYi3
-	 S/EFOI3G5xxvx6Ul3BULSHL6Vq/05aRZSQlR9eP26gh5T+6VMiFz+6Xa5BCVyT+Qc+w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nEAxuWvtu-Q6; Sat,  2 Jan 2027 13:32:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org B331D8083A
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798896772;
+	b=Qj2J8hz0b7jDe5JTNDckhAFlT00x+QUtsH7HxbN+8HHBSEJjxlwJgHSLibfyu4LDsMku
+	 bBIq8qz7stTDIweml71YNG6tMipvJvEkhY2gCXCeqC8M8Egpm2hlC/P7BKQsWErF2p0qX
+	 vW4HJx2rx4MabJInWsPYklUMtMDEaUoI1LZmI9voeaZpfVgPMDQKne2UDWn7IAZGJJ1qH
+	 MQGi7MNRkKG7fjJXFbxufDY2g6lJqGOphWU+DTgRiixLRbLxAL25xRCufhyNUo1QKUoLF
+	 EprxYNQBuGh1E65FPAw0zqzd8EVrmhZ/ABd3Xhk9TVJwo7cSwNw+A8QkhWG4NC6zX8Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798896311;
+	c=relaxed/relaxed; t=1798896772;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,109 +33,109 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=wtlJsUu6dadMuXe3V4DYJ/WXwEKD9irqOsTGRLvcRmc=;
-	b=VsLHfYMnTiMjPzSo0+pXi0sMd17DsGnsXrmQGtL0rN3pbvEOPW8kh7zn3hxULDm6GwOK
-	 tV8glU9qPXMAYnBGPsDeJo5dBOtne7BWCYMHcv4sYXAkG6t6AuvunISsVtCU5SsoRgzTr
-	 S4FcpKlT3Dop3CeYzV2py8/rOlt/Pe4BZiAgcA9YkA75Pp9WdFtVWfPHozTHWiTCC7NpJ
-	 Cu711Q/tKphWgcAju/WdPHu+2NSG25ThbLyrQAUfm777F69KXclEC4PsPU+/fBO9ooqeO
-	 0j1t2bZsY3miuhfhEQHipMiNvQN1u7myrjHUw500lp6SnBr+TJeMULV5MAXUexrmdnw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=27hoH4Ebsd/QmMuzvP4dFV7ErXWZ+wwWLVX2u6BqKOI=;
+	b=RPDnIHX1dvJFV+56Dhh+y3PpgOK4dPccgsliJy8z3PODw+J4++CbWa/1dPcBkTgh3ZvP
+	 sjQycnodFqfeEjELayoFHcr7qtwDzTL9SpKnvEqpEzlWOmESwA1zq7VI7ZbOnqhlmwDeq
+	 bjlF5uw8oNHvUg/jdzsu2TsIW/xsG9WjtuUYBBrnpho5jg9rXEK4G8k/B0lB/tFBBhqnK
+	 58u/escwfYKD8CHcTbGiJL7ZwT7SeroCXHVZOAqcaKFVCEHOnvQgggKgVMlaglRW36F0R
+	 jFqTmaW4+Bvqw4Z3UJm27NhkjoIlhqVjnS0nPC21v5fee9Fh6mr4anImNlAH60weV2A==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798896311;
-	bh=wtlJsUu6dadMuXe3V4DYJ/WXwEKD9irqOsTGRLvcRmc=;
+	s=default; t=1798896772;
+	bh=27hoH4Ebsd/QmMuzvP4dFV7ErXWZ+wwWLVX2u6BqKOI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=FITgeJ0f6+BwrlUyLOjLtX9buiZ+Zu6bx2Rdu17tIumukFPloCuZr0ts6pFjHjewj
-	 +D8j05s57urWycABgS56dfSjUxnPKoFrYcfO8dQg1YWrI8hY5G5qKDHtOjx1poxr0k
-	 bT6sOBd6xZ1HYpcrqkPjrkfJ33AzgH9EylQFar1uEPB20/QKWEgZXOlnZ4Hum++flN
-	 +OWpkcI4gJtM3FKAzzj5LcOtRSTypKI+bclOSGlv/YIJxxIxoiwBpUtxjcrJfXyiZF
-	 S98+vjhgzofF1GE8WTbEfx8PyFCj0Nk6wnwxl92XzqRyujr4+VlCtd3aSht+CTKA9X
-	 vldE1IZIuIloQ==
+	b=FQ3oujwlJcbmzEBm+nw6Sx2h6CI+NK7wyvtXR6s98Cl1IkAzlinlLBPXrd2c+PThs
+	 DMAxSYSXR00XOkIgpV6R9M6219On4itCBgxC6mT8r9+mgMbNrSpueZcloJEZSQJAOc
+	 8vYC0ywMIJF7eVLP7uX/XPxR0fXDkohOsaaqXq5MttStzcKu+kp0RcB+Fj9g9OOSQj
+	 f9BE1vsFpEkgyYYs4JA7q0lpwsTxjsXXnQ/CU6J1jaMltFG3y1ABR+miYsXo0aJM5p
+	 uyxl3dkWXZLXBNOrw3jb4Ea7RlGFPM+JnJaYa/G8qq3XZ3H9pvFeE2GdTOxvNf3WwI
+	 SEv/mQky2sqUg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2CF4E40624;
-	Sat,  2 Jan 2027 13:25:11 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id E2ADA3D9
- for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 13:25:09 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B331D8083A;
+	Sat,  2 Jan 2027 13:32:52 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5C2DB2DC
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 13:32:51 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 28262400E4
- for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 13:25:09 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 4215F40624
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 13:32:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qV1SOV3EopLO for <intel-wired-lan@lists.osuosl.org>;
- Sat,  2 Jan 2027 13:25:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 2EB4A40073
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::c2a"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sUHpEsvlWSbd for <intel-wired-lan@lists.osuosl.org>;
+ Sat,  2 Jan 2027 13:32:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 039DF405B0
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2001:4860:4864:20::2c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::c2a; helo=mail-oo1-xc2a.google.com;
+ client-ip=2001:4860:4864:20::2c; helo=mail-oa1-x2c.google.com;
  envelope-from=kerneljasonxing@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=ZlwFiGhg
-Received: from mail-oo1-xc2a.google.com (mail-oo1-xc2a.google.com
- [IPv6:2607:f8b0:4864:20::c2a])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2EB4A40073
- for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 13:25:07 +0000 (UTC)
-Received: by mail-oo1-xc2a.google.com with SMTP id
- 006d021491bc7-722d0f567c5so4771983eaf.3
- for <intel-wired-lan@lists.osuosl.org>; Sat, 02 Jan 2027 05:25:07 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=xF4IV/wr
+Received: from mail-oa1-x2c.google.com (mail-oa1-x2c.google.com
+ [IPv6:2001:4860:4864:20::2c])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 039DF405B0
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 13:32:48 +0000 (UTC)
+Received: by mail-oa1-x2c.google.com with SMTP id
+ 586e51a60fabf-483d290f398so4434228fac.2
+ for <intel-wired-lan@lists.osuosl.org>; Sat, 02 Jan 2027 05:32:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798896307; x=1799501107; darn=lists.osuosl.org;
+ d=gmail.com; s=20260707; t=1798896767; x=1799501567; darn=lists.osuosl.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=wtlJsUu6dadMuXe3V4DYJ/WXwEKD9irqOsTGRLvcRmc=;
- b=ZlwFiGhg9c76FZ3xiFenF7lYW0FCJL7kDZ4/0vSgkTtzoQcrNyZpEwSRgk7rKNlgWT
- MCv9BIwUT/KokcKORjPIC3O1y9oD6xM1LHN+w6ijtjYgBeoYeyhIdLOs1IThVs6WdiqF
- f1VlYsUPwvYyrQtPo2anQfZkzJyuXJFNpldt+ahl/3wCYqV/GzJuwIJhvlyouBS47gvN
- Qtc5q29FOYdYGysIm4iA3uPsW4QlE1397krGJ/GXCVsu+7iq3KPtjWQviBvaxT+qKJYU
- rQzTDvSRPFf6/S/b8ZxZmWk24OM7rneh/y9heVhKldh8WdM3zXGoJal+jXip9JdKDZlz
- lcXg==
+ bh=27hoH4Ebsd/QmMuzvP4dFV7ErXWZ+wwWLVX2u6BqKOI=;
+ b=xF4IV/wrC41EdMjxwvODnN9sxOL4bcLZX0jbxf+/jvYtpZJ2VZumEDJeMk67lKA+gC
+ XTxLB84gOfT9M6Onl0q3d4JpaBgVbw5S8ke2SPHpCyrONF3mkDaB0wPPiB9WBdGt/Z+v
+ 3Iw2Y1KiJb70uhUu1K93eMgPEWgq7ZzjDTCw1p2Kr5DEiiS9nn05hwMRRgn0G0V1M6DE
+ jYdShTb2TJLo6ofNrXj7l3gV/PL6n/be+KMvK2QbQyVj/fK7Kn177qsV8HffRummFh4M
+ S6nPthBFDml5fjx4PgFFMVn0aX6LeREziMcRsML9/c1uvKBojz56U0/C6Zacbu76ex/x
+ vPUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798896307; x=1799501107;
+ d=1e100.net; s=20260707; t=1798896767; x=1799501567;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=wtlJsUu6dadMuXe3V4DYJ/WXwEKD9irqOsTGRLvcRmc=;
- b=0x8KMd85jP5y30/ETJ9VX0VlrMfi0zSSsAgT8Y7V6vyjgglNvUKjEjS+gZr+LtyLqR
- a2p9R0KClq4DqnxC0KOUokgTHguUffzgpDMbCSJzRviEpcBhSuf66sQQIsY0vm4Mozqo
- sYX70Wvzmpghg1rRKZM2ZeASe0mG5z262fYyfxNmf0wvRGKj6p/kF5CMhamGyvTr6qOh
- w5a/PxRdIAb/MpDdIGFvDkYW5d6QFjA97QLWYQ66x/QAgqEzxfR+C3vJSki1hAAY4E2x
- pBWpKJhHDZF6Pxp9piRs1D4LGj4TbuoBTDstKAEVHKrUZCy9cqI8yWIwW0ZJReU0//DA
- 0Gqw==
-X-Gm-Message-State: AB4q+uF1tq8Rc28e5FTSkbt7s/Sy6JT3thkiJ+jUwedUWFazTEivmpR6
- YCQi8zUpn7lnra7GGsCiKS4X3mKa9UmcHmQw4a5OvMDvJfjWUu45qGu/P8KGEWdUkE7L+tLemSN
- wvTp5tmwGO3traUD/A2A5w8LQHIR4zCg=
-X-Gm-Gg: AZFdTZeVqfJYXRDxbrqPxOmzRZgYDPpDtQG4MvGPBawfElt/JVquZ8ZMsK8bqjMpnZ/
- cuUcknQ5M8sNVVTxLE6cnwHcxdFG2Vnk3e29hww93aX5QdsgcVE7Or47AD3TqzE1AoGm7BQl0ag
- EUUvvBRa2JstwbGjZNr+s7yEz6szZas+qY4kbMbTNN5zwBoQPQtk3uptcUSv7UBSx5iOq8a4icO
- E4pfZ4ffupNqPaIOActxQUomvZ5vrCD3Bl9f42qU1yY2O5gMoghPwUUUiOgDgKfYzTXIJ8Y/CzV
- sIdf/1wP+zQvXLwCa92P9NZHugrxdTIcJ9bpKsdUDOs15PIpx8D142BSX/KSep7P3jC5VlHobu3
- sBxdNurSY0raYNfiZ8ppPslfHL0SgAlpXNgBm7kEoAMBJZCjI2vpuzGEOfu04co4p25NvY55Lpo
- d4RTTzpQ3Y7FGdFlYgbH95I+qL6rJ+a4VtLpKHoz8YxzMev1RC6IGhvLAhTqh012OGwYnRzK8=
-X-Received: by 2002:a05:6820:a182:b0:71d:fe7a:623a with SMTP id
- 006d021491bc7-73ac667b8f5mr23824359eaf.57.1798896306720; Sat, 02 Jan 2027
- 05:25:06 -0800 (PST)
+ bh=27hoH4Ebsd/QmMuzvP4dFV7ErXWZ+wwWLVX2u6BqKOI=;
+ b=NBc6sVZfkcZODIXwRs7uN0MkH/p3dSTi3dD8EUAd/RlWPyC74BaobASGA+VCsK71FY
+ pHympIqTBLKi1baMRC9yz7ZcoHaRL2N5piSFzBueR8gOUh4Xbp231dnjOq7IJGkIhmbs
+ HjjMay96+GmQ707yTE6GAzRZkuYdgvoKJL2NKs/FX2LttY43OtvsaHS8LHp0zOAxaYfg
+ B7Xv0NLofAfsOYUQcQN3eL97+uX9QBgoVneiYCi4m6nzSzMOCPxOFEU6OnxaVUW9h9Bh
+ YWJKzWIpJoLKTEnoGvGJZt8kw1z/IVVqYEWgTRSoJTjOacXgqObXpdNeZIaDoU6BtvrQ
+ 87rg==
+X-Gm-Message-State: AB4q+uGRzmCp7Y8eJyGaohEsrmzDRJFryKrNY82F3/KJxMy3qtHdXSxO
+ vM5sS7QD3pbivLLdDCs+MNmFAqG+cNoVBOF7gU7ENRJj9WGsPiHLec+vwNFEmI34TkX0+7KyY/t
+ BmHCQlHUd2dcaQKgEBVYrt1X7395hKXg=
+X-Gm-Gg: AZFdTZdgqFZSY+s4OZmV04OZuJFZElzJacRymbISt/qGnU4dZubzDdO8pQexOR3qtYv
+ vdkRvgpSzZj66MNiU4EYnstDk1ySEiVxsm65DMbfuoMHCQi1vmNR1J0O7w+x+AxUelintcIfDVX
+ 9hcK1kt5sfMurqqFAhYP09nHfPA64qWYXdGE1P615jqtv9NsV7JH0wnzp7A8pw6fnJBmxo30hN1
+ 2GGsrQ3aNaZ87Dpud4C5Wdpd+MFxJxc1cDqHgTxe5Xaj+Fsqo2qjq8uyfXUs9UgbDLFsEvs7V0F
+ Gw0IvAeaTgTS3oY2N4lj4YOPoLBLgsjYtVBa00Bbpo86wvlAcg5XCLc0C5Bf5dj6Kp91PsEZqtZ
+ 7owlfQScOpgsCNJslE/vndnAV+ROzbhDa6l/FahQ2i0fCZMxpPxMW8qDfEUMbr5jaSOk24T+fk3
+ d6IfAo11wsFh0SmgA17UcV1ZdAWmaO2RvBgTJXETJ2EmgRfqkcleh91HCfa8J/YLeWbt7HLpM=
+X-Received: by 2002:a05:6870:478d:b0:4c8:1104:d1f4 with SMTP id
+ 586e51a60fabf-51a783e0013mr31192186fac.44.1798896766681; Sat, 02 Jan 2027
+ 05:32:46 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20270101032431.31469-1-kerneljasonxing@gmail.com>
- <20270101032431.31469-2-kerneljasonxing@gmail.com>
- <sashiko-outbox-295150@kernel.org>
-In-Reply-To: <sashiko-outbox-295150@kernel.org>
+ <20270101032431.31469-4-kerneljasonxing@gmail.com>
+ <sashiko-outbox-295152@kernel.org>
+In-Reply-To: <sashiko-outbox-295152@kernel.org>
 From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Sat, 2 Jan 2027 21:24:29 +0800
-X-Gm-Features: Aa3M54oNI4f7AAvPGNrP3MWR6HHf236wc-5v3mBC-BrGzOBPCRc-lsPdK2_EgXI
-Message-ID: <CAL+tcoAz_fCTyi7Q6F85KVDGSc3jzY6N9kGxNaahOZdhBXnLgQ@mail.gmail.com>
-Subject: Re: [PATCH net 1/4] net: store RX hardware cycle timestamps in
- skb_shared_info
+Date: Sat, 2 Jan 2027 21:32:09 +0800
+X-Gm-Features: Aa3M54o32S4cnrDQwuY3udtYBD4HRraAGP-77YtzSSxWehVRpnsMYCRpopgNAXw
+Message-ID: <CAL+tcoCGEFfFgb2ex-PS4v_5gyWJC+zrfsWK5g_rer=2Wcsfjw@mail.gmail.com>
+Subject: Re: [PATCH net 3/4] igc: convert RX hardware timestamps in NAPI to
+ fix UAF and pointer leaks
 To: sashiko-reviews@lists.linux.dev, Willem de Bruijn <willemb@google.com>, 
  David Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
@@ -173,125 +173,89 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On Sat, Jan 2, 2027 at 11:26=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] net: sock_recv_timestamp() drops RX cycle timestamps when
->   hwtstamp is zero
-> - [Low] net: napi_reuse_skb() leaves SKBTX_HW_TSTAMP_NETDEV and hwcycles
->   stale
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] igc: data race on adapter->link_speed in igc_ptp_rx_hwtstamp()
 > --
 >
-> commit 68a1ea553b53c354021a53bcfbaf048a2b39fb0a
+> commit 0432ae97b344cdcba75f38973e7585ff95621835
 > Author: Jason Xing <kerneljasonxing@gmail.com>
 >
-> net: store RX hardware cycle timestamps in skb_shared_info
+> igc: convert RX hardware timestamps in NAPI to fix UAF and pointer leaks
 >
-> This commit stores RX free-running hardware cycle timestamps in
-> skb_shared_info->hwcycles (unioned with tskey) and updates get_timestamp(=
-)
-> to read them via skb_hwtstamp_cycles() instead of netdev_get_tstamp().
+> This commit converts inline RX hardware timestamps (timer0 and timer1)
+> directly in NAPI via igc_ptp_rx_hwtstamp() instead of storing the raw
+> ctx->rx_ts pointer in skb_hwtstamps(skb)->netdev_data, and removes the
+> ndo_get_tstamp callback.
 >
-> > diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> > index 4ad79de78f03b..93c3759afdb57 100644
-> > --- a/include/linux/skbuff.h
-> > +++ b/include/linux/skbuff.h
-> [ ... ]
-> > @@ -1819,6 +1822,15 @@ static inline struct skb_shared_hwtstamps *skb_h=
-wtstamps(struct sk_buff *skb)
-> >       return &skb_shinfo(skb)->hwtstamps;
+> > diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/et=
+hernet/intel/igc/igc_main.c
+> > index a3b153bbb081c..beed42ee0bd5b 100644
+> > --- a/drivers/net/ethernet/intel/igc/igc_main.c
+> > +++ b/drivers/net/ethernet/intel/igc/igc_main.c
+> > @@ -1962,6 +1962,19 @@ static void igc_add_rx_frag(struct igc_ring *rx_=
+ring,
+> >       igc_rx_buffer_flip(rx_buffer, truesize);
 > >  }
 > >
-> > +static inline void skb_hwtstamp_cycles_set(struct sk_buff *skb,
-> > +                                        ktime_t hwcycles)
+> > +static void igc_ptp_rx_hwtstamp(struct igc_adapter *adapter,
+> > +                             struct igc_inline_rx_tstamps *rx_ts,
+> > +                             struct sk_buff *skb)
 > > +{
-> > +     struct skb_shared_info *shinfo =3D skb_shinfo(skb);
+> > +     if (!rx_ts)
+> > +             return;
 > > +
-> > +     shinfo->hwcycles =3D (u32)ktime_to_ns(hwcycles);
-> > +     shinfo->tx_flags |=3D SKBTX_HW_TSTAMP_NETDEV;
+> > +     skb_hwtstamps(skb)->hwtstamp =3D
+> > +             igc_ptp_rx_pktstamp(adapter, rx_ts->timer0);
+> > +     skb_hwtstamp_cycles_set(skb,
+> > +                             igc_ptp_rx_pktstamp(adapter, rx_ts->timer=
+1));
 > > +}
 >
 > [Severity: Low]
-> Does napi_reuse_skb() leave SKBTX_HW_TSTAMP_NETDEV and shinfo->hwcycles
-> stale on recycled GRO skbs?
+> Can these two igc_ptp_rx_pktstamp() calls race with igc_watchdog_task() o=
+n
+> adapter->link_speed?
 >
-> In net/core/gro.c, napi_reuse_skb() clears shinfo->hwtstamps.hwtstamp but
-> leaves shinfo->tx_flags and shinfo->hwcycles untouched.  A recycled skb
-> reused by a napi_gro_frags() driver for an untimestamped packet then stil=
-l
-> has SKBTX_HW_TSTAMP_NETDEV set, fabricating a stale cycle timestamp.
-
-My take on this is that if we really need to touch this, this belongs
-to the net-next material which should be working like [1], because:
-1. it's the pre-existing behavior.
-2. igc/tsnep drivers so far don't call napi_reuse_skb().
-
-[1]:
-commit d0d3e9c2867b32c9c70e39e74b9425871cf0042a
-Author: Eric Dumazet <edumazet@kernel.org>
-Date:   Wed Oct 15 06:32:21 2025 +0000
-
-    net: gro: clear skb_shinfo(skb)->hwtstamps in napi_reuse_skb()
-
-I will try it after net-next opens.
-
+> igc_ptp_rx_pktstamp() performs a plain unlocked read of adapter->link_spe=
+ed
+> to pick the RX latency adjustment.  Concurrently, igc_watchdog_task() upd=
+ates
+> adapter->link_speed without locks (via hw->mac.ops.get_speed_and_duplex()=
+ on
+> link up, or setting it to 0 on link down):
 >
-> [ ... ]
+> CPU0 (NAPI)                       CPU1 (kworker)
+> igc_ptp_rx_hwtstamp()
+>   igc_ptp_rx_pktstamp(..., timer0)
+>     switch (adapter->link_speed)
+>                                   igc_watchdog_task()
+>                                     adapter->link_speed =3D 0;  <-- data =
+race
+>   igc_ptp_rx_pktstamp(..., timer1)
+>     switch (adapter->link_speed)  <-- different latency adjustment
 >
-> > diff --git a/net/socket.c b/net/socket.c
-> > index 2f2c89abd23df..7c4856c1b029d 100644
-> > --- a/net/socket.c
-> > +++ b/net/socket.c
-> > @@ -888,6 +888,17 @@ static bool skb_is_swtx_tstamp(const struct sk_buf=
-f *skb, int false_tstamp)
-> >       return skb->tstamp && !false_tstamp && skb_is_err_queue(skb);
-> >  }
-> >
-> > +static ktime_t skb_hwtstamp_cycles(const struct sk_buff *skb, bool cyc=
-les)
-> > +{
-> > +     const struct skb_shared_info *shinfo =3D skb_shinfo(skb);
-> > +
-> > +     /* ptp_vclock_cc masks cycles to 32 bits; BIT_ULL(32) keeps 0 val=
-id. */
-> > +     if (cycles && (shinfo->tx_flags & SKBTX_HW_TSTAMP_NETDEV))
-> > +             return ns_to_ktime(BIT_ULL(32) | shinfo->hwcycles);
-> > +
-> > +     return shinfo->hwtstamps.hwtstamp;
-> > +}
+> Besides triggering KCSAN, a link-state transition between the two calls c=
+an
+> apply different RX latency offsets to hwtstamp and hwcycles for the same
+> packet (diverging by up to 6450 ns).
 >
-> [Severity: Low]
-> Can sock_recv_timestamp() drop valid RX cycle timestamps when
-> hwtstamps->hwtstamp is 0?
+> Snapshotting adapter->link_speed once with READ_ONCE() before converting
+> timer0 and timer1 (paired with WRITE_ONCE() on the writer side) would kee=
+p
+> both timestamps consistent.
 
-I don't think we can see a valid hwtstamp that is actually zero.
-Drivers only set it to zero during initialization or reset phases.
+It's the pre-existing 'data-race issue'. The entire structure should
+be protected by WRITE/READ_ONCE pair, which I don't intend to
+implement at the current stage because honestly I don't see the real
+use/value of this. Unless someone objects (please feel free to do so),
+I would cook a series of patch to add that pair for the net-next
+branch.
 
 Thanks,
 Jason
 
 >
-> Previously, netdev_data shared a union with hwtstamps->hwtstamp, so
-> SKBTX_HW_TSTAMP_NETDEV implied a non-zero hwtstamps->hwtstamp.  Now that
-> hwcycles is stored separately, sock_recv_timestamp() still gates
-> __sock_recv_timestamp() on hwtstamps->hwtstamp alone:
->
-> include/net/sock.h:sock_recv_timestamp() {
->         ...
->         if (sock_flag(sk, SOCK_RCVTSTAMP) ||
->             (tsflags & SOF_TIMESTAMPING_RX_SOFTWARE) ||
->             (kt && tsflags & SOF_TIMESTAMPING_SOFTWARE) ||
->             (hwtstamps->hwtstamp &&
->              (tsflags & SOF_TIMESTAMPING_RAW_HARDWARE)))
->                 __sock_recv_timestamp(msg, sk, skb);
->         ...
-> }
->
-> When a socket enables SOF_TIMESTAMPING_BIND_PHC with
-> SOF_TIMESTAMPING_RAW_HARDWARE and no software timestamping, a packet whos=
-e
-> adjustable PHC timestamp is 0 skips __sock_recv_timestamp() and silently
-> drops its vclock timestamp even though SKBTX_HW_TSTAMP_NETDEV is set.
->
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101032431.31=
-469-1-kerneljasonxing@gmail.com?part=3D1
+469-1-kerneljasonxing@gmail.com?part=3D3
