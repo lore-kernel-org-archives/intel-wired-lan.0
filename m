@@ -1,114 +1,117 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C11606A31F
-	for <intel-wired-lan@archiver.kernel.org>; Fri,  1 Jan 2027 21:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DAF606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Sat,  2 Jan 2027 00:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=Il8tt97k;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERR8ZL0l
+	dkim=pass (2048-bit key, unprotected) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=9jRiZWVx;
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=dzuRz9Iq
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C85D340708;
-	Fri,  1 Jan 2027 21:10:26 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4670E8075A;
+	Sat,  2 Jan 2027 00:22:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6SOblwZStuuN; Fri,  1 Jan 2027 21:10:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org DFC4F4071C
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798837826;
-	b=N0smApjs9bKCTBMQ2ROT1z3+teutPGFLbwfICuveKAUlr1rsBA47endNHV1WM3RaJb6F
-	 b/WBeuUSugM7ywnxv2k9XqXt+qXfNLNxp2EbcrYv85ec/uFE82m4gw/qHQDes4oQp8iu1
-	 T5TI+E71DELT6pgf81A/4wYDmH32iEBvUWS4gLV2gnI2aDHfa2Xe1QSk8wppleVKyL8AN
-	 L4m4Vg5j80HbD3rpYTTVedWybajyHdqdoeV/UPWuFf/QV/tWiyqL23uD6+KBWQ1uoBpti
-	 T32uHbZJLbvD0J7HNIqoYS2gde7yDc4cpXTbkOFLJ0khTRScNbSQgLq0hORWTUsiV3Q==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kJi4uJkOvQo2; Sat,  2 Jan 2027 00:22:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org D423A80653
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798849322;
+	b=m8GPfrp/e1KQrg4wXzpj61Nwarm5BZoPeUsQ4AXx6PuEaCHD0rxCO+kh0TgIyDSUO5LH
+	 kwtemaI65y0+VHXWgdDeqtxJXmQZ8uozN/+uM9PczSJAG3yKL3704ddHYnAOWy1sKNA1E
+	 Gcss7q2dOQI70KSJX63+f0B2e6Xd82cDG84aG4VIBbd4VsV/np7d7t7x/Fet8/UuUao2L
+	 Mu+5kCC6Ii8U9CX/SFJsWCLGYfuqOq62u5Xa7cRuUuCfM4mv0YqjcqvsKZhg3hXmQOogo
+	 LvMddoF6jeo7OJjS1xlYWLHsosLfKY0yyJpd7iqwGw1o8Yl/R97vkih+C+PSHHboLPg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798837826;
+	c=relaxed/relaxed; t=1798849322;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:From:Subject:To:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=u6SFEYZPsjG+V3bnMBriZTzktGnuVvWHmd6WwW2y57k=;
-	b=MP9MoVbmW/4yKivDgd3h4SzU7NEsqyOXS2MKhNRr4NE6OxVdoiGoazJq93Q3ligEmbJB
-	 Wpam8ePUxsNqDNtzFKjt1jT5hfVCDc/vDc0u013cQgN7WpXI+CwO1iOnrBtxuIG4e/OCg
-	 Ix6bLWbZmN4LQCco/1acPhbiNcB1apBSd+7JPEaaaNvikAWKXGNtynXLa1KJb4d0vRqwI
-	 2Y7TQ1cNGogyBTQbLVfUt0Hp1LsRzkE0RUhy8wjwTKIIMnn1EIthiT6bTzvtK9weVEFxA
-	 ADQZ02mc3jrZS9GKzos0MkzL2pnOE/YsMAdsul7UtcE+bkr/R4zdiTXTEjXzIdbPUXw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERR8ZL0l;
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=mKwGr4pyaJTU+dUiiqZRVuo8oxyPOMIapjeCcNubt8U=;
+	b=dynlI7xjuTkTZhdBaK3Xp4Gk5WSEOUCnZgJ90fHGZpk0aESZFLmqMCOEUQXdQwLmg7My
+	 YJ+Bdp6fRBOOof9xnCvzoeBlc4VOeSNUeg8fFQDjRueC19AXj/xZvYFjlBXAsR1zQYvfE
+	 7lpBLkZeXgvv204o0hJvN3f7hLMYOOOyRBJO8HqY6p7fHQgoT1/4CilX7UQYxOmiwKJ+h
+	 C+jJs33Q7M9m8VbvNNhgrhS3QTblyhZe0LUTkpN1dcFbZLOAHjJWyz5S0L7+LNAb88isM
+	 8hzopFPg/TOnF6iI22cgWPVbwiSa8MAFGR1GLdLuhmgJlX7ADP4AN508vbEBY/XYbpw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798837825;
-	bh=u6SFEYZPsjG+V3bnMBriZTzktGnuVvWHmd6WwW2y57k=;
-	h=From:Subject:To:In-Reply-To:References:Date:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=Il8tt97ku/8+Fc10DkAKvHhI0C2tttaqz5lesuKJ7NwvrW7wOkb7lXjFmlEf7xzuW
-	 KbGOq4edqBSfdjY0bIFk4Yo7n6VnTmbb4MA9LeyCUTVvi2QR3Icfc5HSs97VIv5OLj
-	 xy3+77sEjYwaKJL/ieMag5pCuLNPTOgZezwhOIrCnpJqlAH8VFIub2uXdc67+uaWXQ
-	 1n7CQEsJ50d8EOu0Z2mn6KkFIQoyL1wSn19ppO3fYmLdfGfyDkgmKQ8fsSiIK5I9mW
-	 Bj4usFCNiM3w00NBaBpb/kokR4KGWgGigL/ADtZuR4DpNbmmGGfT8NUZZxWfKVDABO
-	 USUyEVreeNP1w==
+	s=default; t=1798849322;
+	bh=mKwGr4pyaJTU+dUiiqZRVuo8oxyPOMIapjeCcNubt8U=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=9jRiZWVxclcQzKnVSk+CgsrywFzV8DyEqafIVmVGw+eIxai/UYGEq2T906K7EwMDS
+	 +HKrt8Liw0egYUh9bfAL/8GuB9RBaUjoASj4YJ51STh5fe9GL1TqBzd+raihwhRYs0
+	 /jeD90ZSeTm4KszC0Zz8eQ2dmu58N9oy9DaTprF8mG3RIsqW++guWjRuT/C6Tdevlf
+	 JTracH8gYDpk/uYiD7FLEVM1zvP5FVA2BOywRJTWc9OszU/w42GWbbOmLirp1hKShW
+	 /4YivxovSAS9PdYJMGBiBnybP93ra9cQQ1kl78ybJN/G1edh0kVdKScfJLxUWjCBw4
+	 6Gy9jlkPr2+WQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DFC4F4071C;
-	Fri,  1 Jan 2027 21:10:25 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id D8DDBD5D
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 21:10:23 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D423A80653;
+	Sat,  2 Jan 2027 00:22:02 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 12523D2
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 00:22:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id BE3604071C
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 21:10:23 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 042F060621
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 00:22:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BXb7RDGrO51X for <intel-wired-lan@lists.osuosl.org>;
- Fri,  1 Jan 2027 21:10:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org BDD1C40708
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=sashiko-bot@kernel.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id c1wyl4m4pYfh for <intel-wired-lan@lists.osuosl.org>;
+ Sat,  2 Jan 2027 00:21:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5319760618
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=185.67.36.66
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.67.36.66;
+ helo=mout02.posteo.de; envelope-from=nick.hainke@posteo.de;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ERR8ZL0l
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp4.osuosl.org (Postfix) with ESMTPS id BDD1C40708
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 21:10:22 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 992B943768;
- Fri,  1 Jan 2027 21:10:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 694661F000C4;
- Fri,  1 Jan 2027 21:10:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798837821;
- bh=u6SFEYZPsjG+V3bnMBriZTzktGnuVvWHmd6WwW2y57k=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ERR8ZL0lszN6LD2bzJdBhsJceukooZATYo3CrfRsplmsSz+hTYxi95lAvnpEHC9Ad
- MIMfPDtntZt8GqE1LjlVhyHD5Dg4ZWiJ00XZanYJH1H3w76/VPYqcWmS0ymBOHNntJ
- K8LpMM2bp9kambMBy6xpNsGKHK/JYiC3Zn5HkVVcgLBcIip4kOF1JM9aRwwMSOtaj2
- T+6zj0UZG/14SaBfOVLspOICHpJMqVrqgYDWuvvcJPesp0pEAlWvrnOS6YTJup1Z9M
- ghW6SBlBDskV7d9esQfmr3Mo72Y/mHLpzZf/o8QNYA8QSLqqlSoTtpQ9qpd/t18V4d
- QWCC4yiajTU1w==
-Message-ID: <sashiko-outbox-295031@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-net 2/2] ice: persist bridge port VLAN across VF resets
-To: "Ellie Ford" <ellie@t4t.net>, intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261231210928.37289-3-ellie@t4t.net>
-References: <20261231210928.37289-1-ellie@t4t.net>
- <20261231210928.37289-3-ellie@t4t.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256
+ header.s=1984.8680eb header.b=dzuRz9Iq
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 5319760618
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 00:21:56 +0000 (UTC)
+Received: from submission (posteo.de [185.67.36.169]) 
+ by mout02.posteo.de (Postfix) with ESMTPS id DA185240101
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 01:21:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+ s=1984.8680eb; t=1798849312;
+ bh=mKwGr4pyaJTU+dUiiqZRVuo8oxyPOMIapjeCcNubt8U=;
+ h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+ Content-Transfer-Encoding:From;
+ b=dzuRz9IqcchDykKayWaHmvMK7ct/nfo6CLZ+M9TwlS+SMU5E2vADqfoIwHkPLkEpR
+ RIJT+cGPQQtx1XGUAMi6XmndP5R4kW/o5tzE0Vic1mDZyZIE3YQGyrLfZQlp2/WhmO
+ dbU9G/xjyb/xswHkXRLTUjmJ+iCjzQ0kRr9q+xJamZEoxEAMslh9VOelMetJQNcVlw
+ h1xvz6Xyzg4uxrvWIGCaywXUW4Lol85fIyXNZ/17S4Pkdb/ktm6U7Q5+2lagUHj3p4
+ 6G/qASFQpUK/oynXKs6c+s+peVdK1DADaifOCkETtWP4yQv8auVUmfVrWdlaQB+0Ad
+ brGjBz2I8mDVw==
+Received: from customer (localhost [127.0.0.1])
+ by submission (posteo.de) with ESMTPSA id 4k1Lvy4g2rz9rxG;
+ Sat,  2 Jan 2027 01:21:50 +0100 (CET)
+From: Nick Hainke <nick.hainke@posteo.de>
+To: intel-wired-lan@lists.osuosl.org
+Cc: netdev@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+ Chwee-Lin Choong <chwee.lin.choong@intel.com>
+Subject: [PATCH iwl-net] igb: return -EBUSY from the PHC while the port is
+ suspended
+Date: Sat, 02 Jan 2027 00:21:51 +0000
+Message-ID: <20270102002126.1647354-1-nick.hainke@posteo.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 21:10:21 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,166 +122,261 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ice: ice_eswitch_cfg_vsi() wipes persisted bridge PVID filter
-  on VF reset
-- [Medium] ice: vf->port_vlan_info conflict with ndo_set_vf_vlan and
-  ndo_get_vf_config
-- [Medium] ice: bridge PVID clear fails del_vlan after VF reset
-- [Medium] ice: missing VF readiness check under cfg_lock in
-  ice_eswitch_br_set_pvid()
---
+A port without link is runtime suspended when power/control is "auto",
+but its PHC stays registered. clock_gettime() on it then reads a device
+in D3hot and returns 4294967295.4294967295:
 
-commit 6906c689340fa5d42cbdc13974d8557492a3ae76
-Author: Ellie Ford <ellie@t4t.net>
+  igb 0000:03:00.0 enp3s0: PCIe link lost
 
-ice: persist bridge port VLAN across VF resets
+igb_rd32() takes the all-ones value for a removed device and clears
+hw->hw_addr. A resume does not restore the pointer. Binding the driver
+again does.
 
-This commit records the bridge port VLAN in vf->port_vlan_info under
-vf->cfg_lock in ice_eswitch_br_set_pvid() and clears it in
-ice_eswitch_br_clear_pvid() so VF resets preserve the port VLAN.
+Set a flag in __igb_shutdown(), clear it in igb_ptp_reset(), and in
+between return -EBUSY from the gettimex64, settime64, adjtime and
+enable callbacks. adjfine does not read the device and stays as it is.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch_br.c b/drivers/ne=
-t/ethernet/intel/ice/ice_eswitch_br.c
-> index 6d07c15ba9d82..2967d41b0a1d2 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
+Found while testing the PHC over resets on an i210. With the patch
+the read fails with EBUSY and the registers read fine after the resume.
 
-[ ... ]
+An AI coding assistant (Claude) helped to find the cause and to write
+the patch.
 
-> @@ -619,6 +626,11 @@ ice_eswitch_br_clear_pvid(struct ice_esw_br_port *po=
-rt)
-> =20
->  	ice_vf_vsi_disable_port_vlan(port->vsi);
-> =20
-> +	if (vf) {
-> +		vf->port_vlan_info =3D ICE_VLAN(0, 0, 0);
-> +		mutex_unlock(&vf->cfg_lock);
-> +	}
-> +
->  	port->pvid =3D 0;
->  }
+Fixes: 7ebae8177e61 ("igb: offer a PTP Hardware Clock instead of the timecompare method")
+Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+---
+Tested on an i210 (8086:157b) on ath-next 6c17058df513 (7.4-rc6) plus
+this patch. The port has no link and power/control is "auto", so it
+suspends after about five seconds. On the suspended port clock_gettime(),
+clock_settime() and clock_adjtime() with an offset fail with EBUSY
+(the last one already at the read the PTP core does first). After the
+resume the PHC and the STATUS register read as before; the port has no
+cable, so no traffic was tried. A reader in a loop over 30 suspend and
+resume cycles got 2471851 times and 334381 times EBUSY, nothing else.
+The 82576 and 82580 callbacks get the same check but did not run, I
+have no such adapter.
 
-[Severity: Medium]
-Does ice_eswitch_br_clear_pvid() fail to delete the PVID hardware filter
-after a VF reset?
+adjfine still writes TIMINCA into the suspended device. +100 ppm
+requested while suspended returns 0, and the rate is unchanged after
+the resume. With "igb: keep the i210 clock over a reset" of 1 Jan
+under this patch the rate goes from -6.0 to +94.0 ppm against
+CLOCK_MONOTONIC_RAW. The two apply in either order. Skipping the write
+needs the value that series stores; I can send that on top.
+https://lore.kernel.org/r/20270101120406.77840-1-nick.hainke@posteo.de
 
-During a VF reset, ice_vsi_init_vlan_ops() resets both VLAN ops tables to
-ops_unsupported, and ice_vf_vsi_init_vlan_ops() then takes
-ice_port_vlan_on() because ice_vf_is_port_vlan_ena(vf) is now true.
-Neither ice_port_vlan_on() nor ice_vf_vsi_init_vlan_ops() assigns del_vlan
-on the compatibility VLAN ops, leaving it set to op_unsupported_vlan_arg()
-(-EOPNOTSUPP).
+The flag is not set in igb_ptp_suspend(), because igb_ptp_stop() calls
+that too, and ptp_clock_unregister() then has to switch PPS and EXTTS
+off on the hardware. Unbinding the driver from the awake port with PPS
+on, the enable callback returns 0.
 
-Because ice_eswitch_br_clear_pvid() calls vlan_ops->del_vlan() before
-ice_vf_vsi_disable_port_vlan() restores ice_vsi_del_vlan() and ignores the
-return value, removing the PVID after a VF reset silently leaves the
-hardware VLAN filter installed and vsi->num_vlan out of sync.
+The same is proposed for igc in "igc: block PHC access while the clock
+is unusable":
+https://lore.kernel.org/r/20261224131856.2169324-4-chwee.lin.choong@intel.com
 
-Also, ice_vf_rebuild_host_vlan_cfg() runs set_port_vlan() before
-ena_rx_filtering(), so clear_port_vlan() later restores a vsi->vlan_info
-snapshot without ICE_AQ_VSI_SW_FLAG_RX_VLAN_PRUNE_ENA, dropping
-ICE_FLAG_VF_VLAN_PRUNING.
+ drivers/net/ethernet/intel/igb/igb.h      |  1 +
+ drivers/net/ethernet/intel/igb/igb_main.c |  8 ++++
+ drivers/net/ethernet/intel/igb/igb_ptp.c  | 57 +++++++++++++++++++++++
+ 3 files changed, 66 insertions(+)
 
-[ ... ]
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index c49cb94d9ef0..729315db7166 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -646,6 +646,7 @@ struct igb_adapter {
+ 	unsigned long last_rx_timestamp;
+ 	unsigned int ptp_flags;
+ 	spinlock_t tmreg_lock;
++	bool ptp_blocked;
+ 	struct cyclecounter cc;
+ 	struct timecounter tc;
+ 	u32 tx_hwtstamp_timeouts;
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index 3ebbedbbb2d1..7b8420389acb 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -9648,6 +9648,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	u32 ctrl, rctl, status;
+ 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
++	unsigned long flags;
+ 	bool wake;
+ 
+ 	rtnl_lock();
+@@ -9658,6 +9659,13 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+ 
+ 	igb_ptp_suspend(adapter);
+ 
++	/* The PHC registers are out of reach until igb_ptp_reset() */
++	if (adapter->ptp_flags & IGB_PTP_ENABLED) {
++		spin_lock_irqsave(&adapter->tmreg_lock, flags);
++		adapter->ptp_blocked = true;
++		spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
++	}
++
+ 	igb_clear_interrupt_scheme(adapter);
+ 	rtnl_unlock();
+ 
+diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
+index b5adc1d1fe06..96faf6e6525f 100644
+--- a/drivers/net/ethernet/intel/igb/igb_ptp.c
++++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
+@@ -232,6 +232,12 @@ static int igb_ptp_adjtime_82576(struct ptp_clock_info *ptp, s64 delta)
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&igb->tmreg_lock, flags);
++
++	if (igb->ptp_blocked) {
++		spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
+ 	timecounter_adjtime(&igb->tc, delta);
+ 	spin_unlock_irqrestore(&igb->tmreg_lock, flags);
+ 
+@@ -247,6 +253,11 @@ static int igb_ptp_adjtime_i210(struct ptp_clock_info *ptp, s64 delta)
+ 
+ 	spin_lock_irqsave(&igb->tmreg_lock, flags);
+ 
++	if (igb->ptp_blocked) {
++		spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
+ 	igb_ptp_read_i210(igb, &now);
+ 	now = timespec64_add(now, then);
+ 	igb_ptp_write_i210(igb, (const struct timespec64 *)&now);
+@@ -269,6 +280,11 @@ static int igb_ptp_gettimex_82576(struct ptp_clock_info *ptp,
+ 
+ 	spin_lock_irqsave(&igb->tmreg_lock, flags);
+ 
++	if (igb->ptp_blocked) {
++		spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
+ 	ptp_read_system_prets(sts);
+ 	lo = rd32(E1000_SYSTIML);
+ 	ptp_read_system_postts(sts);
+@@ -296,6 +312,11 @@ static int igb_ptp_gettimex_82580(struct ptp_clock_info *ptp,
+ 
+ 	spin_lock_irqsave(&igb->tmreg_lock, flags);
+ 
++	if (igb->ptp_blocked) {
++		spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
+ 	ptp_read_system_prets(sts);
+ 	rd32(E1000_SYSTIMR);
+ 	ptp_read_system_postts(sts);
+@@ -322,6 +343,11 @@ static int igb_ptp_gettimex_i210(struct ptp_clock_info *ptp,
+ 
+ 	spin_lock_irqsave(&igb->tmreg_lock, flags);
+ 
++	if (igb->ptp_blocked) {
++		spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
+ 	ptp_read_system_prets(sts);
+ 	rd32(E1000_SYSTIMR);
+ 	ptp_read_system_postts(sts);
+@@ -345,6 +371,11 @@ static int igb_ptp_settime_82576(struct ptp_clock_info *ptp,
+ 
+ 	spin_lock_irqsave(&igb->tmreg_lock, flags);
+ 
++	if (igb->ptp_blocked) {
++		spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
+ 	timecounter_init(&igb->tc, &igb->cc, ns);
+ 
+ 	spin_unlock_irqrestore(&igb->tmreg_lock, flags);
+@@ -361,6 +392,11 @@ static int igb_ptp_settime_i210(struct ptp_clock_info *ptp,
+ 
+ 	spin_lock_irqsave(&igb->tmreg_lock, flags);
+ 
++	if (igb->ptp_blocked) {
++		spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
+ 	igb_ptp_write_i210(igb, ts);
+ 
+ 	spin_unlock_irqrestore(&igb->tmreg_lock, flags);
+@@ -522,6 +558,10 @@ static int igb_ptp_feature_enable_82580(struct ptp_clock_info *ptp,
+ 			tsim_mask = TSINTR_AUTT0;
+ 		}
+ 		spin_lock_irqsave(&igb->tmreg_lock, flags);
++		if (igb->ptp_blocked) {
++			spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++			return -EBUSY;
++		}
+ 		tsauxc = rd32(E1000_TSAUXC);
+ 		tsim = rd32(E1000_TSIM);
+ 		if (on) {
+@@ -567,6 +607,10 @@ static int igb_ptp_feature_enable_82580(struct ptp_clock_info *ptp,
+ 			trgttimh = E1000_TRGTTIMH0;
+ 		}
+ 		spin_lock_irqsave(&igb->tmreg_lock, flags);
++		if (igb->ptp_blocked) {
++			spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++			return -EBUSY;
++		}
+ 		tsauxc = rd32(E1000_TSAUXC);
+ 		tsim = rd32(E1000_TSIM);
+ 		if (rq->perout.index == 1) {
+@@ -671,6 +715,10 @@ static int igb_ptp_feature_enable_i210(struct ptp_clock_info *ptp,
+ 			tsim_mask = TSINTR_AUTT0;
+ 		}
+ 		spin_lock_irqsave(&igb->tmreg_lock, flags);
++		if (igb->ptp_blocked) {
++			spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++			return -EBUSY;
++		}
+ 		tsauxc = rd32(E1000_TSAUXC);
+ 		tsim = rd32(E1000_TSIM);
+ 		if (on) {
+@@ -732,6 +780,10 @@ static int igb_ptp_feature_enable_i210(struct ptp_clock_info *ptp,
+ 			freqout = E1000_FREQOUT0;
+ 		}
+ 		spin_lock_irqsave(&igb->tmreg_lock, flags);
++		if (igb->ptp_blocked) {
++			spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++			return -EBUSY;
++		}
+ 		tsauxc = rd32(E1000_TSAUXC);
+ 		tsim = rd32(E1000_TSIM);
+ 		if (rq->perout.index == 1) {
+@@ -762,6 +814,10 @@ static int igb_ptp_feature_enable_i210(struct ptp_clock_info *ptp,
+ 
+ 	case PTP_CLK_REQ_PPS:
+ 		spin_lock_irqsave(&igb->tmreg_lock, flags);
++		if (igb->ptp_blocked) {
++			spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++			return -EBUSY;
++		}
+ 		tsim = rd32(E1000_TSIM);
+ 		if (on)
+ 			tsim |= TSINTR_SYS_WRAP;
+@@ -1533,6 +1589,7 @@ void igb_ptp_reset(struct igb_adapter *adapter)
+ 				 ktime_get_real_ns());
+ 	}
+ out:
++	adapter->ptp_blocked = false;
+ 	spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
+ 
+ 	wrfl();
 
-> @@ -674,21 +687,38 @@ ice_eswitch_br_set_pvid(struct ice_esw_br_port *por=
-t,
->  		return -EEXIST;
->  	}
-> =20
-> +	if (port->vsi->type =3D=3D ICE_VSI_VF)
-> +		vf =3D port->vsi->vf;
-> +
-> +	if (vf)
-> +		mutex_lock(&vf->cfg_lock);
+base-commit: efbde24d4ad31c5bcf05e082a1fb1d932b1c35c3
+-- 
+2.98.0
 
-[Severity: Medium]
-Should ice_eswitch_br_set_pvid() call ice_check_vf_ready_for_cfg_locked(vf)
-after acquiring vf->cfg_lock?
-
-CPU0                            CPU1
-ice_reset_all_vfs()
-  set ICE_VF_DIS
-  ice_trigger_vf_reset(...)
-    clear ICE_VF_STATE_INIT
-                                ice_eswitch_br_set_pvid()
-                                  mutex_lock(&vf->cfg_lock)
-                                  set_port_vlan()  <-- resetting VSI
-                                  vf->port_vlan_info =3D port_vlan
-  ice_eswitch_detach_vf()
-
-Sibling vf->cfg_lock callers such as ice_set_vf_port_vlan() reject disabled
-or uninitialized VFs via ice_check_vf_ready_for_cfg_locked(vf).  Without
-that check, ice_eswitch_br_set_pvid() can issue AdminQ port-VLAN commands
-and write vf->port_vlan_info on a VF that is mid-reset or left deconfigured
-after a failed ice_vf_reconfig_vsi().
-
->  	ice_vf_vsi_enable_port_vlan(port->vsi);
-> =20
->  	vlan_ops =3D ice_get_compat_vsi_vlan_ops(port->vsi);
->  	err =3D vlan_ops->set_port_vlan(port->vsi, &port_vlan);
->  	if (err)
-> -		return err;
-> +		goto err_unlock;
-> =20
->  	err =3D vlan_ops->add_vlan(port->vsi, &port_vlan);
->  	if (err)
-> -		return err;
-> +		goto err_unlock;
-> +
-> +	if (vf) {
-> +		vf->port_vlan_info =3D port_vlan;
-> +		mutex_unlock(&vf->cfg_lock);
-> +	}
-
-[Severity: High]
-Doesn't ice_eswitch_cfg_vsi() wipe out the rebuilt PVID filter on a VF
-reset?
-
-During ice_reset_vf(), ice_vf_post_vsi_rebuild() ->
-ice_vf_rebuild_host_vlan_cfg() programs the port VLAN context with
-ICE_AQ_VSI_SW_FLAG_RX_VLAN_PRUNE_ENA and installs the PVID
-ICE_SW_LKUP_VLAN switch filter (incrementing vsi->num_vlan).  Immediately
-afterward, ice_reset_vf() calls ice_eswitch_update_repr() ->
-ice_eswitch_cfg_vsi(), which unconditionally runs ice_remove_vsi_fltr()
-(deleting all ICE_SW_LKUP_VLAN filters for the VSI without decrementing
-vsi->num_vlan) and then installs VLAN 0 via ice_vsi_add_vlan_zero().
-
-Because nothing restores the PVID filter afterward, any single-VF reset
-(including a guest-triggered VIRTCHNL_OP_RESET_VF) leaves hardware Rx VLAN
-pruning enabled with only VLAN 0 filters, dropping incoming PVID-tagged
-frames for the VF and leaving vsi->num_vlan desynchronized.
-
-[Severity: Medium]
-Can storing the bridge PVID in vf->port_vlan_info conflict with
-ndo_set_vf_vlan and ndo_get_vf_config?
-
-vf->port_vlan_info is the backing state for ice_set_vf_port_vlan()
-(ndo_set_vf_vlan), which remains callable in switchdev mode without
-checking or updating port->pvid.
-
-If ndo_set_vf_vlan already configured a port VLAN, ice_eswitch_br_set_pvid()
-ignores ice_vf_is_port_vlan_ena(vf) and calls set_port_vlan() again,
-overwriting the saved vsi->vlan_info with already-port-VLAN-enabled flags
-and leaking the prior VLAN filter; a later ice_eswitch_br_clear_pvid() then
-zeroes vf->port_vlan_info and restores that corrupted context.  Conversely,
-calling ndo_set_vf_vlan after a bridge PVID is set overwrites
-vf->port_vlan_info and resets the VF while port->pvid stays stale.
-
-Also, ice_get_vf_cfg() exposes vf->port_vlan_info directly via
-IFLA_VF_VLAN, so ip link show on the PF now reports bridge-managed PVIDs as
-SR-IOV VF port VLANs, which is an undisclosed UAPI change.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231210928.3728=
-9-1-ellie@t4t.net?part=3D2
