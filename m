@@ -2,163 +2,174 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD6F606A684
-	for <intel-wired-lan@archiver.kernel.org>; Sat,  2 Jan 2027 14:12:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02599606A31F
+	for <intel-wired-lan@archiver.kernel.org>; Sat,  2 Jan 2027 14:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=UHaaIGxc;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XeEe/G1k
+	dkim=pass (2048-bit key) header.d=osuosl.org header.i=@osuosl.org header.a=rsa-sha256 header.s=default header.b=gvwgTnoq;
+	dkim=pass (2048-bit key, unprotected) header.d=t4t.net header.i=@t4t.net header.a=rsa-sha256 header.s=fm3 header.b=qgv4zgIe;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ldfCmJOU
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6069D80879;
-	Sat,  2 Jan 2027 14:12:04 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D8F2080A89;
+	Sat,  2 Jan 2027 14:12:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ylcFIPrjq849; Sat,  2 Jan 2027 14:12:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org A683880882
+ id QoG3lfgiNwLR; Sat,  2 Jan 2027 14:12:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 2AE1180A96
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798899123;
-	b=Klo5s+0Gc216RGzM0jyAT+u5ZEvlPgqpXfKAYpCy3zhl2EtTdefR/9uqgvI8jAw5vg8w
-	 m6sAoB6mYuCeYCWHUNiv5b2Ro3BPx5bRQ70btsZYgOFhEBT2zQfCkpu7tgm66CBuYL4w9
-	 WC2Iu3ysO7mCimKuIBZTVLDb3z3UyEwUNFNDrr0ddqHqgnPRqKJkEEESzMehyNUlUXGDz
-	 tUc4zh2W31A9NtKpKf6zWJ1k+PZoTtszgpYxHdGaDtVDYE7QkJpge86yZux9tsVBI9wff
-	 ceQUAImotx/srv6QZDgh9FaHXCgPQDFAH0yqWKIeQXa3ot/SPPr0YnF+UlBfhKvfZsg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798899125;
+	b=cxz/ql/0oGAo7QZZlEu9v1SkEQBu1R/Utq53hpbrabR/5k0MY/oCM5KeSVUdqpMJbbF9
+	 aZTC9FG0m0OdQ9hMo6oqbaRvKowoWIYPw+rGnvzQO7rYH9/tKd0M5dLeq1hpQoLGo4FP+
+	 9+oLEifPOY/cgn3cZ/RCBHeqwczp6XNiLtkYV2LIe7sAgabw6kZW5rBFrAgYv8bMp7/k0
+	 pr/r5VqWv2bS5kvrJ+9b+4eTjZfPU8dQQr/iD9xjlktUhO2puGigPgZe7562SrtJVYCGS
+	 SClTpnhaMT3DG7TbJusXJ55M6KoMykMqjajHYJrIJHG9tf5+dXrPsDZzWKAQoWHv1Jw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798899123;
+	c=relaxed/relaxed; t=1798899125;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 Received:DKIM-Signature:DKIM-Signature:X-DKIM2-Info:DKIM2-Signature:
+	 X-DKIM2-Info:Message-Instance:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
-	b=mJneqFnUxvFLuB//Tf7iWKCJt3Dr9XbGO3iA3mfOXbIHXakYBqTsmXt3DlViNDTJ0Wn3
-	 JWcuYzZN3c6q7RqtSJhgay9cd9WOdto7iUpNVjsHYVkYDKFezfhI5OHl2hy4fcN7bYlpW
-	 4dBSpeNZErueDmsTrTkCJf5EOcukS/7Id2ZNIo9getlUI5BLxbjY5+yE0dC4etjaNgxx6
-	 g5zrYLkaVAaviruxGkx5zg6sXmFqaJ+RnWjj23wHr3LZBzDP+s2LcF0UOejDUn1PNWmS+
-	 PI9qSj8oN8iVEd8Wf2TpA0T7Duf5S2qNk60RIdv2jtTpKK75d/reyiJ3FcnYZYuA7sA==
+	bh=GeajV0bLWDDacQ8421KU/0HNO22LalO3o1oVTAdNeZE=;
+	b=Rgcd5U2baQuXF/FsR3o6liQljPjlp41+m35+Fb17yy5e/ruRVaRhxQK2ohTgHhml3zEP
+	 akcw19u1wdzRZWNfbeQbhB3kBPVZ+HOmwA6CozHqYcEZGruUIOqjUTuKXOP7yUa+dPutS
+	 pgKQ9pVbmu9YsIJPJvG4lq9CF2z2pOnl2o4DPgMiG69V9YneZqCwJ+nsDgfAB7fMktUUU
+	 XiaLb1YhxMD0Hc5EjwQYOprvuGUfPfcCOyV5xBVSn4UuWceWjiO8RDFi9jR4Dmr3epDTX
+	 2lN1kgkIAmoA9ZLZ4RmXtVEsv6Mv0+o8Pi3zAgrrhXSXKM/IGosevXgcv2io1zt24GQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XeEe/G1k";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=intel-wired-lan-bounces@osuosl.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=osuosl.org;
-	s=default; t=1798899123;
-	bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=UHaaIGxcge43jJ2ok44OpR3MHh0Y0AOzBDZNLGgJNBWr/fjEy251rcn76CTGnanSI
-	 uQaY4aJoF6fCmlwgZtU7H/LM9hQfwRGg+WSSR8tA89jkK0KEcmaMQljr9qmCOWoWEk
-	 KVsuGQBHjEcg9JEqh2rWATXuX/aZtNKWi8wnnGiLtzlCr/OeV59junWtN1KH45LjQp
-	 OxgE0MUyrQcypSOp12Kr6REtNhTgRm/5WfTJvMf6HTaeNyeAUTZt6Ilv19lr4stehM
-	 sbA8pKO8Z/nY1Y2cGYrBQyxqQ7HDcBdHkZNllRKH0SLKsdIRoOuzy2ms1v6NOx4AA7
-	 FSeX1RIxgpEBA==
+	s=default; t=1798899125;
+	bh=GeajV0bLWDDacQ8421KU/0HNO22LalO3o1oVTAdNeZE=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=gvwgTnoqiaPkv4Z02JPjjVB4un9ql5TO5vH0jTLy9EAfb+5zdKWdS+44Mi4BMRFXG
+	 Yb83eF5rVz6HFxvgrInqpochtU4Vgl6Aj3qY8yctdFaDzYzSRiVIw6uN2Q/OOt00jx
+	 0W0dYeSrtqA59bRouWtm85UBBHTBvk+fDtLvukbgHr8FKwdjD6ZWZHom/3pgiUVSc3
+	 sIkrzF112MZnWQDrdvKE8mYMmxYc/0GN3eSAgjzHA54ClVVWLSm7xePAO6hWK9k1sF
+	 SwyLjC/vb/BvEbewwkK+d6vFEAPirlzhmupbApkP2WGE98JLn0LJkey/DTh5Kyszf4
+	 qGS/T7zcxRogA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A683880882;
-	Sat,  2 Jan 2027 14:12:03 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 74C13D7
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 15:28:22 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2AE1180A96;
+	Sat,  2 Jan 2027 14:12:05 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7535E2DC
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 00:49:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 6648480827
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 15:28:22 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 65E39400AA
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 00:49:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xhMTKgbLz9hW for <intel-wired-lan@lists.osuosl.org>;
- Fri,  1 Jan 2027 15:28:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 72D3E80807
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32b"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com;
- envelope-from=omermetekaya0@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=XeEe/G1k
-Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
- [IPv6:2a00:1450:4864:20::32b])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 72D3E80807
- for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 15:28:20 +0000 (UTC)
-Received: by mail-wm1-x32b.google.com with SMTP id
- 5b1f17b1804b1-4ba013938d7so74643835e9.2
- for <intel-wired-lan@lists.osuosl.org>; Fri, 01 Jan 2027 07:28:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798817299; x=1799422099; darn=lists.osuosl.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
- b=XeEe/G1k7QJO/UI/qXBQoCEwQnwyvM3gLCRW/vSMQAT1YJjSb8dS63JRteSy/WdqvX
- lmUkzWKofg/LNtmRotECbBLemruYHXMpPufjDgfTQ0D/VsODANGo/bWdOydtcIxZI22w
- PnIUyf8KGQQ8ocQkSWGPDZD6Onbgc/M9gV5X2qJPTffhyzCUsKW9b8rlrf9zX7go+ZVm
- LZLS+uaiwvGSycplC2cjB2DO9nXsC+AobNNR8A8vyNOoSvs0KefVWXFcUpmABnCWidjW
- QccVKr7ZZvGcjX65jTcFhOtKdavyjntofJC9SFUK1t8JjH4oyV5WPqFlM1ddE5wJLv3J
- AnXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798817299; x=1799422099;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
- b=as1uRR1Bsz6zNkF8zZ9y40YXWc/YdSxV6WxlvIOJBAwUznTIHS5mMX6gt9Sh/KOAX8
- FnWjc9o+7kjhNs0N57vo6/RZ2JQNZSowc6CtS0XcYFonQpiPhnHBUsflUEvwjqwS7fw/
- onDgn7rdVlUgdpiVB2s4JmJGq8/5k2TqvD4sBNu/um5ifAh35PqXHVNwlG9YEyHnLWLg
- hlx2Ml3cJLjT6vrwbfX43i7XIfcmMluC5Meyg3HP8x4B+giSOTZcD7nk6G1Twb0QSpwb
- nTUDrUUb+4q+okYytiBVGW39cb0rf55OHSbsHnmfstQKxWyUY0OLZbMEzL6xQuezWMWY
- 9/0Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErEbF3j59m8/PbihGv1FdCJ9rSxGMmFrcqi7qF4idwUBIH6dO8bRoDoTsJcMG1H0zfA+bejlTK86BCQVqALsc/Y=@lists.osuosl.org
-X-Gm-Message-State: AB4q+uENLXaubnlT5g3AOVD9cu7kuuCCjCEXoQDdSZr10vFAvOewnekK
- bxzhEsDLGcOIvwXrGhyZxauQwRjBqQd522HSx1WNTmebCElR/+Mnwy7Q
-X-Gm-Gg: AZFdTZff+jGWr6aLIDmQkoDwbFDPyHZi92v6sId3VlP5YIcVX7zdX5S83na1FQHlOst
- +jowL9N5ml/Mc35XvLXfTcMsxQzETWC7K9466304Fre8lY8oDEVUbqyU0KnjqPj9pca2ip01eCq
- cY9TAdjnzZXOAVCWMq/0fzS/JmNFg2c9f7xxEormoF3QKSjooGbC5ss2JuQFRl2aSdduYMJbplf
- EZcpTWNICYVbvtx1h1yzKPJrd/TRtuRFEXNj5qxr9kYPFTv9eVlQRX/Y+HwMrLprXmIr2uT4Maz
- Y8O5YdipObDLyoQY1CzhHfTD2+589247U0McRB9fu9GV8OtzgUaNDbDfuFfNBQ86AJMNcGO6DCE
- hTtXekL1neLA/xRMYKvQA1Q4KaFZxyWvwpu5HWN/Bv1+c3/SWloas0M1hUC8yLvs6xrUPpHwH+o
- qK/h4kWzB2Y/oaz6t5FjoqXXJ3wQIoo6BwKkxbxL8qymsec5WNGYUF7h/FaPpffT404CJhpad6b
- RGPZSJvoPaOn/CtrqbUpKrUG1B2qIUq3asSFxJCkIhe/6Pku0ASy77G4UqVk1yjnGcYFihd2PZz
- bfuoFXIcdT1pXMd7SGCeRDrxEAVjtKGTb+QotJagMDtmsx5xyYuc5RpdaLWN
-X-Received: by 2002:a05:600c:628f:b0:4a1:6992:f861 with SMTP id
- 5b1f17b1804b1-4bdcf85c8e6mr546811945e9.1.1798817298683; 
- Fri, 01 Jan 2027 07:28:18 -0800 (PST)
-Received: from [192.168.18.21] ([46.197.184.18])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb4d445bdsm1033321335e9.4.2027.01.01.07.28.17
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 01 Jan 2027 07:28:18 -0800 (PST)
-Message-ID: <f01c9994-b9e1-4a3e-90f8-b6a021f5f37d@gmail.com>
-Date: Fri, 1 Jan 2027 18:28:16 +0300
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kptmw-dXzMof for <intel-wired-lan@lists.osuosl.org>;
+ Sat,  2 Jan 2027 00:49:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org EA85640071
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=103.168.172.151
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=103.168.172.151;
+ helo=fout-a8-smtp.messagingengine.com; envelope-from=ellie@t4t.net;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=t4t.net
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key, unprotected) header.d=t4t.net header.i=@t4t.net
+ header.a=rsa-sha256 header.s=fm3 header.b=qgv4zgIe; 
+ dkim=pass (2048-bit key,
+ unprotected) header.d=messagingengine.com header.i=@messagingengine.com
+ header.a=rsa-sha256 header.s=fm1 header.b=ldfCmJOU
+Received: from fout-a8-smtp.messagingengine.com
+ (fout-a8-smtp.messagingengine.com [103.168.172.151])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id EA85640071
+ for <intel-wired-lan@lists.osuosl.org>; Sat,  2 Jan 2027 00:49:01 +0000 (UTC)
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+ by mailfout.phl.internal (Postfix) with ESMTP id 66BE4EC02C9
+ for <intel-wired-lan@lists.osuosl.org>; Fri,  1 Jan 2027 19:49:00 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+ by phl-compute-04.internal (MEProxy); Fri, 01 Jan 2027 19:49:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=t4t.net; h=cc:cc
+ :content-transfer-encoding:content-type:date:date:from:from
+ :in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+ :to; s=fm3; t=1798850940; x=1798937340; bh=GeajV0bLWDDacQ8421KU/
+ 0HNO22LalO3o1oVTAdNeZE=; b=qgv4zgIeCVrtRoiKWd5lpCWE37VQstWYCvuUr
+ 48QtEVZ3L0ZiSTOtj/gmn7ErOPJJGZ4f80v6FqXmeX8mSW5pYYFA5ewqA1MFQCAI
+ sI5s9is9fxYgDgSGx3KHPd0QwA+CjtXBIR6e6izAR9RrIJFVVbA3ss6rBCPghdJb
+ uaZQDl1y3X3CiNCJgaZI7XFnlTdRLqU8hlFI0PKu8vX3C5QVv4cB+yKA9SGi/4d3
+ Nd+WzUj3FveabwxoOhery+yuHU6pLGMdXXx4BYS6+D5Liitdd+X0TSTlP6AT/hFs
+ rKKOoTLgaI1EYRznIY3894oh4EfEBgnUS3iEM2k4Tva/JXQKw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:date:date:feedback-id:feedback-id:from:from
+ :in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+ :to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+ 1798850940; x=1798937340; bh=GeajV0bLWDDacQ8421KU/0HNO22LalO3o1o
+ VTAdNeZE=; b=ldfCmJOUf6Zj7+0hHEttOnemH66D8nEFt4OEbpN8iEB4Avg2GB2
+ mVdHcUdSxPhrpAQtBeR2/Dn+Abarg4G03aiWH571c7C+tsZBlR1r8KCp8Pa1tUgX
+ prpXF6P0AjctjW9QClcchJIZKjzM4gWGgfEjA3DX9OdbI4FiBBr3BB/b23iDzQ2+
+ CqgwMiX5IeP4zdTgw8R8BApHXttugb7auW22uPkAIDIdD55F1n7dvBp3e/ZcqB+Z
+ BKmAcu8WKw6rBJAgTsvMeHcLhoy20+7zC7Rx70mQO1u4uWSVXE+Igqv4R5ERx4CY
+ wyhjnb+/cfyc0k7IEDKQ9x5oyTU0b2lAevw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=t4t.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798850940; d=t4t.net; mf=PGVsbGllQHQ0dC5uZXQ+;
+ rt=PGludGVsLXdpcmVkLWxhbkBsaXN0cy5vc3Vvc2wub3JnPg==;
+ s=fm3:rsa-sha256:dS1/61ziCJklY6s0CM69ZR5ayFOnmskVXhc4ZyKZnJt8ppd
+ WNd7xpo5vta79vZzXSTsBRaJYxKaX3lWPRTttEnWS0wesQ9n3uJhRoxuddpaY6+6
+ U2JDOMqLkUFTiPkg89DpqDwKFzwhTVmkC3C3mLufe2wHrNfRokXo/MAakVmfnLAH
+ d4ZxG6OEildmYSJp1pQmgsxAvnxY34ykvgJST7DvLs+UkTg17oo/gCp1dv/2nbHA
+ 9hj6n6ycpW49MS3JWVHowV6GpIEYHqFoALzR6H7RA6fNS47BSZIkKy41tyZoIzjp
+ 1z4JPox3JNaR9nqo6P/cVzvAnT4EY45LjgyeVhA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=9;
+ hn=cc,content-transfer-encoding,date,feedback-id,from,
+ message-id,mime-version,subject,to;
+Message-Instance: m=1;
+ h=sha256:C5OD53Sbp2iSHh4QoTY/OoqmIElpp0Vjq1lUToQbMIc=:G4pbiDCVMndj5M0u7toongabHZJQR+i7N2jO6ZBkAcY=;
+X-ME-Sender: <xms:e0k4a5QQR21q_5VeBBKfCTj0g-74ze2inbrwDJus-fq9UjsDNCdtcg>
+ <xme:e0k4a5SmBGYuoXYiD1r9r2pNFuVl_uuWfgpMM0ZeNy1AFjhd5RTozxup-tuKhkxtw
+ nJPNK9BSagVsNUWbIsAWr_5RY79hwCHXteXBEqB6G2AS_TCCLQJqg>
+X-ME-Received: <xmr:e0k4a83v_R5lBAK-xx4Z93fE52kfo3YPfqflY5ncpr3mZqx7aGJmEW1gFH_76E0MWz1Tr1Std9-YmNcQqRikV5PhEt8eNTYZyDumDh8bA_EW4bTD-Q>
+X-ME-Proxy-Cause: dmFkZTFSNtQ1JOYtYv9pchJ1HVnCQFjlhOw+9aSXkxT9EuZ13vjZGc9sqLab1b3h7N9S5W
+ m8N+/OfQSPcXIVs9t+wy0U/VY6fc1L3q8r6Ja2yHPpuI2vTcdv8cfaPW8VyRM/0413vWQy
+ sPQFqe1nWo1YH7oPUV6ete0dy2r0JaIDg/yW/RBm5PeVv4V6twBa21BTkeFMf5DJXf7Mcn
+ i+rN65DH7ds+s/mrFrBeJnVB20Iaf3F6jGLWXuddR6b7juM0iPIzccG4dL9bS2ApYTgSEp
+ 1equUh64t1sqq3qE9iTRLMeGQi24kefENCsnxea7uV97ccK7OaxPNn6QYm8Pj4pGnDrOIL
+ chBAkGYp3X3FExYgNiwyzkvpLbz0059uMPKdGShOq8giBAjfLBxdLTBJ4XebXK1zTxm5P5
+ wDQmnEbJPz4whLW2irTWZWXPFCjUC+5Ddl0PGYd727BITrO8HyzbbvftwHqq3SnzBT4EYf
+ fOSKPsWimP8dONKDcmMYQzL57mPCJ2GdQM8xBThGGEvopdZXtpCUks+tTkMr0E34atzP4H
+ WxClER8+bKjykLjjSovt6Ykf2VdewgO75gawTGSk5aq8NTQCZwwdjfaJo02PuZeaQaSMAD
+ 6cIwzQn+fmAtwhONwLI5bzVilxGYXbjGftHpKJg5kD3wSs+uDrl8d0eI0VwA
+X-ME-Proxy: <xmx:e0k4azyUNzztzawulwx8XNux-OV26hP0AmvlDiAFScxDyvBkHL0NcA>
+ <xmx:e0k4a4zoFbyTa90dOSCMBvYcRYTrAHqwQ8ksM737hECm8qT6wC2fnA>
+ <xmx:e0k4a_--FyvZ86pe-ND--SYHG0B9Qzvvw8SIVtvTMniurY7HFg9ZjA>
+ <xmx:e0k4ay-6QKsAnCjDvtZffCP9mXuCtcvSY5bM0Dtm6dhHq-2uLa34RQ>
+ <xmx:fEk4a35Q6BN7r-Da4uIzBCjNV2lIgSaJtWyo0lpjOJzX5Y1Ossbw40iF>
+Feedback-ID: id3064826:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 1 Jan 2027 19:48:58 -0500 (EST)
+From: Ellie Ford <ellie@t4t.net>
+To: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com, intel-wired-lan@lists.osuosl.org
+Cc: netdev@vger.kernel.org, aleksander.lobakin@intel.com,
+ maciej.fijalkowski@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ Ellie Ford <ellie@t4t.net>
+Subject: [PATCH iwl-net v2 0/2] ice: fix switchdev bridge port VLAN NULL deref
+ and VF reset loss
+Date: Fri,  1 Jan 2027 16:48:53 -0800
+Message-ID: <20270102004855.64672-1-ellie@t4t.net>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net] ixgbe: do not handle VF IPsec requests without
- IPsec support
-To: Shannon Nelson <sln@onemain.com>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Jacob Keller <jacob.e.keller@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-References: <20261231230849.516139-1-omermetekaya0@gmail.com>
- <656a091b-97e3-4ee6-9da0-f536e099adfd@onemain.com>
-Content-Language: en-US
-From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-In-Reply-To: <656a091b-97e3-4ee6-9da0-f536e099adfd@onemain.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Sat, 02 Jan 2027 14:11:45 +0000
+X-Mailman-Approved-At: Sat, 02 Jan 2027 14:11:46 +0000
 X-BeenThere: intel-wired-lan@osuosl.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -169,79 +180,49 @@ List-Post: <mailto:intel-wired-lan@osuosl.org>
 List-Help: <mailto:intel-wired-lan-request@osuosl.org?subject=help>
 List-Subscribe: <https://lists.osuosl.org/mailman/listinfo/intel-wired-lan>,
  <mailto:intel-wired-lan-request@osuosl.org?subject=subscribe>
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+I hit two switchdev bridge port VLAN bugs on an E810-XXVDA2, both
+going back to commit 2946204b3fa8 ("ice: implement bridge port vlan").
 
+In patch 1, ops_unsupported never sets .clear_port_vlan, so calling
+ice_eswitch_br_clear_pvid() on a VSI whose VLAN ops have been reset to
+ops_unsupported jumps to NULL.
 
-On 1/1/27 02:32, Shannon Nelson wrote:
-> On 12/31/26 15:07, Ömer Mete Kaya wrote:
->> adapter->ipsec is NULL if the security engine is disabled in the device
->> or if its tables could not be allocated. The VF SA requests do not check
->> that, so a trusted VF can crash the PF by sending IXGBE_VF_IPSEC_DEL.
->>
->> Reject the requests in this case.
->>
->> Found by Sashiko. Compile tested only.
->>
->> Fixes: eda0333ac293 ("ixgbe: add VF IPsec management")
->> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
->> ---
->> How to test: send IXGBE_VF_IPSEC_DEL from a trusted VF with adapter-
->> >ipsec == NULL
->>
->>   drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c | 4 ++--
->>   1 file changed, 2 insertions(+), 2 deletions(-)
->>
->> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c b/drivers/
->> net/ethernet/intel/ixgbe/ixgbe_ipsec.c
->> index bd397b3d7dea..a1ffb4530f17 100644
->> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c
->> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c
->> @@ -883,7 +883,7 @@ int ixgbe_ipsec_vf_add_sa(struct ixgbe_adapter
->> *adapter, u32 *msgbuf, u32 vf)
->>       int err;
->>         sam = (struct sa_mbx_msg *)(&msgbuf[1]);
->> -    if (!adapter->vfinfo[vf].trusted ||
->> +    if (!ipsec || !adapter->vfinfo[vf].trusted ||
->>           !(adapter->flags2 & IXGBE_FLAG2_VF_IPSEC_ENABLED)) {
->>           e_warn(drv, "VF %d attempted to add an IPsec SA\n", vf);
->>           err = -EACCES;
->> @@ -988,7 +988,7 @@ int ixgbe_ipsec_vf_del_sa(struct ixgbe_adapter
->> *adapter, u32 *msgbuf, u32 vf)
->>       u32 pfsa = msgbuf[1];
->>       u16 sa_idx;
->>   -    if (!adapter->vfinfo[vf].trusted) {
->> +    if (!ipsec || !adapter->vfinfo[vf].trusted) {
->>           e_err(drv, "vf %d attempted to delete an SA\n", vf);
->>           return -EPERM;
->>       }
-> 
-> Much of this was written assuming that the only way particular functions
-> were called was through a path that had already checked for the validity
-> of adaptor->ipsec so as to not have a lot of pointless "check for NULL"
-> instructions.  If this is a miss, are there any other misses that should
-> be addressed?
-> 
-> You might look at how this is checked in other functions, such as the
-> top of ixgbe_ipsec_vf_clear() which gets called by something that
-> doesn't know if the ipsec field has been set up, and keep with the
-> existing code style.
-> 
-> sln
+In patch 2, single-VF resets wipe the VSI's hardware port VLAN and
+switch filters while port->pvid stays set, leaving the VF sending
+untagged frames and causing later teardown to hit the NULL deref in
+patch 1. Re-applying port->pvid in ice_eswitch_update_repr() after
+ice_eswitch_cfg_vsi() keeps the PVID intact across resets.
 
-Checked the other users of adapter->ipsec. They are
-only reached after an SA was added or with the engine running, so the
-two VF requests are the only ones I found. v2 will check at the top of
-both functions, like ixgbe_ipsec_vf_clear(). BTW noticed that
-IXGBE_VF_IPSEC_ADD always fails with -EINVAL, because xso.type is not
-set. I will add a fix for that to v2.
+Changes in v2:
+- Patch 2/2 now restores port->pvid in ice_eswitch_update_repr() after
+  ice_eswitch_cfg_vsi() instead of storing it in vf->port_vlan_info,
+  addressing the Sashiko review comments (PVID filter being wiped by
+  ice_eswitch_cfg_vsi(), IFLA_VF_VLAN / ndo_set_vf_vlan conflicts,
+  missing del_vlan after reset, and vf->cfg_lock / VF readiness checks).
+- Adjusted patch 1/2's commit message to match.
 
-regards,
-Mete
+base-commit: efbde24d4ad31c5bcf05e082a1fb1d932b1c35c3
+
+Ellie Ford (2):
+  ice: set clear_port_vlan in ops_unsupported
+  ice: restore switchdev bridge port VLAN across VF resets
+
+ drivers/net/ethernet/intel/ice/ice_eswitch.c  |  42 +++++-
+ drivers/net/ethernet/intel/ice/ice_eswitch.h  |   7 +
+ .../net/ethernet/intel/ice/ice_eswitch_br.c   | 124 ++++++++++++++++--
+ .../net/ethernet/intel/ice/ice_eswitch_br.h   |   2 +
+ drivers/net/ethernet/intel/ice/ice_sriov.c    |  10 +-
+ drivers/net/ethernet/intel/ice/ice_vf_lib.h   |   6 +
+ .../net/ethernet/intel/ice/ice_vsi_vlan_ops.c |   1 +
+ 7 files changed, 178 insertions(+), 14 deletions(-)
+
+-- 
+2.56.1
 
